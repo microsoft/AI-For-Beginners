@@ -54,11 +54,12 @@ In this dataset, there is only one class of objects `head`, and for each head, y
 
 You can train an object detection model using one of the following ways:
 
-* Using [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) and it's Python API to programmatically train the model in the cloud. Custom vision will not be able to use more than a few hundred images for training the model, so you may need to limit the dataset.
 * Using the example from [Keras tutorial](https://keras.io/examples/vision/retinanet/) to train RetinaNet model.
-* Using [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) build-in module in torchvision.
-* Fine-tuning a pretrained detector from torchvision, as described in the [TorchVision Object Detection Finetuning tutorial](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). This is the quickest way to get a good result on a small subset of the dataset; the [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) notebook shows how to load and run such a detector.
+* Using the [torchvision RetinaNet model](https://pytorch.org/vision/stable/models/retinanet.html).
+* Fine-tuning a pretrained detector from torchvision, as described in the [TorchVision Object Detection Finetuning tutorial](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). The [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) notebook shows how to load and run a pretrained detector.
+
+Azure Custom Vision was another cloud option, but Microsoft will retire it on September 25, 2028. See the [migration guidance](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) if you already use it. The local approaches above do not require a cloud subscription.
 
 ## Takeaway
 
-Object detection is a task that is frequently required in industry. While there are some services that can be used to perform object detection (such as [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), it is important to understand how object detection works and to be able to train your own models. 
+Object detection is frequently required in industry. Understanding how it works helps you evaluate and train models for your own data.
