@@ -27,7 +27,7 @@ There are some tasks, however, for which it is difficult to write complete rules
 Weak AI | Strong AI
 ---------------------------------------|-------------------------------------
 Weak AI refers to AI systems that are designed and trained for a specific task or a narrow set of tasks.|Strong AI, or Artificial General Intelligence (AGI), refers to AI systems with human-level intelligence and understanding.
-These AI systems can perform specific tasks, and some can handle a wide range of tasks, but this alone does not establish human-level general intelligence.|Definitions vary, but AGI generally refers to the ability to learn and perform a broad range of intellectual tasks. Consciousness is a separate, debated question rather than an agreed requirement.
+These AI systems can perform the tasks they were built or trained for, often very well, but that alone does not establish human-level general intelligence.|Definitions vary, but AGI generally refers to the ability to learn and perform a broad range of intellectual tasks. Consciousness is a separate, debated question rather than an agreed requirement.
 Examples of weak AI include virtual assistants like Siri or Alexa, recommendation algorithms used by streaming services, and chatbots that are designed for specific customer service tasks.|Achieving Strong AI is a long-term goal of AI research and would require the development of AI systems that can reason, learn, understand, and adapt across a wide range of tasks and contexts.
 Weak AI is highly specialized and does not possess human-like cognitive abilities or general problem-solving capabilities beyond its narrow domain.|Strong AI is currently a theoretical concept, and no AI system has reached this level of general intelligence.
 
