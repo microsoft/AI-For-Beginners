@@ -1,108 +1,108 @@
-# Trucos para Entrenamiento de Deep Learning
+# Trucos para entrenar redes neuronales profundas
 
-A medida que las redes neuronales se hacen más profundas, el proceso de su entrenamiento se vuelve cada vez más desafiante. Un problema importante son los llamados [gradientes que desaparecen](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) o [gradientes que explotan](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Esta publicación](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) ofrece una buena introducción a estos problemas.
+A medida que las redes neuronales se hacen más profundas, el proceso de entrenamiento se vuelve cada vez más difícil. Un problema importante es el llamado [desvanecimiento del gradiente](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) o [explosión del gradiente](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Esta publicación](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) ofrece una buena introducción a esos problemas.
 
-Para hacer el entrenamiento de redes profundas más eficiente, existen algunas técnicas que se pueden usar.
+Para que el entrenamiento de redes profundas sea más eficiente, se pueden usar varias técnicas.
 
 ## Mantener los valores dentro de un intervalo razonable
 
-Para hacer los cálculos numéricos más estables, queremos asegurarnos de que todos los valores dentro de nuestra red neuronal estén dentro de una escala razonable, típicamente [-1..1] o [0..1]. No es un requisito muy estricto, pero la naturaleza de los cálculos en coma flotante es tal que valores de diferentes magnitudes no pueden manipularse con precisión juntos. Por ejemplo, si sumamos 10<sup>-10</sup> y 10<sup>10</sup>, es probable que obtengamos 10<sup>10</sup>, porque el valor más pequeño sería "convertido" al mismo orden que el más grande, y por lo tanto se perdería la mantisa.
+Para que los cálculos numéricos sean más estables, queremos asegurarnos de que todos los valores de nuestra red neuronal estén dentro de una escala razonable, normalmente [-1..1] o [0..1]. No es un requisito muy estricto, pero la naturaleza de los cálculos de punto flotante hace que no sea posible manipular con precisión valores de magnitudes diferentes al mismo tiempo. Por ejemplo, si sumamos 10<sup>-10</sup> y 10<sup>10</sup>, probablemente obtendremos 10<sup>10</sup>, porque el valor más pequeño se «convertiría» al mismo orden que el mayor y, por tanto, se perdería la mantisa.
 
-La mayoría de las funciones de activación tienen no linealidades alrededor de [-1..1], por lo que tiene sentido escalar todos los datos de entrada al intervalo [-1..1] o [0..1].
+La mayoría de las funciones de activación tienen no linealidades alrededor de [-1..1], por lo que tiene sentido escalar todos los datos de entrada a [-1..1] o [0..1] .
 
-## Inicialización de Pesos Inicial
+## Inicialización de los pesos
 
-Idealmente, queremos que los valores estén en el mismo rango después de pasar por las capas de la red. Por lo tanto, es importante inicializar los pesos de manera que se preserve la distribución de valores.
+Idealmente, queremos que los valores estén dentro del mismo rango después de pasar por las capas de la red. Por eso es importante inicializar los pesos de tal manera que se preserve la distribución de los valores.
 
-La distribución normal **N(0,1)** no es una buena idea, porque si tenemos *n* entradas, la desviación estándar de la salida sería *&radic;n*, y los valores probablemente se saldrían del intervalo [0..1].
+La distribución normal **N(0,1)** no es una buena idea, porque si tenemos *n* entradas, la desviación estándar de la salida sería *&radic;n*, y es probable que los valores se salgan del intervalo [0..1] .
 
-Las siguientes inicializaciones se usan frecuentemente:
+A menudo se utilizan las siguientes inicializaciones:
 
  * Distribución uniforme -- `uniform`
  * **N(0,1/n)** -- `gaussian`
- * **N(0,1/&radic;n_in)** garantiza que para entradas con media cero y desviación estándar 1, permanecerá la misma media/desviación estándar
- * **N(0,&radic;2/(n_in+n_out))** -- la llamada **inicialización Xavier** (`glorot`), ayuda a mantener las señales dentro del rango durante la propagación hacia adelante y hacia atrás
+ * **N(0,1/&radic;n_in)** garantiza que para entradas con media cero y desviación estándar de 1, la misma media/y desviación estándar se mantendrán
+ * **N(0,&radic;2/(n_in+n_out))** -- la llamada **inicialización de Xavier** (`glorot`), que ayuda a mantener las señales dentro del rango durante la propagación hacia adelante y hacia atrás
 
-## Normalización de Lote
+## Normalización por lotes
 
-Incluso con una inicialización adecuada de pesos, los pesos pueden volverse arbitrariamente grandes o pequeños durante el entrenamiento, y sacarán las señales fuera del rango adecuado. Podemos devolver las señales al rango correcto usando una de las técnicas de **normalización**. Aunque existen varias (normalización de pesos, normalización de capa), la más usada es la Normalización de Lote.
+Incluso con una inicialización adecuada de los pesos, estos pueden volverse arbitrariamente grandes o pequeños durante el entrenamiento y sacar las señales del rango adecuado. Podemos devolver las señales al rango adecuado usando una de las técnicas de **normalización** . Aunque hay varias (normalización de pesos y normalización por capas), la más utilizada es la normalización por lotes.
 
-La idea de la **normalización de lote** es tener en cuenta todos los valores a través del minibatch y realizar la normalización (es decir, restar la media y dividir por la desviación estándar) basándose en esos valores. Se implementa como una capa de red que realiza esta normalización después de aplicar los pesos, pero antes de la función de activación. Como resultado, probablemente veamos mayor precisión final y entrenamiento más rápido.
+La idea de la **normalización por lotes** es tener en cuenta todos los valores del minilote y realizar la normalización (es decir, restar la media y dividir por la desviación estándar) calculadas a partir de esos valores. Se implementa como una capa de la red que realiza esta normalización después de aplicar los pesos, pero antes de la función de activación. Como resultado, es probable que obtengamos una mayor precisión final y un entrenamiento más rápido.
 
-Aquí está el [artículo original](https://arxiv.org/pdf/1502.03167.pdf) sobre batch normalization, la [explicación en Wikipedia](https://en.wikipedia.org/wiki/Batch_normalization) y [un buen post introductorio de blog](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (y otro [en ruso](https://habrahabr.ru/post/309302/)).
+Aquí está el [artículo original](https://arxiv.org/pdf/1502.03167.pdf) sobre la normalización por lotes, la [explicación en Wikipedia](https://en.wikipedia.org/wiki/Batch_normalization)y [una buena publicación introductoria de blog](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (y la [en ruso](https://habrahabr.ru/post/309302/)).
 
 ## Dropout
 
-**Dropout** es una técnica interesante que elimina un porcentaje aleatorio de neuronas durante el entrenamiento. También se implementa como una capa con un parámetro (porcentaje de neuronas a eliminar, típicamente 10%-50%), y durante el entrenamiento pone a cero elementos aleatorios del vector de entrada, antes de pasarlo a la siguiente capa.
+**Dropout** es una técnica interesante que elimina aleatoriamente cierto porcentaje de neuronas durante el entrenamiento. También se implementa como una capa con un parámetro: el (porcentaje de neuronas que se eliminarán, normalmente entre el 10 % y el 50 %), y durante el entrenamiento pone a cero elementos aleatorios del vector de entrada antes de pasarlo a la siguiente capa.
 
-Aunque esto pueda sonar extraño, puedes ver el efecto de dropout en el entrenamiento de un clasificador de dígitos MNIST en el cuaderno [`Dropout.ipynb`](Dropout.ipynb). Acelera el entrenamiento y nos permite lograr mayor precisión en menos épocas.
+Aunque esto pueda parecer una idea extraña, puedes ver el efecto de dropout en el entrenamiento de un clasificador de dígitos MNIST en este [`Dropout.ipynb`](Dropout.ipynb) cuaderno. Acelera el entrenamiento y nos permite alcanzar una mayor precisión en menos épocas de entrenamiento.
 
-Este efecto puede explicarse de varias maneras:
+Este efecto se puede explicar de varias maneras:
 
- * Puede considerarse un factor aleatorio de choque para el modelo, que saca la optimización de mínimos locales
- * Puede considerarse como un *promedio implícito de modelos*, porque podemos decir que durante dropout estamos entrenando un modelo ligeramente diferente
+ * Se puede considerar un factor de perturbación aleatoria del modelo, que saca la optimización de un mínimo local
+ * Se puede considerar como *promediado implícito de modelos*, porque podemos decir que durante el dropout entrenamos un modelo ligeramente diferente
 
-> *Algunas personas dicen que cuando una persona borracha trata de aprender algo, lo recordará mejor a la mañana siguiente en comparación con una persona sobria, debido a que un cerebro con ciertas neuronas que funcionan mal trata de adaptarse mejor para captar el significado. Nunca lo hemos probado para ver si es cierto o no.*
+> *Algunas personas dicen que cuando una persona borracha intenta aprender algo, lo recordará mejor a la mañana siguiente que una persona sobria, porque un cerebro con algunas neuronas que funcionan mal intenta adaptarse mejor para captar el significado. Nunca hemos comprobado por nosotros mismos si esto es cierto o no*
 
-## Prevención de overfitting
+## Cómo evitar el sobreajuste
 
-Uno de los aspectos muy importantes del deep learning es poder prevenir el [sobreajuste](../../3-NeuralNetworks/05-Frameworks/Overfitting.md). Aunque puede ser tentador usar un modelo de red neuronal muy potente, siempre debemos equilibrar el número de parámetros del modelo con el número de muestras de entrenamiento.
+Uno de los aspectos más importantes del aprendizaje profundo es poder evitar el [sobreajuste](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting). Aunque pueda resultar tentador usar un modelo de red neuronal muy potente, siempre debemos equilibrar el número de parámetros del modelo con el número de muestras de entrenamiento.
 
-> ¡Asegúrate de entender el concepto de [sobreajuste](../../3-NeuralNetworks/05-Frameworks/Overfitting.md) que presentamos anteriormente!
+> Asegúrate de entender el concepto de [sobreajuste](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting) que presentamos anteriormente!
 
-Hay varias maneras de prevenir el sobreajuste:
+Hay varias formas de evitar el sobreajuste:
 
- * Parada temprana -- monitorear continuamente el error en el conjunto de validación y detener el entrenamiento cuando el error de validación comienza a aumentar.
- * Decaimiento explícito de pesos / regularización -- agregar una penalización extra a la función de pérdida por valores absolutos altos de los pesos, lo cual previene que el modelo tenga resultados muy inestables
- * Promedio de modelos -- entrenar varios modelos y luego promediar los resultados. Esto ayuda a minimizar la varianza.
- * Dropout (promedio implícito de modelos)
+ * Detención temprana -- supervisar continuamente el error en el conjunto de validación y detener el entrenamiento cuando dicho error empiece a aumentar.
+ * Decaimiento explícito de pesos / Regularización -- añadir una penalización adicional a la función de pérdida para los valores absolutos altos de los pesos, lo que evita que el modelo produzca resultados muy inestables
+ * Promediado de modelos -- entrenar varios modelos y luego promediar el resultado. Esto ayuda a minimizar la varianza.
+ * Dropout (Promediado implícito de modelos)
 
-## Optimizadores / Algoritmos de Entrenamiento
+## Optimizadores / Algoritmos de entrenamiento
 
-Otro aspecto importante del entrenamiento es elegir un buen algoritmo de entrenamiento. Aunque el clásico **gradiente descendente** es una opción razonable, a veces puede ser muy lento o causar otros problemas.
+Otro aspecto importante del entrenamiento es elegir un buen algoritmo de entrenamiento. Aunque el **descenso del gradiente** clásico es una opción razonable, a veces puede ser demasiado lento o provocar otros problemas.
 
-En deep learning, usamos **Gradiente Descendente Estocástico** (SGD), que es el gradiente descendente aplicado a minibatches seleccionados aleatoriamente del conjunto de entrenamiento. Los pesos se ajustan usando esta fórmula:
+En el aprendizaje profundo, usamos el **descenso estocástico del gradiente** (SGD), que es un descenso del gradiente aplicado a minilotes seleccionados aleatoriamente del conjunto de entrenamiento. Los pesos se ajustan con esta fórmula:
 
 w<sup>t+1</sup> = w<sup>t</sup> - &eta;&nabla;&lagran;
 
-### Momentum
+### Impulso
 
-En **momentum SGD**, mantenemos una porción del gradiente de pasos previos. Es similar a cuando nos movemos con inercia y recibimos un golpe en dirección diferente, nuestra trayectoria no cambia inmediatamente, sino que mantiene parte del movimiento original. Aquí introducimos otro vector v para representar la *velocidad*:
+En el **SGD con impulso**, conservamos una parte del gradiente de los pasos anteriores. Es similar a cuando nos desplazamos con inercia y recibimos un golpe en otra dirección: nuestra trayectoria no cambia de inmediato, sino que conserva parte del movimiento original. Aquí introducimos otro vector v para representar la *velocidad*:
 
 * v<sup>t+1</sup> = &gamma; v<sup>t</sup> - &eta;&nabla;&lagran;
 * w<sup>t+1</sup> = w<sup>t</sup>+v<sup>t+1</sup>
 
-Aquí el parámetro &gamma; indica en qué medida tomamos en cuenta la inercia: &gamma;=0 corresponde al SGD clásico; &gamma;=1 es una ecuación pura de movimiento.
+Aquí, el parámetro &gamma; indica cuánto tenemos en cuenta la inercia: &gamma;=0 corresponde al SGD clásico; &gamma;=1 es una ecuación de movimiento pura.
 
 ### Adam, Adagrad, etc.
 
-Dado que en cada capa multiplicamos señales por alguna matriz W<sub>i</sub>, dependiendo de ||W<sub>i</sub>||, el gradiente puede disminuir y acercarse a 0, o crecer indefinidamente. Esta es la esencia del problema de gradientes que desaparecen o explotan.
+Como en cada capa multiplicamos las señales por alguna matriz W<sub>i</sub>, dependiendo de ||W<sub>i</sub>||, el gradiente puede disminuir y acercarse a 0, o crecer indefinidamente. Esta es la esencia del problema de la explosión o el/desvanecimiento del gradiente.
 
-Una de las soluciones a este problema es usar solo la dirección del gradiente en la ecuación e ignorar el valor absoluto, es decir:
+Una de las soluciones a este problema es usar solo la dirección del gradiente en la ecuación e ignorar su valor absoluto; es decir,
 
 w<sup>t+1</sup> = w<sup>t</sup> - &eta;(&nabla;&lagran;/||&nabla;&lagran;||), donde ||&nabla;&lagran;|| = &radic;&sum;(&nabla;&lagran;)<sup>2</sup>
 
 Este algoritmo se llama **Adagrad**. Otros algoritmos que usan la misma idea son: **RMSProp**, **Adam**
 
-> **Adam** se considera un algoritmo muy eficiente para muchas aplicaciones, así que si no estás seguro cuál usar, utiliza Adam.
+> **Adam** se considera un algoritmo muy eficiente para muchas aplicaciones, así que, si no estás seguro de cuál usar, elige Adam.
 
-### Recorte de gradiente
+### Recorte del gradiente
 
-El recorte de gradiente es una extensión de la idea anterior. Cuando ||&nabla;&lagran;|| &le; &theta;, consideramos el gradiente original en la optimización del peso, y cuando ||&nabla;&lagran;|| > &theta; - dividimos el gradiente por su norma. Aquí &theta; es un parámetro; en la mayoría de los casos podemos tomar &theta;=1 o &theta;=10.
+El recorte del gradiente amplía la idea anterior. Cuando la ||&nabla;&lagran;|| &le; &theta;, consideramos el gradiente original en la optimización de los pesos, y cuando ||&nabla;&lagran;|| > &theta; - dividimos el gradiente por su norma. Aquí, &theta; es un parámetro; en la mayoría de los casos podemos tomar &theta;=1 o &theta;=10.
 
 ### Decaimiento de la tasa de aprendizaje
 
-El éxito del entrenamiento a menudo depende del parámetro de tasa de aprendizaje &eta;. Es lógico asumir que valores mayores de &eta; resultan en un entrenamiento más rápido, lo que típicamente queremos al inicio del entrenamiento, y luego valores menores de &eta; nos permiten ajustar finamente la red. Por lo tanto, en la mayoría de los casos queremos disminuir &eta; durante el entrenamiento.
+El éxito del entrenamiento suele depender del parámetro de la tasa de aprendizaje &eta;. Es lógico suponer que valores más grandes de &eta; dan lugar a un entrenamiento más rápido, algo que normalmente queremos al principio del entrenamiento, mientras que un valor más pequeño de &eta; nos permite ajustar la red con precisión. Por tanto, en la mayoría de los casos queremos reducir &eta; a lo largo del entrenamiento.
 
-Esto se puede hacer multiplicando &eta; por algún número (por ejemplo, 0.98) después de cada época de entrenamiento, o usando un **programa de tasa de aprendizaje** más complejo.
+Esto se puede hacer multiplicando &eta; por algún número (por ejemplo, 0.98) después de cada época de entrenamiento, o usando un **programa de tasa de aprendizaje**.
 
-## Diferentes arquitecturas de red
+## Diferentes arquitecturas de redes
 
-Seleccionar la arquitectura de red correcta para tu problema puede ser complicado. Normalmente, tomaríamos una arquitectura que haya demostrado funcionar para nuestra tarea específica (o una similar). Aquí hay una [buena visión general](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) de arquitecturas de redes neuronales para visión computacional.
+Elegir la arquitectura de red adecuada para tu problema puede ser complicado. Normalmente, elegiríamos una arquitectura que haya demostrado funcionar para nuestra tarea específica (o una similar). Aquí tienes un [buen resumen](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) de las arquitecturas de redes neuronales para visión artificial.
 
-> Es importante seleccionar una arquitectura que sea lo suficientemente potente para el número de muestras de entrenamiento que tenemos. Seleccionar un modelo demasiado potente puede resultar en [sobreajuste](../../3-NeuralNetworks/05-Frameworks/Overfitting.md)
+> Es importante elegir una arquitectura que tenga suficiente capacidad para la cantidad de muestras de entrenamiento disponibles. Elegir un modelo demasiado potente puede provocar [sobreajuste](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting)
 
-Otra buena opción sería usar una arquitectura que se ajuste automáticamente a la complejidad requerida. En cierta medida, la arquitectura **ResNet** y **Inception** son autoajustables. [Más sobre arquitecturas para visión por computadora](../07-ConvNets/CNN_Architectures.md)
+Otra buena opción sería usar una arquitectura que se adapte automáticamente a la complejidad necesaria. Hasta cierto punto, las arquitecturas **ResNet** y **Inception** se ajustan automáticamente. [Más información sobre arquitecturas para visión artificial](../07-ConvNets/CNN_Architectures.md)
 
 ---
 

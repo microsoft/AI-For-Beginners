@@ -1,12 +1,12 @@
-# Einführung in Neuronale Netze. Mehrschichtige Perzeptrons
+# Einführung in neuronale Netze. Mehrschichtiges Perzeptron
 
-Im vorherigen Abschnitt hast du das einfachste Modell eines neuronalen Netzes kennengelernt – ein einlagiges Perzeptron, ein lineares Modell zur Klassifikation von zwei Klassen.
+Im vorherigen Abschnitt hast du das einfachste Modell eines neuronalen Netzes kennengelernt – das einschichtige Perzeptron, ein lineares Modell zur Klassifizierung in zwei Klassen.
 
-In diesem Abschnitt erweitern wir dieses Modell zu einem flexibleren Framework, das uns ermöglicht:
+In diesem Abschnitt erweitern wir dieses Modell zu einem flexibleren Framework, mit dem wir Folgendes erreichen können:
 
-* neben der Zwei-Klassen-Klassifikation auch **Mehrklassen-Klassifikation** durchzuführen
-* neben Klassifikationsproblemen auch **Regressionsprobleme** zu lösen
-* Klassen zu trennen, die nicht linear separierbar sind
+* durchführen **Mehrklassenklassifizierung** zusätzlich zur Klassifizierung in zwei Klassen
+* lösen **Regressionsprobleme** zusätzlich zur Klassifizierung
+* Klassen trennen, die nicht linear separierbar sind
 
 Außerdem entwickeln wir unser eigenes modulares Framework in Python, mit dem wir verschiedene Architekturen neuronaler Netze erstellen können.
 
@@ -14,76 +14,80 @@ Außerdem entwickeln wir unser eigenes modulares Framework in Python, mit dem wi
 
 ## Formalisierung des maschinellen Lernens
 
-Beginnen wir mit der Formalisierung des maschinellen Lernproblems. Angenommen, wir haben einen Trainingsdatensatz **X** mit Labels **Y**, und wir müssen ein Modell *f* erstellen, das möglichst genaue Vorhersagen trifft. Die Qualität der Vorhersagen wird durch die **Verlustfunktion** &lagran; gemessen. Die folgenden Verlustfunktionen werden häufig verwendet:
+Beginnen wir mit der Formalisierung des Problems des maschinellen Lernens. Angenommen, wir haben einen Trainingsdatensatz **X** mit den Labels **Y**, und müssen ein Modell erstellen *f* das möglichst genaue Vorhersagen trifft. Die Qualität der Vorhersagen wird anhand der **Verlustfunktion** &lagran;. Häufig werden die folgenden Verlustfunktionen verwendet:
 
-* Für Regressionsprobleme, bei denen wir eine Zahl vorhersagen müssen, können wir den **absoluten Fehler** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>| oder den **quadratischen Fehler** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup> verwenden.
-* Für Klassifikationsprobleme verwenden wir den **0-1-Verlust** (der im Wesentlichen der **Genauigkeit** des Modells entspricht) oder den **logistischen Verlust**.
+* Für ein Regressionsproblem, bei dem wir eine Zahl vorhersagen müssen, können wir den **absoluten Fehler** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|oder den **quadrierten Fehler** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Für die Klassifizierung verwenden wir den **0-1-Verlust** (der im Wesentlichen dasselbe ist wie die **Genauigkeit** des Modells)oder den **logistischen Verlust**.
 
-Für ein einlagiges Perzeptron wurde die Funktion *f* als lineare Funktion definiert: *f(x)=wx+b* (hierbei ist *w* die Gewichtsmatrix, *x* der Vektor der Eingabefeatures und *b* der Bias-Vektor). Für verschiedene Architekturen neuronaler Netze kann diese Funktion eine komplexere Form annehmen.
+Beim einschichtigen Perzeptron war die Funktion *f* als lineare Funktion definiert *f(x)=wx+b* (Dabei *w* die Gewichtsmatrix ist, *x* der Vektor der Eingabemerkmale ist und *b* der Biasvektor ist). Bei verschiedenen Architekturen neuronaler Netze kann diese Funktion eine komplexere Form annehmen.
 
-> Im Fall der Klassifikation ist es oft wünschenswert, Wahrscheinlichkeiten der entsprechenden Klassen als Ausgabe des Netzes zu erhalten. Um beliebige Zahlen in Wahrscheinlichkeiten umzuwandeln (z. B. um die Ausgabe zu normalisieren), verwenden wir oft die **Softmax-Funktion** &sigma;, und die Funktion *f* wird zu *f(x)=&sigma;(wx+b)*.
+> Bei Klassifizierungsaufgaben ist es oft wünschenswert, Wahrscheinlichkeiten für die jeweiligen Klassen als Netzwerkausgabe zu erhalten. Um beliebige Zahlen in Wahrscheinlichkeiten umzuwandeln (z. B. um die Ausgabe zu normalisieren)verwenden wir häufig die **Softmax-** Funktion &sigma;, und die Funktion *f* wird zu *f(x)=&sigma;(wx+b)*
 
-In der obigen Definition von *f* werden *w* und *b* als **Parameter** &theta;=⟨*w,b*⟩ bezeichnet. Angesichts des Datensatzes ⟨**X**,**Y**⟩ können wir den Gesamterror für den gesamten Datensatz als Funktion der Parameter &theta; berechnen.
+In der Definition von *f* oben *w* und *b* werden **Parameter** &theta;=⟨*w,b*⟩. Mit dem Datensatz ⟨**X**,**Y**⟩, können wir den Gesamtfehler über den gesamten Datensatz als Funktion der Parameter berechnen &theta;.
 
-> ✅ **Das Ziel des Trainings eines neuronalen Netzes ist es, den Fehler durch Variation der Parameter &theta; zu minimieren.**
+> ✅ **Ziel des Trainings eines neuronalen Netzes ist es, den Fehler durch Variieren der Parameter zu minimieren &theta;**
 
-## Optimierung durch Gradientenabstieg
+## Optimierung mit Gradientenabstieg
 
-Es gibt eine bekannte Methode zur Optimierung von Funktionen, die als **Gradientenabstieg** bezeichnet wird. Die Idee ist, dass wir eine Ableitung (im mehrdimensionalen Fall als **Gradient** bezeichnet) der Verlustfunktion in Bezug auf die Parameter berechnen und die Parameter so variieren können, dass der Fehler abnimmt. Dies kann wie folgt formalisiert werden:
+Es gibt ein bekanntes Verfahren zur Funktionsoptimierung namens **Gradientenabstieg**. Die Idee besteht darin, dass wir eine Ableitung berechnen können (die im mehrdimensionalen Fall als **Gradient**) der Verlustfunktion bezüglich der Parameter bezeichnet wird, und die Parameter so variieren, dass der Fehler abnimmt. Das lässt sich wie folgt formalisieren:
 
-* Initialisiere die Parameter mit zufälligen Werten w<sup>(0)</sup>, b<sup>(0)</sup>
-* Wiederhole die folgenden Schritte viele Male:
+* Initialisiere die Parameter mit einigen zufälligen Werten w<sup>(0)</sup>, b<sup>(0)</sup>
+* Wiederhole den folgenden Schritt viele Male:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Während des Trainings sollten die Optimierungsschritte unter Berücksichtigung des gesamten Datensatzes berechnet werden (denk daran, dass der Verlust als Summe über alle Trainingsbeispiele berechnet wird). In der Praxis nehmen wir jedoch kleine Teile des Datensatzes, sogenannte **Minibatches**, und berechnen die Gradienten basierend auf einem Teil der Daten. Da der Teil jedes Mal zufällig ausgewählt wird, wird diese Methode als **stochastischer Gradientenabstieg** (SGD) bezeichnet.
+Während des Trainings sollten die Optimierungsschritte unter Berücksichtigung des gesamten Datensatzes berechnet werden ((beachte, dass der Verlust als Summe über alle Trainingsbeispiele berechnet wird)). In der Praxis verwenden wir jedoch kleine Teile des Datensatzes, die **Minibatches**, genannt werden, und berechnen die Gradienten anhand einer Teilmenge der Daten. Da die Teilmenge jedes Mal zufällig ausgewählt wird, nennt man dieses Verfahren **stochastischen Gradientenabstieg** (SGD).
 
 ## Mehrschichtige Perzeptrons und Backpropagation
 
-Ein einlagiges Netzwerk, wie wir oben gesehen haben, ist in der Lage, linear separierbare Klassen zu klassifizieren. Um ein komplexeres Modell zu erstellen, können wir mehrere Schichten des Netzwerks kombinieren. Mathematisch bedeutet dies, dass die Funktion *f* eine komplexere Form annimmt und in mehreren Schritten berechnet wird:
+Wie wir oben gesehen haben, kann ein einschichtiges Netzwerk linear separierbare Klassen klassifizieren. Um ein leistungsfähigeres Modell zu erstellen, können wir mehrere Netzwerkschichten kombinieren. Mathematisch bedeutet das, dass die Funktion *f* eine komplexere Form hätte und in mehreren Schritten berechnet würde:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Hierbei ist &alpha; eine **nichtlineare Aktivierungsfunktion**, &sigma; eine Softmax-Funktion, und die Parameter sind &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Dabei &alpha; ist **eine nichtlineare Aktivierungsfunktion**, &sigma; ist eine Softmax-Funktion, und die Parameter &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Der Algorithmus des Gradientenabstiegs bleibt derselbe, aber die Berechnung der Gradienten wird schwieriger. Mithilfe der Kettenregel der Differentiation können wir die Ableitungen wie folgt berechnen:
+Der Gradientenabstiegsalgorithmus bliebe derselbe, aber die Berechnung der Gradienten wäre schwieriger. Mithilfe der Kettenregel können wir die Ableitungen wie folgt berechnen:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Die Kettenregel der Differentiation wird verwendet, um die Ableitungen der Verlustfunktion in Bezug auf die Parameter zu berechnen.
+> ✅ Die Kettenregel wird verwendet, um die Ableitungen der Verlustfunktion bezüglich der Parameter zu berechnen.
 
-Beachte, dass der linke Teil all dieser Ausdrücke derselbe ist, und daher können wir die Ableitungen effektiv berechnen, indem wir von der Verlustfunktion ausgehend "rückwärts" durch den Berechnungsgraphen gehen. Daher wird die Methode zum Trainieren eines mehrschichtigen Perzeptrons als **Backpropagation** oder 'Backprop' bezeichnet.
+Beachte, dass der jeweils ganz linke Teil all dieser Ausdrücke gleich ist. Daher können wir die Ableitungen effizient ausgehend von der Verlustfunktion und rückwärts durch den Berechnungsgraphen berechnen. Deshalb wird das Verfahren zum Trainieren eines mehrschichtigen Perzeptrons **Backpropagation**, oder „Backprop“ genannt.
 
-<img alt="Berechnungsgraph" src="../../../../../translated_images/de/ComputeGraphGrad.4626252c0de03507.webp"/>
+<img alt="compute graph" src="../../../../../translated_images/de/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Bild von [Dmitry Soshnikov](http://soshnikov.com)
 
-> ✅ Wir werden Backpropagation in unserem Notebook-Beispiel noch viel detaillierter behandeln.
+> ✅ Wir behandeln Backprop in unserem Notebook-Beispiel ausführlicher.  
 
 ## Fazit
 
-In dieser Lektion haben wir unsere eigene Bibliothek für neuronale Netze erstellt und sie für eine einfache zweidimensionale Klassifikationsaufgabe verwendet.
+In dieser Lektion haben wir unsere eigene Bibliothek für neuronale Netze erstellt und sie für eine einfache zweidimensionale Klassifizierungsaufgabe verwendet.
 
 ## 🚀 Herausforderung
 
-Im begleitenden Notebook wirst du dein eigenes Framework zur Erstellung und zum Training mehrschichtiger Perzeptrons implementieren. Du wirst im Detail sehen, wie moderne neuronale Netze funktionieren.
+Im begleitenden Notebook implementierst du dein eigenes Framework zum Erstellen und Trainieren mehrschichtiger Perzeptrons. Du kannst im Detail sehen, wie moderne neuronale Netze funktionieren.
 
-Gehe zum [OwnFramework](OwnFramework.ipynb) Notebook und arbeite es durch.
+Weiter zum [OwnFramework](OwnFramework.ipynb) Notebook und arbeite es durch.
 
 ## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-Backpropagation ist ein gängiger Algorithmus in KI und ML, der es wert ist, [im Detail untersucht zu werden](https://wikipedia.org/wiki/Backpropagation).
+Backpropagation ist ein gängiger Algorithmus in KI und ML, dessen genauere Untersuchung sich lohnt [genauer](https://wikipedia.org/wiki/Backpropagation)
 
 ## [Aufgabe](lab/README.md)
 
-In diesem Labor wirst du das Framework, das du in dieser Lektion erstellt hast, verwenden, um die Klassifikation handgeschriebener Ziffern aus dem MNIST-Datensatz zu lösen.
+In diesem Lab sollst du das Framework, das du in dieser Lektion erstellt hast, verwenden, um die Klassifizierung handgeschriebener MNIST-Ziffern zu lösen.
 
 * [Anleitung](lab/README.md)
 * [Notebook](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

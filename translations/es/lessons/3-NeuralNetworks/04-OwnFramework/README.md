@@ -1,89 +1,93 @@
-# Introducción a Redes Neuronales. Perceptrón Multicapa
+# Introducción a las redes neuronales. Perceptrón multicapa
 
-En la sección anterior, aprendiste sobre el modelo de red neuronal más simple: el perceptrón de una sola capa, un modelo lineal de clasificación de dos clases.
+En la sección anterior, aprendiste sobre el modelo de red neuronal más simple: el perceptrón de una capa, un modelo lineal de clasificación en dos clases.
 
-En esta sección, extenderemos este modelo a un marco más flexible que nos permitirá:
+En esta sección ampliaremos este modelo para convertirlo en un marco más flexible que nos permita:
 
-* realizar **clasificación multiclase** además de clasificación de dos clases
-* resolver **problemas de regresión** además de clasificación
+* realizar **clasificación multiclase** además de la clasificación en dos clases
+* resolver **problemas de regresión** además de la clasificación
 * separar clases que no son linealmente separables
 
-También desarrollaremos nuestro propio marco modular en Python que nos permitirá construir diferentes arquitecturas de redes neuronales.
+También desarrollaremos nuestro propio marco modular en Python, que nos permitirá construir distintas arquitecturas de redes neuronales.
 
 ## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
-## Formalización del Aprendizaje Automático
+## Formalización del aprendizaje automático
 
-Comencemos formalizando el problema de Aprendizaje Automático. Supongamos que tenemos un conjunto de datos de entrenamiento **X** con etiquetas **Y**, y necesitamos construir un modelo *f* que haga predicciones lo más precisas posible. La calidad de las predicciones se mide mediante la **función de pérdida** &lagran;. Las siguientes funciones de pérdida se utilizan comúnmente:
+Empecemos por formalizar el problema del aprendizaje automático. Supongamos que tenemos un conjunto de datos de entrenamiento **X** con etiquetas **Y**, y necesitamos construir un modelo *f* que haga las predicciones más precisas. La calidad de las predicciones se mide mediante la **función de pérdida** &lagran;. A menudo se utilizan las siguientes funciones de pérdida:
 
-* Para problemas de regresión, cuando necesitamos predecir un número, podemos usar el **error absoluto** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, o el **error cuadrático** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Para clasificación, usamos la **pérdida 0-1** (que es esencialmente lo mismo que la **precisión** del modelo), o la **pérdida logística**.
+* Para un problema de regresión, cuando necesitamos predecir un número, podemos usar el **error absoluto** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, o el **error cuadrático** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Para la clasificación, usamos la **pérdida 0-1** (que es esencialmente lo mismo que la **precisión** del modelo), o la **pérdida logística**.
 
-Para el perceptrón de una sola capa, la función *f* se definía como una función lineal *f(x)=wx+b* (donde *w* es la matriz de pesos, *x* es el vector de características de entrada, y *b* es el vector de sesgo). Para diferentes arquitecturas de redes neuronales, esta función puede tomar una forma más compleja.
+Para el perceptrón de una capa, la función *f* se definía como una función lineal *f(x)=wx+b* (donde *w* es la matriz de pesos, *x* es el vector de características de entrada y *b* es el vector de sesgo). Para distintas arquitecturas de redes neuronales, esta función puede adoptar una forma más compleja.
 
-> En el caso de clasificación, a menudo es deseable obtener probabilidades de las clases correspondientes como salida de la red. Para convertir números arbitrarios en probabilidades (por ejemplo, para normalizar la salida), a menudo usamos la función **softmax** &sigma;, y la función *f* se convierte en *f(x)=&sigma;(wx+b)*
+> En el caso de la clasificación, a menudo es conveniente que la salida de la red sean las probabilidades de las clases correspondientes. Para convertir números arbitrarios en probabilidades (por ejemplo, para normalizar la salida), a menudo usamos la función **softmax** de &sigma;, y la función *f* se convierte en *f(x)=&sigma;(wx+b)*
 
-En la definición de *f* anterior, *w* y *b* se llaman **parámetros** &theta;=⟨*w,b*⟩. Dado el conjunto de datos ⟨**X**,**Y**⟩, podemos calcular un error general en todo el conjunto de datos como una función de los parámetros &theta;.
+En la definición de *f* anterior, *w* y *b* se denominan **parámetros** &theta;=⟨*w,b*⟩. Dado el conjunto de datos ⟨**X**,**Y**⟩, podemos calcular el error total en todo el conjunto de datos como una función de los parámetros &theta;.
 
 > ✅ **El objetivo del entrenamiento de redes neuronales es minimizar el error variando los parámetros &theta;**
 
-## Optimización por Descenso de Gradiente
+## Optimización mediante descenso del gradiente
 
-Existe un método bien conocido de optimización de funciones llamado **descenso de gradiente**. La idea es que podemos calcular una derivada (en el caso multidimensional llamada **gradiente**) de la función de pérdida con respecto a los parámetros, y variar los parámetros de tal manera que el error disminuya. Esto se puede formalizar de la siguiente manera:
+Existe un método muy conocido de optimización de funciones llamado **descenso del gradiente**. La idea es que podemos calcular una derivada (llamada, en el caso multidimensional, **gradiente**) de la función de pérdida con respecto a los parámetros, y variar los parámetros de modo que el error disminuya. Esto se puede formalizar de la siguiente manera:
 
 * Inicializar los parámetros con algunos valores aleatorios w<sup>(0)</sup>, b<sup>(0)</sup>
-* Repetir el siguiente paso muchas veces:
+* Repetir muchas veces el siguiente paso:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Durante el entrenamiento, se supone que los pasos de optimización se calculan considerando todo el conjunto de datos (recuerda que la pérdida se calcula como una suma a través de todas las muestras de entrenamiento). Sin embargo, en la práctica tomamos pequeñas porciones del conjunto de datos llamadas **minibatches**, y calculamos los gradientes basándonos en un subconjunto de datos. Debido a que el subconjunto se toma aleatoriamente cada vez, este método se llama **descenso de gradiente estocástico** (SGD).
+Durante el entrenamiento, se supone que los pasos de optimización se calculan teniendo en cuenta todo el conjunto de datos (recuerda que la pérdida se calcula como una suma sobre todas las muestras de entrenamiento). Sin embargo, en la práctica tomamos pequeñas porciones del conjunto de datos, llamadas **minilotes**, y calculamos los gradientes a partir de un subconjunto de datos. Como cada vez se elige el subconjunto al azar, este método se denomina **descenso estocástico del gradiente** (SGD).
 
-## Perceptrones Multicapa y Retropropagación
+## Perceptrones multicapa y retropropagación
 
-Una red de una sola capa, como hemos visto anteriormente, es capaz de clasificar clases linealmente separables. Para construir un modelo más rico, podemos combinar varias capas de la red. Matemáticamente, esto significaría que la función *f* tendría una forma más compleja y se calcularía en varios pasos:
+Como hemos visto anteriormente, una red de una capa es capaz de clasificar clases linealmente separables. Para construir un modelo más completo, podemos combinar varias capas de la red. Matemáticamente, esto significa que la función *f* tendría una forma más compleja y se calcularía en varios pasos:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
 Aquí, &alpha; es una **función de activación no lineal**, &sigma; es una función softmax, y los parámetros &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-El algoritmo de descenso de gradiente permanecería igual, pero sería más difícil calcular los gradientes. Dado el principio de diferenciación en cadena, podemos calcular las derivadas como:
+El algoritmo de descenso del gradiente seguiría siendo el mismo, pero sería más difícil calcular los gradientes. Aplicando la regla de la cadena para la diferenciación, podemos calcular las derivadas de la siguiente manera:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ La regla de diferenciación en cadena se utiliza para calcular las derivadas de la función de pérdida con respecto a los parámetros.
+> ✅ La regla de la cadena se utiliza para calcular las derivadas de la función de pérdida con respecto a los parámetros.
 
-Nota que la parte más a la izquierda de todas estas expresiones es la misma, y por lo tanto podemos calcular eficazmente las derivadas comenzando desde la función de pérdida y avanzando "hacia atrás" a través del gráfico computacional. Por lo tanto, el método de entrenamiento de un perceptrón multicapa se llama **retropropagación**, o 'backprop'.
+Observa que la parte situada más a la izquierda de todas estas expresiones es la misma y, por tanto, podemos calcular eficazmente las derivadas empezando por la función de pérdida y avanzando «hacia atrás» por el grafo computacional. Por ello, el método para entrenar un perceptrón multicapa se denomina **retropropagación**, o «backprop».
 
 <img alt="compute graph" src="../../../../../translated_images/es/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Imagen de [Dmitry Soshnikov](http://soshnikov.com)
 
-> ✅ Cubriremos la retropropagación con mucho más detalle en nuestro ejemplo de notebook.  
+> ✅ Veremos la retropropagación con mucho más detalle en el ejemplo de nuestro cuaderno.  
 
 ## Conclusión
 
-En esta lección, hemos construido nuestra propia biblioteca de redes neuronales y la hemos utilizado para una tarea de clasificación bidimensional simple.
+En esta lección, hemos creado nuestra propia biblioteca de redes neuronales y la hemos utilizado para una tarea sencilla de clasificación bidimensional.
 
-## 🚀 Desafío
+## 🚀 Reto
 
-En el notebook que acompaña esta lección, implementarás tu propio marco para construir y entrenar perceptrones multicapa. Podrás ver en detalle cómo operan las redes neuronales modernas.
+En el cuaderno complementario, implementarás tu propio marco para construir y entrenar perceptrones multicapa. Podrás ver en detalle cómo funcionan las redes neuronales modernas.
 
-Accede al notebook [OwnFramework](OwnFramework.ipynb) y trabaja en él.
+Continúa con el [OwnFramework](OwnFramework.ipynb) cuaderno y complétalo.
 
 ## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Revisión y Estudio Autónomo
+## Repaso y estudio autónomo
 
-La retropropagación es un algoritmo común utilizado en IA y ML, vale la pena estudiarlo [en más detalle](https://wikipedia.org/wiki/Backpropagation)
+La retropropagación es un algoritmo habitual en IA y aprendizaje automático que vale la pena estudiar [con más detalle](https://wikipedia.org/wiki/Backpropagation)
 
-## [Asignación](lab/README.md)
+## [Tarea](lab/README.md)
 
-En este laboratorio, se te pide que utilices el marco que construiste en esta lección para resolver la clasificación de dígitos escritos a mano del conjunto de datos MNIST.
+En este laboratorio, se te pide que utilices el marco que construiste en esta lección para resolver la clasificación de dígitos manuscritos MNIST.
 
 * [Instrucciones](lab/README.md)
-* [Notebook](lab/MyFW_MNIST.ipynb)
+* [Cuaderno](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

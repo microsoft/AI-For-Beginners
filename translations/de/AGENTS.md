@@ -2,24 +2,24 @@
 
 ## Projektübersicht
 
-AI for Beginners ist ein umfassender 12-wöchiger Lehrplan mit 24 Lektionen, der die Grundlagen der Künstlichen Intelligenz abdeckt. Dieses Bildungs-Repository enthält praktische Lektionen mit Jupyter Notebooks, Quizfragen und interaktiven Übungen. Der Lehrplan umfasst:
+AI for Beginners ist ein umfassender Lehrplan mit 12 Wochen und 24 Lektionen, der die Grundlagen der künstlichen Intelligenz behandelt. Dieses Bildungs-Repository umfasst praktische Lektionen mit Jupyter Notebooks, Quizzen und Übungen zum Mitmachen. Der Lehrplan behandelt:
 
 - Symbolische KI mit Wissensrepräsentation und Expertensystemen
 - Neuronale Netze und Deep Learning mit TensorFlow und PyTorch
-- Techniken und Architekturen der Computer Vision
-- Verarbeitung natürlicher Sprache (NLP), einschließlich Transformer und BERT
-- Spezialisierte Themen: Genetische Algorithmen, Verstärkendes Lernen, Multi-Agenten-Systeme
-- KI-Ethik und Prinzipien verantwortungsvoller KI
+- Computer-Vision-Techniken und -Architekturen
+- Verarbeitung natürlicher Sprache (NLP) einschließlich Transformers und BERT
+- Spezialisierte Themen: genetische Algorithmen, Reinforcement Learning, Multi-Agenten-Systeme
+- KI-Ethik und Grundsätze für verantwortungsvolle KI
 
 **Wichtige Technologien:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (für die Quiz-App)
 
-**Architektur:** Bildungsinhalts-Repository mit Jupyter Notebooks, organisiert nach Themenbereichen, ergänzt durch eine Vue.js-basierte Quiz-Anwendung und umfangreiche mehrsprachige Unterstützung.
+**Architektur:** Repository mit Lerninhalten und nach Themenbereichen geordneten Jupyter Notebooks, ergänzt durch eine auf Vue.js basierende Quiz-Anwendung und umfassende Unterstützung für mehrere Sprachen.
 
-## Setup-Befehle
+## Einrichtungsbefehle
 
 ### Primäre Entwicklungsumgebung (Python/Jupyter)
 
-Der Lehrplan ist für die Ausführung mit Python und Jupyter Notebooks konzipiert. Die empfohlene Methode ist die Verwendung von Miniconda:
+Der Lehrplan ist für die Ausführung mit Python und Jupyter Notebooks konzipiert. Empfohlen wird die Verwendung von miniconda:
 
 ```bash
 # Clone the repository
@@ -36,7 +36,7 @@ jupyter notebook
 jupyter lab
 ```
 
-### Alternative: Verwendung von devcontainer
+### Alternative: devcontainer verwenden
 
 ```bash
 # Open in VS Code and select "Reopen in Container" when prompted
@@ -45,7 +45,7 @@ jupyter lab
 
 ### Einrichtung der Quiz-Anwendung
 
-Die Quiz-App ist eine separate Vue.js-Anwendung, die sich unter `etc/quiz-app/` befindet:
+Die Quiz-App ist eine separate Vue.js-Anwendung und befindet sich in `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -55,34 +55,34 @@ npm run build  # Production build
 npm run lint   # Lint and fix files
 ```
 
-## Entwicklungsworkflow
+## Entwicklungsablauf
 
 ### Arbeiten mit Jupyter Notebooks
 
 1. **Lokale Entwicklung:**
    - Conda-Umgebung aktivieren: `conda activate ai4beg`
    - Jupyter starten: `jupyter notebook` oder `jupyter lab`
-   - Zu den Lektionen-Ordnern navigieren und `.ipynb`-Dateien öffnen
+   - Zu den Lektionen-Ordnern navigieren und die `.ipynb` Dateien
    - Zellen interaktiv ausführen, um den Lektionen zu folgen
 
-2. **VS Code mit Python-Erweiterung:**
+2. **VS Code mit der Python-Erweiterung:**
    - Repository in VS Code öffnen
    - Python-Erweiterung installieren
-   - VS Code erkennt und verwendet automatisch die Conda-Umgebung
-   - `.ipynb`-Dateien direkt in VS Code öffnen
+   - VS Code erkennt die Conda-Umgebung automatisch und verwendet sie
+   - Dateien direkt in VS Code `.ipynb` öffnen
 
 3. **Cloud-Entwicklung:**
-   - **GitHub Codespaces:** Klicken Sie auf "Code" → "Codespaces" → "Codespace auf main erstellen"
-   - **Binder:** Verwenden Sie das Binder-Badge in der README, um im Browser zu starten
-   - Hinweis: Binder hat begrenzte Ressourcen und einige Einschränkungen beim Webzugriff
+   - **GitHub Codespaces:** Auf "Code" → "Codespaces" → "Create codespace on main" klicken
+   - **Binder:** Das Binder-Badge in der README verwenden, um die Umgebung im Browser zu starten
+   - Hinweis: Binder bietet nur begrenzte Ressourcen und unterliegt einigen Einschränkungen beim Webzugriff
 
 ### GPU-Unterstützung für fortgeschrittene Lektionen
 
-Spätere Lektionen profitieren erheblich von GPU-Beschleunigung:
+Spätere Lektionen profitieren erheblich von der GPU-Beschleunigung:
 
-- **Azure Data Science VM:** Verwenden Sie NC-Serie VMs mit GPU-Unterstützung
-- **Azure Machine Learning:** Nutzen Sie Notebook-Funktionen mit GPU-Computing
-- **Google Colab:** Laden Sie Notebooks einzeln hoch (kostenlose GPU-Unterstützung verfügbar)
+- **Azure Data Science VM:** NC-VMs mit GPU-Unterstützung verwenden
+- **Azure Machine Learning:** Notebook-Funktionen mit GPU-Rechenleistung verwenden
+- **Google Colab:** Notebooks einzeln hochladen (bietet kostenlose GPU-Unterstützung)
 
 ### Entwicklung der Quiz-App
 
@@ -93,16 +93,16 @@ npm run serve  # Hot-reload development server at http://localhost:8080
 
 ## Testanweisungen
 
-Dieses Repository ist auf Lerninhalte ausgerichtet und nicht auf Softwaretests. Es gibt keine traditionelle Test-Suite.
+Dieses Repository ist auf Lerninhalte statt auf Softwaretests ausgerichtet. Es gibt keine herkömmliche Testsuite.
 
 ### Validierungsansätze:
 
-1. **Jupyter Notebooks:** Zellen nacheinander ausführen, um sicherzustellen, dass die Codebeispiele funktionieren
-2. **Quiz-App-Tests:** Manuelles Testen über den Entwicklungsserver
-3. **Validierung der Übersetzungen:** Überprüfen Sie die übersetzten Inhalte im Ordner `translations/`
-4. **Linting der Quiz-App:** `npm run lint` in `etc/quiz-app/` ausführen
+1. **Jupyter Notebooks:** Zellen nacheinander ausführen, um zu überprüfen, ob die Codebeispiele funktionieren
+2. **Testen der Quiz-App:** Manuelle Tests über den Entwicklungsserver
+3. **Validierung der Übersetzungen:** Übersetzte Inhalte im `translations/` Ordner überprüfen
+4. **Linting der Quiz-App:** `npm run lint` in `etc/quiz-app/`
 
-### Ausführung von Codebeispielen:
+### Codebeispiele ausführen:
 
 ```bash
 # Activate environment first
@@ -115,21 +115,21 @@ python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
 jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 ```
 
-## Code-Stil
+## Codestil
 
-### Python-Code-Stil
+### Python-Codestil
 
-- Standard-Python-Konventionen für Bildungs-Code
-- Klarer, lesbarer Code, der Lernen über Optimierung priorisiert
+- Übliche Python-Konventionen für Lerncode
+- Klarer, gut lesbarer Code, bei dem das Lernen Vorrang vor der Optimierung hat
 - Kommentare, die wichtige Konzepte erklären
-- Jupyter Notebook-freundlich: Zellen sollten möglichst eigenständig sein
-- Keine strengen Linting-Anforderungen für Lehrinhalte
+- Jupyter-Notebook-freundlich: Zellen sollten nach Möglichkeit eigenständig ausführbar sein
+- Keine strengen Linting-Anforderungen für Lerninhalte
 
 ### JavaScript/Vue.js (Quiz-App)
 
-- ESLint-Konfiguration in `etc/quiz-app/package.json`
-- `npm run lint` ausführen, um Probleme zu überprüfen und automatisch zu beheben
-- Vue 2.x-Konventionen
+- ESLint-Konfiguration in `etc/quiz-app/eslint.config.js`
+- Ausführen `npm run lint` um Probleme zu überprüfen, oder `npm run lint -- --fix` um Korrekturen anzuwenden
+- Konventionen der Vue-3-Options-API mit Vite und Node.js 24 LTS
 - Komponentenbasierte Architektur
 
 ### Dateiorganisation
@@ -153,11 +153,11 @@ etc/
 translations/                  # Multi-language translations
 ```
 
-## Build und Deployment
+## Erstellen und Bereitstellen
 
 ### Jupyter-Inhalte
 
-Kein Build-Prozess erforderlich - Jupyter Notebooks werden direkt ausgeführt.
+Es ist kein Build-Prozess erforderlich – Jupyter Notebooks werden direkt ausgeführt.
 
 ### Quiz-Anwendung
 
@@ -175,40 +175,40 @@ npm run build  # Outputs to etc/quiz-app/dist/
 # See etc/quiz-app/README.md for detailed deployment instructions
 ```
 
-### Dokumentationsseite
+### Dokumentationswebsite
 
 Das Repository verwendet Docsify für die Dokumentation:
 - `index.html` dient als Einstiegspunkt
-- Kein Build erforderlich - direkt über GitHub Pages bereitgestellt
+- Kein Build erforderlich – die Inhalte werden direkt über GitHub Pages bereitgestellt
 - Zugriff unter: https://microsoft.github.io/AI-For-Beginners/
 
 ## Richtlinien für Beiträge
 
-### Pull-Request-Prozess
+### Ablauf für Pull Requests
 
-1. **Titel-Format:** Klare, beschreibende Titel, die die Änderung erklären
-2. **CLA-Anforderung:** Microsoft CLA muss unterzeichnet sein (automatische Überprüfung)
-3. **Inhaltsrichtlinien:**
-   - Bildungsfokus und anfängerfreundlichen Ansatz beibehalten
-   - Alle Codebeispiele in Notebooks testen
-   - Sicherstellen, dass Notebooks durchgehend ausführbar sind
+1. **Titelformat:** Klare, aussagekräftige Titel, die die Änderung beschreiben
+2. **CLA-Anforderung:** Die Microsoft-CLA muss unterzeichnet werden (automatisierte Prüfung)
+3. **Richtlinien für Inhalte:**
+   - Den Bildungsfokus und die anfängerfreundliche Ausrichtung beibehalten
+   - Alle Codebeispiele in den Notebooks testen
+   - Sicherstellen, dass die Notebooks vollständig und ohne Unterbrechungen ausgeführt werden können
    - Übersetzungen aktualisieren, wenn englische Inhalte geändert werden
-4. **Änderungen an der Quiz-App:** `npm run lint` vor dem Commit ausführen
+4. **Änderungen an der Quiz-App:** Ausführen `npm run lint` vor dem Committen
 
-### Übersetzungsbeiträge
+### Beiträge zu Übersetzungen
 
-- Übersetzungen werden automatisiert über GitHub Actions mit co-op-translator durchgeführt
-- Manuelle Übersetzungen werden in `translations/<language-code>/` abgelegt
+- Übersetzungen werden mithilfe von co-op-translator über GitHub Actions automatisiert
+- Manuelle Übersetzungen gehören in `translations/<language-code>/`
 - Quiz-Übersetzungen in `etc/quiz-app/src/assets/translations/`
-- Unterstützte Sprachen: Über 40 Sprachen (siehe README für vollständige Liste)
+- Unterstützte Sprachen: über 40 Sprachen (Die vollständige Liste findest du in der README)
 
-### Aktive Beitragsbereiche
+### Aktuelle Bereiche für Beiträge
 
-Siehe `etc/CONTRIBUTING.md` für aktuelle Bedürfnisse:
+Siehe `etc/CONTRIBUTING.md` für den aktuellen Bedarf:
 - Abschnitte zu Deep Reinforcement Learning
 - Verbesserungen bei der Objekterkennung
-- Beispiele für Named Entity Recognition
-- Trainingsbeispiele für benutzerdefinierte Einbettungen
+- Beispiele zur Erkennung benannter Entitäten
+- Beispiele für das Training eigener Embeddings
 
 ## Umgebungskonfiguration
 
@@ -230,10 +230,10 @@ jupyter
 
 ### Umgebungsvariablen
 
-Keine speziellen Umgebungsvariablen für die grundlegende Nutzung erforderlich.
+Für die grundlegende Nutzung sind keine besonderen Umgebungsvariablen erforderlich.
 
-Für Azure-Bereitstellungen (Quiz-App):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (automatisch von Azure gesetzt)
+Für Azure-Bereitstellungen (der Quiz-App):
+- `AZURE_STATIC_WEB_APPS_API_TOKEN` (wird automatisch von Azure festgelegt)
 
 ## Debugging und Fehlerbehebung
 
@@ -241,7 +241,7 @@ Für Azure-Bereitstellungen (Quiz-App):
 
 **Problem:** Erstellung der Conda-Umgebung schlägt fehl
 - **Lösung:** Conda zuerst aktualisieren: `conda update conda -y`
-- Ausreichend Speicherplatz sicherstellen (50GB empfohlen)
+- Ausreichend Speicherplatz sicherstellen (50 GB empfohlen)
 
 **Problem:** Jupyter-Kernel nicht gefunden
 - **Lösung:** 
@@ -265,53 +265,55 @@ Für Azure-Bereitstellungen (Quiz-App):
   npm run serve
   ```
 
-**Problem:** Binder läuft ab oder blockiert Downloads
-- **Lösung:** Verwenden Sie GitHub Codespaces oder lokale Einrichtung für besseren Ressourcen-Zugriff
+**Problem:** Bei Binder kommt es zu Zeitüberschreitungen oder Downloads werden blockiert
+- **Lösung:** Für besseren Zugriff auf Ressourcen GitHub Codespaces oder eine lokale Einrichtung verwenden
 
 ### Speicherprobleme
 
-Einige Lektionen erfordern erheblichen RAM (8GB+ empfohlen):
-- Verwenden Sie Cloud-VMs für ressourcenintensive Lektionen
-- Schließen Sie andere Anwendungen, wenn Modelle trainiert werden
-- Reduzieren Sie die Batch-Größen in Notebooks, wenn der Speicher knapp wird
+Einige Lektionen erfordern viel Arbeitsspeicher (Mindestens 8 GB empfohlen):
+- Für ressourcenintensive Lektionen Cloud-VMs verwenden
+- Beim Trainieren von Modellen andere Anwendungen schließen
+- Bei knappem Arbeitsspeicher die Batch-Größen in den Notebooks reduzieren
 
 ## Zusätzliche Hinweise
 
-### Für Kursleiter
+### Für Kursleitende
 
-- Siehe `lessons/0-course-setup/for-teachers.md` für Lehranweisungen
-- Lektionen sind eigenständig und können in Reihenfolge oder einzeln unterrichtet werden
-- Geschätzte Dauer: 12 Wochen mit 2 Lektionen pro Woche
+- Siehe `lessons/0-course-setup/for-teachers.md` für Hinweise zum Unterrichten
+- Die Lektionen sind eigenständig und können der Reihe nach oder einzeln unterrichtet werden
+- Geschätzter Zeitaufwand: 12 Wochen bei 2 Lektionen pro Woche
 
 ### Cloud-Ressourcen
 
-- **Azure for Students:** Kostenlose Credits für Studierende verfügbar
-- **Microsoft Learn:** Ergänzende Lernpfade, die im gesamten Lehrplan verlinkt sind
+- **Azure for Students:** Kostenlose Guthaben für Studierende verfügbar
+- **Microsoft Learn:** Ergänzende Lernpfade sind im gesamten Lehrplan verlinkt
 - **Binder:** Kostenlos, aber mit begrenzten Ressourcen und einigen Netzwerkeinschränkungen
 
 ### Optionen zur Codeausführung
 
-1. **Lokal (empfohlen):** Volle Kontrolle, beste Leistung, GPU-Unterstützung
-2. **GitHub Codespaces:** Cloud-basiertes VS Code, gut für schnellen Zugriff
-3. **Binder:** Browserbasiertes Jupyter, kostenlos, aber begrenzt
+1. **Lokal (Empfohlen):** Volle Kontrolle, beste Leistung, GPU-Unterstützung
+2. **GitHub Codespaces:** Cloudbasiertes VS Code, gut für den schnellen Zugriff
+3. **Binder:** Jupyter im Browser, kostenlos, aber mit Einschränkungen
 4. **Azure ML Notebooks:** Unternehmensoption mit GPU-Unterstützung
-5. **Google Colab:** Notebooks einzeln hochladen, kostenloser GPU-Tarif verfügbar
+5. **Google Colab:** Notebooks einzeln hochladen; kostenlose GPU-Stufe verfügbar
 
 ### Arbeiten mit Notebooks
 
-- Notebooks sind so konzipiert, dass sie Zelle für Zelle ausgeführt werden können, um zu lernen
-- Viele Notebooks laden Datensätze beim ersten Ausführen herunter (kann Zeit in Anspruch nehmen)
-- Einige Modelle erfordern GPU für angemessene Trainingszeiten
-- Vorgefertigte Modelle werden verwendet, wo möglich, um den Rechenaufwand zu reduzieren
+- Notebooks sind so konzipiert, dass sie zum Lernen Zelle für Zelle ausgeführt werden
+- Viele Notebooks laden Datensätze beim ersten Ausführen herunter (das kann einige Zeit dauern)
+- Für einige Modelle ist eine GPU erforderlich, damit die Trainingszeiten angemessen bleiben
+- Wo möglich werden vortrainierte Modelle verwendet, um den Rechenaufwand zu verringern
 
-### Leistungsüberlegungen
+### Überlegungen zur Leistung
 
-- Spätere Lektionen zur Computer Vision (CNNs, GANs) profitieren von GPU
-- NLP-Transformer-Lektionen können erheblichen RAM erfordern
-- Training von Grund auf ist lehrreich, aber zeitaufwendig
-- Beispiele für Transfer-Learning minimieren die Trainingszeit
+- Spätere Lektionen zur Computer Vision (CNNs, GANs) profitieren von einer GPU
+- Lektionen zu NLP-Transformern können viel Arbeitsspeicher erfordern
+- Das Training von Grund auf ist lehrreich, aber zeitaufwendig
+- Beispiele zum Transfer Learning verkürzen die Trainingszeit
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,21 +1,31 @@
 # Contribuir
 
-Este proyecto da la bienvenida a contribuciones y sugerencias. La mayoría de las contribuciones requieren que aceptes un Acuerdo de Licencia de Contribuidor (CLA) declarando que tienes el derecho de, y efectivamente otorgas, los derechos para usar tu contribución. Para más detalles, visita https://cla.microsoft.com.
+Este proyecto agradece las contribuciones y sugerencias. La mayoría de las contribuciones requieren que
+aceptes un Acuerdo de licencia de colaborador (CLA) en el que declares que tienes derecho a
+y que, de hecho, nos otorgas los derechos para usar tu contribución. Para obtener más información, visita
+https://cla.microsoft.com.
 
-Cuando envíes una solicitud de extracción (pull request), un CLA-bot determinará automáticamente si necesitas proporcionar un CLA y decorará la PR adecuadamente (por ejemplo, etiqueta, comentario). Simplemente sigue las instrucciones proporcionadas por el bot. Solo necesitarás hacer esto una vez en todos los repositorios que utilicen nuestro CLA.
+Cuando envíes una solicitud de incorporación de cambios, un bot de CLA determinará automáticamente si necesitas
+proporcionar un CLA y etiquetará el PR como corresponda (p. ej., etiqueta, comentario). Simplemente sigue las
+instrucciones proporcionadas por el bot. Solo tendrás que hacerlo una vez en todos los repositorios que usan nuestro CLA.
 
-Este proyecto ha adoptado el [Código de Conducta de Código Abierto de Microsoft](https://opensource.microsoft.com/codeofconduct/).  
-Para más información, consulta las [Preguntas Frecuentes sobre el Código de Conducta](https://opensource.microsoft.com/codeofconduct/faq/) o contacta a [opencode@microsoft.com](mailto:opencode@microsoft.com) para cualquier pregunta o comentario adicional.
+Este proyecto ha adoptado el [Código de conducta de código abierto de Microsoft](https://opensource.microsoft.com/codeofconduct/).
+Para obtener más información, consulta las [preguntas frecuentes sobre el Código de conducta](https://opensource.microsoft.com/codeofconduct/faq/)
+o ponte en contacto con [opencode@microsoft.com](mailto:opencode@microsoft.com) si tienes preguntas o comentarios adicionales.
 
-# Buscando Contribuciones
+# Buscamos contribuciones
 
-Actualmente estamos buscando activamente contribuciones en los siguientes temas:
+Actualmente buscamos activamente contribuciones sobre los siguientes temas:
 
-- [ ] Escribir una sección sobre Aprendizaje por Refuerzo Profundo  
-- [ ] Mejorar la sección + notebook sobre Detección de Objetos  
-- [ ] PyTorch Lightning (para [esta sección](https://github.com/microsoft/AI-For-Beginners/blob/main/3-NeuralNetworks/05-Frameworks/README.md))  
-- [ ] Escribir una sección + ejemplos sobre Reconocimiento de Entidades Nombradas  
-- [ ] Crear ejemplos para entrenar nuestros propios embeddings para [esta sección](https://github.com/microsoft/AI-For-Beginners/tree/main/5-NLP/15-LanguageModeling)  
+- [ ] Redactar una sección sobre aprendizaje por refuerzo profundo
+- [ ] Mejorar la sección y el cuaderno sobre detección de objetos
+- [ ] PyTorch Lightning (para [esta sección](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/README.md))
+- [ ] Redactar una sección y ejemplos sobre reconocimiento de entidades con nombre
+- [ ] Crear ejemplos para entrenar nuestras propias incrustaciones para [esta sección](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/5-NLP/15-LanguageModeling)
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
