@@ -9,11 +9,17 @@ To run the code locally on your computer, a Python installation is needed. One r
 After you install miniconda, clone the repository and create a virtual environment to be used for this course:
 
 ```bash
-git clone http://github.com/microsoft/ai-for-beginners
+git clone https://github.com/microsoft/ai-for-beginners
 cd ai-for-beginners
 conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
+
+The course includes examples written for different framework versions. Check the
+lesson's compatibility notes before installing extra packages; the newest Python
+or framework release is not necessarily compatible with an older notebook. Keep
+incompatible lesson dependencies in separate environments rather than upgrading
+every package in your course environment.
 
 > **Windows note**: If environment creation fails while installing `gdk-pixbuf` with a `UnicodeDecodeError` that mentions the `gbk` codec, enable Python's UTF-8 mode in your terminal and retry. Use the syntax for the terminal you are using:
 >
@@ -47,15 +53,19 @@ conda activate ai4beg
 
 ### Using Visual Studio Code with Python Extension
 
-This curriculum is best used when opening it in [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) with [Python Extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste).
+Open the curriculum in [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) with the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) and [Jupyter extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-> **Note**: Once you clone and open the directory in VS Code, it will automatically suggest you to install Python extensions. You would also have to install miniconda as described above.
+Open a notebook and use **Select Kernel** in its upper-right corner to choose
+your `ai4beg` environment. A kernel is the Python process that runs notebook
+cells; selecting the correct one makes your installed packages available.
+See the [VS Code notebook guide](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) if the environment does not appear.
 
 > **Note**: If VS Code suggests to you to re-open the repository in a container, you should decline this to use the local Python installation. 
 
 ### Using Jupyter in the Browser
 
-You can also use a Jupyter environment from the browser on your own computer. Both classical Jupyter and JupyterHub provide a convenient development environment with auto-completion, code highlighting, etc.
+You can also use Jupyter Notebook or JupyterLab in a browser on your own computer.
+Both provide an interactive environment for editing and running notebook cells.
 
 To start Jupyter locally, go to the directory of the course, and execute:
 
@@ -64,9 +74,15 @@ jupyter notebook
 ```
 or
 ```bash
-jupyterhub
+jupyter lab
 ```
 You then can navigate to any of the `.ipynb` files, open them and start working.
+
+Run cells from top to bottom in a fresh kernel when checking an example. Old
+outputs do not show whether the current code works. Review code before running
+it, and do not load notebooks or model checkpoints from untrusted sources.
+Contributors can use the [notebook execution guide](../../etc/notebook-tests/README.md)
+to capture source hashes, environment versions and executed notebook copies.
 
 ### Running in container
 
@@ -79,11 +95,18 @@ If you do not want to install Python locally, and have access to some cloud reso
 * Using **[GitHub Codespaces](https://github.com/features/codespaces)**, which is a virtual environment created for you on GitHub, accessible through a VS Code browser interface. If you have access to Codespaces, you can just click the **Code** button in the repo, start a codespace, and get running in no time.
 * Using **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) offers free computing resources provided in the cloud for people like you to test out some code on GitHub. There is a button at the front page to open the repository in Binder - this should quickly take you to the binder site, which will build an underlying container and start a Jupyter web interface for you seamlessly.
 
-> **Note**: To prevent misuse, Binder has access to some web resources blocked. This may prevent some of the code from working, which fetches models and/or datasets from the public Internet. You may need to find some workarounds. Also, compute resources provided by Binder are pretty basic, so training will be slow, especially in later, more complex lessons.
+> **Note**: Binder blocks access to some web resources, so notebooks that download models or datasets may not work there. Use a compatible local environment or an approved cloud environment instead of bypassing network restrictions. Binder also has limited compute resources, so training may be slow in later lessons.
 
 ## Running in the Cloud with GPU
 
 Some of the later lessons in this curriculum would greatly benefit from GPU support. Model training, for instance, can be painfully slow otherwise. There are a few options you can follow, especially if you have access to the cloud either through [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), or through your institution:
+
+GPU availability depends on your hardware, service quotas and subscription.
+Check pricing and stop cloud compute when you finish. For TensorFlow 2.11 and
+later, native Windows does not support CUDA GPU execution; use a supported WSL2
+or Linux setup, or run on CPU. Follow the [TensorFlow installation guide](https://www.tensorflow.org/install/pip)
+or [PyTorch installation selector](https://pytorch.org/get-started/locally/) for
+your framework and platform rather than mixing CUDA package versions.
 
 * Create [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) and connect to it through Jupyter. You can then clone the repo right onto the machine, and start learning. NC-series VMs have GPU support.
 

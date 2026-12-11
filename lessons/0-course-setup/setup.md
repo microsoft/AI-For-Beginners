@@ -1,11 +1,11 @@
-# Getting Started with this Curricula
+# Getting Started with this Curriculum
 
 ## Are you a student?
 
 Get started with the following resources:
 
-* [Student Hub page](https://docs.microsoft.com/learn/student-hub?WT.mc_id=academic-77998-cacaste) On this page, you will find beginner resources, Student packs, and even ways to get a free cert voucher. This is one page you want to bookmark and check from time to time as we switch out content at least monthly.
-* [Microsoft Student Learn ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Join a global community of student ambassadors, this could be your way into Microsoft.
+* [Student Hub page](https://learn.microsoft.com/training/student-hub/?WT.mc_id=academic-77998-cacaste) Explore learning resources and student opportunities. Offers and eligibility can change, so check the details on the site.
+* [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Learn about a community for students who share technical knowledge and help others learn.
 
 **Students**, there are a couple of ways to use the curriculum. First of all, you can just read the text and look through the code directly on GitHub. If you want to run the code in any of the notebooks - [read our instructions](./how-to-run.md), and find more advice on how to do it [in this blog post](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
