@@ -94,8 +94,8 @@ Continue your learning in the following notebooks:
 Reinforcement Learning nowadays is a fast growing field of research. Some of the interesting examples of reinforcement learning are:
 
 * Teaching a computer to play **Atari Games**. An agent can use screen images as observations, with a CNN to extract features; the environment supplies the reward. Atari environments require additional packages; see the [Gymnasium Atari documentation](https://gymnasium.farama.org/environments/atari/).
-* Teaching a computer to play board games, such as Chess and Go. Recently state-of-the-art programs like **Alpha Zero** were trained from scratch by two agents playing against each other, and improving at each step.
-* In industry, RL is used to create control systems from simulation. A service called [Bonsai](https://azure.microsoft.com/services/project-bonsai/?WT.mc_id=academic-77998-cacaste) is specifically designed for that.
+* Teaching a computer to play board games, such as Chess and Go. In 2017, **AlphaZero** learned chess, shogi and Go from scratch by playing against itself, improving at each step.
+* In industry, RL is used to create control systems from simulation. Microsoft's Project Bonsai was built for that, but it is no longer available (its product page has been removed).
 
 ## Conclusion
 
