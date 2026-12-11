@@ -19,7 +19,7 @@ $$
 \mathrm{Perplexity}(W) = \sqrt[N]{1\over P(W_1,...,W_N)}
 $$ 
 
-**You can experiment with text generation using [GPT-powered text editor from Hugging Face](https://transformer.huggingface.co/doc/gpt2-large)**. In this editor, you start writing your text, and pressing **[TAB]** will offer you several completion options. If they are too short, or you are not satisfied with them - press [TAB] again, and you will have more options, including longer pieces of text.
+**You can experiment with text generation using [Write With Transformer, a Hugging Face demo that runs the older GPT-2 models](https://transformer.huggingface.co/doc/gpt2-large)**. It is an older demo, so it may be slow or unavailable at times. In this editor, you start writing your text, and pressing **[TAB]** will offer you several completion options. If they are too short, or you are not satisfied with them - press [TAB] again, and you will have more options, including longer pieces of text.
 
 ## GPT is a Family
 
