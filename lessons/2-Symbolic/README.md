@@ -175,6 +175,8 @@ http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/cre
 
 > ✅ The `example.com` creation-date identifier is illustrative, not a standardized term. The creator identifier is a term from the Dublin Core vocabulary.
 
+RDF triples resemble the object-attribute-value triplets earlier in this lesson, with different names. The RDF subject plays the role of the earlier object, the predicate plays the attribute, and the RDF object plays the value.
+
 In a more complex case, if we want to define a list of creators, we can use some data structures defined in RDF.
 
 <img src="images/triplet-complex.png" width="40%" alt="RDF graph illustrating a list of creators"/>
