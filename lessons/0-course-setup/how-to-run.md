@@ -115,3 +115,7 @@ your framework and platform rather than mixing CUDA package versions.
 * Create [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) and then use the Notebook feature there. [This video](https://azure-for-academics.github.io/quickstart/azureml-papers/) shows how to clone a repository into Azure ML notebook and start using it.
 
 You can also use Google Colab, which comes with some free GPU support, and upload Jupyter Notebooks there to execute them one-by-one.
+
+## Optional: language-model extras
+
+Where Jupyter runs and where a language model runs are separate choices. You can follow the core course on your own computer without an Azure account, subscription or model API key. If you want to try a language model next to the lessons, two optional extras are available: [Foundry Local](../X-Extras/X2-FoundryLocal/README.md) runs a model on your computer, and [Microsoft Foundry](../X-Extras/X3-Foundry/README.md) uses a model deployment in your own Azure subscription, which may cost money.
