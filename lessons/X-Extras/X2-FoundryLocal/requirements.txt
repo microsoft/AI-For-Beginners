@@ -1,0 +1,1 @@
+foundry-local-sdk==2.4.1; python_version < "3.15"
