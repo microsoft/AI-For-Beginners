@@ -30,7 +30,9 @@ jobs:
         with:
           node-version: "24"
       - name: Generate lockfile
-        run: npm install --package-lock-only --ignore-scripts
+        run: |
+          npm install --package-lock-only --ignore-scripts
+          npm audit fix --package-lock-only --ignore-scripts
       - name: Install dependencies
         run: npm ci
       - name: Audit runtime and development dependencies
