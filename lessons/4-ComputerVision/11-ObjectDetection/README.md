@@ -150,7 +150,7 @@ YOLO is a realtime one-pass algorithm. The main idea is the following:
 
 * RetinaNet: [official paper](https://arxiv.org/abs/1708.02002)
    - [PyTorch Implementation in Torchvision](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
-   - [Keras Implementation](https://github.com/fizyr/keras-retinanet)
+   - [Keras Implementation](https://github.com/fizyr/keras-retinanet) (historical, not updated since March 2023)
    - [Object Detection with RetinaNet](https://keras.io/examples/vision/retinanet/) in Keras Samples
 * SSD (Single Shot Detector): [official paper](https://arxiv.org/abs/1512.02325)
 
@@ -175,12 +175,12 @@ In this lesson you took a whirlwind tour of all the various ways that object det
 
 ## 🚀 Challenge
 
-Read through these articles and notebooks about YOLO and try them for yourself
+Read through these articles and notebooks about YOLO. They are historical: they cover the original YOLO and YOLOv2 and use Keras 2 and TensorFlow 1 era code that has not been updated since 2023, so read them to understand the ideas rather than to run them. To try a detector yourself, use the pretrained torchvision models in [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) or the maintained [Ultralytics YOLO](https://docs.ultralytics.com/models/) models.
 
-* [Good blog post](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) describing YOLO
+* [Good blog post](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) describing YOLO (2018)
  * [Official site](https://pjreddie.com/darknet/yolo/)
- * Yolo: [Keras implementation](https://github.com/experiencor/keras-yolo2), [step-by-step notebook](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
- * Yolo v2: [Keras implementation](https://github.com/experiencor/keras-yolo2), [step-by-step notebook](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo: [Keras implementation](https://github.com/experiencor/keras-yolo2) (historical, last updated March 2023), [step-by-step notebook](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo v2: [Keras implementation](https://github.com/experiencor/keras-yolo2) (historical), [step-by-step notebook](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/22)
 
