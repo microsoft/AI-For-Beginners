@@ -1,12 +1,12 @@
 # コードの実行方法
 
-このカリキュラムには、多くの実行可能な例やラボが含まれており、それらを実行したくなるでしょう。これを行うには、このカリキュラムの一部として提供されるJupyterノートブック内でPythonコードを実行する能力が必要です。コードを実行するためのいくつかの選択肢があります：
+このカリキュラムには、実行可能なサンプルや演習が数多く含まれています。これらを実行するには、カリキュラムの一部として提供されているJupyter NotebookでPythonコードを実行できる必要があります。コードを実行する方法はいくつかあります。
 
-## コンピューター上でローカルに実行する
+## 自分のコンピューターでローカルに実行する
 
-コンピューター上でコードをローカルに実行するには、Pythonのインストールが必要です。おすすめの一つは **[miniconda](https://conda.io/en/latest/miniconda.html)** のインストールです。これは比較的軽量なインストールで、さまざまなPythonの<strong>仮想環境</strong>用に `conda` パッケージマネージャーをサポートします。
+自分のコンピューターでコードをローカルに実行するには、Pythonをインストールする必要があります。おすすめの方法の1つは **[miniconda](https://conda.io/en/latest/miniconda.html)** をインストールすることです。比較的軽量なインストール方法で、さまざまなPython用の `conda` パッケージマネージャーと <strong>仮想環境</strong>.
 
-minicondaをインストールした後、リポジトリをクローンし、このコースで使用する仮想環境を作成します：
+minicondaをインストールしたら、リポジトリをクローンし、このコースで使用する仮想環境を作成します。
 
 ```bash
 git clone http://github.com/microsoft/ai-for-beginners
@@ -15,19 +15,49 @@ conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-### Python拡張機能付きVisual Studio Codeの使用
+> **Windowsに関する注意**: インストール中に環境の作成に失敗し、 `gdk-pixbuf` とともに `UnicodeDecodeError` codecに関するメッセージが表示された場合は、 `gbk` ターミナルでPythonのUTF-8モードを有効にして、もう一度試してください。使用しているターミナルに合った構文を使ってください。
+>
+> **PowerShell:**
+>
+> ```powershell
+> $env:PYTHONUTF8 = "1"
+> conda env create --name ai4beg --file .devcontainer/environment.yml
+> ```
+>
+> **コマンド プロンプト (`cmd.exe`) またはAnaconda Prompt:**
+>
+> ```cmd
+> set PYTHONUTF8=1
+> conda env create --name ai4beg --file .devcontainer/environment.yml
+> ```
+>
+> **Git Bashを含むBash:**
+>
+> ```bash
+> export PYTHONUTF8=1
+> conda env create --name ai4beg --file .devcontainer/environment.yml
+> ```
+>
+> 失敗した試行の後に `ai4beg` 環境が残っている場合は、再試行する前にその環境を無効化して削除してください。環境が有効な場合は、まず `conda deactivate` を実行してください。
+>
+> ```text
+> conda deactivate
+> conda env remove --name ai4beg
+> ```
 
-このカリキュラムは、[Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) と [Python Extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) を使って開くと最も効果的に利用できます。
+### Python拡張機能を使ってVisual Studio Codeを利用する
 
-> <strong>注意</strong>: リポジトリをクローンしVS Codeでディレクトリを開くと、自動的にPython拡張機能のインストールを提案されます。また、上記のようにminicondaのインストールも必要です。
+このカリキュラムは、 [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) と [Python拡張機能](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste).
 
-> <strong>注意</strong>: VS Codeがリポジトリをコンテナ内で再オープンすることを提案した場合は、ローカルのPythonインストールを使うためにこれを拒否してください。
+> <strong>注意</strong>: リポジトリをクローンしてVS Codeでディレクトリを開くと、Python拡張機能のインストールが自動的に提案されます。また、上記の説明に従ってminicondaもインストールする必要があります。
 
-### ブラウザでJupyterを使う
+> <strong>注意</strong>: VS Codeからリポジトリをコンテナーで再度開くよう提案された場合は、ローカルのPythonインストールを使用するため、これを断ってください。 
 
-自分のコンピューター上のブラウザからJupyter環境を使うこともできます。古典的なJupyterもJupyterHubも、オートコンプリートやコードハイライトなど便利な開発環境を提供します。
+### ブラウザーでJupyterを使う
 
-ローカルでJupyterを開始するには、コースのディレクトリに移動し、以下を実行します：
+自分のコンピューターで、ブラウザーからJupyter環境を使うこともできます。従来型のJupyterとJupyterHubはどちらも、自動補完やコードのハイライト表示などを備えた便利な開発環境を提供します。
+
+Jupyterをローカルで起動するには、コースのディレクトリに移動して、次を実行します。
 
 ```bash
 jupyter notebook
@@ -36,32 +66,32 @@ jupyter notebook
 ```bash
 jupyterhub
 ```
-その後、任意の `.ipynb` ファイルに移動し、開いて作業を始めることができます。
+任意の `.ipynb` ファイルに移動して開き、作業を始められます。
 
-### コンテナ内での実行
+### コンテナーで実行する
 
-Pythonのインストールの代替として、コンテナ内でコードを実行する方法があります。当リポジトリはこのリポジトリ用のコンテナのビルド方法を指示する特別な `.devcontainer` フォルダーを提供しているため、VS Codeはコードをコンテナ内で再オープンする機能を提供しています。これにはDockerのインストールが必要で、より複雑になるため、より経験豊富なユーザーに推奨します。
+Pythonをインストールする代わりに、コンテナーでコードを実行する方法もあります。このリポジトリには、このリポジトリ用のコンテナーのビルド方法を示す専用の `.devcontainer` フォルダーが含まれているため、VS Codeではコードをコンテナーで再度開くことができます。そのためにはDockerのインストールが必要で、さらに設定も複雑になるため、より経験豊富なユーザーにおすすめします。
 
-## クラウドでの実行
+## クラウドで実行する
 
-ローカルにPythonをインストールしたくなく、クラウドリソースにアクセスできる場合は、クラウド上でコードを実行するのも良い選択肢です。いくつかの方法があります：
+Pythonをローカルにインストールしたくない場合や、クラウドリソースを利用できる場合は、クラウドでコードを実行するのもよい方法です。いくつかの方法があります。
 
-* **[GitHub Codespaces](https://github.com/features/codespaces)** を使用する。これはGitHub上に作成され、VS Codeのブラウザインターフェースからアクセス可能な仮想環境です。Codespacesにアクセスできる場合は、リポジトリの<strong>Code</strong>ボタンをクリックしてCodespaceを開始し、すぐに作業を始められます。
-* **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)** を使用する。[Binder](https://mybinder.org) は、GitHub上のコードをテストするために無料のクラウド計算資源を提供します。リポジトリのフロントページにあるボタンでBinder内にリポジトリを開けます。これにより基盤となるコンテナが構築され、Jupyterウェブインターフェースがシームレスに開始されます。
+* を使用する **[GitHub Codespaces](https://github.com/features/codespaces)**, は、GitHub上に作成され、ブラウザー版VS Codeを通じてアクセスできる仮想環境です。Codespacesを利用できる場合は、リポジトリの **Code** ボタンをクリックしてcodespaceを起動すれば、すぐに使い始められます。
+* を使用する **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) は、GitHub上のコードを試すための無料のクラウドコンピューティングリソースを提供しています。トップページにはリポジトリをBinderで開くボタンがあります。これをクリックするとBinderのサイトに移動し、基盤となるコンテナーがビルドされ、Jupyterのウェブインターフェースが自動的に起動します。
 
-> <strong>注意</strong>: 悪用防止のため、Binderは一部のウェブリソースへのアクセスを制限しています。これにより、モデルやデータセットをパブリックインターネットから取得するコードの一部が動作しない可能性があります。回避策を見つける必要があるかもしれません。また、Binderの計算資源は非常に基本的なものなので、特に後半のより複雑なレッスンでのトレーニングは遅くなります。
+> <strong>注意</strong>: 不正利用を防ぐため、Binderでは一部のウェブリソースへのアクセスがブロックされています。そのため、モデルや/公開インターネット上のデータセットを取得するコードが動作しない場合があります。回避策を探す必要があるかもしれません。また、Binderが提供するコンピューティングリソースはかなり基本的なものなので、特に後半のより複雑なレッスンでは、学習に時間がかかります。
 
-## GPU付きクラウドでの実行
+## GPUを使ってクラウドで実行する
 
-このカリキュラムの後半のいくつかのレッスンでは、GPUサポートがあると非常に有利です。例えば、モデルのトレーニングはそうでなければ非常に遅くなります。特に、[Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste) や所属機関を通じてクラウドにアクセスできる場合には、以下の選択肢があります：
+このカリキュラムの後半のレッスンでは、GPUを利用できると大きな効果があります。たとえば、GPUがないとモデルのトレーニングに非常に時間がかかることがあります。特に、次のような方法でクラウドにアクセスできる場合は、いくつかの選択肢があります。 [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste)または所属機関を通じて利用できます。
 
-* [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) を作成し、Jupyter経由で接続します。リポジトリをそのままマシンにクローンし、学習を開始できます。NCシリーズのVMはGPUをサポートしています。
+* 作成する [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) を作成して、Jupyterから接続します。その後、リポジトリをマシンに直接クローンして、学習を始められます。NCシリーズのVMはGPUに対応しています。
 
-> <strong>注意</strong>: Azure for Studentsを含む一部のサブスクリプションでは、GPUサポートが標準で提供されていません。技術サポートリクエストで追加のGPUコアを申請する必要がある場合があります。
+> <strong>注意</strong>: Azure for Studentsを含む一部のサブスクリプションでは、初期状態でGPUを利用できません。テクニカルサポートへの問い合わせを通じて、GPUコアの追加を申請する必要がある場合があります。
 
-* [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) を作成し、そこでノートブック機能を使用します。[この動画](https://azure-for-academics.github.io/quickstart/azureml-papers/) は、Azure MLノートブックにリポジトリをクローンし、使用を開始する方法を示しています。
+* 作成する [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) を作成し、そこでNotebook機能を使います。 [この動画](https://azure-for-academics.github.io/quickstart/azureml-papers/) では、Azure MLのNotebookにリポジトリをクローンして使い始める方法を説明しています。
 
-また、Google Colabを使うこともできます。これは無料のGPUサポートが含まれており、Jupyterノートブックを1つずつアップロードして実行できます。
+Google Colabも利用できます。無料でGPUをある程度利用でき、Jupyter Notebookをアップロードして1つずつ実行できます。
 
 ---
 

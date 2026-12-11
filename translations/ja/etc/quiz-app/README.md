@@ -1,97 +1,113 @@
 # クイズ
 
-これらのクイズは、AIカリキュラム（https://aka.ms/ai-beginners）の講義前後に行うクイズです。
+これらは、AIカリキュラムの講義前・講義後に実施するクイズです。詳しくは https://aka.ms/ai-beginners
 
-## 翻訳されたクイズセットを追加する
+## 翻訳済みクイズセットの追加
 
-翻訳されたクイズを追加するには、`assets/translations`フォルダー内に対応するクイズ構造を作成します。オリジナルのクイズは`assets/translations/en`にあります。クイズはレッスンごとにいくつかのグループに分けられています。適切なクイズセクションと番号を一致させるようにしてください。このカリキュラムには合計40個のクイズがあり、番号は0から始まります。
+対応するクイズ構造を作成して、 `assets/translations` フォルダー内に作成します。正規版のクイズは `assets/translations/en`にあります。クイズはレッスンごとに複数のグループに分かれています。番号が適切なクイズセクションと一致するようにしてください。このカリキュラムには合計40問のクイズがあり、番号は0から始まります。
 
-翻訳を編集した後、翻訳フォルダー内の`index.js`ファイルを編集し、`en`の規則に従ってすべてのファイルをインポートします。
+翻訳を編集したら、翻訳フォルダー内のindex.jsファイルを編集し、以下の規則に従ってすべてのファイルをインポートしてください `en`.
 
-次に、`assets/translations`内の`index.js`ファイルを編集して、新しい翻訳ファイルをインポートします。
+を編集し `index.js` 内の `assets/translations` 新しく翻訳したファイルをインポートしてください。
 
-その後、このアプリ内の`App.vue`のドロップダウンを編集して、あなたの言語を追加します。ローカライズされた略語を言語フォルダー名と一致させてください。
+次に、 `App.vue` このアプリのドロップダウンを編集して、使用言語を追加します。ローカライズされた略称を、その言語のフォルダー名と一致させてください。
 
-最後に、翻訳されたレッスン内のすべてのクイズリンクを編集し、ローカライズをクエリパラメーターとして含めるようにします。例: `?loc=fr`
+最後に、翻訳済みレッスン内のすべてのクイズリンク（存在する場合）を編集し、次のローカライズをクエリパラメーターとして含めてください `?loc=fr` 例：
 
-## プロジェクトセットアップ
+## プロジェクトのセットアップ
+
+Node.js 24 LTSを使用します。このアプリはVue 3とViteを使用しています。クイズのテキストは
+既存の翻訳ファイルに保持されるため、これらのファイルを選択するためにVue I18nは必要ありません。
 
 ```
-npm install
+npm ci
 ```
 
-### 開発用のコンパイルとホットリロード
+### 開発用にコンパイルし、ホットリロードします
 
 ```
 npm run serve
 ```
 
-### 本番用のコンパイルと最小化
+### 本番用にコンパイルおよび縮小します
 
 ```
 npm run build
 ```
 
-### ファイルのリントと修正
+### コードをチェックします
 
 ```
 npm run lint
 ```
 
+利用可能な修正を適用するには、次を実行します `npm run lint -- --fix`.
+
+### 本番アプリをテストします
+
+```
+npx playwright install chromium
+npm run build
+npm test
+```
+
+ブラウザーテストでは、クイズの操作、採点、言語選択、および
+未対応の言語パラメーターを対象とします。次を実行して `npm audit --audit-level=low` 確認し、
+実行時依存関係と開発依存関係の両方について、既知の脆弱性をチェックします。
+
 ### 設定のカスタマイズ
 
-[Configuration Reference](https://cli.vuejs.org/config/)を参照してください。
+詳しくは、 [Vite設定リファレンスを参照してください](https://vite.dev/config/).
 
-クレジット: このクイズアプリのオリジナルバージョンに感謝します: https://github.com/arpan45/simple-quiz-vue
+このクイズアプリのオリジナル版を提供してくださった方に感謝します。 https://github.com/arpan45/simple-quiz-vue
 
 ## Azureへのデプロイ
 
-以下は、始めるためのステップバイステップガイドです：
+ここでは、開始に役立つ手順を順を追って説明します。
 
-1. GitHubリポジトリをフォークする  
-静的ウェブアプリのコードをGitHubリポジトリに保存します。このリポジトリをフォークしてください。
+1. GitHubリポジトリをフォークする
+静的WebアプリのコードがGitHubリポジトリにあることを確認します。このリポジトリをフォークしてください。
 
-2. Azure Static Web Appを作成する  
-- [Azureアカウント](http://azure.microsoft.com)を作成します。  
-- [Azureポータル](https://portal.azure.com)にアクセスします。  
-- 「リソースの作成」をクリックし、「Static Web App」を検索します。  
+2. Azure Static Web Appを作成する
+- 作成して、 [Azureアカウント](http://azure.microsoft.com)
+- 次の [Azure portal](https://portal.azure.com) 
+- 「リソースの作成」をクリックし、「Static Web App」を検索します。
 - 「作成」をクリックします。
 
-3. Static Web Appを構成する  
-- #### 基本設定:  
-  - サブスクリプション: Azureサブスクリプションを選択します。  
-  - リソースグループ: 新しいリソースグループを作成するか、既存のものを使用します。  
-  - 名前: 静的ウェブアプリの名前を入力します。  
-  - リージョン: ユーザーに最も近いリージョンを選択します。
+3. Static Web Appを構成する
+- 基本：サブスクリプション：Azureサブスクリプションを選択します。
+- リソースグループ：新しいリソースグループを作成するか、既存のものを使用します。
+- 名前：静的Webアプリの名前を指定します。
+- リージョン：ユーザーに最も近いリージョンを選択します。
 
-- #### デプロイメントの詳細:  
-  - ソース: 「GitHub」を選択します。  
-  - GitHubアカウント: AzureにGitHubアカウントへのアクセスを許可します。  
-  - 組織: GitHubの組織を選択します。  
-  - リポジトリ: 静的ウェブアプリを含むリポジトリを選択します。  
-  - ブランチ: デプロイするブランチを選択します。
+- #### デプロイの詳細：
+- ソース：「GitHub」を選択します。
+- GitHubアカウント：AzureにGitHubアカウントへのアクセスを許可します。
+- 組織：GitHub組織を選択します。
+- リポジトリ：静的Webアプリを含むリポジトリを選択します。
+- ブランチ：デプロイ元のブランチを選択します。
 
-- #### ビルドの詳細:  
-  - ビルドプリセット: アプリが構築されているフレームワークを選択します（例: React, Angular, Vueなど）。  
-  - アプリの場所: アプリコードが含まれるフォルダーを指定します（例: ルートの場合は/）。  
-  - APIの場所: APIがある場合、その場所を指定します（オプション）。  
-  - 出力の場所: ビルド出力が生成されるフォルダーを指定します（例: buildまたはdist）。
+- #### ビルドの詳細：
+- ビルドプリセット：アプリの構築に使用したフレームワークを選択します (例：React、Angular、Vueなど。).
+- アプリの場所：アプリのコードを含むフォルダーを指定します (例： / ルートにある場合).
+- APIの場所：APIがある場合は、その場所を指定します (任意).
+- 出力場所：ビルド出力が生成されるフォルダーを指定します (例：buildまたはdist).
 
-4. レビューと作成  
-設定を確認し、「作成」をクリックします。Azureが必要なリソースを設定し、GitHubリポジトリにGitHub Actionsワークフローを作成します。
+4. 確認して作成
+設定を確認し、「作成」をクリックします。Azureが必要なリソースを設定し、リポジトリにGitHub Actionsワークフローを作成します。
 
-5. GitHub Actionsワークフロー  
-Azureは自動的にリポジトリ内にGitHub Actionsワークフロー（.github/workflows/azure-static-web-apps-<name>.yml）を作成します。このワークフローがビルドとデプロイプロセスを処理します。
+5. GitHub Actionsワークフロー
+Azureはリポジトリ内にGitHub Actionsワークフローファイルを自動的に作成します (.github/workflows/azure-static-web-apps-<name>.yml)。このワークフローがビルドとデプロイのプロセスを処理します。
 
-6. デプロイの監視  
-GitHubリポジトリの「Actions」タブに移動します。  
-ワークフローが実行中であることを確認できます。このワークフローが静的ウェブアプリをAzureにビルドしてデプロイします。  
-ワークフローが完了すると、提供されたAzure URLでアプリが公開されます。
+6. デプロイを監視する
+GitHubリポジトリの「Actions」タブに移動します。
+ワークフローが実行中のはずです。このワークフローによって静的Webアプリがビルドされ、Azureにデプロイされます。
+ワークフローが完了すると、指定されたAzure URLでアプリが公開されます。
 
 ### ワークフローファイルの例
 
-以下は、GitHub Actionsワークフローファイルの例です：  
-name: Azure Static Web Apps CI/CD  
+GitHub Actionsワークフローファイルの例を以下に示します。
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -120,9 +136,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### 追加リソース
-- [Azure Static Web Apps ドキュメント](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions ドキュメント](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### その他のリソース
+- [Azure Static Web Appsのドキュメント](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actionsのドキュメント](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書が正式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳をお勧めします。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

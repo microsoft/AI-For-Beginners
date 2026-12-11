@@ -1,51 +1,51 @@
-# ニューラルネットワークの紹介
+# ニューラルネットワーク入門
 
-![ニューラルネットワーク入門の内容概要を落書きで示した図](../../../../translated_images/ja/ai-neuralnetworks.1c687ae40bc86e83.webp)
+![ニューラルネットワーク入門の内容を落書きでまとめた図](../../../../translated_images/ja/ai-neuralnetworks.1c687ae40bc86e83.webp)
 
-はじめにで述べたように、知能を実現する方法の一つは<strong>コンピュータモデル</strong>または<strong>人工の脳</strong>を訓練することです。20世紀中頃から、研究者たちはさまざまな数学モデルを試みましたが、近年この方向性が非常に成功を収めています。このような脳の数学モデルは<strong>ニューラルネットワーク</strong>と呼ばれます。
+導入で説明したように、知能を実現する方法の一つは、 <strong>コンピュータモデル</strong> または <strong>人工脳</strong>. を訓練することです。20世紀半ば以降、研究者たちはさまざまな数学モデルを試し、近年になってこのアプローチが非常に有効であることが証明されました。脳のこうした数学モデルは、 <strong>ニューラルネットワーク</strong>.
 
-> ニューラルネットワークはときに<em>人工ニューラルネットワーク</em>（ANN）と呼ばれます。これは実際のニューロンのネットワークではなく、モデルを指していることを示すためです。
+> ニューラルネットワークは、 <em>人工ニューラルネットワーク</em>, と呼ばれることもあります。これは、実際のニューロンのネットワークではなく、モデルについて話していることを示すためです。
 
 ## 機械学習
 
-ニューラルネットワークは<strong>機械学習</strong>というもっと大きな分野の一部です。機械学習の目的は、問題解決が可能なコンピュータモデルをデータを使って訓練することにあります。機械学習は人工知能の大部分を占めていますが、このカリキュラムでは従来の機械学習は扱いません。
+ニューラルネットワークは、より大きな分野である <strong>機械学習</strong>, の一部です。その目的は、データを使って、問題を解決できるコンピュータモデルを訓練することです。機械学習は人工知能の大部分を占めますが、このカリキュラムでは従来の機械学習は扱いません。
 
-> 従来の機械学習について詳しく学ぶには、別の<strong>[Machine Learning for Beginners](http://github.com/microsoft/ml-for-beginners)</strong>カリキュラムをご覧ください。
+> 別の **[初心者向け機械学習](http://github.com/microsoft/ml-for-beginners)** カリキュラムで、従来の機械学習について詳しく学びましょう。
 
-機械学習では、例のデータセット<strong>X</strong>と対応する出力値<strong>Y</strong>を持っていると仮定します。例はしばしば<strong>特徴</strong>と呼ばれるN次元ベクトルで構成され、出力は<strong>ラベル</strong>と呼ばれます。
+機械学習では、いくつかのデータ例からなるデータセット **X**, と、それに対応する出力値 **Y**. があると仮定します。データ例は多くの場合、次元数が N のベクトルで、 <strong>特徴量</strong>, から構成されます。また、出力は <strong>ラベル</strong>.
 
-ここでは最も一般的な機械学習の2つの問題を考えます：
+と呼ばれます。最も一般的な2つの機械学習の問題を考えます。
 
-* <strong>分類</strong>：入力オブジェクトを2つ以上のクラスに分類する必要がある問題。
-* <strong>回帰</strong>：各入力サンプルに対して数値を予測する必要がある問題。
+* <strong>分類</strong>, 入力オブジェクトを2つ以上のクラスに分類する問題です。
+* <strong>回帰</strong>, 入力サンプルごとに数値を予測する問題です。
 
-> 入力と出力をテンソルで表すとき、入力データセットはM×Nの行列です。ここでMはサンプル数、Nは特徴の数です。出力ラベルYはサイズMのベクトルです。
+> 入力と出力をテンソルで表す場合、入力データセットはサイズが M&times;N の行列です。ここで M はサンプル数、N は特徴量の数です。出力ラベル Y はサイズ M のベクトルです。
 
-このカリキュラムでは、ニューラルネットワークモデルのみに焦点を当てます。
+このカリキュラムでは、ニューラルネットワークモデルのみを扱います。
 
 ## ニューロンのモデル
 
-生物学からわかっているように、私たちの脳は神経細胞（ニューロン）で構成されています。それぞれのニューロンは複数の「入力」（樹状突起）と単一の「出力」（軸索）を持っています。樹状突起と軸索の両方は電気信号を伝え、これらの間の接続部であるシナプスは伝導度が変化し、神経伝達物質によって調節されます。
+生物学から、私たちの脳が神経細胞、すなわち (ニューロン)で構成されており、それぞれに複数の「入力」、すなわち (樹状突起) と単一の「出力」、すなわち (軸索)があることがわかっています。樹状突起と軸索はどちらも電気信号を伝導でき、それらの間の結合はシナプスとして知られ、神経伝達物質によって調節されるさまざまな伝導度を示します。
 
 ![ニューロンのモデル](../../../../translated_images/ja/synapse-wikipedia.ed20a9e4726ea1c6.webp) | ![ニューロンのモデル](../../../../translated_images/ja/artneuron.1a5daa88d20ebe6f.webp)
 ----|----
-実際のニューロン *([Image](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) ウィキペディアより)* | 人工ニューロン *(作者による画像)*
+実際のニューロン *([画像](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) （Wikipediaより）)* | 人工ニューロン *(著者による画像)*
 
-このように、ニューロンの最も単純な数学モデルは、複数の入力 X<sub>1</sub>, ..., X<sub>N</sub> と出力 Y、そして一連の重み W<sub>1</sub>, ..., W<sub>N</sub> を含みます。出力は次のように計算されます:
+したがって、最も単純なニューロンの数学モデルは、複数の入力 X<sub>1</sub>、...、X<sub>N</sub> と出力 Y、および一連の重み W<sub>1</sub>、...、W<sub>N</sub>を含みます。出力は次のように計算されます。
 
 <img src="../../../../translated_images/ja/netout.1eb15eb76fd76731.webp" alt="Y = f\left(\sum_{i=1}^N X_iW_i\right)" width="131" height="53" align="center"/>
 
-ここで f は何らかの非線形の<strong>活性化関数</strong>です。
+ここで f は何らかの非線形 <strong>活性化関数</strong>.
 
-> ニューロンの初期モデルは、1943年にウォーレン・マカロックとウォルター・ピッツによって書かれた古典論文 [A logical calculus of the ideas immanent in nervous activity](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) に記述されています。ドナルド・ヘッブは彼の著書「[The Organization of Behavior: A Neuropsychological Theory](https://books.google.com/books?id=VNetYrB8EBoC)」で、それらのネットワークの訓練方法を提案しました。
+> 初期のニューロンモデルは、古典的な論文 [神経活動に内在する考えの論理計算](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) で、1943年にWarren McCullockとWalter Pittsによって説明されました。Donald Hebbは著書『[行動の組織化：神経心理学的理論](https://books.google.com/books?id=VNetYrB8EBoC)』で、こうしたネットワークを訓練する方法を提案しました。
 
-## このセクションで
+## このセクションの内容
 
-このセクションでは以下について学びます：
-* [パーセプトロン](03-Perceptron/README.md)、2クラス分類の初期のニューラルネットワークモデルの一つ
-* [多層ネットワーク](04-OwnFramework/README.md) とペアになったノートブック [独自フレームワークの構築方法](04-OwnFramework/OwnFramework.ipynb)
-* [ニューラルネットワークフレームワーク](05-Frameworks/README.md)、これらのノートブック付き: [PyTorch](05-Frameworks/IntroPyTorch.ipynb) と [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
-* [過学習](../../../../lessons/3-NeuralNetworks/05-Frameworks#overfitting)
+このセクションでは、次の内容を学びます。
+* [パーセプトロン](03-Perceptron/README.md)は、2クラス分類のための最も初期のニューラルネットワークモデルの一つです。
+* [多層ネットワーク](04-OwnFramework/README.md) と、それに対応するノートブック [独自のフレームワークの構築方法](04-OwnFramework/OwnFramework.ipynb)
+* [ニューラルネットワークフレームワーク](05-Frameworks/README.md)と、次のノートブック [PyTorch](05-Frameworks/IntroPyTorch.ipynb) および [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
+* [過学習](05-Frameworks/README.md#overfitting)
 
 ---
 
