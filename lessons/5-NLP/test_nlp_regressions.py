@@ -181,6 +181,10 @@ class NerTests(unittest.TestCase):
         for data, weights in ((ns["X_train"], ns["train_weights"]), (ns["X_test"], ns["test_weights"])):
             np.testing.assert_array_equal(weights, data != ns["PAD_ID"])
         self.assertTrue(np.all(ns["train_weights"].sum(axis=1) > 0))
+        # Rows must come from the matching split; swapping train and test would still satisfy the weight checks above.
+        for name, indices in (("train", ns["train_indices"]), ("test", ns["test_indices"])):
+            np.testing.assert_array_equal(ns[f"X_{name}"], ns["X_data"][indices])
+            np.testing.assert_array_equal(ns[f"Y_{name}"], ns["Y_data"][indices])
         first_split = ns["test_indices"].copy()
         exec(notebook_cell(path, 12), ns)
         np.testing.assert_array_equal(first_split, ns["test_indices"])
@@ -200,9 +204,11 @@ class NerTests(unittest.TestCase):
                 pass
 
             def fit(self, x, y, **kwargs):
+                calls["train_data"] = (x, y)
                 calls["train_weights"] = kwargs["sample_weight"]
 
             def evaluate(self, x, y, **kwargs):
+                calls["test_data"] = (x, y)
                 calls["test_weights"] = kwargs["sample_weight"]
                 self.assert_return_dict = kwargs["return_dict"]
                 return {"token_accuracy": 0.5}
@@ -217,9 +223,12 @@ class NerTests(unittest.TestCase):
         )
         train_weights = np.array([[1, 1, 0]], dtype="float32")
         test_weights = np.array([[1, 0, 0]], dtype="float32")
+        # Distinct arrays, so the test can tell which split reaches fit and evaluate.
+        X_train, Y_train = np.array([[2, 3, 0]]), np.array([[0, 0, 0]])
+        X_test, Y_test = np.array([[4, 0, 0]]), np.array([[0, 0, 0]])
         ns = {
             "keras": keras, "word2id": {"<PAD>": 0, "<UNK>": 1}, "tags": ["O"],
-            "X_train": None, "Y_train": None, "X_test": None, "Y_test": None,
+            "X_train": X_train, "Y_train": Y_train, "X_test": X_test, "Y_test": Y_test,
             "train_weights": train_weights, "test_weights": test_weights,
         }
         exec(notebook_cell(path, 16), ns)
@@ -228,6 +237,10 @@ class NerTests(unittest.TestCase):
         self.assertIn("weighted_metrics", calls["compile"])
         self.assertIs(calls["train_weights"], train_weights)
         self.assertIs(calls["test_weights"], test_weights)
+        self.assertIs(calls["train_data"][0], X_train)
+        self.assertIs(calls["train_data"][1], Y_train)
+        self.assertIs(calls["test_data"][0], X_test)
+        self.assertIs(calls["test_data"][1], Y_test)
         self.assertTrue(ns["model"].assert_return_dict)
 
 
