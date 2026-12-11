@@ -41,7 +41,7 @@ One of the main ideas behind transformers is to avoid sequential nature of RNNs 
 The idea of positional encoding is the following. 
 1. When using RNNs, the relative position of the tokens is represented by the number of steps, and thus does not need to be explicitly represented. 
 2. However, once we switch to attention, we need to know the relative positions of tokens within a sequence. 
-3. To get positional encoding, we augment our sequence of tokens with a sequence of token positions in the sequence (i.e., a sequence of numbers 0,1, ...).
+3. To get positional encoding, we augment our sequence of tokens with a sequence of token positions in the sequence (i.e., a sequence of numbers 0, 1, 2, ...; the figure below starts counting at 1, which works the same way).
 4. We then mix the token position with a token embedding vector. To transform the position (integer) into a vector, we can use different approaches:
 
 * Trainable embedding, similar to token embedding. This is the approach we consider here. We apply embedding layers on top of both tokens and their positions, resulting in embedding vectors of the same dimensions, which we then add together.
