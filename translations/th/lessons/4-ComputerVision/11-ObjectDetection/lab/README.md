@@ -1,14 +1,14 @@
 # การตรวจจับศีรษะด้วยชุดข้อมูล Hollywood Heads
 
-งานในห้องปฏิบัติการจาก [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners)
+งานมอบหมายจาก [หลักสูตร AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
-## งานที่ต้องทำ
+## งาน
 
-การนับจำนวนคนในสตรีมกล้องวงจรปิดเป็นงานสำคัญที่ช่วยให้เราประเมินจำนวนผู้เยี่ยมชมในร้านค้า ช่วงเวลาที่มีคนหนาแน่นในร้านอาหาร เป็นต้น เพื่อแก้ปัญหานี้ เราจำเป็นต้องสามารถตรวจจับศีรษะของมนุษย์จากมุมต่างๆ ได้ ในการฝึกโมเดลตรวจจับวัตถุเพื่อให้สามารถตรวจจับศีรษะมนุษย์ได้ เราสามารถใช้ [ชุดข้อมูล Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/) ได้
+การนับจำนวนคนจากภาพวิดีโอสตรีมของกล้องวงจรปิดเป็นงานสำคัญที่ช่วยให้เราประเมินจำนวนผู้เข้าชมร้านค้า ช่วงเวลาที่ร้านอาหารมีลูกค้ามาก และอื่น ๆ ได้ ในการแก้โจทย์นี้ เราต้องตรวจจับศีรษะมนุษย์จากมุมต่าง ๆ ได้ หากต้องการฝึกโมเดลตรวจจับวัตถุให้ตรวจจับศีรษะมนุษย์ เราสามารถใช้ [ชุดข้อมูล Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## ชุดข้อมูล
 
-[ชุดข้อมูล Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) มีข้อมูลศีรษะมนุษย์ที่ถูกระบุไว้จำนวน 369,846 จุดในเฟรมภาพยนตร์ฮอลลีวูด 224,740 เฟรม ชุดข้อมูลนี้ถูกจัดเตรียมในรูปแบบ [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC) ซึ่งในแต่ละภาพจะมีไฟล์คำอธิบาย XML ที่มีลักษณะดังนี้:
+[ชุดข้อมูล Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) ประกอบด้วยศีรษะมนุษย์ 369,846 หัวที่มีการกำกับข้อมูลไว้ในเฟรมภาพยนตร์ 224,740 เฟรมจากภาพยนตร์ฮอลลีวูด โดยจัดทำในรูปแบบ [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) ซึ่งแต่ละภาพจะมีไฟล์คำอธิบาย XML ด้วย โดยมีหน้าตาดังนี้:
 
 ```xml
 <annotation>
@@ -48,21 +48,24 @@
 </annotation>
 ```
 
-ในชุดข้อมูลนี้มีเพียงคลาสเดียวคือ `head` และสำหรับแต่ละศีรษะ คุณจะได้รับพิกัดของกรอบสี่เหลี่ยมที่ครอบศีรษะนั้น คุณสามารถใช้ไลบรารี Python ในการแปลงไฟล์ XML หรือใช้ [ไลบรารีนี้](https://pypi.org/project/pascal-voc/) เพื่อจัดการกับรูปแบบ PASCAL VOC โดยตรง
+ในชุดข้อมูลนี้มีคลาสวัตถุเพียงคลาสเดียว `head`และสำหรับศีรษะแต่ละหัว คุณจะได้รับพิกัดของกรอบล้อมวัตถุ คุณสามารถแยกวิเคราะห์ XML ด้วยไลบรารี Python หรือใช้ [ไลบรารีนี้](https://pypi.org/project/pascal-voc/) เพื่อจัดการกับรูปแบบ PASCAL VOC ได้โดยตรง
 
-## การฝึกโมเดลตรวจจับวัตถุ
+## การฝึกโมเดลตรวจจับวัตถุ 
 
-คุณสามารถฝึกโมเดลตรวจจับวัตถุได้ด้วยวิธีการดังต่อไปนี้:
+คุณสามารถฝึกโมเดลตรวจจับวัตถุได้ด้วยวิธีใดวิธีหนึ่งต่อไปนี้:
 
-* ใช้ [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) และ API ของ Python เพื่อฝึกโมเดลในคลาวด์แบบโปรแกรมมิ่ง Custom Vision จะไม่สามารถใช้ภาพจำนวนมากเกินไปในการฝึกโมเดล ดังนั้นคุณอาจต้องจำกัดขนาดชุดข้อมูล
-* ใช้ตัวอย่างจาก [Keras tutorial](https://keras.io/examples/vision/retinanet/) เพื่อฝึกโมเดล RetunaNet
-* ใช้ [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) โมดูลที่มีอยู่ใน torchvision
+* ใช้ [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) และ Python API ของบริการนี้เพื่อฝึกโมเดลบนคลาวด์โดยอัตโนมัติ Custom Vision ไม่สามารถใช้ภาพฝึกโมเดลได้เกินไม่กี่ร้อยภาพ ดังนั้นคุณอาจต้องจำกัดขนาดชุดข้อมูล
+* ใช้ตัวอย่างจาก [บทแนะนำ Keras](https://keras.io/examples/vision/retinanet/) เพื่อฝึกโมเดล RetinaNet
+* ใช้ [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) โมดูลที่มีมาให้ใน torchvision
+* ปรับแต่งตัวตรวจจับที่ฝึกไว้ล่วงหน้าจาก torchvision ตามที่อธิบายไว้ใน [บทแนะนำการปรับแต่งโมเดลตรวจจับวัตถุของ TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). วิธีนี้เป็นวิธีที่รวดเร็วที่สุดในการได้ผลลัพธ์ที่ดีจากชุดข้อมูลเพียงบางส่วน และใน [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) โน้ตบุ๊กนี้จะแสดงวิธีโหลดและเรียกใช้ตัวตรวจจับดังกล่าว
 
 ## สิ่งที่ได้เรียนรู้
 
-การตรวจจับวัตถุเป็นงานที่มีความต้องการสูงในอุตสาหกรรม แม้ว่าจะมีบริการบางอย่างที่สามารถใช้ในการตรวจจับวัตถุ (เช่น [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)) แต่สิ่งสำคัญคือการเข้าใจว่าการตรวจจับวัตถุทำงานอย่างไรและสามารถฝึกโมเดลของคุณเองได้
+การตรวจจับวัตถุเป็นงานที่ภาคอุตสาหกรรมต้องใช้บ่อย แม้จะมีบริการบางอย่างที่ใช้ตรวจจับวัตถุได้ (เช่น [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste))แต่สิ่งสำคัญคือการทำความเข้าใจว่าการตรวจจับวัตถุทำงานอย่างไร และสามารถฝึกโมเดลของคุณเองได้
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้อง แต่โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่แม่นยำ เอกสารต้นฉบับในภาษาต้นทางควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษามนุษย์ที่เป็นมืออาชีพ เราจะไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดซึ่งเกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,65 +1,65 @@
-# Objektgenkendelse
+# Objektdetektion
 
-De billedklassifikationsmodeller, vi hidtil har arbejdet med, tog et billede og producerede et kategorisk resultat, som f.eks. klassen 'nummer' i et MNIST-problem. Men i mange tilfælde ønsker vi ikke blot at vide, at et billede viser objekter – vi vil også kunne bestemme deres præcise placering. Det er netop formålet med **objektgenkendelse**.
+De billedklassifikationsmodeller, vi har beskæftiget os med indtil nu, tog et billede som input og gav et kategorisk resultat, f.eks. klassen »tal« i et MNIST-problem. I mange tilfælde ønsker vi dog ikke blot at vide, at et billede forestiller objekter – vi vil også kunne bestemme deres præcise placering. Det er netop formålet med **objektdetektion**.
 
 ## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/21)
 
-![Objektgenkendelse](../../../../../translated_images/da/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
+![Objektdetektion](../../../../../translated_images/da/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
 
-> Billede fra [YOLO v2 hjemmeside](https://pjreddie.com/darknet/yolov2/)
+> Billede fra [YOLO v2-webstedet](https://pjreddie.com/darknet/yolov2/)
 
-## En naiv tilgang til objektgenkendelse
+## En naiv tilgang til objektdetektion
 
-Hvis vi antager, at vi vil finde en kat på et billede, kunne en meget naiv tilgang til objektgenkendelse være følgende:
+Hvis vi ville finde en kat på et billede, kunne en meget naiv tilgang til objektdetektion være følgende:
 
-1. Opdel billedet i et antal fliser.
-2. Kør billedklassifikation på hver flise.
-3. De fliser, der resulterer i tilstrækkelig høj aktivering, kan betragtes som indeholdende det ønskede objekt.
+1. Opdel billedet i et antal felter
+2. Kør billedklassifikation på hvert felt.
+3. De felter, der giver en tilstrækkelig høj aktivering, kan betragtes som indeholdende det pågældende objekt.
 
-![Naiv objektgenkendelse](../../../../../translated_images/da/naive-detection.e7f1ba220ccd08c6.webp)
+![Naiv objektdetektion](../../../../../translated_images/da/naive-detection.e7f1ba220ccd08c6.webp)
 
-> *Billede fra [Øvelsesnotebook](ObjectDetection-TF.ipynb)*
+> *Billede fra [Øvelsesnotesbog](ObjectDetection.ipynb)*
 
-Denne tilgang er dog langt fra ideel, da den kun tillader algoritmen at lokalisere objektets afgrænsningsboks meget upræcist. For en mere præcis placering skal vi udføre en form for **regression** for at forudsige koordinaterne for afgrænsningsboksene – og til det har vi brug for specifikke datasæt.
+Denne tilgang er dog langt fra ideel, fordi den kun gør det muligt for algoritmen at lokalisere objektets afgrænsningsboks meget upræcist. For at få en mere præcis placering skal vi bruge en form for **regression** til at forudsige koordinaterne for afgrænsningsboksene – og det kræver specifikke datasæt.
 
-## Regression til objektgenkendelse
+## Regression til objektdetektion
 
-[Dette blogindlæg](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) giver en god introduktion til at detektere former.
+[Dette blogindlæg](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) giver en god, letforståelig introduktion til detektion af former.
 
-## Datasæt til objektgenkendelse
+## Datasæt til objektdetektion
 
 Du kan støde på følgende datasæt til denne opgave:
 
-* [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) - 20 klasser
-* [COCO](http://cocodataset.org/#home) - Common Objects in Context. 80 klasser, afgrænsningsbokse og segmenteringsmasker
+* [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) – 20 klasser
+* [COCO](http://cocodataset.org/#home) – Common Objects in Context. 80 klasser, afgrænsningsbokse og segmenteringsmasker
 
 ![COCO](../../../../../translated_images/da/coco-examples.71bc60380fa6cceb.webp)
 
-## Metrikker for objektgenkendelse
+## Målinger for objektdetektion
 
 ### Intersection over Union
 
-Mens det er nemt at måle, hvor godt en algoritme klarer sig i billedklassifikation, skal vi i objektgenkendelse måle både korrektheden af klassen og præcisionen af den forudsagte placering af afgrænsningsboksen. Til det sidste bruger vi den såkaldte **Intersection over Union** (IoU), som måler, hvor godt to bokse (eller to vilkårlige områder) overlapper.
+Det er let at måle, hvor godt algoritmen klarer sig ved billedklassifikation, men ved objektdetektion skal vi måle både klassens korrekthed og præcisionen af den forudsagte placering af afgrænsningsboksen. Til det sidste bruger vi det såkaldte **Intersection over Union** (IoU), som måler, hvor godt to bokse (eller to vilkårlige områder) overlapper.
 
 ![IoU](../../../../../translated_images/da/iou_equation.9a4751d40fff4e11.webp)
 
 > *Figur 2 fra [dette fremragende blogindlæg om IoU](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
 
-Ideen er simpel – vi dividerer arealet af overlap mellem to figurer med arealet af deres union. For to identiske områder vil IoU være 1, mens det for helt adskilte områder vil være 0. Ellers vil det variere fra 0 til 1. Vi overvejer typisk kun de afgrænsningsbokse, hvor IoU er over en bestemt værdi.
+Idéen er enkel – vi dividerer skæringsarealet mellem to figurer med arealet af deres forening. For to identiske områder er IoU 1, mens den er 0 for områder, der slet ikke overlapper. Ellers ligger værdien mellem 0 og 1. Vi betragter typisk kun de afgrænsningsbokse, hvor IoU er over en bestemt værdi.
 
 ### Gennemsnitlig præcision
 
-Antag, at vi vil måle, hvor godt en given klasse af objekter $C$ genkendes. Til dette bruger vi metrikken **Gennemsnitlig præcision**, som beregnes således:
+Antag, at vi vil måle, hvor godt en given klasse af objekter $C$ genkendes. Til målingen bruger vi målingen **Gennemsnitlig præcision** , som beregnes på følgende måde:
 
-1. Overvej en Precision-Recall-kurve, der viser nøjagtigheden afhængigt af en detektionstærskelværdi (fra 0 til 1).
-2. Afhængigt af tærsklen vil vi få flere eller færre objekter detekteret i billedet og forskellige værdier for præcision og recall.
-3. Kurven vil se sådan ud:
+1. Se på præcision-tilbagekaldelses-kurven, der viser nøjagtigheden afhængigt af detektionstærsklen (fra 0 til 1).
+2. Afhængigt af tærsklen får vi flere eller færre detekterede objekter i billedet samt forskellige værdier for præcision og tilbagekaldelse.
+3. Kurven ser sådan ud:
 
 <img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png"/>
 
 > *Billede fra [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-Den gennemsnitlige præcision for en given klasse $C$ er arealet under denne kurve. Mere præcist opdeles Recall-aksen typisk i 10 dele, og præcisionen gennemsnittes over alle disse punkter:
+Den gennemsnitlige præcision for en given klasse $C$ er arealet under denne kurve. Mere præcist opdeles tilbagekaldelsesaksen typisk i 10 dele, og præcisionen beregnes som gennemsnittet på tværs af alle disse punkter:
 
 $$
 AP = {1\over11}\sum_{i=0}^{10}\mbox{Precision}(\mbox{Recall}={i\over10})
@@ -67,27 +67,37 @@ $$
 
 ### AP og IoU
 
-Vi overvejer kun de detektioner, hvor IoU er over en bestemt værdi. For eksempel antages $\mbox{IoU Threshold} = 0.5$ typisk i PASCAL VOC-datasættet, mens AP i COCO måles for forskellige værdier af $\mbox{IoU Threshold}$.
+Vi betragter kun de detektioner, hvor IoU ligger over en bestemt værdi. I PASCAL VOC-datasættet antages værdien typisk at være $\mbox{IoU-tærskel} = 0.5$ , mens AP i COCO måles for forskellige værdier af $\mbox{IoU-tærskel}$.
 
 <img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png"/>
 
 > *Billede fra [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-### Gennemsnitlig gennemsnitlig præcision - mAP
+### Gennemsnitlig gennemsnitspræcision – mAP
 
-Den vigtigste metrik for objektgenkendelse kaldes **Gennemsnitlig gennemsnitlig præcision**, eller **mAP**. Det er værdien af gennemsnitlig præcision, gennemsnittet over alle objektklasser og nogle gange også over $\mbox{IoU Threshold}$. Processen for at beregne **mAP** er beskrevet mere detaljeret
-[i dette blogindlæg](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3)), og også [her med kodeeksempler](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
+Den vigtigste måling for objektdetektion kaldes **Gennemsnitlig gennemsnitspræcision**, eller **mAP**. Det er den gennemsnitlige præcision beregnet som et gennemsnit på tværs af alle objektklasser og nogle gange også på tværs af $\mbox{IoU-tærskel}$. Processen til beregning af **mAP** er beskrevet
+[i dette blogindlæg](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3), og også [her med kodeeksempler](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
 
-## Forskellige tilgange til objektgenkendelse
+## Ikke-maksimal undertrykkelse
 
-Der er to brede klasser af algoritmer til objektgenkendelse:
+Detektorer forudsiger normalt flere overlappende bokse for det samme objekt. For kun at beholde én boks pr. objekt afslutter næsten alle detektorer med **ikke-maksimal undertrykkelse** (NMS):
 
-* **Region Proposal Networks** (R-CNN, Fast R-CNN, Faster R-CNN). Hovedideen er at generere **Regions of Interest** (ROI) og køre CNN over dem for at finde maksimal aktivering. Det minder lidt om den naive tilgang, bortset fra at ROIs genereres på en mere intelligent måde. En af de største ulemper ved sådanne metoder er, at de er langsomme, fordi vi har brug for mange gennemløb af CNN-klassifikatoren over billedet.
-* **One-pass** (YOLO, SSD, RetinaNet) metoder. I disse arkitekturer designer vi netværket til at forudsige både klasser og ROIs i én gennemløb.
+1. Sortér boksene efter konfidensscore, og behold den bedste.
+2. Kassér alle resterende bokse, der overlapper den beholdte boks med en IoU over en tærskel (f.eks. 0,5) – de beskriver højst sandsynligt det samme objekt.
+3. Gentag med de resterende bokse.
 
-### R-CNN: Region-baseret CNN
+En separat **scoretærskel** fjerner boksene med lav konfidens. Tilsammen styrer disse to parametre afvejningen mellem oversete objekter og falske positiver. Du kan selv implementere IoU, NMS og AP i [PyTorch-notesbogen](ObjectDetectionPyTorch.ipynb).
 
-[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) bruger [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) til at generere en hierarkisk struktur af ROI-regioner, som derefter sendes gennem CNN-featureekstraktorer og SVM-klassifikatorer for at bestemme objektklassen og lineær regression for at bestemme *afgrænsningsboksens* koordinater. [Officiel artikel](https://arxiv.org/pdf/1506.01497v1.pdf)
+## Forskellige tilgange til objektdetektion
+
+Der findes to overordnede klasser af algoritmer til objektdetektion:
+
+* **Region Proposal Networks** (R-CNN, Fast R-CNN, Faster R-CNN). Hovedidéen er at generere **interesseområder** (ROI) og køre et CNN på dem for at finde den maksimale aktivering. Det minder lidt om den naive tilgang, bortset fra at ROI'er genereres på en mere intelligent måde. En af de største ulemper ved sådanne metoder er, at de er langsomme, fordi vi skal køre CNN-klassifikatoren mange gange på billedet.
+* **Et-trins** (YOLO, SSD, RetinaNet) metoder. I disse arkitekturer designer vi netværket til at forudsige både klasser og ROI'er i ét trin.
+
+### R-CNN: områderegionsbaseret CNN
+
+[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) bruger [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) til at generere en hierarkisk struktur af ROI-områder, som derefter sendes gennem CNN-featureekstraktorer og SVM-klassifikatorer for at bestemme objektklassen og gennem lineær regression for at bestemme *afgrænsningsboksens* koordinater. [Officiel artikel](https://arxiv.org/abs/1311.2524)
 
 ![RCNN](../../../../../translated_images/da/rcnn1.cae407020dfb1d1f.webp)
 
@@ -95,11 +105,11 @@ Der er to brede klasser af algoritmer til objektgenkendelse:
 
 ![RCNN-1](../../../../../translated_images/da/rcnn2.2d9530bb83516484.webp)
 
-> *Billeder fra [denne blog](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
+> *Billeder fra [dette blogindlæg](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
 
-### F-RCNN - Fast R-CNN
+### F-RCNN – Fast R-CNN
 
-Denne tilgang ligner R-CNN, men regioner defineres efter, at konvolutionslagene er blevet anvendt.
+Denne tilgang minder om R-CNN, men områderne defineres, efter at de konvolutionelle lag er anvendt.
 
 ![FRCNN](../../../../../translated_images/da/f-rcnn.3cda6d9bb4188875.webp)
 
@@ -107,73 +117,86 @@ Denne tilgang ligner R-CNN, men regioner defineres efter, at konvolutionslagene 
 
 ### Faster R-CNN
 
-Hovedideen med denne tilgang er at bruge et neuralt netværk til at forudsige ROIs – det såkaldte *Region Proposal Network*. [Artikel](https://arxiv.org/pdf/1506.01497.pdf), 2016
+Hovedidéen i denne tilgang er at bruge et neuralt netværk til at forudsige ROI'er – et såkaldt *Region Proposal Network*. [Artikel](https://arxiv.org/pdf/1506.01497.pdf), 2016
 
 ![FasterRCNN](../../../../../translated_images/da/faster-rcnn.8d46c099b87ef30a.webp)
 
 > Billede fra [den officielle artikel](https://arxiv.org/pdf/1506.01497.pdf)
 
-### R-FCN: Region-baseret fuldt konvolutionelt netværk
+### R-FCN: fuldt konvolutionelt netværk baseret på områder
 
-Denne algoritme er endnu hurtigere end Faster R-CNN. Hovedideen er følgende:
+Denne algoritme er endnu hurtigere end Faster R-CNN. Hovedidéen er følgende:
 
-1. Vi udtrækker features ved hjælp af ResNet-101.
-2. Features behandles af **Position-Sensitive Score Map**. Hvert objekt fra $C$ klasser opdeles i $k\times k$ regioner, og vi træner til at forudsige dele af objekter.
-3. For hver del fra $k\times k$ regioner stemmer alle netværk for objektklasser, og den objektklasse med flest stemmer vælges.
+1. Vi udtrækker features ved hjælp af ResNet-101
+1. Features behandles af **positionsfølsomt scorekort**. Hvert objekt fra $C$ klasser opdeles i $k\gange k$ områder, og vi træner modellen til at forudsige dele af objekter.
+1. For hver del fra $k\gange k$ områder stemmer alle netværk på objektklasser, og objektklassen med flest stemmer vælges.
 
-![r-fcn billede](../../../../../translated_images/da/r-fcn.13eb88158b99a3da.webp)
+![r-fcn-billede](../../../../../translated_images/da/r-fcn.13eb88158b99a3da.webp)
 
-> Billede fra [officiel artikel](https://arxiv.org/abs/1605.06409)
+> Billede fra [den officielle artikel](https://arxiv.org/abs/1605.06409)
 
-### YOLO - You Only Look Once
+### YOLO – You Only Look Once
 
-YOLO er en realtids one-pass algoritme. Hovedideen er følgende:
+YOLO er en realtidsalgoritme med ét gennemløb. Hovedidéen er følgende:
 
- * Billedet opdeles i $S\times S$ regioner.
- * For hver region forudsiger **CNN** $n$ mulige objekter, *afgrænsningsboksens* koordinater og *tillid*=*sandsynlighed* * IoU.
+ * Billedet opdeles i $S\gange S$ områder
+ * For hvert område **CNN** forudsiger $n$ mulige objekter, *afgrænsningsboksens* koordinater og *konfidens*=*sandsynlighed* * IoU.
 
  ![YOLO](../../../../../translated_images/da/yolo.a2648ec82ee8bb4e.webp)
 
-> Billede fra [officiel artikel](https://arxiv.org/abs/1506.02640)
+> Billede fra [den officielle artikel](https://arxiv.org/abs/1506.02640)
 
 ### Andre algoritmer
 
 * RetinaNet: [officiel artikel](https://arxiv.org/abs/1708.02002)
    - [PyTorch-implementering i Torchvision](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
    - [Keras-implementering](https://github.com/fizyr/keras-retinanet)
-   - [Objektgenkendelse med RetinaNet](https://keras.io/examples/vision/retinanet/) i Keras-eksempler
+   - [Objektdetektion med RetinaNet](https://keras.io/examples/vision/retinanet/) i Keras-eksempler
 * SSD (Single Shot Detector): [officiel artikel](https://arxiv.org/abs/1512.02325)
 
-## ✍️ Øvelser: Objektgenkendelse
+### Moderne detektorer
 
-Fortsæt din læring i følgende notebook:
+Objektdetektion er et felt i rivende udvikling, og arkitekturerne ovenfor danner grundlaget for de metoder, der bruges i dag:
 
-[ObjectDetection.ipynb](ObjectDetection.ipynb)
+* YOLO- **familien** er fortsat med at udvikle sig langt ud over den oprindelige version (YOLOv2, v3, ... og de vedligeholdte [Ultralytics YOLO](https://docs.ultralytics.com/) modeller). Disse modeller er populære til realtidsprogrammer og er nemme at bruge med blot nogle få linjer Python.
+* **DETR** ([artiklen](https://arxiv.org/abs/2005.12872)) bruger en transformer til direkte at forudsige et sæt bokse med fast størrelse, så den ikke har brug for NMS eller hånddesignede regionsforslag. Forudtrænede DETR-modeller findes i *sæt* af bokse direkte, så den ikke har brug for NMS eller hånddesignede regionsforslag. Forudtrænede DETR-modeller findes i [Hugging Face Transformers](https://huggingface.co/docs/transformers/tasks/object_detection) biblioteket.
+* Forudtrænede Faster R-CNN-, RetinaNet-, SSD- og andre detektorer, der er trænet på COCO, er tilgængelige direkte i [torchvision](https://pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection). I praksis begynder man ofte med en sådan model og finjusterer den på sine egne data.
+
+## ✍️ Øvelser: Objektdetektion
+
+Fortsæt din læring i følgende notesbøger:
+
+* [ObjectDetection.ipynb](ObjectDetection.ipynb) – den naive tilgang med felter og en simpel model til regression af afgrænsningsbokse i Keras.
+* [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) – implementér IoU, ikke-maksimal undertrykkelse og gennemsnitlig præcision fra bunden, og kør en forudtrænet objektdetektor `torchvision` på et rigtigt billede.
 
 ## Konklusion
 
-I denne lektion fik du en hurtig gennemgang af de forskellige måder, hvorpå objektgenkendelse kan udføres!
+I denne lektion fik du en hurtig gennemgang af alle de forskellige metoder til objektdetektion!
 
 ## 🚀 Udfordring
 
-Læs disse artikler og notebooks om YOLO, og prøv dem selv:
+Læs disse artikler og notesbøger om YOLO, og prøv dem selv
 
-* [Godt blogindlæg](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) om YOLO
- * [Officiel hjemmeside](https://pjreddie.com/darknet/yolo/)
- * Yolo: [Keras-implementering](https://github.com/experiencor/keras-yolo2), [trin-for-trin notebook](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
- * Yolo v2: [Keras-implementering](https://github.com/experiencor/keras-yolo2), [trin-for-trin notebook](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
+* [Godt blogindlæg](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) der beskriver YOLO
+ * [Officielt websted](https://pjreddie.com/darknet/yolo/)
+ * Yolo: [Keras-implementering](https://github.com/experiencor/keras-yolo2), [trinvis notesbog](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo v2: [Keras-implementering](https://github.com/experiencor/keras-yolo2), [trinvis notesbog](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
 
 ## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/22)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-* [Objektgenkendelse](https://tjmachinelearning.com/lectures/1718/obj/) af Nikhil Sardana
-* [En god sammenligning af algoritmer til objektgenkendelse](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
-* [Gennemgang af dyb læringsalgoritmer til objektgenkendelse](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
-* [En trin-for-trin introduktion til de grundlæggende algoritmer for objektgenkendelse](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
-* [Implementering af Faster R-CNN i Python til objektgenkendelse](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
+* [Objektdetektion](https://tjmachinelearning.com/lectures/1718/obj/) af Nikhil Sardana
+* [En god sammenligning af algoritmer til objektdetektion](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
+* [Gennemgang af deep learning-algoritmer til objektdetektion](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
+* [En trinvis introduktion til de grundlæggende algoritmer til objektdetektion](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
+* [Implementering af Faster R-CNN i Python til objektdetektion](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
 
-## [Opgave: Objektgenkendelse](lab/README.md)
+## [Opgave: Objektdetektion](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
