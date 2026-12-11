@@ -111,7 +111,7 @@ We can observe how the approaches changed, for example, in creating a chess play
 Similarly, we can see how the approach towards creating “talking programs” (that might pass the Turing test) changed:
 
 * Early programs of this kind such as [Eliza](https://en.wikipedia.org/wiki/ELIZA), were based on very simple grammatical rules and the re-formulation of the input sentence into a question.
-* Modern assistants, such as Cortana, Siri or Google Assistant are all hybrid systems that use Neural networks to convert speech into text and recognize our intent, and then employ some reasoning or explicit algorithms to perform required actions.
+* Voice assistants, such as Siri or Alexa, are hybrid systems. They use neural networks to convert speech into text and recognize our intent, and then employ some reasoning or explicit algorithms to perform the required actions. Products in this area change quickly: Microsoft retired Cortana in 2023 and 2024, and Google began replacing Google Assistant with Gemini on phones in September 2026.
 * Modern large language models can generate dialogue across many topics. Applications can combine them with tools or other components, and their fluent responses can still be incorrect.
 
 <img alt="the Turing test's evolution" src="images/turing-test-evol.png" width="70%"/>
