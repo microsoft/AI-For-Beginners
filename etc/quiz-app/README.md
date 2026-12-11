@@ -16,8 +16,11 @@ Finally, edit all the quiz links in the translated lessons, if they exist, to in
 
 ## Project setup
 
+Use Node.js 24 LTS. The app uses Vue 3 and Vite. Quiz text stays in the
+existing translation files; Vue I18n is not needed to select these files.
+
 ```
-npm install
+npm ci
 ```
 
 ### Compiles and hot-reloads for development
@@ -32,15 +35,29 @@ npm run serve
 npm run build
 ```
 
-### Lints and fixes files
+### Checks code
 
 ```
 npm run lint
 ```
 
+To apply available fixes, run `npm run lint -- --fix`.
+
+### Tests the production app
+
+```
+npx playwright install chromium
+npm run build
+npm test
+```
+
+The browser tests cover quiz navigation, scoring, language selection, and
+unsupported language parameters. Run `npm audit --audit-level=low` to check
+both runtime and development dependencies for known vulnerabilities.
+
 ### Customize configuration
 
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See the [Vite configuration reference](https://vite.dev/config/).
 
 Credits: Thanks to the original version of this quiz app: https://github.com/arpan45/simple-quiz-vue
 

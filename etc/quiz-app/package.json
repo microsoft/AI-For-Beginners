@@ -2,44 +2,27 @@
   "name": "quizzes",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "serve:node17+": "npx --node-options=\"--openssl-legacy-provider\" vue-cli-service serve --skip-plugins eslint",
-    "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint"
+    "serve": "vite --host 127.0.0.1 --port 8080",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 8080",
+    "lint": "eslint .",
+    "test": "playwright test"
   },
   "dependencies": {
-    "core-js": "^3.6.5",
-    "vue": "^2.6.11",
-    "vue-i18n": "^8.28.2",
-    "vue-router": "^3.4.9"
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "~5.0.8",
-    "@vue/cli-plugin-eslint": "~5.0.8",
-    "@vue/cli-service": "~5.0.8",
-    "babel-eslint": "^10.1.0",
-    "eslint": "^9.33.0",
-    "eslint-plugin-vue": "^10.4.0",
-    "vue-template-compiler": "^2.6.11"
-  },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/essential",
-      "eslint:recommended"
-    ],
-    "parserOptions": {
-      "parser": "babel-eslint"
-    },
-    "rules": {}
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead"
-  ]
+    "@playwright/test": "^1.66.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "vite": "^8.4.2",
+    "vue-eslint-parser": "^10.4.2"
+  }
 }
