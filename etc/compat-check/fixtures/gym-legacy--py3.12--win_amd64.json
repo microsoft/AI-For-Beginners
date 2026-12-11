@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "set": "gym-legacy",
+ "python": "3.12",
+ "platform": "win_amd64",
+ "pre": false,
+ "markers": {"os_name": "nt", "sys_platform": "win32", "platform_system": "Windows", "platform_machine": "AMD64", "python_version": "3.12", "python_full_version": "3.12.0", "implementation_name": "cpython", "platform_python_implementation": "CPython", "implementation_version": "3.12.0"},
+ "lines": ["gym==0.26.2"],
+ "lines_digest": "07c91920f4abf785",
+ "pip_version": "",
+ "recorded": "2026-12-11",
+ "runs": [
+  {"kind":"full","lines":["gym==0.26.2"],"pre":false,"returncode":1,"stderr":["ERROR: Could not find a version that satisfies the requirement gym==0.26.2 (from versions: none)","ERROR: No matching distribution found for gym==0.26.2"],"report":null,"error":"","seconds":6.7},
+  {"kind":"probe","lines":["gym==0.26.2"],"pre":false,"returncode":1,"stderr":["ERROR: Could not find a version that satisfies the requirement gym==0.26.2 (from versions: none)","ERROR: No matching distribution found for gym==0.26.2"],"report":null,"error":"","seconds":10.2}
+ ]
+}

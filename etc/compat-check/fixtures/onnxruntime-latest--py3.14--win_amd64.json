@@ -1,0 +1,15 @@
+{
+ "format": 1,
+ "set": "onnxruntime-latest",
+ "python": "3.14",
+ "platform": "win_amd64",
+ "pre": false,
+ "markers": {"os_name": "nt", "sys_platform": "win32", "platform_system": "Windows", "platform_machine": "AMD64", "python_version": "3.14", "python_full_version": "3.14.0", "implementation_name": "cpython", "platform_python_implementation": "CPython", "implementation_version": "3.14.0"},
+ "lines": ["onnxruntime>=1.32.0"],
+ "lines_digest": "31fe8bc44dc1748f",
+ "pip_version": "26.1.2",
+ "recorded": "2026-12-11",
+ "runs": [
+  {"kind":"full","lines":["onnxruntime>=1.32.0"],"pre":false,"returncode":0,"stderr":[],"report":{"pip_version":"26.1.2","install":[{"name":"onnxruntime","version":"1.32.0","wheel":"onnxruntime-1.32.0-cp314-cp314-win_amd64.whl","requested":true,"yanked":false,"requires_python":">=3.11"},{"name":"numpy","version":"2.5.5","wheel":"numpy-2.5.5-cp314-cp314-win_amd64.whl","requested":false,"yanked":false,"requires_python":">=3.12"},{"name":"protobuf","version":"7.36.2","wheel":"protobuf-7.36.2-cp310-abi3-win_amd64.whl","requested":false,"yanked":false,"requires_python":">=3.10"},{"name":"flatbuffers","version":"25.12.19","wheel":"flatbuffers-25.12.19-py2.py3-none-any.whl","requested":false,"yanked":false,"requires_python":""},{"name":"packaging","version":"26.4","wheel":"packaging-26.4-py3-none-any.whl","requested":false,"yanked":false,"requires_python":">=3.10"}],"environment":{"implementation_name":"cpython","implementation_version":"3.14.0","os_name":"nt","platform_machine":"AMD64","platform_system":"Windows","python_full_version":"3.14.0","platform_python_implementation":"CPython","python_version":"3.14","sys_platform":"win32"}},"error":"","seconds":30.4}
+ ]
+}

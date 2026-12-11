@@ -1,0 +1,15 @@
+{
+ "format": 1,
+ "set": "gensim-latest",
+ "python": "3.12",
+ "platform": "manylinux_2_28_x86_64",
+ "pre": false,
+ "markers": {"os_name": "posix", "sys_platform": "linux", "platform_system": "Linux", "platform_machine": "x86_64", "python_version": "3.12", "python_full_version": "3.12.0", "implementation_name": "cpython", "platform_python_implementation": "CPython", "implementation_version": "3.12.0"},
+ "lines": ["gensim>=4.4.0"],
+ "lines_digest": "c17305dc182aa075",
+ "pip_version": "26.1.2",
+ "recorded": "2026-12-11",
+ "runs": [
+  {"kind":"full","lines":["gensim>=4.4.0"],"pre":false,"returncode":0,"stderr":[],"report":{"pip_version":"26.1.2","install":[{"name":"gensim","version":"4.4.0","wheel":"gensim-4.4.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl","requested":true,"yanked":false,"requires_python":">=3.9"},{"name":"numpy","version":"2.5.5","wheel":"numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl","requested":false,"yanked":false,"requires_python":">=3.12"},{"name":"scipy","version":"1.18.1","wheel":"scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl","requested":false,"yanked":false,"requires_python":">=3.12"},{"name":"smart_open","version":"10.0.3","wheel":"smart_open-10.0.3-py3-none-any.whl","requested":false,"yanked":false,"requires_python":"<4.0,>=3.10"},{"name":"wrapt","version":"2.5.2","wheel":"wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl","requested":false,"yanked":false,"requires_python":">=3.9"}],"environment":{"implementation_name":"cpython","implementation_version":"3.12.0","os_name":"posix","platform_machine":"x86_64","platform_system":"Linux","python_full_version":"3.12.0","platform_python_implementation":"CPython","python_version":"3.12","sys_platform":"linux"}},"error":"","seconds":22.6}
+ ]
+}
