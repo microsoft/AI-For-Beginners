@@ -6,11 +6,11 @@ You have almost finished this course, and I hope that by now you clearly see tha
 
 However, in science fiction we often see stories where AI presents a danger to humankind. Usually those stories are centered around some sort of AI rebellion, when AI decides to confront human beings. This implies that AI has some sort of emotion or can take decisions unforeseen by its developers.
 
-Many models in this course use numerical computation to learn patterns, while other AI systems use symbolic rules. Both can cause harm through misuse or through errors and design choices, even without malicious intent.
+The real risks are more ordinary. Many models in this course use numerical computation to learn patterns, while other AI systems use symbolic rules. Either kind can cause harm through misuse, or through mistakes and design choices, even when nobody intends harm.
 
 ## Principles of Responsible AI
 
-To avoid this accidental or purposeful misuse of AI, Microsoft states the important [Principles of Responsible AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). The following concepts underpin these principles:
+To avoid this accidental or purposeful misuse of AI, Microsoft states the important [Principles of Responsible AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). The six principles are:
 
 * **Fairness**: AI systems should treat all people fairly. A hiring model trained on past hiring decisions can repeat past discrimination. Check the training data and the results for different groups of people, and involve the people who are affected. Balancing the data alone does not make a system fair.
 * **Reliability and safety**: AI systems should perform reliably and safely. Models make mistakes, and they can behave differently on data that is unlike the data they were tested on. Test the model in the setting where it will be used. Think about how it could fail, and add safeguards that match the possible harm. A model's score is not always a true probability: a model that says "90% sure" may be right less often than 90% of the time.
