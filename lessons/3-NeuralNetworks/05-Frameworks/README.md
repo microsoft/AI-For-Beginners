@@ -78,7 +78,7 @@ If you can see that overfitting occurs, you can do one of the following:
 
  * Increase the amount of training data
  * Decrease the complexity of the model
- * Use some [regularization technique](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), such as [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#Dropout), which we will consider later.
+ * Use some [regularization technique](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), such as [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#dropout), which we will consider later.
 
 ## Overfitting and Bias-Variance Tradeoff
 
