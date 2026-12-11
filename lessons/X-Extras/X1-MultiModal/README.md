@@ -46,7 +46,7 @@ Neither a VQGAN nor a conventional GAN guarantees a coherent image for every inp
 
 To generate an image corresponding to a text prompt, we start with some random encoding vector that is passed through VQGAN to produce an image. Then CLIP is used to produce a loss function that shows how well the image corresponds to the text prompt. The goal then is to minimize this loss, using back propagation to adjust the input vector parameters.
 
-A great library that implements VQGAN+CLIP is [Pixray](http://github.com/pixray/pixray)
+A library that implemented VQGAN+CLIP was [Pixray](https://github.com/pixray/pixray). Its main branch has not changed since 2022, so treat it as a historical example rather than a tool to start with.
 
 ![Picture produced by Pixray](images/a_closeup_watercolor_portrait_of_young_male_teacher_of_literature_with_a_book.png) |  ![Picture produced by pixray](images/a_closeup_oil_portrait_of_young_female_teacher_of_computer_science_with_a_computer.png) | ![Picture produced by Pixray](images/a_closeup_oil_portrait_of_old_male_teacher_of_math.png)
 ----|----|----
