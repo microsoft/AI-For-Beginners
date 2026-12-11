@@ -30,7 +30,7 @@ We should especially mention the loss function that is used for segmentation. Wh
 
 ## Segmentation for Medical Imaging
 
-In this lesson, we will see the segmentation in action by training the network to recognize human nevi (also known as moles) on medical images. We will be using <a href="https://www.fc.up.pt/addi/ph2%20database.html">PH<sup>2</sup> Database</a> of dermoscopy images as the image source. This dataset contains 200 images of three classes: typical nevus, atypical nevus, and melanoma. All images also contain a corresponding **mask** that outlines the nevus.
+In this lesson, we will see the segmentation in action by training the network to recognize human nevi (also known as moles) on medical images. The image source is the PH² dermoscopic image database, described in [Mendonça and colleagues' 2013 paper (bibliographic record)](https://api.crossref.org/works/10.1109%2FEMBC.2013.6610779). The previous archive link is unavailable, and a current authorized download and its terms have not been verified. See the dataset setup note in either notebook before proceeding. This dataset contains 200 images of three classes: typical nevus, atypical nevus, and melanoma. All images also contain a corresponding **mask** that outlines the nevus.
 
 > ✅ This technique is particularly appropriate for this type of medical imaging, but what other real-world applications could you envision?
 
