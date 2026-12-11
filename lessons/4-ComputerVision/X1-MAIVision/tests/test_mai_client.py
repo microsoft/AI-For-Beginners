@@ -140,6 +140,16 @@ class ErrorTests(unittest.TestCase):
         self.assertEqual(caught.exception.status, 429)
         self.assertIn("7 seconds", str(caught.exception))
 
+    def test_redirects_are_reported_and_never_followed(self):
+        with FakeMAIServer() as elsewhere:
+            with FakeMAIServer("redirect", redirect_to=elsewhere.url) as server:
+                with self.assertRaises(mai.MAIRequestError) as caught:
+                    make_client(server).generate("anything")
+                self.assertEqual(len(server.requests), 1)
+            self.assertEqual(elsewhere.requests, [])
+        self.assertEqual(caught.exception.status, 307)
+        self.assertIn("redirect", str(caught.exception))
+
     def test_unauthorised_is_a_clear_error(self):
         with FakeMAIServer() as server:
             client = mai.MAIImageClient(server.url, "d", lambda: {})

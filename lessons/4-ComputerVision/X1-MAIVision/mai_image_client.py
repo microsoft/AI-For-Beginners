@@ -115,6 +115,7 @@ class MAIImageClient:
             json={"model": self.deployment, "prompt": prompt,
                   "width": width, "height": height},
             timeout=self.timeout,
+            allow_redirects=False,  # a redirect could carry your API key to another address
         )
         return _read_png(response)
 
@@ -140,6 +141,7 @@ class MAIImageClient:
             data={"model": self.deployment, "prompt": prompt},
             files=files,
             timeout=self.timeout,
+            allow_redirects=False,
         )
         return _read_png(response)
 
@@ -177,6 +179,12 @@ def _read_png(response):
 def _raise_for_status(response):
     status = response.status_code
     message = _error_message(response)
+    if 300 <= status < 400:
+        raise MAIRequestError(
+            status,
+            "The service answered with a redirect. This lab does not follow redirects, "
+            "so your key is never sent to another address. Check MAI_ENDPOINT.",
+        )
     if status == 429:
         wait = response.headers.get("Retry-After")
         hint = f" Retry after {wait} seconds." if wait else " Wait a minute and try again."

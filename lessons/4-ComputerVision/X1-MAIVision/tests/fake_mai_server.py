@@ -22,11 +22,12 @@ def make_png(width=8, height=8, color=(200, 80, 40)):
 
 
 class FakeMAIServer:
-    """Use as a context manager. `mode` is "ok", "filter", "ratelimit" or "badjson"."""
+    """Use as a context manager. `mode` is "ok", "filter", "ratelimit", "badjson" or "redirect"."""
 
-    def __init__(self, mode="ok", max_pixels=1_048_576):
+    def __init__(self, mode="ok", max_pixels=1_048_576, redirect_to=None):
         self.mode = mode
         self.max_pixels = max_pixels
+        self.redirect_to = redirect_to
         self.requests = []
         outer = self
 
@@ -52,6 +53,8 @@ class FakeMAIServer:
                 if not (self.headers.get("api-key") or
                         str(self.headers.get("Authorization", "")).startswith("Bearer ")):
                     return self._send(401, {"error": {"code": "401", "message": "no credentials"}})
+                if outer.mode == "redirect":
+                    return self._send(307, {}, {"Location": outer.redirect_to + self.path})
                 if outer.mode == "ratelimit":
                     return self._send(429, {"error": {"code": "429", "message": "rate limit"}},
                                       {"Retry-After": "7"})
