@@ -11,7 +11,7 @@ Segmentation can be viewed as **pixel classification**, whereas for **each** pix
 
 For instance segmentation, these sheep are different objects, but for semantic segmentation all sheep are represented by one class.
 
-<img src="images/instance_vs_semantic.jpeg" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="images/instance_vs_semantic.jpeg" width="50%">
 
 > Image from [this blog post](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
@@ -20,7 +20,7 @@ There are different neural architectures for segmentation, but they all have the
 * **Encoder** extracts features from input image
 * **Decoder** transforms those features into the **mask image**, with the same size and number of channels corresponding to the number of classes.
 
-<img src="images/segm.png" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="images/segm.png" width="80%">
 
 > Image from [this publication](https://arxiv.org/pdf/2001.05566.pdf)
 
