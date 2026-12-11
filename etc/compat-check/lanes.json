@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "description": "Lane definitions for etc/compat-check/check_lane.py. A lane pairs one Python interpreter with requirement sets that must resolve to wheels, plus sets that are known not to resolve (expected_fail) so a change shows up when a blocker clears. Never put a package index URL in this file: the index comes from the machine's pip configuration.",
+  "allowed_marker_overrides": ["os_name", "sys_platform", "platform_system", "platform_machine"],
+  "platforms": {
+    "win_amd64": {
+      "pip_platforms": ["win_amd64"],
+      "markers": {"os_name": "nt", "sys_platform": "win32", "platform_system": "Windows", "platform_machine": "AMD64"}
+    },
+    "manylinux2014_x86_64": {
+      "pip_platforms": ["manylinux2014_x86_64"],
+      "markers": {"os_name": "posix", "sys_platform": "linux", "platform_system": "Linux", "platform_machine": "x86_64"}
+    },
+    "manylinux_2_28_x86_64": {
+      "pip_platforms": [
+        "manylinux_2_28_x86_64", "manylinux_2_27_x86_64", "manylinux_2_26_x86_64", "manylinux_2_25_x86_64",
+        "manylinux_2_24_x86_64", "manylinux_2_23_x86_64", "manylinux_2_22_x86_64", "manylinux_2_21_x86_64",
+        "manylinux_2_20_x86_64", "manylinux_2_19_x86_64", "manylinux_2_18_x86_64", "manylinux2014_x86_64"
+      ],
+      "markers": {"os_name": "posix", "sys_platform": "linux", "platform_system": "Linux", "platform_machine": "x86_64"}
+    },
+    "macosx_14_0_arm64": {
+      "pip_platforms": ["macosx_14_0_arm64"],
+      "markers": {"os_name": "posix", "sys_platform": "darwin", "platform_system": "Darwin", "platform_machine": "arm64"}
+    }
+  },
+  "requirement_sets": {
+    "root-requirements": {"file": "requirements.txt", "note": "Course pins used by the root environment.yml and the Codespace."},
+    "devcontainer-requirements": {"file": ".devcontainer/requirements.txt", "note": "Dev container pins."},
+    "binder-requirements": {"file": "binder/requirements.txt", "note": "Binder pins."},
+    "nlp-pytorch-requirements": {"file": "lessons/5-NLP/requirements-pytorch.txt", "note": "NLP lesson, PyTorch track."},
+    "nlp-tf-requirements": {"file": "lessons/5-NLP/requirements-tf.txt", "note": "NLP lesson, TensorFlow track."},
+    "notebook-harness": {"file": "etc/notebook-tests/requirements.txt", "note": "Notebook test harness (nbclient and friends)."},
+    "environment-yml-pip": {"file": "environment.yml", "section": "pip", "note": "pip section of the root conda file; it includes requirements.txt."},
+    "binder-environment-yml-pip": {"file": "binder/environment.yml", "section": "pip", "note": "pip section of the Binder conda file."},
+    "devcontainer-environment-yml-pip": {"file": ".devcontainer/environment.yml", "section": "pip", "note": "pip section of the dev container conda file."},
+    "notebook-libraries": {
+      "inline": [
+        "matplotlib", "numpy", "scikit-learn", "pandas", "seaborn", "pillow", "opencv-python", "torch", "torchvision",
+        "torchinfo", "pytorch-lightning", "tqdm", "requests", "ipywidgets", "gymnasium", "rdflib", "owlrl",
+        "python-gedcom", "textblob", "transformers"
+      ],
+      "note": "Third-party imports of the 23 lane A notebooks that install from the index (static import scan). experta (Animals) and CLIP (Clip) install from GitHub and are not covered."
+    },
+    "cloud-foundry-stack": {
+      "inline": ["openai", "azure-identity", "azure-ai-projects", "agent-framework-foundry"],
+      "note": "Cloud Foundry and Agent Framework labs."
+    },
+    "tensorflow-stack": {
+      "inline": ["tensorflow>=2.22.0", "tensorflow-hub"],
+      "note": "TensorFlow 2.22 and TensorFlow Hub."
+    },
+    "tensorflow-datasets": {
+      "inline": ["tensorflow-datasets==4.9.6"],
+      "note": "The version the course pins. Pinning keeps pip from backtracking through old releases, which the index can answer with errors."
+    },
+    "scikit-image-stable": {
+      "inline": ["scikit-image>=0.26.0"],
+      "note": "Stable scikit-image; pip silently prefers a release candidate when no stable wheel exists, which the checker reports as NO WHEEL."
+    },
+    "foundry-local": {
+      "inline": ["foundry-local-sdk>=2.5.0", "agent-framework-foundry-local>=1.0.0b261106"],
+      "pre": true,
+      "note": "Foundry Local SDK and its Agent Framework provider (a beta, so --pre). The lower bounds make pip fail instead of silently picking an older release."
+    },
+    "onnxruntime-latest": {
+      "inline": ["onnxruntime>=1.32.0"],
+      "note": "Needed by foundry-local-sdk 2.5.0."
+    },
+    "gensim-latest": {
+      "inline": ["gensim>=4.4.0"],
+      "note": "Newest Gensim; 4.4.0 ships wheels up to Python 3.13."
+    },
+    "torchtext-legacy": {
+      "inline": ["torch==2.3.0", "torchtext==0.18.0"],
+      "note": "TorchText is retired; 0.18.0 is the last release and pairs with torch 2.3.0."
+    },
+    "gym-legacy": {
+      "inline": ["gym==0.26.2"],
+      "note": "Source-only on every Python."
+    },
+    "pygame-latest": {
+      "inline": ["pygame>=2.6.1"],
+      "note": "The pygame release that the course pins."
+    },
+    "pygame-ce": {
+      "inline": ["pygame-ce>=2.5.8"],
+      "note": "pygame-ce, the maintained fork that the plan suggests wherever rendering is needed."
+    },
+    "conda-pins-proxy": {
+      "inline": ["numpy==1.26.*", "scipy==1.13.*", "matplotlib==3.9.*", "pyarrow<26", "requests==2.32.*"],
+      "note": "pip wheels that match the conda pins in the three environment.yml files (numpy=1.26, scipy=1.13, matplotlib=3.9, pyarrow<26, requests=2.32). Conda packages are built separately, so this is only a proxy for them."
+    }
+  },
+  "matrix": {
+    "pythons": ["3.11", "3.12", "3.13", "3.14", "3.15.3"],
+    "platforms": ["win_amd64", "manylinux2014_x86_64", "manylinux_2_28_x86_64"],
+    "sets": [
+      "root-requirements", "devcontainer-requirements", "binder-requirements", "nlp-pytorch-requirements",
+      "nlp-tf-requirements", "notebook-harness", "environment-yml-pip", "binder-environment-yml-pip",
+      "devcontainer-environment-yml-pip"
+    ]
+  },
+  "lanes": {
+    "A": {
+      "title": "Python 3.15.3: harness, CI, cloud Foundry labs and PyTorch notebooks",
+      "python": "3.15.3",
+      "platforms": ["win_amd64", "manylinux_2_28_x86_64"],
+      "sets": ["notebook-harness", "notebook-libraries", "cloud-foundry-stack"],
+      "expected_fail": [
+        {
+          "set": "tensorflow-stack",
+          "packages": ["tensorflow"],
+          "reason": "TensorFlow 2.22.0 ships wheels for Python 3.10 to 3.14 only. The course default moves to 3.15 when TensorFlow, onnxruntime, a stable scikit-image and the Foundry Local SDK all support it."
+        },
+        {
+          "set": "onnxruntime-latest",
+          "packages": ["onnxruntime"],
+          "reason": "onnxruntime 1.32.0 ships wheels up to Python 3.14 only. The Foundry Local SDK needs it."
+        },
+        {
+          "set": "scikit-image-stable",
+          "packages": ["scikit-image"],
+          "reason": "scikit-image 0.26.0 has no Python 3.15 wheel. Only the 0.27.0 release candidate has one, and the checker does not accept release candidates."
+        },
+        {
+          "set": "foundry-local",
+          "packages": ["foundry-local-sdk", "agent-framework-foundry-local"],
+          "reason": "foundry-local-sdk 2.x and agent-framework-foundry-local 1.0.0b261106 declare Requires-Python >=3.11,<3.15."
+        }
+      ]
+    },
+    "B": {
+      "title": "Python 3.14: TensorFlow, scikit-image and Foundry Local",
+      "python": "3.14",
+      "platforms": ["win_amd64", "manylinux_2_28_x86_64"],
+      "sets": ["notebook-harness", "tensorflow-stack", "scikit-image-stable", "foundry-local", "onnxruntime-latest"],
+      "expected_fail": [
+        {
+          "set": "tensorflow-datasets",
+          "packages": ["promise"],
+          "reason": "tensorflow-datasets 4.9.6 needs promise, which is published only as a source release. A wheels-only check cannot install it; a normal install builds it, so this is not evidence about Python 3.14."
+        }
+      ]
+    },
+    "C": {
+      "title": "Python 3.12 (temporary): TorchText, Gensim and gym notebooks",
+      "python": "3.12",
+      "platforms": ["win_amd64", "manylinux_2_28_x86_64"],
+      "sets": ["notebook-harness", "torchtext-legacy", "gensim-latest"],
+      "expected_fail": [
+        {
+          "set": "gym-legacy",
+          "packages": ["gym"],
+          "reason": "gym 0.26.2 is published only as a source release, on every Python version. A wheels-only check cannot install it; a normal install builds it, so this is not evidence about Python 3.12."
+        }
+      ]
+    }
+  }
+}
