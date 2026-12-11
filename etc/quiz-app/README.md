@@ -4,7 +4,7 @@ These quizzes are the pre- and post-lecture quizzes for the AI curriculum at htt
 
 ## Adding a translated quiz set
 
-Add a quiz translation by creating matching quiz structures in the `assets/translations` folders. The canonical quizzes are in `assets/translations/en`. The quizzes are broken into several groupings by lesson. Make sure to align the numbering with the proper quiz section. There are 40 quizzes total in this curriculum, with the count starting at 0.
+Add a quiz translation by creating matching quiz structures in the `assets/translations` folders. The canonical quizzes are in `assets/translations/en`. The quizzes are broken into several groupings by lesson. Make sure to align the numbering with the proper quiz section. There are 48 quizzes in this curriculum: a pre-lecture and a post-lecture quiz for each of the 24 lessons.
 
 After editing the translations, edit the index.js file in the translation folder to import all the files following the conventions in `en`.
 
