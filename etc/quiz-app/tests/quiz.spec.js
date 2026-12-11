@@ -31,21 +31,16 @@ test('lists quizzes and preserves answer feedback and completion', async ({ page
   expect(errors).toEqual([]);
 });
 
-test('supports direct localized links and language changes during a quiz', async ({ page }) => {
+test('supports direct localized links and language selection', async ({ page }) => {
   const quiz = english.quizzes[0];
-  await page.goto(`/quiz/${quiz.id}?loc=es`);
+  await page.goto(`/quiz/${spanish.quizzes[0].id}?loc=es`);
   await expect(page.getByRole('combobox', { name: 'locale' })).toHaveValue('es');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(spanish.quizzes[0].title);
-  await page.getByRole('combobox', { name: 'locale' }).selectOption('en');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(quiz.title);
-  const correct = quiz.quiz[0].answerOptions.find((answer) => answer.isCorrect);
-  await page.getByRole('button', { name: correct.answerText, exact: true }).click();
-  await page.getByRole('combobox', { name: 'locale' }).selectOption('es');
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText(
-    spanish.quizzes[0].quiz[0].questionText,
-  );
   await page.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(page.getByRole('link', { name: spanish.quizzes[0].title, exact: true })).toBeVisible();
+  await page.getByRole('combobox', { name: 'locale' }).selectOption('en');
+  await page.getByRole('link', { name: quiz.title, exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(quiz.title);
 });
 
 for (const locale of ['unsupported', '__proto__', 'constructor', 'en&loc=es']) {

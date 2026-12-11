@@ -29,10 +29,6 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-      - name: Generate lockfile
-        run: |
-          npm install --package-lock-only --ignore-scripts
-          npm audit fix --package-lock-only --ignore-scripts
       - name: Install dependencies
         run: npm ci
       - name: Audit runtime and development dependencies
@@ -45,12 +41,9 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Test production app
         run: npm test
-      - name: Upload generated lockfile and production app
-        if: always()
+      - name: Upload production app
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: quiz-build
-          path: |
-            etc/quiz-app/package-lock.json
-            etc/quiz-app/dist
+          path: etc/quiz-app/dist
           retention-days: 5
