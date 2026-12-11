@@ -8,7 +8,7 @@ However, if we try to generate something really meaningful, like a painting at r
 
 The main idea of a GAN is to have two neural networks that will be trained against each other:
 
-<img src="images/gan_architecture.png" width="70%"/>
+<img src="images/gan_architecture.png" width="70%" alt="GAN architecture: a generator turns a noise vector into a fake painting; the discriminator must tell fake paintings from real ones."/>
 
 > Image by [Dmitry Soshnikov](http://soshnikov.com)
 
@@ -32,7 +32,7 @@ A Generator is slightly more tricky. You can consider it to be a reversed discri
 
 > ✅ Because the convolution layer is implemented as a linear filter traversing the image, deconvolution is essentially similar to convolution, and can be implemented using the same layer logic.
 
-<img src="images/gan_arch_detail.png" width="70%"/>
+<img src="images/gan_arch_detail.png" width="70%" alt="DCGAN in detail: the generator reshapes 100 random numbers and applies two deconvolution layers to make a flower painting; the discriminator passes an image through convolution layers to a feature vector and a classifier."/>
 
 > Image by [Dmitry Soshnikov](http://soshnikov.com)
 
