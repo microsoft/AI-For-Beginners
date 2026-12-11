@@ -63,6 +63,8 @@ Continue your learning in the following notebook:
 
 * [NER with TensorFlow](NER-TF.ipynb)
 
+> **Dataset.** `NER-TF.ipynb` trains on the Kaggle [Annotated Corpus for Named Entity Recognition](https://www.kaggle.com/datasets/abhinavwalia95/entity-annotated-corpus). The file `ner_dataset.csv` is not in this repository: download it from Kaggle and place it next to the notebook before you run it.
+
 ## Conclusion
 
 A NER model is a **token classification model**, which means that it can be used to perform token classification. This is a very common task in NLP, helping to recognize specific entities within text including places, names, dates, and more.
