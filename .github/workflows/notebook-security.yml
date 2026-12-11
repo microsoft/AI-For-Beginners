@@ -1,0 +1,62 @@
+name: Notebook security
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "lessons/**/*.ipynb"
+      - "examples/**/*.ipynb"
+      - ".github/scripts/notebook_security_sarif.py"
+      - ".github/scripts/test_notebook_security_sarif.py"
+      - ".github/workflows/notebook-security.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "lessons/**/*.ipynb"
+      - "examples/**/*.ipynb"
+      - ".github/scripts/notebook_security_sarif.py"
+      - ".github/scripts/test_notebook_security_sarif.py"
+      - ".github/workflows/notebook-security.yml"
+  schedule:
+    - cron: "23 9 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: Scan notebooks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Scan notebook security patterns
+        uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
+        with:
+          version: "0.17.7"
+          src: >-
+            lessons/**/*.ipynb
+            examples/**/*.ipynb
+          args: >-
+            check
+            --select S301,S307,S324,S501,S506,S602,S608
+            --output-format sarif
+            --output-file ruff-notebooks.sarif
+            --exit-zero
+
+      - name: Validate SARIF paths and filter notebook syntax diagnostics
+        run: |
+          python .github/scripts/test_notebook_security_sarif.py
+          python .github/scripts/notebook_security_sarif.py ruff-notebooks.sarif
+
+      - name: Upload notebook security findings
+        uses: github/codeql-action/upload-sarif@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+        with:
+          sarif_file: ruff-notebooks.sarif
+          category: /tool/ruff-notebooks
