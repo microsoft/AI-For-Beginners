@@ -1,0 +1,111 @@
+# =====================================================================
+# DRAFT FOR MAINTAINER REVIEW; NOT ACTIVE.
+#
+# This file lives in etc/compat-check/ci-draft/ on purpose. GitHub only runs
+# workflows from .github/workflows/, so nothing in this file runs until a
+# maintainer decides to copy it there (and reviews every line first).
+#
+# What it does: for each Python lane of the course (see etc/compat-check/lanes.json)
+# it asks pip's resolver, without installing anything, whether the lane's
+# requirement sets resolve to wheels. It never builds from source.
+#
+# Registry note: GitHub-hosted runners reach the PUBLIC package registry,
+# because no approved replica exists there. A green run therefore shows that the
+# public registry serves wheels for the lane; it does not prove that an
+# approved internal replica serves the same files. Run the same command on a
+# machine that is configured for the replica before relying on the result.
+# Do not add an index URL, token or credential to this file.
+# =====================================================================
+name: Python lane checks (draft, not active)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays 05:17 UTC; wheels for new Python releases appear over time
+  pull_request:
+    paths:
+      - "requirements.txt"
+      - "binder/requirements.txt"
+      - ".devcontainer/requirements.txt"
+      - "environment.yml"
+      - "binder/environment.yml"
+      - ".devcontainer/environment.yml"
+      - "lessons/5-NLP/requirements-*.txt"
+      - "etc/notebook-tests/requirements.txt"
+      - "etc/compat-check/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lane-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    name: Checker unit tests (offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Run the offline unit tests
+        run: python -m unittest discover -s etc/compat-check/tests -v
+
+  # The three lane jobs below only differ in the lane id. They run on one Linux
+  # runner because the resolver can judge Windows and Linux wheels from any host
+  # (pip --platform). The runner's own Python is only the tool that runs pip; the
+  # lane's Python version comes from lanes.json (--python-version).
+  lane-checks:
+    name: Lane ${{ matrix.lane }} - ${{ matrix.title }}
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: A
+            title: Python 3.15.3, core packages
+          - lane: B
+            title: Python 3.14, TensorFlow, scikit-image and Foundry Local
+          # Lane C is temporary: it exists for torchtext and legacy gym only.
+          # Delete this entry (and the lane in lanes.json) when those lessons move on.
+          - lane: C
+            title: Python 3.12, temporary legacy lane
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Check lane ${{ matrix.lane }}
+        # Exit code 0: every set RESOLVES or is an EXPECTED-FAIL listed in lanes.json.
+        # Exit code 1: a set has NO WHEEL, a CONFLICT or an UNEXPECTED-PASS (update lanes.json).
+        # Exit code 2: tool or index problem; retry, it is not evidence about the lane.
+        run: >
+          python etc/compat-check/check_lane.py
+          --lane ${{ matrix.lane }}
+          --jobs 2
+          --json lane-${{ matrix.lane }}.json
+          --markdown lane-${{ matrix.lane }}.md
+      - name: Publish the summary
+        if: always()
+        run: |
+          if [ -f "lane-${{ matrix.lane }}.md" ]; then
+            cat "lane-${{ matrix.lane }}.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: lane-${{ matrix.lane }}-results
+          path: |
+            lane-${{ matrix.lane }}.json
+            lane-${{ matrix.lane }}.md
+          if-no-files-found: ignore
+          retention-days: 30
