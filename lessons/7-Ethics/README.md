@@ -2,22 +2,22 @@
 
 You have almost finished this course, and I hope that by now you clearly see that AI is based on a number of formal mathematical methods that allow us to find relationships in data and train models to replicate some aspects of human behavior. At this point in history, we consider AI to be a very powerful tool to extract patterns from data, and to apply those patterns to solve new problems.
 
-## [Pre-lecture quiz](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/47)
 
 However, in science fiction we often see stories where AI presents a danger to humankind. Usually those stories are centered around some sort of AI rebellion, when AI decides to confront human beings. This implies that AI has some sort of emotion or can take decisions unforeseen by its developers.
 
-The kind of AI that we have learned about in this course is nothing more than large matrix arithmetic. It is a very powerful tool to help us solve our problems, and as any other powerful tool - it can be used for good and for bad purposes. Importantly, it can be *misused*.
+Many models in this course use numerical computation to learn patterns, while other AI systems use symbolic rules. Both can cause harm through misuse or through errors and design choices, even without malicious intent.
 
 ## Principles of Responsible AI
 
 To avoid this accidental or purposeful misuse of AI, Microsoft states the important [Principles of Responsible AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). The following concepts underpin these principles:
 
-* **Fairness** is related to the important problem of *model biases*, which can be caused by using biased data for training. For example, when we try to predict the probability of getting a software developer job for a person, the model is likely to give higher preference to males - just because the training dataset was likely biased towards a male audience. We need to carefully balance training data and investigate the model to avoid biases, and make sure that the model takes into account more relevant features.
-* **Reliability and Safety**. By their nature, AI models can make mistakes. A neural network returns probabilities, and we need to take it into account when making decisions. Every model has some precision and recall, and we need to understand that to prevent harm that wrong advice can cause.
-* **Privacy and Security** have some AI-specific implications. For example, when we use some data for training a model, this data becomes somehow "integrated" into the model. On one hand, that increases security and privacy, on the other - we need to remember which data the model was trained on.
-* **Inclusiveness** means that we are not building AI to replace people, but rather to augment people and make our work more creative. It is also related to fairness, because when dealing with underrepresented communities, most of the datasets we collect are likely to be biased, and we need to make sure that those communities are included and correctly handled by AI.
-* **Transparency**. This includes making sure that we are always clear about AI being used. Also, wherever possible, we want to use AI systems that are *interpretable*.
-* **Accountability**. When AI models come up with some decisions, it is not always clear who is responsible for those decisions. We need to make sure that we understand where responsibility of AI decisions lies. In most cases we would want to include human beings into the loop of making important decisions, so that actual people are made accountable.
+* **Fairness**: A hiring model trained on historical decisions can reproduce past discrimination. Examine data, outcomes, and error rates across relevant groups, with input from affected people. Balancing data alone does not guarantee fairness.
+* **Reliability and safety**: Models can make mistakes and may behave differently outside their test data. Evaluate performance in the intended setting, test foreseeable failures, and design safeguards appropriate to the potential harm. Not all model outputs are probabilities, and probabilities are not necessarily well calibrated.
+* **Privacy and security**: Training data can sometimes be memorized or exposed. Minimize sensitive data, protect access, and assess privacy and security risks throughout the system's lifecycle; training a model does not automatically make data private.
+* **Inclusiveness**: Involve people with different needs and backgrounds, including people with disabilities, when designing and evaluating systems. Check accessibility and whether the system works for groups underrepresented in the data.
+* **Transparency**: Explain when AI is used, its intended purpose, and important limitations. Interpretability can help people understand a system, but it does not by itself establish that the system is safe or fair.
+* **Accountability**: Identify the people and organizations responsible for decisions, monitoring, and remedies. Meaningful human oversight needs clear authority and a way to challenge or correct outcomes; simply adding a person to a workflow is not enough.
 
 ## Tools for Responsible AI
 
@@ -37,4 +37,4 @@ For more information about AI Ethics, please visit [this lesson](https://github.
 
 Take this [Learn Path](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste) to learn more about responsible AI.
 
-## [Post-lecture quiz](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/48)

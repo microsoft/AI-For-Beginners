@@ -14,11 +14,11 @@ Originally, computers were invented by [Charles Babbage](https://en.wikipedia.or
 
 > Photo by [Vickie Soshnikova](http://twitter.com/vickievalerie)
 
-> ✅ Defining the age of a person from his or her photograph is a task that cannot be explicitly programmed, because we do not know how we come up with a number inside our head when we do it.
+> ✅ Estimating a person's age from a photograph is difficult to express as a complete set of explicit rules. An estimate can be wrong or biased, so it should not be treated as a person's verified age.
 
 ---
 
-There are some tasks, however, that we do not explicitly know how to solve. Consider determining the age of a person from his/her photograph. We somehow learn to do it, because we have seen many examples of people of different age, but we cannot explicitly explain how we do it, nor can we program the computer to do it. This is exactly the kind of task that are of interest to **Artificial Intelligence** (AI for short).
+There are some tasks, however, for which it is difficult to write complete rules. Consider estimating a person's age from a photograph. A machine learning model can learn patterns from labeled examples instead of relying entirely on hand-written rules, though its estimates can still be inaccurate.
 
 ✅ Think of some tasks that you could offload to a computer that would benefit from AI. Consider the fields of finance, medicine, and the arts - how are these fields benefiting today from AI?
 
@@ -27,7 +27,7 @@ There are some tasks, however, that we do not explicitly know how to solve. Cons
 Weak AI | Strong AI
 ---------------------------------------|-------------------------------------
 Weak AI refers to AI systems that are designed and trained for a specific task or a narrow set of tasks.|Strong AI, or Artificial General Intelligence (AGI), refers to AI systems with human-level intelligence and understanding.
-These AI systems are not generally intelligent; they excel in performing a predefined task but lack true understanding or consciousness.|These AI systems have the ability to perform any intellectual task that a human being can do, adapt to different domains, and possess a form of consciousness or self-awareness.
+These AI systems can perform specific tasks, and some can handle a wide range of tasks, but this alone does not establish human-level general intelligence.|Definitions vary, but AGI generally refers to the ability to learn and perform a broad range of intellectual tasks. Consciousness is a separate, debated question rather than an agreed requirement.
 Examples of weak AI include virtual assistants like Siri or Alexa, recommendation algorithms used by streaming services, and chatbots that are designed for specific customer service tasks.|Achieving Strong AI is a long-term goal of AI research and would require the development of AI systems that can reason, learn, understand, and adapt across a wide range of tasks and contexts.
 Weak AI is highly specialized and does not possess human-like cognitive abilities or general problem-solving capabilities beyond its narrow domain.|Strong AI is currently a theoretical concept, and no AI system has reached this level of general intelligence.
 
@@ -46,7 +46,7 @@ To see the ambiguity of a term *intelligence*, try answering a question: "Is a c
 
 ---
 
-When speaking about AGI we need to have some way to tell if we have created a truly intelligent system. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) proposed a way called a **[Turing Test](https://en.wikipedia.org/wiki/Turing_test)**, which also acts like a definition of intelligence. The test compares a given system to something inherently intelligent - a real human being, and because any automatic comparison can be bypassed by a computer program, we use a human interrogator. So, if a human being is unable to distinguish between a real person and a computer system in text-based dialogue - the system is considered intelligent.
+When discussing AGI, researchers consider how to evaluate a system's abilities. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) proposed an imitation game, now commonly called the **[Turing Test](https://en.wikipedia.org/wiki/Turing_test)**. In one version, a human judge uses text conversation to try to distinguish a computer from a person. The result measures performance in that setting; it does not by itself establish general intelligence or consciousness.
 
 > A chat-bot called [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), developed in St.Petersburg, came close to passing the Turing test in 2014 by using a clever personality trick. It announced up front that it was a 13-year old Ukrainian boy, which would explain the lack of knowledge and some discrepancies in the text. The bot convinced 30% of the judges that it was human after a 5 minute dialogue, a metric that Turing believed a machine would be able to pass by 2000. However, one should understand that this does not indicate that we have created an intelligent system, or that a computer system has fooled the human interrogator - the system didn't fool the humans, but rather the bot creators did!
 
@@ -78,7 +78,7 @@ In a **top-down approach**, we try to model our reasoning.  Because we can follo
 
 People tend to have some rules in their head that guide their decision making processes. For example, when a doctor is diagnosing a patient, he or she may realize that a person has a fever, and thus there might be some inflammation going on inside the body. By applying a large set of rules to a specific problem a doctor may be able to come up with the final diagnosis.
 
-This approach relies heavily on **knowledge representation** and **reasoning**. Extracting knowledge from a human expert might be the most difficult part, because a doctor in many cases would not know exactly why he or she is coming up with a particular diagnosis. Sometimes the solution just comes up in his or her head without explicit thinking. Some tasks, such as determining the age of a person from a photograph, cannot be at all reduced to manipulating knowledge.
+This approach relies heavily on **knowledge representation** and **reasoning**. Extracting knowledge from a human expert can be difficult because people cannot always explain every step of a decision. For tasks such as estimating age from a photograph, writing a complete and reliable set of rules may be especially challenging.
 
 ### Bottom-Up Approach
 
@@ -112,7 +112,7 @@ Similarly, we can see how the approach towards creating “talking programs” (
 
 * Early programs of this kind such as [Eliza](https://en.wikipedia.org/wiki/ELIZA), were based on very simple grammatical rules and the re-formulation of the input sentence into a question.
 * Modern assistants, such as Cortana, Siri or Google Assistant are all hybrid systems that use Neural networks to convert speech into text and recognize our intent, and then employ some reasoning or explicit algorithms to perform required actions.
-* In the future, we may expect a complete neural-based model to handle dialogue by itself. The recent GPT and [Turing-NLG](https://www.microsoft.com/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft) family of neural networks show great success in this.
+* Modern large language models can generate dialogue across many topics. Applications can combine them with tools or other components, and their fluent responses can still be incorrect.
 
 <img alt="the Turing test's evolution" src="images/turing-test-evol.png" width="70%"/>
 
@@ -126,20 +126,22 @@ The huge recent growth in neural network research started around 2010, when larg
 
 > Image by [Dmitry Soshnikov](http://soshnikov.com)
 
-In 2012, [Convolutional Neural Networks](../4-ComputerVision/07-ConvNets/README.md) were first used in image classification, which led to a significant drop in classification errors (from almost 30% to 16.4%). In 2015, ResNet architecture from Microsoft Research [achieved human-level accuracy](https://doi.org/10.1109/ICCV.2015.123).
+In 2012, [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) showed the effectiveness of deep [convolutional neural networks](../4-ComputerVision/07-ConvNets/README.md) on ImageNet classification. CNNs had been used for image classification before 2012. In 2015, the ResNet architecture achieved a further improvement on the ImageNet classification benchmark ([paper](https://doi.org/10.1109/ICCV.2015.123)).
 
 Since then, Neural Networks demonstrated very successful behaviour in many tasks:
 
 ---
 
-Year | Human Parity achieved
+Year | Reported benchmark comparisons with humans
 -----|--------
 2015 | [Image Classification](https://doi.org/10.1109/ICCV.2015.123)
 2016 | [Conversational Speech Recognition](https://arxiv.org/abs/1610.05256)
 2018 | [Automatic Machine Translation](https://arxiv.org/abs/1803.05567) (Chinese-to-English)
 2020 | [Image Captioning](https://arxiv.org/abs/2009.13682)
 
-Over the past few years we have witnessed huge successes with large language models, such as BERT and GPT-3. This happened mostly due to the fact that there is a lot of general text data available that allows us to train models to capture the structure and meaning of texts, pre-train them on general text collections, and then specialize those models for more specific tasks. We will learn more about [Natural Language Processing](../5-NLP/README.md) later in this course.
+These comparisons apply to particular datasets, evaluation methods, and tasks; they do not imply that a system matches human ability in every setting.
+
+Large language models, such as BERT and GPT, are trained on large text collections and can be adapted for more specific tasks. Their outputs require evaluation, especially when mistakes can cause harm. We will learn more about [Natural Language Processing](../5-NLP/README.md) later in this course.
 
 ## 🚀 Challenge
 
