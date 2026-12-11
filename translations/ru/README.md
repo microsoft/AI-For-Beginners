@@ -1,24 +1,24 @@
-[![GitHub license](https://img.shields.io/github/license/microsoft/AI-For-Beginners.svg)](https://github.com/microsoft/AI-For-Beginners/blob/main/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/graphs/contributors/)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/issues/)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/pulls/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![Лицензия GitHub](https://img.shields.io/github/license/microsoft/AI-For-Beginners.svg)](https://github.com/microsoft/AI-For-Beginners/blob/main/LICENSE)
+[![Участники GitHub](https://img.shields.io/github/contributors/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/graphs/contributors/)
+[![Проблемы GitHub](https://img.shields.io/github/issues/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/issues/)
+[![Запросы на включение изменений GitHub](https://img.shields.io/github/issues-pr/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/pulls/)
+[![Мы рады вашим PR](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/AI-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/AI-For-Beginners/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/AI-For-Beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/AI-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/AI-For-Beginners/stargazers/)
+[![Наблюдатели GitHub](https://img.shields.io/github/watchers/microsoft/AI-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/AI-For-Beginners/watchers/)
+[![Форки GitHub](https://img.shields.io/github/forks/microsoft/AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/AI-For-Beginners/network/)
+[![Звёзды GitHub](https://img.shields.io/github/stars/microsoft/AI-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/AI-For-Beginners/stargazers/)
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)
 [![Gitter](https://badges.gitter.im/Microsoft/ai-for-beginners.svg)](https://gitter.im/Microsoft/ai-for-beginners?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-# Искусственный интеллект для начинающих - учебный план
+# Искусственный интеллект для начинающих — учебная программа
 
-|![Sketchnote by @girlie_mac https://twitter.com/girlie_mac](https://github.com/microsoft/AI-For-Beginners/raw/main/lessons/sketchnotes/ai-overview.png)|
+|![Скетчноут от @girlie_mac https://twitter.com/girlie_mac](https://github.com/microsoft/AI-For-Beginners/raw/main/lessons/sketchnotes/ai-overview.png)|
 |:---:|
-| ИИ для начинающих - _Скетчноут от [@girlie_mac](https://twitter.com/girlie_mac)_ |
+| ИИ для начинающих — _Скетчноут от [@girlie_mac](https://twitter.com/girlie_mac)_ |
 
-Изучите мир **Искусственного интеллекта** (ИИ) с нашим 12-недельным учебным планом из 24 уроков! Он включает практические занятия, викторины и лабораторные работы. Учебный план создан для начинающих и охватывает такие инструменты, как TensorFlow и PyTorch, а также этику в ИИ
+Исследуйте мир **искусственного интеллекта** (ИИ) с нашей учебной программой на 12 недель и 24 урока!  В программу входят практические уроки, тесты и лабораторные работы. Она подходит для начинающих и охватывает такие инструменты, как TensorFlow и PyTorch, а также вопросы этики в ИИ
 
 
 ### 🌐 Поддержка нескольких языков
@@ -26,11 +26,11 @@
 #### Переводы поддерживаются с помощью [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Manipuri (Meitei Mayek)](../mni/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](./README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Арабский](../ar/README.md) | [Бенгальский](../bn/README.md) | [Болгарский](../bg/README.md) | [Бирманский (Мьянма)](../my/README.md) | [Китайский (упрощённый)](../zh-CN/README.md) | [Китайский (традиционный, Гонконг)](../zh-HK/README.md) | [Китайский (традиционный, Макао)](../zh-MO/README.md) | [Китайский (традиционный, Тайвань)](../zh-TW/README.md) | [Хорватский](../hr/README.md) | [Чешский](../cs/README.md) | [Датский](../da/README.md) | [Нидерландский](../nl/README.md) | [Эстонский](../et/README.md) | [Финский](../fi/README.md) | [Французский](../fr/README.md) | [Немецкий](../de/README.md) | [Греческий](../el/README.md) | [Иврит](../he/README.md) | [Хинди](../hi/README.md) | [Венгерский](../hu/README.md) | [Индонезийский](../id/README.md) | [Итальянский](../it/README.md) | [Японский](../ja/README.md) | [Каннада](../kn/README.md) | [Кхмерский](../km/README.md) | [Корейский](../ko/README.md) | [Литовский](../lt/README.md) | [Малайский](../ms/README.md) | [Малаялам](../ml/README.md) | [Маратхи](../mr/README.md) | [Непальский](../ne/README.md) | [Нигерийский пиджин](../pcm/README.md) | [Норвежский](../no/README.md) | [Персидский (Фарси)](../fa/README.md) | [Польский](../pl/README.md) | [Португальский (Бразилия)](../pt-BR/README.md) | [Португальский (Португалия)](../pt-PT/README.md) | [Панджаби (Гурмукхи)](../pa/README.md) | [Румынский](../ro/README.md) | [Русский](./README.md) | [Сербский (Кириллица)](../sr/README.md) | [Словацкий](../sk/README.md) | [Словенский](../sl/README.md) | [Испанский](../es/README.md) | [Суахили](../sw/README.md) | [Шведский](../sv/README.md) | [Тагальский (Филиппинский)](../tl/README.md) | [Тамильский](../ta/README.md) | [Телугу](../te/README.md) | [Тайский](../th/README.md) | [Турецкий](../tr/README.md) | [Украинский](../uk/README.md) | [Урду](../ur/README.md) | [Вьетнамский](../vi/README.md)
 
-> **Предпочитаете клонировать локально?**
+> **Предпочитаете клонировать локально??**
 >
-> В этом репозитории содержится более 50 переводов, что значительно увеличивает размер загрузки. Чтобы клонировать без переводов, используйте разреженную загрузку:
+> В этом репозитории есть переводы более чем на 50 языков, что значительно увеличивает размер загрузки. Чтобы клонировать репозиторий без переводов, используйте разреженное извлечение:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -46,41 +46,41 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Это даст вам все необходимое для прохождения курса с гораздо более быстрой загрузкой.
+> Так вы получите всё необходимое для прохождения курса, но загрузка будет намного быстрее.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Если вы хотите поддержать дополнительные языки перевода, список доступных языков вы найдете [здесь](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
+**Если вам нужны дополнительные переводы, список поддерживаемых языков приведён [здесь](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
 
 ## Присоединяйтесь к сообществу
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-## 🤝 Вклад в развитие
+## 🤝 Участие в разработке
 
-Мы приветствуем вклад сообщества! Будь то исправление опечаток, улучшение документации или добавление новых примеров — ваша помощь делает этот учебный план лучше для всех. Ознакомьтесь с нашим руководством [CONTRIBUTING.md](CONTRIBUTING.md), чтобы начать.
+Мы рады вкладу сообщества! Исправляете ли вы опечатки, улучшаете документацию или добавляете примеры — ваша помощь делает эту учебную программу лучше для всех. Ознакомьтесь с нашим [CONTRIBUTING.md](CONTRIBUTING.md) руководством, чтобы начать.
 
 ## Чему вы научитесь
 
-**[Карта мыслей курса](http://soshnikov.com/courses/ai-for-beginners/mindmap.html)**
+**[Интеллект-карта курса](http://soshnikov.com/courses/ai-for-beginners/mindmap.html)**
 
-В этом учебном плане вы изучите:
+В рамках этой учебной программы вы изучите:
 
-* Различные подходы к искусственному интеллекту, включая «старый добрый» символический подход с **представлением знаний** и рассуждениями ([GOFAI](https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence)).
-* **Нейронные сети** и **глубокое обучение**, которые лежат в основе современного ИИ. Мы продемонстрируем концепции этих важных тем с помощью кода в двух самых популярных фреймворках - [TensorFlow](http://Tensorflow.org) и [PyTorch](http://pytorch.org).
-* **Нейронные архитектуры** для работы с изображениями и текстом. Мы рассмотрим последние модели, но, возможно, они будут немного отставать от новейших разработок.
+* Различные подходы к искусственному интеллекту, включая «старый добрый» символический подход с **представлением знаний** и логическим выводом ([GOFAI](https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence)).
+* **Нейронные сети** и **глубокое обучение**, — основу современного ИИ. Мы объясним ключевые идеи этих важных тем на примерах кода в двух самых популярных фреймворках — [TensorFlow](http://Tensorflow.org) и [PyTorch](http://pytorch.org).
+* **Архитектуры нейронных сетей** для работы с изображениями и текстом. Мы рассмотрим современные модели, хотя некоторые новейшие разработки могут быть освещены не полностью.
 * Менее популярные подходы к ИИ, такие как **генетические алгоритмы** и **мультиагентные системы**.
 
-Что не будет включено в этот учебный план:
+Что не входит в эту учебную программу:
 
-> [Найдите все дополнительные ресурсы по этому курсу в нашей коллекции Microsoft Learn](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)
+> [Все дополнительные материалы к этому курсу собраны в коллекции Microsoft Learn](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)
 
-* Бизнес-кейсы использования **ИИ в бизнесе**. Рекомендуем пройти обучающий путь [Введение в ИИ для бизнес-пользователей](https://docs.microsoft.com/learn/paths/introduction-ai-for-business-users/?WT.mc_id=academic-77998-bethanycheum) на Microsoft Learn или [AI Business School](https://www.microsoft.com/ai/ai-business-school/?WT.mc_id=academic-77998-bethanycheum), разработанный в сотрудничестве с [INSEAD](https://www.insead.edu/).
-* **Классическое машинное обучение**, которое хорошо изложено в нашем [Учебном плане по машинному обучению для начинающих](http://github.com/Microsoft/ML-for-Beginners).
-* Практические приложения ИИ, построенные с использованием **[Cognitive Services](https://azure.microsoft.com/services/cognitive-services/?WT.mc_id=academic-77998-bethanycheum)**. Для этого рекомендуем начать с модулей Microsoft Learn по [компьютерному зрению](https://docs.microsoft.com/learn/paths/create-computer-vision-solutions-azure-cognitive-services/?WT.mc_id=academic-77998-bethanycheum), [обработке естественного языка](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77998-bethanycheum), **[генеративному ИИ с Azure OpenAI Service](https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-openai/?WT.mc_id=academic-77998-bethanycheum)** и другим.
-* Конкретные ML **облачные фреймворки**, такие как [Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-bethanycheum), [Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/get-started-fabric/?WT.mc_id=academic-77998-bethanycheum) или [Azure Databricks](https://docs.microsoft.com/learn/paths/data-engineer-azure-databricks?WT.mc_id=academic-77998-bethanycheum). Рассмотрите возможность использования обучающих путей [Создание и эксплуатация решений машинного обучения с Azure Machine Learning](https://docs.microsoft.com/learn/paths/build-ai-solutions-with-azure-ml-service/?WT.mc_id=academic-77998-bethanycheum) и [Создание и эксплуатация решений машинного обучения с Azure Databricks](https://docs.microsoft.com/learn/paths/build-operate-machine-learning-solutions-azure-databricks/?WT.mc_id=academic-77998-bethanycheum).
-* **Разговорный ИИ** и **чат-боты**. Существует отдельный обучающий путь [Создание решений разговорного ИИ](https://docs.microsoft.com/learn/paths/create-conversational-ai-solutions/?WT.mc_id=academic-77998-bethanycheum), также можете ознакомиться с [этой статьей в блоге](https://soshnikov.com/azure/hello-bot-conversational-ai-on-microsoft-platform/) для подробностей.
-* **Глубокая математика**, лежащая в основе глубокого обучения. Для этого рекомендуем книгу [Deep Learning](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618) Иэна Гудфеллоу, Йошуа Бенгио и Аарона Курвиля, которая также доступна онлайн на [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/).
+* Примеры использования **ИИ в бизнесе**. Рекомендуем пройти курс [Введение в ИИ для бизнес-пользователей](https://docs.microsoft.com/learn/paths/introduction-ai-for-business-users/?WT.mc_id=academic-77998-bethanycheum) на Microsoft Learn или ознакомиться с [Школой ИИ для бизнеса](https://www.microsoft.com/en-us/ai/ai-business-school/?WT.mc_id=academic-77998-bethanycheum), созданной совместно с [INSEAD](https://www.insead.edu/).
+* **Классическое машинное обучение**, подробно описано в нашей [учебной программе «Машинное обучение для начинающих»](http://github.com/Microsoft/ML-for-Beginners).
+* Практические приложения ИИ на основе **[Cognitive Services](https://azure.microsoft.com/services/cognitive-services/?WT.mc_id=academic-77998-bethanycheum)**. Для этого рекомендуем начать с модулей Microsoft Learn по темам [компьютерного зрения](https://docs.microsoft.com/learn/paths/create-computer-vision-solutions-azure-cognitive-services/?WT.mc_id=academic-77998-bethanycheum), [обработки естественного языка](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77998-bethanycheum), **[генеративного ИИ с Azure OpenAI Service](https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-openai/?WT.mc_id=academic-77998-bethanycheum)** и другим.
+* Конкретные облачные **фреймворки машинного обучения**, например, [Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-bethanycheum), [Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/get-started-fabric/?WT.mc_id=academic-77998-bethanycheum)или [Azure Databricks](https://docs.microsoft.com/learn/paths/data-engineer-azure-databricks?WT.mc_id=academic-77998-bethanycheum). Рекомендуем ознакомиться с учебными программами [«Создание и эксплуатация решений машинного обучения с Azure Machine Learning»](https://docs.microsoft.com/learn/paths/build-ai-solutions-with-azure-ml-service/?WT.mc_id=academic-77998-bethanycheum) и [«Создание и эксплуатация решений машинного обучения с Azure Databricks»](https://docs.microsoft.com/learn/paths/build-operate-machine-learning-solutions-azure-databricks/?WT.mc_id=academic-77998-bethanycheum) .
+* **Разговорный ИИ** и **чат-боты**. Для этого есть отдельный учебный курс [«Создание решений на основе разговорного ИИ»](https://docs.microsoft.com/learn/paths/create-conversational-ai-solutions/?WT.mc_id=academic-77998-bethanycheum) , а также можно обратиться к [этой статье в блоге](https://soshnikov.com/azure/hello-bot-conversational-ai-on-microsoft-platform/) за дополнительной информацией.
+* **Сложная математика** в основе глубокого обучения. Рекомендуем книгу [«Глубокое обучение»](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618) Иэна Гудфеллоу, Ёшуа Бенджио и Аарона Курвиля, доступную также в интернете по адресу [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/).
 
-Для плавного введения в темы _ИИ в облаке_ вы можете пройти обучающий путь [Начало работы с искусственным интеллектом на Azure](https://docs.microsoft.com/learn/paths/get-started-with-artificial-intelligence-on-azure/?WT.mc_id=academic-77998-bethanycheum).
+Для знакомства с темами _облачного ИИ_ можно пройти учебный курс [«Начало работы с искусственным интеллектом в Azure»](https://docs.microsoft.com/learn/paths/get-started-with-artificial-intelligence-on-azure/?WT.mc_id=academic-77998-bethanycheum) .
 
 # Содержание
 
@@ -88,97 +88,97 @@
 | :-: | :------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------ |
 | 0  |                                 [Настройка курса](./lessons/0-course-setup/setup.md)                                 |                      [Настройка среды разработки](./lessons/0-course-setup/how-to-run.md)                       |   |
 | I  |               [**Введение в ИИ**](./lessons/1-Intro/README.md)      | | |
-| 01  |       [Введение и история ИИ](./lessons/1-Intro/README.md)       |           -                            | -  |
+| 01  |       [Введение в ИИ и его история](./lessons/1-Intro/README.md)       |           -                            | -  |
 | II |              **Символический ИИ**              |
 | 02  |       [Представление знаний и экспертные системы](./lessons/2-Symbolic/README.md)       |            [Экспертные системы](./lessons/2-Symbolic/Animals.ipynb) /  [Онтология](./lessons/2-Symbolic/FamilyOntology.ipynb) /[Граф понятий](./lessons/2-Symbolic/MSConceptGraph.ipynb)                             |  |
 | III |                        [**Введение в нейронные сети**](./lessons/3-NeuralNetworks/README.md) |||
-| 03  |                [Персептрон](./lessons/3-NeuralNetworks/03-Perceptron/README.md)                 |                       [Блокнот](./lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb)                      | [Лабораторная работа](./lessons/3-NeuralNetworks/03-Perceptron/lab/README.md) |
-| 04  |                   [Многослойный персептрон и создание собственного фреймворка](./lessons/3-NeuralNetworks/04-OwnFramework/README.md)                   |        [Блокнот](./lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb)        | [Лабораторная работа](./lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md) |
-| 05  |            [Введение в фреймворки (PyTorch/TensorFlow) и переобучение](./lessons/3-NeuralNetworks/05-Frameworks/README.md)             |           [PyTorch](./lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb) / [Keras](./lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Лабораторная работа](./lessons/3-NeuralNetworks/05-Frameworks/lab/README.md) |
-| IV  |            [**Компьютерное зрение**](./lessons/4-ComputerVision/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-computer-vision-pytorch/?WT.mc_id=academic-77998-cacaste) / [TensorFlow](https://docs.microsoft.com/learn/modules/intro-computer-vision-TensorFlow/?WT.mc_id=academic-77998-cacaste)| [Изучение компьютерного зрения на Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) |
+| 03  |                [Перцептрон](./lessons/3-NeuralNetworks/03-Perceptron/README.md)                 |                       [Блокнот](./lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb)                      | [Лабораторная работа](./lessons/3-NeuralNetworks/03-Perceptron/lab/README.md) |
+| 04  |                   [Многослойный перцептрон и создание собственного фреймворка](./lessons/3-NeuralNetworks/04-OwnFramework/README.md)                   |        [Блокнот](./lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb)        | [Лабораторная работа](./lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md) |
+| 05  |            [Введение во фреймворки (PyTorch/TensorFlow) и переобучение](./lessons/3-NeuralNetworks/05-Frameworks/README.md)             |           [PyTorch](./lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb) / [Keras](./lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Лабораторная работа](./lessons/3-NeuralNetworks/05-Frameworks/lab/README.md) |
+| IV  |            [**Компьютерное зрение**](./lessons/4-ComputerVision/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-computer-vision-pytorch/?WT.mc_id=academic-77998-cacaste) / [TensorFlow](https://docs.microsoft.com/learn/modules/intro-computer-vision-TensorFlow/?WT.mc_id=academic-77998-cacaste)| [Изучение компьютерного зрения в Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) |
 | 06  |            [Введение в компьютерное зрение. OpenCV](./lessons/4-ComputerVision/06-IntroCV/README.md)             |           [Блокнот](./lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb)         | [Лабораторная работа](./lessons/4-ComputerVision/06-IntroCV/lab/README.md) |
-| 07  |            [Свёрточные нейронные сети](./lessons/4-ComputerVision/07-ConvNets/README.md) &  [Архитектуры CNN](./lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md)             |           [PyTorch](./lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb) /[TensorFlow](./lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb)             | [Лабораторная работа](./lessons/4-ComputerVision/07-ConvNets/lab/README.md) |
-| 08  |            [Предварительно обученные сети и перенос обучения](./lessons/4-ComputerVision/08-TransferLearning/README.md) и [Трюки при обучении](./lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)             |           [PyTorch](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Лабораторная работа](./lessons/4-ComputerVision/08-TransferLearning/lab/README.md) |
+| 07  |            [Сверточные нейронные сети](./lessons/4-ComputerVision/07-ConvNets/README.md) &  [Архитектуры CNN](./lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md)             |           [PyTorch](./lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb) /[TensorFlow](./lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb)             | [Лабораторная работа](./lessons/4-ComputerVision/07-ConvNets/lab/README.md) |
+| 08  |            [Предварительно обученные сети и перенос обучения](./lessons/4-ComputerVision/08-TransferLearning/README.md) и [приёмы обучения](./lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)             |           [PyTorch](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Лабораторная работа](./lessons/4-ComputerVision/08-TransferLearning/lab/README.md) |
 | 09  |            [Автоэнкодеры и VAE](./lessons/4-ComputerVision/09-Autoencoders/README.md)             |           [PyTorch](./lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb)             |  |
 | 10  |            [Генеративно-состязательные сети и перенос художественного стиля](./lessons/4-ComputerVision/10-GANs/README.md)             |           [PyTorch](./lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/10-GANs/GANTF.ipynb)             |  |
 | 11  |            [Обнаружение объектов](./lessons/4-ComputerVision/11-ObjectDetection/README.md)             |         [TensorFlow](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb)             | [Лабораторная работа](./lessons/4-ComputerVision/11-ObjectDetection/lab/README.md) |
 | 12  |            [Семантическая сегментация. U-Net](./lessons/4-ComputerVision/12-Segmentation/README.md)             |           [PyTorch](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb)             |  |
-| V  |            [**Обработка естественного языка**](./lessons/5-NLP/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste) /[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-TensorFlow/?WT.mc_id=academic-77998-cacaste) | [Изучите обработку естественного языка на Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)|
-| 13  |            [Представление текста. Bow/TF-IDF](./lessons/5-NLP/13-TextRep/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb)             | |
+| V  |            [**Обработка естественного языка**](./lessons/5-NLP/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste) /[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-TensorFlow/?WT.mc_id=academic-77998-cacaste) | [Изучите обработку естественного языка в Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)|
+| 13  |            [Представление текста. Мешок слов/TF-IDF](./lessons/5-NLP/13-TextRep/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb)             | |
 | 14  |            [Семантические векторные представления слов. Word2Vec и GloVe](./lessons/5-NLP/14-Embeddings/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb)             |  |
-| 15  |            [Моделирование языка. Обучение собственных векторных представлений](./lessons/5-NLP/15-LanguageModeling/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb)             | [Лабораторная работа](./lessons/5-NLP/15-LanguageModeling/lab/README.md) |
+| 15  |            [Языковое моделирование. Обучение собственных эмбеддингов](./lessons/5-NLP/15-LanguageModeling/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb)             | [Лабораторная работа](./lessons/5-NLP/15-LanguageModeling/lab/README.md) |
 | 16  |            [Рекуррентные нейронные сети](./lessons/5-NLP/16-RNN/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNTF.ipynb)             |  |
 | 17  |            [Генеративные рекуррентные сети](./lessons/5-NLP/17-GenerativeNetworks/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativePyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativeTF.ipynb)             | [Лабораторная работа](./lessons/5-NLP/17-GenerativeNetworks/lab/README.md) |
 | 18  |            [Трансформеры. BERT.](./lessons/5-NLP/18-Transformers/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersPyTorch.ipynb) /[TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersTF.ipynb)             |  |
 | 19  |            [Распознавание именованных сущностей](./lessons/5-NLP/19-NER/README.md)             |           [TensorFlow](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/19-NER/NER-TF.ipynb)             | [Лабораторная работа](./lessons/5-NLP/19-NER/lab/README.md) |
-| 20  |            [Крупные языковые модели, программирование подсказок и задачи с малым количеством примеров](./lessons/5-NLP/20-LangModels/README.md)             |           [PyTorch](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb) | |
+| 20  |            [Большие языковые модели, программирование промптов и задачи с несколькими примерами](./lessons/5-NLP/20-LangModels/README.md)             |           [PyTorch](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb) | |
 | VI |            **Другие методы ИИ** || |
-| 21  |            [Генетические алгоритмы](./lessons/6-Other/21-GeneticAlgorithms/README.md)             |           [Тетрадь](./lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb) | |
+| 21  |            [Генетические алгоритмы](./lessons/6-Other/21-GeneticAlgorithms/README.md)             |           [Ноутбук](./lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb) | |
 | 22  |            [Глубокое обучение с подкреплением](./lessons/6-Other/22-DeepRL/README.md)             |           [PyTorch](./lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb) /[TensorFlow](./lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb)             | [Лабораторная работа](./lessons/6-Other/22-DeepRL/lab/README.md) |
 | 23  |            [Многоагентные системы](./lessons/6-Other/23-MultiagentSystems/README.md)             |  | |
 | VII |            **Этика ИИ** | | |
-| 24  |            [Этика ИИ и ответственный ИИ](./lessons/7-Ethics/README.md)             |           [Microsoft Learn: Принципы ответственного ИИ](https://docs.microsoft.com/learn/paths/responsible-ai-business-principles/?WT.mc_id=academic-77998-cacaste) | |
-| IX  |            **Дополнительно** | | |
-| 25  |            [Мультимодальные сети, CLIP и VQGAN](./lessons/X-Extras/X1-MultiModal/README.md)             |           [Тетрадь](./lessons/X-Extras/X1-MultiModal/Clip.ipynb)    | |
+| 24  |            [Этика ИИ и ответственный ИИ](./lessons/7-Ethics/README.md)             |           [Microsoft Learn: принципы ответственного ИИ](https://docs.microsoft.com/learn/paths/responsible-ai-business-principles/?WT.mc_id=academic-77998-cacaste) | |
+| IX  |            **Дополнительные материалы** | | |
+| 25  |            [Мультимодальные сети, CLIP и VQGAN](./lessons/X-Extras/X1-MultiModal/README.md)             |           [Ноутбук](./lessons/X-Extras/X1-MultiModal/Clip.ipynb)    | |
 
-## Каждый урок содержит
+## Каждый урок включает
 
-* Материалы для предварительного чтения
-* Исполняемые Jupyter Notebooks, которые часто специфичны для фреймворка (**PyTorch** или **TensorFlow**). Исполняемая тетрадь также содержит много теоретического материала, поэтому для понимания темы необходимо пройти хотя бы одну версию тетради (либо PyTorch, либо TensorFlow).
-* **Лабораторные работы** доступны для некоторых тем, которые дают возможность попробовать применить изученный материал к конкретной задаче.
-* Некоторые разделы содержат ссылки на модули [**MS Learn**](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum), которые охватывают связанные темы.
+* Материалы для предварительного изучения
+* Исполняемые ноутбуки Jupyter, часто предназначенные для конкретного фреймворка (**PyTorch** или **TensorFlow**). Исполняемый ноутбук также содержит много теоретического материала, поэтому, чтобы разобраться в теме, нужно изучить хотя бы одну версию ноутбука (либо для PyTorch, либо для TensorFlow).
+* **Лабораторные работы** доступны по некоторым темам и дают возможность попробовать применить изученный материал для решения конкретной задачи.
+* В некоторых разделах есть ссылки на [**MS Learn**](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) модули, посвящённые смежным темам.
 
-## Начало работы
+## С чего начать
 
 ### 🎯 Новичок в ИИ? Начните здесь!
 
-Если вы совсем новичок в ИИ и хотите быстрые практические примеры, ознакомьтесь с нашими [**Примерами для начинающих**](./examples/README.md)! В них есть:
+Если вы только начинаете знакомиться с ИИ и хотите быстро попробовать практические примеры, загляните в наши [**Примеры для начинающих**](./examples/README.md)! В них есть:
 
-- 🌟 **Привет, мир ИИ** - ваша первая программа ИИ (распознавание шаблонов)
-- 🧠 **Простая нейронная сеть** - Постройте нейронную сеть с нуля  
-- 🖼️ **Классификатор изображений** - Классификация изображений с подробными комментариями
-- 💬 **Анализ настроений текста** - Анализ положительных/отрицательных текстов
+- 🌟 **Привет, мир ИИ** — ваша первая программа ИИ (распознавание образов)
+- 🧠 **Простая нейронная сеть** — создайте нейронную сеть с нуля  
+- 🖼️ **Классификатор изображений** — классифицируйте изображения с подробными комментариями
+- 💬 **Тональность текста** — анализ положительных/и отрицательных текстов
 
-Эти примеры помогут вам понять концепции ИИ перед тем, как погрузиться в полный курс.
+Эти примеры помогут вам понять концепции ИИ, прежде чем переходить к полной программе курса.
 
-### 📚 Полная настройка учебной программы
+### 📚 Настройка для прохождения полного курса
 
-- Мы создали [урок по настройке](./lessons/0-course-setup/setup.md), который поможет вам настроить среду разработки. - Для преподавателей также есть [урок по настройке учебных программ](./lessons/0-course-setup/for-teachers.md)!
-- Как [запускать код в VSCode или Codespace](./lessons/0-course-setup/how-to-run.md)
+- Мы подготовили [урок по настройке](./lessons/0-course-setup/setup.md) среды разработки. Для преподавателей мы также подготовили [урок по настройке учебных программ](./lessons/0-course-setup/for-teachers.md) — он пригодится и вам!
+- Как [запустить код в VSCode или Codespace](./lessons/0-course-setup/how-to-run.md)
 
-Следуйте этим шагам:
+Выполните следующие действия:
 
-Форкните репозиторий: Нажмите на кнопку «Fork» в верхнем правом углу этой страницы.
+Создайте форк репозитория: нажмите кнопку «Fork» в правом верхнем углу этой страницы.
 
 Клонируйте репозиторий: `git clone https://github.com/microsoft/AI-For-Beginners.git`
 
-Не забудьте поставить звезду (🌟) этому репозиторию, чтобы позже его легче было найти.
+Не забудьте поставить звезду (🌟) этому репозиторию, чтобы потом было проще его найти.
 
-## Познакомьтесь с другими студентами
+## Знакомство с другими учащимися
 
-Присоединяйтесь к нашему [официальному Discord-серверу по ИИ](https://aka.ms/genai-discord?WT.mc_id=academic-105485-bethanycheum), чтобы познакомиться и общаться с другими учащимися этого курса и получать поддержку.
+Присоединяйтесь к [официальному серверу AI в Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-bethanycheum) чтобы познакомиться и пообщаться с другими участниками курса и получить поддержку.
 
-Если у вас есть отзывы о продукте или вопросы во время разработки, посетите наш [форум разработчиков Azure AI Foundry](https://aka.ms/foundry/forum)
+Если у вас есть отзывы о продукте или вопросы, возникшие при разработке, посетите [форум разработчиков Azure AI Foundry](https://aka.ms/foundry/forum)
 
-## Викторины 
+## Тесты 
 
-> **Примечание о викторинах**: Все викторины находятся в папке Quiz-app в etc\quiz-app, либо [онлайн здесь](https://ff-quizzes.netlify.app/). Они связаны с уроками, приложение викторин можно запускать локально или развертывать в Azure; следуйте инструкциям в папке `quiz-app`. Постепенно проходят локализацию.
+> **Примечание о тестах**: Все тесты находятся в папке Quiz-app в каталоге etc\quiz-app или [онлайн здесь](https://ff-quizzes.netlify.app/) Ссылки на них размещены в уроках; приложение с тестами можно запустить локально или развернуть в Azure. Следуйте инструкциям в `quiz-app` папке. Постепенно добавляются переводы.
 
 ## Нужна помощь
 
-Есть предложения или нашли орфографические ошибки или ошибки в коде? Создайте issue или pull request.
+Есть предложения или вы заметили орфографические ошибки либо ошибки в коде? Создайте issue или pull request.
 
 ## Особая благодарность
 
-* **✍️ Главный автор:** [Дмитрий Сошников](http://soshnikov.com), PhD
+* **✍️ Основной автор:** [Дмитрий Сошников](http://soshnikov.com), PhD
 * **🔥 Редактор:** [Джен Лупер](https://twitter.com/jenlooper), PhD
-* **🎨 Иллюстратор скетчей:** [Томоми Имура](https://twitter.com/girlie_mac)
-* **✅ Создатель викторин:** [Латифа Белло](https://github.com/CinnamonXI), [MLSA](https://studentambassadors.microsoft.com/)
-* **🙏 Основные участники:** [Евгений Пищик](https://github.com/Pe4enIks)
+* **🎨 Автор скетчноутов:** [Томоми Имура](https://twitter.com/girlie_mac)
+* **✅ Автор тестов:** [Латифа Белло](https://github.com/CinnamonXI), [MLSA](https://studentambassadors.microsoft.com/)
+* **🙏 Основные участники:** [Евгений Пищик](https://github.com/epishchik)
 
 ## Другие учебные программы
 
-Наша команда создает и другие учебные программы! Ознакомьтесь:
+Наша команда разрабатывает и другие учебные программы! Ознакомьтесь:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -191,7 +191,7 @@
 [![AZD для начинающих](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Edge AI для начинающих](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP для начинающих](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Агенты ИИ для начинающих](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ИИ-агенты для начинающих](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
@@ -203,7 +203,7 @@
 
 ---
  
-### Основные направления обучения
+### Основы обучения
 [![Машинное обучение для начинающих](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Наука о данных для начинающих](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![ИИ для начинающих](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
@@ -214,21 +214,21 @@
 
 ---
  
-### Серия Copilot
-[![Copilot для совместного программирования с ИИ](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+### Серия о Copilot
+[![Copilot для программирования с ИИ-помощником](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot для C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Приключения Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Приключение с Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## Получение помощи
+## Получить помощь
 
-Если вы застряли или у вас есть вопросы по разработке приложений ИИ. Присоединяйтесь к другим учащимся и опытным разработчикам для обсуждений MCP. Это поддерживающее сообщество, где приветствуются вопросы, и знания свободно делятся.
+Если вы застряли или у вас есть вопросы о создании приложений ИИ, присоединяйтесь к обсуждениям MCP с другими учащимися и опытными разработчиками. Здесь вас всегда готовы выслушать, а участники охотно делятся знаниями.
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Если у вас есть отзывы о продукте или вы нашли ошибки в процессе разработки, посетите:
+Если у вас есть отзывы о продукте или вы столкнулись с ошибками при разработке, посетите:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Форум разработчиков Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 
