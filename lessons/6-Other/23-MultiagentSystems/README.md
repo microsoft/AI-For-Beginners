@@ -132,7 +132,7 @@ Deliberative agents are much more complex than reactive, because they do not onl
 * **Desires** define what an agent wants to do, i.e. its goals. For example, the goal of the personal assistant agent above is to book a tour, and the goal of a hotel agent is to maximize profit.
 * **Intentions** are specific actions that an agent plans to achieve its goals. Actions typically change the environment and cause communication with other agents.
 
-There are some platforms available for building multi-agent systems, such as [JADE](https://jade.tilab.com/). [This paper](https://arxiv.org/ftp/arxiv/papers/2007/2007.08961.pdf) contains a review of multi-agent platforms, together with a brief history of multi-agent systems and their different usage scenarios.
+There are some platforms available for building multi-agent systems, such as [JADE](https://jade.tilab.com/). [This paper](https://arxiv.org/pdf/2007.08961) contains a review of multi-agent platforms, together with a brief history of multi-agent systems and their different usage scenarios.
 
 ## Conclusion
 
