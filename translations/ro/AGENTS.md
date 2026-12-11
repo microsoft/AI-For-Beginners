@@ -1,25 +1,25 @@
 # AGENTS.md
 
-## Prezentare generală a proiectului
+## Prezentarea proiectului
 
-AI for Beginners este un curriculum cuprinzător de 12 săptămâni și 24 de lecții, care acoperă fundamentele Inteligenței Artificiale. Acest depozit educațional include lecții practice folosind Jupyter Notebooks, teste și laboratoare interactive. Curriculumul acoperă:
+AI for Beginners este un curriculum cuprinzător de 12 săptămâni și 24 de lecții, care acoperă fundamentele inteligenței artificiale. Acest depozit educațional include lecții practice cu Jupyter Notebooks, chestionare și laboratoare practice. Curriculumul acoperă:
 
-- AI simbolic cu reprezentarea cunoștințelor și sisteme expert
+- IA simbolică, reprezentarea cunoștințelor și sisteme expert
 - Rețele neuronale și învățare profundă cu TensorFlow și PyTorch
 - Tehnici și arhitecturi de viziune computerizată
-- Procesarea limbajului natural (NLP), inclusiv transformatori și BERT
-- Subiecte specializate: Algoritmi genetici, Învățare prin întărire, Sisteme multi-agent
-- Etica AI și principii de AI responsabil
+- Procesarea limbajului natural (PLN) inclusiv transformere și BERT
+- Subiecte specializate: algoritmi genetici, învățare prin recompensă, sisteme multi-agent
+- Etica IA și principiile IA responsabile
 
-**Tehnologii cheie:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (pentru aplicația de teste)
+**Tehnologii-cheie:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (pentru aplicația de chestionare)
 
-**Arhitectură:** Depozit de conținut educațional cu Jupyter Notebooks organizate pe domenii tematice, completat de o aplicație de teste bazată pe Vue.js și suport extins pentru mai multe limbi.
+**Arhitectură:** Depozit de conținut educațional cu Jupyter Notebooks organizate pe domenii tematice, completat de o aplicație de chestionare bazată pe Vue.js și de suport extins pentru mai multe limbi.
 
 ## Comenzi de configurare
 
-### Mediu principal de dezvoltare (Python/Jupyter)
+### Mediul principal de dezvoltare (Python/Jupyter)
 
-Curriculumul este conceput să ruleze cu Python și Jupyter Notebooks. Abordarea recomandată este utilizarea miniconda:
+Curriculumul este conceput pentru a rula cu Python și Jupyter Notebooks. Abordarea recomandată este utilizarea miniconda:
 
 ```bash
 # Clone the repository
@@ -36,16 +36,16 @@ jupyter notebook
 jupyter lab
 ```
 
-### Alternativă: Utilizarea devcontainer
+### Alternativă: utilizarea devcontainer
 
 ```bash
 # Open in VS Code and select "Reopen in Container" when prompted
 # The devcontainer will automatically set up the environment
 ```
 
-### Configurarea aplicației de teste
+### Configurarea aplicației de chestionare
 
-Aplicația de teste este o aplicație separată Vue.js situată în `etc/quiz-app/`:
+Aplicația de chestionare este o aplicație Vue.js separată, aflată în `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -55,36 +55,36 @@ npm run build  # Production build
 npm run lint   # Lint and fix files
 ```
 
-## Flux de lucru pentru dezvoltare
+## Fluxul de lucru pentru dezvoltare
 
 ### Lucrul cu Jupyter Notebooks
 
 1. **Dezvoltare locală:**
-   - Activează mediul conda: `conda activate ai4beg`
-   - Pornește Jupyter: `jupyter notebook` sau `jupyter lab`
-   - Navighează la folderele lecțiilor și deschide fișierele `.ipynb`
-   - Rulează celulele interactiv pentru a urma lecțiile
+   - Activați mediul conda: `conda activate ai4beg`
+   - Porniți Jupyter: `jupyter notebook` sau `jupyter lab`
+   - Navigați la dosarele lecțiilor și deschideți `.ipynb` fișierele
+   - Rulați celulele interactiv pentru a parcurge lecțiile
 
 2. **VS Code cu extensia Python:**
-   - Deschide depozitul în VS Code
-   - Instalează extensia Python
-   - VS Code detectează automat și utilizează mediul conda
-   - Deschide fișierele `.ipynb` direct în VS Code
+   - Deschideți depozitul în VS Code
+   - Instalați extensia Python
+   - VS Code detectează și utilizează automat mediul conda
+   - Deschideți `.ipynb` fișierele direct în VS Code
 
 3. **Dezvoltare în cloud:**
-   - **GitHub Codespaces:** Click pe "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Folosește insigna Binder din README pentru a lansa în browser
-   - Notă: Binder are resurse limitate și unele restricții de acces web
+   - **GitHub Codespaces:** Faceți clic pe „Code” → „Codespaces” → „Create codespace on main”
+   - **Binder:** Utilizați insigna Binder din README pentru a lansa în browser
+   - Notă: Binder are resurse limitate și unele restricții privind accesul la web
 
-### Suport GPU pentru lecții avansate
+### Suport GPU pentru lecțiile avansate
 
 Lecțiile ulterioare beneficiază semnificativ de accelerarea GPU:
 
-- **Azure Data Science VM:** Utilizează VM-uri din seria NC cu suport GPU
-- **Azure Machine Learning:** Utilizează funcțiile notebook cu calcul GPU
-- **Google Colab:** Încarcă notebook-urile individual (are suport GPU gratuit)
+- **Azure Data Science VM:** Utilizați VM-uri din seria NC cu suport GPU
+- **Azure Machine Learning:** Utilizați funcțiile pentru notebookuri cu procesare GPU
+- **Google Colab:** Încărcați notebookurile individual (oferă suport GPU gratuit)
 
-### Dezvoltarea aplicației de teste
+### Dezvoltarea aplicației de chestionare
 
 ```bash
 cd etc/quiz-app
@@ -93,16 +93,16 @@ npm run serve  # Hot-reload development server at http://localhost:8080
 
 ## Instrucțiuni de testare
 
-Acesta este un depozit educațional axat pe conținut de învățare, nu pe testarea software. Nu există un set tradițional de teste.
+Acesta este un depozit educațional axat pe conținutul de învățare, nu pe testarea software-ului. Nu există o suită tradițională de teste.
 
 ### Metode de validare:
 
-1. **Jupyter Notebooks:** Rulează celulele secvențial pentru a verifica dacă exemplele de cod funcționează
-2. **Testarea aplicației de teste:** Testare manuală prin serverul de dezvoltare
-3. **Validarea traducerilor:** Verifică conținutul tradus în folderul `translations/`
-4. **Linting pentru aplicația de teste:** `npm run lint` în `etc/quiz-app/`
+1. **Jupyter Notebooks:** Executați celulele în ordine pentru a verifica dacă exemplele de cod funcționează
+2. **Testarea aplicației de chestionare:** Testare manuală prin intermediul serverului de dezvoltare
+3. **Validarea traducerilor:** Verificați conținutul tradus în dosarul `translations/` folder
+4. **Linting pentru aplicația de chestionare:** `npm run lint` în `etc/quiz-app/`
 
-### Executarea exemplelor de cod:
+### Rularea exemplelor de cod:
 
 ```bash
 # Activate environment first
@@ -119,17 +119,17 @@ jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 
 ### Stilul codului Python
 
-- Convenții standard Python pentru cod educațional
-- Cod clar și ușor de citit, prioritizând învățarea în detrimentul optimizării
-- Comentarii care explică conceptele cheie
-- Prietenos cu Jupyter Notebook: celulele ar trebui să fie cât mai autonome
-- Fără cerințe stricte de linting pentru conținutul lecțiilor
+- Convenții Python standard pentru codul educațional
+- Cod clar și ușor de citit, cu prioritate acordată învățării în locul optimizării
+- Comentarii care explică noțiunile-cheie
+- Adaptat pentru Jupyter Notebook: celulele ar trebui să fie autonome, pe cât posibil
+- Nu există cerințe stricte de linting pentru conținutul lecțiilor
 
-### JavaScript/Vue.js (Aplicația de teste)
+### JavaScript/Vue.js (Aplicația de chestionare)
 
-- Configurație ESLint în `etc/quiz-app/package.json`
-- Rulează `npm run lint` pentru a verifica și a corecta automat problemele
-- Convenții Vue 2.x
+- Configurația ESLint din `etc/quiz-app/eslint.config.js`
+- Rulați `npm run lint` pentru a verifica problemele sau `npm run lint -- --fix` pentru a aplica remedierile
+- Convenții Vue 3 Options API cu Vite și Node.js 24 LTS
 - Arhitectură bazată pe componente
 
 ### Organizarea fișierelor
@@ -153,13 +153,13 @@ etc/
 translations/                  # Multi-language translations
 ```
 
-## Construire și implementare
+## Compilare și implementare
 
 ### Conținut Jupyter
 
-Nu este necesar un proces de construire - Jupyter Notebooks sunt executate direct.
+Nu este necesar niciun proces de compilare - Jupyter Notebooks se execută direct.
 
-### Aplicația de teste
+### Aplicația de chestionare
 
 ```bash
 cd etc/quiz-app
@@ -177,38 +177,38 @@ npm run build  # Outputs to etc/quiz-app/dist/
 
 ### Site-ul de documentație
 
-Depozitul folosește Docsify pentru documentație:
-- `index.html` servește ca punct de intrare
-- Nu este necesară construirea - servit direct prin GitHub Pages
-- Acces la: https://microsoft.github.io/AI-For-Beginners/
+Depozitul utilizează Docsify pentru documentație:
+- `index.html` servește drept punct de intrare
+- Nu este necesară compilarea - este servit direct prin GitHub Pages
+- Accesați: https://microsoft.github.io/AI-For-Beginners/
 
 ## Ghid pentru contribuții
 
-### Procesul de Pull Request
+### Procesul de solicitare a modificărilor
 
-1. **Formatul titlului:** Titluri clare și descriptive care descriu schimbarea
-2. **Cerința CLA:** CLA Microsoft trebuie semnat (verificare automată)
-3. **Ghiduri de conținut:**
-   - Menține accentul educațional și abordarea prietenoasă pentru începători
-   - Testează toate exemplele de cod din notebook-uri
-   - Asigură-te că notebook-urile rulează cap-coadă
-   - Actualizează traducerile dacă modifici conținutul în limba engleză
-4. **Modificări ale aplicației de teste:** Rulează `npm run lint` înainte de a face commit
+1. **Formatul titlului:** Titluri clare și descriptive, care descriu modificarea
+2. **Cerința CLA:** Trebuie semnat CLA-ul Microsoft (verificare automată)
+3. **Ghid pentru conținut:**
+   - Păstrați accentul pe educație și o abordare potrivită începătorilor
+   - Testați toate exemplele de cod din notebookuri
+   - Asigurați-vă că notebookurile rulează de la început până la sfârșit
+   - Actualizați traducerile dacă modificați conținutul în engleză
+4. **Modificări ale aplicației de chestionare:** Rulați `npm run lint` înainte de a face commit
 
 ### Contribuții la traduceri
 
 - Traducerile sunt automatizate prin GitHub Actions folosind co-op-translator
-- Traducerile manuale se află în `translations/<language-code>/`
-- Traducerile pentru teste în `etc/quiz-app/src/assets/translations/`
-- Limbi suportate: peste 40 de limbi (vezi README pentru lista completă)
+- Traducerile manuale se adaugă în `translations/<language-code>/`
+- Traducerile chestionarelor se adaugă în `etc/quiz-app/src/assets/translations/`
+- Limbi acceptate: peste 40 de limbi (consultați README pentru lista completă)
 
 ### Domenii active de contribuție
 
-Vezi `etc/CONTRIBUTING.md` pentru nevoile actuale:
-- Secțiuni de învățare profundă prin întărire
-- Îmbunătățiri ale detectării obiectelor
+Consultați `etc/CONTRIBUTING.md` pentru nevoile actuale:
+- Secțiuni despre învățarea profundă prin recompensă
+- Îmbunătățiri pentru detectarea obiectelor
 - Exemple de recunoaștere a entităților numite
-- Mostre de antrenament pentru încorporări personalizate
+- Exemple de antrenare a embeddingurilor personalizate
 
 ## Configurarea mediului
 
@@ -232,31 +232,31 @@ jupyter
 
 Nu sunt necesare variabile de mediu speciale pentru utilizarea de bază.
 
-Pentru implementările Azure (aplicația de teste):
+Pentru implementările Azure (aplicația de chestionare):
 - `AZURE_STATIC_WEB_APPS_API_TOKEN` (setat automat de Azure)
 
 ## Depanare și rezolvarea problemelor
 
-### Probleme comune
+### Probleme frecvente
 
-**Problemă:** Crearea mediului conda eșuează
-- **Soluție:** Actualizează conda mai întâi: `conda update conda -y`
-- Asigură-te că ai suficient spațiu pe disc (recomandat 50GB)
+**Problemă:** Crearea mediului Conda eșuează
+- **Soluție:** Actualizați mai întâi conda: `conda update conda -y`
+- Asigurați-vă că există suficient spațiu pe disc (Se recomandă 50 GB)
 
-**Problemă:** Kernel-ul Jupyter nu este găsit
+**Problemă:** Kernelul Jupyter nu a fost găsit
 - **Soluție:** 
   ```bash
   conda activate ai4beg
   python -m ipykernel install --user --name ai4beg
   ```
 
-**Problemă:** GPU-ul nu este detectat în notebook-uri
+**Problemă:** GPU-ul nu este detectat în notebookuri
 - **Soluție:** 
-  - Verifică instalarea CUDA: `nvidia-smi`
-  - Verifică GPU-ul PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Verifică GPU-ul TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+  - Verificați instalarea CUDA: `nvidia-smi`
+  - Verificați GPU-ul PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
+  - Verificați GPU-ul TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
-**Problemă:** Aplicația de teste nu pornește
+**Problemă:** Aplicația de chestionare nu pornește
 - **Soluție:**
   ```bash
   cd etc/quiz-app
@@ -266,52 +266,54 @@ Pentru implementările Azure (aplicația de teste):
   ```
 
 **Problemă:** Binder expiră sau blochează descărcările
-- **Soluție:** Utilizează GitHub Codespaces sau configurarea locală pentru acces mai bun la resurse
+- **Soluție:** Utilizați GitHub Codespaces sau configurarea locală pentru acces mai bun la resurse
 
 ### Probleme de memorie
 
-Unele lecții necesită RAM semnificativ (recomandat 8GB+):
-- Utilizează VM-uri cloud pentru lecțiile care necesită multe resurse
-- Închide alte aplicații când antrenezi modele
-- Redu dimensiunile batch-urilor în notebook-uri dacă rămâi fără memorie
+Unele lecții necesită o cantitate semnificativă de memorie RAM (Se recomandă cel puțin 8 GB):
+- Utilizați VM-uri în cloud pentru lecțiile care necesită multe resurse
+- Închideți celelalte aplicații în timpul antrenării modelelor
+- Reduceți dimensiunile loturilor în notebookuri dacă rămâneți fără memorie
 
 ## Note suplimentare
 
 ### Pentru instructorii cursului
 
-- Vezi `lessons/0-course-setup/for-teachers.md` pentru ghid de predare
+- Consultați `lessons/0-course-setup/for-teachers.md` pentru îndrumări didactice
 - Lecțiile sunt autonome și pot fi predate în ordine sau selectate individual
-- Timp estimat: 12 săptămâni cu 2 lecții pe săptămână
+- Durată estimată: 12 săptămâni, cu 2 lecții pe săptămână
 
 ### Resurse cloud
 
 - **Azure for Students:** Credite gratuite disponibile pentru studenți
-- **Microsoft Learn:** Cursuri suplimentare legate pe parcurs
+- **Microsoft Learn:** Căi de învățare suplimentare, indicate pe parcurs
 - **Binder:** Gratuit, dar cu resurse limitate și unele restricții de rețea
 
 ### Opțiuni de execuție a codului
 
-1. **Local (Recomandat):** Control complet, performanță optimă, suport GPU
-2. **GitHub Codespaces:** VS Code bazat pe cloud, bun pentru acces rapid
-3. **Binder:** Jupyter bazat pe browser, gratuit dar limitat
-4. **Azure ML Notebooks:** Opțiune enterprise cu suport GPU
-5. **Google Colab:** Încarcă notebook-urile individual, disponibil nivel GPU gratuit
+1. **Local (Recomandat):** Control deplin, performanță optimă, suport GPU
+2. **GitHub Codespaces:** VS Code în cloud, potrivit pentru acces rapid
+3. **Binder:** Jupyter în browser, gratuit, dar cu resurse limitate
+4. **Azure ML Notebooks:** Opțiune pentru companii, cu suport GPU
+5. **Google Colab:** Încărcați notebookurile individual; este disponibil un nivel gratuit cu GPU
 
-### Lucrul cu notebook-uri
+### Lucrul cu notebookuri
 
-- Notebook-urile sunt concepute să fie rulate celulă cu celulă pentru învățare
-- Multe notebook-uri descarcă seturi de date la prima rulare (poate dura)
-- Unele modele necesită GPU pentru timpi rezonabili de antrenament
-- Modelele pre-antrenate sunt utilizate acolo unde este posibil pentru a reduce cerințele de calcul
+- Notebookurile sunt concepute pentru a fi rulate celulă cu celulă, în scopul învățării
+- Multe notebookuri descarcă seturi de date la prima rulare (poate dura ceva timp)
+- Unele modele necesită un GPU pentru durate de antrenare rezonabile
+- Se folosesc modele preantrenate ori de câte ori este posibil, pentru a reduce necesarul de resurse de calcul
 
-### Considerații de performanță
+### Considerații privind performanța
 
 - Lecțiile ulterioare de viziune computerizată (CNN-uri, GAN-uri) beneficiază de GPU
-- Lecțiile NLP cu transformatori pot necesita RAM semnificativ
-- Antrenamentul de la zero este educativ, dar consumă mult timp
-- Exemplele de învățare transferabilă minimizează timpul de antrenament
+- Lecțiile despre transformere PLN pot necesita multă memorie RAM
+- Antrenarea de la zero este educativă, dar consumă mult timp
+- Exemplele de transfer learning reduc timpul de antrenare
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de oameni. Nu ne asumăm responsabilitatea pentru neînțelegerile sau interpretările greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

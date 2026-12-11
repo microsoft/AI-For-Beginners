@@ -1,51 +1,51 @@
-# Introducere în Rețelele Neuronale
+# Introducere în rețelele neuronale
 
-![Sumar al conținutului introductiv despre Rețelele Neuronale într-un desen](../../../../translated_images/ro/ai-neuralnetworks.1c687ae40bc86e83.webp)
+![Rezumat ilustrat al conținutului despre rețelele neuronale](../../../../translated_images/ro/ai-neuralnetworks.1c687ae40bc86e83.webp)
 
-Așa cum am discutat în introducere, unul dintre modurile de a atinge inteligența este să antrenăm un **model de calculator** sau un **creier artificial**. Din mijlocul secolului XX, cercetătorii au încercat diferite modele matematice, până când în ultimii ani această direcție s-a dovedit a fi extrem de de succes. Astfel de modele matematice ale creierului sunt numite **rețele neuronale**.
+Așa cum am discutat în introducere, una dintre modalitățile de a obține inteligență este să antrenăm un **model de computer** sau un **creier artificial**. De la mijlocul secolului al XX-lea, cercetătorii au încercat diferite modele matematice, până când, în ultimii ani, această direcție s-a dovedit a avea un succes remarcabil. Astfel de modele matematice ale creierului se numesc **rețele neuronale**.
 
-> Uneori rețelele neuronale sunt numite *Rețele Neuronale Artificiale*, ANN-uri, pentru a indica faptul că vorbim despre modele, nu rețele reale de neuroni.
+> Uneori, rețelele neuronale sunt numite *Rețele neuronale artificiale*, ANNs, pentru a indica faptul că vorbim despre modele, nu despre rețele reale de neuroni.
 
-## Învățarea Automată
+## Învățare automată
 
-Rețelele neuronale fac parte dintr-o disciplină mai largă numită **Învățare Automată**, al cărei scop este să folosească date pentru a antrena modele de calculator capabile să rezolve probleme. Învățarea Automată constituie o mare parte din Inteligența Artificială, însă nu acoperim în mod clasic Învățarea Automată în acest curriculum.
+Rețelele neuronale fac parte dintr-un domeniu mai larg numit **Învățare automată**, al cărui scop este să folosească date pentru a antrena modele de computer capabile să rezolve probleme. Învățarea automată reprezintă o mare parte a inteligenței artificiale; cu toate acestea, în această programă nu abordăm învățarea automată clasică.
 
-> Vizitați curriculum-ul nostru separat **[Învățarea Automată pentru Începători](http://github.com/microsoft/ml-for-beginners)** pentru a afla mai multe despre Învățarea Automată clasică.
+> Consultați programa noastră separată despre **[Învățare automată pentru începători](http://github.com/microsoft/ml-for-beginners)** pentru a afla mai multe despre învățarea automată clasică.
 
-În Învățarea Automată, presupunem că avem un set de date cu exemple **X**, și valorile de ieșire corespunzătoare **Y**. Exemplele sunt adesea vectori N-dimensionali care constau în **caracteristici**, iar ieșirile sunt numite **etichete**.
+În învățarea automată, presupunem că avem un set de date cu exemple **X**, și valori de ieșire corespunzătoare **Y**. Exemplele sunt adesea vectori N-dimensionali, alcătuiți din **caracteristici**, iar valorile de ieșire se numesc **etichete**.
 
-Vom considera cele două probleme cele mai comune în învățarea automată:
+Vom analiza cele mai frecvente două probleme de învățare automată:
 
-* **Clasificare**, unde trebuie să clasificăm un obiect de intrare în două sau mai multe clase.
-* **Regresie**, unde trebuie să prezicem un număr numeric pentru fiecare dintre eșantioanele de intrare.
+* **Clasificare**, unde trebuie să clasificăm un obiect de intrare în una dintre două sau mai multe clase.
+* **Regresie**, unde trebuie să prezicem o valoare numerică pentru fiecare dintre eșantioanele de intrare.
 
-> Atunci când reprezentăm intrările și ieșirile ca tensori, setul de date de intrare este o matrice de dimensiune M&times;N, unde M este numărul de eșantioane și N este numărul de caracteristici. Etichetele de ieșire Y sunt vectorul de dimensiune M.
+> Când reprezentăm intrările și ieșirile ca tensori, setul de date de intrare este o matrice de dimensiunea M&times;N, unde M este numărul de eșantioane, iar N este numărul de caracteristici. Etichetele de ieșire Y formează un vector de dimensiunea M.
 
-În acest curriculum, ne vom concentra doar pe modelele de rețele neuronale.
+În această programă, ne vom concentra doar asupra modelelor de rețele neuronale.
 
-## Un Model al Neuronului
+## Un model de neuron
 
-Din biologie știm că creierul nostru constă din celule neuronale (neuroni), fiecare având multiple "intrări" (dendrite) și o singură "ieșire" (axon). Atât dendritele, cât și axonii pot conduce semnale electrice, iar conexiunile dintre ele — cunoscute ca sinapse — pot prezenta grade variabile de conductivitate, reglate de neurotransmițători.
+Din biologie știm că creierul nostru este alcătuit din celule nervoase (neuroni), fiecare având mai multe „intrări” (dendrite) și o singură „ieșire” (axon). Atât dendritele, cât și axonii pot transmite semnale electrice, iar conexiunile dintre ele — cunoscute drept sinapse — pot avea grade diferite de conductivitate, reglate de neurotransmițători.
 
-![Model al unui Neuron](../../../../translated_images/ro/synapse-wikipedia.ed20a9e4726ea1c6.webp) | ![Model al unui Neuron](../../../../translated_images/ro/artneuron.1a5daa88d20ebe6f.webp)
+![Modelul unui neuron](../../../../translated_images/ro/synapse-wikipedia.ed20a9e4726ea1c6.webp) | ![Modelul unui neuron](../../../../translated_images/ro/artneuron.1a5daa88d20ebe6f.webp)
 ----|----
-Neuron Real *([Imagine](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) de pe Wikipedia)* | Neuron Artificial *(Imagine de Autor)*
+Neuron real *([Imagine](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) de pe Wikipedia)* | Neuron artificial *(Imagine realizată de autor)*
 
-Astfel, cel mai simplu model matematic al unui neuron conține mai multe intrări X<sub>1</sub>, ..., X<sub>N</sub> și o ieșire Y, precum și o serie de ponderi W<sub>1</sub>, ..., W<sub>N</sub>. O ieșire este calculată ca:
+Așadar, cel mai simplu model matematic al unui neuron conține mai multe intrări X<sub>1</sub>, ..., X<sub>N</sub> și o ieșire Y, precum și o serie de ponderi W<sub>1</sub>, ..., W<sub>N</sub>. O ieșire se calculează astfel:
 
 <img src="../../../../translated_images/ro/netout.1eb15eb76fd76731.webp" alt="Y = f\left(\sum_{i=1}^N X_iW_i\right)" width="131" height="53" align="center"/>
 
-unde f este o **funcție de activare** non-liniară.
+unde f este o **funcție de activare**.
 
-> Primele modele ale neuronului au fost descrise în lucrarea clasică [Un calcul logic al ideilor imanente în activitatea nervoasă](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) de Warren McCullock și Walter Pitts în 1943. Donald Hebb, în cartea sa "[Organizarea Comportamentului: O Teorie Neuropsihologică](https://books.google.com/books?id=VNetYrB8EBoC)", a propus modul în care aceste rețele pot fi antrenate.
+> Primele modele de neuron au fost descrise în lucrarea clasică [Un calcul logic al ideilor inerente activității nervoase](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) de Warren McCullock și Walter Pitts, în 1943. Donald Hebb, în cartea sa „[Organizarea comportamentului: o teorie neuropsihologică](https://books.google.com/books?id=VNetYrB8EBoC)”, a propus o modalitate de antrenare a acestor rețele.
 
-## În această Secțiune
+## În această secțiune
 
 În această secțiune vom învăța despre:
-* [Perceptron](03-Perceptron/README.md), unul dintre primele modele de rețele neuronale pentru clasificarea în două clase
-* [Rețele multi-stratificate](04-OwnFramework/README.md) cu un caiet asociat [cum să construim propriul nostru cadru](04-OwnFramework/OwnFramework.ipynb)
-* [Cadre pentru Rețele Neuronale](05-Frameworks/README.md), cu aceste caiete: [PyTorch](05-Frameworks/IntroPyTorch.ipynb) și [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
-* [Overfitting](../../../../lessons/3-NeuralNetworks/05-Frameworks#overfitting)
+* [Perceptron](03-Perceptron/README.md), unul dintre primele modele de rețea neuronală pentru clasificarea în două clase
+* [Rețele multistrat](04-OwnFramework/README.md) cu un caiet de lucru asociat [cum să ne construim propriul cadru de lucru](04-OwnFramework/OwnFramework.ipynb)
+* [Cadre de lucru pentru rețele neuronale](05-Frameworks/README.md), cu aceste caiete de lucru: [PyTorch](05-Frameworks/IntroPyTorch.ipynb) și [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
+* [Supraînvățare](05-Frameworks/README.md#overfitting)
 
 ---
 

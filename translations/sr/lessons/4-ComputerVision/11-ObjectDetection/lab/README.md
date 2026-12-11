@@ -1,14 +1,14 @@
-# Детекција глава уз помоћ Hollywood Heads Dataset-а
+# Детекција глава помоћу скупа података Hollywood Heads
 
-Лабораторијски задатак из [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Лабораторијски задатак из [наставног програма AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Задатак
 
-Бројање људи на видео стриму са надзорних камера је важан задатак који нам омогућава да проценимо број посетилаца у продавницама, најпрометније сате у ресторану, итд. Да бисмо решили овај задатак, потребно је да будемо у могућности да детектујемо људске главе из различитих углова. За тренирање модела за детекцију објеката који детектује људске главе, можемо користити [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
+Бројање људи у видео-току са надзорне камере важан је задатак који ће нам омогућити да проценимо број посетилаца у продавници, време највеће гужве у ресторану итд. Да бисмо решили овај задатак, треба да можемо да детектујемо људске главе из различитих углова. За обучавање модела за детекцију објеката ради детектовања људских глава можемо да користимо [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
-## О датасету
+## Скуп података
 
-[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) садржи 369,846 људских глава означених у 224,740 кадрова из холивудских филмова. Датасет је доступан у формату [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC), где за сваку слику постоји XML датотека са описом која изгледа овако:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) садржи 369.846 људских глава означених у 224.740 филмских кадрова из холивудских филмова. Доступан је у [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) формату, у коме за сваку слику постоји и XML описна датотека која изгледа овако:
 
 ```xml
 <annotation>
@@ -48,19 +48,24 @@
 </annotation>
 ```
 
-У овом датасету постоји само једна класа објеката `head`, и за сваку главу добијате координате оквирне кутије (bounding box). XML можете парсирати уз помоћ Python библиотека, или користити [ову библиотеку](https://pypi.org/project/pascal-voc/) за директан рад са PASCAL VOC форматом.
+У овом скупу података постоји само једна класа објеката `head`, а за сваку главу добијате координате оквира који је ограничава. XML можете да обрадите помоћу Python библиотека или да користите [ову библиотеку](https://pypi.org/project/pascal-voc/) за непосредан рад са форматом PASCAL VOC.
 
-## Тренирање модела за детекцију објеката
+## Обучавање модела за детекцију објеката 
 
-Можете тренирати модел за детекцију објеката на један од следећих начина:
+Модел за детекцију објеката можете да обучите на један од следећих начина:
 
-* Уз помоћ [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) и његовог Python API-ја за програмско тренирање модела у облаку. Custom Vision неће моћи да користи више од неколико стотина слика за тренирање модела, па ћете можда морати да ограничите датасет.
-* Уз помоћ примера из [Keras туторијала](https://keras.io/examples/vision/retinanet/) за тренирање RetinaNet модела.
-* Уз помоћ [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) уграђеног модула у torchvision.
+* Коришћењем [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) и његовог Python API-ја за програмско обучавање модела у облаку. Custom Vision неће моћи да користи више од неколико стотина слика за обучавање модела, па ћете можда морати да ограничите скуп података.
+* Коришћењем примера из [Keras упутства](https://keras.io/examples/vision/retinanet/) за обучавање модела RetinaNet.
+* Коришћењем [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) уграђеног модула у torchvision-у.
+* Финим подешавањем унапред обученог детектора из torchvision-а, као што је описано у [упутству за фино подешавање детекције објеката у TorchVision-у](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Ово је најбржи начин да добијете добар резултат на малом подскупу података; свеска [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) показује како да учитате и покренете такав детектор.
 
 ## Закључак
 
-Детекција објеката је задатак који се често захтева у индустрији. Иако постоје услуге које се могу користити за извршавање детекције објеката (као што је [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), важно је разумети како детекција објеката функционише и бити у могућности да тренирате сопствене моделе.
+Детекција објеката је задатак који се често захтева у индустрији. Иако постоје неке услуге које могу да се користе за обављање детекције објеката (као што је [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), важно је разумети како функционише детекција објеката и бити у стању да обучите сопствене моделе.
 
-**Одрицање од одговорности**:  
-Овај документ је преведен коришћењем услуге за превођење помоћу вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако се трудимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати меродавним извором. За критичне информације препоручује се професионални превод од стране људи. Не преузимамо одговорност за било каква погрешна тумачења или неспоразуме који могу настати услед коришћења овог превода.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
