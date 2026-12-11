@@ -55,7 +55,7 @@ Suppose we want to measure how well a given class of objects $C$ is recognized. 
 2. Depending on the threshold, we will get more or less objects detected in the image, and different values of precision and recall.
 3. The curve will look like this:
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png" alt="Precision-recall curve for the class Person: precision stays close to 1.0 as recall rises to about 0.8, then drops sharply toward 0.2."/>
 
 > *Image from [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
@@ -69,7 +69,7 @@ $$
 
 We shall consider only those detections, for which IoU is above a certain value. For example, in PASCAL VOC dataset typically $\mbox{IoU Threshold} = 0.5$ is assumed, while in COCO AP is measured for different values of $\mbox{IoU Threshold}$.
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png" alt="Precision-recall curves for the class Person at IoU thresholds from 0.50 to 0.95. The stricter the threshold, the lower the maximum recall: about 1.0 at 0.50, about 0.5 at 0.80 and almost 0 at 0.95."/>
 
 > *Image from [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
