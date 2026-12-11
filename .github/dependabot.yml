@@ -28,6 +28,14 @@ updates:
       - "/.devcontainer"
       - "/binder"
       - "/lessons/5-NLP"
+    groups:
+      python-dependencies:
+        applies-to: "version-updates"
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      python-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
     schedule:
       interval: "weekly"
     cooldown:
