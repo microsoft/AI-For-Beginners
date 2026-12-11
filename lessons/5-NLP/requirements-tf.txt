@@ -7,7 +7,8 @@ opencv-python==4.5.1.48
 Pillow==13.0.0
 scikit-learn
 scipy
-TensorFlow
-TensorFlow_datasets
-TensorFlow_text
-transformers==5.26.0
+keras==2.13.1
+TensorFlow==2.13.1
+TensorFlow_datasets==4.9.2
+TensorFlow_text==2.13.0
+transformers==4.44.2

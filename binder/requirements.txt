@@ -2,7 +2,7 @@ gensim==4.3.3
 gym==0.26.2
 huggingface==0.0.1
 imageio==2.35.0
-keras==3.16.0
+keras==2.13.1
 nltk==3.10.4
 pandas==2.2.2
 pillow==13.0.0
