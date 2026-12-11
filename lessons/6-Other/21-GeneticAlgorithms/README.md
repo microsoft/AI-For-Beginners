@@ -2,7 +2,7 @@
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/41)
 
-**Genetic Algorithms** (GA) are based on an **evolutionary approach** to AI, in which a population of candidate solutions evolves to search for a good solution. They do not guarantee an optimal result. They were proposed in 1975 by [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland).
+**Genetic Algorithms** (GA) are based on an **evolutionary approach** to AI, in which a population of candidate solutions evolves to search for a good solution. Genetic algorithms do not guarantee an optimal result. The method was proposed in 1975 by [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland).
 
 Genetic Algorithms are based on the following ideas:
 
