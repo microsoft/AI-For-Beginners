@@ -63,7 +63,7 @@ Next, we need to capture some patterns within our sequence. To do this, transfor
 
 In transformers, we use **Multi-Head Attention** in order to give the network the power to capture several different types of dependencies, eg. long-term vs. short-term word relations, co-reference vs. something else, etc.
 
-[TensorFlow Notebook](TransformersTF.ipynb) contains more detains on the implementation of transformer layers.
+[TensorFlow Notebook](TransformersTF.ipynb) contains more details on the implementation of transformer layers.
 
 ### Encoder-Decoder Attention
 
