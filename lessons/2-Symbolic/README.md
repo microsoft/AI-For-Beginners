@@ -208,7 +208,7 @@ GROUP BY ?eyeColorLabel
 ## ✍️ Exercise: A Family Ontology
 
 
-See [FamilyOntology.ipynb](FamilyOntology.ipynb) for an example of using Semantic Web techniques to reason about family relationships. We will take a family tree represented in common GEDCOM format and an ontology of family relationships and build a graph of all family relationships for given set of individuals.
+See the [family ontology notebook](FamilyOntology.ipynb) for an example of using Semantic Web techniques to reason about family relationships. We will take a family tree represented in common GEDCOM format and an ontology of family relationships and build a graph of all family relationships for given set of individuals.
 
 ## Microsoft Concept Graph
 
@@ -222,7 +222,7 @@ The original project also published a downloadable text file of entity pairs. Th
 
 ## ✍️ Exercise: A Concept Graph
 
-Try the [MSConceptGraph.ipynb](MSConceptGraph.ipynb) notebook to explore how ConceptNet relations can help group news articles into several categories.
+Try the [Concept Graph notebook](MSConceptGraph.ipynb) to explore how ConceptNet relations can help group news articles into several categories.
 
 ## Conclusion
 
