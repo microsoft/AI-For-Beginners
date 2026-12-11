@@ -1,0 +1,89 @@
+{
+  "description": "SYNTHETIC samples that each trip one lifecycle rule. The paths are placeholders, not files in this repository. Run it against records.json with --reference-date 2026-12-11: every sample must be rejected.",
+  "samples": [
+    {
+      "sample_path": "example-samples/rejections/deprecation-on-cutoff.ipynb",
+      "publisher": "Example Publisher",
+      "model": "example-deprecation-on-cutoff-model",
+      "version": "1",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade"
+    },
+    {
+      "sample_path": "example-samples/rejections/unknown-dates.ipynb",
+      "publisher": "Example Publisher",
+      "model": "example-undated-model",
+      "version": "1",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade"
+    },
+    {
+      "sample_path": "example-samples/rejections/preview-stage.ipynb",
+      "publisher": "Example Publisher",
+      "model": "example-preview-model",
+      "version": "1",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade"
+    },
+    {
+      "sample_path": "example-samples/rejections/legacy-stage.ipynb",
+      "publisher": "Example Publisher",
+      "model": "example-legacy-model",
+      "version": "1",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade"
+    },
+    {
+      "sample_path": "example-samples/rejections/wrong-region.ipynb",
+      "publisher": "Example Publisher",
+      "model": "example-chat-model",
+      "version": "2026-09-01",
+      "location": "westeurope",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade"
+    },
+    {
+      "sample_path": "example-samples/rejections/wrong-deployment-type.ipynb",
+      "publisher": "Example Publisher",
+      "model": "example-chat-model",
+      "version": "2026-09-01",
+      "location": "swedencentral",
+      "deployment_type": "Standard",
+      "upgrade_policy": "NoAutoUpgrade"
+    },
+    {
+      "sample_path": "example-samples/rejections/alias-moved-to-another-version.ipynb",
+      "publisher": "Example Publisher",
+      "model": "example-chat-model",
+      "version": "2026-09-01",
+      "resolved_version": "2026-12-01",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade"
+    },
+    {
+      "sample_path": "example-samples/rejections/ineligible-grader.ipynb",
+      "publisher": "Example Publisher",
+      "model": "example-chat-model",
+      "version": "2026-09-01",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade",
+      "dependencies": [
+        {
+          "role": "grader",
+          "publisher": "OpenAI",
+          "model": "gpt-4o-mini",
+          "version": "2024-07-18",
+          "location": "eastus2",
+          "deployment_type": "GlobalStandard",
+          "upgrade_policy": "NoAutoUpgrade"
+        }
+      ]
+    }
+  ]
+}

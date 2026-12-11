@@ -1,0 +1,180 @@
+{
+  "description": "Lifecycle records for the offline fixtures. The three regression tuples carry the values read from the regional model list and Microsoft's published retirement schedule on 2026-12-11; locations and deployment types are illustrative (East US 2 is an illustrative region, not a classroom project). Every example-* record is SYNTHETIC. No tenant, subscription, deployment name or endpoint appears here.",
+  "authenticated": true,
+  "records": [
+    {
+      "model": "gpt-5.2",
+      "version": "2025-12-11",
+      "location": "eastus2",
+      "deployment_type": "GlobalStandard",
+      "cloud": "public",
+      "fine_tuned": false,
+      "stage": "GenerallyAvailable",
+      "deprecation_date": "2026-12-11",
+      "deprecation_lower_bound": true,
+      "deprecation_evidence": "Standard lifecycle policy: deprecated no earlier than 12 months after the verified GA launch of 2025-12-11. No exact deprecation date is recorded, so this is a lower bound.",
+      "retirement_date": "2027-06-08T00:00:00Z",
+      "retirement_lower_bound": false,
+      "retirement_evidence": "Regional Models API deprecation.inference for this version, read on 2026-12-11. It is the end of inference, three days before the 2027-06-11 cutoff.",
+      "sources": [
+        "https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule",
+        "https://learn.microsoft.com/rest/api/aiservices/accountmanagement/models/list"
+      ],
+      "checked_utc": "2026-12-11"
+    },
+    {
+      "model": "gpt-4o-mini",
+      "version": "2024-07-18",
+      "location": "eastus2",
+      "deployment_type": "GlobalStandard",
+      "cloud": "public",
+      "fine_tuned": false,
+      "stage": "Deprecating",
+      "deprecation_date": null,
+      "deprecation_lower_bound": false,
+      "deprecation_evidence": "Regional lifecycleStatus is Deprecating, so the deprecated stage has already started. The start date is not recorded.",
+      "retirement_date": "2027-04-14T00:00:00Z",
+      "retirement_lower_bound": false,
+      "retirement_evidence": "Regional Models API deprecation.inference for this version, read on 2026-12-11.",
+      "sources": [
+        "https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule",
+        "https://learn.microsoft.com/rest/api/aiservices/accountmanagement/models/list"
+      ],
+      "checked_utc": "2026-12-11"
+    },
+    {
+      "model": "mistral-document-ai-2512",
+      "version": "1",
+      "location": "eastus2",
+      "deployment_type": "GlobalStandard",
+      "cloud": "public",
+      "fine_tuned": false,
+      "stage": "GenerallyAvailable",
+      "deprecation_date": "2026-12-15",
+      "deprecation_lower_bound": false,
+      "deprecation_evidence": "Retirement schedule footnote for this model and version. The table's GA label does not show it.",
+      "retirement_date": "2027-02-15",
+      "retirement_lower_bound": false,
+      "retirement_evidence": "Retirement schedule footnote for this model and version.",
+      "sources": [
+        "https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule"
+      ],
+      "checked_utc": "2026-12-11"
+    },
+    {
+      "model": "example-chat-model",
+      "version": "2026-09-01",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "cloud": "public",
+      "fine_tuned": false,
+      "stage": "GenerallyAvailable",
+      "deprecation_date": "2027-10-01",
+      "deprecation_lower_bound": false,
+      "deprecation_evidence": "SYNTHETIC value standing in for a per-SKU deprecationDate from the regional Models API.",
+      "retirement_date": "2028-04-01T00:00:00Z",
+      "retirement_lower_bound": false,
+      "retirement_evidence": "SYNTHETIC value standing in for deprecation.inference from the regional Models API.",
+      "sources": [
+        "https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule",
+        "https://learn.microsoft.com/rest/api/aiservices/accountmanagement/models/list"
+      ],
+      "checked_utc": "2026-12-11"
+    },
+    {
+      "model": "example-grader-model",
+      "version": "2026-08-15",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "cloud": "public",
+      "fine_tuned": false,
+      "stage": "GenerallyAvailable",
+      "deprecation_date": "2027-08-15",
+      "deprecation_lower_bound": true,
+      "deprecation_evidence": "SYNTHETIC. Documented lower bound: standard lifecycle policy, deprecated no earlier than 12 months after the verified GA launch of 2026-08-15.",
+      "retirement_date": "2028-02-15",
+      "retirement_lower_bound": true,
+      "retirement_evidence": "SYNTHETIC. Documented lower bound: standard lifecycle policy, retired no earlier than 18 months after the verified GA launch of 2026-08-15.",
+      "sources": [
+        "https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirements"
+      ],
+      "checked_utc": "2026-12-11"
+    },
+    {
+      "model": "example-deprecation-on-cutoff-model",
+      "version": "1",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "cloud": "public",
+      "fine_tuned": false,
+      "stage": "GenerallyAvailable",
+      "deprecation_date": "2027-06-11",
+      "deprecation_lower_bound": false,
+      "deprecation_evidence": "SYNTHETIC. Exactly the cutoff for a 2026-12-11 review.",
+      "retirement_date": "2028-06-11",
+      "retirement_lower_bound": false,
+      "retirement_evidence": "SYNTHETIC value, a year after the deprecation.",
+      "sources": [
+        "https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule"
+      ],
+      "checked_utc": "2026-12-11"
+    },
+    {
+      "model": "example-undated-model",
+      "version": "1",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "cloud": "public",
+      "fine_tuned": false,
+      "stage": "GenerallyAvailable",
+      "deprecation_date": null,
+      "deprecation_lower_bound": false,
+      "deprecation_evidence": "SYNTHETIC. The schedule and the regional API publish no deprecation date.",
+      "retirement_date": null,
+      "retirement_lower_bound": false,
+      "retirement_evidence": "SYNTHETIC. The schedule and the regional API publish no retirement date.",
+      "sources": [
+        "https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule"
+      ],
+      "checked_utc": "2026-12-11"
+    },
+    {
+      "model": "example-preview-model",
+      "version": "1",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "cloud": "public",
+      "fine_tuned": false,
+      "stage": "Preview",
+      "deprecation_date": "2028-01-01",
+      "deprecation_lower_bound": false,
+      "deprecation_evidence": "SYNTHETIC value. Dates after the cutoff do not rescue a preview model.",
+      "retirement_date": "2028-07-01",
+      "retirement_lower_bound": false,
+      "retirement_evidence": "SYNTHETIC value.",
+      "sources": [
+        "https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirements"
+      ],
+      "checked_utc": "2026-12-11"
+    },
+    {
+      "model": "example-legacy-model",
+      "version": "1",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "cloud": "public",
+      "fine_tuned": false,
+      "stage": "Legacy",
+      "deprecation_date": "2028-01-01",
+      "deprecation_lower_bound": false,
+      "deprecation_evidence": "SYNTHETIC value. Dates after the cutoff do not rescue a legacy model.",
+      "retirement_date": "2028-07-01",
+      "retirement_lower_bound": false,
+      "retirement_evidence": "SYNTHETIC value.",
+      "sources": [
+        "https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirements"
+      ],
+      "checked_utc": "2026-12-11"
+    }
+  ]
+}

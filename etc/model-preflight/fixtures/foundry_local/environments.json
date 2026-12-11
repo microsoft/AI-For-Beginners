@@ -1,0 +1,41 @@
+{
+  "description": "Named Python and SDK combinations for the Foundry Local preflight tests. python_version is [major, minor, micro]. sdk_version null means foundry-local-sdk is not installed (for example a machine without Foundry Local). 2.4.1 is the pinned release, 2.5.0 is the newer release the course does not adopt because its tool round trip regressed, and 1.2.4 is the release an unpinned pip install resolves to on Python 3.15 because the 2.x wheels require Python below 3.15.",
+  "environments": {
+    "pinned_python_3_13": {
+      "python_version": [3, 13, 14],
+      "sdk_version": "2.4.1"
+    },
+    "pinned_python_3_11_lower_edge": {
+      "python_version": [3, 11, 0],
+      "sdk_version": "2.4.1"
+    },
+    "pinned_python_3_14_upper_edge": {
+      "python_version": [3, 14, 0],
+      "sdk_version": "2.4.1"
+    },
+    "python_3_15_without_sdk": {
+      "python_version": [3, 15, 0],
+      "sdk_version": null
+    },
+    "python_3_15_unpinned_install": {
+      "python_version": [3, 15, 0],
+      "sdk_version": "1.2.4"
+    },
+    "python_3_10": {
+      "python_version": [3, 10, 12],
+      "sdk_version": "2.4.1"
+    },
+    "sdk_2_5_0": {
+      "python_version": [3, 13, 14],
+      "sdk_version": "2.5.0"
+    },
+    "sdk_1_2_4_on_python_3_13": {
+      "python_version": [3, 13, 14],
+      "sdk_version": "1.2.4"
+    },
+    "no_sdk_installed": {
+      "python_version": [3, 13, 14],
+      "sdk_version": null
+    }
+  }
+}

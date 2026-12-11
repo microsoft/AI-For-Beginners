@@ -1,0 +1,32 @@
+{
+  "description": "The regression cases for the lifecycle preflight, as read on 2026-12-11. The paths are placeholders, not files in this repository. Every sample must be rejected on that date.",
+  "samples": [
+    {
+      "sample_path": "example-samples/regression/gpt-5.2-retires-inside-window.ipynb",
+      "publisher": "OpenAI",
+      "model": "gpt-5.2",
+      "version": "2025-12-11",
+      "location": "eastus2",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade"
+    },
+    {
+      "sample_path": "example-samples/regression/gpt-4o-mini-already-deprecated.ipynb",
+      "publisher": "OpenAI",
+      "model": "gpt-4o-mini",
+      "version": "2024-07-18",
+      "location": "eastus2",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade"
+    },
+    {
+      "sample_path": "example-samples/regression/mistral-document-ai-2512-footnote.ipynb",
+      "publisher": "Mistral AI",
+      "model": "mistral-document-ai-2512",
+      "version": "1",
+      "location": "eastus2",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade"
+    }
+  ]
+}
