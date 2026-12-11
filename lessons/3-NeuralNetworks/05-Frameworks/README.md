@@ -17,7 +17,7 @@ Two widely used neural network frameworks are [TensorFlow](https://www.tensorflo
 
 Low-Level API | [TensorFlow](https://www.tensorflow.org/) | [PyTorch](https://pytorch.org/)
 --------------|-------------------------------------|--------------------------------
-High-level API| [Keras](https://keras.io/) | [PyTorch Lightning](https://pytorchlightning.ai/)
+High-level API| [Keras](https://keras.io/) | [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/)
 
 **Low-level APIs** in both frameworks allow you to build so-called **computational graphs**. This graph defines how to compute the output (usually the loss function) with given input parameters, and can be pushed for computation on GPU, if it is available. There are functions to differentiate this computational graph and compute gradients, which can then be used for optimizing model parameters.
 
