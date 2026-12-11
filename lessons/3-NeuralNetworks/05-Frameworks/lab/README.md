@@ -11,6 +11,6 @@ Solve two classification problems using single and multi-layered fully-connected
 
 Try different network architectures to achieve the best accuracy you can get.
 
-## Stating Notebook
+## Starting Notebook
 
 Start the lab by opening [LabFrameworks.ipynb](LabFrameworks.ipynb)
