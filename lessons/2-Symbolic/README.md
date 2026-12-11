@@ -79,7 +79,7 @@ Block Syntax | Indent | | |
 
 4. **Logic** was originally proposed by Aristotle as a way to represent universal human knowledge.
    - Predicate Logic as a mathematical theory is too rich to be computable, therefore some subset of it is normally used, such as Horn clauses used in Prolog.
-   - Descriptive Logic is a family of logical systems used to represent and reason about hierarchies of objects distributed knowledge representations such as *semantic web*.
+   - Description Logic is a family of logical systems used to represent and reason about hierarchies of objects and distributed knowledge representations such as the *semantic web*.
 
 ## Expert Systems
 
@@ -159,7 +159,7 @@ See [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/less
 At the end of 20th century there was an initiative to use knowledge representation to annotate Internet resources, so that it would be possible to find resources that correspond to very specific queries. This motion was called **Semantic Web**, and it relied on several concepts:
 
 - A special knowledge representation based on **[description logics](https://en.wikipedia.org/wiki/Description_logic)** (DL). It is similar to frame knowledge representation, because it builds a hierarchy of objects with properties, but it has formal logical semantics and inference. There is a whole family of DLs which balance between expressiveness and algorithmic complexity of inference.
-- Distributed knowledge representation, where all concepts are represented by a global URI identifier, making it possible to create knowledge hierarchies that span the internet.
+- Distributed knowledge representation, where all concepts are represented by a global identifier called an IRI, making it possible to create knowledge hierarchies that span the internet.
 - A family of standards for knowledge description: RDF (Resource Description Framework), RDFS (RDF Schema), and OWL (Web Ontology Language). RDF can be written in several text formats, such as Turtle and RDF/XML, so it is not limited to XML.
 
 A core concept in the Semantic Web is a concept of **Ontology**. It refers to a explicit specification of a problem domain using some formal knowledge representation. The simplest ontology can be just a hierarchy of objects in a problem domain, but more complex ontologies will include rules that can be used for inference.
