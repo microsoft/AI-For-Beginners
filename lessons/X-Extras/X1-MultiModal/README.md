@@ -70,6 +70,10 @@ Examples of image genrations with DALL-E:
 ----|----|----
 Picture generated from prompt *a closeup watercolor portrait of young male teacher of literature with a book* | Picture generated from prompt *a closeup oil portrait of young female teacher of computer science with a computer* | Picture generated from prompt *a closeup oil portrait of old male teacher of mathematics in front of blackboard*
 
+## Trying a hosted text-to-image model
+
+If you want to generate and edit images with a current hosted model, see the optional [MAI image models lab](../../4-ComputerVision/X1-MAIVision/README.md). It needs an Azure account, costs money per image, and has not been live-validated.
+
 ## References
 
 * VQGAN Paper: [Taming Transformers for High-Resolution Image Synthesis](https://compvis.github.io/taming-transformers/paper/paper.pdf)
