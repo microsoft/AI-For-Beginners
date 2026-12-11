@@ -1,14 +1,14 @@
-# Detekcia hláv pomocou datasetu Hollywood Heads
+# Detekcia hláv pomocou súboru údajov Hollywood Heads
 
-Laboratórna úloha z [kurzu AI pre začiatočníkov](https://github.com/microsoft/ai-for-beginners).
+Laboratórne zadanie z [kurikula AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Úloha
 
-Počítanie počtu ľudí na videozázname z bezpečnostnej kamery je dôležitá úloha, ktorá nám umožňuje odhadnúť počet návštevníkov v obchodoch, vyťažené hodiny v reštauráciách a podobne. Na vyriešenie tejto úlohy musíme byť schopní detegovať ľudské hlavy z rôznych uhlov. Na natrénovanie modelu na detekciu objektov, ktorý dokáže rozpoznať ľudské hlavy, môžeme použiť [dataset Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/).
+Počítanie ľudí na videoprenose z monitorovacej kamery je dôležitá úloha, ktorá nám umožňuje odhadnúť počet návštevníkov v obchode, vyťažené hodiny v reštaurácii a podobne. Na vyriešenie tejto úlohy musíme vedieť detegovať ľudské hlavy z rôznych uhlov. Na trénovanie modelu detekcie objektov na rozpoznávanie ľudských hláv môžeme použiť [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
-## Dataset
+## Súbor údajov
 
-[Dataset Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) obsahuje 369 846 ľudských hláv anotovaných v 224 740 filmových snímkach z hollywoodskych filmov. Je poskytnutý vo formáte [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC), kde pre každý obrázok existuje aj XML súbor s popisom, ktorý vyzerá takto:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) obsahuje 369 846 ľudských hláv označených v 224 740 filmových snímkach z hollywoodskych filmov. Poskytuje sa vo formáte [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) formáte, pričom ku každému obrázku patrí aj súbor XML s opisom, ktorý vyzerá takto:
 
 ```xml
 <annotation>
@@ -48,19 +48,24 @@ Počítanie počtu ľudí na videozázname z bezpečnostnej kamery je dôležit�
 </annotation>
 ```
 
-V tomto datasete existuje iba jedna trieda objektov `head` (hlava) a pre každú hlavu sú uvedené súradnice ohraničujúceho rámčeka. XML súbory môžete spracovať pomocou knižníc v Pythone alebo použiť [túto knižnicu](https://pypi.org/project/pascal-voc/) na prácu priamo s formátom PASCAL VOC.
+V tomto súbore údajov je iba jedna trieda objektov `head`, pričom pri každej hlave získate súradnice ohraničujúceho rámčeka. XML môžete spracovať pomocou knižníc Pythonu alebo použiť [túto knižnicu](https://pypi.org/project/pascal-voc/) na priamu prácu s formátom PASCAL VOC.
 
-## Tréning detekcie objektov
+## Tréning detekcie objektov 
 
-Model na detekciu objektov môžete natrénovať jedným z nasledujúcich spôsobov:
+Model detekcie objektov môžete natrénovať jedným z nasledujúcich spôsobov:
 
-* Použitím [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) a jeho Python API na programatické trénovanie modelu v cloude. Custom Vision nedokáže použiť viac ako niekoľko stoviek obrázkov na trénovanie modelu, takže možno budete musieť dataset obmedziť.
-* Použitím príkladu z [Keras tutoriálu](https://keras.io/examples/vision/retinanet/) na natrénovanie modelu RetinaNet.
-* Použitím vstavaného modulu [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) v knižnici torchvision.
+* Pomocou [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) a jeho rozhrania Python API môžete model trénovať programovo v cloude. Custom Vision nedokáže na trénovanie modelu použiť viac než niekoľko stoviek obrázkov, takže možno budete musieť obmedziť súbor údajov.
+* Použitím príkladu z [návodu ku Keras](https://keras.io/examples/vision/retinanet/) na natrénovanie modelu RetinaNet.
+* Použitím [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) vstavaného modulu v torchvision.
+* Doladením predtrénovaného detektora z torchvision, ako je opísané v [návode na doladenie detekcie objektov v TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Toto je najrýchlejší spôsob, ako dosiahnuť dobrý výsledok na malej podmnožine súboru údajov; zápisník [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) ukazuje, ako takýto detektor načítať a spustiť.
 
 ## Zhrnutie
 
-Detekcia objektov je úloha, ktorá je často potrebná v priemysle. Aj keď existujú služby, ktoré umožňujú vykonávať detekciu objektov (napríklad [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), je dôležité pochopiť, ako detekcia objektov funguje, a byť schopný natrénovať vlastné modely.
+Detekcia objektov je úloha, ktorá sa v priemysle často vyžaduje. Hoci existujú služby, ktoré možno použiť na vykonávanie detekcie objektov (napríklad [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), je dôležité pochopiť, ako detekcia objektov funguje, a vedieť trénovať vlastné modely.
 
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

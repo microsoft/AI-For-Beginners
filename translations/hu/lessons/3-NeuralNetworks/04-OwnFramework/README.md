@@ -1,89 +1,93 @@
-# Bevezetés a Neurális Hálózatokba. Többrétegű Perceptron
+# Bevezetés a neurális hálózatokba. Többrétegű perceptron
 
-Az előző részben megismerkedtél a legegyszerűbb neurális hálózati modellel - az egyrétegű perceptronnal, amely egy lineáris kétosztályos osztályozási modell.
+Az előző részben megismerkedtél a legegyszerűbb neurális hálózati modellel – az egyrétegű perceptronnal, egy lineáris, kétosztályos osztályozási modellel.
 
-Ebben a részben kiterjesztjük ezt a modellt egy rugalmasabb keretrendszerre, amely lehetővé teszi számunkra:
+Ebben a részben ezt a modellt egy rugalmasabb keretrendszerré bővítjük, amely lehetővé teszi, hogy:
 
-* **többosztályos osztályozás** végrehajtását a kétosztályos osztályozás mellett
-* **regressziós problémák** megoldását az osztályozás mellett
-* nem lineárisan szeparálható osztályok elkülönítését
+* végezzünk **többosztályos osztályozást** a kétosztályos osztályozás mellett
+* megoldjunk **regressziós feladatokat** az osztályozás mellett
+* elkülönítsünk nem lineárisan elválasztható osztályokat
 
-Ezenkívül saját moduláris keretrendszert fejlesztünk Pythonban, amely lehetővé teszi különböző neurális hálózati architektúrák létrehozását.
+Saját moduláris keretrendszert is fejlesztünk Pythonban, amely különböző neurális hálózati architektúrák létrehozását teszi lehetővé.
 
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
-## Gépi Tanulás Formalizálása
+## A gépi tanulás formalizálása
 
-Kezdjük a gépi tanulási probléma formalizálásával. Tegyük fel, hogy van egy **X** tanító adathalmazunk címkékkel **Y**, és egy olyan modellt kell építenünk (*f*), amely a lehető legpontosabb előrejelzéseket adja. Az előrejelzések minőségét a **veszteségfüggvény** (&lagran;) méri. Gyakran használt veszteségfüggvények:
+Kezdjük a gépi tanulási probléma formalizálásával. Tegyük fel, hogy rendelkezésünkre áll egy tanító adathalmaz **X** címkékkel **Y**, és olyan modellt kell építenünk, *f* amely a lehető legpontosabb előrejelzéseket adja. Az előrejelzések minőségét a **veszteségfüggvény** &lagran;méri. Gyakran a következő veszteségfüggvényeket használják:
 
-* Regressziós problémák esetén, amikor egy számot kell előre jeleznünk, használhatjuk az **abszolút hibát** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, vagy a **négyzetes hibát** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>.
-* Osztályozás esetén használjuk a **0-1 veszteséget** (ami lényegében a modell **pontossága**), vagy a **logisztikus veszteséget**.
+* Regressziós feladat esetén, amikor egy számot kell megjósolnunk, használhatjuk az **abszolút hibát** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|vagy a **négyzetes hibát** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Osztályozás esetén a **0–1-es veszteséget** (használjuk, amely lényegében megegyezik a modell **pontosságával** a modell)vagy a **logisztikus veszteséget**.
 
-Az egyszintű perceptron esetében az *f* függvényt lineáris függvényként definiáltuk: *f(x)=wx+b* (ahol *w* a súlymátrix, *x* a bemeneti jellemzők vektora, és *b* az eltolási vektor). Különböző neurális hálózati architektúrák esetén ez a függvény bonyolultabb formát ölthet.
+Az egyrétegű perceptron esetében az *f* függvényt lineáris függvényként definiáltuk *f(x)=wx+b* (ahol *w* a súlymátrix, *x* a bemeneti jellemzők vektora, *b* pedig a bias vektor). Különböző neurális hálózati architektúrák esetén ez a függvény összetettebb alakú lehet.
 
-> Osztályozás esetén gyakran kívánatos, hogy a hálózat kimenete az adott osztályok valószínűségeit adja meg. Az értékek valószínűségekké történő átalakításához (pl. a kimenet normalizálásához) gyakran használjuk a **softmax** függvényt (&sigma;), így az *f* függvény *f(x)=&sigma;(wx+b)* formát ölt.
+> Osztályozás esetén gyakran kívánatos, hogy a hálózat kimeneteként a megfelelő osztályok valószínűségeit kapjuk. Tetszőleges számok valószínűségekké alakításához (például a kimenet normalizálásához)gyakran a **softmax** függvényt használjuk, &sigma;és a függvény *f* alakja *f(x)=&sigma;(wx+b)*
 
-Az *f* definíciójában *w* és *b* az úgynevezett **paraméterek** (&theta;=⟨*w,b*⟩). Az ⟨**X**,**Y**⟩ adathalmaz alapján kiszámíthatjuk az egész adathalmazra vonatkozó összesített hibát a paraméterek (&theta;) függvényében.
+A *f* fentebbi *w* és *b* paramétereknek **nevezzük** &theta;=⟨*w,b*⟩. Az adathalmaz ismeretében ⟨**X**,**Y**⟩, kiszámíthatjuk a teljes adathalmazra vonatkozó összesített hibát a paraméterek függvényében &theta;.
 
-> ✅ **A neurális hálózat tanításának célja a hiba minimalizálása a paraméterek (&theta;) változtatásával.**
+> ✅ **A neurális hálózat tanításának célja a hiba minimalizálása a paraméterek változtatásával &theta;**
 
-## Gradiens Descent Optimalizálás
+## Gradienscsökkenéses optimalizálás
 
-Van egy jól ismert függvényoptimalizálási módszer, az úgynevezett **gradiens descent**. Az ötlet az, hogy kiszámíthatjuk a veszteségfüggvény deriváltját (többdimenziós esetben **gradiensnek** nevezzük) a paraméterekre vonatkozóan, és úgy változtathatjuk a paramétereket, hogy a hiba csökkenjen. Ez a következőképpen formalizálható:
+Létezik egy jól ismert függvényoptimalizálási módszer, amelynek neve **gradienscsökkenés**. Az az alapötlet, hogy kiszámíthatjuk a deriváltat ((többdimenziós esetben ezt **gradiensnek**) nevezzük) a veszteségfüggvény paraméterek szerinti deriváltját, majd úgy változtathatjuk a paramétereket, hogy a hiba csökkenjen. Ez a következőképpen formalizálható:
 
-* Inicializáljuk a paramétereket véletlenszerű értékekkel: w<sup>(0)</sup>, b<sup>(0)</sup>.
-* Ismételjük meg az alábbi lépést sokszor:
+* Inicializáljuk a paramétereket néhány véletlen értékkel: w<sup>(0)</sup>, b<sup>(0)</sup>
+* Ismételjük meg sokszor a következő lépést:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-A tanítás során az optimalizálási lépéseket az egész adathalmaz figyelembevételével kellene kiszámítani (emlékezzünk, hogy a veszteséget az összes tanító minta összegzésével számítjuk). Azonban a valóságban az adathalmaz kis részeit, úgynevezett **minibatch-eket** használunk, és a gradienseket az adatok egy részhalmazán alapulva számítjuk ki. Mivel a részhalmazt minden alkalommal véletlenszerűen választjuk ki, ezt a módszert **stochasztikus gradiens descentnek** (SGD) nevezzük.
+A tanítás során az optimalizálási lépéseket a teljes adathalmaz figyelembevételével kell kiszámítani (ne feledd, hogy a veszteséget az összes tanítómintára összegezve számítjuk ki). A gyakorlatban azonban az adathalmaz kisebb részeit használjuk, amelyeket **minibatch-eknek**, nevezünk, és a gradienseket az adatok egy részhalmaza alapján számítjuk ki. Mivel a részhalmazt minden alkalommal véletlenszerűen választjuk ki, ezt a módszert **sztochasztikus gradienscsökkenésnek** ((SGD)).
 
-## Többrétegű Perceptronok és Backpropagation
+## Többrétegű perceptronok és visszaterjesztés
 
-Az egyrétegű hálózat, ahogy fentebb láttuk, képes lineárisan szeparálható osztályok osztályozására. Gazdagabb modellt építhetünk, ha több réteget kombinálunk a hálózatban. Matematikailag ez azt jelenti, hogy az *f* függvény bonyolultabb formát ölt, és több lépésben számítjuk ki:
+Ahogy fentebb láttuk, az egyrétegű hálózat képes lineárisan elválasztható osztályok osztályozására. Gazdagabb modell létrehozásához több hálózati réteget kapcsolhatunk össze. Matematikailag ez azt jelenti, hogy a függvény *f* összetettebb alakú lesz, és több lépésben számítjuk ki:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Itt &alpha; egy **nemlineáris aktivációs függvény**, &sigma; egy softmax függvény, és a paraméterek &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Itt &alpha; az **nemlineáris aktivációs függvény**, &sigma; pedig softmax függvény, a paraméterek pedig &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-A gradiens descent algoritmus ugyanaz marad, de a gradiensek kiszámítása bonyolultabbá válik. A láncszabály alapján a deriváltakat a következőképpen számíthatjuk ki:
+A gradienscsökkenéses algoritmus változatlan marad, de a gradiensek kiszámítása bonyolultabb lesz. A láncszabály alapján a deriváltakat a következőképpen számíthatjuk ki:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ A láncszabályt használjuk a veszteségfüggvény paraméterekre vonatkozó deriváltjainak kiszámításához.
+> ✅ A láncszabályt a veszteségfüggvény paraméterek szerinti deriváltjainak kiszámítására használjuk.
 
-Figyeljük meg, hogy ezeknek a kifejezéseknek a bal szélső része ugyanaz, így hatékonyan kiszámíthatjuk a deriváltakat a veszteségfüggvénytől kiindulva, "visszafelé" haladva a számítási gráfon. Ezért a többrétegű perceptron tanításának módszerét **backpropagationnek**, vagy röviden 'backprop'-nak nevezzük.
+Figyeld meg, hogy ezeknek a kifejezéseknek a bal szélső része azonos, ezért a deriváltakat hatékonyan kiszámíthatjuk a veszteségfüggvénytől kiindulva, majd „visszafelé” haladva a számítási gráfon. Ezért a többrétegű perceptron tanítási módszerét **visszaterjesztésnek**, vagy „backpropnak” nevezzük.
 
-<img alt="számítási gráf" src="../../../../../translated_images/hu/ComputeGraphGrad.4626252c0de03507.webp"/>
+<img alt="compute graph" src="../../../../../translated_images/hu/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> A kép forrása: [Dmitry Soshnikov](http://soshnikov.com)
 
-> ✅ A backpropagation-t sokkal részletesebben fogjuk tárgyalni a notebook példánkban.  
+> ✅ A backproppal a jegyzetfüzetes példánkban sokkal részletesebben foglalkozunk.  
 
-## Összegzés
+## Összefoglalás
 
-Ebben a leckében saját neurális hálózati könyvtárat építettünk, és egy egyszerű kétdimenziós osztályozási feladatra használtuk.
+Ebben a leckében létrehoztuk a saját neurálishálózat-könyvtárunkat, és egy egyszerű, kétdimenziós osztályozási feladathoz használtuk.
 
 ## 🚀 Kihívás
 
-A mellékelt notebookban saját keretrendszert fogsz megvalósítani többrétegű perceptronok építésére és tanítására. Részletesen megismerheted, hogyan működnek a modern neurális hálózatok.
+A mellékelt jegyzetfüzetben saját keretrendszert valósítasz meg többrétegű perceptronok létrehozására és tanítására. Részletesen megfigyelheted, hogyan működnek a modern neurális hálózatok.
 
-Lépj tovább az [OwnFramework](OwnFramework.ipynb) notebookra, és dolgozd ki.
+Folytasd a [OwnFramework](OwnFramework.ipynb) jegyzetfüzettel, és végezd el a benne leírt feladatokat.
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Áttekintés és Önálló Tanulás
+## Áttekintés és önálló tanulás
 
-A backpropagation egy gyakori algoritmus az AI és ML területén, érdemes [részletesebben tanulmányozni](https://wikipedia.org/wiki/Backpropagation).
+A visszaterjesztés a MI-ben és a gépi tanulásban gyakran használt algoritmus, érdemes tanulmányozni [részletesebben](https://wikipedia.org/wiki/Backpropagation)
 
 ## [Feladat](lab/README.md)
 
-Ebben a laborban arra kérünk, hogy használd az ebben a leckében megépített keretrendszert az MNIST kézzel írott számjegyek osztályozásának megoldására.
+Ebben a laborban az a feladatod, hogy az ebben a leckében elkészített keretrendszerrel megoldd a kézzel írt számjegyek MNIST-adathalmazon végzett osztályozását.
 
 * [Útmutató](lab/README.md)
-* [Notebook](lab/MyFW_MNIST.ipynb)
+* [Jegyzetfüzet](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

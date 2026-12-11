@@ -1,14 +1,14 @@
-# Detekce hlav pomocí Hollywood Heads Dataset
+# Detekce hlav pomocí datové sady Hollywood Heads
 
-Laboratorní úkol z [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorní úloha z [učebních osnov AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
-## Úkol
+## Úloha
 
-Počítání počtu lidí na záznamu z kamerového systému je důležitý úkol, který nám umožní odhadnout počet návštěvníků v obchodech, rušné hodiny v restauracích apod. Abychom tento úkol vyřešili, musíme být schopni detekovat lidské hlavy z různých úhlů. Pro natrénování modelu detekce objektů na detekci lidských hlav můžeme použít [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
+Počítání lidí v záznamu z kamerového systému je důležitá úloha, která nám umožňuje odhadnout počet návštěvníků v obchodech, vytížené hodiny v restauracích apod. K vyřešení této úlohy potřebujeme umět detekovat lidské hlavy z různých úhlů. K natrénování modelu detekce objektů pro rozpoznávání lidských hlav můžeme použít [datovou sadu Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/).
 
-## Dataset
+## Datová sada
 
-[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) obsahuje 369 846 lidských hlav anotovaných ve 224 740 filmových snímcích z hollywoodských filmů. Je poskytován ve formátu [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC), kde pro každý obrázek existuje také XML soubor s popisem, který vypadá takto:
+[Datová sada Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) obsahuje 369 846 lidských hlav označených v 224 740 filmových snímcích z hollywoodských filmů. Je poskytována ve formátu [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) ; ke každému obrázku je také soubor XML s popisem, který vypadá takto:
 
 ```xml
 <annotation>
@@ -48,19 +48,24 @@ Počítání počtu lidí na záznamu z kamerového systému je důležitý úko
 </annotation>
 ```
 
-V tomto datasetu existuje pouze jedna třída objektů `head`, a pro každou hlavu získáte souřadnice ohraničujícího boxu. XML soubory můžete parsovat pomocí Python knihoven, nebo použít [tuto knihovnu](https://pypi.org/project/pascal-voc/) pro práci přímo s formátem PASCAL VOC.
+V této datové sadě je pouze jedna třída objektů `head`, přičemž u každé hlavy získáte souřadnice ohraničujícího rámečku. XML můžete parsovat pomocí knihoven Pythonu, nebo použít [tuto knihovnu](https://pypi.org/project/pascal-voc/) pro přímou práci s formátem PASCAL VOC.
 
-## Trénování detekce objektů 
+## Trénování detektoru objektů 
 
 Model detekce objektů můžete natrénovat jedním z následujících způsobů:
 
-* Použitím [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) a jeho Python API pro programatické trénování modelu v cloudu. Custom Vision nebude schopný použít více než několik stovek obrázků pro trénování modelu, takže možná budete muset dataset omezit.
-* Použitím příkladu z [Keras tutorialu](https://keras.io/examples/vision/retinanet/) pro natrénování modelu RetunaNet.
-* Použitím vestavěného modulu [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) v knihovně torchvision.
+* Pomocí [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) a jeho rozhraní API pro Python můžete model programově natrénovat v cloudu. Custom Vision nedokáže k trénování modelu použít více než několik stovek obrázků, takže možná budete muset datovou sadu omezit.
+* Použitím příkladu z [kurzu Keras](https://keras.io/examples/vision/retinanet/) k natrénování modelu RetinaNet.
+* Použitím [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) vestavěného modulu v torchvision.
+* Doladěním předtrénovaného detektoru z torchvision, jak je popsáno v [kurzu TorchVision Object Detection Finetuning](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Jde o nejrychlejší způsob, jak dosáhnout dobrého výsledku na malé podmnožině datové sady; sešit [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) ukazuje, jak takový detektor načíst a spustit.
 
 ## Závěr
 
-Detekce objektů je úkol, který je často vyžadován v průmyslu. I když existují služby, které lze použít k provádění detekce objektů (například [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), je důležité pochopit, jak detekce objektů funguje, a být schopný natrénovat vlastní modely.
+Detekce objektů je úloha, která se v průmyslu často vyžaduje. K provádění detekce objektů lze využít některé služby (například [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), je však důležité porozumět tomu, jak detekce objektů funguje, a umět trénovat vlastní modely.
 
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

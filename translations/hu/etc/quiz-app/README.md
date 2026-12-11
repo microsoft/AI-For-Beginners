@@ -1,97 +1,113 @@
 # Kvízek
 
-Ezek a kvízek az AI tananyag előtti és utáni kvízek a https://aka.ms/ai-beginners oldalon.
+Ezek az AI-tanterv előadásai előtti és utáni kvízei itt: https://aka.ms/ai-beginners
 
-## Fordított kvízkészlet hozzáadása
+## Lefordított kvízkészlet hozzáadása
 
-Fordítás hozzáadásához hozz létre megfelelő kvízstruktúrákat az `assets/translations` mappákban. Az eredeti kvízek az `assets/translations/en` mappában találhatók. A kvízek több csoportba vannak osztva a leckék szerint. Ügyelj arra, hogy a számozás illeszkedjen a megfelelő kvízszakaszhoz. Összesen 40 kvíz van ebben a tananyagban, a számozás 0-tól kezdődik.
+Kvízfordítás hozzáadásához hozz létre megfelelő kvízszerkezeteket a `assets/translations` mappákban. A kanonikus kvízek itt találhatók: `assets/translations/en`. A kvízek leckék szerint több csoportba vannak rendezve. Ügyelj arra, hogy a számozás a megfelelő kvízszakaszhoz igazodjon. A tanterv összesen 40 kvízt tartalmaz, a számozás 0-tól kezdődik.
 
-A fordítások szerkesztése után szerkeszd az index.js fájlt a fordítási mappában, hogy importáld az összes fájlt az `en` mappában található konvenciók szerint.
+A fordítások szerkesztése után szerkeszd a fordítási mappában található index.js fájlt, és importáld az összes fájlt a következőben leírt konvenciók szerint: `en`.
 
-Szerkeszd az `index.js` fájlt az `assets/translations` mappában, hogy importáld az új fordított fájlokat.
+Szerkeszd a `index.js` fájlt a(z) `assets/translations` helyen, hogy importálja az újonnan lefordított fájlokat.
 
-Ezután szerkeszd a legördülő menüt az `App.vue` fájlban ebben az alkalmazásban, hogy hozzáadd a nyelvedet. Illeszd a lokalizált rövidítést a nyelved mappanevéhez.
+Ezután szerkeszd az alkalmazásban található legördülő listát itt: `App.vue` és add hozzá a nyelvedet. A lokalizált rövidítés egyezzen meg a nyelv mappanevével.
 
-Végül szerkeszd az összes kvíz linket a fordított leckékben, ha léteznek, hogy tartalmazzák ezt a lokalizációs lekérdezési paramétert: például `?loc=fr`.
+Végül szerkeszd a lefordított leckékben található összes kvízhivatkozást, ha vannak ilyenek, hogy lekérdezési paraméterként tartalmazzák ezt a lokalizációt: `?loc=fr` például.
 
-## Projekt beállítása
+## A projekt beállítása
+
+Használj Node.js 24 LTS-t. Az alkalmazás Vue 3-at és Vite-ot használ. A kvízszövegek a
+meglévő fordítási fájlokban maradnak; ezek kiválasztásához nincs szükség a Vue I18n-re.
 
 ```
-npm install
+npm ci
 ```
 
-### Fejlesztéshez fordít és automatikusan újratölt
+### Fordítás és automatikus újratöltés fejlesztéshez
 
 ```
 npm run serve
 ```
 
-### Termeléshez fordít és tömörít
+### Fordítás és tömörítés éles környezethez
 
 ```
 npm run build
 ```
 
-### Fájlokat ellenőriz és javít
+### Kód ellenőrzése
 
 ```
 npm run lint
 ```
 
+Az elérhető javítások alkalmazásához futtasd a következőt: `npm run lint -- --fix`.
+
+### Az éles alkalmazás tesztelése
+
+```
+npx playwright install chromium
+npm run build
+npm test
+```
+
+A böngészőtesztek a kvízek közötti navigációt, a pontozást, a nyelvválasztást és a
+nem támogatott nyelvi paramétereket ellenőrzik. Futtasd a következőt: `npm audit --audit-level=low` annak ellenőrzéséhez, hogy
+mind a futásidejű, mind a fejlesztői függőségekben találhatók-e ismert biztonsági rések.
+
 ### Konfiguráció testreszabása
 
-Lásd: [Configuration Reference](https://cli.vuejs.org/config/).
+Lásd a [Vite konfigurációs útmutatóját](https://vite.dev/config/).
 
-Köszönet az eredeti kvízalkalmazás verziójáért: https://github.com/arpan45/simple-quiz-vue
+Köszönetnyilvánítás: Köszönjük a kvízalkalmazás eredeti változatának készítőjét: https://github.com/arpan45/simple-quiz-vue
 
-## Azure-ra telepítés
+## Üzembe helyezés Azure-ban
 
-Íme egy lépésről lépésre útmutató, hogy elkezdhesd:
+Íme egy lépésről lépésre követhető útmutató az induláshoz:
 
-1. Forkolj egy GitHub repót  
-Győződj meg róla, hogy a statikus webalkalmazásod kódja a GitHub repódban van. Forkold ezt a repót.
+1. Forkold a GitHub-adattárat
+Győződj meg róla, hogy a statikus webalkalmazás kódja a GitHub-adattáradban van. Forkold ezt az adattárat.
 
-2. Hozz létre egy Azure statikus webalkalmazást  
-- Hozz létre egy [Azure fiókot](http://azure.microsoft.com)  
-- Lépj be az [Azure portálra](https://portal.azure.com)  
-- Kattints a „Create a resource” gombra, és keress rá a „Static Web App”-ra.  
-- Kattints a „Create” gombra.
+2. Azure Static Web App létrehozása
+- Hozz létre egy [Azure-fiókot](http://azure.microsoft.com)
+- Lépj az [Azure portálra](https://portal.azure.com) 
+- Kattints az „Erőforrás létrehozása” lehetőségre, majd keress rá a „Static Web App” kifejezésre.
+- Kattints a „Létrehozás” gombra.
 
-3. Konfiguráld a statikus webalkalmazást  
-- Alapok:  
-  - Előfizetés: Válaszd ki az Azure előfizetésedet.  
-  - Erőforráscsoport: Hozz létre egy új erőforráscsoportot, vagy használj egy meglévőt.  
-  - Név: Adj nevet a statikus webalkalmazásodnak.  
-  - Régió: Válaszd ki a felhasználóidhoz legközelebbi régiót.
+3. A Static Web App konfigurálása
+- Alapadatok: Előfizetés: Válaszd ki az Azure-előfizetésedet.
+- Erőforráscsoport: Hozz létre egy új erőforráscsoportot, vagy használj egy meglévőt.
+- Név: Adj nevet a statikus webalkalmazásodnak.
+- Régió: Válaszd ki a felhasználóidhoz legközelebbi régiót.
 
-- #### Telepítési részletek:  
-  - Forrás: Válaszd a „GitHub”-ot.  
-  - GitHub fiók: Engedélyezd az Azure számára, hogy hozzáférjen a GitHub fiókodhoz.  
-  - Szervezet: Válaszd ki a GitHub szervezetedet.  
-  - Repó: Válaszd ki a repót, amely tartalmazza a statikus webalkalmazásod.  
-  - Ág: Válaszd ki azt az ágat, amelyből telepíteni szeretnél.
+- #### Üzembe helyezés részletei:
+- Forrás: Válaszd a „GitHub” lehetőséget.
+- GitHub-fiók: Engedélyezd az Azure számára a GitHub-fiókodhoz való hozzáférést.
+- Szervezet: Válaszd ki a GitHub-szervezetedet.
+- Adattár: Válaszd ki a statikus webalkalmazást tartalmazó adattárat.
+- Ág: Válaszd ki az üzembe helyezéshez használni kívánt ágat.
 
-- #### Build részletek:  
-  - Build előbeállítások: Válaszd ki az alkalmazásod keretrendszerét (pl. React, Angular, Vue stb.).  
-  - Alkalmazás helye: Add meg az alkalmazás kódját tartalmazó mappát (pl. / ha a gyökérben van).  
-  - API helye: Ha van API-d, add meg annak helyét (opcionális).  
-  - Kimeneti hely: Add meg azt a mappát, ahol a build kimenete generálódik (pl. build vagy dist).
+- #### Build részletei:
+- Build-előbeállítások: Válaszd ki, milyen keretrendszerrel készült az alkalmazásod (például React, Angular, Vue stb.).
+- Alkalmazás helye: Add meg az alkalmazás kódját tartalmazó mappát (például: / ha az adattár gyökerében található).
+- API helye: Ha van API-d, add meg annak helyét (nem kötelező).
+- Kimenet helye: Add meg azt a mappát, ahová a build kimenete kerül (például: build vagy dist).
 
-4. Áttekintés és létrehozás  
-Tekintsd át a beállításaidat, és kattints a „Create” gombra. Az Azure létrehozza a szükséges erőforrásokat, és létrehoz egy GitHub Actions munkafolyamatot a repódban.
+4. Áttekintés és létrehozás
+Ellenőrizd a beállításaidat, majd kattints a „Létrehozás” gombra. Az Azure beállítja a szükséges erőforrásokat, és létrehoz egy GitHub Actions-munkafolyamatot az adattáradban.
 
-5. GitHub Actions munkafolyamat  
-Az Azure automatikusan létrehoz egy GitHub Actions munkafolyamat fájlt a repódban (.github/workflows/azure-static-web-apps-<name>.yml). Ez a munkafolyamat kezeli a build és telepítési folyamatot.
+5. GitHub Actions-munkafolyamat
+Az Azure automatikusan létrehoz egy GitHub Actions-munkafolyamatfájlt az adattáradban (.github/workflows/azure-static-web-apps-<name>.yml). Ez a munkafolyamat kezeli a buildelést és az üzembe helyezést.
 
-6. Telepítés figyelése  
-Lépj a „Actions” fülre a GitHub repódban.  
-Látnod kell egy futó munkafolyamatot. Ez a munkafolyamat felépíti és telepíti a statikus webalkalmazásodat az Azure-ra.  
-Amint a munkafolyamat befejeződik, az alkalmazásod élő lesz az Azure által biztosított URL-en.
+6. Az üzembe helyezés figyelése
+Lépj a GitHub-adattárad „Actions” lapjára.
+Látnod kell egy futó munkafolyamatot. Ez a munkafolyamat buildeli és üzembe helyezi a statikus webalkalmazásodat az Azure-ban.
+A munkafolyamat befejeződése után az alkalmazásod elérhető lesz a megadott Azure URL-címen.
 
-### Példa munkafolyamat fájl
+### Példa munkafolyamatfájl
 
-Íme, hogyan nézhet ki egy GitHub Actions munkafolyamat fájl:  
-name: Azure Static Web Apps CI/CD  
+Íme egy példa arra, hogyan nézhet ki a GitHub Actions-munkafolyamatfájl:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -120,9 +136,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### További források  
-- [Azure Static Web Apps Dokumentáció](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Dokumentáció](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### További források
+- [Azure Static Web Apps dokumentáció](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions dokumentáció](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár igyekszünk pontosságra törekedni, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

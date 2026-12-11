@@ -1,25 +1,25 @@
 # AGENTS.md
 
-## Projekt áttekintése
+## A projekt áttekintése
 
-Az AI for Beginners egy átfogó, 12 hetes, 24 leckéből álló tananyag, amely az alapvető mesterséges intelligencia ismereteket fedi le. Ez az oktatási gyűjtemény gyakorlati leckéket tartalmaz Jupyter Notebooks segítségével, kvízeket és gyakorlati laborokat. A tananyag az alábbiakat tartalmazza:
+Az AI for Beginners egy átfogó, 12 hetes, 24 leckéből álló tanterv, amely a mesterséges intelligencia alapjait tárgyalja. Ez az oktatási adattár Jupyter Notebookokkal, kvízekkel és gyakorlati laborfeladatokkal segíti a tanulást. A tanterv témái:
 
-- Szimbolikus AI tudásreprezentációval és szakértői rendszerekkel
-- Neurális hálózatok és mélytanulás TensorFlow-val és PyTorch-csal
-- Számítógépes látás technikák és architektúrák
-- Természetes nyelvfeldolgozás (NLP), beleértve a transformereket és a BERT-et
+- Szimbolikus MI tudásreprezentációval és szakértői rendszerekkel
+- Neurális hálózatok és mélytanulás TensorFlow és PyTorch használatával
+- Számítógépes látási technikák és architektúrák
+- Természetesnyelv-feldolgozás (NLP) beleértve a transzformereket és a BERT-et
 - Speciális témák: genetikus algoritmusok, megerősítéses tanulás, többügynökös rendszerek
-- AI etika és felelős AI elvek
+- MI-etika és felelős MI-alapelvek
 
-**Kulcstechnológiák:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (kvíz alkalmazáshoz)
+**Főbb technológiák:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (a kvízalkalmazáshoz)
 
-**Architektúra:** Oktatási tartalomgyűjtemény Jupyter Notebooks formájában, témakörök szerint rendezve, kiegészítve egy Vue.js alapú kvíz alkalmazással és kiterjedt többnyelvű támogatással.
+**Architektúra:** Oktatási tartalmakat tartalmazó adattár, témakörök szerint rendszerezett Jupyter Notebookokkal, Vue.js-alapú kvízalkalmazással és széles körű többnyelvű támogatással kiegészítve.
 
-## Telepítési parancsok
+## Beállítási parancsok
 
 ### Elsődleges fejlesztési környezet (Python/Jupyter)
 
-A tananyag Python és Jupyter Notebooks használatára van tervezve. Az ajánlott megközelítés a miniconda használata:
+A tanterv Python és Jupyter Notebookok használatára készült. Az ajánlott megoldás a miniconda használata:
 
 ```bash
 # Clone the repository
@@ -43,9 +43,9 @@ jupyter lab
 # The devcontainer will automatically set up the environment
 ```
 
-### Kvíz alkalmazás telepítése
+### A kvízalkalmazás beállítása
 
-A kvíz alkalmazás egy különálló Vue.js alkalmazás, amely az `etc/quiz-app/` mappában található:
+A kvízalkalmazás egy különálló Vue.js-alkalmazás, amely itt található: `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -57,50 +57,50 @@ npm run lint   # Lint and fix files
 
 ## Fejlesztési munkafolyamat
 
-### Jupyter Notebooks használata
+### Munka Jupyter Notebookokkal
 
 1. **Helyi fejlesztés:**
-   - Aktiváld a conda környezetet: `conda activate ai4beg`
-   - Indítsd el a Jupyter-t: `jupyter notebook` vagy `jupyter lab`
-   - Navigálj a lecke mappákhoz, és nyisd meg a `.ipynb` fájlokat
+   - Aktiváld a conda-környezetet: `conda activate ai4beg`
+   - Indítsd el a Jupyt: `jupyter notebook` vagy `jupyter lab`
+   - Lépj a lecke mappáiba, és nyisd meg a `.ipynb` fájlokat
    - Futtasd interaktívan a cellákat a leckék követéséhez
 
-2. **VS Code Python bővítménnyel:**
-   - Nyisd meg a gyűjteményt a VS Code-ban
-   - Telepítsd a Python bővítményt
-   - A VS Code automatikusan felismeri és használja a conda környezetet
-   - Nyisd meg közvetlenül a `.ipynb` fájlokat a VS Code-ban
+2. **VS Code Python-bővítménnyel:**
+   - Nyisd meg az adattárat a VS Code-ban
+   - Telepítsd a Python-bővítményt
+   - A VS Code automatikusan felismeri és használja a conda-környezetet
+   - Nyisd meg a `.ipynb` fájlokat közvetlenül a VS Code-ban
 
-3. **Felhő alapú fejlesztés:**
-   - **GitHub Codespaces:** Kattints a "Code" → "Codespaces" → "Create codespace on main" opcióra
-   - **Binder:** Használd a Binder jelvényt a README-ben a böngészőben való indításhoz
-   - Megjegyzés: A Binder korlátozott erőforrásokkal rendelkezik, és néhány webes hozzáférési korlátozással
+3. **Felhőalapú fejlesztés:**
+   - **GitHub Codespaces:** Kattints a „Code” → „Codespaces” → „Create codespace on main” lehetőségre
+   - **Binder:** A böngészőben való indításhoz használd a README-ben található Binder-jelvényt
+   - Megjegyzés: A Binder erőforrásai korlátozottak, és bizonyos webes hozzáférési korlátozásokkal rendelkezik
 
-### GPU támogatás haladó leckékhez
+### GPU-támogatás haladó leckékhez
 
-A későbbi leckék jelentősen profitálnak a GPU gyorsításból:
+A későbbi leckék jelentős előnyre tesznek szert a GPU-gyorsításból:
 
-- **Azure Data Science VM:** Használj NC-sorozatú VM-eket GPU támogatással
-- **Azure Machine Learning:** Használj notebook funkciókat GPU számítással
-- **Google Colab:** Töltsd fel egyenként a notebookokat (ingyenes GPU támogatás)
+- **Azure Data Science VM:** Használj GPU-támogatással rendelkező NC-sorozatú virtuális gépeket
+- **Azure Machine Learning:** Használj GPU-s számítási kapacitást a jegyzetfüzet-funkciókkal
+- **Google Colab:** Töltsd fel külön-külön a jegyzetfüzeteket (ingyenes GPU-támogatással rendelkezik)
 
-### Kvíz alkalmazás fejlesztése
+### A kvízalkalmazás fejlesztése
 
 ```bash
 cd etc/quiz-app
 npm run serve  # Hot-reload development server at http://localhost:8080
 ```
 
-## Tesztelési utasítások
+## Tesztelési útmutató
 
-Ez egy oktatási gyűjtemény, amely a tanulási tartalomra összpontosít, nem pedig a szoftver tesztelésére. Nincs hagyományos tesztcsomag.
+Ez egy oktatási adattár, amely a tananyagra összpontosít, nem pedig a szoftvertesztelésre. Hagyományos tesztcsomag nincs benne.
 
-### Érvényesítési megközelítések:
+### Ellenőrzési módszerek:
 
-1. **Jupyter Notebooks:** Futtasd a cellákat sorban, hogy ellenőrizd a kódpéldák működését
-2. **Kvíz alkalmazás tesztelése:** Manuális tesztelés fejlesztési szerveren keresztül
-3. **Fordítás érvényesítése:** Ellenőrizd a fordított tartalmat a `translations/` mappában
-4. **Kvíz alkalmazás lintelése:** `npm run lint` az `etc/quiz-app/` mappában
+1. **Jupyter Notebookok:** Futtasd sorban a cellákat annak ellenőrzéséhez, hogy a kódpéldák működnek-e
+2. **A kvízalkalmazás tesztelése:** Manuális tesztelés a fejlesztői kiszolgálón keresztül
+3. **A fordítás ellenőrzése:** Ellenőrizd a lefordított tartalmat a `translations/` mappában
+4. **A kvízalkalmazás lintelése:** `npm run lint` helyen `etc/quiz-app/`
 
 ### Kódpéldák futtatása:
 
@@ -117,22 +117,22 @@ jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 
 ## Kódstílus
 
-### Python kódstílus
+### Python-kódstílus
 
-- Standard Python konvenciók oktatási kódhoz
-- Tiszta, érthető kód, amely a tanulást helyezi előtérbe az optimalizációval szemben
-- Kommentek, amelyek kulcsfogalmakat magyaráznak
-- Jupyter Notebook-barát: a cellák lehetőség szerint önállóak legyenek
-- Nincs szigorú lintelési követelmény a lecke tartalomhoz
+- Az oktatási célú kódra vonatkozó szokásos Python-konvenciók
+- Világos, olvasható kód, amely a tanulást az optimalizálás elé helyezi
+- A fontos fogalmakat magyarázó megjegyzések
+- Jupyter Notebookokhoz igazítva: a cellák lehetőség szerint legyenek önállóan futtathatók
+- A tananyagtartalomra nincsenek szigorú lintelési követelmények
 
-### JavaScript/Vue.js (Kvíz alkalmazás)
+### JavaScript/Vue.js (kvízalkalmazás)
 
-- ESLint konfiguráció az `etc/quiz-app/package.json` fájlban
-- Futtasd az `npm run lint` parancsot a problémák ellenőrzéséhez és automatikus javításához
-- Vue 2.x konvenciók
-- Komponens alapú architektúra
+- ESLint-konfiguráció itt: `etc/quiz-app/eslint.config.js`
+- Futtasd a `npm run lint` parancsot a problémák ellenőrzéséhez, vagy a `npm run lint -- --fix` parancsot a javításukhoz
+- A Vue 3 Options API konvenciói Vite és Node.js 24 LTS használatával
+- Komponensalapú architektúra
 
-### Fájlok szervezése
+### Fájlrendszerezés
 
 ```
 lessons/
@@ -153,13 +153,13 @@ etc/
 translations/                  # Multi-language translations
 ```
 
-## Build és telepítés
+## Összeállítás és üzembe helyezés
 
-### Jupyter tartalom
+### Jupyter-tartalom
 
-Nincs szükség build folyamatra - a Jupyter Notebooks közvetlenül futtatható.
+Nincs szükség összeállítási folyamatra – a Jupyter Notebookok közvetlenül futtathatók.
 
-### Kvíz alkalmazás
+### Kvízalkalmazás
 
 ```bash
 cd etc/quiz-app
@@ -175,42 +175,42 @@ npm run build  # Outputs to etc/quiz-app/dist/
 # See etc/quiz-app/README.md for detailed deployment instructions
 ```
 
-### Dokumentációs oldal
+### Dokumentációs webhely
 
-A gyűjtemény Docsify-t használ a dokumentációhoz:
-- Az `index.html` szolgál belépési pontként
-- Nincs szükség buildre - közvetlenül a GitHub Pages-en keresztül szolgáltatva
+Az adattár Docsifyt használ a dokumentációhoz:
+- `index.html` belépési pontként szolgál
+- Nincs szükség összeállításra – közvetlenül a GitHub Pages szolgálja ki
 - Elérhető itt: https://microsoft.github.io/AI-For-Beginners/
 
-## Hozzájárulási irányelvek
+## Közreműködési irányelvek
 
-### Pull Request folyamat
+### Pull request folyamata
 
-1. **Cím formátuma:** Tiszta, leíró címek, amelyek a változást ismertetik
-2. **CLA követelmény:** A Microsoft CLA-t alá kell írni (automatikus ellenőrzés)
+1. **Címformátum:** Világos, leíró címek, amelyek összefoglalják a módosítást
+2. **CLA-követelmény:** A Microsoft CLA-t alá kell írni (automatikus ellenőrzés)
 3. **Tartalmi irányelvek:**
-   - Tartsd meg az oktatási fókuszt és a kezdőbarát megközelítést
-   - Teszteld az összes kódpéldát a notebookokban
-   - Biztosítsd, hogy a notebookok végigfutnak
-   - Frissítsd a fordításokat, ha módosítod az angol tartalmat
-4. **Kvíz alkalmazás változtatások:** Futtasd az `npm run lint` parancsot a commit előtt
+   - Őrizd meg az oktatási fókuszt és a kezdőbarát megközelítést
+   - Teszteld a jegyzetfüzetekben lévő összes kódpéldát
+   - Gondoskodj róla, hogy a jegyzetfüzetek elejétől a végéig lefussanak
+   - Az angol tartalom módosításakor frissítsd a fordításokat
+4. **A kvízalkalmazás módosításai:** Futtasd a `npm run lint` parancsot a véglegesítés előtt
 
-### Fordítási hozzájárulások
+### Fordítási közreműködések
 
-- A fordításokat GitHub Actions automatizálja a co-op-translator segítségével
-- Manuális fordítások a `translations/<language-code>/` mappába kerülnek
-- Kvíz fordítások az `etc/quiz-app/src/assets/translations/` mappába kerülnek
-- Támogatott nyelvek: 40+ nyelv (lásd README a teljes listáért)
+- A fordításokat automatikusan végzi a GitHub Actions a co-op-translator használatával
+- A manuális fordítások helye: `translations/<language-code>/`
+- A kvíz fordításainak helye: `etc/quiz-app/src/assets/translations/`
+- Támogatott nyelvek: több mint 40 nyelv (A teljes lista a README-ben található)
 
-### Aktív hozzájárulási területek
+### Aktuális közreműködési területek
 
-Lásd az `etc/CONTRIBUTING.md` fájlt az aktuális igényekért:
-- Mély megerősítéses tanulás szekciók
-- Objektumfelismerés fejlesztések
-- Névelem felismerés példák
-- Egyedi embedding tréning minták
+A jelenlegi igényeket lásd itt: `etc/CONTRIBUTING.md` az aktuális igényekhez:
+- Mély megerősítéses tanulással foglalkozó részek
+- Objektumfelismerés fejlesztései
+- Elnevezett entitások felismerésére szolgáló példák
+- Egyéni beágyazások betanítására szolgáló minták
 
-## Környezet konfiguráció
+## Környezet konfigurálása
 
 ### Szükséges függőségek
 
@@ -230,33 +230,33 @@ jupyter
 
 ### Környezeti változók
 
-Nincs szükség speciális környezeti változókra az alapvető használathoz.
+Az alapvető használathoz nincs szükség speciális környezeti változókra.
 
-Azure telepítésekhez (kvíz alkalmazás):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (automatikusan beállítva Azure által)
+Azure-telepítések esetén (kvízalkalmazás):
+- `AZURE_STATIC_WEB_APPS_API_TOKEN` (az Azure automatikusan beállítja)
 
-## Hibakeresés és problémamegoldás
+## Hibakeresés és hibaelhárítás
 
 ### Gyakori problémák
 
-**Probléma:** Conda környezet létrehozása sikertelen
-- **Megoldás:** Frissítsd először a condát: `conda update conda -y`
-- Biztosíts elegendő lemezterületet (ajánlott: 50GB)
+**Probléma:** Nem sikerül létrehozni a conda-környezetet
+- **Megoldás:** Először frissítsd a condát: `conda update conda -y`
+- Győződj meg róla, hogy elegendő lemezterület áll rendelkezésre (Az ajánlott mennyiség 50 GB)
 
-**Probléma:** Jupyter kernel nem található
+**Probléma:** A Jupyter-kernel nem található
 - **Megoldás:** 
   ```bash
   conda activate ai4beg
   python -m ipykernel install --user --name ai4beg
   ```
 
-**Probléma:** GPU nem észlelhető a notebookokban
+**Probléma:** A jegyzetfüzetek nem észlelik a GPU-t
 - **Megoldás:** 
-  - Ellenőrizd a CUDA telepítést: `nvidia-smi`
-  - Ellenőrizd a PyTorch GPU-t: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Ellenőrizd a TensorFlow GPU-t: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+  - Ellenőrizd a CUDA telepítését: `nvidia-smi`
+  - Ellenőrizd a PyTorch GPU-hozzáférését: `python -c "import torch; print(torch.cuda.is_available())"`
+  - Ellenőrizd a TensorFlow GPU-hozzáférését: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
-**Probléma:** Kvíz alkalmazás nem indul
+**Probléma:** A kvízalkalmazás nem indul el
 - **Megoldás:**
   ```bash
   cd etc/quiz-app
@@ -265,53 +265,55 @@ Azure telepítésekhez (kvíz alkalmazás):
   npm run serve
   ```
 
-**Probléma:** Binder időtúllépés vagy letöltési blokkok
-- **Megoldás:** Használj GitHub Codespaces-t vagy helyi beállítást a jobb erőforrás-hozzáférés érdekében
+**Probléma:** A Binder időtúllépést jelez, vagy blokkolja a letöltéseket
+- **Megoldás:** A jobb erőforrás-hozzáférés érdekében használd a GitHub Codespacest vagy a helyi beállítást
 
-### Memória problémák
+### Memóriaproblémák
 
-Néhány lecke jelentős RAM-ot igényel (ajánlott: 8GB+):
-- Használj felhő alapú VM-eket az erőforrásigényes leckékhez
-- Zárd be más alkalmazásokat modellek tanítása közben
-- Csökkentsd a batch méreteket a notebookokban, ha kifogysz a memóriából
+Egyes leckék jelentős mennyiségű RAM-ot igényelnek (Legalább 8 GB ajánlott):
+- Az erőforrás-igényes leckékhez használj felhőalapú virtuális gépeket
+- Modellek betanításakor zárd be a többi alkalmazást
+- Ha elfogy a memória, csökkentsd a jegyzetfüzetekben a batch méretét
 
 ## További megjegyzések
 
-### Tanfolyam oktatóknak
+### Oktatóknak
 
-- Lásd a `lessons/0-course-setup/for-teachers.md` fájlt oktatási útmutatóért
-- A leckék önállóak, és sorrendben vagy egyenként választhatók
-- Becsült idő: 12 hét, heti 2 lecke
+- Lásd a `lessons/0-course-setup/for-teachers.md` az oktatási útmutatásért
+- A leckék önállóak; sorban vagy külön-külön is oktathatók
+- Becsült időtartam: 12 hét, heti 2 leckével
 
-### Felhő erőforrások
+### Felhőalapú erőforrások
 
-- **Azure for Students:** Ingyenes kreditek elérhetők diákok számára
-- **Microsoft Learn:** Kiegészítő tanulási útvonalak linkelve
-- **Binder:** Ingyenes, de korlátozott erőforrásokkal és néhány hálózati korlátozással
+- **Azure for Students:** A diákok számára ingyenes kreditek állnak rendelkezésre
+- **Microsoft Learn:** A tananyagban hivatkozott kiegészítő tanulási útvonalak
+- **Binder:** Ingyenes, de korlátozott erőforrásokkal és bizonyos hálózati korlátozásokkal
 
-### Kód futtatási lehetőségek
+### Kódfuttatási lehetőségek
 
-1. **Helyi (Ajánlott):** Teljes kontroll, legjobb teljesítmény, GPU támogatás
-2. **GitHub Codespaces:** Felhő alapú VS Code, gyors hozzáféréshez
-3. **Binder:** Böngésző alapú Jupyter, ingyenes, de korlátozott
-4. **Azure ML Notebooks:** Vállalati opció GPU támogatással
-5. **Google Colab:** Töltsd fel egyenként a notebookokat, ingyenes GPU szint elérhető
+1. **Helyi (Ajánlott):** Teljes körű irányítás, legjobb teljesítmény, GPU-támogatás
+2. **GitHub Codespaces:** Felhőalapú VS Code, gyors hozzáféréshez megfelelő
+3. **Binder:** Böngészőalapú Jupyter, ingyenes, de korlátozott
+4. **Azure ML Notebooks:** Vállalati megoldás GPU-támogatással
+5. **Google Colab:** A jegyzetfüzetek egyenkénti feltöltése, ingyenes GPU-csomag is elérhető
 
-### Notebookok használata
+### Munka a jegyzetfüzetekkel
 
-- A notebookok cellánkénti futtatásra vannak tervezve tanulási célból
-- Sok notebook első futtatáskor adatokat tölt le (időigényes lehet)
-- Néhány modell GPU-t igényel a megfelelő tanítási idő érdekében
-- Előre betanított modellek használata csökkenti a számítási igényt
+- A jegyzetfüzeteket tanulási célból, cellánkénti futtatásra tervezték
+- Számos jegyzetfüzet első futtatáskor adatállományokat tölt le (ez időbe telhet)
+- Egyes modellek észszerű betanítási idő eléréséhez GPU-t igényelnek
+- A számítási igény csökkentése érdekében lehetőség szerint előre betanított modelleket használunk
 
-### Teljesítmény szempontok
+### Teljesítménnyel kapcsolatos megfontolások
 
-- A későbbi számítógépes látás leckék (CNN-ek, GAN-ek) GPU-t igényelnek
-- Az NLP transformer leckék jelentős RAM-ot igényelhetnek
-- A nulláról való tanítás oktató jellegű, de időigényes
-- Az átvitel tanulási példák minimalizálják a tanítási időt
+- A későbbi számítógépes látási leckék (CNN-ek, GAN-ek) GPU-val hatékonyabban futnak
+- A transzformer-alapú NLP-leckék jelentős mennyiségű RAM-ot igényelhetnek
+- A nulláról történő betanítás tanulságos, de időigényes
+- A transzfertanulási példák minimalizálják a betanítási időt
 
 ---
 
-**Felelősségi nyilatkozat**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével került lefordításra. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

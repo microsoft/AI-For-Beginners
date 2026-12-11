@@ -1,51 +1,51 @@
-# Bevezetés a neurális hálózatokhoz
+# Bevezetés a neurális hálózatokba
 
-![Összefoglaló a bevezető neurális hálózatok tartalmáról egy firkán](../../../../translated_images/hu/ai-neuralnetworks.1c687ae40bc86e83.webp)
+![A neurális hálózatok bevezetőjének összefoglalása rajzos formában](../../../../translated_images/hu/ai-neuralnetworks.1c687ae40bc86e83.webp)
 
-Ahogy a bevezetőben tárgyaltuk, az intelligencia elérésének egyik módja egy **számítógépes modell** vagy egy **mesterséges agy** kiképzése. A 20. század közepétől a kutatók különböző matematikai modelleket próbáltak ki, míg az utóbbi években ez az irány rendkívül sikeressé vált. Az agy ilyen matematikai modelljeit **neurális hálózatoknak** nevezzük.
+Ahogy a bevezetőben is tárgyaltuk, az intelligencia elérésének egyik módja egy **számítógépes modell** vagy egy **mesterséges agy**. betanítása. A 20. század közepe óta a kutatók különböző matematikai modellekkel kísérleteztek, míg az utóbbi években ez az irány rendkívül sikeresnek bizonyult. Az agy ilyen matematikai modelljeit **neurális hálózatoknak**.
 
-> Néha a neurális hálózatokat *Mesterséges Neurális Hálózatoknak*, ANNs-nek nevezik annak jelezésére, hogy modellekről beszélünk, nem valódi idegi hálózatokról.
+> Neurális hálózatokat néha *mesterséges neurális hálózatoknak*, is neveznek, hogy jelezzék: modellekről beszélünk, nem valódi neuronhálózatokról.
 
 ## Gépi tanulás
 
-A neurális hálózatok egy nagyobb tudományterület, a **Gépi tanulás** részei, amelynek célja, hogy adatok segítségével tanítsunk számítógépes modelleket problémák megoldására. A gépi tanulás az Mesterséges Intelligencia nagy részét alkotja, azonban ebben a tananyagban a klasszikus ML-t nem tárgyaljuk.
+A neurális hálózatok a tágabb, úgynevezett **gépi tanulás**, részét képezik, amelynek célja adatok felhasználásával olyan számítógépes modellek betanítása, amelyek képesek problémákat megoldani. A gépi tanulás a mesterséges intelligencia jelentős részét alkotja, a klasszikus gépi tanulással azonban ebben a tananyagban nem foglalkozunk.
 
-> Látogasd meg különálló **[Gépi tanulás kezdőknek](http://github.com/microsoft/ml-for-beginners)** tananyagunkat, hogy többet tudj meg a klasszikus gépi tanulásról.
+> Látogass el különálló **[Gépi tanulás kezdőknek](http://github.com/microsoft/ml-for-beginners)** tananyagunkhoz, hogy többet tudj meg a klasszikus gépi tanulásról.
 
-A gépi tanulásban feltételezzük, hogy van egy példa adatbázisunk **X**-szel, és a hozzá tartozó kimeneti értékek **Y**-nal. A példák gyakran N-dimenziós vektorok, amelyek **jellemzőkből** állnak, a kimeneteket pedig **címkéknek** nevezzük.
+A gépi tanulásban feltételezzük, hogy rendelkezésünkre áll példák valamely adathalmaza, **X**, és a hozzájuk tartozó kimeneti értékek **Y**. A példák gyakran N-dimenziós vektorok, amelyek **jellemzőkből**, állnak; a kimeneteket pedig **címkéknek nevezik**.
 
-Két leggyakoribb gépi tanulási problémát tekintünk át:
+A gépi tanulás két leggyakoribb problémáját vizsgáljuk meg:
 
-* **Osztályozás**, ahol egy bemeneti objektumot két vagy több osztályba kell sorolnunk.
-* **Regresszió**, ahol minden bemeneti mintához egy numerikus számot kell előre jeleznünk.
+* **Osztályozás**, amikor egy bemeneti objektumot két vagy több osztály valamelyikébe kell sorolnunk.
+* **Regresszió**, amikor minden bemeneti mintához egy számértéket kell megjósolnunk.
 
-> Amikor a bemeneteket és kimeneteket tenzorként ábrázoljuk, a bemeneti adatbázis egy M&times;N méretű mátrix, ahol M a minták száma és N a jellemzők száma. A kimeneti címkék Y egy M méretű vektor.
+> Ha a bemeneteket és kimeneteket tenzorként ábrázoljuk, a bemeneti adathalmaz egy M&times;×N méretű mátrix, ahol M a minták száma, N pedig a jellemzők száma. A kimeneti címkék, Y, egy M méretű vektort alkotnak.
 
-Ebben a tananyagban kizárólag a neurális hálózat modellekre koncentrálunk.
+Ebben a tananyagban kizárólag a neurális hálózati modellekre összpontosítunk.
 
 ## Egy neuron modellje
 
-A biológiából tudjuk, hogy az agyunk idegsejtekből (neuronokból) áll, amelyeknek több "bemenete" (dendritek) és egyetlen "kimenete" (axon) van. Mind a dendritek, mind az axonok elektromos jeleket vezethetnek, és a közöttük lévő kapcsolatok — szinapszisok — változó vezetőképességűek, amelyeket neurotranszmitterek szabályoznak.
+A biológiából tudjuk, hogy az agyunk idegsejtekből áll (neuronokból), amelyek mindegyikének több „bemenete” van (dendritje) és egyetlen „kimenete” (axonja). A dendritek és az axonok egyaránt képesek elektromos jeleket vezetni, a közöttük lévő kapcsolatok – az úgynevezett szinapszisok – vezetőképessége pedig változó lehet; ezt a neurotranszmitterek szabályozzák.
 
-![Neuron modellje](../../../../translated_images/hu/synapse-wikipedia.ed20a9e4726ea1c6.webp) | ![Neuron modellje](../../../../translated_images/hu/artneuron.1a5daa88d20ebe6f.webp)
+![Egy neuron modellje](../../../../translated_images/hu/synapse-wikipedia.ed20a9e4726ea1c6.webp) | ![Egy neuron modellje](../../../../translated_images/hu/artneuron.1a5daa88d20ebe6f.webp)
 ----|----
-Valódi neuron *([Kép](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) a Wikipédiáról)* | Mesterséges neuron *(Szerző képe)*
+Valódi neuron *([Kép](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) a Wikipédiáról)* | Mesterséges neuron *(A szerző képe)*
 
-Így egy neuron legegyszerűbb matematikai modellje több bemenetet tartalmaz X<sub>1</sub>, ..., X<sub>N</sub>, egy kimenetet Y-t, valamint egy sor súlyt W<sub>1</sub>, ..., W<sub>N</sub>. A kimenetet a következőképpen számítjuk ki:
+Így egy neuron legegyszerűbb matematikai modellje több bemenetet tartalmaz: X<sub>1</sub>, ..., X<sub>N</sub> és egy Y kimenetet, valamint a W súlyok sorozatát<sub>1</sub>, ..., W<sub>N</sub>. A kimenet kiszámítása a következőképpen történik:
 
 <img src="../../../../translated_images/hu/netout.1eb15eb76fd76731.webp" alt="Y = f\left(\sum_{i=1}^N X_iW_i\right)" width="131" height="53" align="center"/>
 
 ahol f egy nemlineáris **aktivációs függvény**.
 
-> A korai neuron modelleket az 1943-ban megjelent klasszikus tanulmány írta le [A logical calculus of the ideas immanent in nervous activity](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf), Warren McCullock és Walter Pitts. Donald Hebb a "[The Organization of Behavior: A Neuropsychological Theory](https://books.google.com/books?id=VNetYrB8EBoC)" című könyvében javasolta, hogyan lehet ezeket a hálózatokat tanítani.
+> A neuron korai modelljeit a klasszikus tanulmány írta le: [Az idegi tevékenységben rejlő eszmék logikai kalkulusa](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) Warren McCullock és Walter Pitts 1943-as munkája. Donald Hebb „[A viselkedés szerveződése: neuropszichológiai elmélet](https://books.google.com/books?id=VNetYrB8EBoC)” című könyvében javaslatot tett arra, hogyan lehet betanítani ezeket a hálózatokat.
 
-## Ebben a szakaszban
+## Ebben a részben
 
-Ebben a szakaszban ezekkel ismerkedünk meg:
-* [Perceptron](03-Perceptron/README.md), az egyik legkorábbi neurális hálózat modell kétosztályos osztályozáshoz
-* [Többrétegű hálózatok](04-OwnFramework/README.md) egy párosított jegyzetfüzettel [hogyan építsük saját keretrendszerünket](04-OwnFramework/OwnFramework.ipynb)
-* [Neurális hálózat keretrendszerek](05-Frameworks/README.md), ezek jegyzetfüzetei: [PyTorch](05-Frameworks/IntroPyTorch.ipynb) és [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
-* [Túltanulás](../../../../lessons/3-NeuralNetworks/05-Frameworks#overfitting)
+Ebben a részben a következőkről tanulunk:
+* [Perceptron](03-Perceptron/README.md), a kétosztályos osztályozás egyik legkorábbi neurálishálózat-modellje
+* [Többrétegű hálózatok](04-OwnFramework/README.md) egy hozzájuk tartozó jegyzetfüzettel [hogyan építsük fel saját keretrendszerünket](04-OwnFramework/OwnFramework.ipynb)
+* [Neurálishálózat-keretrendszerek](05-Frameworks/README.md), a következő jegyzetfüzetekkel: [PyTorch](05-Frameworks/IntroPyTorch.ipynb) és [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
+* [Túltanulás](05-Frameworks/README.md#overfitting)
 
 ---
 

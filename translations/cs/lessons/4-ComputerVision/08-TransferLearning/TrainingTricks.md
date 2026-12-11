@@ -1,108 +1,108 @@
-# Tipy pro trénink hlubokého učení
+# Triky při trénování hlubokých neuronových sítí
 
-Jak se neuronové sítě stávají hlubšími, proces jejich tréninku se stává čím dál náročnějším. Jedním z hlavních problémů jsou takzvané [mizící gradienty](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) nebo [explodující gradienty](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Tento příspěvek](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) nabízí dobrý úvod do těchto problémů.
+S tím, jak se neuronové sítě prohlubují, je jejich trénování stále náročnější. Jedním z hlavních problémů jsou takzvané [mizející gradienty](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) nebo [explodující gradienty](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Tento příspěvek](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) tyto problémy dobře představuje.
 
-Pro efektivnější trénink hlubokých sítí existuje několik technik, které lze použít.
+Trénování hlubokých sítí lze zefektivnit pomocí několika technik.
 
-## Udržování hodnot v rozumném rozsahu
+## Udržování hodnot v rozumném rozmezí
 
-Abychom zajistili stabilnější číselné výpočty, chceme mít všechny hodnoty v naší neuronové síti v rozumném měřítku, obvykle [-1..1] nebo [0..1]. Není to velmi přísný požadavek, ale povaha výpočtů s plovoucí desetinnou čárkou je taková, že hodnoty různých velikostí nelze přesně manipulovat společně. Například pokud sečteme 10<sup>-10</sup> a 10<sup>10</sup>, pravděpodobně dostaneme 10<sup>10</sup>, protože menší hodnota bude „převedena“ na stejný řád jako ta větší, a ztrácí se tedy mantisa.
+Abychom numerické výpočty učinili stabilnějšími, chceme zajistit, aby všechny hodnoty v naší neuronové síti byly v rozumném měřítku, obvykle [-1..1] nebo [0..1]. Nejde o příliš přísný požadavek, ale při výpočtech s plovoucí desetinnou čárkou nelze přesně pracovat současně s hodnotami různých řádů. Pokud například sečteme 10<sup>-10</sup> a 10<sup>10</sup>, pravděpodobně dostaneme 10<sup>10</sup>, protože menší hodnota se „převede“ na stejný řád jako větší, a dojde tak ke ztrátě mantisy.
 
-Většina aktivačních funkcí má nelinearity kolem [-1..1], a proto dává smysl škálovat všechna vstupní data do intervalu [-1..1] nebo [0..1].
+Většina aktivačních funkcí má nelineární části kolem hodnoty [-1..1], a proto dává smysl škálovat všechna vstupní data do rozmezí [-1..1] nebo [0..1] .
 
 ## Počáteční inicializace vah
 
-Ideálně chceme mít hodnoty ve stejném rozsahu i po průchodu vrstvami sítě. Je proto důležité inicializovat váhy tak, aby byla zachována distribuce hodnot.
+V ideálním případě chceme, aby hodnoty zůstaly ve stejném rozmezí i po průchodu vrstvami sítě. Proto je důležité inicializovat váhy tak, aby se zachovalo rozdělení hodnot.
 
-Normální rozdělení **N(0,1)** není dobrý nápad, protože pokud máme *n* vstupů, směrodatná odchylka výstupu by byla *&radic;n*, a hodnoty by pravděpodobně vybočily z intervalu [0..1].
+Normální rozdělení **N(0,1)** není dobrý nápad, protože pokud máme *n* vstupů, směrodatná odchylka výstupu bude *&radic;n*, a hodnoty pravděpodobně opustí rozmezí [0..1] .
 
-Často používané inicializace jsou:
+Často se používají následující inicializace:
 
  * Rovnoměrné rozdělení -- `uniform`
  * **N(0,1/n)** -- `gaussian`
- * **N(0,1/&radic;n_in)** zaručuje, že pro vstupy s nulovým průměrem a směrodatnou odchylkou 1 zůstane stejný průměr/směrodatná odchylka
- * **N(0,&radic;2/(n_in+n_out))** -- tzv. **Xavier inicializace** (`glorot`), pomáhá udržovat signály v rozsahu během jak průchodu dopředu, tak zpětnou propagací
+ * **N(0,1/&radic;n_in)** zaručuje, že pro vstupy se střední hodnotou 0 a směrodatnou odchylkou 1 zůstane stejná střední hodnota/i směrodatná odchylka
+ * **N(0,&radic;2/(n_in+n_out))** -- takzvaná **Xavierova inicializace** (`glorot`), která pomáhá udržet signály v rozmezí při dopředném i zpětném šíření
 
-## Normalizace batchů (Batch Normalization)
+## Dávková normalizace
 
-I při správné inicializaci vah mohou být váhy během tréninku libovolně velké nebo malé, což může vyvést signály mimo správný rozsah. Signály můžeme vrátit zpět pomocí jedné z technik **normalizace**. Existuje jich několik (normalizace vah, normalizace vrstev), ale nejčastěji používaná je Batch Normalization.
+I při správné inicializaci vah mohou váhy během trénování nabývat libovolně velkých či malých hodnot a dostávat signály mimo správné rozmezí. Signály můžeme vrátit do správného rozmezí pomocí jedné z **normalizačních** technik. Ačkoli jich existuje několik (normalizace vah, normalizace vrstev), nejčastěji se používá dávková normalizace.
 
-Myšlenka **batch normalization** je vzít v úvahu všechny hodnoty v mini-batche a provést normalizaci (tj. odečíst průměr a vydělit směrodatnou odchylkou) na základě těchto hodnot. Je implementována jako vrstva v síti, která normalizuje po aplikaci vah, ale před aktivační funkcí. Výsledkem je pravděpodobně vyšší konečná přesnost a rychlejší trénink.
+Principem **dávkové normalizace** je zohlednit všechny hodnoty v rámci minidávky a provést normalizaci (tedy odečíst střední hodnotu a vydělit směrodatnou odchylkou) vypočtenými z těchto hodnot. Je implementována jako vrstva sítě, která normalizaci provede po aplikaci vah, ale před aktivační funkcí. Výsledkem může být vyšší konečná přesnost a rychlejší trénování.
 
-Zde je [originální článek](https://arxiv.org/pdf/1502.03167.pdf) o batch normalization, [vysvětlení na Wikipedii](https://en.wikipedia.org/wiki/Batch_normalization) a [dobrý úvodní blogový příspěvek](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (a jeden [v ruštině](https://habrahabr.ru/post/309302/)).
+Zde je [původní článek](https://arxiv.org/pdf/1502.03167.pdf) o dávkové normalizaci, [vysvětlení na Wikipedii](https://en.wikipedia.org/wiki/Batch_normalization)a [dobrý úvodní příspěvek na blogu](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (a jeho verze [v ruštině](https://habrahabr.ru/post/309302/)).
 
 ## Dropout
 
-**Dropout** je zajímavá technika, která během tréninku náhodně odstraní určité procento neuronů. Je také implementována jako vrstva s jedním parametrem (procento neuronů k odstranění, obvykle 10%-50%), a během tréninku nuluje náhodné prvky vstupního vektoru před tím, než ho předá další vrstvě.
+**Dropout** je zajímavá technika, která během trénování náhodně vyřazuje určité procento neuronů. Implementuje se také jako vrstva s jedním parametrem (procentem neuronů, které se mají vyřadit; obvykle jde o 10–50 %), a během trénování nastavuje náhodné prvky vstupního vektoru na nulu, než jej předá další vrstvě.
 
-Ačkoliv to může znít jako zvláštní nápad, efekt dropoutu při tréninku klasifikátoru číslic MNIST můžete vidět v poznámkovém bloku [`Dropout.ipynb`](Dropout.ipynb). Zrychluje trénink a umožňuje dosáhnout vyšší přesnosti s menším počtem epoch.
+Ačkoli to může znít jako zvláštní nápad, účinek dropout na trénování klasifikátoru číslic MNIST můžete vidět v [`Dropout.ipynb`](Dropout.ipynb) notebooku. Urychluje trénování a umožňuje dosáhnout vyšší přesnosti při menším počtu epoch.
 
-Tento efekt lze vysvětlit různými způsoby:
+Tento účinek lze vysvětlit několika způsoby:
 
- * Lze ho považovat za náhodný šokující faktor pro model, který ho vytahuje z lokálního minima optimalizace
- * Lze ho považovat za *implicitní průměrování modelu*, protože lze říci, že během dropoutu trénujeme mírně odlišný model
+ * Lze jej považovat za náhodný otřes modelu, který pomáhá optimalizaci uniknout z lokálního minima
+ * Lze jej považovat za *implicitní průměrování modelů*, protože při dropout trénujeme mírně odlišný model
 
-> *Někteří lidé říkají, že když se opilý člověk snaží něco naučit, ráno si to lépe zapamatuje než střízlivý člověk, protože mozek s chybujícím neuronem se lépe snaží přizpůsobit a pochopit význam. Sami jsme to nikdy neověřili, zda je to pravda nebo ne.*
+> *Někteří lidé říkají, že když se opilý člověk snaží něco naučit, druhý den ráno si to zapamatuje lépe než střízlivý člověk, protože mozek s některými nefunkčními neurony se lépe přizpůsobí a pochopí smysl. Sami jsme neověřovali, zda je to pravda, nebo ne*
 
-## Prevence přeučení
+## Jak předcházet přeučení
 
-Jedním z velmi důležitých aspektů hlubokého učení je schopnost zabránit [přeučení](../../3-NeuralNetworks/05-Frameworks/Overfitting.md). I když by mohlo být lákavé použít vysoce výkonný model neuronové sítě, vždy bychom měli vyvážit počet parametrů modelu s počtem tréninkových vzorků.
+Jedním z velmi důležitých aspektů hlubokého učení je umět předcházet [přeučení](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting). Ačkoli může být lákavé použít velmi výkonný model neuronové sítě, měli bychom vždy vyvažovat počet parametrů modelu počtem trénovacích vzorků.
 
-> Ujistěte se, že rozumíte konceptu [přeučení](../../3-NeuralNetworks/05-Frameworks/Overfitting.md), který jsme dříve uvedli!
+> Ujistěte se, že rozumíte pojmu [přeučení](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting) který jsme představili dříve!
 
-Existuje několik způsobů, jak zabránit přeučení:
+Přeučení lze předcházet několika způsoby:
 
- * Předčasné zastavení -- neustále sledovat chybu na validační sadě a zastavit trénink, když se validační chyba začne zvyšovat.
- * Explicitní úbytek vah / regularizace -- přidání další penalizace do ztrátové funkce za vysoké absolutní hodnoty vah, což zabraňuje příliš nestabilním výsledkům modelu
- * Průměrování modelů -- trénování více modelů a průměrování výsledků. Pomáhá to minimalizovat rozptyl.
- * Dropout (implicitní průměrování modelů)
+ * Předčasné zastavení -- průběžně sledovat chybu na validační množině a zastavit trénování, jakmile se validační chyba začne zvyšovat.
+ * Explicitní útlum vah / Regularizace -- přidání dodatečné penalizace do ztrátové funkce za vysoké absolutní hodnoty vah, která brání tomu, aby model dosahoval velmi nestabilních výsledků
+ * Průměrování modelů -- trénování několika modelů a následné zprůměrování výsledků. Pomáhá to minimalizovat rozptyl.
+ * Dropout (Implicitní průměrování modelů)
 
-## Optimalizátory / tréninkové algoritmy
+## Optimalizátory / Trénovací algoritmy
 
-Dalším důležitým aspektem tréninku je výběr vhodného tréninkového algoritmu. Zatímco klasický **gradientní sestup** je rozumnou volbou, může být někdy příliš pomalý nebo způsobovat jiné problémy.
+Dalším důležitým aspektem trénování je zvolit dobrý trénovací algoritmus. Ačkoli klasický **gradientní sestup** je rozumnou volbou, někdy může být příliš pomalý nebo vést k dalším problémům.
 
-V hlubokém učení používáme **stochastický gradientní sestup** (SGD), což je gradientní sestup aplikovaný na minibatche náhodně vybraných z tréninkové sady. Váhy se upravují podle tohoto vzorce:
+V hlubokém učení používáme **stochastický gradientní sestup** (SGD), což je gradientní sestup aplikovaný na minidávky náhodně vybrané z trénovací množiny. Váhy se upravují podle tohoto vzorce:
 
 w<sup>t+1</sup> = w<sup>t</sup> - &eta;&nabla;&lagran;
 
-### Momentum
+### Hybná síla
 
-V **momentum SGD** si uchováváme část gradientu z předchozích kroků. Je to podobné jako když se pohybujeme s setrvačností a dostaneme ránu do jiného směru; naše trajektorie se okamžitě nezmění, ale drží si část původního pohybu. Zde zavádíme další vektor v, který představuje *rychlost*:
+Při **SGD s hybnou silou**, uchováváme část gradientu z předchozích kroků. Je to podobné situaci, kdy se pohybujeme setrvačností a dostaneme ránu z jiného směru: naše trajektorie se nezmění okamžitě, ale zachová si část původního pohybu. Zavádíme zde další vektor v, který představuje *rychlost*:
 
 * v<sup>t+1</sup> = &gamma; v<sup>t</sup> - &eta;&nabla;&lagran;
 * w<sup>t+1</sup> = w<sup>t</sup>+v<sup>t+1</sup>
 
-Parametr &gamma; zde určuje, do jaké míry bereme setrvačnost v úvahu: &gamma;=0 odpovídá klasickému SGD; &gamma;=1 je čistá rovnice pohybu.
+Zde parametr &gamma; určuje, do jaké míry zohledňujeme setrvačnost: &gamma;=0 odpovídá klasickému SGD; &gamma;=1 je rovnicí čistého pohybu.
 
 ### Adam, Adagrad atd.
 
-Také protože v každé vrstvě násobíme signály nějakou maticí W<sub>i</sub>, v závislosti na ||W<sub>i</sub>|| může gradient buď klesat a být blízký nule, nebo růst do nekonečna. To je podstata problému explodujících/mizících gradientů.
+Protože v každé vrstvě násobíme signály nějakou maticí W<sub>i</sub>, v závislosti na ||W<sub>i</sub>||může gradient buď klesat a blížit se k 0, nebo růst nade všechny meze. To je podstatou problému explodujících/a mizejících gradientů.
 
-Jedním z řešení tohoto problému je použít pouze směr gradientu ve vzorci a ignorovat jeho absolutní hodnotu, tj.
+Jedním z řešení tohoto problému je v rovnici používat pouze směr gradientu a ignorovat jeho absolutní hodnotu, tedy
 
 w<sup>t+1</sup> = w<sup>t</sup> - &eta;(&nabla;&lagran;/||&nabla;&lagran;||), kde ||&nabla;&lagran;|| = &radic;&sum;(&nabla;&lagran;)<sup>2</sup>
 
-Tento algoritmus se nazývá **Adagrad**. Další algoritmy používající stejný princip jsou: **RMSProp**, **Adam**
+Tento algoritmus se nazývá **Adagrad**. Další algoritmy, které používají stejnou myšlenku: **RMSProp**, **Adam**
 
-> **Adam** je považován za velmi efektivní algoritmus pro mnoho aplikací, takže pokud si nejste jisti, který použít - použijte Adam.
+> **Adam** je považován za velmi účinný algoritmus pro mnoho aplikací, takže pokud si nejste jisti, který použít, použijte Adam.
 
-### Ořezávání gradientu (Gradient clipping)
+### Ořezávání gradientu
 
-Ořezávání gradientu je rozšíření výše uvedené myšlenky. Když ||&nabla;&lagran;|| &le; &theta;, považujeme gradient za původní při optimalizaci vah, a když ||&nabla;&lagran;|| > &theta;, gradient dělíme jeho normou. Zde je &theta; parametr, většinou lze brát &theta;=1 nebo &theta;=10.
+Ořezávání gradientu rozšiřuje výše uvedenou myšlenku. Když platí ||&nabla;&lagran;|| &le; &theta;, použijeme při optimalizaci vah původní gradient, a když platí ||&nabla;&lagran;|| > &theta; - gradient vydělíme jeho normou. Zde &theta; je parametr; ve většině případů můžeme zvolit &theta;=1 nebo &theta;=10.
 
-### Snižování rychlosti učení
+### Rozvrh snižování rychlosti učení
 
-Úspěšnost tréninku často závisí na parametru rychlosti učení &eta;. Je logické předpokládat, že větší hodnoty &eta; vedou k rychlejšímu tréninku, což obvykle chceme na začátku tréninku, a pak menší hodnoty &eta; nám umožní síť lépe doladit. Proto v většině případů chceme během tréninku hodnotu &eta; snižovat.
+Úspěch trénování často závisí na parametru rychlosti učení &eta;. Je logické předpokládat, že vyšší hodnoty &eta; vedou k rychlejšímu trénování, což obvykle chceme na začátku trénování, zatímco nižší hodnota &eta; nám umožní síť doladit. Proto ve většině případů chceme během trénování hodnotu &eta; snižovat.
 
-To lze udělat násobením &eta; nějakým číslem (např. 0,98) po každé epoše tréninku nebo použitím složitějšího **plánu snižování rychlosti učení**.
+Toho lze dosáhnout násobením hodnoty &eta; nějakým číslem (například 0.98) po každé epoše trénování nebo použitím složitějšího **rozvrhu rychlosti učení**.
 
-## Různé architektury sítí
+## Různé architektury neuronových sítí
 
-Výběr správné architektury sítě pro váš problém může být složitý. Obvykle zvolíme architekturu, která se osvědčila pro náš konkrétní úkol (nebo podobný). Zde je [dobrý přehled](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) architektur neuronových sítí pro počítačové vidění.
+Výběr správné architektury sítě pro váš problém může být složitý. Obvykle bychom zvolili architekturu, u níž se osvědčilo, že funguje pro naši konkrétní úlohu (nebo podobnou úlohu). Zde je [dobrý přehled](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) architektur neuronových sítí pro počítačové vidění.
 
-> Je důležité vybrat architekturu, která bude dostatečně výkonná vzhledem k počtu tréninkových vzorků, které máme. Výběr příliš výkonného modelu může vést k [přeučení](../../3-NeuralNetworks/05-Frameworks/Overfitting.md)
+> Je důležité vybrat architekturu, která bude dostatečně výkonná vzhledem k počtu trénovacích vzorků, které máme. Výběr příliš výkonného modelu může vést k [přeučení](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting)
 
-Jinou dobrou cestou je použít architekturu, která se automaticky přizpůsobí požadované složitosti. Do jisté míry jsou **ResNet** a **Inception** architektury, které se samy přizpůsobují. [Více o architekturách pro počítačové vidění](../07-ConvNets/CNN_Architectures.md)
+Další dobrou možností je použít architekturu, která se automaticky přizpůsobí požadované složitosti. Do jisté míry se **ResNet** architektura a **Inception** přizpůsobují. [Více o architekturách pro počítačové vidění](../07-ConvNets/CNN_Architectures.md)
 
 ---
 

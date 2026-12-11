@@ -1,89 +1,93 @@
 # Úvod do neuronových sítí. Vícevrstvý perceptron
 
-V předchozí části jste se seznámili s nejjednodušším modelem neuronové sítě – jednovrstvým perceptronem, což je lineární model pro dvoutřídní klasifikaci.
+V předchozí části jste se seznámili s nejjednodušším modelem neuronové sítě – jednovrstvým perceptronem, lineárním modelem klasifikace do dvou tříd.
 
-V této části tento model rozšíříme do flexibilnějšího rámce, který nám umožní:
+V této části tento model rozšíříme na flexibilnější rámec, který nám umožní:
 
-* provádět **vícetřídní klasifikaci** kromě dvoutřídní
+* provádět **klasifikaci do více tříd** kromě klasifikace do dvou tříd
 * řešit **regresní úlohy** kromě klasifikace
 * oddělovat třídy, které nejsou lineárně separovatelné
 
-Také si vytvoříme vlastní modulární rámec v Pythonu, který nám umožní sestavovat různé architektury neuronových sítí.
+Vyvineme také vlastní modulární framework v Pythonu, který nám umožní vytvářet různé architektury neuronových sítí.
 
-## [Kvíz před přednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/7)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
 ## Formalizace strojového učení
 
-Začněme formalizací problému strojového učení. Předpokládejme, že máme trénovací dataset **X** s popisky **Y**, a potřebujeme vytvořit model *f*, který bude poskytovat co nejpřesnější předpovědi. Kvalita předpovědí se měří pomocí **ztrátové funkce** &lagran;. Často se používají následující ztrátové funkce:
+Začněme formalizací problému strojového učení. Předpokládejme, že máme trénovací datovou sadu **X** s popisky **Y**, a potřebujeme vytvořit model *f* který bude vytvářet co nejpřesnější predikce. Kvalita predikcí se měří pomocí **ztrátové funkce** &lagran;. Často se používají následující ztrátové funkce:
 
-* Pro regresní úlohy, kdy potřebujeme předpovědět číslo, můžeme použít **absolutní chybu** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>| nebo **kvadratickou chybu** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Pro klasifikaci používáme **0-1 ztrátu** (což je v podstatě totéž jako **přesnost** modelu) nebo **logistickou ztrátu**.
+* Pro regresní úlohu, kdy potřebujeme předpovědět číslo, můžeme použít **absolutní chybu** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|nebo **kvadratickou chybu** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Pro klasifikaci používáme **ztrátu 0–1** (která je v podstatě totéž co **přesnost** modelu)nebo **logistickou ztrátu**.
 
-Pro jednovrstvý perceptron byla funkce *f* definována jako lineární funkce *f(x)=wx+b* (kde *w* je matice vah, *x* je vektor vstupních příznaků a *b* je vektor biasu). U různých architektur neuronových sítí může mít tato funkce složitější podobu.
+U jednovrstvého perceptronu byla funkce *f* definována jako lineární funkce *f(x)=wx+b* (kde *w* je matice vah, *x* je vektor vstupních příznaků a *b* je vektor posunů). U různých architektur neuronových sítí může mít tato funkce složitější tvar.
 
-> V případě klasifikace je často žádoucí získat pravděpodobnosti odpovídajících tříd jako výstup sítě. Pro převod libovolných čísel na pravděpodobnosti (např. pro normalizaci výstupu) často používáme funkci **softmax** &sigma;, a funkce *f* se stává *f(x)=&sigma;(wx+b)*.
+> V případě klasifikace je často žádoucí, aby výstupem sítě byly pravděpodobnosti příslušných tříd. K převodu libovolných čísel na pravděpodobnosti (například k normalizaci výstupu)často používáme **softmax** funkci &sigma;a funkce *f* se změní na *f(x)=&sigma;(wx+b)*
 
-V definici *f* výše se *w* a *b* nazývají **parametry** &theta;=⟨*w,b*⟩. Na základě datasetu ⟨**X**,**Y**⟩ můžeme vypočítat celkovou chybu na celém datasetu jako funkci parametrů &theta;.
+Ve výše uvedené definici funkce *f* , *w* a *b* se nazývají **parametry** &theta;=⟨*w,b*⟩. Pro datovou sadu ⟨**X**,**Y**⟩, můžeme vypočítat celkovou chybu na celé datové sadě jako funkci parametrů &theta;.
 
 > ✅ **Cílem trénování neuronové sítě je minimalizovat chybu změnou parametrů &theta;**
 
 ## Optimalizace pomocí gradientního sestupu
 
-Existuje známá metoda optimalizace funkcí nazývaná **gradientní sestup**. Myšlenka spočívá v tom, že můžeme vypočítat derivaci (v multidimenzionálním případě nazývanou **gradient**) ztrátové funkce vzhledem k parametrům a měnit parametry tak, aby se chyba snižovala. To lze formalizovat následovně:
+Existuje známá metoda optimalizace funkcí nazývaná **gradientní sestup**. Myšlenka spočívá v tom, že můžeme vypočítat derivaci (která se v případě více dimenzí nazývá **gradient**) ztrátové funkce podle parametrů a měnit parametry tak, aby se chyba snižovala. Lze to formalizovat takto:
 
-* Inicializujte parametry náhodnými hodnotami w<sup>(0)</sup>, b<sup>(0)</sup>
-* Opakujte následující krok mnohokrát:
+* Inicializujeme parametry náhodnými hodnotami w<sup>(0)</sup>, b<sup>(0)</sup>
+* Mnohokrát opakujeme následující krok:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Během trénování by měly být optimalizační kroky počítány s ohledem na celý dataset (pamatujte, že ztráta se počítá jako součet přes všechny trénovací vzorky). V praxi však bereme malé části datasetu nazývané **minibatch** a počítáme gradienty na základě podmnožiny dat. Protože je podmnožina pokaždé vybírána náhodně, nazývá se tato metoda **stochastický gradientní sestup** (SGD).
+Během trénování se mají optimalizační kroky počítat s ohledem na celou datovou sadu (pamatujte, že ztráta se počítá jako součet přes všechny trénovací vzorky). V praxi však používáme malé části datové sady zvané **minidávky**, a počítáme gradienty na základě podmnožiny dat. Protože se podmnožina pokaždé vybírá náhodně, nazývá se tato metoda **stochastický gradientní sestup** (SGD).
 
-## Vícevrstvé perceptrony a zpětná propagace
+## Vícevrstvé perceptrony a zpětné šíření
 
-Jednovrstvá síť, jak jsme viděli výše, je schopna klasifikovat lineárně separovatelné třídy. Pro vytvoření bohatšího modelu můžeme kombinovat několik vrstev sítě. Matematicky to znamená, že funkce *f* bude mít složitější podobu a bude vypočítávána v několika krocích:
+Jak jsme viděli výše, jednovrstvá síť dokáže klasifikovat lineárně separovatelné třídy. Chceme-li vytvořit bohatší model, můžeme zkombinovat několik vrstev sítě. Matematicky to znamená, že funkce *f* bude mít složitější tvar a bude se počítat v několika krocích:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Zde &alpha; je **nelineární aktivační funkce**, &sigma; je softmax funkce a parametry &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Zde &alpha; je **nelineární aktivační funkce**, &sigma; je funkce softmax a parametry &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Algoritmus gradientního sestupu zůstane stejný, ale výpočet gradientů bude složitější. Na základě pravidla řetězového diferenciálu můžeme derivace vypočítat takto:
+Algoritmus gradientního sestupu zůstává stejný, ale výpočet gradientů je složitější. Díky pravidlu derivování složené funkce můžeme derivace vypočítat takto:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Pravidlo řetězového diferenciálu se používá k výpočtu derivací ztrátové funkce vzhledem k parametrům.
+> ✅ Pravidlo derivování složené funkce se používá k výpočtu derivací ztrátové funkce podle parametrů.
 
-Všimněte si, že levá část všech těchto výrazů je stejná, a proto můžeme efektivně počítat derivace počínaje ztrátovou funkcí a postupovat "zpětně" skrze výpočetní graf. Proto se metoda trénování vícevrstvého perceptronu nazývá **zpětná propagace** nebo 'backprop'.
+Všimněte si, že nejlevější část všech těchto výrazů je stejná, takže můžeme efektivně počítat derivace počínaje ztrátovou funkcí a postupovat „pozpátku“ výpočetním grafem. Proto se metoda trénování vícevrstvého perceptronu nazývá **zpětné šíření**, nebo „backprop“.
 
-<img alt="výpočetní graf" src="../../../../../translated_images/cs/ComputeGraphGrad.4626252c0de03507.webp"/>
+<img alt="compute graph" src="../../../../../translated_images/cs/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Obrázek: [Dmitry Soshnikov](http://soshnikov.com)
 
-> ✅ Zpětnou propagaci probereme mnohem podrobněji v našem příkladovém notebooku.  
+> ✅ Zpětné šíření probereme mnohem podrobněji v příkladu v našem notebooku.  
 
 ## Závěr
 
-V této lekci jsme vytvořili vlastní knihovnu neuronových sítí a použili jsme ji pro jednoduchou dvourozměrnou klasifikační úlohu.
+V této lekci jsme vytvořili vlastní knihovnu neuronových sítí a použili ji k jednoduché dvourozměrné klasifikační úloze.
 
 ## 🚀 Výzva
 
-V přiloženém notebooku implementujete vlastní rámec pro vytváření a trénování vícevrstvých perceptronů. Budete moci podrobně vidět, jak moderní neuronové sítě fungují.
+V přiloženém notebooku implementujete vlastní framework pro vytváření a trénování vícevrstvých perceptronů. Budete si moci podrobně prohlédnout, jak fungují moderní neuronové sítě.
 
 Pokračujte do notebooku [OwnFramework](OwnFramework.ipynb) a projděte si jej.
 
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ai/quiz/8)
+## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-Zpětná propagace je běžný algoritmus používaný v AI a ML, stojí za to ji [prostudovat podrobněji](https://wikipedia.org/wiki/Backpropagation).
+Zpětné šíření je běžný algoritmus používaný v AI a ML, který stojí za prostudování [podrobněji](https://wikipedia.org/wiki/Backpropagation)
 
 ## [Úkol](lab/README.md)
 
-V tomto laboratorním cvičení máte za úkol použít rámec, který jste vytvořili v této lekci, k řešení klasifikace ručně psaných číslic z datasetu MNIST.
+V tomto laboratorním cvičení máte pomocí frameworku, který jste vytvořili v této lekci, vyřešit klasifikaci ručně psaných číslic MNIST.
 
-* [Instrukce](lab/README.md)
+* [Pokyny](lab/README.md)
 * [Notebook](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

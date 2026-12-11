@@ -1,108 +1,112 @@
-# Mélytanulási Trükkök
+# Mélytanulási trükkök a tanításhoz
 
-Ahogy a neurális hálók egyre mélyebbé válnak, az edzésük folyamata egyre nehezebbé válik. Az egyik fő probléma az úgynevezett [eltűnő gradiens](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) vagy [robbanó gradiens](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Ez a bejegyzés](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) jó bevezetést nyújt ezekhez a problémákhoz.
+Ahogy a neurális hálózatok egyre mélyebbé válnak, a tanításuk folyamata egyre nagyobb kihívást jelent. Az egyik fő probléma az úgynevezett [eltűnő gradiensek](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) vagy [felrobbanó gradiensek](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Ez a bejegyzés](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) jó bevezetést nyújt ezekbe a problémákba.
 
-A mély hálók edzésének hatékonyabbá tétele érdekében néhány technikát alkalmazhatunk.
+A mély hálózatok hatékonyabb tanításához néhány technika áll rendelkezésünkre.
 
-## Értékek ésszerű tartományban tartása
+## Az értékek ésszerű tartományban tartása
 
-A numerikus számítások stabilabbá tétele érdekében biztosítani szeretnénk, hogy a neurális hálón belüli összes érték ésszerű skálán belül legyen, általában [-1..1] vagy [0..1]. Ez nem egy nagyon szigorú követelmény, de a lebegőpontos számítások természete olyan, hogy különböző nagyságrendű értékeket nem lehet pontosan együtt kezelni. Például, ha összeadjuk 10<sup>-10</sup>-et és 10<sup>10</sup>-et, valószínűleg 10<sup>10</sup>-et kapunk, mert a kisebb érték "átalakul" a nagyobb nagyságrendjére, és így a mantissza elveszik.
+A numerikus számítások stabilabbá tételéhez biztosítanunk kell, hogy a neurális hálózatunkban szereplő összes érték ésszerű nagyságrendbe essen, jellemzően [-1..1] vagy [0..1]. Ez nem túl szigorú követelmény, de a lebegőpontos számítások természetéből adódóan a különböző nagyságrendű értékek nem kezelhetők együtt pontosan. Például ha összeadunk 10<sup>-10</sup> -et és 10<sup>10</sup>-et, valószínűleg 10<sup>10</sup>-et kapunk, mert a kisebb érték „átalakul” a nagyobbéval azonos nagyságrendűvé, így a mantissza elvész.
 
-A legtöbb aktivációs függvény nemlinearitása [-1..1] körül van, ezért érdemes az összes bemeneti adatot [-1..1] vagy [0..1] tartományra skálázni.
+A legtöbb aktivációs függvény nemlinearitása a [-1..1]körül van, ezért érdemes az összes bemeneti adatot erre skálázni: [-1..1] vagy [0..1] tartományba.
 
-## Kezdeti Súlyok Inicializálása
+## Kezdeti súlyok inicializálása
 
-Ideális esetben azt szeretnénk, hogy az értékek ugyanabban a tartományban maradjanak, miután áthaladnak a háló rétegein. Ezért fontos a súlyokat úgy inicializálni, hogy megőrizzék az értékek eloszlását.
+Ideális esetben azt szeretnénk, hogy az értékek a hálózat rétegein való áthaladás után is ugyanabba a tartományba essenek. Ezért fontos úgy inicializálni a súlyokat, hogy megőrizzék az értékek eloszlását.
 
-A normál eloszlás **N(0,1)** nem jó ötlet, mert ha *n* bemenetünk van, a kimenet szórása *n* lesz, és az értékek valószínűleg kiesnek a [0..1] tartományból.
+A normális eloszlás **N(0,1)** nem jó ötlet, mert ha *n* bemenetünk van, akkor a kimenet szórása *&radic;n*, lesz, és az értékek könnyen kikerülhetnek a [0..1] tartományból.
 
-Gyakran használt inicializálások:
+Gyakran a következő inicializálásokat használják:
 
  * Egyenletes eloszlás -- `uniform`
  * **N(0,1/n)** -- `gaussian`
- * **N(0,1/√n_in)** garantálja, hogy nullás középértékű és 1-es szórású bemenetek esetén ugyanaz a középérték/szórás maradjon
- * **N(0,√2/(n_in+n_out))** -- az úgynevezett **Xavier inicializálás** (`glorot`), amely segít az értékeket tartományban tartani mind előre-, mind visszafelé terjedés során
+ * **N(0,1/&radic;n_in)** garantálja, hogy nulla várható értékű és 1 szórású bemenetek esetén ugyanaz a várható érték és/szórás maradjon
+ * **N(0,&radic;2/(n_in+n_out))** -- az úgynevezett **Xavier-inicializálás** (`glorot`), amely segít a jeleket tartományon belül tartani mind az előre-, mind a visszaterjesztés során
 
-## Batch Normalizáció
+## Kötegelt normalizálás
 
-Még megfelelő súlyinicializálás mellett is előfordulhat, hogy az edzés során a súlyok túl nagyok vagy túl kicsik lesznek, és ezáltal az értékek kikerülnek a megfelelő tartományból. Az értékeket vissza lehet hozni a megfelelő tartományba **normalizációs** technikák alkalmazásával. Bár több ilyen technika létezik (Súly normalizáció, Réteg normalizáció), a leggyakrabban használt a Batch Normalizáció.
+Megfelelő súlyinicializálás mellett is előfordulhat, hogy a súlyok a tanítás során tetszőlegesen nagyra vagy kicsire változnak, és a jelek kikerülnek a megfelelő tartományból. A jeleket az alábbi **normalizálási** technikák egyikével visszahozhatjuk a megfelelő tartományba. Többféle ilyen technika létezik (például a súly-, illetve réteg-normalizálás), de leggyakrabban a kötegelt normalizálást használják.
 
-A **batch normalizáció** ötlete az, hogy figyelembe vesszük az összes értéket a minibatch-ben, és normalizálást végzünk (azaz kivonjuk az átlagot és osztjuk a szórással) ezek alapján. Ez egy hálórétegként van implementálva, amely ezt a normalizálást végzi a súlyok alkalmazása után, de az aktivációs függvény előtt. Ennek eredményeként valószínűleg magasabb végső pontosságot és gyorsabb edzést érhetünk el.
+A **kötegelt normalizálás** lényege, hogy figyelembe veszi a minibatch összes értékét, és normalizálást végez rajtuk (vagyis kivonja az átlagot, majd elosztja a szórással) ezen értékek alapján. Ezt egy olyan hálózati réteg valósítja meg, amely a súlyok alkalmazása után, de az aktivációs függvény előtt normalizál. Ennek eredményeként várhatóan nagyobb végső pontosságot érünk el, és gyorsabban tanítunk.
 
-Itt található az [eredeti tanulmány](https://arxiv.org/pdf/1502.03167.pdf) a batch normalizációról, a [magyarázat a Wikipédián](https://en.wikipedia.org/wiki/Batch_normalization), és [egy jó bevezető blogbejegyzés](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (valamint egy [orosz nyelvű](https://habrahabr.ru/post/309302/)).
+Itt található az [eredeti cikk](https://arxiv.org/pdf/1502.03167.pdf) a kötegelt normalizálásról, a [magyarázat a Wikipédián](https://en.wikipedia.org/wiki/Batch_normalization), valamint [egy jó bevezető blogbejegyzés](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (és annak [orosz nyelvű változata](https://habrahabr.ru/post/309302/)).
 
 ## Dropout
 
-A **Dropout** egy érdekes technika, amely az edzés során véletlenszerűen eltávolítja a neuronok bizonyos százalékát. Ez egy rétegként van implementálva, amelynek egy paramétere van (az eltávolítandó neuronok százaléka, általában 10%-50%), és az edzés során véletlenszerűen nullázza a bemeneti vektor elemeit, mielőtt továbbadná a következő rétegnek.
+**A dropout** egy érdekes technika, amely a tanítás során véletlenszerűen eltávolítja a neuronok egy bizonyos százalékát. Ezt is egy réteg valósítja meg, egy paraméterrel: (az eltávolítandó neuronok százalékos aránya, jellemzően 10–50%), a tanítás során pedig nullára állítja a bemeneti vektor véletlenszerű elemeit, mielőtt továbbadná azokat a következő rétegnek.
 
-Bár ez furcsának tűnhet, a dropout hatását láthatjuk az MNIST számjegyosztályozó edzésén a [`Dropout.ipynb`](../../../../../lessons/4-ComputerVision/08-TransferLearning/Dropout.ipynb) jegyzetfüzetben. Gyorsítja az edzést, és lehetővé teszi, hogy kevesebb edzési epoch alatt magasabb pontosságot érjünk el.
+Bár ez furcsa ötletnek tűnhet, megnézheted a dropout hatását az MNIST számjegy-osztályozó tanítására ebben a [`Dropout.ipynb`](Dropout.ipynb) jegyzetfüzetben. Felgyorsítja a tanítást, és kevesebb tanítási epoch alatt is nagyobb pontosságot tesz lehetővé.
 
-Ez a hatás többféleképpen magyarázható:
+Ennek a hatásnak többféle magyarázata van:
 
- * Tekinthetjük úgy, mint egy véletlenszerű sokkoló tényezőt a modell számára, amely kimozdítja az optimalizációt a lokális minimumból
- * Tekinthetjük úgy, mint *implicit modellátlagolást*, mert mondhatjuk, hogy a dropout során kissé eltérő modellt edzünk
+ * Felfogható a modellt érő véletlenszerű sokkhatásként, amely kimozdítja az optimalizálást a lokális minimumból
+ * Felfogható úgy is, mint *implicit modellátlagolás*, mivel azt mondhatjuk, hogy dropout közben kissé eltérő modelleket tanítunk
 
-> *Egyesek azt mondják, hogy amikor egy részeg ember próbál valamit megtanulni, másnap reggel jobban emlékszik rá, mint egy józan ember, mert az agy, amelyben néhány neuron nem működik megfelelően, jobban alkalmazkodik a jelentés megragadásához. Mi soha nem teszteltük, hogy ez igaz-e vagy sem.*
+> *Egyesek szerint ha egy részeg ember megpróbál megtanulni valamit, másnap reggel jobban emlékszik rá, mint egy józan ember, mert az olyan agy, amelyben néhány neuron nem működik megfelelően, jobban igyekszik alkalmazkodni a jelentés megértéséhez. Soha nem teszteltük, hogy ez igaz-e*
 
-## Túltanulás Megelőzése
+## A túlillesztés megelőzése
 
-A mélytanulás egyik nagyon fontos aspektusa, hogy képesek legyünk megelőzni a [túltanulást](../../3-NeuralNetworks/05-Frameworks/Overfitting.md). Bár csábító lehet nagyon erős neurális háló modellt használni, mindig egyensúlyban kell tartanunk a modell paramétereinek számát a tanító minták számával.
+A mélytanulás egyik nagyon fontos szempontja, hogy képesek legyünk megelőzni a [túlillesztést](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting). Bár csábító lehet egy nagyon nagy teljesítményű neurális hálózati modellt használni, mindig egyensúlyba kell hoznunk a modellparaméterek számát a tanítóminták számával.
 
-> Győződj meg róla, hogy megérted a [túltanulás](../../3-NeuralNetworks/05-Frameworks/Overfitting.md) fogalmát, amelyet korábban bemutattunk!
+> Fontos, hogy értsd a [túlillesztés](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting) korábban bemutatott fogalmát!
 
-Több módszer létezik a túltanulás megelőzésére:
+A túlillesztés megelőzésére többféle módszer létezik:
 
- * Korai leállítás -- folyamatosan figyeljük a validációs halmaz hibáját, és leállítjuk az edzést, amikor a validációs hiba növekedni kezd.
- * Explicit Súlycsökkenés / Regularizáció -- extra büntetést adunk a veszteségfüggvényhez a súlyok magas abszolút értékeiért, ami megakadályozza, hogy a modell nagyon instabil eredményeket adjon
- * Modellátlagolás -- több modellt edzünk, majd átlagoljuk az eredményt. Ez segít minimalizálni a varianciát.
- * Dropout (Implicit Modellátlagolás)
+ * Korai leállítás -- folyamatosan figyeljük a validációs halmazon mért hibát, és leállítjuk a tanítást, amikor a validációs hiba növekedni kezd.
+ * Explicit súlycsökkentés / Regularizáció -- további büntetőtagot adunk a veszteségfüggvényhez a súlyok nagy abszolút értékeiért, így megakadályozzuk, hogy a modell nagyon instabil eredményeket adjon
+ * Modellátlagolás -- több modellt tanítunk, majd átlagoljuk az eredményeket. Ez segít a variancia minimalizálásában.
+ * Dropout (Implicit modellátlagolás)
 
-## Optimalizálók / Edzési Algoritmusok
+## Optimalizálók / Tanítási algoritmusok
 
-Az edzés másik fontos aspektusa a megfelelő edzési algoritmus kiválasztása. Bár a klasszikus **gradiens csökkenés** ésszerű választás, néha túl lassú lehet, vagy más problémákhoz vezethet.
+A tanítás másik fontos szempontja a megfelelő tanítási algoritmus kiválasztása. Bár a klasszikus **gradienscsökkenés** ésszerű választás, néha túl lassú lehet, vagy más problémákhoz vezethet.
 
-A mélytanulásban **Stochasztikus Gradiens Csökkenést** (SGD) használunk, amely a gradiens csökkenést alkalmazza a tanító halmazból véletlenszerűen kiválasztott minibatch-ekre. A súlyokat az alábbi képlet szerint állítjuk be:
+A mélytanulásban **sztochasztikus gradienscsökkenést** ((SGD))használunk: ez a gradienscsökkenés olyan változata, amelyet véletlenszerűen kiválasztott minibatch-eken alkalmazunk a tanítóhalmazból. A súlyokat a következő képlet alapján módosítjuk:
 
-w<sup>t+1</sup> = w<sup>t</sup> - η∇ℒ
+w<sup>t+1</sup> = w<sup>t</sup> - &eta;&nabla;&lagran;
 
 ### Momentum
 
-A **momentum SGD**-ben megtartunk egy részt az előző lépések gradienséből. Ez hasonló ahhoz, amikor valahová tehetetlenséggel mozgunk, és kapunk egy ütést egy másik irányba, a pályánk nem változik meg azonnal, hanem megtartja az eredeti mozgás egy részét. Itt bevezetünk egy másik vektort, v-t, amely a *sebességet* képviseli:
+A **momentumos SGD-ben**, megőrzünk valamennyit a korábbi lépések gradienséből. Ez ahhoz hasonlít, amikor tehetetlenséggel haladunk valamerre, majd egy másik irányból ütés ér minket: a pályánk nem változik meg azonnal, hanem megtartja az eredeti mozgás egy részét. Itt egy újabb v vektort vezetünk be a *sebesség*:
 
-* v<sup>t+1</sup> = γ v<sup>t</sup> - η∇ℒ
+* jelölésére<sup>t+1</sup> = &gamma; v<sup>t</sup> - &eta;&nabla;&lagran;
 * w<sup>t+1</sup> = w<sup>t</sup>+v<sup>t+1</sup>
 
-Itt a γ paraméter jelzi, hogy mennyire vesszük figyelembe a tehetetlenséget: γ=0 megfelel a klasszikus SGD-nek; γ=1 egy tiszta mozgásegyenlet.
+Itt a paraméter &gamma; azt mutatja, milyen mértékben vesszük figyelembe a tehetetlenséget: &gamma;=0 esetén a klasszikus SGD-t kapjuk; &gamma;=1 esetén pedig tiszta mozgásegyenletet.
 
-### Adam, Adagrad, stb.
+### Adam, Adagrad stb.
 
-Mivel minden rétegben szignálokat szorzunk egy W<sub>i</sub> mátrixszal, a ||W<sub>i</sub>|| függvényében a gradiens vagy csökkenhet és közel 0 lehet, vagy végtelenül növekedhet. Ez a Robbanó/Eltűnő Gradiens probléma lényege.
+Mivel minden rétegben megszorozzuk a jeleket egy W mátrixszal<sub>i</sub>, a ||W<sub>i</sub>||függvényében a gradiens vagy csökkenhet, és közel kerülhet a 0-hoz, vagy korlátlanul növekedhet. Ez a felrobbanó és az/eltűnő gradiensek problémájának lényege.
 
-Az egyik megoldás erre a problémára az, hogy csak a gradiens irányát használjuk az egyenletben, és figyelmen kívül hagyjuk az abszolút értéket, azaz:
+A probléma egyik megoldása, hogy az egyenletben csak a gradiens irányát használjuk, az abszolút értékét pedig figyelmen kívül hagyjuk, vagyis
 
-w<sup>t+1</sup> = w<sup>t</sup> - η(∇ℒ/||∇ℒ||), ahol ||∇ℒ|| = √∑(∇ℒ)<sup>2</sup>
+w<sup>t+1</sup> = w<sup>t</sup> - &eta;(&nabla;&lagran;/||&nabla;&lagran;||), ahol ||&nabla;&lagran;|| = &radic;&sum;(&nabla;&lagran;)<sup>2</sup>
 
-Ezt az algoritmust **Adagrad**-nak hívják. Más algoritmusok, amelyek ugyanazt az ötletet használják: **RMSProp**, **Adam**
+Ezt az algoritmust **Adagradnak**. nevezzük. Ugyanezt az ötletet használja többek között a **RMSProp**, **és az**
 
-> **Adam**-ot sok alkalmazásban nagyon hatékony algoritmusnak tartják, így ha nem vagy biztos benne, melyiket használd - válaszd az Adam-et.
+> **Adam** . Az Adamet számos alkalmazásban nagyon hatékony algoritmusnak tartják, ezért ha nem vagy biztos benne, melyiket használd, válaszd az Adamet.
 
-### Gradiens vágás
+### Gradiensvágás
 
-A gradiens vágás az előző ötlet kiterjesztése. Amikor ||∇ℒ|| ≤ θ, az eredeti gradiens-t vesszük figyelembe a súlyoptimalizálásban, és amikor ||∇ℒ|| > θ - osztjuk a gradiens-t a normájával. Itt θ egy paraméter, a legtöbb esetben θ=1 vagy θ=10 értéket vehetünk.
+A gradiensvágás a fenti ötlet továbbfejlesztése. Ha a ||&nabla;&lagran;|| &le; &theta;, akkor az eredeti gradienst használjuk a súlyok optimalizálásakor, ha pedig ||&nabla;&lagran;|| > &theta; - akkor a gradienst elosztjuk a normájával. Itt &theta; egy paraméter; a legtöbb esetben választhatjuk a &theta;=1 értéket, vagy &theta;=10.
 
-### Tanulási ráta csökkentése
+### A tanulási ráta csökkentése
 
-Az edzés sikere gyakran a tanulási ráta paraméter η-tól függ. Logikus feltételezni, hogy a nagyobb η értékek gyorsabb edzést eredményeznek, amit általában az edzés elején szeretnénk, majd kisebb η értékek lehetővé teszik a háló finomhangolását. Ezért a legtöbb esetben szeretnénk csökkenteni η-t az edzés folyamata során.
+A tanítás sikeressége gyakran a tanulási ráta paraméterétől &eta;függ. Ésszerű feltételezés, hogy a nagyobb &eta; értékek gyorsabb tanítást eredményeznek, amire általában a tanítás elején van szükségünk, míg a kisebb &eta; értékek lehetővé teszik a hálózat finomhangolását. Ezért a legtöbb esetben csökkenteni szeretnénk a &eta; értékét a tanítás során.
 
-Ez úgy történhet, hogy η-t megszorozzuk egy számmal (pl. 0.98) minden edzési epoch után, vagy bonyolultabb **tanulási ráta ütemezést** használunk.
+Ez megtehető a &eta; paraméter bizonyos számmal ((például 0,98-cal)) való megszorzásával minden tanítási epoch után, vagy összetettebb **tanulásiráta-ütemezés**.
 
-## Különböző Hálózati Architektúrák
+## Különböző hálózati architektúrák
 
-A megfelelő hálózati architektúra kiválasztása a problémádhoz trükkös lehet. Általában olyan architektúrát választunk, amely bizonyítottan működik a konkrét feladatunkhoz (vagy hasonlóhoz). Itt van egy [jó áttekintés](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) a számítógépes látás neurális hálózati architektúráiról.
+A megfelelő hálózati architektúra kiválasztása a feladatodhoz nem mindig egyszerű. Általában olyan architektúrát választunk, amelyről már bebizonyosodott, hogy beválik az adott feladathoz (vagy egy hasonlóhoz). Itt található egy [jó áttekintés](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) a számítógépes látás neurális hálózati architektúráiról.
 
-> Fontos olyan architektúrát választani, amely elég erős lesz a rendelkezésre álló tanító minták számához. Túl erős modell kiválasztása [túltanuláshoz](../../3-NeuralNetworks/05-Frameworks/Overfitting.md) vezethet.
+> Fontos olyan architektúrát választani, amely kellően nagy teljesítményű az adott számú tanítómintához. A túl nagy teljesítményű modell választása [túlillesztéshez](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting)
 
-Egy másik jó megoldás olyan architektúra használata, amely automatikusan alkalmazkodik a szükséges komplexitáshoz. Bizonyos mértékig a **ResNet** architektúra és az **Inception** önállóan alkalmazkodó. [További információ a számítógépes látás architektúrákról](../07-ConvNets/CNN_Architectures.md).
+vezethet. Egy másik jó megoldás olyan architektúra használata, amely automatikusan alkalmazkodik a szükséges összetettséghez. Bizonyos mértékig a **ResNet** architektúra és az **Inception** önmagukhoz igazodnak. [További információk a számítógépes látás architektúráiról](../07-ConvNets/CNN_Architectures.md)
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár igyekszünk pontosságra törekedni, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

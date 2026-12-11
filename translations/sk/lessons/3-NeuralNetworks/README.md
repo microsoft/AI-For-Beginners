@@ -1,51 +1,51 @@
 # Úvod do neurónových sietí
 
-![Zhrnutie obsahu Úvodu do neurónových sietí v náčrtku](../../../../translated_images/sk/ai-neuralnetworks.1c687ae40bc86e83.webp)
+![Zhrnutie obsahu o úvode do neurónových sietí v podobe čmáranice](../../../../translated_images/sk/ai-neuralnetworks.1c687ae40bc86e83.webp)
 
-Ako sme diskutovali v úvode, jedným zo spôsobov, ako dosiahnuť inteligenciu, je vytrénovať **počítačový model** alebo **umelý mozog**. Od polovice 20. storočia vedci skúšali rôzne matematické modely, až kým sa v posledných rokoch tento smer ukázal ako veľmi úspešný. Takéto matematické modely mozgu sa nazývajú **neurónové siete**.
+Ako sme spomenuli v úvode, jedným zo spôsobov, ako dosiahnuť inteligenciu, je natrénovať **počítačový model** alebo **umelý mozog**. Od polovice 20. storočia výskumníci skúšali rôzne matematické modely, až kým sa tento smer v posledných rokoch neukázal ako mimoriadne úspešný. Takéto matematické modely mozgu sa nazývajú **neurónové siete**.
 
-> Niekedy sa neurónové siete nazývajú *umelé neurónové siete*, ANS, aby sa naznačilo, že hovoríme o modeloch, nie skutočných sieťach neurónov.
+> Neurónové siete sa niekedy nazývajú *umelé neurónové siete*, ANN, aby sme naznačili, že hovoríme o modeloch, nie o skutočných sieťach neurónov.
 
 ## Strojové učenie
 
-Neurónové siete sú súčasťou širšej disciplíny nazývanej **strojové učenie**, ktorej cieľom je použiť dáta na vytrénovanie počítačových modelov, ktoré sú schopné riešiť problémy. Strojové učenie tvorí veľkú časť umelej inteligencie, avšak v tomto kurze nebudeme pokrývať klasické ML.
+Neurónové siete sú súčasťou širšej oblasti nazývanej **strojové učenie**, ktorého cieľom je využívať údaje na trénovanie počítačových modelov schopných riešiť problémy. Strojové učenie tvorí veľkú časť umelej inteligencie, klasickému strojovému učeniu sa však v tomto učebnom programe nevenujeme.
 
-> Navštívte náš samostatný **[kurz Strojové učenie pre začiatočníkov](http://github.com/microsoft/ml-for-beginners)**, aby ste sa dozvedeli viac o klasickom strojovom učení.
+> Pozrite si náš samostatný **[Kurz strojového učenia pre začiatočníkov](http://github.com/microsoft/ml-for-beginners)** a dozviete sa viac o klasickom strojovom učení.
 
-V strojovom učení predpokladáme, že máme nejakú množinu príkladov **X** a zodpovedajúce výstupné hodnoty **Y**. Príklady sú často N-dimenzionálne vektory zložené z **vlastností** a výstupy sa nazývajú **štítky**.
+V strojovom učení predpokladáme, že máme nejaký súbor príkladov **X**, a zodpovedajúce výstupné hodnoty **Y**. Príklady sú často N-rozmerné vektory pozostávajúce z **príznakov**, a výstupy sa nazývajú **štítky**.
 
 Budeme sa zaoberať dvoma najbežnejšími problémami strojového učenia:
 
-* **Klasifikácia**, kde potrebujeme zaradiť vstupný objekt do dvoch alebo viacerých tried.
-* **Regresia**, kde potrebujeme predpovedať číselnú hodnotu pre každý vstupný príklad.
+* **Klasifikácia**, pri ktorej musíme klasifikovať vstupný objekt do jednej z dvoch alebo viacerých tried.
+* **Regresia**, pri ktorej musíme predpovedať číselnú hodnotu pre každú zo vstupných vzoriek.
 
-> Pri reprezentácii vstupov a výstupov ako tenzorov je vstupný dataset maticou veľkosti M&times;N, kde M je počet príkladov a N je počet vlastností. Výstupné štítky Y sú vektor veľkosti M.
+> Pri reprezentácii vstupov a výstupov ako tenzorov je vstupný súbor údajov maticou s rozmermi M&times;N, kde M je počet vzoriek a N počet príznakov. Výstupné štítky Y sú vektorom s veľkosťou M.
 
-V tomto kurze sa budeme zameriavať len na modely neurónových sietí.
+V tomto učebnom programe sa zameriame iba na modely neurónových sietí.
 
 ## Model neurónu
 
-Z biológie vieme, že náš mozog sa skladá z neurálnych buniek (neurónov), z ktorých každý má viacero "vstupov" (dendrity) a jeden "výstup" (axon). Dendrity aj axóny vedú elektrické signály a spojenia medzi nimi – známe ako synapsy – môžu mať rôzne stupne vodivosti, ktoré sú riadené neurotransmitermi.
+Z biológie vieme, že náš mozog pozostáva z nervových buniek (neurónov), z ktorých každý má viacero „vstupov“ (dendritov) a jeden „výstup“ (axón). Dendrity aj axóny dokážu viesť elektrické signály a spojenia medzi nimi – známe ako synapsie – môžu vykazovať rôznu mieru vodivosti, ktorú regulujú neurotransmitery.
 
 ![Model neurónu](../../../../translated_images/sk/synapse-wikipedia.ed20a9e4726ea1c6.webp) | ![Model neurónu](../../../../translated_images/sk/artneuron.1a5daa88d20ebe6f.webp)
 ----|----
 Skutočný neurón *([Obrázok](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) z Wikipédie)* | Umelý neurón *(Obrázok autora)*
 
-Takže najjednoduchší matematický model neurónu obsahuje niekoľko vstupov X<sub>1</sub>, ..., X<sub>N</sub> a jeden výstup Y, a sériu váh W<sub>1</sub>, ..., W<sub>N</sub>. Výstup sa vypočíta ako:
+Najjednoduchší matematický model neurónu teda obsahuje niekoľko vstupov X<sub>1</sub>, ..., X<sub>N</sub> a výstup Y a sériu váh W<sub>1</sub>, ..., W<sub>N</sub>. Výstup sa vypočíta takto:
 
 <img src="../../../../translated_images/sk/netout.1eb15eb76fd76731.webp" alt="Y = f\left(\sum_{i=1}^N X_iW_i\right)" width="131" height="53" align="center"/>
 
 kde f je nejaká nelineárna **aktivačná funkcia**.
 
-> Prvé modely neurónov boli popísané v klasickom článku [A logical calculus of the ideas immanent in nervous activity](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) od Warrena McCullocka a Waltera Pitta z roku 1943. Donald Hebb vo svojej knihe "[The Organization of Behavior: A Neuropsychological Theory](https://books.google.com/books?id=VNetYrB8EBoC)" navrhol spôsob, ako takéto siete trénovať.
+> Prvé modely neurónov boli opísané v klasickom článku [A logical calculus of the ideas immanent in nervous activity](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) od Warrena McCullocka a Waltera Pittsa z roku 1943. Donald Hebb vo svojej knihe „[The Organization of Behavior: A Neuropsychological Theory](https://books.google.com/books?id=VNetYrB8EBoC)“ navrhol spôsob, akým možno tieto siete trénovať.
 
-## V tejto sekcii
+## V tejto časti
 
-V tejto sekcii sa naučíme o:
-* [Perceptron](03-Perceptron/README.md), jednom z najskorších modelov neurónových sietí pre dvojtriednu klasifikáciu
-* [Viacvrstvových sieťach](04-OwnFramework/README.md) s doplnkovým zápisníkom [ako si vybudovať vlastný framework](04-OwnFramework/OwnFramework.ipynb)
+V tejto časti sa dozvieme o:
+* [Perceptrón](03-Perceptron/README.md), jednom z najstarších modelov neurónových sietí na klasifikáciu do dvoch tried
+* [Viacvrstvové siete](04-OwnFramework/README.md) so sprievodným zápisníkom [ako vytvoriť vlastný framework](04-OwnFramework/OwnFramework.ipynb)
 * [Frameworky neurónových sietí](05-Frameworks/README.md), s týmito zápisníkmi: [PyTorch](05-Frameworks/IntroPyTorch.ipynb) a [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
-* [Overfitting](../../../../lessons/3-NeuralNetworks/05-Frameworks#overfitting)
+* [Preučenie](05-Frameworks/README.md#overfitting)
 
 ---
 

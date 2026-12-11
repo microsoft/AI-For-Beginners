@@ -2,24 +2,24 @@
 
 ## Prehľad projektu
 
-AI for Beginners je komplexný 12-týždňový, 24-lekciový kurz pokrývajúci základy umelej inteligencie. Tento vzdelávací repozitár obsahuje praktické lekcie využívajúce Jupyter Notebooks, kvízy a praktické laboratóriá. Kurz zahŕňa:
+AI for Beginners je komplexný 12-týždňový učebný plán s 24 lekciami, ktorý pokrýva základy umelej inteligencie. Toto vzdelávacie úložisko obsahuje praktické lekcie využívajúce Jupyter Notebooks, kvízy a praktické cvičenia. Učebný plán zahŕňa:
 
 - Symbolickú AI s reprezentáciou znalostí a expertnými systémami
 - Neurónové siete a hlboké učenie s TensorFlow a PyTorch
 - Techniky a architektúry počítačového videnia
 - Spracovanie prirodzeného jazyka (NLP) vrátane transformerov a BERT
-- Špecializované témy: genetické algoritmy, posilňovacie učenie, systémy s viacerými agentmi
+- Špecializované témy: genetické algoritmy, posilňované učenie, multiagentové systémy
 - Etika AI a princípy zodpovednej AI
 
-**Kľúčové technológie:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (pre aplikáciu kvízov)
+**Kľúčové technológie:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (pre kvízovú aplikáciu)
 
-**Architektúra:** Vzdelávací obsah organizovaný v repozitári s Jupyter Notebooks podľa tematických oblastí, doplnený o aplikáciu kvízov založenú na Vue.js a rozsiahlu podporu viacerých jazykov.
+**Architektúra:** Úložisko vzdelávacieho obsahu s Jupyter Notebooks usporiadanými podľa tematických oblastí, doplnené kvízovou aplikáciou založenou na Vue.js a rozsiahlym viacjazyčným prostredím.
 
 ## Príkazy na nastavenie
 
 ### Primárne vývojové prostredie (Python/Jupyter)
 
-Kurz je navrhnutý na spustenie s Pythonom a Jupyter Notebooks. Odporúčaný prístup je použitie miniconda:
+Učebný plán je určený na prácu s Pythonom a Jupyter Notebooks. Odporúčaným spôsobom je použitie minicondy:
 
 ```bash
 # Clone the repository
@@ -36,16 +36,16 @@ jupyter notebook
 jupyter lab
 ```
 
-### Alternatíva: Použitie devcontainer
+### Alternatíva: použitie devcontainer
 
 ```bash
 # Open in VS Code and select "Reopen in Container" when prompted
 # The devcontainer will automatically set up the environment
 ```
 
-### Nastavenie aplikácie kvízov
+### Nastavenie kvízovej aplikácie
 
-Aplikácia kvízov je samostatná Vue.js aplikácia umiestnená v `etc/quiz-app/`:
+Kvízová aplikácia je samostatná aplikácia Vue.js umiestnená v `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -55,36 +55,36 @@ npm run build  # Production build
 npm run lint   # Lint and fix files
 ```
 
-## Vývojový pracovný postup
+## Pracovný postup vývoja
 
 ### Práca s Jupyter Notebooks
 
 1. **Lokálny vývoj:**
-   - Aktivujte conda prostredie: `conda activate ai4beg`
+   - Aktivujte prostredie conda: `conda activate ai4beg`
    - Spustite Jupyter: `jupyter notebook` alebo `jupyter lab`
-   - Prejdite do priečinkov s lekciami a otvorte súbory `.ipynb`
-   - Spúšťajte bunky interaktívne podľa lekcií
+   - Prejdite do priečinkov lekcií a otvorte `.ipynb` súbory
+   - Spúšťajte bunky interaktívne a postupujte podľa lekcií
 
 2. **VS Code s rozšírením Python:**
-   - Otvorte repozitár vo VS Code
+   - Otvorte úložisko v VS Code
    - Nainštalujte rozšírenie Python
-   - VS Code automaticky detekuje a používa conda prostredie
-   - Otvorte súbory `.ipynb` priamo vo VS Code
+   - VS Code automaticky rozpozná a použije prostredie conda
+   - Otvorte `.ipynb` súbory priamo vo VS Code
 
-3. **Cloudový vývoj:**
-   - **GitHub Codespaces:** Kliknite na "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Použite odznak Binder v README na spustenie v prehliadači
-   - Poznámka: Binder má obmedzené zdroje a niektoré obmedzenia prístupu na web
+3. **Vývoj v cloude:**
+   - **GitHub Codespaces:** Kliknite na „Code“ → „Codespaces“ → „Create codespace on main“
+   - **Binder:** Spustite prostredie v prehliadači pomocou odznaku Binder v súbore README
+   - Poznámka: Binder má obmedzené zdroje a určité obmedzenia prístupu na web
 
 ### Podpora GPU pre pokročilé lekcie
 
-Neskoršie lekcie výrazne profitujú z akcelerácie GPU:
+Pokročilejšie lekcie výrazne profitujú z akcelerácie pomocou GPU:
 
-- **Azure Data Science VM:** Použite NC-series VM s podporou GPU
-- **Azure Machine Learning:** Použite funkcie notebookov s GPU výpočtami
-- **Google Colab:** Nahrajte notebooky jednotlivo (má bezplatnú podporu GPU)
+- **Azure Data Science VM:** Používajte virtuálne počítače radu NC s podporou GPU
+- **Azure Machine Learning:** Používajte funkcie notebookov s výpočtovým výkonom GPU
+- **Google Colab:** Odovzdávajte notebooky jednotlivo (ponúka bezplatnú podporu GPU)
 
-### Vývoj aplikácie kvízov
+### Vývoj kvízovej aplikácie
 
 ```bash
 cd etc/quiz-app
@@ -93,14 +93,14 @@ npm run serve  # Hot-reload development server at http://localhost:8080
 
 ## Pokyny na testovanie
 
-Toto je vzdelávací repozitár zameraný na obsah učenia, nie na testovanie softvéru. Neexistuje tradičný testovací balík.
+Ide o vzdelávacie úložisko zamerané na učebný obsah, nie na testovanie softvéru. Neobsahuje tradičnú testovaciu súpravu.
 
-### Prístupy k validácii:
+### Spôsoby overovania:
 
-1. **Jupyter Notebooks:** Spúšťajte bunky postupne na overenie funkčnosti príkladov kódu
-2. **Testovanie aplikácie kvízov:** Manuálne testovanie cez vývojový server
-3. **Validácia prekladov:** Skontrolujte preložený obsah v priečinku `translations/`
-4. **Linting aplikácie kvízov:** `npm run lint` v `etc/quiz-app/`
+1. **Jupyter Notebooks:** Spúšťajte bunky postupne a overte, či príklady kódu fungujú
+2. **Testovanie kvízovej aplikácie:** Manuálne testovanie prostredníctvom vývojového servera
+3. **Overovanie prekladov:** Skontrolujte preložený obsah v priečinku `translations/` priečinok
+4. **Kontrola štýlu kódu kvízovej aplikácie:** `npm run lint` v priečinku `etc/quiz-app/`
 
 ### Spúšťanie príkladov kódu:
 
@@ -117,22 +117,22 @@ jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 
 ## Štýl kódu
 
-### Štýl Python kódu
+### Štýl kódu Pythonu
 
-- Štandardné Python konvencie pre vzdelávací kód
-- Jasný, čitateľný kód s prioritou učenia pred optimalizáciou
-- Komentáre vysvetľujúce kľúčové koncepty
-- Notebooky priateľské k Jupyter: bunky by mali byť čo najviac samostatné
-- Žiadne prísne požiadavky na linting pre obsah lekcií
+- Štandardné konvencie Pythonu pre vzdelávací kód
+- Jasný a čitateľný kód, pri ktorom má učenie prednosť pred optimalizáciou
+- Komentáre vysvetľujúce kľúčové pojmy
+- Vhodnosť pre Jupyter Notebook: bunky by mali byť podľa možností samostatné
+- Pre obsah lekcií sa nevyžaduje prísna kontrola štýlu kódu
 
-### JavaScript/Vue.js (aplikácia kvízov)
+### JavaScript/Vue.js (kvízová aplikácia)
 
-- Konfigurácia ESLint v `etc/quiz-app/package.json`
-- Spustite `npm run lint` na kontrolu a automatické opravy problémov
-- Konvencie Vue 2.x
+- Konfigurácia ESLint v priečinku `etc/quiz-app/eslint.config.js`
+- Spustite `npm run lint` na kontrolu problémov alebo `npm run lint -- --fix` na ich opravu
+- Konvencie Vue 3 Options API s Vite a Node.js 24 LTS
 - Architektúra založená na komponentoch
 
-### Organizácia súborov
+### Usporiadanie súborov
 
 ```
 lessons/
@@ -153,13 +153,13 @@ etc/
 translations/                  # Multi-language translations
 ```
 
-## Build a nasadenie
+## Zostavenie a nasadenie
 
-### Obsah Jupyter
+### Obsah v Jupyter
 
-Nie je potrebný žiadny build proces - Jupyter Notebooks sa spúšťajú priamo.
+Proces zostavenia nie je potrebný – Jupyter Notebooks sa spúšťajú priamo.
 
-### Aplikácia kvízov
+### Kvízová aplikácia
 
 ```bash
 cd etc/quiz-app
@@ -175,40 +175,40 @@ npm run build  # Outputs to etc/quiz-app/dist/
 # See etc/quiz-app/README.md for detailed deployment instructions
 ```
 
-### Dokumentačná stránka
+### Dokumentačná lokalita
 
-Repozitár používa Docsify na dokumentáciu:
+Úložisko používa na dokumentáciu Docsify:
 - `index.html` slúži ako vstupný bod
-- Nie je potrebný žiadny build - slúži priamo cez GitHub Pages
-- Prístup na: https://microsoft.github.io/AI-For-Beginners/
+- Zostavenie nie je potrebné – obsah sa poskytuje priamo cez GitHub Pages
+- Prístup na adrese: https://microsoft.github.io/AI-For-Beginners/
 
 ## Pokyny na prispievanie
 
-### Proces Pull Request
+### Postup pri odosielaní žiadosti o zlúčenie
 
-1. **Formát názvu:** Jasné, popisné názvy opisujúce zmenu
-2. **Požiadavka CLA:** Microsoft CLA musí byť podpísané (automatická kontrola)
-3. **Pokyny k obsahu:**
-   - Zachovajte vzdelávací zameranie a prístup pre začiatočníkov
-   - Testujte všetky príklady kódu v notebookoch
-   - Uistite sa, že notebooky fungujú od začiatku do konca
-   - Aktualizujte preklady, ak upravujete anglický obsah
-4. **Zmeny aplikácie kvízov:** Spustite `npm run lint` pred commitom
+1. **Formát názvu:** Jasné a výstižné názvy opisujúce zmenu
+2. **Požiadavka CLA:** Je potrebné podpísať Microsoft CLA (automatická kontrola)
+3. **Pokyny pre obsah:**
+   - Zachovajte vzdelávacie zameranie a prístup vhodný pre začiatočníkov
+   - Otestujte všetky príklady kódu v notebookoch
+   - Zabezpečte, aby sa notebooky spustili od začiatku až do konca
+   - Pri úprave anglického obsahu aktualizujte preklady
+4. **Zmeny kvízovej aplikácie:** Spustite `npm run lint` pred potvrdením zmien
 
-### Príspevky k prekladom
+### Prispievanie k prekladom
 
-- Preklady sú automatizované cez GitHub Actions pomocou co-op-translator
-- Manuálne preklady idú do `translations/<language-code>/`
-- Preklady kvízov v `etc/quiz-app/src/assets/translations/`
-- Podporované jazyky: 40+ jazykov (pozrite README pre úplný zoznam)
+- Preklady sa automatizujú pomocou GitHub Actions a nástroja co-op-translator
+- Manuálne preklady patria do priečinka `translations/<language-code>/`
+- Preklady kvízu sa nachádzajú v priečinku `etc/quiz-app/src/assets/translations/`
+- Podporované jazyky: viac ako 40 (úplný zoznam nájdete v súbore README)
 
-### Aktívne oblasti prispievania
+### Aktuálne oblasti, do ktorých možno prispieť
 
-Pozrite `etc/CONTRIBUTING.md` pre aktuálne potreby:
-- Sekcie hlbokého posilňovacieho učenia
+Pozrite si `etc/CONTRIBUTING.md` aktuálne potreby:
+- Časti o hlbokom posilňovanom učení
 - Vylepšenia detekcie objektov
 - Príklady rozpoznávania pomenovaných entít
-- Ukážky vlastného tréningu embeddingov
+- Ukážky trénovania vlastných vektorových reprezentácií
 
 ## Konfigurácia prostredia
 
@@ -230,33 +230,33 @@ jupyter
 
 ### Premenné prostredia
 
-Nie sú potrebné žiadne špeciálne premenné prostredia pre základné použitie.
+Pri základnom používaní nie sú potrebné žiadne špeciálne premenné prostredia.
 
-Pre nasadenia na Azure (aplikácia kvízov):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (nastavené automaticky Azure)
+Pri nasadení v Azure (kvízová aplikácia):
+- `AZURE_STATIC_WEB_APPS_API_TOKEN` (nastavuje automaticky Azure)
 
 ## Ladenie a riešenie problémov
 
 ### Bežné problémy
 
-**Problém:** Vytvorenie conda prostredia zlyhá
+**Problém:** Vytvorenie prostredia conda zlyhá
 - **Riešenie:** Najskôr aktualizujte conda: `conda update conda -y`
-- Uistite sa, že máte dostatok miesta na disku (odporúča sa 50GB)
+- Zaistite dostatok miesta na disku (Odporúča sa 50 GB)
 
-**Problém:** Jupyter kernel nebol nájdený
+**Problém:** Jadro Jupyter sa nenašlo
 - **Riešenie:** 
   ```bash
   conda activate ai4beg
   python -m ipykernel install --user --name ai4beg
   ```
 
-**Problém:** GPU nie je detekované v notebookoch
+**Problém:** V notebookoch sa nerozpozná GPU
 - **Riešenie:** 
   - Overte inštaláciu CUDA: `nvidia-smi`
   - Skontrolujte GPU v PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
   - Skontrolujte GPU v TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
-**Problém:** Aplikácia kvízov sa nespustí
+**Problém:** Kvízová aplikácia sa nespustí
 - **Riešenie:**
   ```bash
   cd etc/quiz-app
@@ -265,53 +265,55 @@ Pre nasadenia na Azure (aplikácia kvízov):
   npm run serve
   ```
 
-**Problém:** Binder vyprší čas alebo blokuje sťahovanie
-- **Riešenie:** Použite GitHub Codespaces alebo lokálne nastavenie pre lepší prístup k zdrojom
+**Problém:** Binderu vyprší časový limit alebo blokuje sťahovanie
+- **Riešenie:** Ak potrebujete lepší prístup k zdrojom, použite GitHub Codespaces alebo lokálne nastavenie
 
 ### Problémy s pamäťou
 
-Niektoré lekcie vyžadujú značné množstvo RAM (odporúča sa 8GB+):
-- Použite cloudové VM pre lekcie náročné na zdroje
-- Zatvorte ostatné aplikácie pri tréningu modelov
-- Znížte veľkosti dávok v notebookoch, ak dochádza pamäť
+Niektoré lekcie vyžadujú značné množstvo pamäte RAM (Odporúča sa aspoň 8 GB):
+- Pri lekciách náročných na zdroje použite cloudové virtuálne počítače
+- Pri trénovaní modelov zatvorte ostatné aplikácie
+- Ak dochádza pamäť, zmenšite veľkosť dávok v notebookoch
 
-## Dodatočné poznámky
+## Ďalšie poznámky
 
-### Pre učiteľov kurzu
+### Pre lektorov kurzu
 
-- Pozrite `lessons/0-course-setup/for-teachers.md` pre pokyny na výučbu
-- Lekcie sú samostatné a môžu byť vyučované postupne alebo vybrané individuálne
+- Pozrite si `lessons/0-course-setup/for-teachers.md` pokyny pre výučbu
+- Lekcie sú samostatné a možno ich vyučovať postupne alebo vyberať jednotlivo
 - Odhadovaný čas: 12 týždňov pri 2 lekciách týždenne
 
 ### Cloudové zdroje
 
-- **Azure for Students:** Bezplatné kredity dostupné pre študentov
-- **Microsoft Learn:** Doplnkové vzdelávacie cesty prepojené v celom kurze
-- **Binder:** Bezplatné, ale obmedzené zdroje a niektoré obmedzenia siete
+- **Azure for Students:** Študenti môžu získať bezplatné kredity
+- **Microsoft Learn:** Doplnkové vzdelávacie kurzy sú prepojené v celom obsahu
+- **Binder:** Bezplatné, ale s obmedzenými zdrojmi a určitými obmedzeniami siete
 
 ### Možnosti spúšťania kódu
 
-1. **Lokálne (odporúčané):** Plná kontrola, najlepší výkon, podpora GPU
-2. **GitHub Codespaces:** Cloudový VS Code, vhodný na rýchly prístup
-3. **Binder:** Jupyter v prehliadači, bezplatný, ale obmedzený
+1. **Lokálne (Odporúčané):** Plná kontrola, najlepší výkon, podpora GPU
+2. **GitHub Codespaces:** Cloudové prostredie VS Code, vhodné na rýchly prístup
+3. **Binder:** Jupyter v prehliadači, bezplatný, ale s obmedzeniami
 4. **Azure ML Notebooks:** Podnikové riešenie s podporou GPU
-5. **Google Colab:** Nahrajte notebooky jednotlivo, dostupná bezplatná GPU vrstva
+5. **Google Colab:** Odovzdávajte notebooky jednotlivo; k dispozícii je bezplatná úroveň s GPU
 
 ### Práca s notebookmi
 
-- Notebooky sú navrhnuté na spúšťanie bunky po bunke pre učenie
-- Mnohé notebooky sťahujú datasety pri prvom spustení (môže to chvíľu trvať)
-- Niektoré modely vyžadujú GPU pre rozumné časy tréningu
-- Predtrénované modely sa používajú tam, kde je to možné, na zníženie požiadaviek na výpočty
+- Notebooky sú navrhnuté tak, aby sa pri učení spúšťali bunka po bunke
+- Mnohé notebooky pri prvom spustení sťahujú dátové súbory (môže to chvíľu trvať)
+- Niektoré modely vyžadujú GPU, aby ich trénovanie netrvalo neprimerane dlho
+- Všade, kde je to možné, sa používajú predtrénované modely, aby sa znížili výpočtové nároky
 
-### Výkonnostné úvahy
+### Aspekty výkonu
 
-- Neskoršie lekcie počítačového videnia (CNN, GAN) profitujú z GPU
-- Lekcie NLP s transformermi môžu vyžadovať značné množstvo RAM
-- Tréning od začiatku je vzdelávací, ale časovo náročný
-- Príklady transferového učenia minimalizujú čas tréningu
+- Neskoršie lekcie o počítačovom videní (CNN, GAN) profitujú z GPU
+- Lekcie o NLP transformeroch môžu vyžadovať značné množstvo pamäte RAM
+- Trénovanie od začiatku je poučné, ale časovo náročné
+- Príklady prenosového učenia skracujú čas trénovania
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
