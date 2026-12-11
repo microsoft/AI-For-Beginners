@@ -20,7 +20,7 @@ ResNet is a family of models proposed by Microsoft Research in 2015. The main id
 
 > Image from [this paper](https://arxiv.org/pdf/1512.03385.pdf)
 
-The reason for using identity pass-through is to have our layer predict **the difference** between the result of a previous layer and the output of the residual block - hence the name *residual*. Those blocks are much easier to train, and one can construct networks with several hundreds of those blocks (most common variants are ResNet-52, ResNet-101 and ResNet-152).
+The reason for using identity pass-through is to have our layer predict **the difference** between the result of a previous layer and the output of the residual block - hence the name *residual*. Those blocks are much easier to train, and one can construct very deep networks by stacking many of those blocks (the most common variants are ResNet-50, ResNet-101 and ResNet-152, where the number is the count of layers).
 
 You can also think of this network as being able to adjust its complexity to the dataset. Initially, when you are starting to train the network, the weights values are small, and most of the signal goes through passthrough identity layers. As training progresses and weights become larger, the significance of network parameters grow, and the networks adjusts to accommodate required expressive power to correctly classify training images.
 
