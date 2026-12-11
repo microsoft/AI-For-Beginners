@@ -621,10 +621,10 @@ Lesson 24B Ethical and Responsible AI: Pre Quiz
 + false
 
 Lesson 24E Ethical and Responsible AI: Post Quiz
-* Why an AI model can discriminate?
+* Which of these is a common reason an AI model can discriminate?
 - Because it may become unfriendly
-+ Because datasets were not properly balanced
-- Because developers programmed it in such a way
++ Because it learned from historical data that reflects past discrimination
+- Because the computer it runs on is too slow
 * Which of the following is not a principle of Responsible AI?
 - Transparency
 - Fairness
