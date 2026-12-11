@@ -2,7 +2,7 @@
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/41)
 
-**Genetic Algorithms** (GA) are based on an **evolutionary approach** to AI, in which methods of the evolution of a population is used to obtain an optimal solution for a given problem. They were proposed in 1975 by [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland).
+**Genetic Algorithms** (GA) are based on an **evolutionary approach** to AI, in which a population of candidate solutions evolves to search for a good solution. They do not guarantee an optimal result. They were proposed in 1975 by [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland).
 
 Genetic Algorithms are based on the following ideas:
 
@@ -15,7 +15,7 @@ If you want to implement a Genetic Algorithm, you need the following:
 
  * To find a method of coding our problem solutions using **genes** g&in;&Gamma;
  * On the set of genes &Gamma; we need to define **fitness function** fit: &Gamma;&rightarrow;**R**. Smaller function values correspond to better solutions.
- * To define **crossover** mechanism to combine two genes together to get a new valid solution crossover: &Gamma;<sup>2</sub>&rightarrow;&Gamma;.
+ * To define **crossover** mechanism to combine two genes together to get a new valid solution crossover: &Gamma;<sup>2</sup>&rightarrow;&Gamma;.
  * To define **mutation** mechanism mutate: &Gamma;&rightarrow;&Gamma;.
 
 In many cases, crossover and mutation are quite simple algorithms to manipulate genes as numeric sequences or bit vectors.

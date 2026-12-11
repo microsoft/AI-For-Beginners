@@ -75,10 +75,10 @@ On this screen, you can see:
 
 In most cases, the interface would have a **Setup** button, which initializes the simulation state, and a **Go** button that starts the execution. Those are handled by corresponding handlers in the code that look like this:
 
-```
-to go [
+```netlogo
+to go
 ...
-]
+end
 ```
 
 NetLogo's world consists of the following objects:
@@ -87,7 +87,7 @@ NetLogo's world consists of the following objects:
 * **Patches** are square areas of the field, on which agents live. You can refer to all agents on the same patch, or you can change patch colors and some other properties. You can also `ask patches` to do something.
 * **Observer** is a unique agent that controls the world. All button handlers are executed in *observer mode*.
 
-> ✅ The beauty of a multi-agent environment is that the code that runs in turtle mode or in patch mode is executed at the same time by all agents in parallel. Thus, by writing a little code and programming the behavior of individual agent, you can create complex behavior of the simulation system as a whole.
+> In NetLogo, `ask` runs the commands for agents in an agentset one agent at a time, in random order—not simultaneously. The order can affect results. See the [NetLogo programming guide](https://docs.netlogo.org/programming.html#ask).
 
 ### Flocking
 
@@ -117,7 +117,7 @@ As you can see from these examples, multi-agent simulations can be quite a usefu
 
 The agents described above are very simple, reacting to changes in environment using some kind of algorithm. As such they are **reactive agents**. However, sometimes agents can reason and plan their action, in which case they are called **deliberative**.
 
-A typical example would be a personal agent that receives an instruction from a human to book a vacation tour. Suppose that there are many agents that live on the internet, who can help it. It should then contact other agents to see which flights are available, what are the hotel prices for different dates, and try to negotiate the best price. When the vacation plan is complete and confirmed by the owner, it can proceed with booking.
+A hypothetical example would be a personal agent that receives an instruction from a human to plan a trip. It could obtain available flights and hotel prices through authorized services. Before any purchase, it should present the details and obtain the person's explicit approval; the agent's access and actions should be limited to what is needed.
 
 In order to do that, agents need to **communicate**. For successful communication they need:
 

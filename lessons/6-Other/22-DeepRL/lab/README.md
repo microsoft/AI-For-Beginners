@@ -4,19 +4,19 @@ Lab Assignment from [AI for Beginners Curriculum](https://github.com/microsoft/a
 
 ## Task
 
-Your goal is to train the RL agent to control [Mountain Car](https://www.gymlibrary.ml/environments/classic_control/mountain_car/) in OpenAI Environment.
+Your goal is to train an RL agent to control [Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/) in Gymnasium.
 
 <img alt="Mountain Car" src="images/mountaincar.png" width="300"/>
 
 ## The Environment
 
-Mountain Car environment consists of the car trapped inside a valley. Your goal is to jump out of the valley and reach the flag. The actions you can perform are to accelerate to the left, to the right, or do nothing. You can observe position of the car along x-axis, and velocity.
+Mountain Car consists of a car trapped inside a valley. The goal is to reach the flag on the right hill. The actions are to accelerate left, accelerate right, or not accelerate. The observations are position and velocity. Each step has a reward of -1; an episode terminates on reaching the goal or is truncated at the time limit.
 
-## Stating Notebook
+## Starting Notebook
 
 Start the lab by opening [MountainCar.ipynb](MountainCar.ipynb)
 
 ## Takeaway
 
-You should learn throughout this lab that adopting RL algorithms to a new environment is often quite straightforward, because the OpenAI Gym has the same interface for all environments, and algorithms as such do not largely depend on the nature of the environment. You can even restructure the Python code in such a way as to pass any environment to RL algorithm as a parameter.
+Gymnasium provides a common interface, but algorithms still need to handle each environment's observation and action spaces, rewards, and ending conditions. Adapt the CartPole examples to Mountain Car's two observations, three actions, and different reward structure. Compare the trained policy with the random baseline over multiple evaluation episodes, and record seeds and settings.
 
