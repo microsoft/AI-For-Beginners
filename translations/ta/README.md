@@ -1,36 +1,36 @@
-[![GitHub license](https://img.shields.io/github/license/microsoft/AI-For-Beginners.svg)](https://github.com/microsoft/AI-For-Beginners/blob/main/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/graphs/contributors/)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/issues/)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/pulls/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![GitHub உரிமம்](https://img.shields.io/github/license/microsoft/AI-For-Beginners.svg)](https://github.com/microsoft/AI-For-Beginners/blob/main/LICENSE)
+[![GitHub பங்களிப்பாளர்கள்](https://img.shields.io/github/contributors/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/graphs/contributors/)
+[![GitHub சிக்கல்கள்](https://img.shields.io/github/issues/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/issues/)
+[![GitHub இழுப்புக் கோரிக்கைகள்](https://img.shields.io/github/issues-pr/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/pulls/)
+[![PR-கள் வரவேற்கப்படுகின்றன](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/AI-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/AI-For-Beginners/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/AI-For-Beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/AI-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/AI-For-Beginners/stargazers/)
+[![GitHub பார்வையாளர்கள்](https://img.shields.io/github/watchers/microsoft/AI-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/AI-For-Beginners/watchers/)
+[![GitHub கிளைகள்](https://img.shields.io/github/forks/microsoft/AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/AI-For-Beginners/network/)
+[![GitHub நட்சத்திரங்கள்](https://img.shields.io/github/stars/microsoft/AI-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/AI-For-Beginners/stargazers/)
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)
 [![Gitter](https://badges.gitter.im/Microsoft/ai-for-beginners.svg)](https://gitter.im/Microsoft/ai-for-beginners?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-# शुरुआती लोगों के लिए कृत्रिम बुद्धिमत्ता - एक पाठ्यक्रम
+# தொடக்கநிலையாளர்களுக்கான செயற்கை நுண்ணறிவு - ஒரு பாடத்திட்டம்
 
-|![Sketchnote by @girlie_mac https://twitter.com/girlie_mac](https://github.com/microsoft/AI-For-Beginners/raw/main/lessons/sketchnotes/ai-overview.png)|
+|![வரைபடக் குறிப்பு: @girlie_mac https://twitter.com/girlie_mac](https://github.com/microsoft/AI-For-Beginners/raw/main/lessons/sketchnotes/ai-overview.png)|
 |:---:|
-| शुरुआती लोगों के लिए AI - _स्केच नोट द्वारा [@girlie_mac](https://twitter.com/girlie_mac)_ |
+| தொடக்கநிலையாளர்களுக்கான செயற்கை நுண்ணறிவு - _வரைபடக் குறிப்பு [@girlie_mac](https://twitter.com/girlie_mac)_ |
 
-हमारे 12 सप्ताह, 24 पाठ्यक्रम के साथ **कृत्रिम बुद्धिमत्ता** (AI) की दुनिया का अन्वेषण करें! इसमें व्यावहारिक पाठ, प्रश्नोत्तरी, और प्रयोगशाला शामिल हैं। यह पाठ्यक्रम शुरुआती के अनुकूल है और TensorFlow और PyTorch जैसे उपकरणों के साथ-साथ AI में नैतिकता को भी कवर करता है।
+ஆராயுங்கள் **செயற்கை நுண்ணறிவின்** (AI) உலகை எங்கள் 12 வார, 24 பாடப் பாடத்திட்டத்துடன்!  இதில் செய்முறைப் பாடங்கள், வினாடி வினாக்கள் மற்றும் ஆய்வகப் பயிற்சிகள் உள்ளன. இந்தப் பாடத்திட்டம் தொடக்கநிலையாளர்களுக்கு ஏற்றது; TensorFlow மற்றும் PyTorch போன்ற கருவிகளையும், AI நெறிமுறைகளையும் உள்ளடக்கியது
 
 
-### 🌐 बहुभाषी समर्थन
+### 🌐 பல மொழி ஆதரவு
 
-#### GitHub क्रिया के माध्यम से समर्थित (स्वचालित और हमेशा अद्यतन)
+#### மொழிபெயர்ப்புகளைப் பராமரிப்பது [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](./README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[அரபு](../ar/README.md) | [வங்காளம்](../bn/README.md) | [பல்கேரியம்](../bg/README.md) | [பர்மியம் (மியான்மர்)](../my/README.md) | [சீனம் (எளிமைப்படுத்தப்பட்டது)](../zh-CN/README.md) | [சீனம் (பாரம்பரிய சீனம், ஹாங்காங்)](../zh-HK/README.md) | [சீனம் (பாரம்பரிய சீனம், மக்காவ்)](../zh-MO/README.md) | [சீனம் (பாரம்பரிய சீனம், தைவான்)](../zh-TW/README.md) | [குரோஷியம்](../hr/README.md) | [செக்](../cs/README.md) | [டேனிஷ்](../da/README.md) | [டச்சு](../nl/README.md) | [எஸ்டோனியம்](../et/README.md) | [பின்னிஷ்](../fi/README.md) | [பிரெஞ்சு](../fr/README.md) | [ஜெர்மன்](../de/README.md) | [கிரேக்கம்](../el/README.md) | [ஹீப்ரு](../he/README.md) | [இந்தி](../hi/README.md) | [ஹங்கேரியம்](../hu/README.md) | [இந்தோனேசியம்](../id/README.md) | [இத்தாலியம்](../it/README.md) | [ஜப்பானியம்](../ja/README.md) | [கன்னடம்](../kn/README.md) | [கெமர்](../km/README.md) | [கொரியன்](../ko/README.md) | [லிதுவேனியம்](../lt/README.md) | [மலாய்](../ms/README.md) | [மலையாளம்](../ml/README.md) | [மராத்தி](../mr/README.md) | [நேபாளி](../ne/README.md) | [நைஜீரிய பிட்ஜின்](../pcm/README.md) | [நார்வேஜியன்](../no/README.md) | [பாரசீகம் (ஃபார்சி)](../fa/README.md) | [போலிஷ்](../pl/README.md) | [போர்த்துகீசியம் (பிரேசில்)](../pt-BR/README.md) | [போர்த்துகீசியம் (போர்ச்சுகல்)](../pt-PT/README.md) | [பஞ்சாபி (குர்முகி)](../pa/README.md) | [ருமேனியம்](../ro/README.md) | [ரஷ்யம்](../ru/README.md) | [செர்பியம் (சிரிலிக்)](../sr/README.md) | [ஸ்லோவாக்](../sk/README.md) | [ஸ்லோவேனியம்](../sl/README.md) | [ஸ்பானிஷ்](../es/README.md) | [சுவாஹிலி](../sw/README.md) | [ஸ்வீடிஷ்](../sv/README.md) | [டகாலோக் (பிலிப்பினோ)](../tl/README.md) | [தமிழ்](./README.md) | [தெலுங்கு](../te/README.md) | [தாய்](../th/README.md) | [துருக்கியம்](../tr/README.md) | [உக்ரைனியம்](../uk/README.md) | [உருது](../ur/README.md) | [வியட்நாமியம்](../vi/README.md)
 
-> **स्थानीय रूप से क्लोन करना पसंद करते हैं?**
+> **உள்ளூரில் குளோன் செய்ய விரும்புகிறீர்களா??**
 >
-> इस रिपोजिटरी में 50+ भाषा अनुवाद शामिल हैं जो डाउनलोड आकार को काफी बढ़ाते हैं। अनुवादों के बिना क्लोन करने के लिए स्पार्स चेकआउट का उपयोग करें:
+> இந்தக் களஞ்சியத்தில் 50-க்கும் மேற்பட்ட மொழிபெயர்ப்புகள் உள்ளதால், பதிவிறக்க அளவு குறிப்பிடத்தக்க அளவு அதிகரிக்கிறது. மொழிபெயர்ப்புகள் இல்லாமல் குளோன் செய்ய, sparse checkout-ஐப் பயன்படுத்தவும்:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -46,188 +46,193 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> यह आपको तेज डाउनलोड के साथ कोर्स पूरा करने के लिए आवश्यक सभी चीज़ें देगा।
+> இதன் மூலம், மிக விரைவான பதிவிறக்கத்துடன் பாடத்திட்டத்தை முடிக்கத் தேவையான அனைத்தும் கிடைக்கும்.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**यदि आप अतिरिक्त अनुवाद भाषाओं का समर्थन चाहते हैं, तो वे [यहाँ](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md) सूचीबद्ध हैं।**
+**கூடுதல் மொழி மொழிபெயர்ப்புகள் ஆதரிக்கப்பட வேண்டுமெனில், அவற்றின் பட்டியல் [இங்கே](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
 
-## समुदाय में शामिल हों
+## சமூகத்துடன் இணையுங்கள்
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-## आप क्या सीखेंगे
+## 🤝 பங்களித்தல்
 
-**[कोर्स का माइंडमैप](http://soshnikov.com/courses/ai-for-beginners/mindmap.html)**
+சமூகத்திலிருந்து வரும் பங்களிப்புகளை வரவேற்கிறோம்! எழுத்துப் பிழைகளைச் சரிசெய்வதாகவோ, ஆவணங்களை மேம்படுத்துவதாகவோ அல்லது புதிய எடுத்துக்காட்டுகளைச் சேர்ப்பதாகவோ இருந்தாலும், உங்கள் உதவி இந்தப் பாடத்திட்டத்தை அனைவருக்கும் சிறந்ததாக்கும். தொடங்குவதற்கு எங்கள் [CONTRIBUTING.md](CONTRIBUTING.md) வழிகாட்டியைப் பாருங்கள்.
 
-इस पाठ्यक्रम में, आप सीखेंगे:
+## நீங்கள் கற்றுக்கொள்வது
 
-* कृत्रिम बुद्धिमत्ता के विभिन्न दृष्टिकोण, जिसमें "अच्छा पुराना" प्रतीकात्मक दृष्टिकोण **ज्ञान प्रतिनिधित्व** और तर्क के साथ शामिल हैं ([GOFAI](https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence))।
-* **न्यूरल नेटवर्क** और **डीप लर्निंग**, जो आधुनिक AI के मूल में हैं। हम इन महत्वपूर्ण विषयों के पीछे की अवधारणाओं को दो सबसे लोकप्रिय फ्रेमवर्क - [TensorFlow](http://Tensorflow.org) और [PyTorch](http://pytorch.org) में कोड का उपयोग करके समझाएंगे।
-* छवियों और पाठ के लिए **न्यूरल आर्किटेक्चर**। हम हाल के मॉडल कवर करेंगे लेकिन शायद सबसे नवीनतम स्थिति में कुछ कमी हो सकती है।
-* कम लोकप्रिय AI दृष्टिकोण, जैसे **जेनेटिक एल्गोरिदम** और **मल्टी-एजेंट सिस्टम**।
+**[பாடத்திட்டத்தின் மனவரைபடம்](http://soshnikov.com/courses/ai-for-beginners/mindmap.html)**
 
-इस पाठ्यक्रम में हम क्या नहीं कवर करेंगे:
+இந்தப் பாடத்திட்டத்தில் நீங்கள் கற்றுக்கொள்வது:
 
-> [इस कोर्स के लिए सभी अतिरिक्त संसाधनों को हमारे Microsoft Learn संग्रह में देखें](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)
+* செயற்கை நுண்ணறிவுக்கான வெவ்வேறு அணுகுமுறைகள்; அவற்றில், “நல்ல பழைய” குறியீட்டு அணுகுமுறையும் அடங்கும்: **அறிவு பிரதிநிதித்துவம்** மற்றும் தர்க்கமிடல் ([GOFAI](https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence)).
+* **நரம்பியல் வலைப்பின்னல்கள்** மற்றும் **ஆழக் கற்றல்**, இவை நவீன AI-யின் மையமாக உள்ளன. இந்த முக்கியத் தலைப்புகளுக்குப் பின்னால் உள்ள கருத்துகளை, மிகவும் பிரபலமான இரண்டு கட்டமைப்புகளில் குறியீட்டைப் பயன்படுத்தி விளக்குவோம் - [TensorFlow](http://Tensorflow.org) மற்றும் [PyTorch](http://pytorch.org).
+* **நரம்பியல் கட்டமைப்புகள்** படங்கள் மற்றும் உரையுடன் செயல்படுவதற்கானவை. சமீபத்திய மாதிரிகளைப் பார்ப்போம்; ஆனால் அதிநவீன நிலை பற்றிய உள்ளடக்கம் சற்றுக் குறைவாக இருக்கலாம்.
+* அவ்வளவாகப் பிரபலமில்லாத AI அணுகுமுறைகள், எடுத்துக்காட்டாக **மரபணு வழிமுறைகள்** மற்றும் **பல முகவர் அமைப்புகள்**.
 
-* **व्यवसाय में AI** के व्यावसायिक मामले। Microsoft Learn पर [बिजनेस उपयोगकर्ताओं के लिए AI का परिचय](https://docs.microsoft.com/learn/paths/introduction-ai-for-business-users/?WT.mc_id=academic-77998-bethanycheum) या [AI व्यवसाय स्कूल](https://www.microsoft.com/ai/ai-business-school/?WT.mc_id=academic-77998-bethanycheum), जिसे [INSEAD](https://www.insead.edu/) के साथ सहयोग में विकसित किया गया है, लेना consider करें।
-* **क्लासिक मशीन लर्निंग**, जो हमारे [बिगिनर्स के लिए मशीन लर्निंग पाठ्यक्रम](http://github.com/Microsoft/ML-for-Beginners) में अच्छी तरह से वर्णित है।
-* व्यावहारिक AI एप्लिकेशन जो **[कॉग्निटिव सर्विसेज](https://azure.microsoft.com/services/cognitive-services/?WT.mc_id=academic-77998-bethanycheum)** का उपयोग करके बनाए गए हैं। इसके लिए, हम सलाह देते हैं कि आप Microsoft Learn के मॉड्यूल से शुरू करें जैसे [दृश्य](https://docs.microsoft.com/learn/paths/create-computer-vision-solutions-azure-cognitive-services/?WT.mc_id=academic-77998-bethanycheum), [प्राकृतिक भाषा प्रसंस्करण](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77998-bethanycheum), **[Azure OpenAI सेवा के साथ जनरेटिव AI](https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-openai/?WT.mc_id=academic-77998-bethanycheum)** और अन्य।
-* विशिष्ट ML **क्लाउड फ्रेमवर्क**, जैसे [Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-bethanycheum), [Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/get-started-fabric/?WT.mc_id=academic-77998-bethanycheum), या [Azure Databricks](https://docs.microsoft.com/learn/paths/data-engineer-azure-databricks?WT.mc_id=academic-77998-bethanycheum)। [Azure Machine Learning के साथ मशीन लर्निंग समाधान बनाएं और संचालित करें](https://docs.microsoft.com/learn/paths/build-ai-solutions-with-azure-ml-service/?WT.mc_id=academic-77998-bethanycheum) और [Azure Databricks के साथ मशीन लर्निंग समाधान बनाएं और संचालित करें](https://docs.microsoft.com/learn/paths/build-operate-machine-learning-solutions-azure-databricks/?WT.mc_id=academic-77998-bethanycheum) सीखने के पाथ का उपयोग करने पर विचार करें।
-* **संवादी AI** और **चैट बॉट्स**। एक अलग [संवादी AI समाधान बनाएं](https://docs.microsoft.com/learn/paths/create-conversational-ai-solutions/?WT.mc_id=academic-77998-bethanycheum) सीखने का पाथ है, और आप अधिक विवरण के लिए [इस ब्लॉग पोस्ट](https://soshnikov.com/azure/hello-bot-conversational-ai-on-microsoft-platform/) को भी देख सकते हैं।
-* डीप लर्निंग के पीछे की **गहरी गणित**। इसके लिए, हम Ian Goodfellow, Yoshua Bengio और Aaron Courville द्वारा लिखित [Deep Learning](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618) की सिफारिश करते हैं, जो ऑनलाइन भी उपलब्ध है [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/) पर।
+இந்தப் பாடத்திட்டத்தில் நாம் உள்ளடக்காதவை:
 
-_क्लाउड में AI_ विषयों के लिए एक कोमल परिचय के लिए, आप [Azure पर कृत्रिम बुद्धिमत्ता के साथ शुरू करें](https://docs.microsoft.com/learn/paths/get-started-with-artificial-intelligence-on-azure/?WT.mc_id=academic-77998-bethanycheum) सीखने का पाथ ले सकते हैं।
+> [இந்தப் பாடத்திட்டத்திற்கான கூடுதல் வளங்கள் அனைத்தையும் எங்கள் Microsoft Learn தொகுப்பில் காணுங்கள்](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)
 
-# सामग्री
+* பயன்படுத்துவதற்கான வணிக வழக்குகள் **வணிகத்தில் AI**. இதைக் கற்கப் பரிந்துரைக்கிறோம் [வணிகப் பயனர்களுக்கான AI அறிமுகம்](https://docs.microsoft.com/learn/paths/introduction-ai-for-business-users/?WT.mc_id=academic-77998-bethanycheum) Microsoft Learn-இல் உள்ள கற்றல் பாதை, அல்லது [AI வணிகப் பள்ளி](https://www.microsoft.com/en-us/ai/ai-business-school/?WT.mc_id=academic-77998-bethanycheum)இதனை இணைந்து உருவாக்கியது [INSEAD](https://www.insead.edu/).
+* **பாரம்பரிய இயந்திரக் கற்றல்**, இது எங்கள் பாடத்திட்டத்தில் நன்கு விளக்கப்பட்டுள்ளது [தொடக்கநிலையாளர்களுக்கான இயந்திரக் கற்றல் பாடத்திட்டம்](http://github.com/Microsoft/ML-for-Beginners).
+* பயன்படுத்தி உருவாக்கப்படும் நடைமுறை AI பயன்பாடுகள் **[அறிவாற்றல் சேவைகள்](https://azure.microsoft.com/services/cognitive-services/?WT.mc_id=academic-77998-bethanycheum)**. இதற்காக, Microsoft Learn-இல் உள்ள பின்வரும் தொகுதிகளுடன் தொடங்கப் பரிந்துரைக்கிறோம்: [கணினிப் பார்வை](https://docs.microsoft.com/learn/paths/create-computer-vision-solutions-azure-cognitive-services/?WT.mc_id=academic-77998-bethanycheum), [இயற்கை மொழிச் செயலாக்கம்](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77998-bethanycheum), **[Azure OpenAI Service மூலம் உருவாக்கும் AI](https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-openai/?WT.mc_id=academic-77998-bethanycheum)** மற்றும் பல.
+* குறிப்பிட்ட ML **கிளவுட் கட்டமைப்புகள்**, போன்றவை [Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-bethanycheum), [Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/get-started-fabric/?WT.mc_id=academic-77998-bethanycheum)அல்லது [Azure Databricks](https://docs.microsoft.com/learn/paths/data-engineer-azure-databricks?WT.mc_id=academic-77998-bethanycheum)பின்வருவனவற்றைப் பயன்படுத்திப் பார்க்கவும் [Azure Machine Learning மூலம் இயந்திரக் கற்றல் தீர்வுகளை உருவாக்கி இயக்குதல்](https://docs.microsoft.com/learn/paths/build-ai-solutions-with-azure-ml-service/?WT.mc_id=academic-77998-bethanycheum) மற்றும் [Azure Databricks மூலம் இயந்திரக் கற்றல் தீர்வுகளை உருவாக்கி இயக்குதல்](https://docs.microsoft.com/learn/paths/build-operate-machine-learning-solutions-azure-databricks/?WT.mc_id=academic-77998-bethanycheum) கற்றல் பாதைகள்.
+* **உரையாடல் AI** மற்றும் **அரட்டை போட்கள்**. இதற்கெனத் தனியான [உரையாடல் AI தீர்வுகளை உருவாக்குதல்](https://docs.microsoft.com/learn/paths/create-conversational-ai-solutions/?WT.mc_id=academic-77998-bethanycheum) கற்றல் பாதை உள்ளது; மேலும் நீங்கள் இதையும் பார்க்கலாம் [இந்த வலைப்பதிவுப் பதிவு](https://soshnikov.com/azure/hello-bot-conversational-ai-on-microsoft-platform/) கூடுதல் விவரங்களுக்கு.
+* **ஆழமான கணிதம்** ஆழக் கற்றலுக்குப் பின்னால் உள்ளவற்றைப் புரிந்துகொள்ள. இதற்காக நாங்கள் பரிந்துரைப்பது [ஆழக் கற்றல்](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618) Ian Goodfellow, Yoshua Bengio மற்றும் Aaron Courville எழுதிய நூல்; இது இணையத்திலும் கிடைக்கிறது: [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/).
 
-|     |                                                                 पाठ लिंक                                                                  |                                           PyTorch/Keras/TensorFlow                                          | प्रयोगशाला                                                            |
+இதற்கான எளிய அறிமுகத்தைப் பெற _கிளவுடில் AI_ தலைப்புகளைப் பற்றிக் கற்க, நீங்கள் இந்தப் பாடத்தை மேற்கொள்ளலாம் [Azure-இல் செயற்கை நுண்ணறிவுடன் தொடங்குதல்](https://docs.microsoft.com/learn/paths/get-started-with-artificial-intelligence-on-azure/?WT.mc_id=academic-77998-bethanycheum) கற்றல் பாதை.
+
+# உள்ளடக்கம்
+
+|     |                                                                 பாட இணைப்பு                                                                  |                                           PyTorch/Keras/TensorFlow                                          | ஆய்வகம்                                                            |
 | :-: | :------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------ |
-| 0  |                                 [कोर्स सेटअप](./lessons/0-course-setup/setup.md)                                 |                      [अपने विकास वातावरण सेटअप करें](./lessons/0-course-setup/how-to-run.md)                       |   |
-| I  |               [**AI का परिचय**](./lessons/1-Intro/README.md)      | | |
-| 01  |       [AI का परिचय और इतिहास](./lessons/1-Intro/README.md)       |           -                            | -  |
-| II |              **प्रतीकात्मक AI**              |
-| 02  |       [அறிவுத் tenuirkai மற்றும் நிபுணர் அமைப்புகள்](./lessons/2-Symbolic/README.md)       |            [நிபுணர் அமைப்புகள்](./lessons/2-Symbolic/Animals.ipynb) /  [ஒன்டொலஜி](./lessons/2-Symbolic/FamilyOntology.ipynb) /[கருத்து வரைபடம்](./lessons/2-Symbolic/MSConceptGraph.ipynb)                             |  |
-| III |                        [**நரம்பு நெட்வொர்க்குகளுக்கான அறிமுகம்**](./lessons/3-NeuralNetworks/README.md) |||
-| 03  |                [பெர்செப்ட்ரான்](./lessons/3-NeuralNetworks/03-Perceptron/README.md)                 |                       [கையடக்கப்புத்தகம்](./lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb)                      | [லேபு](./lessons/3-NeuralNetworks/03-Perceptron/lab/README.md) |
-| 04  |                   [பல அடுக்குக் பெர்செப்ட்ரான் மற்றும் எங்கள் சொந்த கட்டமைப்பை உருவாக்குதல்](./lessons/3-NeuralNetworks/04-OwnFramework/README.md)                   |        [கையடக்கப்புத்தகம்](./lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb)        | [லேபு](./lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md) |
-| 05  |            [கட்டமைப்புகளுக்கு அறிமுகம் (PyTorch/TensorFlow) மற்றும் அதிகபட்சம் மீது பயிற்சி](./lessons/3-NeuralNetworks/05-Frameworks/README.md)             |           [பைடார்ச்](./lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb) / [கெராஸ்](./lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb) / [டென்சர்ஃப்லோ](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [லேபு](./lessons/3-NeuralNetworks/05-Frameworks/lab/README.md) |
-| IV  |            [**கணினி பார்வை**](./lessons/4-ComputerVision/README.md)             | [பைடார்ச்](https://docs.microsoft.com/learn/modules/intro-computer-vision-pytorch/?WT.mc_id=academic-77998-cacaste) / [டென்சர்ஃப்லோ](https://docs.microsoft.com/learn/modules/intro-computer-vision-TensorFlow/?WT.mc_id=academic-77998-cacaste)| [மைக்ரோசாஃப்ட் அசூர் இல் கணினி பார்வையை ஆராய்க](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) |
-| 06  |            [கணினி பார்வைக்கு அறிமுகம். OpenCV](./lessons/4-ComputerVision/06-IntroCV/README.md)             |           [கையடக்கப்புத்தகம்](./lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb)         | [லேபு](./lessons/4-ComputerVision/06-IntroCV/lab/README.md) |
-| 07  |            [மூடிய நரம்பு நெட்வொர்க்குகள்](./lessons/4-ComputerVision/07-ConvNets/README.md) &  [CNN கட்டமைப்புகள்](./lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md)             |           [பைடார்ச்](./lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb) /[டென்சர்ஃப்லோ](./lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb)             | [லேபு](./lessons/4-ComputerVision/07-ConvNets/lab/README.md) |
-| 08  |            [முன் பயிற்சி பெற்ற நெட்வொர்க்குகள் மற்றும் பரிமாற்றக் கற்றல்](./lessons/4-ComputerVision/08-TransferLearning/README.md) மற்றும் [பயிற்சி ட்ரிக்குகள்](./lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)             |           [பைடார்ச்](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb) / [டென்சர்ஃப்லோ](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [லேபு](./lessons/4-ComputerVision/08-TransferLearning/lab/README.md) |
-| 09  |            [ஆட்டோஎன்கோடர்களும் VAEs](./lessons/4-ComputerVision/09-Autoencoders/README.md)             |           [பைடார்ச்](./lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb) / [டென்சர்ஃப்லோ](./lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb)             |  |
-| 10  |            [உற்பத்தி எதிரணி நெட்வொர்க்குகள் மற்றும் கலைமயம் பாணி பரிமாற்றம்](./lessons/4-ComputerVision/10-GANs/README.md)             |           [பைடார்ச்](./lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb) / [டென்சர்ஃப்லோ](./lessons/4-ComputerVision/10-GANs/GANTF.ipynb)             |  |
-| 11  |            [பொருள் கண்டறிதல்](./lessons/4-ComputerVision/11-ObjectDetection/README.md)             |         [டென்சர்ஃப்லோ](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb)             | [லேபு](./lessons/4-ComputerVision/11-ObjectDetection/lab/README.md) |
-| 12  |            [அர்த்தப்படி பிரிப்பு. U-Net](./lessons/4-ComputerVision/12-Segmentation/README.md)             |           [பைடார்ச்](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb) / [டென்சர்ஃப்லோ](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb)             |  |
-| V  |            [**செயற்கை மொழி செயலாக்கம்**](./lessons/5-NLP/README.md)             | [பைடார்ச்](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste) /[டென்சர்ஃப்லோ](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-TensorFlow/?WT.mc_id=academic-77998-cacaste) | [மைக்ரோசாஃப்ட் அசூர் இல் செயற்கை மொழி செயலாக்கத்தை ஆராய்க](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)|
-| 13  |            [உரை tenuirkai. பேராங்கு/TF-IDF](./lessons/5-NLP/13-TextRep/README.md)             |           [பைடார்ச்](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb) / [டென்சர்ஃப்லோ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb)             | |
-| 14  |            [அர்த்தப்படி வார்த்தை மையமாக்கல்கள். Word2Vec மற்றும் GloVe](./lessons/5-NLP/14-Embeddings/README.md)             |           [பைடார்ச்](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb) / [டென்சர்ஃப்லோ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb)             |  |
-| 15  |            [மொழி மாதிரியாக்கல். உங்கள் சொந்த மையமாக்கல்களைப் பயிற்றுவித்தல்](./lessons/5-NLP/15-LanguageModeling/README.md)             |           [பைடார்ச்](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb) / [டென்சர்ஃப்லோ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb)             | [லேபு](./lessons/5-NLP/15-LanguageModeling/lab/README.md) |
-| 16  |            [உடன்முறை நரம்பு நெட்வொர்க்குகள்](./lessons/5-NLP/16-RNN/README.md)             |           [பைடார்ச்](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNPyTorch.ipynb) / [டென்சர்ஃப்லோ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNTF.ipynb)             |  |
-| 17  |            [உற்பத்தி உடன்முறை நெட்வொர்க்குகள்](./lessons/5-NLP/17-GenerativeNetworks/README.md)             |           [பைடார்ச்](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativePyTorch.ipynb) / [டென்சர்ஃப்லோ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativeTF.ipynb)             | [லேபு](./lessons/5-NLP/17-GenerativeNetworks/lab/README.md) |
-| 18  |            [தரமான மாற்றிகள். BERT.](./lessons/5-NLP/18-Transformers/README.md)             |           [பைடார்ச்](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersPyTorch.ipynb) /[டென்சர்ஃப்லோ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersTF.ipynb)             |  |
-| 19  |            [பெயர் அடையாள அங்கீகாரம்](./lessons/5-NLP/19-NER/README.md)             |           [டென்சர்ஃப்லோ](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/19-NER/NER-TF.ipynb)             | [லேபு](./lessons/5-NLP/19-NER/lab/README.md) |
-| 20  |            [பெரிய மொழி மாதிரிகள், உடற்பொருள் நிரல் மற்றும் சில-காட்சி பணிகள்](./lessons/5-NLP/20-LangModels/README.md)             |           [பைடார்ச்](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb) | |
-| VI |            **மற்ற AI தொழில்நுட்பங்கள்** || |
-| 21  |            [உற்றார் மரபணுAlgorithmகள்](./lessons/6-Other/21-GeneticAlgorithms/README.md)             |           [கையடக்கப்புத்தகம்](./lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb) | |
-| 22  |            [ஆழ்மிக்க வலிமை பயிற்சி](./lessons/6-Other/22-DeepRL/README.md)             |           [பைடார்ச்](./lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb) /[டென்சர்ஃப்லோ](./lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb)             | [லேபு](./lessons/6-Other/22-DeepRL/lab/README.md) |
-| 23  |            [பன்முக முகவர் அமைப்புகள்](./lessons/6-Other/23-MultiagentSystems/README.md)             |  | |
+| 0  |                                 [பாடத்திட்ட அமைப்பு](./lessons/0-course-setup/setup.md)                                 |                      [உங்கள் மேம்பாட்டுச் சூழலை அமைத்தல்](./lessons/0-course-setup/how-to-run.md)                       |   |
+| I  |               [**செயற்கை நுண்ணறிவு அறிமுகம்**](./lessons/1-Intro/README.md)      | | |
+| 01  |       [AI அறிமுகமும் வரலாறும்](./lessons/1-Intro/README.md)       |           -                            | -  |
+| II |              **குறியீட்டு AI**              |
+| 02  |       [அறிவு பிரதிநிதித்துவம் மற்றும் நிபுணர் அமைப்புகள்](./lessons/2-Symbolic/README.md)       |            [நிபுணர் அமைப்புகள்](./lessons/2-Symbolic/Animals.ipynb) /  [அறிவுசார் வகைப்பாடு](./lessons/2-Symbolic/FamilyOntology.ipynb) /[கருத்து வரைபடம்](./lessons/2-Symbolic/MSConceptGraph.ipynb)                             |  |
+| III |                        [**நரம்பியல் வலைப்பின்னல்களுக்கான அறிமுகம்**](./lessons/3-NeuralNetworks/README.md) |||
+| 03  |                [பெர்செப்ட்ரான்](./lessons/3-NeuralNetworks/03-Perceptron/README.md)                 |                       [நோட்புக்](./lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb)                      | [ஆய்வகம்](./lessons/3-NeuralNetworks/03-Perceptron/lab/README.md) |
+| 04  |                   [பல அடுக்கு பெர்செப்ட்ரான் மற்றும் நமது சொந்த கட்டமைப்பை உருவாக்குதல்](./lessons/3-NeuralNetworks/04-OwnFramework/README.md)                   |        [நோட்புக்](./lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb)        | [ஆய்வகம்](./lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md) |
+| 05  |            [கட்டமைப்புகளுக்கான அறிமுகம் (PyTorch/TensorFlow) மற்றும் மிகை பொருத்தம்](./lessons/3-NeuralNetworks/05-Frameworks/README.md)             |           [PyTorch](./lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb) / [Keras](./lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [ஆய்வகம்](./lessons/3-NeuralNetworks/05-Frameworks/lab/README.md) |
+| IV  |            [**கணினிப் பார்வை**](./lessons/4-ComputerVision/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-computer-vision-pytorch/?WT.mc_id=academic-77998-cacaste) / [TensorFlow](https://docs.microsoft.com/learn/modules/intro-computer-vision-TensorFlow/?WT.mc_id=academic-77998-cacaste)| [Microsoft Azure-இல் கணினிப் பார்வையை ஆராய்தல்](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) |
+| 06  |            [கணினிப் பார்வை அறிமுகம். OpenCV](./lessons/4-ComputerVision/06-IntroCV/README.md)             |           [நோட்புக்](./lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb)         | [ஆய்வகம்](./lessons/4-ComputerVision/06-IntroCV/lab/README.md) |
+| 07  |            [சுருள் நரம்பியல் வலைப்பின்னல்கள்](./lessons/4-ComputerVision/07-ConvNets/README.md) &  [CNN கட்டமைப்புகள்](./lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md)             |           [PyTorch](./lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb) /[TensorFlow](./lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb)             | [ஆய்வகம்](./lessons/4-ComputerVision/07-ConvNets/lab/README.md) |
+| 08  |            [முன்பயிற்சி பெற்ற வலைப்பின்னல்கள் மற்றும் பரிமாற்றக் கற்றல்](./lessons/4-ComputerVision/08-TransferLearning/README.md) மற்றும் [பயிற்சி நுட்பங்கள்](./lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)             |           [PyTorch](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [ஆய்வகம்](./lessons/4-ComputerVision/08-TransferLearning/lab/README.md) |
+| 09  |            [ஆட்டோஎன்கோடர்கள் மற்றும் VAE-கள்](./lessons/4-ComputerVision/09-Autoencoders/README.md)             |           [PyTorch](./lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb)             |  |
+| 10  |            [ஜெனரேட்டிவ் அட்வர்சரியல் நெட்வொர்க்குகள் மற்றும் கலைநய பாணி மாற்றம்](./lessons/4-ComputerVision/10-GANs/README.md)             |           [PyTorch](./lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/10-GANs/GANTF.ipynb)             |  |
+| 11  |            [பொருள் கண்டறிதல்](./lessons/4-ComputerVision/11-ObjectDetection/README.md)             |         [TensorFlow](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb)             | [ஆய்வகம்](./lessons/4-ComputerVision/11-ObjectDetection/lab/README.md) |
+| 12  |            [சொற்பொருள் பிரிவாக்கம். U-Net](./lessons/4-ComputerVision/12-Segmentation/README.md)             |           [PyTorch](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb)             |  |
+| V  |            [**இயற்கை மொழிச் செயலாக்கம்**](./lessons/5-NLP/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste) /[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-TensorFlow/?WT.mc_id=academic-77998-cacaste) | [Microsoft Azure-இல் இயற்கை மொழிச் செயலாக்கத்தை ஆராயுங்கள்](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)|
+| 13  |            [உரைப் பிரதிநிதித்துவம். Bag of Words/TF-IDF](./lessons/5-NLP/13-TextRep/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb)             | |
+| 14  |            [சொற்பொருள் உட்பொதிப்புகள். Word2Vec மற்றும் GloVe](./lessons/5-NLP/14-Embeddings/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb)             |  |
+| 15  |            [மொழி மாதிரியாக்கம். உங்கள் சொந்த உட்பொதிப்புகளைப் பயிற்றுவித்தல்](./lessons/5-NLP/15-LanguageModeling/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb)             | [ஆய்வகம்](./lessons/5-NLP/15-LanguageModeling/lab/README.md) |
+| 16  |            [மீள்நிகழ் நரம்பியல் வலைப்பின்னல்கள்](./lessons/5-NLP/16-RNN/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNTF.ipynb)             |  |
+| 17  |            [ஜெனரேட்டிவ் மீள்நிகழ் வலைப்பின்னல்கள்](./lessons/5-NLP/17-GenerativeNetworks/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativePyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativeTF.ipynb)             | [ஆய்வகம்](./lessons/5-NLP/17-GenerativeNetworks/lab/README.md) |
+| 18  |            [டிரான்ஸ்ஃபார்மர்கள். BERT.](./lessons/5-NLP/18-Transformers/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersPyTorch.ipynb) /[TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersTF.ipynb)             |  |
+| 19  |            [பெயரிடப்பட்ட நிறுவனங்களை அடையாளம் காணுதல்](./lessons/5-NLP/19-NER/README.md)             |           [TensorFlow](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/19-NER/NER-TF.ipynb)             | [ஆய்வகம்](./lessons/5-NLP/19-NER/lab/README.md) |
+| 20  |            [பெரிய மொழி மாதிரிகள், ப்ராம்ப்ட் நிரலாக்கம் மற்றும் சில-உதாரணப் பணிகள்](./lessons/5-NLP/20-LangModels/README.md)             |           [PyTorch](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb) | |
+| VI |            **பிற AI நுட்பங்கள்** || |
+| 21  |            [மரபணு வழிமுறைகள்](./lessons/6-Other/21-GeneticAlgorithms/README.md)             |           [நோட்புக்](./lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb) | |
+| 22  |            [ஆழமான வலுவூட்டல் கற்றல்](./lessons/6-Other/22-DeepRL/README.md)             |           [PyTorch](./lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb) /[TensorFlow](./lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb)             | [ஆய்வகம்](./lessons/6-Other/22-DeepRL/lab/README.md) |
+| 23  |            [பல முகவர் அமைப்புகள்](./lessons/6-Other/23-MultiagentSystems/README.md)             |  | |
 | VII |            **AI நெறிமுறைகள்** | | |
-| 24  |            [AI நெறிமுறைகள் மற்றும் பொறுப்புள்ள AI](./lessons/7-Ethics/README.md)             |           [Microsoft Learn: பொறுப்புள்ள AI கொள்கைகள்](https://docs.microsoft.com/learn/paths/responsible-ai-business-principles/?WT.mc_id=academic-77998-cacaste) | |
-| IX  |            **மேலும்** | | |
-| 25  |            [பன்முக நெட்வொர்க்குகள், CLIP மற்றும் VQGAN](./lessons/X-Extras/X1-MultiModal/README.md)             |           [கையடக்கப்புத்தகம்](./lessons/X-Extras/X1-MultiModal/Clip.ipynb)    | |
+| 24  |            [AI நெறிமுறைகளும் பொறுப்பான AI-யும்](./lessons/7-Ethics/README.md)             |           [Microsoft Learn: பொறுப்பான AI கொள்கைகள்](https://docs.microsoft.com/learn/paths/responsible-ai-business-principles/?WT.mc_id=academic-77998-cacaste) | |
+| IX  |            **கூடுதல் அம்சங்கள்** | | |
+| 25  |            [பல-மாதிரி வலைப்பின்னல்கள், CLIP மற்றும் VQGAN](./lessons/X-Extras/X1-MultiModal/README.md)             |           [நோட்புக்](./lessons/X-Extras/X1-MultiModal/Clip.ipynb)    | |
 
 ## ஒவ்வொரு பாடத்திலும் உள்ளவை
-* வாசிப்புக்கு முன் பொருள்
-* செயல்படுத்தக்கூடிய Jupyter நோட்புக்குகள், உட்கட்டமைப்புக்கு (உதாஃப PyTorch அல்லது TensorFlow) குறிப்பாக இருக்கும். செயல்படுத்தக்கூடிய நோட்புக் நிறைய கோட்பார்வை பொருட்களையும் கொண்டுள்ளது, எனவே தலைப்பை புரிந்துகொள்வதற்கு குறைந்தது ஒரு பதிப்பு நோட்புக் (பிரியோம் PyTorch அல்லது TensorFlow) படிக்க வேண்டும்.
-* சில தலைப்புகளுக்கு **லேப்கள்** கிடைக்கின்றன, அவை நீங்கள் கற்றுக்கொண்ட பொருட்களை ஒரு குறிப்பிட்ட பிரச்சனையில் செயல்படுத்த முயற்சி செய்ய வாய்ப்பளிக்கின்றன.
-* சில பிரிவுகளில் [**MS Learn**](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) தொகுதிகளுக்கு இணைப்புகள் உள்ளன, அவை தொடர்புடைய தலைப்புகளை உள்ளடக்கியவை.
 
-## துவக்கம்
+* முன்வாசிப்புப் பொருள்
+* செயல்படுத்தக்கூடிய Jupyter நோட்புக்குகள்; இவை பெரும்பாலும் குறிப்பிட்ட கட்டமைப்புக்கானவை (**PyTorch** அல்லது **TensorFlow**). செயல்படுத்தக்கூடிய நோட்புக்கில் நிறைய கோட்பாட்டுப் பொருளும் உள்ளது. எனவே, தலைப்பைப் புரிந்துகொள்ள, நோட்புக்கின் குறைந்தது ஒரு பதிப்பையாவது படிக்க வேண்டும் (PyTorch அல்லது TensorFlow).
+* **ஆய்வகப் பயிற்சிகள்** சில தலைப்புகளுக்குக் கிடைக்கின்றன; நீங்கள் கற்றுக்கொண்டவற்றை ஒரு குறிப்பிட்ட சிக்கலுக்குப் பயன்படுத்திப் பார்க்கும் வாய்ப்பை அவை வழங்குகின்றன.
+* சில பிரிவுகளில் தொடர்புடைய தலைப்புகளை உள்ளடக்கிய [**MS Learn**](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) தொகுதிகளுக்கான இணைப்புகள் உள்ளன.
 
-### 🎯 AI புதியவரா? இங்கே துவங்குங்கள்!
+## தொடங்குதல்
 
-நீங்கள் முழுமையான AI புதியவராக இருந்தால் மற்றும் விரைவான, கைமுறையான உதாரணங்களை விரும்பினால், எங்கள் [**ஆரம்ப எளிய உதாரணங்கள்**](./examples/README.md) பார்க்கவும்! இவை அடங்கியுள்ளன:
+### 🎯 AI-க்கு புதியவரா? இங்கே தொடங்குங்கள்!
 
-- 🌟 **வணக்கம் AI உலகம்** - உங்கள் முதல் AI திட்டம் (பேட்டர்ன் அடையாளம் கண்டறிதல்)
-- 🧠 **எளிய நியூரல் நெட்வொர்க்** - ஆரம்பத்திலிருந்து நியூரல் நெட்வொர்க் கட்டமைக்கவும்  
-- 🖼️ **பட வகைப்பானி** - விவரமான கோமெண்ட்களுடன் படங்களை வகைப்படுத்தவும்
-- 💬 **உரை உணர்வு** - நேர்மறை/எறும்பு உரையை பகுப்பாய்வு செய்யவும்
+நீங்கள் AI-க்கு முற்றிலும் புதியவராக இருந்து, விரைவான செய்முறை எடுத்துக்காட்டுகளை விரும்பினால், எங்கள் [**தொடக்கநிலையாளர்களுக்கான எடுத்துக்காட்டுகளைப்**](./examples/README.md)! பாருங்கள்! அவற்றில் உள்ளவை:
 
-இந்த உதாரணங்கள் முழு பாடத்திட்டத்தில் குதிப்பது முன் AI கருத்துக்களைப் புரிந்துகொள்ள உதவுவதற்காக வடிவமைக்கப்பட்டுள்ளன.
+- 🌟 **AI உலகிற்கு வணக்கம்** - உங்கள் முதல் AI நிரல் (வடிவ அடையாளம் காணுதல்)
+- 🧠 **எளிய நரம்பியல் வலைப்பின்னல்** - தொடக்கம் முதல் ஒரு நரம்பியல் வலைப்பின்னலை உருவாக்குங்கள்  
+- 🖼️ **பட வகைப்படுத்தி** - விரிவான விளக்கக் குறிப்புகளுடன் படங்களை வகைப்படுத்துங்கள்
+- 💬 **உரை உணர்வு பகுப்பாய்வு** - நேர்மறை உரையைப்/பகுப்பாய்வு செய்யுங்கள்
 
-### 📚 முழு பாடத்திட்ட அமைப்பு
+முழுப் பாடத்திட்டத்தில் ஆழமாகச் செல்வதற்கு முன் AI கருத்துகளைப் புரிந்துகொள்ள இந்த எடுத்துக்காட்டுகள் உதவும் வகையில் வடிவமைக்கப்பட்டுள்ளன.
 
-- உங்கள் மேம்பாட்டு சூழலை அமைக்க எங்களால் [அமைப்பு பாடம்](./lessons/0-course-setup/setup.md) உருவாக்கப்பட்டுள்ளது. - ஆசிரியர்களுக்கு, நாங்கள் [பாடத்திட்ட அமைப்பு பாடம்](./lessons/0-course-setup/for-teachers.md) உருவாக்கியுள்ளோம்!
-- [VSCode அல்லது Codespace இல் குறியீட்டை இயக்க](./lessons/0-course-setup/how-to-run.md) எப்படி
+### 📚 முழுப் பாடத்திட்டத்தை அமைத்தல்
 
-இவை பின்பற்றவும்:
+- உங்கள் மேம்பாட்டு சூழலை அமைக்க உதவும் வகையில் ஒரு [அமைப்புப் பாடத்தை](./lessons/0-course-setup/setup.md) உருவாக்கியுள்ளோம். - கல்வியாளர்களுக்காக, ஒரு [பாடத்திட்ட அமைப்புப் பாடத்தையும்](./lessons/0-course-setup/for-teachers.md) உருவாக்கியுள்ளோம்.!
+- எப்படி [VSCode அல்லது Codespace-இல் குறியீட்டை இயக்குவது](./lessons/0-course-setup/how-to-run.md)
 
-களஞ்சியத்தை கைப்பற்றவும்: இந்த பக்கத்தின் மேற்பக்க வலது மூலைவில் உள்ள "Fork" பொத்தானை கிளிக் செய்யவும்.
+இந்தப் படிகளைப் பின்பற்றுங்கள்:
 
-களஞ்சியத்தை கிளோன் செய்யவும்: `git clone https://github.com/microsoft/AI-For-Beginners.git`
+களஞ்சியத்தை ஃபோர்க் செய்யுங்கள்: இந்தப் பக்கத்தின் மேல் வலது மூலையில் உள்ள "Fork" பொத்தானைக் கிளிக் செய்யுங்கள்.
 
-பிறகு இந்த பக்கத்தின் நடுவில் உள்ள நட்சத்திரத்தை (🌟) மறக்காதீர்கள்.
+களஞ்சியத்தை குளோன் செய்யுங்கள்: `git clone https://github.com/microsoft/AI-For-Beginners.git`
 
-## பிற கற்றுநர்களை சந்திக்கவும்
+நட்சத்திரமிட மறக்காதீர்கள் (🌟) பின்னர் இந்தக் களஞ்சியத்தை எளிதாகக் கண்டறிய.
 
-இந்தப் பாடத்திட்டத்தை எடுத்துக் கொண்ட மற்ற கற்றுநர்களை சந்தித்து வலையமைப்பதற்கு எங்கள் [அங்கீகரிக்கப்பட்ட AI Discord சேவையகம்](https://aka.ms/genai-discord?WT.mc_id=academic-105485-bethanycheum) இணைந்திருங்கள்.
+## பிற கற்றலாளர்களைச் சந்தியுங்கள்
 
-உதவும் கருத்து அல்லது கேள்விகள் கொண்டிருந்தால் எங்கள் [Azure AI Foundry Developer Forum](https://aka.ms/foundry/forum) பார்வையிடவும்.
+எங்கள் [அதிகாரப்பூர்வ AI Discord சேவையகத்தில்](https://aka.ms/genai-discord?WT.mc_id=academic-105485-bethanycheum) சேர்ந்து, இந்தப் பாடத்திட்டத்தைப் படிக்கும் பிற கற்றலாளர்களைச் சந்தித்து தொடர்புகொள்ளவும், ஆதரவைப் பெறவும்.
 
-## குவிச்கள் 
+உருவாக்கும்போது தயாரிப்பு குறித்த கருத்துகள் அல்லது கேள்விகள் இருந்தால், எங்கள் [Azure AI Foundry Developer Forum-ஐப் பார்வையிடுங்கள்](https://aka.ms/foundry/forum)
 
-> **குவிச்களுக்கு குறிப்பு**: அனைத்து குவிச்களும் Quiz-app கோப்பகத்தில் உள்ளது (etc\quiz-app), அல்லது [ஆன்லைனில் இங்கே](https://ff-quizzes.netlify.app/) அவை பாடங்களில் இணைக்கப்பட்டுள்ளன, Quiz app உள்ளூர் முறையில் இயக்கலாம் அல்லது Azure-க்கு இடம் மாற்றலாம்; `quiz-app` கோப்பகத்தில் உள்ள அறிவுரைகளை பின்பற்றவும். அவை படுவதாக உள்ளூர் மொழிமாற்றம் செய்யப்படுகின்றன.
+## வினாடி வினாக்கள் 
 
-## உதவிக்கான வேண்டுகோள்
+> **வினாடி வினாக்கள் குறித்த குறிப்பு**: அனைத்து வினாடி வினாக்களும் etc கோப்புறையில் உள்ள Quiz-app கோப்புறையில் வைக்கப்பட்டுள்ளன\quiz-app, அல்லது [இங்கே ஆன்லைனில்](https://ff-quizzes.netlify.app/) அவற்றுக்கான இணைப்புகள் பாடங்களுக்குள் வழங்கப்பட்டுள்ளன. வினாடி வினா செயலியை உள்நாட்டில் இயக்கலாம் அல்லது Azure-இல் பயன்படுத்தலாம்; `quiz-app` கோப்புறையில் உள்ள வழிமுறைகளைப் பின்பற்றுங்கள். அவை படிப்படியாக உள்ளூர்மயமாக்கப்படுகின்றன.
 
-உங்களிடம் யோசனைகள் உள்ளதா அல்லது எழுத்துப்பிழைகள் அல்லது குறியீடு பிழைகள் கண்டறிந்தீர்களா? ஒரு பிரச்சினையை எழுப்பவும் அல்லது தொகுப்பு கோரிக்கை உருவாக்கவும்.
+## உதவி தேவை
 
-## சிறப்பு நன்றி
+உங்களிடம் பரிந்துரைகள் உள்ளனவா அல்லது எழுத்துப்பிழைகள், குறியீட்டுப் பிழைகள் கண்டுபிடித்தீர்களா? ஒரு சிக்கலைப் பதிவு செய்யுங்கள் அல்லது புல் கோரிக்கையை உருவாக்குங்கள்.
 
-* **✍️ முதன்மை ஆசிரியர்:** [Dmitry Soshnikov](http://soshnikov.com), PhD
-* **🔥 ஆசிரியர்:** [Jen Looper](https://twitter.com/jenlooper), PhD
-* **🎨 ஸ்கெட்ச் நோட் வரைவாளர்:** [Tomomi Imura](https://twitter.com/girlie_mac)
-* **✅ குவுயிஸ் படைப்பாளர்:** [Lateefah Bello](https://github.com/CinnamonXI), [MLSA](https://studentambassadors.microsoft.com/)
-* **🙏 முக்கிய பங்கேற்பாளர்கள்:** [Evgenii Pishchik](https://github.com/Pe4enIks)
+## சிறப்பு நன்றிகள்
 
-## பிற பாடத்திட்டங்களும்
+* **✍️ முதன்மை ஆசிரியர்:** [Dmitry Soshnikov](http://soshnikov.com), முனைவர் பட்டம்
+* **🔥 தொகுப்பாசிரியர்:** [Jen Looper](https://twitter.com/jenlooper), முனைவர் பட்டம்
+* **🎨 ஸ்கெட்ச்நோட் ஓவியர்:** [Tomomi Imura](https://twitter.com/girlie_mac)
+* **✅ வினாடி வினா உருவாக்கியவர்:** [Lateefah Bello](https://github.com/CinnamonXI), [MLSA](https://studentambassadors.microsoft.com/)
+* **🙏 முக்கியப் பங்களிப்பாளர்கள்:** [Evgenii Pishchik](https://github.com/epishchik)
 
-எங்கள் குழு பிற பாடத்திட்டங்களையும் உருவாக்குகிறது! பாருங்கள்:
+## பிற பாடத்திட்டங்கள்
+
+எங்கள் குழு பிற பாடத்திட்டங்களையும் உருவாக்குகிறது! இவற்றைப் பாருங்கள்:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j for Beginners](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js for Beginners](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain for Beginners](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![தொடக்கநிலையாளர்களுக்கான LangChain4j](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![தொடக்கநிலையாளர்களுக்கான LangChain.js](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![தொடக்கநிலையாளர்களுக்கான LangChain](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agents
-[![AZD for Beginners](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI for Beginners](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![MCP for Beginners](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI Agents for Beginners](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
-
----
- 
-### Generative AI Series
-[![Generative AI for Beginners](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Azure / Edge / MCP / முகவர்கள்
+[![தொடக்கநிலையாளர்களுக்கான AZD](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான Edge AI](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான AI முகவர்கள்](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Core Learning
-[![ML for Beginners](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Data Science for Beginners](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI for Beginners](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![Cybersecurity for Beginners](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Web Dev for Beginners](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT for Beginners](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR Development for Beginners](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### ஜெனரேட்டிவ் AI தொடர்
+[![தொடக்கநிலையாளர்களுக்கான ஜெனரேட்டிவ் AI](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ஜெனரேட்டிவ் AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![ஜெனரேட்டிவ் AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![ஜெனரேட்டிவ் AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Copilot Series
-[![Copilot for AI Paired Programming](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot for C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+### அடிப்படைக் கற்றல்
+[![தொடக்கநிலையாளர்களுக்கான இயந்திரக் கற்றல்](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான தரவு அறிவியல்](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான AI](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான இணையப் பாதுகாப்பு](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![தொடக்கநிலையாளர்களுக்கான வலை மேம்பாடு](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான IoT](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான XR மேம்பாடு](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+
+---
+ 
+### Copilot தொடர்
+[![AI இணை நிரலாக்கத்திற்கான Copilot](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![C-க்கான Copilot#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot சாகசம்](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ## உதவி பெறுதல்
 
-AI செயலிகளை உருவாக்கும் போது ஏதாவது தடுமாறினால் அல்லது கேள்விகள் இருந்தால் MCP தொடர்பான கலந்துரையாடல்களில் கற்றுநர்கள் மற்றும் அனுபவ சமரசமாக்கலரும் கலந்து கொள்ளுங்கள். கேள்விகள் வரவேற்கப்படுகின்றன மற்றும் அறிவு சுதந்திரமாகப் பகிரப்படுகிறது.
+AI செயலிகளை உருவாக்கும்போது சிக்கிக்கொண்டால் அல்லது ஏதேனும் கேள்விகள் இருந்தால், MCP பற்றிய கலந்துரையாடல்களில் சக கற்றலாளர்களுடனும் அனுபவமிக்க மேம்பாட்டாளர்களுடனும் இணையுங்கள். கேள்விகளை வரவேற்று, அறிவைத் தாராளமாகப் பகிர்ந்துகொள்ளும் ஆதரவான சமூகம் இது.
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-தயாரிப்பு கருத்து அல்லது பிழைகள் இருந்தால் கீழ்க்காணும் இடத்தில் செல்லவும்:
+உருவாக்கும்போது தயாரிப்பு குறித்த கருத்துகள் அல்லது பிழைகள் இருந்தால், இங்கே பார்க்கவும்:
 
 [![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**கDisclaimer**:
-இந்த 문서는 AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. துருந்த மிகுமாற்றத்தை நோக்கி முயற்சிக்கின்றாலும், தானாக செய்யப்பட்ட மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்க வாய்ப்பு உள்ளது. அசல் ஆவணம் அதன் சொந்த மொழியில் அதிகாரப்பூர்வ மூலமாக கருதப்பட வேண்டும். முக்கியமான தகவலுக்காக, தொழில்முறை மனித மொழிபெயர்ப்பை பரிந்துரைக்கிறோம். இந்த மொழிபெயர்ப்பின் பயன்பாட்டால் ஏற்பட்ட எந்த தவறுகள் அல்லது தவறான பொருள் புரிதலுக்கும் நாம் பொறுப்புக் கொள்ளமாட்டோம்.
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

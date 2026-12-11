@@ -2,24 +2,24 @@
 
 ## Projekto apžvalga
 
-AI for Beginners yra išsamus 12 savaičių, 24 pamokų mokymo planas, apimantis dirbtinio intelekto pagrindus. Ši mokomoji saugykla apima praktines pamokas su Jupyter Notebooks, testus ir praktinius laboratorinius darbus. Mokymo planas apima:
+„AI for Beginners“ – išsami 12 savaičių, 24 pamokų mokymo programa, apimanti dirbtinio intelekto pagrindus. Šioje mokomojoje saugykloje rasite praktinių pamokų su Jupyter Notebooks, viktorinų ir praktinių laboratorinių darbų. Mokymo programa apima:
 
-- Simbolinį AI su žinių reprezentacija ir ekspertų sistemomis
-- Neuroninius tinklus ir gilų mokymąsi naudojant TensorFlow ir PyTorch
-- Kompiuterinės regos technikas ir architektūras
-- Natūralios kalbos apdorojimą (NLP), įskaitant transformatorius ir BERT
-- Specializuotas temas: genetinius algoritmus, stiprinamąjį mokymąsi, daugiaveiksnius sistemas
-- AI etikos ir atsakingo AI principus
+- Simbolinį DI, žinių vaizdavimą ir ekspertines sistemas
+- Neuroninius tinklus ir gilųjį mokymąsi naudojant TensorFlow ir PyTorch
+- Kompiuterinės regos metodus ir architektūras
+- Natūraliosios kalbos apdorojimą (NKA) įskaitant transformerius ir BERT
+- Specializuotas temas: genetinius algoritmus, mokymąsi pastiprinant, daugelio agentų sistemas
+- DI etiką ir atsakingo DI principus
 
-**Pagrindinės technologijos:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (testų aplikacijai)
+**Pagrindinės technologijos:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (viktorinų programai)
 
-**Architektūra:** Mokomoji turinio saugykla su Jupyter Notebooks, suskirstyta pagal temines sritis, papildyta Vue.js pagrindu veikiančia testų aplikacija ir plačia daugiakalbe palaikymo sistema.
+**Architektūra:** Mokomojo turinio saugykla su pagal temas suskirstytais Jupyter Notebooks, papildyta Vue.js pagrindu sukurta viktorinų programa ir plačiu daugiakalbiu palaikymu.
 
-## Nustatymo komandos
+## Sąrankos komandos
 
 ### Pagrindinė kūrimo aplinka (Python/Jupyter)
 
-Mokymo planas sukurtas veikti su Python ir Jupyter Notebooks. Rekomenduojama naudoti miniconda:
+Mokymo programa skirta vykdyti naudojant Python ir Jupyter Notebooks. Rekomenduojama naudoti miniconda:
 
 ```bash
 # Clone the repository
@@ -43,9 +43,9 @@ jupyter lab
 # The devcontainer will automatically set up the environment
 ```
 
-### Testų aplikacijos nustatymas
+### Viktorinų programos sąranka
 
-Testų aplikacija yra atskira Vue.js aplikacija, esanti `etc/quiz-app/`:
+Viktorinų programa yra atskira Vue.js programa, esanti `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -55,15 +55,15 @@ npm run build  # Production build
 npm run lint   # Lint and fix files
 ```
 
-## Kūrimo darbo eiga
+## Kūrimo eiga
 
 ### Darbas su Jupyter Notebooks
 
 1. **Vietinis kūrimas:**
-   - Aktyvuokite conda aplinką: `conda activate ai4beg`
+   - Suaktyvinkite conda aplinką: `conda activate ai4beg`
    - Paleiskite Jupyter: `jupyter notebook` arba `jupyter lab`
-   - Naršykite pamokų aplankus ir atidarykite `.ipynb` failus
-   - Interaktyviai vykdykite langelius, kad sektumėte pamokas
+   - Eikite į pamokų aplankus ir atidarykite `.ipynb` failus
+   - Vykdykite langelius interaktyviai, kad galėtumėte sekti pamokas
 
 2. **VS Code su Python plėtiniu:**
    - Atidarykite saugyklą VS Code
@@ -71,20 +71,20 @@ npm run lint   # Lint and fix files
    - VS Code automatiškai aptinka ir naudoja conda aplinką
    - Atidarykite `.ipynb` failus tiesiogiai VS Code
 
-3. **Debesų kūrimas:**
-   - **GitHub Codespaces:** Spustelėkite "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Naudokite Binder ženkliuką README, kad paleistumėte naršyklėje
-   - Pastaba: Binder turi ribotus resursus ir tam tikrus interneto prieigos apribojimus
+3. **Kūrimas debesijoje:**
+   - **GitHub Codespaces:** Spustelėkite „Code“ → „Codespaces“ → „Create codespace on main“
+   - **Binder:** Naudokite README esančią Binder ženklelio nuorodą, kad paleistumėte naršyklėje
+   - Pastaba: Binder ištekliai riboti, be to, taikomi tam tikri prieigos prie žiniatinklio apribojimai
 
-### GPU palaikymas pažengusioms pamokoms
+### GPU palaikymas pažangesnėms pamokoms
 
-Vėlesnės pamokos labai naudingos naudojant GPU:
+Vėlesnėms pamokoms GPU spartinimas yra itin naudingas:
 
-- **Azure Data Science VM:** Naudokite NC serijos VM su GPU palaikymu
-- **Azure Machine Learning:** Naudokite užrašų knygelių funkcijas su GPU skaičiavimais
-- **Google Colab:** Įkelkite užrašų knygeles atskirai (yra nemokamas GPU palaikymas)
+- **Azure Data Science VM:** Naudokite NC serijos virtualiąsias mašinas su GPU palaikymu
+- **Azure Machine Learning:** Naudokite bloknotų funkcijas su GPU skaičiavimo ištekliais
+- **Google Colab:** Įkelkite bloknotus atskirai (siūlo nemokamą GPU palaikymą)
 
-### Testų aplikacijos kūrimas
+### Viktorinų programos kūrimas
 
 ```bash
 cd etc/quiz-app
@@ -93,16 +93,16 @@ npm run serve  # Hot-reload development server at http://localhost:8080
 
 ## Testavimo instrukcijos
 
-Tai yra mokomoji saugykla, orientuota į mokymosi turinį, o ne programinės įrangos testavimą. Nėra tradicinio testų rinkinio.
+Tai mokomojo turinio saugykla, skirta mokymuisi, o ne programinės įrangos testavimui. Įprasto testų rinkinio nėra.
 
-### Validacijos metodai:
+### Tikrinimo būdai:
 
-1. **Jupyter Notebooks:** Vykdykite langelius iš eilės, kad patikrintumėte, ar kodų pavyzdžiai veikia
-2. **Testų aplikacijos testavimas:** Rankinis testavimas per kūrimo serverį
-3. **Vertimo validacija:** Patikrinkite išverstą turinį aplanke `translations/`
-4. **Testų aplikacijos lintingas:** `npm run lint` aplanke `etc/quiz-app/`
+1. **Jupyter Notebooks:** Vykdykite langelius iš eilės ir patikrinkite, ar kodo pavyzdžiai veikia
+2. **Viktorinų programos testavimas:** Rankinis testavimas naudojant kūrimo serverį
+3. **Vertimų tikrinimas:** Patikrinkite išverstą turinį aplanke `translations/` aplanke
+4. **Viktorinų programos statinė analizė:** `npm run lint` esančiame aplanke `etc/quiz-app/`
 
-### Kodų pavyzdžių vykdymas:
+### Kodo pavyzdžių vykdymas:
 
 ```bash
 # Activate environment first
@@ -115,22 +115,22 @@ python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
 jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 ```
 
-## Kodų stilius
+## Kodo stilius
 
-### Python kodų stilius
+### Python kodo stilius
 
-- Standartinės Python konvencijos mokomajam kodui
-- Aiškus, lengvai suprantamas kodas, prioritetas mokymuisi, o ne optimizavimui
-- Komentarai, paaiškinantys pagrindines sąvokas
-- Draugiškas Jupyter Notebook: langeliai turėtų būti kuo labiau savarankiški
-- Pamokų turiniui nėra griežtų linting reikalavimų
+- Laikykitės įprastų Python konvencijų, taikomų mokomajam kodui
+- Rašykite aiškų, lengvai skaitomą kodą; mokymuisi teikite pirmenybę, o ne optimizavimui
+- Komentaruose paaiškinkite pagrindines sąvokas
+- Tinkamumas Jupyter Notebook: langeliai, jei įmanoma, turėtų būti savarankiški
+- Griežtų pamokų turinio statinės analizės reikalavimų nėra
 
-### JavaScript/Vue.js (Testų aplikacija)
+### JavaScript/Vue.js (viktorinų programa)
 
-- ESLint konfigūracija `etc/quiz-app/package.json`
-- Paleiskite `npm run lint`, kad patikrintumėte ir automatiškai ištaisytumėte problemas
-- Vue 2.x konvencijos
-- Komponentų pagrindu sukurta architektūra
+- ESLint konfigūracija faile `etc/quiz-app/eslint.config.js`
+- Paleiskite `npm run lint` kad patikrintumėte problemas, arba `npm run lint -- --fix` kad jas ištaisytumėte
+- Vue 3 Options API konvencijos su Vite ir Node.js 24 LTS
+- Komponentais pagrįsta architektūra
 
 ### Failų organizavimas
 
@@ -157,9 +157,9 @@ translations/                  # Multi-language translations
 
 ### Jupyter turinys
 
-Nereikia kūrimo proceso - Jupyter Notebooks vykdomi tiesiogiai.
+Kūrimo proceso nereikia – Jupyter Notebooks vykdomi tiesiogiai.
 
-### Testų aplikacija
+### Viktorinų programa
 
 ```bash
 cd etc/quiz-app
@@ -177,42 +177,42 @@ npm run build  # Outputs to etc/quiz-app/dist/
 
 ### Dokumentacijos svetainė
 
-Saugykla naudoja Docsify dokumentacijai:
-- `index.html` yra įėjimo taškas
-- Nereikia kūrimo - tiesiogiai aptarnaujama per GitHub Pages
+Dokumentacijai saugykloje naudojama Docsify:
+- `index.html` naudojamas kaip pradžios taškas
+- Kurti nereikia – turinys pateikiamas tiesiogiai per GitHub Pages
 - Prieiga: https://microsoft.github.io/AI-For-Beginners/
 
 ## Prisidėjimo gairės
 
-### Pull Request procesas
+### Pull request pateikimo procesas
 
-1. **Pavadinimo formatas:** Aiškūs, aprašomieji pavadinimai, apibūdinantys pakeitimą
-2. **CLA reikalavimas:** Microsoft CLA turi būti pasirašytas (automatinis patikrinimas)
+1. **Pavadinimo formatas:** Aiškūs, informatyvūs pavadinimai, apibūdinantys pakeitimą
+2. **CLA reikalavimas:** Būtina pasirašyti Microsoft CLA (automatinis patikrinimas)
 3. **Turinio gairės:**
-   - Išlaikykite mokomąjį fokusą ir draugišką pradedantiesiems požiūrį
-   - Testuokite visus kodų pavyzdžius užrašų knygelėse
-   - Užtikrinkite, kad užrašų knygelės veiktų nuo pradžios iki pabaigos
-   - Atnaujinkite vertimus, jei keičiate anglišką turinį
-4. **Testų aplikacijos pakeitimai:** Paleiskite `npm run lint` prieš įsipareigojant
+   - Išlaikykite mokomąjį pobūdį ir turinį pritaikykite pradedantiesiems
+   - Išbandykite visus bloknotuose pateiktus kodo pavyzdžius
+   - Įsitikinkite, kad bloknotai vykdomi nuo pradžios iki pabaigos
+   - Jei keičiate turinį anglų kalba, atnaujinkite vertimus
+4. **Viktorinų programos pakeitimai:** Paleiskite `npm run lint` prieš atlikdami pakeitimus
 
-### Vertimo indėlis
+### Vertimų teikimas
 
-- Vertimai yra automatizuoti per GitHub Actions naudojant co-op-translator
-- Rankiniai vertimai dedami į `translations/<language-code>/`
-- Testų vertimai į `etc/quiz-app/src/assets/translations/`
-- Palaikomos kalbos: 40+ kalbų (žr. README visą sąrašą)
+- Vertimai automatizuojami naudojant GitHub Actions ir co-op-translator
+- Rankinius vertimus įkelkite į `translations/<language-code>/`
+- Viktorinų vertimus įkelkite į `etc/quiz-app/src/assets/translations/`
+- Palaikomos kalbos: daugiau nei 40 (visą sąrašą rasite README)
 
 ### Aktyvios prisidėjimo sritys
 
-Žr. `etc/CONTRIBUTING.md` dėl dabartinių poreikių:
-- Gilaus stiprinamojo mokymosi skyriai
+Žr. `etc/CONTRIBUTING.md` dabartinius poreikius:
+- Gilaus mokymosi pastiprinant skyriai
 - Objektų aptikimo patobulinimai
-- Pavyzdžiai su pavadintų objektų atpažinimu
-- Pavyzdžiai su individualizuotu įterpimų mokymu
+- Vardinių esybių atpažinimo pavyzdžiai
+- Pasirinktinių įterpinių mokymo pavyzdžiai
 
 ## Aplinkos konfigūracija
 
-### Reikalingos priklausomybės
+### Būtinos priklausomybės
 
 ```bash
 # Core Python packages (from requirements.txt)
@@ -230,18 +230,18 @@ jupyter
 
 ### Aplinkos kintamieji
 
-Nereikia specialių aplinkos kintamųjų pagrindiniam naudojimui.
+Paprastam naudojimui specialių aplinkos kintamųjų nereikia.
 
-Azure diegimams (testų aplikacija):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (automatiškai nustatomas Azure)
+Diegiant Azure (viktorinų programai):
+- `AZURE_STATIC_WEB_APPS_API_TOKEN` (nustatomas automatiškai Azure)
 
 ## Derinimas ir trikčių šalinimas
 
-### Dažnos problemos
+### Dažniausios problemos
 
-**Problema:** Conda aplinkos kūrimas nepavyksta
+**Problema:** Nepavyksta sukurti conda aplinkos
 - **Sprendimas:** Pirmiausia atnaujinkite conda: `conda update conda -y`
-- Užtikrinkite pakankamą disko vietą (rekomenduojama 50GB)
+- Įsitikinkite, kad diske yra pakankamai vietos (Rekomenduojama 50 GB)
 
 **Problema:** Jupyter branduolys nerastas
 - **Sprendimas:** 
@@ -250,13 +250,13 @@ Azure diegimams (testų aplikacija):
   python -m ipykernel install --user --name ai4beg
   ```
 
-**Problema:** GPU neužfiksuotas užrašų knygelėse
+**Problema:** Bloknotuose neaptinkamas GPU
 - **Sprendimas:** 
   - Patikrinkite CUDA diegimą: `nvidia-smi`
   - Patikrinkite PyTorch GPU: `python -c "import torch; print(torch.cuda.is_available())"`
   - Patikrinkite TensorFlow GPU: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
-**Problema:** Testų aplikacija nepasileidžia
+**Problema:** Nepavyksta paleisti viktorinų programos
 - **Sprendimas:**
   ```bash
   cd etc/quiz-app
@@ -265,53 +265,55 @@ Azure diegimams (testų aplikacija):
   npm run serve
   ```
 
-**Problema:** Binder laikas baigiasi arba blokuoja atsisiuntimus
-- **Sprendimas:** Naudokite GitHub Codespaces arba vietinį nustatymą geresniam resursų prieinamumui
+**Problema:** Binder baigiasi skirtasis laikas arba blokuojami atsisiuntimai
+- **Sprendimas:** Norėdami patikimiau pasiekti išteklius, naudokite GitHub Codespaces arba vietinę sąranką
 
 ### Atminties problemos
 
-Kai kurios pamokos reikalauja daug RAM (rekomenduojama 8GB+):
-- Naudokite debesų VM resursams reikalaujančioms pamokoms
-- Uždarykite kitas programas, kai mokote modelius
-- Sumažinkite partijų dydžius užrašų knygelėse, jei trūksta atminties
+Kai kurioms pamokoms reikia daug RAM (Rekomenduojama 8 GB ar daugiau):
+- Daug išteklių reikalaujančioms pamokoms naudokite debesijos virtualiąsias mašinas
+- Mokydami modelius uždarykite kitas programas
+- Jei trūksta atminties, sumažinkite bloknotuose naudojamų paketų dydžius
 
 ## Papildomos pastabos
 
-### Kursų instruktoriams
+### Kursų dėstytojams
 
-- Žr. `lessons/0-course-setup/for-teachers.md` dėl mokymo gairių
-- Pamokos yra savarankiškos ir gali būti mokomos iš eilės arba pasirinktos atskirai
-- Numatomas laikas: 12 savaičių po 2 pamokas per savaitę
+- Žr. `lessons/0-course-setup/for-teachers.md` mokymo rekomendacijas
+- Pamokos yra savarankiškos, jas galima dėstyti iš eilės arba pasirinkti atskirai
+- Numatoma trukmė: 12 savaičių, po 2 pamokas per savaitę
 
-### Debesų resursai
+### Debesijos ištekliai
 
-- **Azure for Students:** Nemokami kreditai studentams
-- **Microsoft Learn:** Papildomi mokymosi keliai, susieti visame kurse
-- **Binder:** Nemokamas, bet riboti resursai ir tam tikri tinklo apribojimai
+- **Azure for Students:** Studentams suteikiami nemokami kreditai
+- **Microsoft Learn:** Papildomi mokymosi keliai pateikiami visoje medžiagoje
+- **Binder:** Nemokamas, tačiau ištekliai riboti ir taikomi tam tikri tinklo apribojimai
 
-### Kodų vykdymo parinktys
+### Kodo vykdymo parinktys
 
-1. **Vietinis (rekomenduojama):** Pilna kontrolė, geriausias našumas, GPU palaikymas
-2. **GitHub Codespaces:** Debesų pagrindu veikiantis VS Code, geras greitam pasiekiamumui
-3. **Binder:** Naršyklės pagrindu veikiantis Jupyter, nemokamas, bet ribotas
-4. **Azure ML Notebooks:** Įmonės pasirinkimas su GPU palaikymu
-5. **Google Colab:** Įkelkite užrašų knygeles atskirai, yra nemokamas GPU lygis
+1. **Vietinis vykdymas (Rekomenduojama):** Visiška kontrolė, geriausias našumas, GPU palaikymas
+2. **GitHub Codespaces:** Debesijoje veikiantis VS Code, patogus greitai pasiekti
+3. **Binder:** Naršyklėje veikiantis Jupyter, nemokamas, bet ribotas
+4. **Azure ML Notebooks:** Įmonėms skirtas variantas su GPU palaikymu
+5. **Google Colab:** Įkelkite bloknotus atskirai; yra nemokama GPU pakopa
 
-### Darbas su užrašų knygelėmis
+### Darbas su bloknotais
 
-- Užrašų knygelės sukurtos taip, kad būtų vykdomos langelis po langelio mokymuisi
-- Daugelis užrašų knygelių pirmą kartą paleidžiant atsisiunčia duomenų rinkinius (gali užtrukti)
-- Kai kurie modeliai reikalauja GPU, kad mokymas būtų greitas
-- Naudojami iš anksto apmokyti modeliai, kad sumažėtų skaičiavimo reikalavimai
+- Bloknotai skirti mokymuisi, vykdant juos langelis po langelio
+- Daugelis bloknotų pirmą kartą paleidus atsisiunčia duomenų rinkinius (tai gali užtrukti)
+- Kai kuriems modeliams reikia GPU, kad mokymas truktų priimtiną laiką
+- Jei įmanoma, naudojami iš anksto apmokyti modeliai, kad sumažėtų skaičiavimo išteklių poreikis
 
-### Našumo svarstymai
+### Našumo aspektai
 
-- Vėlesnės kompiuterinės regos pamokos (CNN, GAN) naudingos naudojant GPU
-- NLP transformatorių pamokos gali reikalauti daug RAM
-- Mokymas nuo nulio yra mokomasis, bet užima daug laiko
-- Perkėlimo mokymosi pavyzdžiai sumažina mokymo laiką
+- Vėlesnėms kompiuterinės regos pamokoms (CNN, GAN) naudingas GPU
+- NLP transformerių pamokoms gali reikėti daug RAM
+- Mokymas nuo pradžių yra naudingas mokymuisi, bet užima daug laiko
+- Perkėlimo mokymosi pavyzdžiai sutrumpina mokymo laiką
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

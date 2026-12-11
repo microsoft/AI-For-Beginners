@@ -1,14 +1,14 @@
-# Galvų aptikimas naudojant Hollywood Heads duomenų rinkinį
+# Galvų aptikimas naudojant Hollywood Heads Dataset
 
-Laboratorinis darbas iš [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Praktinė užduotis iš [Dirbtinio intelekto pradedantiesiems mokymo programos](https://github.com/microsoft/ai-for-beginners).
 
 ## Užduotis
 
-Žmonių skaičiavimas vaizdo stebėjimo kamerų sraute yra svarbi užduotis, leidžianti įvertinti lankytojų skaičių parduotuvėse, užimtumo valandas restoranuose ir pan. Norint išspręsti šią užduotį, reikia sugebėti aptikti žmonių galvas iš skirtingų kampų. Norint apmokyti objektų aptikimo modelį, kuris aptiktų žmonių galvas, galima naudoti [Hollywood Heads duomenų rinkinį](https://www.di.ens.fr/willow/research/headdetection/).
+Žmonių skaičiavimas vaizdo stebėjimo kameros vaizdo sraute yra svarbi užduotis, padedanti įvertinti lankytojų skaičių parduotuvėse, užimtumo valandas restorane ir pan. Norėdami ją išspręsti, turime gebėti aptikti žmonių galvas iš skirtingų kampų. Norėdami išmokyti objektų aptikimo modelį aptikti žmonių galvas, galime naudoti [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## Duomenų rinkinys
 
-[Hollywood Heads duomenų rinkinys](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) apima 369,846 žmonių galvas, pažymėtas 224,740 filmų kadruose iš Holivudo filmų. Jis pateikiamas [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC) formatu, kur kiekvienam vaizdui yra XML aprašymo failas, kuris atrodo taip:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) yra 369 846 žmonių galvos, pažymėtos 224 740 Holivudo filmų kadruose. Duomenų rinkinys pateikiamas [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) formatu, kuriame kiekvienam vaizdui taip pat yra XML aprašo failas, atrodantis taip:
 
 ```xml
 <annotation>
@@ -48,21 +48,24 @@ Laboratorinis darbas iš [AI for Beginners Curriculum](https://github.com/micros
 </annotation>
 ```
 
-Šiame duomenų rinkinyje yra tik viena objektų klasė `head`, o kiekvienai galvai pateikiamos ribojančio langelio koordinatės. XML failus galima analizuoti naudojant Python bibliotekas arba naudoti [šią biblioteką](https://pypi.org/project/pascal-voc/), kad tiesiogiai dirbtumėte su PASCAL VOC formatu.
+Šiame duomenų rinkinyje yra tik viena objektų klasė `head`, o kiekvienai galvai pateikiamos ribojančiojo langelio koordinatės. XML galite analizuoti naudodami Python bibliotekas arba naudoti [šią biblioteką](https://pypi.org/project/pascal-voc/) kad galėtumėte tiesiogiai dirbti su PASCAL VOC formatu.
 
-## Objektų aptikimo mokymas
+## Objektų aptikimo mokymas 
 
-Objektų aptikimo modelį galite apmokyti vienu iš šių būdų:
+Objektų aptikimo modelį galite mokyti vienu iš šių būdų:
 
-* Naudojant [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) ir jo Python API, kad programiškai apmokytumėte modelį debesyje. Custom Vision negalės naudoti daugiau nei kelių šimtų vaizdų modelio mokymui, todėl gali tekti apriboti duomenų rinkinį.
-* Naudojant pavyzdį iš [Keras pamokos](https://keras.io/examples/vision/retinanet/) RetunaNet modelio mokymui.
-* Naudojant [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) įmontuotą modulį torchvision bibliotekoje.
+* Naudojant [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) ir jos Python API, kad modelį būtų galima programiškai mokyti debesyje. Custom Vision mokymui negalės naudoti daugiau nei kelių šimtų vaizdų, todėl gali tekti apriboti duomenų rinkinį.
+* Naudojant pavyzdį iš [Keras mokymo programos](https://keras.io/examples/vision/retinanet/) ir mokant RetinaNet modelį.
+* Naudojant [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) integruotąjį torchvision modulį.
+* Iš anksto apmokyto detektoriaus iš torchvision tikslinimas, kaip aprašyta [TorchVision objektų aptikimo tikslinimo mokymo programoje](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Tai greičiausias būdas gauti gerą rezultatą naudojant nedidelį duomenų rinkinio poaibį; [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) užrašinėje parodyta, kaip įkelti ir paleisti tokį detektorių.
 
 ## Išvada
 
-Objektų aptikimas yra užduotis, kuri dažnai reikalinga pramonėje. Nors yra paslaugų, kurias galima naudoti objektų aptikimui (pvz., [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), svarbu suprasti, kaip veikia objektų aptikimas ir gebėti apmokyti savo modelius.
+Objektų aptikimas yra užduotis, kurios pramonėje dažnai prireikia. Nors yra paslaugų, kurias galima naudoti objektams aptikti (pavyzdžiui, [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), svarbu suprasti, kaip veikia objektų aptikimas, ir gebėti apmokyti savo modelius.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
