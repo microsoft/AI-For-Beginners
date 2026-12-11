@@ -8,11 +8,11 @@ The main idea of CLIP is to be able to compare text prompts with an image and de
 
 ![CLIP uses separate image and text encoders to compare paired representations](images/clip-arch.png)
 
-> *Picture from [this blog post](https://openai.com/blog/clip/)*
+> *Picture from [OpenAI's CLIP blog post](https://openai.com/index/clip/)*
 
 The model is trained on images obtained from the Internet and their captions. For each batch, we take N pairs of (image, text), and convert them to some vector representations I<sub>1</sub>,..., I<sub>N</sub> / T<sub>1</sub>, ..., T<sub>N</sub>. Those representations are then matched together. The loss function is defined to maximize the cosine similarity between vectors corresponding to one pair (eg. I<sub>i</sub> and T<sub>i</sub>), and minimize cosine similarity between all other pairs. That is the reason this approach is called **contrastive**.
 
-CLIP model/library is available from [OpenAI GitHub](https://github.com/openai/CLIP). The approach is described in [this blog post](https://openai.com/blog/clip/), and in more detail in [this paper](https://arxiv.org/pdf/2103.00020.pdf).
+The CLIP model and library are available from [OpenAI's GitHub repository](https://github.com/openai/CLIP). The approach is described in [OpenAI's CLIP blog post](https://openai.com/index/clip/), and in more detail in the paper [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/pdf/2103.00020.pdf).
 
 Once this model is pre-trained, we can give it images and text prompts to obtain similarity scores. Applying softmax to the scores produces relative values for the supplied candidates, not calibrated probabilities that a description is true. The scores and predictions depend on the prompts and alternatives chosen. CLIP can be used for several tasks:
 
@@ -20,9 +20,9 @@ Once this model is pre-trained, we can give it images and text prompts to obtain
 
 Suppose we need to classify images between, say, cats, dogs and humans. In this case, we can give the model an image and a series of text prompts: "*a picture of a cat*", "*a picture of a dog*", "*a picture of a human*". Select the prompt with the highest similarity score, while remembering that the correct description may not be among the choices.
 
-![An image is compared with text descriptions to select the closest match](images/clip-class.png)
+![The same CLIP diagram: each image is scored against every text prompt in a grid; classification picks the highest score in one image's row](images/clip-class.png)
 
-> *Picture from [this blog post](https://openai.com/blog/clip/)*
+> *Picture from [OpenAI's CLIP blog post](https://openai.com/index/clip/)*
 
 **Text-Based Image Search**
 
@@ -32,11 +32,11 @@ We can also do the opposite. If we have a collection of images, we can pass this
 
 Open the [Clip.ipynb](Clip.ipynb) notebook to see CLIP in action.
 
-## Image Generation with VQGAN+ CLIP
+## Image Generation with VQGAN+CLIP
 
 CLIP can also be used for **image generation** from a text prompt. In order to do this, we need a **generator model** that will be able to generate images based on some vector input. One of such models is called [VQGAN](https://compvis.github.io/taming-transformers/) (Vector-Quantized GAN).
 
-The VQGAN approach combines a convolutional image encoder and decoder with a learned discrete codebook of image parts. The original work also uses a patch-based discriminator during training and an autoregressive transformer to model sequences of codebook entries. See the [authors' explanation](https://compvis.github.io/taming-transformers/). A separate CLIP-guided optimization can use the decoder without sampling from that transformer.
+The VQGAN approach combines a convolutional image encoder and decoder with a learned **codebook**, a collection of reusable image parts. During training, a patch-based **discriminator** helps the decoder produce realistic detail. The discriminator is a network that judges whether each patch of an image looks real. An autoregressive transformer then learns to predict sequences of codebook entries, which is how the original work generates new images. A separate CLIP-guided optimization can use the decoder without sampling from that transformer.
 
 Learn more about VQGAN at the [Taming Transformers](https://compvis.github.io/taming-transformers/) web site.
 
@@ -48,7 +48,7 @@ To generate an image corresponding to a text prompt, we start with some random e
 
 A library that implemented VQGAN+CLIP was [Pixray](https://github.com/pixray/pixray). Its main branch has not changed since 2022, so treat it as a historical example rather than a tool to start with.
 
-![Picture produced by Pixray](images/a_closeup_watercolor_portrait_of_young_male_teacher_of_literature_with_a_book.png) |  ![Picture produced by pixray](images/a_closeup_oil_portrait_of_young_female_teacher_of_computer_science_with_a_computer.png) | ![Picture produced by Pixray](images/a_closeup_oil_portrait_of_old_male_teacher_of_math.png)
+![Picture produced by Pixray](images/a_closeup_watercolor_portrait_of_young_male_teacher_of_literature_with_a_book.png) |  ![Picture produced by Pixray](images/a_closeup_oil_portrait_of_young_female_teacher_of_computer_science_with_a_computer.png) | ![Picture produced by Pixray](images/a_closeup_oil_portrait_of_old_male_teacher_of_math.png)
 ----|----|----
 Picture generated from prompt *a closeup watercolor portrait of young male teacher of literature with a book* | Picture generated from prompt *a closeup oil portrait of young female teacher of computer science with a computer* | Picture generated from prompt *a closeup oil portrait of old male teacher of mathematics in front of blackboard*
 
