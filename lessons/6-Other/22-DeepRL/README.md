@@ -17,7 +17,7 @@ During RL, we typically perform many experiments. During each experiment, we nee
 
 [Gymnasium](https://gymnasium.farama.org/) is a maintained successor to OpenAI Gym. It provides a common interface to environments such as CartPole and Mountain Car; some environments require extra packages. See the [basic usage guide](https://gymnasium.farama.org/introduction/basic_usage/) for setup.
 
-> The CartPole notebooks below use Gymnasium. Their training examples require TensorFlow or PyTorch, respectively; optional visualization requires the classic-control rendering dependencies and a display. Their training performance has not been validated as part of this update.
+> The CartPole notebooks below use Gymnasium. One uses TensorFlow and the other uses PyTorch. The optional visualization needs the `classic-control` extra (`pip install "gymnasium[classic-control]"`) and a display. Training results vary from run to run, and an agent may need more training before it keeps the pole balanced.
 
 ## CartPole Balancing
 
@@ -33,6 +33,7 @@ To create and use this environment, we need a couple of lines of Python code:
 import gymnasium as gym
 env = gym.make("CartPole-v1")
 
+# The seeds make this random run repeatable.
 observation, info = env.reset(seed=42)
 env.action_space.seed(42)
 done = False
@@ -48,10 +49,17 @@ env.close()
 ```
 
 Each environment can be accessed exactly in the same way:
-* `env.reset` starts an episode and returns an observation and additional information.
-* `env.step` takes an action and returns an observation, reward, `terminated`, `truncated`, and additional information. Termination means the task ended; truncation generally means an external limit, such as a time limit, ended the episode. Both end the loop, but value-based learning often bootstraps on truncation and not on termination.
+* `env.reset()` starts an episode. It returns the first observation and an `info` dictionary with extra information.
+* `env.step(action)` takes an action and returns five values: the next observation, the reward, `terminated`, `truncated` and `info`.
+  * `terminated` is `True` when the task reaches an end state. In CartPole, this happens when the pole tilts too far or the cart moves too far from the centre.
+  * `truncated` is `True` when an outside limit, such as a maximum number of steps, stops the episode.
+  * Either one ends the episode, so we loop until `terminated or truncated`.
+
+Why two flags? After a time limit, the pole could have kept balancing, so a learning algorithm may use its own estimate of the reward still to come. Learning from your own estimate of the future reward, instead of waiting for the real rewards, is called **bootstrapping**. After a fall nothing more can be earned, so there is nothing to estimate. You will meet this idea again in the actor-critic notebooks.
 
 This example runs without a display and uses a random policy, so it does not train an agent. For a visual window, create a separate environment with `render_mode="human"`; rendering requires a compatible display and the classic-control dependencies.
+
+> Many older tutorials were written for earlier versions of the `gym` package, where `step()` returns four values. If you see `ValueError: too many values to unpack (expected 4)`, the code expects four values; Gymnasium returns five, as shown above.
 
 In the example above we perform a random action at each step, which is why the experiment life is very short:
 
@@ -93,15 +101,24 @@ Continue your learning in the following notebooks:
 
 Reinforcement Learning nowadays is a fast growing field of research. Some of the interesting examples of reinforcement learning are:
 
-* Teaching a computer to play **Atari Games**. An agent can use screen images as observations, with a CNN to extract features; the environment supplies the reward. Atari environments require additional packages; see the [Gymnasium Atari documentation](https://gymnasium.farama.org/environments/atari/).
+* Teaching a computer to play **Atari Games**. An agent can use screen images as observations, with a CNN to extract features; the environment supplies the reward. Atari environments need the separate `ale-py` package; see the [Arcade Learning Environment installation guide](https://ale.farama.org/getting-started/).
 * Teaching a computer to play board games, such as Chess and Go. In 2017, **AlphaZero** learned chess, shogi and Go from scratch by playing against itself, improving at each step.
 * In industry, RL is used to create control systems from simulation. Microsoft's Project Bonsai was built for that, but it is no longer available (its product page has been removed).
 
 ## Conclusion
 
-We have introduced two ways to train agents from rewards. Results depend on the environment, algorithm, and random choices; a successful run is not guaranteed.
+We have introduced two ways to train agents from rewards: policy gradients and actor-critic learning. Results depend on the environment, the algorithm and random choices, so a training run does not always succeed. That is normal in reinforcement learning, and trying again with more training or other settings is part of the work.
 
-For a meaningful evaluation, record library versions, hyperparameters, environment and random seeds. Evaluate the trained policy in separate episodes with seeds not used for training, compare it with a random-action baseline, and report the distribution of returns over multiple episodes and training runs rather than a single best score. Seeding improves reproducibility but does not guarantee identical results across hardware or software.
+To judge an agent fairly:
+
+* Write down the library versions, hyperparameters, environment and random seeds you used.
+* Test the trained policy in separate episodes, with seeds you did not use for training.
+* Compare it with an agent that picks random actions.
+* Report the average and the spread of the returns over many episodes and several training runs, not only your best score.
+
+Seeds make a run easier to repeat, but results can still differ on other hardware or software.
+
+This is just the beginning of your journey into RL. The Challenge and the Assignment below let you practise, and a separate course is the best way to dig deeper.
 
 ## 🚀 Challenge
 
