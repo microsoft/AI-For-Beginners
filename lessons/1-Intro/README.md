@@ -126,7 +126,7 @@ The huge recent growth in neural network research started around 2010, when larg
 
 > Image by [Dmitry Soshnikov](http://soshnikov.com)
 
-In 2012, [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) showed the effectiveness of deep [convolutional neural networks](../4-ComputerVision/07-ConvNets/README.md) on ImageNet classification. CNNs had been used for image classification before 2012. In 2015, the ResNet architecture achieved a further improvement on the ImageNet classification benchmark ([paper](https://doi.org/10.1109/ICCV.2015.123)).
+In 2012, [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) showed the effectiveness of deep [convolutional neural networks](../4-ComputerVision/07-ConvNets/README.md) on ImageNet classification. CNNs had been used for image classification before 2012. In 2015, the ResNet architecture achieved a further improvement on the ImageNet classification benchmark ([ResNet paper](https://doi.org/10.1109/CVPR.2016.90)).
 
 Since then, Neural Networks demonstrated very successful behaviour in many tasks:
 
