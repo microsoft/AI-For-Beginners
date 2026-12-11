@@ -16,7 +16,13 @@ Mountain Car consists of a car trapped inside a valley. The goal is to reach the
 
 Start the lab by opening [MountainCar.ipynb](MountainCar.ipynb)
 
+## What to do
+
+Adapt the CartPole code from the lesson to Mountain Car. Gymnasium gives every environment the same interface, but your algorithm must still fit each environment's observations, actions, rewards and ending conditions. Mountain Car has two observations (position and velocity) and three actions, and its rewards differ from CartPole's.
+
+When you finish, test your trained policy on many separate episodes and compare it with the random baseline from the notebook. Note your seeds and settings so that others can repeat your run.
+
 ## Takeaway
 
-Gymnasium provides a common interface, but algorithms still need to handle each environment's observation and action spaces, rewards, and ending conditions. Adapt the CartPole examples to Mountain Car's two observations, three actions, and different reward structure. Compare the trained policy with the random baseline over multiple evaluation episodes, and record seeds and settings.
+Gymnasium gives every environment the same interface, so trying an RL algorithm on a new environment is often straightforward. You still have to check that the algorithm fits the environment's observations, actions and rewards.
 
