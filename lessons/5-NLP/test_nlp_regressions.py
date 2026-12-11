@@ -1,4 +1,8 @@
-"""Lightweight regression tests; PyTorch, TensorFlow, and datasets are not required."""
+"""Lightweight regression tests for the NLP lessons.
+
+They need only Python and NumPy (no PyTorch, TensorFlow or datasets). To run them, change to
+the lessons/5-NLP folder and use: python -m unittest test_nlp_regressions -v
+"""
 
 import ast
 import contextlib
@@ -154,6 +158,8 @@ class HelperTests(unittest.TestCase):
                 self.assertEqual(vocab.get_stoi()["<unk>"], 1)
 
 
+# The tests below select notebook code cells by index (NER-TF.ipynb and EmbeddingsPyTorch.ipynb).
+# If you insert or delete cells in those notebooks, update the indexes used here.
 def notebook_cell(path, index):
     notebook = json.loads(path.read_text(encoding="utf-8"))
     return "".join(notebook["cells"][index]["source"])
