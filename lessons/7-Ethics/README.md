@@ -35,6 +35,6 @@ For more information about AI Ethics, please visit [this lesson](https://github.
 
 ## Review & Self Study
 
-Take this [Learn Path](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste) to learn more about responsible AI.
+Take this [Learn module](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) to learn more about responsible AI.
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
