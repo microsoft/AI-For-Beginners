@@ -1,6 +1,6 @@
 # Multi-Modal Networks
 
-After the success of transformer models for solving NLP tasks, similar architectures have been applied to computer vision. Multimodal models combine different kinds of data, such as images and text. This lesson introduces CLIP and DALL·E as historical examples of distinct approaches: matching images to text and generating images from text.
+After the success of transformer models for solving NLP tasks, similar architectures have been applied to computer vision. Multimodal models combine different kinds of data, such as images and text. This lesson introduces CLIP, which matches images to text, and then the generators that create images from text: DALL·E (a retired model, kept as history) and the hosted text-to-image models that replaced it.
 
 ## Contrastive Language–Image Pre-training (CLIP)
 
@@ -54,21 +54,51 @@ Picture generated from prompt *a closeup watercolor portrait of young male teach
 
 > Pictures from **Artificial Teachers** collection by [Dmitry Soshnikov](http://soshnikov.com)
 
-## DALL-E
-### [DALL-E 1](https://openai.com/index/dall-e/)
-DALL-E is a version of GPT-3 trained to generate images from prompts. It has been trained with 12-billion parameters.
+## DALL·E (retired) and what replaced it
 
-Unlike CLIP, DALL-E receives both text and image as a single stream of tokens for both images and text. Therefore, from multiple prompts, you can generate images based on the text.
+DALL·E was OpenAI's first widely known text-to-image family. It is **retired**, so you cannot run it today. It is still worth knowing as history, because the two versions used two different ideas.
 
-### [DALL-E 2](https://openai.com/index/dall-e-2/)
-DALL·E 2 is a later text-to-image system. Its approach uses diffusion models conditioned on CLIP image embeddings, rather than DALL·E 1's single autoregressive token stream. See the [authors' research description](https://openai.com/index/hierarchical-text-conditional-image-generation-with-clip-latents/).
+* **DALL·E 1** ([announcement](https://openai.com/index/dall-e/)) was a version of GPT-3 with 12 billion parameters. It read the text and the image as one stream of tokens, so it could continue a text prompt with the tokens of an image.
+* **DALL·E 2** ([announcement](https://openai.com/index/dall-e-2/)) used a **diffusion model** guided by CLIP image embeddings instead of one token stream. A diffusion model starts from random noise and removes it step by step. See the [authors' research description](https://openai.com/index/hierarchical-text-conditional-image-generation-with-clip-latents/).
 
-These are historical examples, not recommendations of a current model. Generated images and image–text matching can reflect training-data biases or misrepresent people and details. Evaluate outputs for the intended use and avoid treating generated content as evidence.
+OpenAI's [deprecations page](https://developers.openai.com/api/docs/deprecations) (read on 2026-12-11) lists `dall-e-2` and `dall-e-3` with a shutdown date of 12 May 2026 and points to its image generation guide as the replacement. Microsoft Learn's [list of models sold directly by Azure](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) (read on 2026-12-11) no longer lists any DALL·E model. We could not confirm when DALL·E 1 stopped being available.
 
-Examples of image genrations with DALL-E:
-![Picture produced by Pixray](images/DALL·E%202023-06-20%2015.56.56%20-%20a%20closeup%20watercolor%20portrait%20of%20young%20male%20teacher%20of%20literature%20with%20a%20book.png) |  ![Picture produced by pixray](images/DALL·E%202023-06-20%2015.57.43%20-%20a%20closeup%20oil%20portrait%20of%20young%20female%20teacher%20of%20computer%20science%20with%20a%20computer.png) | ![Picture produced by Pixray](images/DALL·E%202023-06-20%2015.58.42%20-%20%20a%20closeup%20oil%20portrait%20of%20old%20male%20teacher%20of%20mathematics%20in%20front%20of%20blackboard.png)
+### Today's text-to-image models
+
+In Microsoft Foundry, text-to-image models now come mainly from two families: OpenAI's **gpt-image** models and Microsoft's **MAI-Image** models. The Learn page above lists the gpt-image models, and the optional [MAI image models lab](../../4-ComputerVision/X1-MAIVision/README.md) uses the MAI-Image API.
+
+How do they differ from the 2021 and 2022 approaches? Diffusion, the idea behind DALL·E 2, is now a common base for image generators, and Microsoft describes MAI-Image 2.7 as diffusion-based in its [model card](https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf) (the PDF we read is dated November 2026). We could not find a comparable architecture description for the gpt-image models, so we do not claim one. Two practical differences are easier to check: current models can also **edit** an image you supply, and you call them as a hosted service with your own deployment, not by running a model yourself.
+
+Model names and dates change quickly, so this table is a snapshot, not a recommendation. Check the [Foundry model retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) before you use any model.
+
+**Image models as of December 2026** (Microsoft Learn, read on 2026-12-11)
+
+| Model | Stage | Retirement date |
+|---|---|---|
+| gpt-image-1 | Preview | 2026-10-28 (already retired) |
+| gpt-image-1-mini | GA | 2027-04-07 |
+| gpt-image-1.5 | GA | 2027-06-16 |
+| gpt-image-2 | GA | 2027-10-21 |
+| gpt-image-2.5-flare | GA | 2027-09-09 |
+| gpt-image-2.5-sunburst | GA | 2027-09-09 |
+| MAI-Image-2.6 and 2.6-Flash | GA on the retirement schedule, Preview on the models page | 2027-05-01 |
+| MAI-Image-2.7 and 2.7-Flash | Preview | not listed |
+
+The dates for OpenAI's own API can differ from the Azure dates. For example, OpenAI's deprecations page lists `gpt-image-2` with a shutdown date of 10 February 2027, earlier than the Azure date above. Always check the platform you will use. We also could not confirm whether every model is open to new users or needs a registration; Microsoft's [limited access page](https://learn.microsoft.com/azure/foundry/responsible-ai/openai/limited-access) says registration is needed only for models marked as limited access.
+
+### Text-to-video
+
+Models can also generate short videos from text. OpenAI's Sora is the best known. OpenAI's [help article](https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation) (read on 2026-12-11) says the Sora web and app experiences were discontinued on 26 April 2026 and the Sora API on 24 September 2026. The same deprecations page lists `sora-2` with no one-to-one replacement. Yet Microsoft Learn's models page still described `sora-2` as "in preview" on the same day, and we could not verify its Azure shutdown date. Because the sources disagree, this lesson does not use or recommend a video model.
+
+## Pictures from 2023
+
+These three pictures were made in June 2023 with DALL·E 2, which is now retired. They show what image generators could do then; use a current model if you want to repeat the experiment.
+
+![A closeup watercolor portrait of a young male literature teacher holding a book](images/DALL·E%202023-06-20%2015.56.56%20-%20a%20closeup%20watercolor%20portrait%20of%20young%20male%20teacher%20of%20literature%20with%20a%20book.png) |  ![A closeup oil portrait of a young female computer science teacher with a computer](images/DALL·E%202023-06-20%2015.57.43%20-%20a%20closeup%20oil%20portrait%20of%20young%20female%20teacher%20of%20computer%20science%20with%20a%20computer.png) | ![An oil portrait of an older male mathematics teacher standing in front of a blackboard](images/DALL·E%202023-06-20%2015.58.42%20-%20%20a%20closeup%20oil%20portrait%20of%20old%20male%20teacher%20of%20mathematics%20in%20front%20of%20blackboard.png)
 ----|----|----
-Picture generated from prompt *a closeup watercolor portrait of young male teacher of literature with a book* | Picture generated from prompt *a closeup oil portrait of young female teacher of computer science with a computer* | Picture generated from prompt *a closeup oil portrait of old male teacher of mathematics in front of blackboard*
+June 2023, DALL·E 2 (retired). Prompt: *a closeup watercolor portrait of young male teacher of literature with a book* | June 2023, DALL·E 2 (retired). Prompt: *a closeup oil portrait of young female teacher of computer science with a computer* | June 2023, DALL·E 2 (retired). Prompt: *a closeup oil portrait of old male teacher of mathematics in front of blackboard*
+
+Generated images can reflect biases in training data or misrepresent people and details. Evaluate outputs for the intended use, tell people when an image is AI-generated, and do not treat generated content as evidence.
 
 ## Trying a hosted text-to-image model
 
