@@ -145,13 +145,14 @@ class HelperTests(unittest.TestCase):
                 load = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "load_dataset")
                 def build_vocab(counter, min_freq, specials):
                     return Vocabulary({word: i for i, word in enumerate(specials + list(counter))})
-                torchtext = SimpleNamespace(
-                    datasets=SimpleNamespace(AG_NEWS=lambda root: ([(1, "known word")], [(1, "unknown")])),
-                    data=SimpleNamespace(utils=SimpleNamespace(ngrams_iterator=lambda tokens, ngrams: tokens)),
-                    vocab=SimpleNamespace(vocab=build_vocab),
-                )
                 import collections
-                ns = {"torchtext": torchtext, "collections": collections, "tokenizer": str.split}
+                ns = {
+                    "collections": collections,
+                    "tokenizer": str.split,
+                    "load_ag_news": lambda root: ([(1, "known word")], [(1, "unknown")]),
+                    "ngrams_iterator": lambda tokens, ngrams: tokens,
+                    "make_vocab": build_vocab,
+                }
                 exec(compile(ast.Module(body=[load], type_ignores=[]), str(path), "exec"), ns)
                 vocab = ns["load_dataset"]()[3]
                 self.assertEqual(vocab.get_stoi()["<pad>"], 0)
