@@ -27,7 +27,7 @@ Attention mechanisms are responsible for much of the current or near current sta
 
 > Figure from [Google's Blog](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-The adoption of attention mechanisms combined with this constraint led to the creation of the now State of the Art Transformer Models that we know and use today such as BERT to Open-GPT3.
+The adoption of attention mechanisms combined with this constraint led to the creation of the Transformer models that we know and use today, from BERT (2018) to the GPT family of large language models.
 
 ## Transformer models
 
@@ -95,7 +95,7 @@ Continue your learning in the following notebooks:
 
 ## Conclusion
 
-In this lesson you learned about Transformers and Attention Mechanisms, all essential tools in the NLP toolbox. There are many variations of Transformer architectures including BERT, DistilBERT. BigBird, OpenGPT3 and more that can be fine tuned. The [HuggingFace package](https://github.com/huggingface/) provides repository for training many of these architectures with both PyTorch and TensorFlow.
+In this lesson you learned about Transformers and Attention Mechanisms, all essential tools in the NLP toolbox. There are many variations of Transformer architectures including BERT, DistilBERT, BigBird, GPT and more that can be fine tuned. The [HuggingFace package](https://github.com/huggingface/) provides repository for training many of these architectures with both PyTorch and TensorFlow.
 
 ## 🚀 Challenge
 
