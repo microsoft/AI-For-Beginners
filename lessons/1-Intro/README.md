@@ -6,7 +6,7 @@
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/1)
 
-**Artificial Intelligence** is an exciting scientific discipline that studies how we can make computers exhibit intelligent behavior, e.g. do those things that human beings are good at doing.
+**Artificial Intelligence** (AI for short) is an exciting scientific discipline that studies how we can make computers exhibit intelligent behavior, e.g. do those things that human beings are good at doing.
 
 Originally, computers were invented by [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) to operate on numbers following a well-defined procedure - an algorithm. Modern computers, even though significantly more advanced than the original model proposed in the 19th century, still follow the same idea of controlled computations. Thus it is possible to program a computer to do something if we know the exact sequence of steps that we need to do in order to achieve the goal.
 
@@ -18,7 +18,7 @@ Originally, computers were invented by [Charles Babbage](https://en.wikipedia.or
 
 ---
 
-There are some tasks, however, for which it is difficult to write complete rules. Consider estimating a person's age from a photograph. A machine learning model can learn patterns from labeled examples instead of relying entirely on hand-written rules, though its estimates can still be inaccurate.
+There are some tasks, however, for which it is difficult to write complete rules. Consider estimating a person's age from a photograph. Instead of hand-written rules, a computer can learn from many photos that come with the right age. This approach is called **machine learning**, and you will meet it later in this lesson. Its estimates can still be inaccurate.
 
 ✅ Think of some tasks that you could offload to a computer that would benefit from AI. Consider the fields of finance, medicine, and the arts - how are these fields benefiting today from AI?
 
