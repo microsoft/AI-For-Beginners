@@ -1,33 +1,28 @@
-# Contribute by translating lessons
+# Translations
 
-We welcome translations for the lessons in this curriculum!
+All translations of AI for Beginners are completed automatically by [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) from the English source. People do not translate lessons by hand in this repository.
 
-## Guidelines
+## Please do not make manual changes
 
-There are folders in each lesson folder and lesson introduction folder which contain the translated markdown files.
+Do not create, edit, rename, move or delete files in these places:
 
-> Note, please do not translate any code in the code sample files; the only things to translate are README, assignments, and the quizzes. Thanks!
+- `translations/` and `translated_images/` at the repository root.
+- Any other folder named `translations`, including `etc/quiz-app/src/assets/translations/`. That folder also holds the generated quiz data for English.
+- Any file whose name carries a language code, such as `README.ja.md`.
 
-Translated files should follow this naming convention:
+The translator regenerates these files from the English source, so a manual edit is overwritten and the languages drift apart. A pull request that changes them is closed with a pointer to this page.
 
-**README._[language]_.md**
+## What to do instead
 
-where _[language]_ is a two letter language abbreviation following the ISO 639-1 standard (e.g. `README.es.md` for Spanish and `README.nl.md` for Dutch).
+| You found | What to do |
+|---|---|
+| A mistake in an English lesson, notebook, assignment or quiz question | Fix the English source in a pull request here. The translations follow automatically. See [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Wrong or unnatural wording, broken formatting or untranslated text in one language | Open an issue in [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) and use the **Translation feedback** form. |
+| A request for a new language | Open an issue in Azure/co-op-translator and use the **Language support request** form. The [supported languages](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) are listed there. |
+| A quiz in the quiz app looks wrong or out of date | Edit the English source `etc/quiz-src/questions-en.txt` and say so in the pull request, so a maintainer can regenerate the quiz data. |
 
-**assignment._[language]_.md**
+## Download the course without the translations
 
-Similar to Readme's, please translate the assignments as well.
+The translations hold most of the files in this repository. To clone without them, use the sparse checkout in the "Multi-Language Support" section of the [README](../README.md).
 
-**Quizzes**
-
-1. Add your translation to the quiz-app by adding a file here: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, with proper naming convention (en.json, fr.json). **Please don't localize the words 'true' or 'false' however. thanks!**
-
-2. Add your language code to the dropdown in the quiz-app's App.vue file.
-
-3. Edit the quiz-app's [translations index.js file](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) to add your language.
-
-4. Finally, edit ALL the quiz links in your translated README.md files to point directly to your translated quiz: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 becomes https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**THANK YOU**
-
-We truly appreciate your efforts!
+Thank you for helping all learners, in every language.

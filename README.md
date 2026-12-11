@@ -51,6 +51,8 @@ Explore the world of **Artificial Intelligence** (AI) with our 12-week, 24-lesso
 
 **If you wish to have additional translations languages supported are listed [here](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
 
+Translations are completed automatically by Microsoft Co-op Translator, so please do not edit them by hand. If you find a problem in a language, [open an issue in Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). If the mistake is in the English text, fix it here and the translations will follow.
+
 ## Join the Community
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
