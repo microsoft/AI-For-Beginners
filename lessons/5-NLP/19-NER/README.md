@@ -6,7 +6,7 @@ Up to now, we have mostly been concentrating on one NLP task - classification. H
 
 ## Example of Using NER
 
-Suppose you want to develop a natural language chat bot, similar to Amazon Alexa or Google Assistant. The way intelligent chat bots work is to *understand* what the user wants by doing text classification on the input sentence. The result of this classification is so-called **intent**, which determines what a chat bot should do.
+Suppose you want to develop a natural language chat bot, similar to a voice assistant such as Amazon Alexa. The way intelligent chat bots work is to *understand* what the user wants by doing text classification on the input sentence. The result of this classification is so-called **intent**, which determines what a chat bot should do.
 
 <img alt="Bot NER" src="images/bot-ner.png" width="50%"/>
 
