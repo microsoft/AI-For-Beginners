@@ -47,7 +47,7 @@ The idea of positional encoding is the following.
 * Trainable embedding, similar to token embedding. This is the approach we consider here. We apply embedding layers on top of both tokens and their positions, resulting in embedding vectors of the same dimensions, which we then add together.
 * Fixed position encoding function, as proposed in the original paper.
 
-<img src="images/pos-embedding.png" width="50%"/>
+<img src="images/pos-embedding.png" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
 > Image by the author
 
@@ -57,7 +57,7 @@ The result that we get with positional embedding embeds both the original token 
 
 Next, we need to capture some patterns within our sequence. To do this, transformers use a **self-attention** mechanism, which is essentially attention applied to the same sequence as the input and output. Applying self-attention allows us to take into account **context** within the sentence, and see which words are inter-related. For example, it allows us to see which words are referred to by coreferences, such as *it*, and also take the context into account:
 
-![](images/CoreferenceResolution.png)
+![A sentence illustrates how a pronoun refers to an earlier noun.](images/CoreferenceResolution.png)
 
 > Image from the [Google Blog](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 

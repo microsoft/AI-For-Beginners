@@ -5,7 +5,7 @@
 In this section, we will focus on using Neural Networks to handle tasks related to **Natural Language Processing (NLP)**. There are many NLP problems that we want computers to be able to solve:
 
 * **Text classification** is a typical classification problem pertaining to text sequences. Examples include classifying e-mail messages as spam vs. no-spam, or categorizing articles as sport, business, politics, etc. Also, when developing chat bots, we often need to understand what a user wanted to say -- in this case we are dealing with **intent classification**. Often, in intent classification we need to deal with many categories.
-* **Sentiment analysis** is a typical regression problem, where we need to attribute a number (a sentiment) corresponding to how positive/negative the meaning of a sentence is. A more advanced version of sentiment analysis is **aspect-based sentiment analysis** (ABSA), where we attribute sentiment not to the whole sentence, but to different parts of it (aspects), eg. *In this restaurant, I liked the cuisine, but the atmosphere was awful*.
+* **Sentiment analysis** identifies the sentiment of a text. It can be a classification task (for example, positive or negative) or a regression task (predicting a continuous score). In **aspect-based sentiment analysis** (ABSA), we attribute sentiment to different aspects, for example: *In this restaurant, I liked the cuisine, but the atmosphere was awful*.
 * **Named Entity Recognition** (NER) refers to the problem of extracting certain entities from text. For example, we might need to understand that in the phrase *I need to fly to Paris tomorrow* the word *tomorrow* refers to DATE, and *Paris* is a LOCATION.  
 * **Keyword extraction** is similar to NER, but we need to extract words important to the meaning of the sentence automatically, without pre-training for specific entity types.
 * **Text clustering** can be useful when we want to group together similar sentences, for example, similar requests in technical support conversations.
@@ -24,16 +24,15 @@ We have already learned about using neural networks for dealing with tabular dat
 
 ## Install Libraries
 
-If you are using local Python installation to run this course, you may need to install all required libraries for NLP using the following commands:
+The lesson-specific requirement files are historical and have not yet been validated as compatible environments. Do not rely on installing them unchanged. In particular:
 
-**For PyTorch**
-```bash
-pip install -r requirements-pytorch.txt
-```
-**For TensorFlow**
-```bash
-pip install -r requirements-tf.txt
-```
+* Several PyTorch notebooks use `torchtext`, whose [development has stopped](https://docs.pytorch.org/text/stable/). Its final release, 0.18, was [released for PyTorch 2.3](https://github.com/pytorch/text/releases/tag/v0.18.0); it should not be assumed compatible with newer PyTorch releases. These notebooks need a data-loading and vocabulary migration.
+* The TensorFlow transformer notebook uses Hugging Face's TensorFlow models. [Transformers v5 removes the TensorFlow backend](https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md#removal-of-tensorflow-and-jax), so the version currently listed in the TensorFlow requirements cannot run that notebook as written.
+* The TensorFlow embeddings notebook uses Gensim 3-era APIs, including `w2v.vocab` and `get_keras_embedding`. Migrating to Gensim 4 requires updating both the vocabulary and embedding layer code; see the [Gensim migration guide](https://github.com/piskvorky/gensim/wiki/Migrating-from-Gensim-3.x-to-4) and its [Keras integration guidance](https://github.com/piskvorky/gensim/wiki/Using-Gensim-Embeddings-with-Keras-and-Tensorflow).
+
+Use an isolated environment and check the dependencies for the notebook you choose. A tested replacement environment and end-to-end migration are still needed; installing an older version alone does not establish that the lesson works. Some notebooks download datasets or pretrained models, which may require substantial disk space and network access.
+
+The PyTorch helpers reserve index 0 for padding and index 1 for unknown words in their dataset vocabulary. When using an external vocabulary without `<unk>`, provide an `unk` index to `encode` and ensure the model has a corresponding embedding row. Reported epoch loss is the sample-weighted average of scalar batch losses; sum-reduced losses are divided by the example count.
 
 > You can try NLP with TensorFlow on [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste)
 
