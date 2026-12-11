@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 
 # AG News (Zhang et al., 2015) built from the AG corpus. The corpus is provided for
-# non-commercial research and education; see readme.txt in the same folder of the source.
+# research and other non-commercial use; see readme.txt in the same folder of the source.
 # This is the same file that torchtext and TensorFlow Datasets downloaded. The URL is pinned
 # to one commit, and each file is checked against a SHA-256 hash after download.
 AG_NEWS_URL = (
