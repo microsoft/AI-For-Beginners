@@ -16,7 +16,7 @@ As you can see, VGG follows a traditional pyramid architecture, which is a seque
 
 ResNet is a family of models proposed by Microsoft Research in 2015. The main idea of ResNet is to use **residual blocks**:
 
-<img src="images/resnet-block.png" width="300"/>
+<img src="images/resnet-block.png" width="300" alt="Residual block: the input x goes through two weight layers with a ReLU between them to give F(x), while an identity shortcut carries x around them; the two are added to give F(x) + x, followed by a ReLU."/>
 
 > Image from [this paper](https://arxiv.org/pdf/1512.03385.pdf)
 
@@ -28,7 +28,7 @@ You can also think of this network as being able to adjust its complexity to the
 
 Google Inception architecture takes this idea one step further, and builds each network layer as a combination of several different paths:
 
-<img src="images/inception.png" width="400"/>
+<img src="images/inception.png" width="400" alt="Inception module: the previous layer feeds four parallel paths (a 1x1 convolution; a 1x1 then a 3x3 convolution; a 1x1 then a 5x5 convolution; 3x3 max pooling then a 1x1 convolution) whose outputs are joined by filter concatenation."/>
 
 > Image from [Researchgate](https://www.researchgate.net/figure/Inception-module-with-dimension-reductions-left-and-schema-for-Inception-ResNet-v1_fig2_355547454)
 
