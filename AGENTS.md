@@ -127,9 +127,9 @@ jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 
 ### JavaScript/Vue.js (Quiz App)
 
-- ESLint configuration in `etc/quiz-app/package.json`
-- Run `npm run lint` to check and auto-fix issues
-- Vue 2.x conventions
+- ESLint configuration in `etc/quiz-app/eslint.config.js`
+- Run `npm run lint` to check issues or `npm run lint -- --fix` to apply fixes
+- Vue 3 Options API conventions with Vite and Node.js 24 LTS
 - Component-based architecture
 
 ### File Organization
