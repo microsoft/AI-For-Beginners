@@ -75,12 +75,25 @@ What we will not cover in this curriculum:
 
 * Business cases of using **AI in Business**. Consider taking [Introduction to AI for business users](https://docs.microsoft.com/learn/paths/introduction-ai-for-business-users/?WT.mc_id=academic-77998-bethanycheum) learning path on Microsoft Learn, or [AI Business School](https://www.microsoft.com/en-us/ai/ai-business-school/?WT.mc_id=academic-77998-bethanycheum), developed in cooperation with [INSEAD](https://www.insead.edu/).
 * **Classic Machine Learning**, which is well described in our [Machine Learning for Beginners Curriculum](http://github.com/Microsoft/ML-for-Beginners).
-* Practical AI applications built using **[Cognitive Services](https://azure.microsoft.com/services/cognitive-services/?WT.mc_id=academic-77998-bethanycheum)**. For this, we recommend that you start with modules Microsoft Learn for [vision](https://docs.microsoft.com/learn/paths/create-computer-vision-solutions-azure-cognitive-services/?WT.mc_id=academic-77998-bethanycheum), [natural language processing](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77998-bethanycheum), **[Generative AI with Azure OpenAI Service](https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-openai/?WT.mc_id=academic-77998-bethanycheum)** and others.
+* Practical AI applications built using **[Foundry Tools](https://azure.microsoft.com/en-us/products/ai-foundry/tools?WT.mc_id=academic-77998-bethanycheum)** (formerly Azure Cognitive Services). For this, we recommend that you start with modules on Microsoft Learn for [vision](https://learn.microsoft.com/en-us/training/paths/insight-visual-data/?WT.mc_id=academic-77998-bethanycheum), [natural language processing](https://learn.microsoft.com/en-us/training/paths/develop-language-solutions-azure-ai/?WT.mc_id=academic-77998-bethanycheum), **[generative AI apps in Microsoft Foundry](https://learn.microsoft.com/en-us/training/paths/develop-generative-ai-apps/?WT.mc_id=academic-77998-bethanycheum)** and others.
 * Specific ML **Cloud Frameworks**, such as [Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-bethanycheum), [Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/get-started-fabric/?WT.mc_id=academic-77998-bethanycheum), or [Azure Databricks](https://docs.microsoft.com/learn/paths/data-engineer-azure-databricks?WT.mc_id=academic-77998-bethanycheum). Consider using [Build and operate machine learning solutions with Azure Machine Learning](https://docs.microsoft.com/learn/paths/build-ai-solutions-with-azure-ml-service/?WT.mc_id=academic-77998-bethanycheum) and [Build and Operate Machine Learning Solutions with Azure Databricks](https://docs.microsoft.com/learn/paths/build-operate-machine-learning-solutions-azure-databricks/?WT.mc_id=academic-77998-bethanycheum) learning paths.
 * **Conversational AI** and **Chat Bots**. There is a separate [Create conversational AI solutions](https://docs.microsoft.com/learn/paths/create-conversational-ai-solutions/?WT.mc_id=academic-77998-bethanycheum) learning path, and you can also refer to [this blog post](https://soshnikov.com/azure/hello-bot-conversational-ai-on-microsoft-platform/) for more detail.
 * **Deep Mathematics** behind deep learning. For this, we would recommend [Deep Learning](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618) by Ian Goodfellow, Yoshua Bengio and Aaron Courville, which is also available online at [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/).
 
-For a gentle introduction to _AI in the Cloud_ topics you may consider taking the [Get started with artificial intelligence on Azure](https://docs.microsoft.com/learn/paths/get-started-with-artificial-intelligence-on-azure/?WT.mc_id=academic-77998-bethanycheum) Learning Path.
+For a gentle introduction to _AI in the Cloud_ topics you may consider taking the [Get started with AI applications and agents on Azure](https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/?WT.mc_id=academic-77998-bethanycheum) Learning Path.
+
+### Choose your route: local or hosted AI models
+
+The lessons are designed to run on your own computer with the free tools in [How to run the code](./lessons/0-course-setup/how-to-run.md). **That route needs no Azure account, subscription or model API key.** If you also want to try a language model next to the lessons, there are two optional routes:
+
+| What differs | Local route (start here) | Hosted route (optional) |
+| -- | -- | -- |
+| Where the model runs | On your own computer | In your own Microsoft Foundry project, as a *deployment* (a named model endpoint that you create and call by name) |
+| What you need | No Azure account, subscription or API key | An Azure subscription and a Microsoft Entra ID sign-in (Azure's identity service); usage may cost money |
+| Who looks after the model | You do | The service does, and it retires models on a [published retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) |
+| Where to start | [Foundry Local extra](./lessons/X-Extras/X2-FoundryLocal/README.md) | [Microsoft Foundry extra](./lessons/X-Extras/X3-Foundry/README.md) |
+
+The difference in one sentence: a local model runs on hardware you control, while a hosted model runs on a cloud service that manages the hardware and the model lifecycle and can bill your subscription. The lessons do not depend on either extra. Older models that the lessons mention are historical examples of how the field developed, not recommendations of a model to use today.
 
 # Content
 
@@ -159,7 +172,7 @@ Don't forget to star (🌟) this repo to find it easier later.
 
 Join our [official AI Discord server](https://aka.ms/genai-discord?WT.mc_id=academic-105485-bethanycheum) to meet and network with other learners taking this course and get support.
 
-If you have product feedback or questions whilst building visit our [Azure AI Foundry Developer Forum](https://aka.ms/foundry/forum)
+If you have product feedback or questions whilst building visit our [Microsoft Foundry Developer Forum](https://aka.ms/foundry/forum)
 
 ## Quizzes 
 
