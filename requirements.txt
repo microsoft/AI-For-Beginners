@@ -17,5 +17,5 @@ tensorflow==2.17.0
 tensorboard==2.17.1
 tokenizers==0.20.0
 torchinfo==1.8.0
-tqdm==4.66.5
+tqdm==4.70.1
 
