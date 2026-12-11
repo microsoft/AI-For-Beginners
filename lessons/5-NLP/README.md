@@ -63,3 +63,5 @@ In this section we will learn about:
 * [Recurrent Neural Networks](16-RNN/README.md)
 * [Generative Networks](17-GenerativeNetworks/README.md)
 * [Transformers](18-Transformers/README.md)
+* [Named Entity Recognition](19-NER/README.md)
+* [Pre-Trained Large Language Models](20-LangModels/README.md)

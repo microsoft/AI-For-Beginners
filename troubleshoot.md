@@ -71,7 +71,7 @@ This guide helps you resolve common issues encountered while using or contributi
    pip install -r requirements.txt
    ```
 3. **Check Python version.**  
-   Use Python 3.7 or newer.  
+   Use Python 3.11 or 3.12. The pinned versions of Keras, TensorFlow and Gensim do not install on older or newer Python releases.
    ```bash
    python --version
    ```
