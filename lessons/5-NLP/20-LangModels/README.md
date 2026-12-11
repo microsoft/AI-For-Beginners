@@ -25,20 +25,28 @@ $$
 
 GPT is not a single model, but rather a collection of models developed and trained by [OpenAI](https://openai.com). 
 
-Under the GPT models, we have:
+Here are three historical examples. They show how the family grew, and they are not recommendations of a model to use today:
 
-| [GPT-2](https://huggingface.co/docs/transformers/model_doc/gpt2#openai-gpt2) | [GPT 3](https://openai.com/research/language-models-are-few-shot-learners) | [GPT-4](https://openai.com/gpt-4) |
+| [GPT-2](https://openai.com/index/better-language-models/) (announced 2019) | [GPT-3](https://arxiv.org/abs/2005.14165) (described 2020) | [GPT-4](https://arxiv.org/abs/2303.08774) (reported 2023) |
 | -- | -- | -- |
-|Language model with upto 1.5 billion parameters. | Language model with up to 175 billion parameters | 100T parameters and accepts both image and text inputs and outputs text. |
+| A large transformer-based language model with 1.5 billion parameters, trained on a dataset of 8 million web pages. | An autoregressive language model (it predicts each next word from the words before it) with 175 billion parameters. | A multimodal model that accepts image and text inputs and produces text outputs. Its technical report does not disclose the model size. |
 
+The figures come from the linked announcement, paper and report. Because the GPT-4 report gives no size, treat any parameter count you see quoted for GPT-4 as unverified.
 
-The GPT-3 and GPT-4 models are available [as a cognitive service from Microsoft Azure](https://azure.microsoft.com/en-us/services/cognitive-services/openai-service/#overview?WT.mc_id=academic-77998-cacaste), and as [OpenAI API](https://openai.com/api/).
+## Run a model locally or call a hosted deployment
+
+There are two ways to work with a language model:
+
+* **Local model**: The model runs on your own computer. The [example notebook](GPT-PyTorch.ipynb) in this lesson takes this route: it downloads `openai-gpt`, which its [Hugging Face model card](https://huggingface.co/openai-community/openai-gpt) describes as the first transformer-based language model created and released by OpenAI (also called "GPT-1"), and runs it with the Hugging Face `transformers` library. You need no Azure account, subscription or API key.
+* **Hosted model**: A cloud service runs the model for you. In Microsoft Foundry you create a *deployment* (a named model endpoint) in your own Azure subscription and call it by name. This route is optional, needs an Azure subscription and may cost money. The service retires models on a [published retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule), so a model you read about in a paper or an older tutorial may no longer be offered. Check which model and version your deployment uses and when it retires.
+
+Optional extras: run a small model on your computer with [Foundry Local](../../X-Extras/X2-FoundryLocal/README.md), or try a hosted deployment with [Microsoft Foundry](../../X-Extras/X3-Foundry/README.md).
 
 ## Prompt Engineering
 
 Because GPT has been trained on a vast volumes of data to understand language and code, they provide outputs in response to inputs (prompts). Prompts are GPT inputs or queries whereby one provides instructions to models on tasks they next completed. To elicit a desired outcome, you need the most effective prompt which involves selecting the right words, formats, phrases or even symbols. This approach is [Prompt Engineering](https://learn.microsoft.com/en-us/shows/ai-show/the-basics-of-prompt-engineering-with-azure-openai-service?WT.mc_id=academic-77998-bethanycheum)
 
-[This documentation](https://learn.microsoft.com/en-us/semantic-kernel/prompt-engineering/?WT.mc_id=academic-77998-bethanycheum) provides you with more information on prompt engineering.
+[This documentation](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering?WT.mc_id=academic-77998-bethanycheum) provides you with more information on prompt engineering.
 
 ## ✍️ Example Notebook: [Playing with OpenAI-GPT](GPT-PyTorch.ipynb)
 
