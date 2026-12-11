@@ -1,0 +1,21 @@
+# Microsoft Foundry hosted extra (X3). NOT LIVE-VALIDATED.
+# These exact versions were installed and exercised only against an offline fake of the service
+# (see README.md, "Run the offline tests"). Nothing here has been run against a real Foundry project.
+#
+# Python 3.11 to 3.14. Only 3.13 was exercised.
+# Install into a fresh virtual environment (not the course's conda environment):
+#
+#     pip install -r requirements.txt
+
+# What the scripts import
+azure-ai-projects==2.11.0
+azure-identity==1.27.1
+openai==3.63.0
+agent-framework-foundry==2.0.0
+pydantic==2.14.4
+
+# Pinned too, because the scripts and the offline tests depend on their exact behaviour
+agent-framework-core==1.27.0
+agent-framework-openai==1.18.2
+azure-core==1.41.0
+httpx2==2.18.0
