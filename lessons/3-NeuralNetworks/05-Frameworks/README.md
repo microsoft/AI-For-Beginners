@@ -89,7 +89,7 @@ Overfitting is actually a case of a more generic problem in statistics called [B
 * **Bias errors** are caused by our algorithm not being able to capture the relationship between training data correctly. It can result from the fact that our model is not powerful enough (**underfitting**).
 * **Variance errors**, which are caused by the model approximating noise in the input data instead of meaningful relationship (**overfitting**).
 
-As training continues, training error may decrease while validation error begins to rise. Early stopping uses validation performance to decide when to stop; regularization is another way to reduce overfitting. Neither guarantees that a model will generalize well.
+In bias-variance terms, a model with high variance fits noise in the training data, so training error can keep falling while validation error starts to rise. **Early stopping** means ending training when validation error stops improving. Regularization is another way to reduce overfitting. Neither guarantees that a model will generalize well.
 
 ## Conclusion
 
