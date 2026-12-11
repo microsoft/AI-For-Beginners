@@ -23,7 +23,7 @@ The attention matrix {&alpha;<sub>i,j</sub>} would represent the degree that cer
 
 Attention mechanisms are responsible for much of the current or near current state of the art in NLP. Adding attention however greatly increases the number of model parameters which led to scaling issues with RNNs. A key constraint of scaling RNNs is that the recurrent nature of the models makes it challenging to batch and parallelize training. In an RNN each element of a sequence needs to be processed in sequential order which means it cannot be easily parallelized.
 
-![Encoder Decoder with Attention](images/EncDecAttention.gif)
+![An encoder reads Chinese characters while a decoder produces the English phrase "Knowledge is power".](images/EncDecAttention.gif)
 
 > Figure from [Google's Blog](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
@@ -57,7 +57,7 @@ The result that we get with positional embedding embeds both the original token 
 
 Next, we need to capture some patterns within our sequence. To do this, transformers use a **self-attention** mechanism, which is essentially attention applied to the same sequence as the input and output. Applying self-attention allows us to take into account **context** within the sentence, and see which words are inter-related. For example, it allows us to see which words are referred to by coreferences, such as *it*, and also take the context into account:
 
-![A sentence illustrates how a pronoun refers to an earlier noun.](images/CoreferenceResolution.png)
+![In "The animal didn't cross the street because it was too tired", attention from "it" is strongest on "animal". When "tired" changes to "wide", it is strongest on "street".](images/CoreferenceResolution.png)
 
 > Image from the [Google Blog](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
@@ -82,7 +82,7 @@ Since each input position is mapped independently to each output position, trans
 
 **BERT** (Bidirectional Encoder Representations from Transformers) is a very large multi layer transformer network with 12 layers for *BERT-base*, and 24 for *BERT-large*. The model is first pre-trained on a large corpus of text data (WikiPedia + books) using unsupervised training (predicting masked words in a sentence). During pre-training the model absorbs significant levels of language understanding which can then be leveraged with other datasets using fine tuning. This process is called **transfer learning**.
 
-![picture from http://jalammar.github.io/illustrated-bert/](images/jalammarBERT-language-modeling-masked-lm.png)
+![BERT receives a sentence with a masked word and predicts the word from the output at the masked position.](images/jalammarBERT-language-modeling-masked-lm.png)
 
 > Image [source](http://jalammar.github.io/illustrated-bert/)
 
