@@ -37,7 +37,7 @@ The figures come from the linked announcement, paper and report. Because the GPT
 
 There are two ways to work with a language model:
 
-* **Local model**: The model runs on your own computer. The [example notebook](GPT-PyTorch.ipynb) in this lesson takes this route: it downloads `openai-gpt`, which its [Hugging Face model card](https://huggingface.co/openai-community/openai-gpt) describes as the first transformer-based language model created and released by OpenAI (also called "GPT-1"), and runs it with the Hugging Face `transformers` library. You need no Azure account, subscription or API key.
+* **Local model**: The model runs on your own computer. The [example notebook](GPT-PyTorch.ipynb) in this lesson takes this route: it downloads [`HuggingFaceTB/SmolLM2-360M`](https://huggingface.co/HuggingFaceTB/SmolLM2-360M), a small open model (362 million parameters, Apache-2.0 license) that is trained to predict the next word of a text, and runs it with the Hugging Face `transformers` library. The original OpenAI GPT ("GPT-1", 2018) is the historical starting point, but it is too small to follow the notebook's prompts. You need no Azure account, subscription or API key.
 * **Hosted model**: A cloud service runs the model for you. In Microsoft Foundry you create a *deployment* (a named model endpoint) in your own Azure subscription and call it by name. This route is optional, needs an Azure subscription and may cost money. The service retires models on a [published retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule), so a model you read about in a paper or an older tutorial may no longer be offered. Check which model and version your deployment uses and when it retires.
 
 Optional extras: run a small model on your computer with [Foundry Local](../../X-Extras/X2-FoundryLocal/README.md), or try a hosted deployment with [Microsoft Foundry](../../X-Extras/X3-Foundry/README.md).
@@ -48,11 +48,11 @@ Because GPT has been trained on a vast volumes of data to understand language an
 
 [This documentation](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering?WT.mc_id=academic-77998-bethanycheum) provides you with more information on prompt engineering.
 
-## ✍️ Example Notebook: [Playing with OpenAI-GPT](GPT-PyTorch.ipynb)
+## ✍️ Example Notebook: [Playing with a GPT-style model](GPT-PyTorch.ipynb)
 
 Continue your learning in the following notebooks:
 
-* [Generating text with OpenAI-GPT and Hugging Face Transformers](GPT-PyTorch.ipynb)
+* [Generating text with a small GPT-style model and Hugging Face Transformers](GPT-PyTorch.ipynb)
 
 ## Conclusion
 
