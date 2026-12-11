@@ -1,25 +1,25 @@
 # AGENTS.md
 
-## Gambaran Projek
+## Gambaran Keseluruhan Projek
 
-AI for Beginners adalah kurikulum 12 minggu dengan 24 pelajaran yang merangkumi asas Kecerdasan Buatan. Repositori pendidikan ini termasuk pelajaran praktikal menggunakan Jupyter Notebooks, kuiz, dan makmal hands-on. Kurikulum ini merangkumi:
+AI untuk Pemula ialah kurikulum komprehensif selama 12 minggu dan 24 pelajaran yang merangkumi asas Kecerdasan Buatan. Repositori pendidikan ini merangkumi pelajaran praktikal menggunakan Jupyter Notebooks, kuiz dan makmal amali. Kurikulum ini merangkumi:
 
-- AI Simbolik dengan Representasi Pengetahuan dan Sistem Pakar
+- AI Simbolik dengan Perwakilan Pengetahuan dan Sistem Pakar
 - Rangkaian Neural dan Pembelajaran Mendalam dengan TensorFlow dan PyTorch
 - Teknik dan seni bina Penglihatan Komputer
-- Pemprosesan Bahasa Semula Jadi (NLP) termasuk transformer dan BERT
-- Topik khusus: Algoritma Genetik, Pembelajaran Pengukuhan, Sistem Multi-Ejen
+- Pemprosesan Bahasa Semula Jadi (PPS) termasuk transformer dan BERT
+- Topik khusus: Algoritma Genetik, Pembelajaran Pengukuhan, Sistem Berbilang Ejen
 - Etika AI dan prinsip AI Bertanggungjawab
 
 **Teknologi Utama:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (untuk aplikasi kuiz)
 
-**Seni Bina:** Repositori kandungan pendidikan dengan Jupyter Notebooks yang diatur mengikut bidang topik, dilengkapi dengan aplikasi kuiz berasaskan Vue.js dan sokongan pelbagai bahasa yang meluas.
+**Seni Bina:** Repositori kandungan pendidikan dengan Jupyter Notebooks yang disusun mengikut bidang topik, dilengkapi aplikasi kuiz berasaskan Vue.js dan sokongan berbilang bahasa yang meluas.
 
-## Perintah Persediaan
+## Arahan Persediaan
 
 ### Persekitaran Pembangunan Utama (Python/Jupyter)
 
-Kurikulum ini direka untuk dijalankan dengan Python dan Jupyter Notebooks. Pendekatan yang disyorkan adalah menggunakan miniconda:
+Kurikulum ini direka untuk dijalankan dengan Python dan Jupyter Notebooks. Kaedah yang disyorkan ialah menggunakan miniconda:
 
 ```bash
 # Clone the repository
@@ -45,7 +45,7 @@ jupyter lab
 
 ### Persediaan Aplikasi Kuiz
 
-Aplikasi kuiz adalah aplikasi Vue.js yang berasingan yang terletak di `etc/quiz-app/`:
+Aplikasi kuiz ialah aplikasi Vue.js yang berasingan, terletak di `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -59,30 +59,30 @@ npm run lint   # Lint and fix files
 
 ### Bekerja dengan Jupyter Notebooks
 
-1. **Pembangunan Tempatan:**
+1. **Pembangunan Setempat:**
    - Aktifkan persekitaran conda: `conda activate ai4beg`
    - Mulakan Jupyter: `jupyter notebook` atau `jupyter lab`
-   - Navigasi ke folder pelajaran dan buka fail `.ipynb`
+   - Pergi ke folder pelajaran dan buka `.ipynb` fail
    - Jalankan sel secara interaktif untuk mengikuti pelajaran
 
 2. **VS Code dengan Sambungan Python:**
    - Buka repositori dalam VS Code
    - Pasang sambungan Python
-   - VS Code secara automatik mengesan dan menggunakan persekitaran conda
-   - Buka fail `.ipynb` secara langsung dalam VS Code
+   - VS Code mengesan dan menggunakan persekitaran conda secara automatik
+   - Buka `.ipynb` fail terus dalam VS Code
 
 3. **Pembangunan Awan:**
    - **GitHub Codespaces:** Klik "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Gunakan lencana Binder pada README untuk melancarkan dalam pelayar
-   - Nota: Binder mempunyai sumber terhad dan beberapa sekatan akses web
+   - **Binder:** Gunakan lencana Binder pada README untuk melancarkannya dalam pelayar
+   - Nota: Binder mempunyai sumber yang terhad dan beberapa sekatan akses web
 
 ### Sokongan GPU untuk Pelajaran Lanjutan
 
-Pelajaran kemudian mendapat manfaat besar daripada pecutan GPU:
+Pelajaran seterusnya mendapat manfaat yang besar daripada pecutan GPU:
 
 - **Azure Data Science VM:** Gunakan VM siri NC dengan sokongan GPU
-- **Azure Machine Learning:** Gunakan ciri notebook dengan pengiraan GPU
-- **Google Colab:** Muat naik notebook secara individu (mempunyai sokongan GPU percuma)
+- **Azure Machine Learning:** Gunakan ciri notebook dengan pengkomputeran GPU
+- **Google Colab:** Muat naik notebook satu demi satu (menyediakan sokongan GPU percuma)
 
 ### Pembangunan Aplikasi Kuiz
 
@@ -93,14 +93,14 @@ npm run serve  # Hot-reload development server at http://localhost:8080
 
 ## Arahan Pengujian
 
-Ini adalah repositori pendidikan yang fokus pada kandungan pembelajaran dan bukan pengujian perisian. Tiada suite ujian tradisional.
+Repositori ini berfokus pada kandungan pembelajaran dan bukannya pengujian perisian. Tiada suite ujian tradisional.
 
-### Pendekatan Pengesahan:
+### Kaedah Pengesahan:
 
-1. **Jupyter Notebooks:** Jalankan sel secara berurutan untuk mengesahkan contoh kod berfungsi
+1. **Jupyter Notebooks:** Jalankan sel mengikut turutan untuk mengesahkan contoh kod berfungsi
 2. **Pengujian Aplikasi Kuiz:** Pengujian manual melalui pelayan pembangunan
-3. **Pengesahan Terjemahan:** Periksa kandungan terjemahan dalam folder `translations/`
-4. **Linting Aplikasi Kuiz:** `npm run lint` dalam `etc/quiz-app/`
+3. **Pengesahan Terjemahan:** Semak kandungan terjemahan dalam `translations/` folder
+4. **Lint Aplikasi Kuiz:** `npm run lint` dalam `etc/quiz-app/`
 
 ### Menjalankan Contoh Kod:
 
@@ -119,20 +119,20 @@ jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 
 ### Gaya Kod Python
 
-- Konvensyen Python standard untuk kod pendidikan
-- Kod yang jelas dan mudah dibaca, mengutamakan pembelajaran berbanding pengoptimuman
+- Amalan standard Python untuk kod pendidikan
+- Kod yang jelas dan mudah dibaca, dengan keutamaan pada pembelajaran berbanding pengoptimuman
 - Komen yang menerangkan konsep utama
-- Mesra Jupyter Notebook: sel harus berdiri sendiri di mana mungkin
-- Tiada keperluan linting ketat untuk kandungan pelajaran
+- Mesra Jupyter Notebook: sel hendaklah kendiri jika boleh
+- Tiada keperluan lint yang ketat untuk kandungan pelajaran
 
 ### JavaScript/Vue.js (Aplikasi Kuiz)
 
-- Konfigurasi ESLint dalam `etc/quiz-app/package.json`
-- Jalankan `npm run lint` untuk memeriksa dan membetulkan isu secara automatik
-- Konvensyen Vue 2.x
+- Konfigurasi ESLint dalam `etc/quiz-app/eslint.config.js`
+- Jalankan `npm run lint` untuk menyemak isu atau `npm run lint -- --fix` untuk menggunakan pembaikan
+- Konvensyen Vue 3 Options API dengan Vite dan Node.js 24 LTS
 - Seni bina berasaskan komponen
 
-### Pengorganisasian Fail
+### Penyusunan Fail
 
 ```
 lessons/
@@ -153,11 +153,11 @@ etc/
 translations/                  # Multi-language translations
 ```
 
-## Pembinaan dan Pengedaran
+## Binaan dan Pelaksanaan
 
 ### Kandungan Jupyter
 
-Tiada proses pembinaan diperlukan - Jupyter Notebooks dijalankan secara langsung.
+Tiada proses binaan diperlukan - Jupyter Notebooks dijalankan secara langsung.
 
 ### Aplikasi Kuiz
 
@@ -179,40 +179,40 @@ npm run build  # Outputs to etc/quiz-app/dist/
 
 Repositori ini menggunakan Docsify untuk dokumentasi:
 - `index.html` berfungsi sebagai titik masuk
-- Tiada pembinaan diperlukan - disajikan secara langsung melalui GitHub Pages
+- Tiada binaan diperlukan - disediakan terus melalui GitHub Pages
 - Akses di: https://microsoft.github.io/AI-For-Beginners/
 
 ## Garis Panduan Penyumbangan
 
 ### Proses Permintaan Tarik
 
-1. **Format Tajuk:** Tajuk yang jelas dan deskriptif menerangkan perubahan
-2. **Keperluan CLA:** Microsoft CLA mesti ditandatangani (pemeriksaan automatik)
+1. **Format Tajuk:** Tajuk yang jelas dan deskriptif, menerangkan perubahan
+2. **Keperluan CLA:** CLA Microsoft mesti ditandatangani (semakan automatik)
 3. **Garis Panduan Kandungan:**
-   - Kekalkan fokus pendidikan dan pendekatan mesra pemula
+   - Kekalkan fokus pendidikan dan pendekatan yang mesra pemula
    - Uji semua contoh kod dalam notebook
-   - Pastikan notebook berjalan dari awal hingga akhir
-   - Kemas kini terjemahan jika mengubah kandungan bahasa Inggeris
+   - Pastikan notebook boleh dijalankan dari mula hingga akhir
+   - Kemas kini terjemahan jika kandungan bahasa Inggeris diubah
 4. **Perubahan Aplikasi Kuiz:** Jalankan `npm run lint` sebelum membuat komit
 
 ### Sumbangan Terjemahan
 
-- Terjemahan diotomasi melalui GitHub Actions menggunakan co-op-translator
+- Terjemahan diautomasikan melalui GitHub Actions menggunakan co-op-translator
 - Terjemahan manual diletakkan dalam `translations/<language-code>/`
 - Terjemahan kuiz dalam `etc/quiz-app/src/assets/translations/`
-- Bahasa yang disokong: 40+ bahasa (lihat README untuk senarai penuh)
+- Bahasa yang disokong: lebih 40 bahasa (lihat README untuk senarai penuh)
 
-### Kawasan Sumbangan Aktif
+### Bidang Sumbangan Aktif
 
 Lihat `etc/CONTRIBUTING.md` untuk keperluan semasa:
 - Bahagian Pembelajaran Pengukuhan Mendalam
 - Penambahbaikan Pengesanan Objek
 - Contoh Pengecaman Entiti Bernama
-- Sampel latihan embedding tersuai
+- Sampel latihan pembenaman tersuai
 
 ## Konfigurasi Persekitaran
 
-### Keperluan Kebergantungan
+### Kebergantungan yang Diperlukan
 
 ```bash
 # Core Python packages (from requirements.txt)
@@ -228,20 +228,20 @@ matplotlib==3.9
 jupyter
 ```
 
-### Pembolehubah Persekitaran
+### Pemboleh Ubah Persekitaran
 
-Tiada pembolehubah persekitaran khas diperlukan untuk penggunaan asas.
+Tiada pemboleh ubah persekitaran khas diperlukan untuk penggunaan asas.
 
-Untuk pengedaran Azure (aplikasi kuiz):
+Untuk pelaksanaan Azure (aplikasi kuiz):
 - `AZURE_STATIC_WEB_APPS_API_TOKEN` (ditetapkan secara automatik oleh Azure)
 
 ## Penyahpepijatan dan Penyelesaian Masalah
 
-### Isu Biasa
+### Isu Lazim
 
 **Isu:** Penciptaan persekitaran conda gagal
 - **Penyelesaian:** Kemas kini conda terlebih dahulu: `conda update conda -y`
-- Pastikan ruang cakera mencukupi (50GB disyorkan)
+- Pastikan ruang cakera mencukupi (Disyorkan 50GB)
 
 **Isu:** Kernel Jupyter tidak ditemui
 - **Penyelesaian:** 
@@ -253,8 +253,8 @@ Untuk pengedaran Azure (aplikasi kuiz):
 **Isu:** GPU tidak dikesan dalam notebook
 - **Penyelesaian:** 
   - Sahkan pemasangan CUDA: `nvidia-smi`
-  - Periksa GPU PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Periksa GPU TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+  - Semak GPU PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
+  - Semak GPU TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
 **Isu:** Aplikasi kuiz tidak dapat dimulakan
 - **Penyelesaian:**
@@ -266,52 +266,54 @@ Untuk pengedaran Azure (aplikasi kuiz):
   ```
 
 **Isu:** Binder tamat masa atau menyekat muat turun
-- **Penyelesaian:** Gunakan GitHub Codespaces atau persediaan tempatan untuk akses sumber yang lebih baik
+- **Penyelesaian:** Gunakan GitHub Codespaces atau persediaan setempat untuk akses kepada sumber yang lebih baik
 
 ### Isu Memori
 
-Beberapa pelajaran memerlukan RAM yang besar (8GB+ disyorkan):
-- Gunakan VM awan untuk pelajaran yang memerlukan sumber intensif
+Sesetengah pelajaran memerlukan RAM yang banyak (Disyorkan 8GB atau lebih):
+- Gunakan VM awan untuk pelajaran yang menggunakan banyak sumber
 - Tutup aplikasi lain semasa melatih model
-- Kurangkan saiz batch dalam notebook jika kehabisan memori
+- Kurangkan saiz kelompok dalam notebook jika kehabisan memori
 
 ## Nota Tambahan
 
 ### Untuk Pengajar Kursus
 
 - Lihat `lessons/0-course-setup/for-teachers.md` untuk panduan pengajaran
-- Pelajaran adalah berdiri sendiri dan boleh diajar secara berurutan atau dipilih secara individu
-- Anggaran masa: 12 minggu dengan 2 pelajaran setiap minggu
+- Pelajaran boleh berdiri sendiri dan boleh diajar mengikut turutan atau dipilih secara individu
+- Anggaran tempoh: 12 minggu dengan 2 pelajaran seminggu
 
 ### Sumber Awan
 
-- **Azure untuk Pelajar:** Kredit percuma tersedia untuk pelajar
-- **Microsoft Learn:** Laluan pembelajaran tambahan yang dihubungkan sepanjang kursus
-- **Binder:** Percuma tetapi sumber terhad dan beberapa sekatan rangkaian
+- **Azure for Students:** Kredit percuma tersedia untuk pelajar
+- **Microsoft Learn:** Laluan pembelajaran tambahan dipautkan di seluruh kandungan
+- **Binder:** Percuma tetapi sumbernya terhad dan terdapat beberapa sekatan rangkaian
 
 ### Pilihan Pelaksanaan Kod
 
-1. **Tempatan (Disyorkan):** Kawalan penuh, prestasi terbaik, sokongan GPU
-2. **GitHub Codespaces:** VS Code berasaskan awan, baik untuk akses cepat
+1. **Setempat (Disyorkan):** Kawalan penuh, prestasi terbaik, sokongan GPU
+2. **GitHub Codespaces:** VS Code berasaskan awan, sesuai untuk akses pantas
 3. **Binder:** Jupyter berasaskan pelayar, percuma tetapi terhad
-4. **Notebook Azure ML:** Pilihan perusahaan dengan sokongan GPU
-5. **Google Colab:** Muat naik notebook secara individu, tier GPU percuma tersedia
+4. **Azure ML Notebooks:** Pilihan perusahaan dengan sokongan GPU
+5. **Google Colab:** Muat naik notebook satu demi satu, peringkat GPU percuma tersedia
 
 ### Bekerja dengan Notebook
 
-- Notebook direka untuk dijalankan sel demi sel untuk pembelajaran
-- Banyak notebook memuat turun dataset pada kali pertama dijalankan (mungkin mengambil masa)
-- Beberapa model memerlukan GPU untuk masa latihan yang munasabah
-- Model pra-latih digunakan di mana mungkin untuk mengurangkan keperluan pengiraan
+- Notebook direka untuk dijalankan sel demi sel bagi tujuan pembelajaran
+- Banyak notebook memuat turun set data semasa kali pertama dijalankan (mungkin mengambil masa)
+- Sesetengah model memerlukan GPU untuk masa latihan yang munasabah
+- Model terlatih digunakan apabila boleh untuk mengurangkan keperluan pengkomputeran
 
 ### Pertimbangan Prestasi
 
-- Pelajaran penglihatan komputer kemudian (CNN, GAN) mendapat manfaat daripada GPU
-- Pelajaran transformer NLP mungkin memerlukan RAM yang besar
-- Latihan dari awal adalah pendidikan tetapi memakan masa
+- Pelajaran penglihatan komputer yang seterusnya (CNN, GAN) mendapat manfaat daripada GPU
+- Pelajaran transformer NLP mungkin memerlukan RAM yang banyak
+- Latihan dari awal bersifat mendidik tetapi memakan masa
 - Contoh pembelajaran pemindahan meminimumkan masa latihan
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

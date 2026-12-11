@@ -1,14 +1,14 @@
-# Pagtukoy ng Ulo gamit ang Hollywood Heads Dataset
+# Pagtukoy sa Ulo Gamit ang Hollywood Heads Dataset
 
-Gawain sa Lab mula sa [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Takdang-aralin sa laboratoryo mula sa [Kurikulum ng AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Gawain
 
-Ang pagbibilang ng bilang ng mga tao sa video surveillance camera stream ay isang mahalagang gawain na makakatulong sa atin upang matantya ang bilang ng mga bisita sa mga tindahan, mga oras ng kasagsagan sa isang restawran, at iba pa. Upang maisagawa ang gawaing ito, kailangan nating matutong tukuyin ang mga ulo ng tao mula sa iba't ibang anggulo. Upang sanayin ang isang object detection model na makakakita ng mga ulo ng tao, maaari nating gamitin ang [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
+Mahalagang gawain ang pagbibilang ng mga tao sa video stream mula sa surveillance camera, dahil nagbibigay-daan ito sa atin na tantiyahin ang dami ng mga bisita sa mga tindahan, mga oras na matao sa isang restawran, at iba pa. Para malutas ang gawaing ito, kailangan nating matukoy ang mga ulo ng tao mula sa iba’t ibang anggulo. Para sanayin ang isang modelo ng object detection na tumukoy ng mga ulo ng tao, maaari nating gamitin ang [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## Ang Dataset
 
-Ang [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) ay naglalaman ng 369,846 ulo ng tao na may anotasyon sa 224,740 mga frame mula sa mga pelikula sa Hollywood. Ito ay ibinibigay sa [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC) na format, kung saan para sa bawat imahe ay may kasamang XML na file ng deskripsyon na ganito ang hitsura:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) ay naglalaman ng 369,846 na ulo ng tao na nilagyan ng anotasyon sa 224,740 na frame ng pelikula mula sa mga pelikulang Hollywood. Ibinigay ito sa [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) na format, kung saan may kasama ring XML na file ng paglalarawan para sa bawat larawan, na ganito ang hitsura:
 
 ```xml
 <annotation>
@@ -48,21 +48,24 @@ Ang [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetectio
 </annotation>
 ```
 
-Sa dataset na ito, mayroon lamang isang klase ng mga bagay, `head`, at para sa bawat ulo, makakakuha ka ng mga koordinado ng bounding box. Maaari mong i-parse ang XML gamit ang mga Python library, o gamitin ang [library na ito](https://pypi.org/project/pascal-voc/) upang direktang makipagtrabaho sa PASCAL VOC format.
+Sa dataset na ito, iisa lamang ang klase ng mga object `head`, at para sa bawat ulo, makukuha mo ang mga coordinate ng bounding box. Maaari mong i-parse ang XML gamit ang mga library ng Python, o gamitin ang [library na ito](https://pypi.org/project/pascal-voc/) para direktang pangasiwaan ang format na PASCAL VOC.
 
-## Pagsasanay ng Object Detection
+## Pagsasanay sa Object Detection 
 
-Maaari kang magsanay ng isang object detection model gamit ang isa sa mga sumusunod na paraan:
+Maaari kang magsanay ng modelo ng object detection sa isa sa mga sumusunod na paraan:
 
-* Gamit ang [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) at ang Python API nito upang programatikong sanayin ang modelo sa cloud. Ang Custom Vision ay maaaring gumamit lamang ng ilang daang imahe para sa pagsasanay ng modelo, kaya maaaring kailanganin mong limitahan ang dataset.
-* Gamit ang halimbawa mula sa [Keras tutorial](https://keras.io/examples/vision/retinanet/) upang sanayin ang RetunaNet model.
-* Gamit ang [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) na built-in na module sa torchvision.
+* Gamit ang [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) at ang Python API nito para sanayin ang modelo sa cloud gamit ang programmatic na paraan. Hindi makakagamit ang Custom Vision ng mahigit ilang daang larawan para sanayin ang modelo, kaya maaaring kailanganin mong limitahan ang dataset.
+* Gamit ang halimbawa mula sa [tutorial ng Keras](https://keras.io/examples/vision/retinanet/) para sanayin ang modelo ng RetinaNet.
+* Gamit ang [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) built-in na module sa torchvision.
+* Fine-tune ang isang pretrained na detector mula sa torchvision, gaya ng inilalarawan sa [tutorial sa Fine-tuning ng Object Detection ng TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Ito ang pinakamabilis na paraan para makakuha ng magandang resulta gamit ang maliit na subset ng dataset; ipinapakita ng [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) notebook kung paano mag-load at magpatakbo ng ganitong detector.
 
-## Mahalagang Aral
+## Pangunahing Punto
 
-Ang object detection ay isang gawain na madalas na kinakailangan sa industriya. Bagama't may ilang mga serbisyo na maaaring gamitin upang magsagawa ng object detection (tulad ng [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), mahalagang maunawaan kung paano gumagana ang object detection at magkaroon ng kakayahang sanayin ang sarili mong mga modelo.
+Isang gawaing madalas kailanganin sa industriya ang object detection. Bagama’t may ilang serbisyo na magagamit para magsagawa ng object detection (gaya ng [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), mahalagang maunawaan kung paano gumagana ang object detection at kung paano sanayin ang sarili mong mga modelo.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

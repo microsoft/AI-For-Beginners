@@ -1,108 +1,108 @@
 # Petua Latihan Pembelajaran Mendalam
 
-Apabila rangkaian neural menjadi lebih dalam, proses latihan mereka menjadi lebih mencabar. Satu masalah utama adalah apa yang dipanggil [kecerunan yang hilang](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) atau [kecerunan yang meletup](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Catatan ini](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) memberikan pengenalan yang baik kepada masalah tersebut.
+Apabila rangkaian neural menjadi lebih dalam, proses latihannya menjadi semakin mencabar. Satu masalah utama yang dipanggil [kecerunan lenyap](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) atau [kecerunan meletup](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Catatan ini](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) memberikan pengenalan yang baik tentang masalah tersebut.
 
-Untuk menjadikan latihan rangkaian dalam lebih berkesan, terdapat beberapa teknik yang boleh digunakan.
+Untuk menjadikan latihan rangkaian mendalam lebih cekap, terdapat beberapa teknik yang boleh digunakan.
 
 ## Mengekalkan nilai dalam julat yang munasabah
 
-Untuk menjadikan pengiraan berangka lebih stabil, kita ingin memastikan semua nilai dalam rangkaian neural kita berada dalam skala yang munasabah, biasanya [-1..1] atau [0..1]. Ia bukan keperluan yang sangat ketat, tetapi sifat pengiraan titik apungan adalah sedemikian rupa sehingga nilai-nilai daripada magnitud yang berbeza tidak boleh dikendalikan bersama dengan tepat. Contohnya, jika kita menambah 10<sup>-10</sup> dan 10<sup>10</sup>, kita mungkin akan mendapat 10<sup>10</sup>, kerana nilai yang lebih kecil akan "ditukar" ke perintah yang sama dengan nilai yang lebih besar, dan dengan itu mantissa akan hilang.
+Untuk menjadikan pengiraan berangka lebih stabil, kita mahu memastikan bahawa semua nilai dalam rangkaian neural kita berada dalam skala yang munasabah, biasanya [-1..1] atau [0..1]. Ini bukan syarat yang sangat ketat, tetapi sifat pengiraan titik apung adalah sedemikian rupa sehingga nilai dengan magnitud yang berbeza tidak dapat dikendalikan bersama dengan tepat. Contohnya, jika kita menambah 10<sup>-10</sup> dan 10<sup>10</sup>, kemungkinan besar kita akan mendapat 10<sup>10</sup>, kerana nilai yang lebih kecil akan "ditukarkan" kepada tertib magnitud yang sama dengan nilai yang lebih besar, lalu mantisa akan hilang.
 
-Kebanyakan fungsi pengaktifan mempunyai bukan lineariti sekitar [-1..1], dan oleh itu masuk akal untuk menskala semua data input ke julat [-1..1] atau [0..1].
+Kebanyakan fungsi pengaktifan mempunyai ketaklinearan sekitar [-1..1], maka wajar untuk menskalakan semua data input kepada julat [-1..1] atau [0..1] .
 
-## Inisialisasi Berat Awal
+## Pemulaan Berat Awal
 
-Idealnya, kita mahu nilai berada dalam julat yang sama selepas melalui lapisan rangkaian. Oleh itu adalah penting untuk menginisialisasi berat sedemikian rupa agar mengawet taburan nilai.
+Sebaik-baiknya, kita mahu nilai berada dalam julat yang sama selepas melalui lapisan rangkaian. Oleh itu, penting untuk memulakan berat dengan cara yang mengekalkan taburan nilai.
 
-Taburan normal **N(0,1)** bukanlah idea yang baik, kerana jika kita mempunyai *n* input, sisihan piawai output akan menjadi *&radic;n*, dan nilai mungkin melompat keluar dari julat [0..1].
+Taburan normal **N(0,1)** bukanlah idea yang baik, kerana jika kita mempunyai *n* input, sisihan piawai output ialah *&radic;n*, dan nilai berkemungkinan terkeluar daripada julat [0..1] .
 
-Inisialisasi berikut kerap digunakan:
+Pemulaan berikut sering digunakan:
 
  * Taburan seragam -- `uniform`
  * **N(0,1/n)** -- `gaussian`
- * **N(0,1/&radic;n_in)** menjamin bahawa untuk input dengan min sifar dan sisihan piawai 1, min/sisihan piawai yang sama akan kekal
- * **N(0,&radic;2/(n_in+n_out))** -- dipanggil **inisialisasi Xavier** (`glorot`), ia membantu untuk mengekalkan isyarat dalam julat semasa penyebaran ke hadapan dan ke belakang
+ * **N(0,1/&radic;n_in)** menjamin bahawa bagi input dengan min sifar dan sisihan piawai 1, min yang sama/dan sisihan piawai akan kekal
+ * **N(0,&radic;2/(n_in+n_out))** -- yang dipanggil **pemulaan Xavier** (`glorot`), ia membantu mengekalkan isyarat dalam julat semasa perambatan ke hadapan dan ke belakang
 
-## Penormalan Kumpulan (Batch Normalization)
+## Normalisasi Batch
 
-Walaupun dengan inisialisasi berat yang betul, berat boleh menjadi sangat besar atau kecil semasa latihan, dan ia akan membawa isyarat keluar dari julat yang betul. Kita boleh membawa isyarat kembali dengan menggunakan salah satu teknik **penormalan**. Walaupun terdapat beberapa daripadanya (Penormalan Berat, Penormalan Lapisan), yang paling kerap digunakan ialah Penormalan Kumpulan.
+Walaupun pemulaan berat yang betul digunakan, berat boleh menjadi terlalu besar atau terlalu kecil semasa latihan, lalu menyebabkan isyarat terkeluar daripada julat yang sesuai. Kita boleh mengembalikan isyarat kepada julat yang sesuai dengan menggunakan salah satu teknik **normalisasi** . Terdapat beberapa teknik (Normalisasi Berat, Normalisasi Lapisan), tetapi yang paling kerap digunakan ialah Normalisasi Batch.
 
-Idea **penormalan kumpulan** adalah untuk mengambil kira semua nilai merentas minibatch, dan melakukan penormalan (iaitu tolak min dan bahagi dengan sisihan piawai) berdasarkan nilai-nilai tersebut. Ia dilaksanakan sebagai lapisan rangkaian yang melakukan penormalan ini selepas menerapkan berat, tetapi sebelum fungsi pengaktifan. Akibatnya, kita mungkin melihat ketepatan akhir yang lebih tinggi dan latihan yang lebih cepat.
+Idea di sebalik **normalisasi batch** adalah dengan mengambil kira semua nilai merentas kelompok mini dan melakukan normalisasi (iaitu menolak min dan membahagikannya dengan sisihan piawai) berdasarkan nilai tersebut. Ia dilaksanakan sebagai lapisan rangkaian yang melakukan normalisasi ini selepas berat digunakan, tetapi sebelum fungsi pengaktifan. Hasilnya, kita berkemungkinan memperoleh ketepatan akhir yang lebih tinggi dan latihan yang lebih pantas.
 
-Berikut adalah [kertas asal](https://arxiv.org/pdf/1502.03167.pdf) mengenai penormalan kumpulan, [penjelasan di Wikipedia](https://en.wikipedia.org/wiki/Batch_normalization), dan [catatan blog pengenalan yang baik](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (dan yang [dalam bahasa Rusia](https://habrahabr.ru/post/309302/)).
+Berikut ialah [kertas asal](https://arxiv.org/pdf/1502.03167.pdf) tentang normalisasi batch, [penerangan di Wikipedia](https://en.wikipedia.org/wiki/Batch_normalization)dan [catatan blog pengenalan yang baik](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (serta satu lagi [dalam bahasa Rusia](https://habrahabr.ru/post/309302/)).
 
 ## Dropout
 
-**Dropout** adalah teknik yang menarik yang mengeluarkan peratusan tertentu neuron secara rawak semasa latihan. Ia juga dilaksanakan sebagai lapisan dengan satu parameter (peratusan neuron yang dikeluarkan, biasanya 10%-50%), dan semasa latihan ia menetapkan elemen rawak dalam vektor input kepada sifar, sebelum meneruskannya ke lapisan seterusnya.
+**Dropout** ialah teknik menarik yang menggugurkan peratusan neuron rawak tertentu semasa latihan. Teknik ini juga dilaksanakan sebagai lapisan dengan satu parameter (peratusan neuron yang hendak digugurkan, biasanya 10%-50%), dan semasa latihan, unsur rawak dalam vektor input ditetapkan kepada sifar sebelum vektor itu dihantar ke lapisan seterusnya.
 
-Walaupun ia mungkin kedengaran seperti idea yang pelik, anda boleh melihat kesan dropout ke atas latihan pengklasifikasi digit MNIST dalam buku nota [`Dropout.ipynb`](Dropout.ipynb). Ia mempercepatkan latihan dan membolehkan kita mencapai ketepatan yang lebih tinggi dalam lebih sedikit epok latihan.
+Walaupun idea ini mungkin kedengaran pelik, anda boleh melihat kesan dropout terhadap latihan pengelas digit MNIST dalam [`Dropout.ipynb`](Dropout.ipynb) buku nota. Ia mempercepat latihan dan membolehkan kita mencapai ketepatan yang lebih tinggi dengan kurang epok latihan.
 
-Kesan ini boleh diterangkan dengan beberapa cara:
+Kesan ini boleh dijelaskan melalui beberapa cara:
 
- * Ia boleh dianggap sebagai faktor kejutan rawak kepada model, yang mengeluarkan optimasi dari minimum lokal
- * Ia boleh dianggap sebagai *purata model tersirat*, kerana kita boleh katakan bahawa semasa dropout kita melatih model yang sedikit berbeza
+ * Ia boleh dianggap sebagai faktor kejutan rawak kepada model, yang mengeluarkan pengoptimuman daripada minimum setempat
+ * Ia boleh dianggap sebagai *pemurataan model tersirat*, kerana semasa dropout, kita boleh mengatakan bahawa kita sedang melatih model yang sedikit berbeza
 
-> *Sesetengah orang berkata apabila seorang yang mabuk cuba belajar sesuatu, dia akan mengingatinya dengan lebih baik keesokan pagi, berbanding dengan orang yang sober, kerana otak dengan beberapa neuron yang tidak berfungsi cuba menyesuaikan diri dengan lebih baik untuk memahami maksud. Kami tidak pernah menguji sendiri sama ada ini benar atau tidak*
+> *Sesetengah orang mengatakan bahawa apabila seseorang yang mabuk cuba mempelajari sesuatu, dia akan mengingatinya dengan lebih baik pada keesokan paginya berbanding orang yang sedar, kerana otak dengan beberapa neuron yang tidak berfungsi cuba menyesuaikan diri dengan lebih baik untuk memahami maksudnya. Kami tidak pernah menguji sendiri sama ada perkara ini benar atau tidak*
 
-## Mencegah lebihan latihan (overfitting)
+## Mencegah pemadanan berlebihan
 
-Salah satu aspek yang sangat penting dalam pembelajaran mendalam adalah untuk dapat mencegah [lebihan latihan](../../3-NeuralNetworks/05-Frameworks/Overfitting.md). Walaupun mungkin menggoda untuk menggunakan model rangkaian neural yang sangat berkuasa, kita harus sentiasa mengimbangkan bilangan parameter model dengan bilangan sampel latihan.
+Salah satu aspek pembelajaran mendalam yang sangat penting ialah keupayaan untuk mencegah [pemadanan berlebihan](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting). Walaupun penggunaan model rangkaian neural yang sangat berkuasa mungkin menggoda, kita harus sentiasa mengimbangkan bilangan parameter model dengan bilangan sampel latihan.
 
-> Pastikan anda memahami konsep [lebihan latihan](../../3-NeuralNetworks/05-Frameworks/Overfitting.md) yang telah kita perkenalkan sebelum ini!
+> Pastikan anda memahami konsep [pemadanan berlebihan](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting) yang telah kita perkenalkan sebelum ini!
 
-Terdapat beberapa cara untuk mencegah lebihan latihan:
+Terdapat beberapa cara untuk mencegah pemadanan berlebihan:
 
- * Hentian awal -- memantau secara berterusan ralat pada set pengesahan dan menghentikan latihan apabila ralat pengesahan mula meningkat.
- * Pengurangan Berat / Regularisasi Eksplisit -- menambah penalti tambahan pada fungsi rugi untuk nilai mutlak berat yang tinggi, yang mencegah model dari menghasilkan hasil yang sangat tidak stabil
- * Purata Model -- melatih beberapa model dan kemudian mengambil purata hasil. Ini membantu meminimumkan varians.
- * Dropout (Purata Model Tersirat)
+ * Pemberhentian awal -- pantau ralat pada set pengesahan secara berterusan dan hentikan latihan apabila ralat pengesahan mula meningkat.
+ * Susutan Berat Eksplisit / Pengregularan -- menambah penalti tambahan pada fungsi kehilangan bagi nilai mutlak berat yang tinggi, yang menghalang model daripada menghasilkan keputusan yang sangat tidak stabil
+ * Pemurataan Model -- melatih beberapa model kemudian memuratakan hasilnya. Ini membantu meminimumkan varians.
+ * Dropout (Pemurataan Model Tersirat)
 
 ## Pengoptimum / Algoritma Latihan
 
-Aspek penting lain dalam latihan adalah memilih algoritma latihan yang baik. Walaupun **kecerunan menurun** klasik adalah pilihan munasabah, ia kadang kala boleh menjadi terlalu perlahan, atau membawa kepada masalah lain.
+Satu lagi aspek penting dalam latihan ialah memilih algoritma latihan yang baik. Walaupun kaedah klasik **penurunan kecerunan** merupakan pilihan yang munasabah, kadangkala kaedah ini terlalu perlahan atau mengakibatkan masalah lain.
 
-Dalam pembelajaran mendalam, kita menggunakan **Kecerunan Rawak Stokastik** (SGD), yang merupakan kecerunan menurun yang digunakan pada minibatch, dipilih secara rawak dari set latihan. Berat diselaraskan menggunakan formula ini:
+Dalam pembelajaran mendalam, kita menggunakan **Penurunan Kecerunan Stokastik** (SGD), iaitu penurunan kecerunan yang digunakan pada kelompok mini yang dipilih secara rawak daripada set latihan. Berat dilaraskan menggunakan formula ini:
 
 w<sup>t+1</sup> = w<sup>t</sup> - &eta;&nabla;&lagran;
 
 ### Momentum
 
-Dalam **momentum SGD**, kita menyimpan sebahagian daripada kecerunan dari langkah sebelumnya. Ia serupa apabila kita bergerak ke suatu tempat dengan inersia, dan kita menerima hentakan ke arah yang berbeza, trajektori kita tidak berubah dengan segera, tetapi mengekalkan sebahagian daripada gerakan asal. Di sini kita memperkenalkan vektor lain v untuk mewakili *kelajuan*:
+Dalam **SGD momentum**, kita mengekalkan sebahagian daripada kecerunan langkah sebelumnya. Ini serupa dengan keadaan apabila kita bergerak ke suatu tempat dengan inersia, kemudian ditumbuk ke arah yang berbeza; trajektori kita tidak berubah serta-merta, tetapi masih mengekalkan sebahagian daripada gerakan asal. Di sini kita memperkenalkan satu lagi vektor v untuk mewakili *kelajuan*:
 
 * v<sup>t+1</sup> = &gamma; v<sup>t</sup> - &eta;&nabla;&lagran;
 * w<sup>t+1</sup> = w<sup>t</sup>+v<sup>t+1</sup>
 
-Parameter &gamma; menunjukkan sejauh mana kita mengambil kira inersia: &gamma;=0 bersamaan dengan SGD klasik; &gamma;=1 ialah persamaan pergerakan tulen.
+Di sini parameter &gamma; menunjukkan sejauh mana kita mengambil kira inersia: &gamma;=0 sepadan dengan SGD klasik; &gamma;=1 ialah persamaan gerakan tulen.
 
-### Adam, Adagrad, dan lain-lain
+### Adam, Adagrad dan sebagainya
 
-Oleh kerana di setiap lapisan kita mendarab isyarat oleh matriks W<sub>i</sub>, bergantung pada ||W<sub>i</sub>||, kecerunan boleh menjadi sangat kecil hingga hampir 0, atau meningkat tanpa had. Ini adalah inti masalah Kecerunan Meletup / Hilang.
+Memandangkan dalam setiap lapisan kita mendarabkan isyarat dengan suatu matriks W<sub>i</sub>, bergantung pada ||W<sub>i</sub>||, kecerunan boleh sama ada berkurang sehingga hampir 0 atau meningkat tanpa had. Inilah asas masalah Kecerunan Meletup/dan Kecerunan Lenyap.
 
-Salah satu penyelesaian kepada masalah ini adalah menggunakan hanya arah kecerunan dalam persamaan, dan mengabaikan nilai mutlak, iaitu
+Salah satu penyelesaian kepada masalah ini ialah menggunakan arah kecerunan sahaja dalam persamaan dan mengabaikan nilai mutlaknya, iaitu
 
-w<sup>t+1</sup> = w<sup>t</sup> - &eta;(&nabla;&lagran;/||&nabla;&lagran;||), di mana ||&nabla;&lagran;|| = &radic;&sum;(&nabla;&lagran;)<sup>2</sup>
+w<sup>t+1</sup> = w<sup>t</sup> - &eta;(&nabla;&lagran;/||&nabla;&lagran;||), dengan ||&nabla;&lagran;|| = &radic;&sum;(&nabla;&lagran;)<sup>2</sup>
 
-Algoritma ini dipanggil **Adagrad**. Algoritma lain yang menggunakan idea yang sama: **RMSProp**, **Adam**
+Algoritma ini dipanggil **Adagrad**. Algoritma lain yang menggunakan idea yang sama ialah: **RMSProp**, **Adam**
 
-> **Adam** dianggap sebagai algoritma yang sangat cekap untuk banyak aplikasi, jadi jika anda tidak pasti yang mana satu hendak digunakan - gunakan Adam.
+> **Adam** dianggap sebagai algoritma yang sangat cekap untuk banyak aplikasi, jadi jika anda tidak pasti yang mana hendak digunakan, gunakan Adam.
 
 ### Pemotongan kecerunan
 
-Pemotongan kecerunan adalah lanjutan dari idea di atas. Apabila ||&nabla;&lagran;|| &le; &theta;, kita menganggap kecerunan asal dalam pengoptimuman berat, dan apabila ||&nabla;&lagran;|| > &theta; - kita bahagi kecerunan dengan normanya. Di sini &theta; adalah parameter, dalam kebanyakan kes kita boleh mengambil &theta;=1 atau &theta;=10.
+Pemotongan kecerunan ialah pengembangan idea di atas. Apabila ||&nabla;&lagran;|| &le; &theta;, kita menggunakan kecerunan asal dalam pengoptimuman berat, dan apabila ||&nabla;&lagran;|| > &theta; - kita membahagikan kecerunan dengan normanya. Di sini &theta; ialah parameter; dalam kebanyakan kes kita boleh memilih &theta;=1 atau &theta;=10.
 
-### Pengurangan kadar pembelajaran
+### Penyusutan kadar pembelajaran
 
-Kejayaan latihan sering bergantung pada parameter kadar pembelajaran &eta;. Adalah logik untuk andaian bahawa nilai &eta; yang lebih besar menghasilkan latihan yang lebih cepat, yang biasanya kita mahukan pada permulaan latihan, dan kemudian nilai &eta; yang lebih kecil membolehkan kita memurnikan rangkaian. Oleh itu, dalam kebanyakan kes kita mahu mengurangkan &eta; dalam proses latihan.
+Kejayaan latihan selalunya bergantung pada parameter kadar pembelajaran &eta;. Wajar untuk mengandaikan bahawa nilai &eta; yang lebih besar menghasilkan latihan yang lebih pantas, sesuatu yang biasanya kita inginkan pada awal latihan, manakala nilai &eta; yang lebih kecil membolehkan kita memperhalus rangkaian. Oleh itu, dalam kebanyakan kes, kita mahu mengurangkan &eta; sepanjang proses latihan.
 
-Ini boleh dilakukan dengan mendarab &eta; dengan nombor tertentu (contohnya 0.98) selepas setiap epok latihan, atau dengan menggunakan **jadual kadar pembelajaran** yang lebih rumit.
+Ini boleh dilakukan dengan mendarabkan &eta; dengan suatu nombor (contohnya 0.98) selepas setiap epok latihan, atau dengan menggunakan **jadual kadar pembelajaran**.
 
-## Arkitektur Rangkaian Berbeza
+## Seni Bina Rangkaian yang Berbeza
 
-Memilih arkitektur rangkaian yang betul untuk masalah anda boleh menjadi sukar. Biasanya, kita akan mengambil arkitektur yang telah terbukti berfungsi untuk tugasan khusus kita (atau yang serupa). Berikut adalah [tinjauan yang baik](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) mengenai arkitektur rangkaian neural untuk penglihatan komputer.
+Memilih seni bina rangkaian yang sesuai untuk masalah anda mungkin sukar. Biasanya, kita akan memilih seni bina yang telah terbukti berkesan untuk tugas khusus kita (atau tugas yang serupa). Berikut ialah [gambaran keseluruhan yang baik](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) tentang seni bina rangkaian neural untuk penglihatan komputer.
 
-> Penting untuk memilih arkitektur yang cukup berkuasa untuk bilangan sampel latihan yang kita ada. Memilih model yang terlalu berkuasa boleh mengakibatkan [lebihan latihan](../../3-NeuralNetworks/05-Frameworks/Overfitting.md)
+> Penting untuk memilih seni bina yang cukup berkuasa bagi bilangan sampel latihan yang kita miliki. Memilih model yang terlalu berkuasa boleh mengakibatkan [pemadanan berlebihan](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting)
 
-Cara baik lain ialah menggunakan arkitektur yang boleh menyesuaikan secara automatik dengan kerumitan yang diperlukan. Sehingga tahap tertentu, arkitektur **ResNet** dan **Inception** adalah menyesuaikan diri sendiri. [Lebih lanjut mengenai arkitektur penglihatan komputer](../07-ConvNets/CNN_Architectures.md)
+Satu lagi cara yang baik ialah menggunakan seni bina yang akan melaraskan dirinya secara automatik kepada kerumitan yang diperlukan. Pada tahap tertentu, seni bina **ResNet** dan seni bina **Inception** boleh melaraskan dirinya sendiri. [Maklumat lanjut tentang seni bina penglihatan komputer](../07-ConvNets/CNN_Architectures.md)
 
 ---
 

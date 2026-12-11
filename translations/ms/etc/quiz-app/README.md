@@ -1,96 +1,113 @@
 # Kuiz
 
-Kuiz-kuiz ini adalah kuiz sebelum dan selepas kuliah untuk kurikulum AI di https://aka.ms/ai-beginners
+Kuiz ini ialah kuiz sebelum dan selepas kuliah untuk kurikulum AI di https://aka.ms/ai-beginners
 
 ## Menambah set kuiz terjemahan
 
-Tambah terjemahan kuiz dengan mencipta struktur kuiz yang sepadan dalam folder `assets/translations`. Kuiz asal terdapat dalam `assets/translations/en`. Kuiz-kuiz ini dibahagikan kepada beberapa kumpulan mengikut pelajaran. Pastikan nombor kuiz sejajar dengan bahagian kuiz yang betul. Terdapat 40 kuiz keseluruhan dalam kurikulum ini, dengan kiraan bermula dari 0.
+Tambahkan terjemahan kuiz dengan mencipta struktur kuiz yang sepadan dalam `assets/translations` folder. Kuiz kanonik terdapat dalam `assets/translations/en`. Kuiz dibahagikan kepada beberapa kumpulan mengikut pelajaran. Pastikan penomboran sepadan dengan bahagian kuiz yang betul. Terdapat 40 kuiz dalam kurikulum ini, dengan kiraan bermula dari 0.
 
 Selepas mengedit terjemahan, edit fail index.js dalam folder terjemahan untuk mengimport semua fail mengikut konvensyen dalam `en`.
 
-Edit fail `index.js` dalam `assets/translations` untuk mengimport fail terjemahan yang baru.
+Edit fail `index.js` dalam `assets/translations` untuk mengimport fail terjemahan baharu.
 
-Kemudian, edit dropdown dalam `App.vue` dalam aplikasi ini untuk menambah bahasa anda. Padankan singkatan bahasa tempatan dengan nama folder untuk bahasa anda.
+Kemudian, edit menu lungsur dalam `App.vue` dalam aplikasi ini untuk menambahkan bahasa anda. Padankan singkatan setempat dengan nama folder untuk bahasa anda.
 
-Akhir sekali, edit semua pautan kuiz dalam pelajaran yang diterjemahkan, jika ada, untuk memasukkan lokalisasi ini sebagai parameter pertanyaan: `?loc=fr` sebagai contoh.
+Akhir sekali, edit semua pautan kuiz dalam pelajaran terjemahan, jika ada, agar menyertakan penyetempatan ini sebagai parameter pertanyaan: `?loc=fr` sebagai contoh.
 
-## Persediaan Projek
+## Persediaan projek
+
+Gunakan Node.js 24 LTS. Aplikasi ini menggunakan Vue 3 dan Vite. Teks kuiz kekal dalam
+fail terjemahan sedia ada; Vue I18n tidak diperlukan untuk memilih fail ini.
 
 ```
-npm install
+npm ci
 ```
 
-### Kompil dan muat semula secara langsung untuk pembangunan
+### Menyusun dan memuat semula secara langsung untuk pembangunan
 
 ```
 npm run serve
 ```
 
-### Kompil dan minimakan untuk pengeluaran
+### Menyusun dan meminimumkan untuk produksi
 
 ```
 npm run build
 ```
 
-### Lint dan betulkan fail
+### Memeriksa kod
 
 ```
 npm run lint
 ```
 
-### Sesuaikan konfigurasi
+Untuk menggunakan pembaikan yang tersedia, jalankan `npm run lint -- --fix`.
 
-Lihat [Rujukan Konfigurasi](https://cli.vuejs.org/config/).
+### Menguji aplikasi produksi
 
-Kredit: Terima kasih kepada versi asal aplikasi kuiz ini: https://github.com/arpan45/simple-quiz-vue
+```
+npx playwright install chromium
+npm run build
+npm test
+```
 
-## Menyebarkan ke Azure
+Ujian pelayar meliputi navigasi kuiz, pemarkahan, pemilihan bahasa dan parameter bahasa yang tidak disokong. Jalankan
+untuk menyemak `npm audit --audit-level=low` kedua-dua kebergantungan masa jalan dan pembangunan bagi mencari kelemahan yang diketahui.
+Sesuaikan konfigurasi
 
-Berikut adalah panduan langkah demi langkah untuk membantu anda bermula:
+### Lihat
 
-1. Fork Repositori GitHub
-Pastikan kod aplikasi web statik anda berada dalam repositori GitHub anda. Fork repositori ini.
+rujukan konfigurasi Vite [Kredit: Terima kasih kepada pencipta versi asal aplikasi kuiz ini:](https://vite.dev/config/).
 
-2. Cipta Aplikasi Web Statik Azure
-- Cipta [akaun Azure](http://azure.microsoft.com)
-- Pergi ke [portal Azure](https://portal.azure.com) 
-- Klik “Create a resource” dan cari “Static Web App”.
+Menggunakan Azure https://github.com/arpan45/simple-quiz-vue
+
+## Berikut ialah panduan langkah demi langkah untuk membantu anda bermula:
+
+Fork repositori GitHub
+
+1. Pastikan kod aplikasi web statik anda berada dalam repositori GitHub anda. Fork repositori ini.
+Cipta Azure Static Web App
+
+2. Cipta dan
+- akaun Azure [Pergi ke](http://azure.microsoft.com)
+- portal Azure [Klik “Create a resource” dan cari “Static Web App”.](https://portal.azure.com) 
 - Klik “Create”.
+- Konfigurasikan Static Web App
 
-3. Konfigurasi Aplikasi Web Statik
-- Asas: Langganan: Pilih langganan Azure anda.
-- Kumpulan Sumber: Cipta kumpulan sumber baru atau gunakan yang sedia ada.
+3. Asas: Langganan: Pilih langganan Azure anda.
+- Kumpulan Sumber: Cipta kumpulan sumber baharu atau gunakan yang sedia ada.
 - Nama: Berikan nama untuk aplikasi web statik anda.
-- Wilayah: Pilih wilayah yang paling dekat dengan pengguna anda.
+- Rantau: Pilih rantau yang paling dekat dengan pengguna anda.
+- Butiran penggunaan:
 
-- #### Butiran Penyebaran:
-- Sumber: Pilih “GitHub”.
+- #### Sumber: Pilih “GitHub”.
 - Akaun GitHub: Benarkan Azure mengakses akaun GitHub anda.
 - Organisasi: Pilih organisasi GitHub anda.
 - Repositori: Pilih repositori yang mengandungi aplikasi web statik anda.
-- Cawangan: Pilih cawangan yang anda ingin sebarkan.
+- Cawangan: Pilih cawangan yang ingin anda gunakan untuk penggunaan.
+- Butiran binaan:
 
-- #### Butiran Pembinaan:
-- Preset Pembinaan: Pilih kerangka kerja yang digunakan oleh aplikasi anda (contoh: React, Angular, Vue, dll.).
-- Lokasi Aplikasi: Nyatakan folder yang mengandungi kod aplikasi anda (contoh: / jika ia berada di root).
-- Lokasi API: Jika anda mempunyai API, nyatakan lokasinya (pilihan).
-- Lokasi Output: Nyatakan folder di mana output pembinaan dihasilkan (contoh: build atau dist).
+- #### Pratetap binaan: Pilih rangka kerja yang digunakan untuk membina aplikasi anda
+- cth., React, Angular, Vue dan sebagainya. (Lokasi aplikasi: Nyatakan folder yang mengandungi kod aplikasi anda).
+- cth., (jika berada dalam direktori akar / Lokasi API: Jika anda mempunyai API, nyatakan lokasinya).
+- pilihan (Lokasi output: Nyatakan folder tempat output binaan dijana).
+- cth., build atau dist (Semak dan cipta).
 
-4. Semak dan Cipta
-Semak tetapan anda dan klik “Create”. Azure akan menyediakan sumber yang diperlukan dan mencipta fail aliran kerja GitHub Actions dalam repositori anda.
+4. Semak tetapan anda dan klik “Create”. Azure akan menyediakan sumber yang diperlukan dan mencipta aliran kerja GitHub Actions dalam repositori anda.
+Aliran Kerja GitHub Actions
 
-5. Aliran Kerja GitHub Actions
-Azure akan secara automatik mencipta fail aliran kerja GitHub Actions dalam repositori anda (.github/workflows/azure-static-web-apps-<name>.yml). Aliran kerja ini akan mengendalikan proses pembinaan dan penyebaran.
+5. Azure akan mencipta fail aliran kerja GitHub Actions secara automatik dalam repositori anda
+.github (workflows/azure-static-web-apps-/.yml<name>. Aliran kerja ini akan mengendalikan proses binaan dan penggunaan.)Pantau penggunaan
 
-6. Pantau Penyebaran
-Pergi ke tab “Actions” dalam repositori GitHub anda.
-Anda sepatutnya melihat aliran kerja sedang berjalan. Aliran kerja ini akan membina dan menyebarkan aplikasi web statik anda ke Azure.
-Setelah aliran kerja selesai, aplikasi anda akan tersedia secara langsung pada URL Azure yang disediakan.
+6. Pergi ke tab “Actions” dalam repositori GitHub anda.
+Anda sepatutnya melihat aliran kerja sedang berjalan. Aliran kerja ini akan membina dan menggunakan aplikasi web statik anda ke Azure.
+Apabila aliran kerja selesai, aplikasi anda akan tersedia di URL Azure yang diberikan.
+Contoh Fail Aliran Kerja
 
-### Contoh Fail Aliran Kerja
+### Berikut ialah contoh rupa fail aliran kerja GitHub Actions:
 
-Berikut adalah contoh bagaimana fail aliran kerja GitHub Actions mungkin kelihatan:
-name: Azure Static Web Apps CI/CD
+name: Azure Static Web Apps CI
+CD/Sumber Tambahan
 ```
 on:
   push:
@@ -119,11 +136,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Sumber Tambahan
-- [Dokumentasi Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+### Dokumentasi Azure Static Web Apps
+- [Dokumentasi GitHub Actions](https://learn.microsoft.com/azure/static-web-apps/getting-started)
 - [Dokumentasi GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

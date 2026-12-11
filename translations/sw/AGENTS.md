@@ -2,24 +2,24 @@
 
 ## Muhtasari wa Mradi
 
-AI for Beginners ni mtaala wa kina wa wiki 12, masomo 24 unaofundisha misingi ya Akili Bandia. Hifadhi hii ya kielimu inajumuisha masomo ya vitendo kwa kutumia Jupyter Notebooks, majaribio, na maabara ya vitendo. Mtaala unashughulikia:
+AI for Beginners ni mtaala mpana wa wiki 12 wenye masomo 24 unaoshughulikia misingi ya Akili Bandia. Hazina hii ya kielimu inajumuisha masomo ya vitendo yanayotumia Jupyter Notebooks, maswali ya majaribio na maabara za vitendo. Mtaala unajumuisha:
 
-- AI ya Kisimboli kwa kutumia Uwakilishi wa Maarifa na Mifumo ya Wataalamu
+- AI ya Kialama yenye Uwakilishi wa Maarifa na Mifumo ya Kitaalamu
 - Mitandao ya Neva na Kujifunza kwa Kina kwa kutumia TensorFlow na PyTorch
-- Mbinu na miundo ya Maono ya Kompyuta
-- Usindikaji wa Lugha Asilia (NLP) ikijumuisha transformers na BERT
-- Mada Maalum: Algorithimu za Kijenetiki, Kujifunza kwa Kuimarisha, Mifumo ya Wakala Wengi
+- Mbinu na usanifu wa Maono ya Kompyuta
+- Uchakataji wa Lugha Asilia (NLP) ikiwemo transformers na BERT
+- Mada maalum: Algoriti za Kijenetiki, Kujifunza kwa Kuimarisha, Mifumo ya Mawakala Wengi
 - Maadili ya AI na kanuni za AI Inayowajibika
 
-**Teknolojia Muhimu:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (kwa programu ya majaribio)
+**Teknolojia Muhimu:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (kwa programu ya maswali ya majaribio)
 
-**Miundombinu:** Hifadhi ya maudhui ya kielimu yenye Jupyter Notebooks zilizopangwa kwa maeneo ya mada, ikisaidiwa na programu ya majaribio inayotumia Vue.js na msaada wa lugha nyingi.
+**Usanifu:** Hazina ya maudhui ya kielimu yenye Jupyter Notebooks zilizopangwa kulingana na mada, ikiambatana na programu ya maswali ya majaribio inayotumia Vue.js na usaidizi mpana wa lugha nyingi.
 
 ## Amri za Usanidi
 
-### Mazingira ya Kimsingi ya Maendeleo (Python/Jupyter)
+### Mazingira Makuu ya Uendelezaji (Python/Jupyter)
 
-Mtaala umeundwa kuendeshwa kwa Python na Jupyter Notebooks. Njia inayopendekezwa ni kutumia miniconda:
+Mtaala umeundwa kuendeshwa kwa kutumia Python na Jupyter Notebooks. Njia inayopendekezwa ni kutumia miniconda:
 
 ```bash
 # Clone the repository
@@ -36,16 +36,16 @@ jupyter notebook
 jupyter lab
 ```
 
-### Njia Mbadala: Kutumia devcontainer
+### Mbadala: Kutumia devcontainer
 
 ```bash
 # Open in VS Code and select "Reopen in Container" when prompted
 # The devcontainer will automatically set up the environment
 ```
 
-### Usanidi wa Programu ya Majaribio
+### Usanidi wa Programu ya Maswali ya Majaribio
 
-Programu ya majaribio ni programu tofauti ya Vue.js iliyoko kwenye `etc/quiz-app/`:
+Programu ya maswali ya majaribio ni programu tofauti ya Vue.js iliyoko kwenye `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -55,52 +55,52 @@ npm run build  # Production build
 npm run lint   # Lint and fix files
 ```
 
-## Mtiririko wa Maendeleo
+## Mtiririko wa Kazi ya Uendelezaji
 
 ### Kufanya Kazi na Jupyter Notebooks
 
-1. **Maendeleo ya Ndani:**
+1. **Uendelezaji wa Ndani:**
    - Washa mazingira ya conda: `conda activate ai4beg`
    - Anzisha Jupyter: `jupyter notebook` au `jupyter lab`
-   - Nenda kwenye folda za masomo na fungua faili za `.ipynb`
-   - Endesha seli moja baada ya nyingine kufuata masomo
+   - Nenda kwenye folda za masomo na ufungue `.ipynb` faili
+   - Tekeleza visanduku vya msimbo kwa mwingiliano ili kufuata masomo
 
-2. **VS Code na Kiendelezi cha Python:**
-   - Fungua hifadhi kwenye VS Code
+2. **VS Code yenye Kiendelezi cha Python:**
+   - Fungua hazina katika VS Code
    - Sakinisha kiendelezi cha Python
-   - VS Code hugundua na kutumia mazingira ya conda moja kwa moja
-   - Fungua faili za `.ipynb` moja kwa moja kwenye VS Code
+   - VS Code hutambua na kutumia mazingira ya conda kiotomatiki
+   - Fungua `.ipynb` faili moja kwa moja katika VS Code
 
-3. **Maendeleo ya Wingu:**
-   - **GitHub Codespaces:** Bonyeza "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Tumia beji ya Binder kwenye README kufungua kwenye kivinjari
-   - Kumbuka: Binder ina rasilimali chache na vizuizi vya ufikiaji wa wavuti
+3. **Uendelezaji wa Wingu:**
+   - **GitHub Codespaces:** Bofya "Code" → "Codespaces" → "Create codespace on main"
+   - **Binder:** Tumia beji ya Binder kwenye README ili kuifungua kwenye kivinjari
+   - Kumbuka: Binder ina rasilimali chache na baadhi ya vizuizi vya ufikiaji wa wavuti
 
-### Msaada wa GPU kwa Masomo ya Juu
+### Usaidizi wa GPU kwa Masomo ya Juu
 
-Masomo ya baadaye yanapata manufaa makubwa kutoka kwa kasi ya GPU:
+Masomo ya baadaye hunufaika sana na uharakishaji wa GPU:
 
-- **Azure Data Science VM:** Tumia NC-series VMs zenye msaada wa GPU
-- **Azure Machine Learning:** Tumia vipengele vya daftari na hesabu ya GPU
-- **Google Colab:** Pakia daftari moja moja (ina msaada wa GPU bila malipo)
+- **Azure Data Science VM:** Tumia VM za mfululizo wa NC zenye usaidizi wa GPU
+- **Azure Machine Learning:** Tumia vipengele vya notebook pamoja na ukokotoaji wa GPU
+- **Google Colab:** Pakia notebook moja moja (ina usaidizi wa GPU bila malipo)
 
-### Maendeleo ya Programu ya Majaribio
+### Uendelezaji wa Programu ya Maswali ya Majaribio
 
 ```bash
 cd etc/quiz-app
 npm run serve  # Hot-reload development server at http://localhost:8080
 ```
 
-## Maelekezo ya Kupima
+## Maelekezo ya Majaribio
 
-Hii ni hifadhi ya kielimu inayolenga maudhui ya kujifunza badala ya kupima programu. Hakuna seti ya majaribio ya jadi.
+Hii ni hazina ya kielimu inayolenga maudhui ya kujifunzia badala ya majaribio ya programu. Haina mkusanyiko wa kawaida wa majaribio.
 
-### Njia za Uthibitishaji:
+### Mbinu za Uthibitishaji:
 
-1. **Jupyter Notebooks:** Endesha seli mfululizo ili kuthibitisha mifano ya msimbo inafanya kazi
-2. **Kupima Programu ya Majaribio:** Kupima kwa mikono kupitia seva ya maendeleo
-3. **Uthibitishaji wa Tafsiri:** Angalia maudhui yaliyotafsiriwa kwenye folda ya `translations/`
-4. **Linting ya Programu ya Majaribio:** `npm run lint` kwenye `etc/quiz-app/`
+1. **Jupyter Notebooks:** Tekeleza visanduku vya msimbo kwa mfuatano ili kuthibitisha kuwa mifano ya msimbo inafanya kazi
+2. **Majaribio ya Programu ya Maswali ya Majaribio:** Majaribio ya mikono kupitia seva ya uendelezaji
+3. **Uthibitishaji wa Tafsiri:** Angalia maudhui yaliyotafsiriwa kwenye `translations/` folda
+4. **Ukaguzi wa Lint wa Programu ya Maswali ya Majaribio:** `npm run lint` kwenye `etc/quiz-app/`
 
 ### Kuendesha Mifano ya Msimbo:
 
@@ -119,18 +119,18 @@ jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 
 ### Mtindo wa Msimbo wa Python
 
-- Miongozo ya kawaida ya Python kwa msimbo wa kielimu
-- Msimbo ulio wazi na rahisi kueleweka, ukipa kipaumbele kujifunza badala ya ufanisi
-- Maelezo ya maoni yanayoelezea dhana muhimu
-- Rafiki wa Jupyter Notebook: seli zinapaswa kuwa huru kadri inavyowezekana
-- Hakuna mahitaji madhubuti ya linting kwa maudhui ya masomo
+- Fuata kanuni za kawaida za Python kwa msimbo wa kielimu
+- Andika msimbo ulio wazi na rahisi kusoma, ukiweka kipaumbele kwenye kujifunza badala ya uboreshaji
+- Maoni yanayoeleza dhana muhimu
+- Inayofaa kwa Jupyter Notebook: visanduku vya msimbo vinapaswa kujitosheleza inapowezekana
+- Hakuna masharti madhubuti ya lint kwa maudhui ya masomo
 
-### JavaScript/Vue.js (Programu ya Majaribio)
+### JavaScript/Vue.js (Programu ya Maswali ya Majaribio)
 
-- Usanidi wa ESLint kwenye `etc/quiz-app/package.json`
-- Endesha `npm run lint` ili kuangalia na kurekebisha masuala moja kwa moja
-- Miongozo ya Vue 2.x
-- Miundombinu inayotegemea vipengele
+- Mipangilio ya ESLint katika `etc/quiz-app/eslint.config.js`
+- Tekeleza `npm run lint` ili kuangalia matatizo au `npm run lint -- --fix` ili kutumia marekebisho
+- Fuata kanuni za Vue 3 Options API ukitumia Vite na Node.js 24 LTS
+- Usanifu unaotegemea vijenzi
 
 ### Mpangilio wa Faili
 
@@ -153,13 +153,13 @@ etc/
 translations/                  # Multi-language translations
 ```
 
-## Ujenzi na Upelekaji
+## Ujenzi na Usambazaji
 
 ### Maudhui ya Jupyter
 
-Hakuna mchakato wa ujenzi unaohitajika - Jupyter Notebooks zinaendeshwa moja kwa moja.
+Hakuna mchakato wa ujenzi unaohitajika - Jupyter Notebooks hutekelezwa moja kwa moja.
 
-### Programu ya Majaribio
+### Programu ya Maswali ya Majaribio
 
 ```bash
 cd etc/quiz-app
@@ -177,38 +177,38 @@ npm run build  # Outputs to etc/quiz-app/dist/
 
 ### Tovuti ya Nyaraka
 
-Hifadhi inatumia Docsify kwa nyaraka:
+Hazina hii hutumia Docsify kwa nyaraka:
 - `index.html` hutumika kama sehemu ya kuanzia
 - Hakuna ujenzi unaohitajika - hutolewa moja kwa moja kupitia GitHub Pages
-- Fikia kwenye: https://microsoft.github.io/AI-For-Beginners/
+- Fikia kupitia: https://microsoft.github.io/AI-For-Beginners/
 
-## Miongozo ya Kuchangia
+## Mwongozo wa Kuchangia
 
-### Mchakato wa Ombi la Kuvuta
+### Mchakato wa Pull Request
 
-1. **Muundo wa Kichwa:** Vichwa wazi, vinavyoelezea mabadiliko
-2. **Mahitaji ya CLA:** CLA ya Microsoft lazima isainiwe (ukaguzi wa kiotomatiki)
-3. **Miongozo ya Maudhui:**
-   - Dumisha mtazamo wa kielimu na urahisi wa wanaoanza
-   - Jaribu mifano yote ya msimbo kwenye daftari
-   - Hakikisha daftari zinaendeshwa mwanzo hadi mwisho
-   - Sasisha tafsiri ikiwa unarekebisha maudhui ya Kiingereza
-4. **Mabadiliko ya Programu ya Majaribio:** Endesha `npm run lint` kabla ya kujitolea
+1. **Muundo wa Kichwa:** Vichwa vilivyo wazi na vya kueleza mabadiliko
+2. **Sharti la CLA:** CLA ya Microsoft lazima isainiwe (ukaguzi wa kiotomatiki)
+3. **Mwongozo wa Maudhui:**
+   - Dumisha mwelekeo wa kielimu na mbinu inayofaa kwa wanaoanza
+   - Jaribu mifano yote ya msimbo katika notebook
+   - Hakikisha notebook zinaendeshwa hadi mwisho
+   - Sasisha tafsiri unapobadilisha maudhui ya Kiingereza
+4. **Mabadiliko ya Programu ya Maswali ya Majaribio:** Tekeleza `npm run lint` kabla ya kufanya commit
 
 ### Michango ya Tafsiri
 
-- Tafsiri zinafanywa kiotomatiki kupitia GitHub Actions kwa kutumia co-op-translator
-- Tafsiri za mikono huenda kwenye `translations/<language-code>/`
-- Tafsiri za majaribio kwenye `etc/quiz-app/src/assets/translations/`
-- Lugha zinazoungwa mkono: Lugha 40+ (angalia README kwa orodha kamili)
+- Tafsiri hufanywa kiotomatiki kupitia GitHub Actions kwa kutumia co-op-translator
+- Tafsiri za mikono ziwekwe kwenye `translations/<language-code>/`
+- Tafsiri za maswali ya majaribio ziwekwe kwenye `etc/quiz-app/src/assets/translations/`
+- Lugha zinazotumika: lugha zaidi ya 40 (tazama README kwa orodha kamili)
 
-### Maeneo ya Michango Hai
+### Maeneo Amilifu ya Kuchangia
 
-Angalia `etc/CONTRIBUTING.md` kwa mahitaji ya sasa:
+Tazama `etc/CONTRIBUTING.md` kwa mahitaji ya sasa:
 - Sehemu za Kujifunza kwa Kuimarisha kwa Kina
 - Maboresho ya Utambuzi wa Vitu
-- Mifano ya Utambuzi wa Viumbe kwa Majina
-- Sampuli za mafunzo ya embeddings maalum
+- Mifano ya Utambuzi wa Huluki Zenye Majina
+- Sampuli za mafunzo ya upachikaji maalum
 
 ## Usanidi wa Mazingira
 
@@ -228,20 +228,20 @@ matplotlib==3.9
 jupyter
 ```
 
-### Vigezo vya Mazingira
+### Vigeu vya Mazingira
 
-Hakuna vigezo maalum vya mazingira vinavyohitajika kwa matumizi ya msingi.
+Hakuna vigeu maalum vya mazingira vinavyohitajika kwa matumizi ya msingi.
 
-Kwa upelekaji wa Azure (programu ya majaribio):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (imewekwa kiotomatiki na Azure)
+Kwa usambazaji wa Azure (programu ya maswali ya majaribio):
+- `AZURE_STATIC_WEB_APPS_API_TOKEN` (huwekwa kiotomatiki na Azure)
 
-## Utatuzi wa Hitilafu
+## Utatuzi na Utatuzi wa Matatizo
 
-### Masuala ya Kawaida
+### Matatizo ya Kawaida
 
-**Tatizo:** Uundaji wa mazingira ya conda unashindwa
+**Tatizo:** Uundaji wa mazingira ya Conda unashindwa
 - **Suluhisho:** Sasisha conda kwanza: `conda update conda -y`
-- Hakikisha nafasi ya diski inatosha (50GB inapendekezwa)
+- Hakikisha nafasi ya diski inatosha (GB 50 inapendekezwa)
 
 **Tatizo:** Kernel ya Jupyter haipatikani
 - **Suluhisho:** 
@@ -250,13 +250,13 @@ Kwa upelekaji wa Azure (programu ya majaribio):
   python -m ipykernel install --user --name ai4beg
   ```
 
-**Tatizo:** GPU haijatambuliwa kwenye daftari
+**Tatizo:** GPU haitambuliwi kwenye notebook
 - **Suluhisho:** 
   - Thibitisha usakinishaji wa CUDA: `nvidia-smi`
   - Angalia GPU ya PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
   - Angalia GPU ya TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
-**Tatizo:** Programu ya majaribio haianzi
+**Tatizo:** Programu ya maswali ya majaribio haianzi
 - **Suluhisho:**
   ```bash
   cd etc/quiz-app
@@ -265,53 +265,55 @@ Kwa upelekaji wa Azure (programu ya majaribio):
   npm run serve
   ```
 
-**Tatizo:** Binder inachukua muda mrefu au inazuia upakuaji
-- **Suluhisho:** Tumia GitHub Codespaces au usanidi wa ndani kwa ufikiaji bora wa rasilimali
+**Tatizo:** Binder inakwisha muda au inazuia upakuaji
+- **Suluhisho:** Tumia GitHub Codespaces au usanidi wa ndani ili kupata ufikiaji bora wa rasilimali
 
-### Masuala ya Kumbukumbu
+### Matatizo ya Kumbukumbu
 
-Baadhi ya masomo yanahitaji RAM kubwa (8GB+ inapendekezwa):
-- Tumia VMs za wingu kwa masomo yanayohitaji rasilimali nyingi
-- Funga programu nyingine wakati wa kufundisha mifano
-- Punguza ukubwa wa kundi kwenye daftari ikiwa kumbukumbu inakosekana
+Baadhi ya masomo yanahitaji RAM nyingi (GB 8 au zaidi inapendekezwa):
+- Tumia VM za wingu kwa masomo yanayotumia rasilimali nyingi
+- Funga programu nyingine unapofunza modeli
+- Punguza ukubwa wa makundi katika notebook ikiwa kumbukumbu inaisha
 
-## Vidokezo vya Ziada
+## Maelezo ya Ziada
 
-### Kwa Walimu wa Kozi
+### Kwa Wakufunzi wa Kozi
 
-- Angalia `lessons/0-course-setup/for-teachers.md` kwa mwongozo wa kufundisha
-- Masomo ni huru na yanaweza kufundishwa kwa mfuatano au kuchaguliwa moja moja
-- Muda unaokadiriwa: Wiki 12 kwa masomo 2 kwa wiki
+- Tazama `lessons/0-course-setup/for-teachers.md` kwa mwongozo wa ufundishaji
+- Masomo yanajitosheleza na yanaweza kufundishwa kwa mfuatano au kuchaguliwa kila moja kivyake
+- Muda unaokadiriwa: wiki 12 kwa masomo 2 kwa wiki
 
 ### Rasilimali za Wingu
 
-- **Azure kwa Wanafunzi:** Mikopo ya bure inapatikana kwa wanafunzi
-- **Microsoft Learn:** Njia za kujifunza za ziada zimeunganishwa kote
-- **Binder:** Bila malipo lakini ina rasilimali chache na vizuizi vya mtandao
+- **Azure for Students:** Salio la bure linapatikana kwa wanafunzi
+- **Microsoft Learn:** Njia za ziada za kujifunza zimeunganishwa kote
+- **Binder:** Rasilimali za bure lakini chache, pamoja na baadhi ya vizuizi vya mtandao
 
 ### Chaguo za Utekelezaji wa Msimbo
 
-1. **Ndani (Inapendekezwa):** Udhibiti kamili, utendaji bora, msaada wa GPU
-2. **GitHub Codespaces:** VS Code inayotegemea wingu, nzuri kwa ufikiaji wa haraka
-3. **Binder:** Jupyter inayotegemea kivinjari, bila malipo lakini na vizuizi
-4. **Azure ML Notebooks:** Chaguo la biashara lenye msaada wa GPU
-5. **Google Colab:** Pakia daftari moja moja, kiwango cha bure cha GPU kinapatikana
+1. **Ndani (Inapendekezwa):** Udhibiti kamili, utendaji bora zaidi, usaidizi wa GPU
+2. **GitHub Codespaces:** VS Code ya wingu, inafaa kwa ufikiaji wa haraka
+3. **Binder:** Jupyter inayotumia kivinjari, ni ya bure lakini ina vizuizi
+4. **Azure ML Notebooks:** Chaguo la biashara lenye usaidizi wa GPU
+5. **Google Colab:** Pakia notebook moja moja; kiwango cha GPU cha bure kinapatikana
 
-### Kufanya Kazi na Daftari
+### Kufanya Kazi na Notebook
 
-- Daftari zimeundwa kuendeshwa seli kwa seli kwa kujifunza
-- Daftari nyingi hupakua seti za data mara ya kwanza zinapoendeshwa (inaweza kuchukua muda)
-- Baadhi ya mifano inahitaji GPU kwa nyakati za mafunzo zinazokubalika
-- Mifano iliyofunzwa tayari inatumiwa inapowezekana kupunguza mahitaji ya hesabu
+- Notebook zimeundwa kuendeshwa kisanduku cha msimbo baada ya kingine kwa ajili ya kujifunza
+- Notebook nyingi hupakua seti za data zinapoendeshwa kwa mara ya kwanza (huenda ikachukua muda)
+- Baadhi ya modeli zinahitaji GPU ili muda wa mafunzo uwe wa kuridhisha
+- Modeli zilizofunzwa awali hutumiwa inapowezekana ili kupunguza mahitaji ya ukokotoaji
 
 ### Mazingatio ya Utendaji
 
-- Masomo ya baadaye ya maono ya kompyuta (CNNs, GANs) yanapata manufaa kutoka kwa GPU
-- Masomo ya NLP ya transformer yanaweza kuhitaji RAM kubwa
-- Mafunzo kutoka mwanzo ni ya kielimu lakini yanachukua muda
-- Mifano ya kujifunza kwa uhamisho hupunguza muda wa mafunzo
+- Masomo ya baadaye ya maono ya kompyuta (CNNs, GANs) hunufaika na GPU
+- Masomo ya NLP kuhusu transformers yanaweza kuhitaji RAM nyingi
+- Kufunza kuanzia mwanzo ni kwa manufaa ya kielimu lakini huchukua muda
+- Mifano ya uhamishaji wa kujifunza hupunguza muda wa mafunzo
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya tafsiri ya binadamu ya kitaalamu. Hatutawajibika kwa maelewano mabaya au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

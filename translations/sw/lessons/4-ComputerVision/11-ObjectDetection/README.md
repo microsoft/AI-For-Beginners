@@ -1,93 +1,103 @@
 # Utambuzi wa Vitu
 
-Mifano ya uainishaji wa picha tuliyojifunza hadi sasa ilichukua picha na kutoa matokeo ya kategoria, kama vile darasa 'namba' katika tatizo la MNIST. Hata hivyo, mara nyingi hatutaki tu kujua kwamba picha inaonyesha vitu - tunataka pia kujua mahali vilipo kwa usahihi. Hii ndiyo hasa dhumuni la **utambuzi wa vitu**.
+Miundo ya uainishaji wa picha ambayo tumeshughulikia hadi sasa ilichukua picha na kutoa matokeo ya kategoria, kama vile darasa la 'nambari' katika tatizo la MNIST. Hata hivyo, katika hali nyingi hatutaki tu kujua kwamba picha inaonyesha vitu—tunataka kuweza kubainisha mahali vilipo kwa usahihi. Hili hasa ndilo lengo la **utambuzi wa vitu**.
 
-## [Jaribio la awali la somo](https://ff-quizzes.netlify.app/en/ai/quiz/21)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/21)
 
 ![Utambuzi wa Vitu](../../../../../translated_images/sw/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
 
 > Picha kutoka [tovuti ya YOLO v2](https://pjreddie.com/darknet/yolov2/)
 
-## Njia Rahisi ya Utambuzi wa Vitu
+## Mbinu Rahisi ya Utambuzi wa Vitu
 
-Tukidhani tunataka kutambua paka kwenye picha, njia rahisi ya utambuzi wa vitu inaweza kuwa kama ifuatavyo:
+Tukidhani tunataka kupata paka kwenye picha, mbinu rahisi sana ya utambuzi wa vitu ingekuwa kama ifuatavyo:
 
-1. Gawanya picha katika vigae kadhaa.
-2. Fanya uainishaji wa picha kwenye kila kigae.
-3. Vigae vile vinavyotoa matokeo ya juu vya kutosha vinaweza kuchukuliwa kuwa na kitu kinachotafutwa.
+1. Gawa picha katika vigae kadhaa
+2. Tekeleza uainishaji wa picha kwenye kila kigae.
+3. Vigae vinavyotoa mwitikio wa juu vya kutosha vinaweza kuchukuliwa kuwa na kitu husika.
 
 ![Utambuzi Rahisi wa Vitu](../../../../../translated_images/sw/naive-detection.e7f1ba220ccd08c6.webp)
 
-> *Picha kutoka [Daftari la Mazoezi](ObjectDetection-TF.ipynb)*
+> *Picha kutoka [Daftari la Mazoezi](ObjectDetection.ipynb)*
 
-Hata hivyo, njia hii si bora, kwa sababu inaruhusu tu algorithimu kupata eneo la kitu kwa usahihi mdogo. Kwa usahihi zaidi, tunahitaji kutumia aina fulani ya **usawazishaji** ili kutabiri mipaka ya maboksi - na kwa hilo, tunahitaji seti maalum za data.
+Hata hivyo, mbinu hii haifai kabisa, kwa sababu inaruhusu tu algoriti kubainisha kisanduku kinachozunguka kitu kwa ukosefu mkubwa wa usahihi. Ili kubainisha mahali kwa usahihi zaidi, tunahitaji kutumia aina fulani ya **urejeshaji** ili kutabiri viwianishi vya visanduku vinavyofunga vitu—na kwa hilo, tunahitaji seti mahususi za data.
 
-## Usawazishaji kwa Utambuzi wa Vitu
+## Urejeshaji kwa Utambuzi wa Vitu
 
-[Chapisho hili la blogu](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) lina utangulizi mzuri wa kutambua maumbo.
+[Makala haya ya blogu](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) yana utangulizi mzuri na rahisi kuhusu utambuzi wa maumbo.
 
-## Seti za Data kwa Utambuzi wa Vitu
+## Seti za Data za Utambuzi wa Vitu
 
-Unaweza kukutana na seti zifuatazo za data kwa kazi hii:
+Huenda ukakutana na seti zifuatazo za data kwa kazi hii:
 
 * [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) - madarasa 20
-* [COCO](http://cocodataset.org/#home) - Vitu vya Kawaida katika Muktadha. Madarasa 80, maboksi ya mipaka na maski za kugawanya
+* [COCO](http://cocodataset.org/#home) - Common Objects in Context. Madarasa 80, visanduku vya kufunga vitu na barakoa za ugawaji
 
 ![COCO](../../../../../translated_images/sw/coco-examples.71bc60380fa6cceb.webp)
 
 ## Vipimo vya Utambuzi wa Vitu
 
-### Muingiliano juu ya Muungano
+### Makutano juu ya Muungano
 
-Wakati kwa uainishaji wa picha ni rahisi kupima jinsi algorithimu inavyofanya kazi, kwa utambuzi wa vitu tunahitaji kupima usahihi wa darasa, pamoja na usahihi wa eneo la boksi lililotabiriwa. Kwa hili la mwisho, tunatumia kipimo kinachoitwa **Muingiliano juu ya Muungano** (IoU), ambacho hupima jinsi maboksi mawili (au maeneo mawili yoyote) yanavyofanana.
+Ingawa katika uainishaji wa picha ni rahisi kupima utendaji wa algoriti, kwa utambuzi wa vitu tunahitaji kupima usahihi wa darasa na pia usahihi wa mahali pa kisanduku kinachofunga kitu kilichokadiriwa. Kwa kipengele cha mwisho, tunatumia kipimo kinachoitwa **Makutano juu ya Muungano** (IoU), ambacho hupima jinsi visanduku viwili (au maeneo mawili yoyote) vinavyopishana.
 
 ![IoU](../../../../../translated_images/sw/iou_equation.9a4751d40fff4e11.webp)
 
-> *Mchoro wa 2 kutoka [blogu hii bora kuhusu IoU](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
+> *Kielelezo cha 2 kutoka [makala hii bora ya blogu kuhusu IoU](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
 
-Wazo ni rahisi - tunagawanya eneo la muingiliano kati ya maumbo mawili kwa eneo la muungano wao. Kwa maeneo mawili yanayofanana kabisa, IoU itakuwa 1, wakati kwa maeneo yasiyogusana kabisa itakuwa 0. Vinginevyo, itatofautiana kati ya 0 na 1. Kwa kawaida tunazingatia tu maboksi yale ambayo IoU iko juu ya thamani fulani.
+Wazo ni rahisi—tunagawanya eneo la makutano kati ya maumbo mawili kwa eneo la muungano wao. Kwa maeneo mawili yanayofanana kabisa, IoU itakuwa 1, ilhali kwa maeneo yasiyogusana kabisa itakuwa 0. Vinginevyo, itakuwa kati ya 0 na 1. Kwa kawaida tunazingatia tu vile visanduku vinavyofunga vitu ambavyo IoU yake inazidi thamani fulani.
 
-### Usahihi wa Wastani
+### Wastani wa Usahihi
 
-Tukidhani tunataka kupima jinsi darasa fulani la vitu $C$ linavyotambuliwa. Ili kupima hili, tunatumia kipimo cha **Usahihi wa Wastani**, ambacho huhesabiwa kama ifuatavyo:
+Tuseme tunataka kupima jinsi darasa fulani la vitu $C$ linavyotambuliwa. Ili kulipima, tunatumia vipimo vya **Wastani wa Usahihi** , ambavyo hukokotolewa kama ifuatavyo:
 
-1. Fikiria mchoro wa Usahihi-Kumbukumbu unaonyesha usahihi kulingana na thamani ya kizingiti cha utambuzi (kutoka 0 hadi 1).
-2. Kulingana na kizingiti, tutapata vitu vingi au vichache vilivyotambuliwa kwenye picha, na maadili tofauti ya usahihi na kumbukumbu.
-3. Mchoro utaonekana kama huu:
+1. Fikiria kuwa mkunjo wa Usahihi dhidi ya Urejeshaji unaonyesha usahihi kulingana na thamani ya kizingiti cha utambuzi (kutoka 0 hadi 1).
+2. Kulingana na kizingiti, tutatambua vitu vingi au vichache kwenye picha, na kupata thamani tofauti za usahihi na urejeshaji.
+3. Mkunjo utaonekana hivi:
 
 <img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png"/>
 
 > *Picha kutoka [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-Usahihi wa Wastani kwa darasa fulani $C$ ni eneo chini ya mchoro huu. Kwa usahihi zaidi, mhimili wa Kumbukumbu kwa kawaida hugawanywa katika sehemu 10, na Usahihi huhesabiwa wastani kwa pointi zote hizo:
+Wastani wa Usahihi kwa darasa fulani $C$ ni eneo lililo chini ya mkunjo huu. Kwa usahihi zaidi, mhimili wa Urejeshaji kwa kawaida hugawanywa katika sehemu 10, na Usahihi hukokotolewa kwa wastani katika pointi hizo zote:
 
 $$
-AP = {1\over11}\sum_{i=0}^{10}\mbox{Precision}(\mbox{Recall}={i\over10})
+AP = {1\juu11}\jumla_{i=0}^{10}\mbox{Usahihi}(\mbox{Urejeshaji}={i\juu10})
 $$
 
 ### AP na IoU
 
-Tutazingatia tu utambuzi ule ambao IoU iko juu ya thamani fulani. Kwa mfano, katika seti ya data ya PASCAL VOC kwa kawaida $\mbox{IoU Threshold} = 0.5$ inachukuliwa, wakati katika COCO AP hupimwa kwa maadili tofauti ya $\mbox{IoU Threshold}$.
+Tutazingatia tu utambuzi ambao IoU yake iko juu ya thamani fulani. Kwa mfano, katika seti ya data ya PASCAL VOC kwa kawaida $\mbox{Kizingiti cha IoU} = 0.5$ huchukuliwa kuwa thamani hii, ilhali katika COCO AP hupimwa kwa thamani tofauti za $\mbox{Kizingiti cha IoU}$.
 
 <img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png"/>
 
 > *Picha kutoka [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-### Usahihi wa Wastani wa Kati - mAP
+### Wastani wa Wastani wa Usahihi - mAP
 
-Kipimo kikuu cha Utambuzi wa Vitu kinaitwa **Usahihi wa Wastani wa Kati**, au **mAP**. Hii ni thamani ya Usahihi wa Wastani, wastani kwa madarasa yote ya vitu, na wakati mwingine pia kwa $\mbox{IoU Threshold}$. Kwa maelezo zaidi, mchakato wa kuhesabu **mAP** umeelezewa
-[katika blogu hii](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3)), na pia [hapa na sampuli za msimbo](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
+Kipimo kikuu cha Utambuzi wa Vitu huitwa **Wastani wa Wastani wa Usahihi**, au **mAP**. Ni thamani ya Wastani wa Usahihi, iliyokokotolewa kwa wastani katika madarasa yote ya vitu, na wakati mwingine pia katika $\mbox{Kizingiti cha IoU}$. Kwa maelezo zaidi, mchakato wa kukokotoa **mAP** umeelezwa
+[katika makala haya ya blogu](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3), na pia [hapa pamoja na mifano ya msimbo](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
 
-## Njia Tofauti za Utambuzi wa Vitu
+## Ukandamizaji Usio wa Juu Zaidi
 
-Kuna makundi mawili makuu ya algorithimu za utambuzi wa vitu:
+Kwa kawaida vitambua vitu hutabiri visanduku kadhaa vinavyopishana kwa kitu kilekile. Ili kubakiza kisanduku kimoja tu kwa kila kitu, karibu kila kitambuzi humalizia kwa kutumia **Ukandamizaji Usio wa Juu Zaidi** (NMS):
 
-* **Mitandao ya Mapendekezo ya Maeneo** (R-CNN, Fast R-CNN, Faster R-CNN). Wazo kuu ni kuzalisha **Maeneo ya Maslahi** (ROI) na kuendesha CNN juu yao, kutafuta uanzishaji wa juu zaidi. Hii ni sawa kidogo na njia rahisi, isipokuwa kwamba ROI huzalishwa kwa njia ya busara zaidi. Mojawapo ya changamoto kuu za mbinu hizi ni kwamba ni polepole, kwa sababu tunahitaji kupitisha mara nyingi CNN juu ya picha.
-* Mbinu za **kupita mara moja** (YOLO, SSD, RetinaNet). Katika usanifu huu tunabuni mtandao kutabiri madarasa na ROI kwa mara moja.
+1. Panga visanduku kulingana na alama ya uhakika na ubakize kilicho bora zaidi.
+2. Ondoa visanduku vyote vilivyosalia vinavyopishana na kisanduku kilichobakizwa kwa IoU iliyo juu ya kizingiti (k.m. 0.5) - kuna uwezekano mkubwa vinaelezea kitu kilekile.
+3. Rudia hatua hiyo kwa visanduku vilivyosalia.
 
-### R-CNN: CNN Inayozingatia Maeneo
+Kizingiti tofauti cha **alama** huondoa visanduku vyenye uhakika mdogo. Kwa pamoja, vigezo hivi viwili hudhibiti uwiano kati ya vitu visivyotambuliwa na tahadhari za uongo. Unaweza kutekeleza IoU, NMS na AP mwenyewe katika [daftari la PyTorch](ObjectDetectionPyTorch.ipynb).
 
-[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) hutumia [Utafutaji wa Kuchagua](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) kuzalisha muundo wa kihierarkia wa maeneo ya ROI, ambayo kisha hupitishwa kupitia viondoa sifa vya CNN na vianuai vya SVM ili kubaini darasa la kitu, na usawazishaji wa mstari ili kubaini m coordinates ya *maboksi ya mipaka*. [Karatasi Rasmi](https://arxiv.org/pdf/1506.01497v1.pdf)
+## Mbinu Tofauti za Utambuzi wa Vitu
+
+Kuna makundi mawili mapana ya algoriti za utambuzi wa vitu:
+
+* **Mitandao ya Kupendekeza Maeneo** (R-CNN, Fast R-CNN, Faster R-CNN). Wazo kuu ni kuzalisha **Maeneo Yanayovutia** (ROI) kisha kuendesha CNN juu yake, na kutafuta mwitikio wa juu zaidi. Hii inafanana kwa kiasi na mbinu rahisi, isipokuwa kwamba ROI huzalishwa kwa njia ya werevu zaidi. Mojawapo ya kasoro kuu za mbinu hizi ni kasi ndogo, kwa sababu tunahitaji kupitisha picha kwenye kiainisha cha CNN mara nyingi.
+* **Ya kupita mara moja** (YOLO, SSD, RetinaNet) mbinu. Katika usanifu huu tunabuni mtandao utabiri madarasa na ROI kwa upitishaji mmoja.
+
+### R-CNN: CNN Inayotegemea Maeneo
+
+[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) hutumia [Utafutaji Teule](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) kuzalisha muundo wa kihierarkia wa maeneo ya ROI, ambayo kisha hupitishwa kwenye vichimbaji vya vipengele vya CNN na viainishaji vya SVM ili kubaini darasa la kitu, na urejeshaji wa mstari ili kubaini *kisanduku kinachofunga kitu* viwianishi. [Makala Rasmi](https://arxiv.org/abs/1311.2524)
 
 ![RCNN](../../../../../translated_images/sw/rcnn1.cae407020dfb1d1f.webp)
 
@@ -95,70 +105,79 @@ Kuna makundi mawili makuu ya algorithimu za utambuzi wa vitu:
 
 ![RCNN-1](../../../../../translated_images/sw/rcnn2.2d9530bb83516484.webp)
 
-> *Picha kutoka [blogu hii](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)
+> *Picha kutoka [makala hii ya blogu](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
 
 ### F-RCNN - Fast R-CNN
 
-Mbinu hii ni sawa na R-CNN, lakini maeneo hufafanuliwa baada ya tabaka za convolution kutumika.
+Mbinu hii inafanana na R-CNN, lakini maeneo hubainishwa baada ya kutumia tabaka za konvolusheni.
 
 ![FRCNN](../../../../../translated_images/sw/f-rcnn.3cda6d9bb4188875.webp)
 
-> Picha kutoka [Karatasi Rasmi](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
+> Picha kutoka [Makala Rasmi](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
 
 ### Faster R-CNN
 
-Wazo kuu la mbinu hii ni kutumia mtandao wa neva kutabiri ROI - kinachoitwa *Mtandao wa Mapendekezo ya Maeneo*. [Karatasi](https://arxiv.org/pdf/1506.01497.pdf), 2016
+Wazo kuu la mbinu hii ni kutumia mtandao wa neva kutabiri ROI—kinachoitwa *Mtandao wa Kupendekeza Maeneo*. [Makala](https://arxiv.org/pdf/1506.01497.pdf), 2016
 
 ![FasterRCNN](../../../../../translated_images/sw/faster-rcnn.8d46c099b87ef30a.webp)
 
-> Picha kutoka [karatasi rasmi](https://arxiv.org/pdf/1506.01497.pdf)
+> Picha kutoka [makala rasmi](https://arxiv.org/pdf/1506.01497.pdf)
 
-### R-FCN: Mtandao wa Kikamilifu wa Convolutional Inayozingatia Maeneo
+### R-FCN: Mtandao wa Konvolusheni Kamili Unaotegemea Maeneo
 
-Algorithimu hii ni ya haraka zaidi kuliko Faster R-CNN. Wazo kuu ni kama ifuatavyo:
+Algoriti hii ni ya kasi zaidi hata kuliko Faster R-CNN. Wazo kuu ni kama ifuatavyo:
 
-1. Tunatoa sifa kwa kutumia ResNet-101.
-2. Sifa zinashughulikiwa na **Ramani ya Alama Inayozingatia Nafasi**. Kila kitu kutoka $C$ madarasa hugawanywa kwa maeneo $k\times k$, na tunafundisha kutabiri sehemu za vitu.
-3. Kwa kila sehemu kutoka maeneo $k\times k$ mitandao yote hupiga kura kwa madarasa ya vitu, na darasa la kitu lenye kura nyingi zaidi huchaguliwa.
+1. Tunatoa vipengele kwa kutumia ResNet-101
+1. Vipengele huchakatwa na **Ramani ya Alama Inayozingatia Nafasi**. Kila kitu kutoka katika $C$ madarasa hugawanywa katika $k\mara k$ maeneo, na tunafundisha mtandao kutabiri sehemu za vitu.
+1. Kwa kila sehemu kutoka katika $k\mara k$ maeneo, mitandao yote hupigia kura madarasa ya vitu, na darasa lenye kura nyingi zaidi huchaguliwa.
 
-![r-fcn image](../../../../../translated_images/sw/r-fcn.13eb88158b99a3da.webp)
+![picha ya r-fcn](../../../../../translated_images/sw/r-fcn.13eb88158b99a3da.webp)
 
-> Picha kutoka [karatasi rasmi](https://arxiv.org/abs/1605.06409)
+> Picha kutoka [makala rasmi](https://arxiv.org/abs/1605.06409)
 
-### YOLO - You Only Look Once
+### YOLO - Unaangalia Mara Moja Tu
 
-YOLO ni algorithimu ya wakati halisi ya kupita mara moja. Wazo kuu ni kama ifuatavyo:
+YOLO ni algoriti ya wakati halisi inayopita mara moja. Wazo kuu ni kama ifuatavyo:
 
- * Picha inagawanywa katika maeneo $S\times S$.
- * Kwa kila eneo, **CNN** inatabiri vitu $n$ vinavyowezekana, m coordinates ya *maboksi ya mipaka* na *uhakika*=*uwezekano* * IoU.
+ * Picha hugawanywa katika $S\mara S$ maeneo
+ * Kwa kila eneo, **CNN** hutabiri $n$ vitu vinavyowezekana, *viwianishi vya kisanduku kinachofunga kitu na* uwezekano wa *uhakika*=*wa* * IoU.
 
  ![YOLO](../../../../../translated_images/sw/yolo.a2648ec82ee8bb4e.webp)
 
-> Picha kutoka [karatasi rasmi](https://arxiv.org/abs/1506.02640)
+> Picha kutoka [makala rasmi](https://arxiv.org/abs/1506.02640)
 
-### Algorithimu Nyingine
+### Algoriti Nyingine
 
-* RetinaNet: [karatasi rasmi](https://arxiv.org/abs/1708.02002)
+* RetinaNet: [makala rasmi](https://arxiv.org/abs/1708.02002)
    - [Utekelezaji wa PyTorch katika Torchvision](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
    - [Utekelezaji wa Keras](https://github.com/fizyr/keras-retinanet)
-   - [Utambuzi wa Vitu na RetinaNet](https://keras.io/examples/vision/retinanet/) katika Sampuli za Keras
-* SSD (Single Shot Detector): [karatasi rasmi](https://arxiv.org/abs/1512.02325)
+   - [Utambuzi wa Vitu kwa kutumia RetinaNet](https://keras.io/examples/vision/retinanet/) katika Sampuli za Keras
+* SSD (Kitambuzi cha Risasi Moja): [makala rasmi](https://arxiv.org/abs/1512.02325)
+
+### Vitambua Vitu vya Kisasa
+
+Utambuzi wa vitu ni eneo linaloendelea kwa kasi, na usanifu ulio hapo juu ndio msingi wa mbinu zinazotumika leo:
+
+* Familia ya **YOLO** imeendelea kubadilika zaidi ya toleo la awali (YOLOv2, v3, ... na matoleo yanayotunzwa ya [Ultralytics YOLO](https://docs.ultralytics.com/) miundo). Miundo hii ni maarufu kwa programu za wakati halisi na ni rahisi kutumia kwa mistari michache tu ya Python.
+* **DETR** ([makala](https://arxiv.org/abs/2005.12872)) hutumia transformer kutabiri *seti* ya visanduku yenye ukubwa usiobadilika moja kwa moja, kwa hiyo haihitaji NMS wala mapendekezo ya maeneo yaliyobuniwa kwa mkono. Miundo ya DETR iliyofunzwa awali inapatikana katika maktaba ya [Hugging Face Transformers](https://huggingface.co/docs/transformers/tasks/object_detection) .
+* Miundo ya Faster R-CNN, RetinaNet, SSD na vitambua vitu vingine vilivyofunzwa awali kwa kutumia COCO inapatikana tayari katika [torchvision](https://pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection). Kwa vitendo, mara nyingi utaanza na modeli kama hiyo na kuifanyia mafunzo zaidi kwa kutumia data yako mwenyewe.
 
 ## ✍️ Mazoezi: Utambuzi wa Vitu
 
-Endelea kujifunza katika daftari lifuatalo:
+Endelea kujifunza katika daftari zifuatazo:
 
-[ObjectDetection.ipynb](ObjectDetection.ipynb)
+* [ObjectDetection.ipynb](ObjectDetection.ipynb) - mbinu rahisi ya kutumia vigae na modeli rahisi ya urejeshaji wa kisanduku kinachofunga kitu katika Keras.
+* [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) - tekeleza IoU, ukandamizaji usio wa juu zaidi na Wastani wa Usahihi kuanzia mwanzo, kisha endesha kitambuzi cha vitu kilichofunzwa awali kutoka `torchvision` kwenye picha halisi.
 
 ## Hitimisho
 
-Katika somo hili umejifunza njia mbalimbali za kutekeleza utambuzi wa vitu!
+Katika somo hili umejifunza kwa muhtasari wa haraka njia mbalimbali zinazoweza kutumiwa kutekeleza utambuzi wa vitu!
 
 ## 🚀 Changamoto
 
-Soma makala na daftari hizi kuhusu YOLO na ujaribu mwenyewe:
+Soma makala na daftari hizi kuhusu YOLO na ujaribu mwenyewe
 
-* [Blogu nzuri](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) inayofafanua YOLO
+* [Makala nzuri ya blogu](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) inayoelezea YOLO
  * [Tovuti rasmi](https://pjreddie.com/darknet/yolo/)
  * Yolo: [Utekelezaji wa Keras](https://github.com/experiencor/keras-yolo2), [daftari la hatua kwa hatua](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
  * Yolo v2: [Utekelezaji wa Keras](https://github.com/experiencor/keras-yolo2), [daftari la hatua kwa hatua](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
@@ -168,12 +187,16 @@ Soma makala na daftari hizi kuhusu YOLO na ujaribu mwenyewe:
 ## Mapitio na Kujisomea
 
 * [Utambuzi wa Vitu](https://tjmachinelearning.com/lectures/1718/obj/) na Nikhil Sardana
-* [Ulinganisho mzuri wa algorithimu za utambuzi wa vitu](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
-* [Mapitio ya Algorithimu za Kujifunza Kina kwa Utambuzi wa Vitu](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
-* [Utangulizi wa Hatua kwa Hatua kwa Algorithimu za Msingi za Utambuzi wa Vitu](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
-* [Utekelezaji wa Faster R-CNN kwa Python kwa Utambuzi wa Vitu](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
+* [Ulinganisho mzuri wa algoriti za utambuzi wa vitu](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
+* [Mapitio ya Algoriti za Kujifunza kwa Kina za Utambuzi wa Vitu](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
+* [Utangulizi wa Hatua kwa Hatua wa Algoriti za Msingi za Utambuzi wa Vitu](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
+* [Utekelezaji wa Faster R-CNN katika Python kwa Utambuzi wa Vitu](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
 
-## [Kazi: Utambuzi wa Vitu](lab/README.md)
+## [Kazi ya Nyumbani: Utambuzi wa Vitu](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

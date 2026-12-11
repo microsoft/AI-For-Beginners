@@ -1,27 +1,31 @@
 # Kuchangia
 
-Mradi huu unakaribisha michango na mapendekezo. Michango mingi inahitaji wewe
-kukubaliana na Mkataba wa Leseni ya Mchangiaji (CLA) unaoeleza kuwa una haki ya,
-na kwa kweli unatoa, ruhusa kwetu kutumia mchango wako. Kwa maelezo zaidi, tembelea
+Mradi huu unakaribisha michango na mapendekezo. Michango mingi inakuhitaji
+ukubali Mkataba wa Leseni ya Mchangiaji (CLA) ukithibitisha kuwa una haki ya,
+na kwa kweli unatupatia, haki za kutumia mchango wako. Kwa maelezo zaidi, tembelea
 https://cla.microsoft.com.
 
-Unapowasilisha ombi la kuvuta (pull request), CLA-bot itatambua kiotomatiki kama unahitaji
-kutoa CLA na kuipamba PR ipasavyo (mfano, lebo, maoni). Fuata tu
-maelekezo yaliyotolewa na bot. Utahitaji kufanya hivi mara moja tu kwenye hifadhi zote zinazotumia CLA yetu.
+Unapotuma ombi la kuvuta mabadiliko, roboti ya CLA itabaini kiotomatiki kama unahitaji
+kuwasilisha CLA na kuweka lebo inayofaa kwenye PR (kwa mfano, lebo au maoni). Fuata tu
+maelekezo yaliyotolewa na roboti. Utahitaji kufanya hivi mara moja tu katika hazina zote zinazotumia CLA yetu.
 
-Mradi huu umechukua [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-Kwa maelezo zaidi angalia [Maswali Yanayoulizwa Mara kwa Mara kuhusu Kanuni za Maadili](https://opensource.microsoft.com/codeofconduct/faq/)
-au wasiliana na [opencode@microsoft.com](mailto:opencode@microsoft.com) kwa maswali au maoni ya ziada.
+Mradi huu umechukua [Kanuni za Maadili za Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/).
+Kwa maelezo zaidi, angalia [Maswali Yanayoulizwa Mara kwa Mara kuhusu Kanuni za Maadili](https://opensource.microsoft.com/codeofconduct/faq/)
+au wasiliana na [opencode@microsoft.com](mailto:opencode@microsoft.com) ukiwa na maswali au maoni mengine.
 
-# Kutafuta Michango
+# Tunatafuta Michango
 
-Kwa sasa tunatafuta michango kwa mada zifuatazo:
+Kwa sasa tunatafuta kwa bidii michango kuhusu mada zifuatazo:
 
-- [ ] Andika sehemu kuhusu Kujifunza Kuimarisha Kina (Deep Reinforcement Learning)
-- [ ] Boresha sehemu + daftari kuhusu Utambuzi wa Vitu (Object Detection)
-- [ ] PyTorch Lightning (kwa [sehemu hii](https://github.com/microsoft/AI-For-Beginners/blob/main/3-NeuralNetworks/05-Frameworks/README.md))
-- [ ] Andika sehemu + mifano kuhusu Utambuzi wa Huluki Jina (Named Entity Recognition)
-- [ ] Unda mifano ya kufundisha embeddings zetu wenyewe kwa [sehemu hii](https://github.com/microsoft/AI-For-Beginners/tree/main/5-NLP/15-LanguageModeling)
+- [ ] Andika sehemu kuhusu Ujifunzaji wa Kuimarisha wa Kina
+- [ ] Boresha sehemu na daftari kuhusu Utambuzi wa Vitu
+- [ ] PyTorch Lightning (kwa [sehemu hii](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/README.md))
+- [ ] Andika sehemu na mifano kuhusu Utambuzi wa Huluki Zenye Majina
+- [ ] Unda mifano ya kufunza embedding zetu wenyewe kwa [sehemu hii](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/5-NLP/15-LanguageModeling)
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
