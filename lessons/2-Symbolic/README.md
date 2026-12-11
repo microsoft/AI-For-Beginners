@@ -74,7 +74,7 @@ Program Length | | | 5-5000 lines |
 Block Syntax | Indent | | |
 
 3. **Procedural representations** are based on representing knowledge by a list of actions that can be executed when a certain condition occurs.
-   - Production rules are if-then statements that allow us to draw conclusions. For example, a toy rule might say **IF** an animal has feathers **THEN** classify it as a bird. Real-world rules can have exceptions and need expert review; a simple rule is not a medical diagnosis.
+   - Production rules are if-then statements that allow us to draw conclusions. For example, a toy rule might say **IF** an animal has feathers **THEN** classify it as a bird. Real-world rules usually have exceptions, so experts need to review them before a system relies on them.
    - Algorithms can be considered another form of procedural representation, although they are almost never used directly in knowledge-based systems.
 
 4. **Logic** was originally proposed by Aristotle as a way to represent universal human knowledge.
@@ -160,11 +160,11 @@ At the end of 20th century there was an initiative to use knowledge representati
 
 - A special knowledge representation based on **[description logics](https://en.wikipedia.org/wiki/Description_logic)** (DL). It is similar to frame knowledge representation, because it builds a hierarchy of objects with properties, but it has formal logical semantics and inference. There is a whole family of DLs which balance between expressiveness and algorithmic complexity of inference.
 - Distributed knowledge representation, where all concepts are represented by a global URI identifier, making it possible to create knowledge hierarchies that span the internet.
-- A family of standards for knowledge description: RDF (Resource Description Framework), RDFS (RDF Schema), and OWL (Web Ontology Language). RDF can be serialized in formats including Turtle and RDF/XML; it is not limited to XML.
+- A family of standards for knowledge description: RDF (Resource Description Framework), RDFS (RDF Schema), and OWL (Web Ontology Language). RDF can be written in several text formats, such as Turtle and RDF/XML, so it is not limited to XML.
 
 A core concept in the Semantic Web is a concept of **Ontology**. It refers to a explicit specification of a problem domain using some formal knowledge representation. The simplest ontology can be just a hierarchy of objects in a problem domain, but more complex ontologies will include rules that can be used for inference.
 
-RDF represents statements as subject-predicate-object **triples**. Identifiers called IRIs can identify resources and predicates; objects can also be literal values, and subjects or objects can be blank nodes. For example, these illustrative triples describe a creation date and creator:
+RDF stores each fact as a **triple**: subject, predicate, object. Subjects and predicates are usually identified by IRIs, which look like web addresses. The object can be an IRI or a plain value, such as a date. For example, these illustrative triples give a creation date and a creator:
 
 <img src="images/triplet.png" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
