@@ -59,9 +59,13 @@ class LessonLogicTests(unittest.TestCase):
 
             def reset(self, *, seed):
                 self.seeds.append(seed)
+                self.stepped = False
                 return seed, {}
 
             def step(self, action):
+                if self.stepped:
+                    raise AssertionError("Evaluation continued after the episode ended")
+                self.stepped = True
                 # Alternate task termination and a time-limit truncation.
                 terminal = len(self.seeds) % 2 == 1
                 return 0, float(self.seeds[-1]), terminal, not terminal, {}

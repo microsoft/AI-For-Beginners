@@ -154,6 +154,14 @@ Continue your learning in the following notebooks:
 * [RL in PyTorch](CartPole-RL-PyTorch.ipynb)
 * [Deep Q-Network (DQN) in PyTorch](CartPole-DQN-PyTorch.ipynb)
 
+### DQN execution record
+
+**EXECUTED-FULL, December 12, 2026:** All 11 code cells ran in a fresh Linux Docker container without network access, with Python 3.12.16, PyTorch 2.15.0+cu132 (CPU only), Gymnasium 1.4.0, NumPy 1.26.4 and Matplotlib 3.9.4. The container had a two-CPU limit; PyTorch used one CPU thread. Training seed 0 ran all 400 episodes and 46,301 environment steps. Training wall time was 83.2 seconds; the full notebook took 89.688 seconds.
+
+The selected checkpoint's best 20-episode training average was 282.4. On 10 separate evaluation episodes (seeds 10000-10009), the greedy policy earned a mean reward of 277.6, standard deviation 60.3 and range 188-420. The 50-episode random baseline (seeds 10000-10049) earned a mean of 20.2, standard deviation 8.0 and range 9-50. The notebook includes the real outputs and training plot. This run improved on random actions, but did **not** solve CartPole at its 500-step limit.
+
+**NOT RUN:** GPU execution, interactive rendering, other operating systems and the optional challenge experiments. These results describe one training seed, not reliability across seeds or a guarantee for another computer.
+
 ## Other RL Tasks
 
 Reinforcement Learning nowadays is a fast growing field of research. Some of the interesting examples of reinforcement learning are:
