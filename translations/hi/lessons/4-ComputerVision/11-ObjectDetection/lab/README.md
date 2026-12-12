@@ -1,14 +1,14 @@
-# हॉलीवुड हेड्स डेटासेट का उपयोग करके हेड डिटेक्शन
+# Hollywood Heads Dataset का उपयोग करके हेड डिटेक्शन
 
-[AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) से लैब असाइनमेंट।
+का लैब असाइनमेंट [शुरुआती लोगों के लिए AI पाठ्यक्रम](https://github.com/microsoft/ai-for-beginners).
 
 ## कार्य
 
-वीडियो सर्विलांस कैमरा स्ट्रीम पर लोगों की संख्या गिनना एक महत्वपूर्ण कार्य है, जो हमें दुकानों में आगंतुकों की संख्या, रेस्तरां में व्यस्त समय आदि का अनुमान लगाने में मदद करेगा। इस कार्य को हल करने के लिए, हमें विभिन्न कोणों से मानव सिर का पता लगाने में सक्षम होना चाहिए। मानव सिर का पता लगाने के लिए ऑब्जेक्ट डिटेक्शन मॉडल को प्रशिक्षित करने के लिए, हम [हॉलीवुड हेड्स डेटासेट](https://www.di.ens.fr/willow/research/headdetection/) का उपयोग कर सकते हैं।
+वीडियो निगरानी कैमरे की फ़ीड में लोगों की संख्या गिनना एक महत्वपूर्ण कार्य है, जिससे हम दुकानों में आने वाले लोगों की संख्या, रेस्तराँ के व्यस्त समय आदि का अनुमान लगा सकते हैं। इस कार्य को हल करने के लिए, हमें अलग-अलग कोणों से मानव सिरों का पता लगाने में सक्षम होना होगा। मानव सिरों का पता लगाने वाला ऑब्जेक्ट डिटेक्शन मॉडल प्रशिक्षित करने के लिए, हम इसका उपयोग कर सकते हैं [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## डेटासेट
 
-[हॉलीवुड हेड्स डेटासेट](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) में 369,846 मानव सिर शामिल हैं, जो हॉलीवुड फिल्मों के 224,740 मूवी फ्रेम्स में एनोटेट किए गए हैं। इसे [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC) फॉर्मेट में प्रदान किया गया है, जहां प्रत्येक इमेज के लिए एक XML विवरण फ़ाइल भी होती है, जो इस प्रकार दिखती है:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) में हॉलीवुड फ़िल्मों के 224,740 फ़्रेमों में चिह्नित 369,846 मानव सिर शामिल हैं। इसे [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) फ़ॉर्मैट में उपलब्ध कराया गया है, जहाँ प्रत्येक छवि के लिए एक XML विवरण फ़ाइल भी होती है, जो इस तरह दिखती है:
 
 ```xml
 <annotation>
@@ -48,19 +48,24 @@
 </annotation>
 ```
 
-इस डेटासेट में केवल एक ऑब्जेक्ट क्लास `head` है, और प्रत्येक सिर के लिए आपको बॉक्स की सीमाओं के निर्देशांक मिलते हैं। आप XML को Python लाइब्रेरीज़ का उपयोग करके पार्स कर सकते हैं, या [इस लाइब्रेरी](https://pypi.org/project/pascal-voc/) का उपयोग करके सीधे PASCAL VOC फॉर्मेट के साथ काम कर सकते हैं।
+इस डेटासेट में वस्तुओं का केवल एक वर्ग है `head`, और प्रत्येक सिर के लिए आपको बाउंडिंग बॉक्स के निर्देशांक मिलते हैं। आप Python लाइब्रेरी का उपयोग करके XML को पार्स कर सकते हैं, या सीधे PASCAL VOC फ़ॉर्मैट के साथ काम करने के लिए इसका उपयोग कर सकते हैं [यह लाइब्रेरी](https://pypi.org/project/pascal-voc/) ।
 
-## ऑब्जेक्ट डिटेक्शन का प्रशिक्षण
+## ऑब्जेक्ट डिटेक्शन का प्रशिक्षण 
 
-आप ऑब्जेक्ट डिटेक्शन मॉडल को निम्नलिखित तरीकों में से किसी एक का उपयोग करके प्रशिक्षित कर सकते हैं:
+आप निम्नलिखित में से किसी एक तरीके से ऑब्जेक्ट डिटेक्शन मॉडल को प्रशिक्षित कर सकते हैं:
 
-* [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) और इसका Python API का उपयोग करके क्लाउड में प्रोग्रामेटिक रूप से मॉडल को प्रशिक्षित करें। कस्टम विजन कुछ सौ इमेज से अधिक का उपयोग मॉडल को प्रशिक्षित करने के लिए नहीं कर सकता, इसलिए आपको डेटासेट को सीमित करना पड़ सकता है।
-* [Keras tutorial](https://keras.io/examples/vision/retinanet/) के उदाहरण का उपयोग करके RetunaNet मॉडल को प्रशिक्षित करें।
-* [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) में उपलब्ध मॉड्यूल का उपयोग करें।
+* का उपयोग करके [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) और इसके Python API से क्लाउड में मॉडल को प्रोग्रामेटिक रूप से प्रशिक्षित करके। Custom Vision मॉडल को प्रशिक्षित करने के लिए कुछ सौ से अधिक छवियों का उपयोग नहीं कर पाएगा, इसलिए आपको डेटासेट को सीमित करना पड़ सकता है।
+* से उदाहरण का उपयोग करके [Keras ट्यूटोरियल](https://keras.io/examples/vision/retinanet/) से RetinaNet मॉडल को प्रशिक्षित करने के लिए।
+* का उपयोग करके [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) torchvision में अंतर्निर्मित मॉड्यूल।
+* torchvision से पहले से प्रशिक्षित डिटेक्टर को फ़ाइन-ट्यून करके, जैसा कि इसमें बताया गया है [TorchVision ऑब्जेक्ट डिटेक्शन फ़ाइन-ट्यूनिंग ट्यूटोरियल](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). डेटासेट के छोटे उपसमूह पर अच्छा परिणाम पाने का यह सबसे तेज़ तरीका है; [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) नोटबुक दिखाती है कि ऐसे डिटेक्टर को कैसे लोड और चलाया जाए।
 
-## निष्कर्ष
+## मुख्य निष्कर्ष
 
-ऑब्जेक्ट डिटेक्शन एक ऐसा कार्य है जिसकी उद्योग में अक्सर आवश्यकता होती है। जबकि कुछ सेवाएं हैं जो ऑब्जेक्ट डिटेक्शन करने के लिए उपयोग की जा सकती हैं (जैसे [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), यह समझना महत्वपूर्ण है कि ऑब्जेक्ट डिटेक्शन कैसे काम करता है और अपने स्वयं के मॉडल को प्रशिक्षित करने में सक्षम होना चाहिए।
+उद्योग में अक्सर ऑब्जेक्ट डिटेक्शन की आवश्यकता होती है। हालाँकि ऑब्जेक्ट डिटेक्शन करने के लिए कुछ सेवाएँ उपलब्ध हैं (जैसे कि [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), फिर भी यह समझना महत्वपूर्ण है कि ऑब्जेक्ट डिटेक्शन कैसे काम करता है और अपने मॉडल को स्वयं प्रशिक्षित करने में सक्षम होना भी।
 
-**अस्वीकरण**:  
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनुवादित किया गया है। जबकि हम सटीकता के लिए प्रयासरत हैं, कृपया ध्यान दें कि स्वचालित अनुवाद में त्रुटियां या अशुद्धियां हो सकती हैं। मूल भाषा में उपलब्ध मूल दस्तावेज़ को प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

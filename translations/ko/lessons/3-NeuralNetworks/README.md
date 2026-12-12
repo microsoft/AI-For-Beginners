@@ -1,51 +1,51 @@
 # 신경망 소개
 
-![낙서로 표현한 신경망 소개 내용 요약](../../../../translated_images/ko/ai-neuralnetworks.1c687ae40bc86e83.webp)
+![낙서로 표현한 신경망 입문 콘텐츠 요약](../../../../translated_images/ko/ai-neuralnetworks.1c687ae40bc86e83.webp)
 
-서론에서 논의했듯이, 지능을 달성하는 방법 중 하나는 **컴퓨터 모델** 또는 <strong>인공 두뇌</strong>를 훈련시키는 것입니다. 20세기 중반부터 연구자들은 다양한 수학적 모델을 시도해 왔으며, 최근 몇 년간 이 방향이 크게 성공을 거두었습니다. 뇌의 이러한 수학적 모델은 <strong>신경망</strong>이라고 불립니다.
+서론에서 논의했듯이, 지능을 구현하는 방법 중 하나는 **컴퓨터 모델** 또는 **인공 두뇌를 학습시키는 것입니다**. 20세기 중반부터 연구자들은 다양한 수학적 모델을 시도했고, 최근 들어 이 접근법이 매우 성공적임이 입증되었습니다. 뇌를 모방한 이러한 수학적 모델을 **신경망이라고 부릅니다**.
 
-> 때로 신경망은 모델임을 나타내기 위해 *인공 신경망*(Artificial Neural Networks, ANNs)이라고 부르기도 합니다. 이는 실제 뉴런 네트워크가 아님을 강조하는 표현입니다.
+> 신경망은 때때로 *인공 신경망*, 이라고도 부르는데, 실제 뉴런으로 이루어진 네트워크가 아니라 모델을 가리킨다는 점을 나타내기 위해서입니다.
 
-## 머신 러닝
+## 기계 학습
 
-신경망은 <strong>머신 러닝</strong>이라는 더 큰 학문 분야의 일부로, 머신 러닝은 데이터를 사용해 문제를 해결할 수 있는 컴퓨터 모델을 학습시키는 것이 목표입니다. 머신 러닝은 인공지능의 큰 부분을 차지하지만, 이 교육 과정에서는 고전적인 머신 러닝은 다루지 않습니다.
+신경망은 다음과 같은 더 큰 분야의 일부입니다 **기계 학습**, 이 분야의 목표는 데이터를 사용해 문제를 해결할 수 있는 컴퓨터 모델을 학습시키는 것입니다. 기계 학습은 인공지능의 큰 부분을 차지하지만, 이 커리큘럼에서는 전통적인 기계 학습을 다루지 않습니다.
 
-> 고전 머신 러닝에 대해 더 알고 싶다면, 별도의 **[초보자를 위한 머신 러닝](http://github.com/microsoft/ml-for-beginners)** 교육 과정을 방문하세요.
+> 별도로 마련된 **[초보자를 위한 기계 학습](http://github.com/microsoft/ml-for-beginners)** 커리큘럼을 방문해 전통적인 기계 학습에 대해 더 알아보세요.
 
-머신 러닝에서는 예제 데이터셋 <strong>X</strong>와 해당하는 출력 값 <strong>Y</strong>가 있다고 가정합니다. 예제는 종종 <strong>특징(feature)</strong>으로 구성된 N차원 벡터이고, 출력은 <strong>레이블(label)</strong>이라고 불립니다.
+기계 학습에서는 예제 데이터 세트가 있다고 가정합니다. **X**, 그리고 이에 대응하는 출력값 **Y**. 예제는 흔히 다음으로 이루어진 N차원 벡터입니다. <strong>특성</strong>, 출력값은 <strong>레이블</strong>.
 
-우리는 가장 흔한 두 가지 머신 러닝 문제를 고려할 것입니다:
+가장 흔한 두 가지 기계 학습 문제를 살펴보겠습니다.
 
-* 입력 객체를 두 개 이상의 클래스로 분류해야 하는 **분류(classification)** 문제
-* 각 입력 샘플에 대해 숫자 값을 예측해야 하는 **회귀(regression)** 문제
+* <strong>분류</strong>, 입력 객체를 두 개 이상의 클래스로 분류해야 하는 문제입니다.
+* <strong>회귀</strong>, 각 입력 샘플에 대해 숫자 값을 예측해야 하는 문제입니다.
 
-> 입력과 출력을 텐서로 표현할 때, 입력 데이터셋은 M×N 크기의 행렬이며 M은 샘플 수, N은 특징 수를 의미합니다. 출력 레이블 Y는 크기 M인 벡터입니다.
+> 입력과 출력을 텐서로 나타내면, 입력 데이터 세트는 크기가 M&times;N인 행렬입니다. 여기서 M은 샘플 수이고 N은 특성 수입니다. 출력 레이블 Y는 크기가 M인 벡터입니다.
 
-이 교육 과정에서는 신경망 모델에만 집중할 것입니다.
+이 커리큘럼에서는 신경망 모델에만 초점을 맞춥니다.
 
 ## 뉴런 모델
 
-생물학에서 우리는 뇌가 여러 개의 "입력"(수상돌기)과 하나의 "출력"(축삭)을 가진 신경세포(뉴런)로 구성되어 있다는 것을 알고 있습니다. 수상돌기와 축삭 모두 전기 신호를 전달할 수 있으며, 이들 사이의 연결인 시냅스는 다양한 전도성을 가질 수 있고 신경전달물질에 의해 조절됩니다.
+생물학을 통해 우리 뇌가 신경 세포 (뉴런)로 이루어져 있으며, 각 세포에는 여러 개의 '입력'인 (수상돌기) 와 하나의 '출력'인 (축삭)이 있다는 것을 알고 있습니다. 수상돌기와 축삭은 모두 전기 신호를 전달할 수 있으며, 시냅스로 알려진 이들 사이의 연결은 신경전달물질에 의해 조절되어 전도도가 다양하게 나타날 수 있습니다.
 
 ![뉴런 모델](../../../../translated_images/ko/synapse-wikipedia.ed20a9e4726ea1c6.webp) | ![뉴런 모델](../../../../translated_images/ko/artneuron.1a5daa88d20ebe6f.webp)
 ----|----
-실제 뉴런 *([이미지](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) 위키피디아 출처)* | 인공 뉴런 *(저자 이미지)*
+실제 뉴런 *([이미지](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) Wikipedia에서)* | 인공 뉴런 *(저자 제작 이미지)*
 
-따라서 뉴런의 가장 단순한 수학 모델은 여러 입력 X<sub>1</sub>, ..., X<sub>N</sub>과 출력 Y, 그리고 일련의 가중치 W<sub>1</sub>, ..., W<sub>N</sub>를 포함합니다. 출력은 다음과 같이 계산됩니다:
+따라서 뉴런의 가장 단순한 수학적 모델에는 여러 입력 X<sub>1</sub>, ..., X<sub>N</sub> 과 출력 Y, 그리고 일련의 가중치 W<sub>1</sub>, ..., W<sub>N</sub>가 포함됩니다. 출력은 다음과 같이 계산됩니다.
 
 <img src="../../../../translated_images/ko/netout.1eb15eb76fd76731.webp" alt="Y = f\left(\sum_{i=1}^N X_iW_i\right)" width="131" height="53" align="center"/>
 
-여기서 f는 어떤 비선형 <strong>활성화 함수</strong>입니다.
+여기서 f는 어떤 비선형 **활성화 함수**.
 
-> 초기 뉴런 모델들은 1943년 Warren McCullock과 Walter Pitts가 발표한 고전 논문 [A logical calculus of the ideas immanent in nervous activity](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf)에서 설명되었습니다. Donald Hebb는 그의 저서 "[The Organization of Behavior: A Neuropsychological Theory](https://books.google.com/books?id=VNetYrB8EBoC)"에서 이러한 네트워크를 학습시키는 방법을 제안했습니다.
+> 초기 뉴런 모델은 고전 논문 [신경 활동에 내재한 관념에 관한 논리적 계산](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) 에서 Warren McCullock과 Walter Pitts가 1943년에 설명했습니다. Donald Hebb는 저서 "[행동의 조직: 신경심리학적 이론](https://books.google.com/books?id=VNetYrB8EBoC)"에서 이러한 네트워크를 학습시키는 방법을 제안했습니다.
 
-## 이 섹션에서
+## 이 절에서
 
-이 섹션에서는 다음을 배웁니다:
-* [퍼셉트론](03-Perceptron/README.md), 두 개의 클래스 분류를 위한 초기 신경망 모델 중 하나
-* [다층 네트워크](04-OwnFramework/README.md)와 짝을 이루는 노트북 [자체 프레임워크 구축 방법](04-OwnFramework/OwnFramework.ipynb)
-* [신경망 프레임워크](05-Frameworks/README.md)와 함께하는 노트북들: [PyTorch](05-Frameworks/IntroPyTorch.ipynb)와 [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
-* [과적합](../../../../lessons/3-NeuralNetworks/05-Frameworks#overfitting)
+이 절에서는 다음 내용을 학습합니다.
+* [퍼셉트론](03-Perceptron/README.md)두 클래스 분류를 위한 초기 신경망 모델 중 하나
+* [다층 네트워크](04-OwnFramework/README.md) 함께 제공되는 노트북 [자체 프레임워크를 만드는 방법](04-OwnFramework/OwnFramework.ipynb)
+* [신경망 프레임워크](05-Frameworks/README.md)다음 노트북과 함께 살펴봅니다: [PyTorch](05-Frameworks/IntroPyTorch.ipynb) 및 [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
+* [과적합](05-Frameworks/README.md#overfitting)
 
 ---
 
