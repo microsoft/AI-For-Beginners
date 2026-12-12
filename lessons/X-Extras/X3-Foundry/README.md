@@ -97,7 +97,7 @@ In a class, your instructor usually prepares the project, the deployment and the
 | A model deployment in that project | a deployment whose model supports the Responses API and tool calling, in a region where you have quota. This extra does not recommend a model: ask your instructor which deployment to use. It should stay available for at least six months after your class, so check its retirement date |
 | Microsoft Entra sign-in | the Azure CLI, signed in with `az login` ([install it](https://learn.microsoft.com/cli/azure/install-azure-cli)) |
 | A role | **Foundry User** on your project or its Foundry resource (see below) |
-| Python | 3.11 to 3.14. The scripts stop with a message outside this range. Our offline tests and our live run used Python 3.13.14 on Windows only |
+| Python | 3.11 to 3.14. The scripts stop with a message outside this range. Our live run used Python 3.13.14 on Windows. Our offline tests pass on Windows with Python 3.11, 3.12, 3.13 and 3.14 |
 | Disk space | about 110 MB for the Python packages |
 | Time | measured once on Windows, so not a promise: script 01 took about 10 seconds, script 03 about 24 (creating the agent took about 11 of them), script 04 with `--limit 5` about 36, and the full script 04 about 78. Signing in can add about a second while the sign-in library tries other credential sources before it uses your `az login` session. The first start of each script can take longer because Python loads large packages (30 to 60 seconds in some of our offline runs on a busy Windows computer) |
 
@@ -331,7 +331,7 @@ When the service answers with an error, the scripts print a short explanation on
 
 | What | Status | Details |
 |---|---|---|
-| The offline tests in `tests/` | **Executed** | all of them pass on Python 3.13.14 on Windows, which is our only lane. They check the request shapes, the scorer, the tool guard rails, the cleanup and this README against a fake service. One test, the dataset comparison with the Foundry Local extra, is skipped when that folder is missing |
+| The offline tests in `tests/` | **Executed** | all of them pass on Windows with Python 3.11, 3.12, 3.13 and 3.14: on 3.13.14 in our lab environment, and on the others in a new virtual environment made from `requirements.txt`. They check the request shapes, the scorer, the tool guard rails, the cleanup and this README against a fake service. One test, the dataset comparison with the Foundry Local extra, is skipped when that folder is missing |
 | Script 01, the first response | **Executed in full** | one live run against a Foundry project with a GlobalStandard gpt-5.4-mini deployment, 2026-12-11, with a native deployment: 2 requests, 1 model call, about 10 seconds, response status `completed`. The deployment report matched the deployment, and the `Model:` line printed the deployment name |
 | The listing in part 2 of `02_model_connections.md` | **Executed in full** | 2 read-only requests. The deployment list showed our deployment with its model, version and type, and the connections list was empty. The account held broader roles than Foundry User, so this does not show what Foundry User alone can read |
 | Script 03, the prompt agent | **Executed in full** | 6 requests, 3 model calls, about 24 seconds (creating the agent took about 11 of them). The stored version used the deployment, the tool round trip worked, the agent was deleted, and a later look-up found no agent of ours left over |
@@ -345,7 +345,7 @@ When the service answers with an error, the scripts print a short explanation on
 | Any other model or deployment type | **Not run** | the live run used one deployment |
 | The lifecycle check of the model in our live run | **Rejected** | on 2026-12-11 the course's lifecycle check (`etc/model-preflight`) rejected this deployment as a long-lived sample. Microsoft Learn gives the model's retirement date (2027-09-21) but no deprecation date, and its policy puts the deprecation stage, after which only existing customers can use a model, 12 months after launch, about 2027-03-17. That is inside the six months that this course asks for. We also did not read the deployment's upgrade policy. This is why the extra names no model for you to deploy: run the check on the model that you choose |
 | Everything else that describes live behaviour | **Not run** | it comes from Microsoft Learn and from the installed package source |
-| Python 3.11, 3.12 and 3.14 | **Not run** | the packages' metadata allows them, but we did not run the tests or the scripts there. Our live run used Python 3.13.14 on Windows |
+| The scripts against a real project on Python 3.11, 3.12 and 3.14 | **Not run** | we ran the offline tests there, but not the scripts. Our live run used Python 3.13.14 on Windows |
 | macOS and Linux | **Not run** | the bash commands are written from the PowerShell ones and have not been run |
 | The portal steps and role names | **Not run** | they come from Microsoft Learn as we read it. We did not click through the portal, and menu names move |
 | Newer package releases | **Not run** | newer releases exist than the ones pinned in `requirements.txt`. Upgrade only after you re-run the offline tests |

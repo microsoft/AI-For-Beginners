@@ -2,7 +2,7 @@
 # These exact versions were installed and exercised against an offline fake of the service (see README.md,
 # "Run the offline tests") and once against a real project (see README.md, "What We Tested, and What We Did Not").
 #
-# Python 3.11 to 3.14. Only 3.13 was exercised, on Windows.
+# Python 3.11 to 3.14. The offline tests passed on all four, on Windows. The live run used 3.13, on Windows.
 # Install into a fresh virtual environment (not the course's conda environment):
 #
 #     pip install -r requirements.txt

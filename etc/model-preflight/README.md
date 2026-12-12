@@ -43,9 +43,10 @@ python -m unittest discover -s etc/model-preflight/tests -v
 
 The tests need no network, no Azure subscription and no Foundry Local. They use
 the files in `fixtures/` and test doubles, and they fail if a preflight opens a
-network connection. They have been run on Python 3.13 only. Some tests write
-short-lived `scratch-*` folders next to the test files and remove them; delete
-any that remain after an interrupted run.
+network connection. They pass on Python 3.10, 3.11, 3.12, 3.13, 3.14 and 3.15.2
+(run on Windows only, on 2026-12-12). Some tests write short-lived `scratch-*`
+folders next to the test files and remove them; delete any that remain after an
+interrupted run.
 
 ## Lifecycle preflight
 
@@ -535,5 +536,7 @@ them from the sources before you rely on them for a new decision.
 - A date and time without an offset is read as UTC.
 - The guard tests are tripwires, not proofs. They look at imports and names and
   cannot show that no code path reaches the network.
-- The tests were run on Python 3.13 only. The Python 3.15 case is checked with
-  a described environment, not a real 3.15 interpreter.
+- The tests were run on Windows only, on Python 3.10 to 3.15.2. The Python 3.15
+  case of the Foundry Local preflight is checked with a described environment,
+  not with an SDK on a real 3.15 interpreter, because the pinned SDK does not
+  support 3.15.

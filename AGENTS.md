@@ -142,7 +142,7 @@ Run commands from the repository root.
 | What | Command | Needs |
 |---|---|---|
 | Notebook harness tests | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
-| Model preflight tests | `python -m unittest discover -s etc/model-preflight/tests -v` | Standard library only. Run on Python 3.13. |
+| Model preflight tests | `python -m unittest discover -s etc/model-preflight/tests -v` | Standard library only. Passes on Python 3.10 to 3.15. |
 | NLP helper tests | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. One optional parity test is skipped unless torchtext is installed. |
 | Compatibility checker tests | `python -m unittest discover -s etc/compat-check/tests -v` | Standard library only. The checker itself needs network access to the package index. See [etc/compat-check/README.md](./etc/compat-check/README.md). |
 | MAI image lab tests | `cd lessons/4-ComputerVision/X1-MAIVision`, then `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` in that folder. The tests are offline and use a fake server. |

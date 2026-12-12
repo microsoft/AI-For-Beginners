@@ -60,6 +60,7 @@ A content refresh. It moves notebooks to current libraries and models, corrects 
 
 - The [setup](./lessons/0-course-setup/setup.md) and [how to run](./lessons/0-course-setup/how-to-run.md) guides are updated. The supported Python versions are now stated: Python 3.11 or 3.12, as [troubleshoot.md](./troubleshoot.md) explains.
 - `requirements.txt`, `.devcontainer/requirements.txt` and `binder/requirements.txt` add Gymnasium and PyTorch Lightning, and Binder's Keras pin is fixed.
+- The root and dev container requirements now pin `transformers` 5.26.0 and `tokenizers` 0.23.3, and none of the three files lists the old `gym` package any more, because no lesson imports it (the lessons use Gymnasium). We installed these pins in a new Python 3.12 environment (TensorFlow 2.17.0, Keras 3.16.0): `pip check` was clean, two TensorFlow notebooks ran in full, and the first six cells of four more ran. The other TensorFlow notebooks were not run on this stack.
 - The README explains the choice between a local and a hosted model route, and how-to-run points to optional language-model extras.
 - The environment files (`environment.yml` in the root, `.devcontainer` and `binder`) and the dev container image no longer install torchtext and torchdata. No lesson imports them, and the last torchtext release is built for PyTorch 2.3.0, so keeping it held PyTorch back.
 - `lessons/5-NLP/requirements-pytorch.txt` replaces its historical pins with what the notebooks import, and `lessons/5-NLP/requirements-tf.txt` moves to TensorFlow 2.21 and Keras 3.
@@ -69,6 +70,7 @@ A content refresh. It moves notebooks to current libraries and models, corrects 
 - [etc/notebook-tests](./etc/notebook-tests/README.md) adds a harness that runs notebooks in a fresh kernel and saves executed copies and a JSON report outside the checkout. It comes with regression tests for the NLP helpers and for NER evaluation.
 - [etc/compat-check](./etc/compat-check/README.md) is an optional checker. It asks pip's resolver whether each requirement file can be installed from wheels on Python 3.11 to 3.15, on Windows and Linux, and it never installs anything. It ships recorded results, so that its tests run offline, and a draft CI workflow that is kept outside `.github` and is not active.
 - The MAI, Foundry Local and hosted Foundry labs each have offline tests. The hosted lab's README says which parts were run against a real service and which were not.
+- We ran the offline tests on Windows on several Python releases. The compat-check tests (85) and the model preflight tests (172) pass on Python 3.10 to 3.15, and the Foundry Local lab's tests (62) pass on 3.11 to 3.15. The Foundry Local SDK 2.4.1 also installs and imports on 3.14. The hosted Foundry lab's tests (236) pass on 3.11, 3.12, 3.13 and 3.14; on 3.15 its scripts stop with the version message, as designed. The notebook harness tests (17) and the NLP helper tests (18, one skipped) pass on 3.14 and 3.15.
 
 ### Documentation
 

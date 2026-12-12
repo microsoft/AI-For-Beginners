@@ -38,7 +38,7 @@ A few words that this lesson uses:
 
 | What you need | Details |
 |---|---|
-| Python | 3.11 to 3.14, the range that the pinned SDK declares. We ran the lesson on Python 3.13.14 |
+| Python | 3.11 to 3.14, the range that the pinned SDK declares. We ran the lesson with the real model on Python 3.13.14, and the unit tests on every version in the range (see [What We Tested, and What We Did Not](#what-we-tested-and-what-we-did-not)) |
 | Disk space | about 300 MB for the Python packages, plus 822 MB for the model we tested, once you agree to download it |
 | Memory | the script used about 1.6 GB at its peak in our runs |
 | Time | allow a few minutes. In our runs the SDK took 20 to 36 seconds to start, and the whole lesson took 97 seconds (our quickest script run) to 213 seconds (the notebook run) on a busy computer |
@@ -413,12 +413,14 @@ The lesson asks for the **CPU variant** of a model on purpose, so that every lea
 | What | How | Status |
 |---|---|---|
 | Scorer, lookup tool, argument checks, answer normalisation, consent decisions | 62 unit tests with a fake model, no SDK and no model: `python -W error -m unittest discover -s tests`, Python 3.13.14 | Executed |
+| The same 62 unit tests on the other versions in the range | The same command on Windows 11 x64 with Python 3.11.18, 3.12.16, 3.14.10 and 3.15.2, in environments without the SDK (the tests do not need it) | Executed |
+| Installing the SDK on Python 3.14 | In a new virtual environment on Python 3.14.10, `pip install -r requirements.txt` installed `foundry-local-sdk` 2.4.1 and `onnxruntime` 1.31.0, and both imported. The 62 tests passed there too. No model was loaded | Executed (smoke) |
 | Chat completion, 20-question labelling and tool round trip with the real model | The script, Windows 11 x64, CPU, Python 3.13.14, SDK 2.4.1, `qwen2.5-0.5b` (two runs, one with a changed prompt) | Executed |
 | The notebook | Run from top to bottom once, in a fresh kernel, with the model already on the computer | Executed |
 | The consent branch | The script on a computer where the SDK's default folder had no model | Executed |
 | Skip messages | An alias that does not exist (Python 3.13.14) and Python 3.15.2 (a pip dry run and the script, without the SDK) | Executed |
 | The download itself | | **Not run** (the model was already on the computer) |
-| Python 3.11, 3.12 and 3.14 | | **Not run** |
+| The script with a real model on Python 3.11, 3.12 and 3.14, and installing the SDK on 3.11 and 3.12 | | **Not run** |
 | macOS, Linux, GPU and NPU variants | | **Not run** |
 | Any model other than `qwen2.5-0.5b`; letting the model choose the tool by itself | | **Not run** |
 | A small tool test on SDK 2.4.1 and 2.5.0, not part of this folder | One weather tool, then a second request that sends the result back: Windows 11 x64, CPU, Python 3.13.14, `qwen2.5-0.5b` | Executed |

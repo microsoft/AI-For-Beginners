@@ -252,7 +252,8 @@ class RequirementsTests(unittest.TestCase):
         self.assertIn("Live-validated " + fc.LIVE_SCOPE, header)
         self.assertNotIn("NOT LIVE-VALIDATED", header)
         self.assertIn("3.11 to 3.14", header)
-        self.assertIn("Only 3.13 was exercised", header)
+        self.assertIn("The offline tests passed on all four", header)
+        self.assertIn("The live run used 3.13", header)
 
     def test_the_packages_that_the_scripts_use_are_pinned(self):
         pinned = {line.split("==")[0].lower() for line in self.pins()}
@@ -727,7 +728,7 @@ class LiveRunClaimTests(unittest.TestCase):
             "Malformed tool arguments, live",
             "HTTP 429 (quota)",
             "Any other model or deployment type",
-            "Python 3.11, 3.12 and 3.14",
+            "The scripts against a real project on Python 3.11, 3.12 and 3.14",
             "macOS and Linux",
             "The portal steps and role names",
         ):
