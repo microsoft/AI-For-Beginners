@@ -120,6 +120,13 @@ This guide helps you resolve common issues encountered while using or contributi
    pip install -r requirements.txt
    ```
    If this fails, manually install missing packages as described in README.
+3. **`No module named 'importlib_resources'` when a notebook calls `tfds.load`.**
+   `tensorflow-datasets` imports this package but declares it only for Python below 3.9. Install the lesson's TensorFlow requirements (`lessons/5-NLP/requirements-tf.txt` lists it) or run:
+   ```bash
+   pip install importlib_resources
+   ```
+4. **`cannot import name 'runtime_version' from 'google.protobuf'` when you import `tensorflow_datasets`.**
+   The newest `tensorflow-metadata` needs protobuf 5, and the TensorFlow 2.17 packages pinned in the root `requirements.txt` keep protobuf below 5. Use `lessons/5-NLP/requirements-tf.txt` (TensorFlow 2.21) in a separate environment for the notebooks that call `tfds.load`.
 
 ---
 
