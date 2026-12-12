@@ -98,6 +98,8 @@ COST_KEYS = {
     "03": "03_prompt_agent.py",
     "04 limited": "04_agent_framework.py --limit 5",
     "04 full": "04_agent_framework.py (all 20 questions)",
+    "05 limited": "05_agent_skill.py --limit 5",
+    "05 full": "05_agent_skill.py (all 20 questions)",
 }
 
 
@@ -664,7 +666,7 @@ class CostTableTests(unittest.TestCase):
         assert guard.attempts == [] and fake.unexpected == []
         return len(fake.requests), len(fake.responses)
 
-    def test_the_table_has_the_five_rows_that_these_tests_check(self):
+    def test_the_table_has_the_seven_rows_that_these_tests_check(self):
         self.assertEqual(set(self.table()), set(COST_KEYS.values()))
 
     def test_script_01_sends_what_the_table_says(self):

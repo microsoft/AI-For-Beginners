@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _support as support  # noqa: E402
 import foundry_common as fc  # noqa: E402
 
-SCRIPTS = ("01_first_response.py", "03_prompt_agent.py", "04_agent_framework.py")
+SCRIPTS = ("01_first_response.py", "03_prompt_agent.py", "04_agent_framework.py", "05_agent_skill.py")
 DEAD_PROXY = "http://127.0.0.1:9"  # nothing listens on port 9
 TIMEOUT_SECONDS = 300
 
