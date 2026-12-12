@@ -1,89 +1,93 @@
-# Introductie tot Neurale Netwerken. Multi-Layered Perceptron
+# Inleiding tot neurale netwerken. Meerlagige perceptron
 
-In de vorige sectie heb je geleerd over het eenvoudigste model van een neuraal netwerk: de éénlaagse perceptron, een lineair tweeklassen-classificatiemodel.
+In de vorige sectie heb je kennisgemaakt met het eenvoudigste neurale netwerkmodel: eenlagige perceptron, een lineair classificatiemodel voor twee klassen.
 
-In deze sectie breiden we dit model uit naar een flexibeler raamwerk, waarmee we:
+In deze sectie breiden we dit model uit tot een flexibeler raamwerk, waarmee we het volgende kunnen:
 
-* **multiklassen-classificatie** kunnen uitvoeren naast tweeklassen-classificatie
-* **regressieproblemen** kunnen oplossen naast classificatie
-* klassen kunnen scheiden die niet lineair scheidbaar zijn
+* uitvoeren **classificatie met meerdere klassen** naast classificatie met twee klassen
+* oplossen **regressieproblemen** naast classificatie
+* klassen scheiden die niet lineair scheidbaar zijn
 
-We zullen ook ons eigen modulaire raamwerk in Python ontwikkelen, waarmee we verschillende architecturen van neurale netwerken kunnen bouwen.
+We ontwikkelen ook ons eigen modulaire raamwerk in Python, waarmee we verschillende neurale-netwerkarchitecturen kunnen opzetten.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/7)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
-## Formalisatie van Machine Learning
+## Formalisering van machinaal leren
 
-Laten we beginnen met het formaliseren van het Machine Learning-probleem. Stel dat we een trainingsdataset **X** hebben met labels **Y**, en we moeten een model *f* bouwen dat de meest nauwkeurige voorspellingen maakt. De kwaliteit van de voorspellingen wordt gemeten door de **verliesfunctie** &lagran;. De volgende verliesfuncties worden vaak gebruikt:
+Laten we beginnen met het formaliseren van het probleem van machinaal leren. Stel dat we een trainingsdataset hebben **X** met labels **Y**, en dat we een model moeten bouwen *f* dat zo nauwkeurig mogelijke voorspellingen doet. De kwaliteit van de voorspellingen wordt gemeten met de **verliesfunctie** &lagran;. De volgende verliesfuncties worden vaak gebruikt:
 
-* Voor regressieproblemen, waarbij we een getal moeten voorspellen, kunnen we **absolute fout** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>| gebruiken, of **kwadratische fout** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Voor classificatie gebruiken we **0-1 verlies** (wat in wezen hetzelfde is als de **nauwkeurigheid** van het model), of **logistisch verlies**.
+* Voor een regressieprobleem, waarbij we een getal moeten voorspellen, kunnen we de **absolute fout** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, of de **kwadratische fout** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Voor classificatie gebruiken we het **0-1-verlies** (dat in wezen hetzelfde is als de **nauwkeurigheid** van het model), of het **logistische verlies**.
 
-Voor een éénlaagse perceptron werd de functie *f* gedefinieerd als een lineaire functie *f(x)=wx+b* (hierbij is *w* de gewichtenmatrix, *x* de vector van invoerkenmerken, en *b* de biasvector). Voor verschillende architecturen van neurale netwerken kan deze functie een complexere vorm aannemen.
+Voor de eenlagige perceptron werd de functie *f* gedefinieerd als een lineaire functie *f(x)=wx+b* (hierbij *w* is de gewichtsmatrix, *x* is de vector met invoerkenmerken en *b* is de biasvector). Voor verschillende neurale-netwerkarchitecturen kan deze functie een complexere vorm aannemen.
 
-> In het geval van classificatie is het vaak wenselijk om waarschijnlijkheden van de corresponderende klassen als netwerkoutput te krijgen. Om willekeurige getallen om te zetten naar waarschijnlijkheden (bijvoorbeeld om de output te normaliseren), gebruiken we vaak de **softmax**-functie &sigma;, en wordt de functie *f* *f(x)=&sigma;(wx+b)*
+> Bij classificatie is het vaak wenselijk dat het netwerk als uitvoer kansen voor de bijbehorende klassen geeft. Om willekeurige getallen om te zetten in kansen (bijvoorbeeld om de uitvoer te normaliseren), gebruiken we vaak de **softmax** functie &sigma;, en wordt de functie *f* als volgt *f(x)=&sigma;(wx+b)*
 
-In de definitie van *f* hierboven worden *w* en *b* **parameters** genoemd &theta;=⟨*w,b*⟩. Gegeven de dataset ⟨**X**,**Y**⟩, kunnen we een totale fout op de hele dataset berekenen als een functie van de parameters &theta;.
+In de definitie van *f* hierboven *w* en *b* genoemd **parameters** &theta;=⟨*w,b*⟩. Gegeven de dataset ⟨**X**,**Y**⟩, kunnen we de totale fout over de hele dataset berekenen als functie van de parameters &theta;.
 
-> ✅ **Het doel van het trainen van een neuraal netwerk is om de fout te minimaliseren door de parameters &theta; te variëren**
+> ✅ **Het doel van het trainen van een neuraal netwerk is om de fout te minimaliseren door de parameters aan te passen &theta;**
 
-## Optimalisatie met Gradient Descent
+## Optimalisatie met gradiëntafdaling
 
-Er is een bekende methode voor functie-optimalisatie genaamd **gradient descent**. Het idee is dat we een afgeleide (in het geval van meerdere dimensies een **gradiënt** genoemd) van de verliesfunctie kunnen berekenen ten opzichte van de parameters, en de parameters zodanig kunnen aanpassen dat de fout afneemt. Dit kan als volgt worden geformaliseerd:
+Er bestaat een bekende methode voor functieoptimalisatie, genaamd **gradiëntafdaling**. Het idee is dat we een afgeleide kunnen berekenen (in het multidimensionale geval de **gradiënt**) van de verliesfunctie ten opzichte van de parameters, en de parameters zo aanpassen dat de fout afneemt. Dit kunnen we als volgt formaliseren:
 
-* Initialiseer de parameters met willekeurige waarden w<sup>(0)</sup>, b<sup>(0)</sup>
+* Initialiseer de parameters met willekeurige waarden voor w<sup>(0)</sup>, b<sup>(0)</sup>
 * Herhaal de volgende stap meerdere keren:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Tijdens het trainen worden de optimalisatiestappen verondersteld te worden berekend op basis van de hele dataset (onthoud dat verlies wordt berekend als een som over alle trainingssamples). In de praktijk nemen we echter kleine delen van de dataset, zogenaamde **minibatches**, en berekenen we de gradiënten op basis van een subset van de data. Omdat de subset elke keer willekeurig wordt genomen, wordt deze methode **stochastic gradient descent** (SGD) genoemd.
+Tijdens het trainen worden de optimalisatiestappen berekend op basis van de volledige dataset (bedenk dat het verlies wordt berekend als de som over alle trainingsvoorbeelden). In de praktijk gebruiken we echter kleine delen van de dataset, die **minibatches**, worden genoemd, en berekenen we de gradiënten op basis van een deelverzameling van de gegevens. Omdat deze deelverzameling telkens willekeurig wordt gekozen, heet deze methode **stochastische gradiëntafdaling** (SGD).
 
-## Multi-Layered Perceptrons en Backpropagation
+## Meerlagige perceptrons en backpropagation
 
-Een éénlaagse netwerk, zoals we hierboven hebben gezien, is in staat om lineair scheidbare klassen te classificeren. Om een rijker model te bouwen, kunnen we meerdere lagen van het netwerk combineren. Wiskundig betekent dit dat de functie *f* een complexere vorm krijgt en in meerdere stappen wordt berekend:
+Zoals we hierboven hebben gezien, kan een netwerk met één laag klassen classificeren die lineair scheidbaar zijn. Om een rijker model te bouwen, kunnen we meerdere netwerklagen combineren. Wiskundig betekent dit dat de functie *f* een complexere vorm krijgt en in meerdere stappen wordt berekend:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Hierbij is &alpha; een **niet-lineaire activatiefunctie**, &sigma; een softmax-functie, en parameters &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Hierbij &alpha; is **een niet-lineaire activeringsfunctie**, &sigma; is een softmax-functie, en de parameters zijn &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Het gradient descent-algoritme blijft hetzelfde, maar het wordt moeilijker om de gradiënten te berekenen. Gegeven de kettingregel voor differentiatie, kunnen we de afgeleiden berekenen als:
+Het gradiëntafdaling-algoritme blijft hetzelfde, maar het berekenen van de gradiënten wordt moeilijker. Met de kettingregel kunnen we de afgeleiden als volgt berekenen:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ De kettingregel voor differentiatie wordt gebruikt om de afgeleiden van de verliesfunctie ten opzichte van de parameters te berekenen.
+> ✅ De kettingregel wordt gebruikt om de afgeleiden van de verliesfunctie ten opzichte van de parameters te berekenen.
 
-Merk op dat het meest linkse deel van al deze uitdrukkingen hetzelfde is, en dat we dus effectief de afgeleiden kunnen berekenen door te beginnen bij de verliesfunctie en "achterwaarts" door de computationele grafiek te gaan. Daarom wordt de methode voor het trainen van een multi-layered perceptron **backpropagation** genoemd, of 'backprop'.
+Merk op dat het meest linkse deel van al deze uitdrukkingen hetzelfde is. We kunnen de afgeleiden dus efficiënt berekenen door bij de verliesfunctie te beginnen en achterwaarts door de berekeningsgraaf te werken. Daarom wordt de methode voor het trainen van een meerlagige perceptron **backpropagation**, ofwel 'backprop' genoemd.
 
 <img alt="compute graph" src="../../../../../translated_images/nl/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Afbeelding van [Dmitry Soshnikov](http://soshnikov.com)
 
-> ✅ We zullen backpropagation veel gedetailleerder behandelen in ons notebookvoorbeeld.  
+> ✅ We behandelen backprop in ons notebookvoorbeeld veel uitgebreider.  
 
 ## Conclusie
 
-In deze les hebben we onze eigen bibliotheek voor neurale netwerken gebouwd, en we hebben deze gebruikt voor een eenvoudige tweedimensionale classificatietaak.
+In deze les hebben we onze eigen neurale-netwerkbibliotheek gebouwd en gebruikt voor een eenvoudige classificatietaak in twee dimensies.
 
 ## 🚀 Uitdaging
 
-In het bijbehorende notebook implementeer je je eigen raamwerk voor het bouwen en trainen van multi-layered perceptrons. Je zult in detail kunnen zien hoe moderne neurale netwerken werken.
+In het bijbehorende notebook implementeer je je eigen raamwerk voor het bouwen en trainen van meerlagige perceptrons. Je kunt in detail zien hoe moderne neurale netwerken werken.
 
-Ga verder naar het [OwnFramework](OwnFramework.ipynb) notebook en werk het door.
+Ga verder naar het [OwnFramework](OwnFramework.ipynb) -notebook en doorloop de opdrachten.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/8)
+## [Quiz na afloop van de les](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Backpropagation is een veelgebruikte algoritme in AI en ML, en het is de moeite waard om [in meer detail](https://wikipedia.org/wiki/Backpropagation) te bestuderen.
+Backpropagation is een veelgebruikt algoritme in AI en ML dat het bestuderen waard is [in meer detail](https://wikipedia.org/wiki/Backpropagation)
 
 ## [Opdracht](lab/README.md)
 
-In dit lab wordt je gevraagd om het raamwerk dat je in deze les hebt gebouwd te gebruiken om MNIST handgeschreven cijferclassificatie op te lossen.
+In dit practicum gebruik je het raamwerk dat je in deze les hebt gebouwd om handgeschreven cijfers uit de MNIST-dataset te classificeren.
 
 * [Instructies](lab/README.md)
 * [Notebook](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,24 +2,24 @@
 
 ## Projectoverzicht
 
-AI for Beginners is een uitgebreide 12-weekse, 24-lessen curriculum die de basisprincipes van Kunstmatige Intelligentie behandelt. Deze educatieve repository bevat praktische lessen met Jupyter Notebooks, quizzen en hands-on labs. Het curriculum omvat:
+AI for Beginners is een uitgebreid curriculum van 12 weken en 24 lessen over de grondbeginselen van kunstmatige intelligentie. Deze educatieve repository bevat praktische lessen met Jupyter Notebooks, quizzen en praktijklabs. Het curriculum behandelt:
 
 - Symbolische AI met kennisrepresentatie en expertsystemen
 - Neurale netwerken en deep learning met TensorFlow en PyTorch
-- Computer Vision-technieken en -architecturen
-- Natural Language Processing (NLP), inclusief transformers en BERT
-- Gespecialiseerde onderwerpen: genetische algoritmen, reinforcement learning, multi-agent systemen
-- AI-ethiek en principes van verantwoorde AI
+- Technieken en architecturen voor computer vision
+- Natural Language Processing (NLP) waaronder transformers en BERT
+- Gespecialiseerde onderwerpen: genetische algoritmen, reinforcement learning, multi-agentsystemen
+- AI-ethiek en principes voor verantwoorde AI
 
-**Belangrijke technologieën:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (voor quiz-app)
+**Belangrijke technologieën:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (voor de quizapp)
 
-**Architectuur:** Educatieve contentrepository met Jupyter Notebooks georganiseerd per onderwerp, aangevuld met een Vue.js-gebaseerde quizapplicatie en uitgebreide meertalige ondersteuning.
+**Architectuur:** Educatieve contentrepository met Jupyter Notebooks, ingedeeld naar onderwerp, aangevuld met een quizapp op basis van Vue.js en uitgebreide ondersteuning voor meerdere talen.
 
-## Setupcommando's
+## Installatieopdrachten
 
 ### Primaire ontwikkelomgeving (Python/Jupyter)
 
-Het curriculum is ontworpen om te werken met Python en Jupyter Notebooks. De aanbevolen aanpak is het gebruik van miniconda:
+Het curriculum is bedoeld voor gebruik met Python en Jupyter Notebooks. De aanbevolen aanpak is het gebruik van miniconda:
 
 ```bash
 # Clone the repository
@@ -36,16 +36,16 @@ jupyter notebook
 jupyter lab
 ```
 
-### Alternatief: Gebruik van devcontainer
+### Alternatief: devcontainer gebruiken
 
 ```bash
 # Open in VS Code and select "Reopen in Container" when prompted
 # The devcontainer will automatically set up the environment
 ```
 
-### Setup van de quizapplicatie
+### De quizapp instellen
 
-De quizapp is een aparte Vue.js-applicatie die zich bevindt in `etc/quiz-app/`:
+De quizapp is een afzonderlijke Vue.js-applicatie die zich bevindt in `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -60,29 +60,29 @@ npm run lint   # Lint and fix files
 ### Werken met Jupyter Notebooks
 
 1. **Lokale ontwikkeling:**
-   - Activeer conda-omgeving: `conda activate ai4beg`
-   - Start Jupyter: `jupyter notebook` of `jupyter lab`
-   - Navigeer naar lesmappen en open `.ipynb`-bestanden
+   - Conda-omgeving activeren: `conda activate ai4beg`
+   - Jupyter starten: `jupyter notebook` of `jupyter lab`
+   - Navigeer naar de lesmappen en open `.ipynb` bestanden
    - Voer cellen interactief uit om de lessen te volgen
 
-2. **VS Code met Python-extensie:**
+2. **VS Code met de Python-extensie:**
    - Open de repository in VS Code
    - Installeer de Python-extensie
    - VS Code detecteert en gebruikt automatisch de conda-omgeving
-   - Open `.ipynb`-bestanden direct in VS Code
+   - Open `.ipynb` bestanden rechtstreeks in VS Code
 
-3. **Cloudontwikkeling:**
+3. **Ontwikkeling in de cloud:**
    - **GitHub Codespaces:** Klik op "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Gebruik de Binder-badge in README om in de browser te starten
-   - Opmerking: Binder heeft beperkte resources en enkele beperkingen voor webtoegang
+   - **Binder:** Gebruik de Binder-badge in README om de omgeving in de browser te starten
+   - Let op: Binder heeft beperkte resources en sommige beperkingen voor webtoegang
 
 ### GPU-ondersteuning voor geavanceerde lessen
 
 Latere lessen profiteren aanzienlijk van GPU-versnelling:
 
-- **Azure Data Science VM:** Gebruik NC-serie VM's met GPU-ondersteuning
-- **Azure Machine Learning:** Gebruik notebookfuncties met GPU-compute
-- **Google Colab:** Upload notebooks afzonderlijk (gratis GPU-ondersteuning beschikbaar)
+- **Azure Data Science VM:** Gebruik VM's uit de NC-serie met GPU-ondersteuning
+- **Azure Machine Learning:** Gebruik notebookfuncties met GPU-rekenkracht
+- **Google Colab:** Upload notebooks afzonderlijk (biedt gratis GPU-ondersteuning)
 
 ### Ontwikkeling van de quizapp
 
@@ -93,16 +93,16 @@ npm run serve  # Hot-reload development server at http://localhost:8080
 
 ## Testinstructies
 
-Dit is een educatieve repository gericht op leerinhoud in plaats van softwaretesten. Er is geen traditionele test-suite.
+Dit is een educatieve repository die gericht is op leermateriaal en niet op softwaretests. Er is geen traditionele testsuite.
 
-### Validatiebenaderingen:
+### Validatiemethoden:
 
-1. **Jupyter Notebooks:** Voer cellen opeenvolgend uit om te verifiëren dat codevoorbeelden werken
-2. **Quizapp testen:** Handmatig testen via ontwikkelserver
-3. **Validatie van vertalingen:** Controleer vertaalde inhoud in de map `translations/`
-4. **Linting van quizapp:** `npm run lint` in `etc/quiz-app/`
+1. **Jupyter Notebooks:** Voer cellen achtereenvolgens uit om te controleren of de codevoorbeelden werken
+2. **Testen van de quizapp:** Handmatig testen via de ontwikkelserver
+3. **Vertalingen valideren:** Controleer vertaalde content in de map `translations/` map
+4. **Linting van de quizapp:** `npm run lint` in `etc/quiz-app/`
 
-### Uitvoeren van codevoorbeelden:
+### Codevoorbeelden uitvoeren:
 
 ```bash
 # Activate environment first
@@ -115,22 +115,22 @@ python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
 jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 ```
 
-## Code stijl
+## Codeconventies
 
-### Python-code stijl
+### Python-codeconventies
 
-- Standaard Python-conventies voor educatieve code
-- Duidelijke, leesbare code die leren boven optimalisatie stelt
-- Commentaar dat belangrijke concepten uitlegt
-- Jupyter Notebook-vriendelijk: cellen moeten waar mogelijk zelfstandig zijn
-- Geen strikte lintingvereisten voor lesinhoud
+- Gebruikelijke Python-conventies voor educatieve code
+- Duidelijke, leesbare code waarbij leren belangrijker is dan optimalisatie
+- Opmerkingen die belangrijke concepten uitleggen
+- Geschikt voor Jupyter Notebooks: cellen moeten waar mogelijk zelfstandig uitvoerbaar zijn
+- Er zijn geen strikte lintvereisten voor de lesinhoud
 
-### JavaScript/Vue.js (Quizapp)
+### JavaScript/Vue.js (quizapp)
 
-- ESLint-configuratie in `etc/quiz-app/package.json`
-- Voer `npm run lint` uit om problemen te controleren en automatisch op te lossen
-- Vue 2.x-conventies
-- Componentgebaseerde architectuur
+- ESLint-configuratie in `etc/quiz-app/eslint.config.js`
+- Voer uit `npm run lint` om problemen te controleren, of `npm run lint -- --fix` om oplossingen toe te passen
+- Conventies van de Vue 3 Options API met Vite en Node.js 24 LTS
+- Op componenten gebaseerde architectuur
 
 ### Bestandsorganisatie
 
@@ -153,11 +153,11 @@ etc/
 translations/                  # Multi-language translations
 ```
 
-## Build en deployment
+## Bouwen en implementeren
 
-### Jupyter-inhoud
+### Jupyter-content
 
-Geen buildproces vereist - Jupyter Notebooks worden direct uitgevoerd.
+Er is geen bouwproces nodig: Jupyter Notebooks worden rechtstreeks uitgevoerd.
 
 ### Quizapplicatie
 
@@ -177,38 +177,38 @@ npm run build  # Outputs to etc/quiz-app/dist/
 
 ### Documentatiesite
 
-De repository gebruikt Docsify voor documentatie:
-- `index.html` dient als toegangspunt
-- Geen build vereist - direct geserveerd via GitHub Pages
-- Toegang via: https://microsoft.github.io/AI-For-Beginners/
+De repository gebruikt Docsify voor de documentatie:
+- `index.html` dient als ingangspunt
+- Bouwen is niet nodig: de site wordt rechtstreeks via GitHub Pages aangeboden
+- Te vinden op: https://microsoft.github.io/AI-For-Beginners/
 
 ## Richtlijnen voor bijdragen
 
-### Pull request-proces
+### Pull-requestproces
 
-1. **Titel formaat:** Duidelijke, beschrijvende titels die de wijziging beschrijven
-2. **CLA-vereiste:** Microsoft CLA moet worden ondertekend (automatische controle)
-3. **Inhoud richtlijnen:**
-   - Behoud educatieve focus en beginnersvriendelijke aanpak
+1. **Titelopmaak:** Duidelijke, beschrijvende titels die de wijziging beschrijven
+2. **CLA-vereiste:** De Microsoft CLA moet zijn ondertekend (geautomatiseerde controle)
+3. **Richtlijnen voor content:**
+   - Behoud de educatieve focus en houd de aanpak toegankelijk voor beginners
    - Test alle codevoorbeelden in notebooks
-   - Zorg ervoor dat notebooks van begin tot eind werken
-   - Werk vertalingen bij als Engelse inhoud wordt gewijzigd
-4. **Wijzigingen in quizapp:** Voer `npm run lint` uit voordat je commit
+   - Controleer of notebooks van begin tot eind worden uitgevoerd
+   - Werk vertalingen bij als je Engelstalige content wijzigt
+4. **Wijzigingen in de quizapp:** Voer uit `npm run lint` voordat je commit
 
 ### Bijdragen aan vertalingen
 
-- Vertalingen worden geautomatiseerd via GitHub Actions met co-op-translator
-- Handmatige vertalingen gaan in `translations/<language-code>/`
-- Quizvertalingen in `etc/quiz-app/src/assets/translations/`
-- Ondersteunde talen: 40+ talen (zie README voor volledige lijst)
+- Vertalingen worden automatisch verwerkt via GitHub Actions met co-op-translator
+- Handmatige vertalingen staan in `translations/<language-code>/`
+- Vertalingen van de quiz staan in `etc/quiz-app/src/assets/translations/`
+- Ondersteunde talen: meer dan 40 talen (zie README voor de volledige lijst)
 
-### Actieve bijdragegebieden
+### Actieve gebieden voor bijdragen
 
-Zie `etc/CONTRIBUTING.md` voor huidige behoeften:
-- Secties over deep reinforcement learning
-- Verbeteringen in objectdetectie
-- Voorbeelden van named entity recognition
-- Voorbeelden van training van aangepaste embeddings
+Zie `etc/CONTRIBUTING.md` voor actuele behoeften:
+- Onderdelen over deep reinforcement learning
+- Verbeteringen voor objectdetectie
+- Voorbeelden van Named Entity Recognition
+- Voorbeelden voor het trainen van aangepaste embeddings
 
 ## Omgevingsconfiguratie
 
@@ -230,18 +230,18 @@ jupyter
 
 ### Omgevingsvariabelen
 
-Geen speciale omgevingsvariabelen vereist voor basisgebruik.
+Voor basisgebruik zijn geen speciale omgevingsvariabelen vereist.
 
-Voor Azure-deployments (quizapp):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (automatisch ingesteld door Azure)
+Voor Azure-implementaties (quizapp):
+- `AZURE_STATIC_WEB_APPS_API_TOKEN` (wordt automatisch door Azure ingesteld)
 
-## Debugging en probleemoplossing
+## Foutopsporing en probleemoplossing
 
 ### Veelvoorkomende problemen
 
-**Probleem:** Aanmaken van conda-omgeving mislukt
-- **Oplossing:** Update eerst conda: `conda update conda -y`
-- Zorg voor voldoende schijfruimte (50GB aanbevolen)
+**Probleem:** Het aanmaken van de conda-omgeving mislukt
+- **Oplossing:** Werk conda eerst bij: `conda update conda -y`
+- Zorg voor voldoende schijfruimte (50 GB aanbevolen)
 
 **Probleem:** Jupyter-kernel niet gevonden
 - **Oplossing:** 
@@ -250,13 +250,13 @@ Voor Azure-deployments (quizapp):
   python -m ipykernel install --user --name ai4beg
   ```
 
-**Probleem:** GPU niet gedetecteerd in notebooks
+**Probleem:** GPU wordt niet herkend in notebooks
 - **Oplossing:** 
-  - Controleer CUDA-installatie: `nvidia-smi`
-  - Controleer PyTorch GPU: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Controleer TensorFlow GPU: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+  - Controleer de CUDA-installatie: `nvidia-smi`
+  - Controleer de GPU van PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
+  - Controleer de GPU van TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
-**Probleem:** Quizapp start niet
+**Probleem:** De quizapp start niet
 - **Oplossing:**
   ```bash
   cd etc/quiz-app
@@ -266,52 +266,54 @@ Voor Azure-deployments (quizapp):
   ```
 
 **Probleem:** Binder loopt vast of blokkeert downloads
-- **Oplossing:** Gebruik GitHub Codespaces of lokale setup voor betere toegang tot resources
+- **Oplossing:** Gebruik GitHub Codespaces of een lokale installatie voor betere toegang tot resources
 
 ### Geheugenproblemen
 
-Sommige lessen vereisen veel RAM (8GB+ aanbevolen):
-- Gebruik cloud-VM's voor resource-intensieve lessen
-- Sluit andere applicaties tijdens het trainen van modellen
-- Verminder batchgroottes in notebooks als het geheugen opraakt
+Sommige lessen vereisen veel RAM (8 GB of meer aanbevolen):
+- Gebruik cloud-VM's voor lessen die veel resources vereisen
+- Sluit andere toepassingen tijdens het trainen van modellen
+- Verklein de batchgrootte in notebooks als het geheugen opraakt
 
 ## Aanvullende opmerkingen
 
-### Voor cursusinstructeurs
+### Voor cursusdocenten
 
-- Zie `lessons/0-course-setup/for-teachers.md` voor lesinstructies
-- Lessen zijn zelfstandig en kunnen in volgorde of afzonderlijk worden gegeven
-- Geschatte tijd: 12 weken met 2 lessen per week
+- Zie `lessons/0-course-setup/for-teachers.md` voor didactische richtlijnen
+- De lessen zijn zelfstandig en kunnen in volgorde of afzonderlijk worden gegeven
+- Geschatte duur: 12 weken met 2 lessen per week
 
 ### Cloudresources
 
-- **Azure for Students:** Gratis tegoeden beschikbaar voor studenten
-- **Microsoft Learn:** Aanvullende leerpaden gekoppeld door de hele cursus
-- **Binder:** Gratis maar beperkte resources en enkele netwerkbeperkingen
+- **Azure for Students:** Gratis tegoed beschikbaar voor studenten
+- **Microsoft Learn:** Aanvullende leertrajecten waarnaar op verschillende plaatsen wordt verwezen
+- **Binder:** Gratis, maar met beperkte resources en enkele netwerkbeperkingen
 
 ### Opties voor code-uitvoering
 
-1. **Lokaal (Aanbevolen):** Volledige controle, beste prestaties, GPU-ondersteuning
-2. **GitHub Codespaces:** Cloudgebaseerde VS Code, goed voor snelle toegang
-3. **Binder:** Browsergebaseerde Jupyter, gratis maar beperkt
+1. **Lokaal (Aanbevolen):** Volledige controle, beste prestaties en GPU-ondersteuning
+2. **GitHub Codespaces:** VS Code in de cloud, handig voor snelle toegang
+3. **Binder:** Jupyter in de browser, gratis maar beperkt
 4. **Azure ML Notebooks:** Enterprise-optie met GPU-ondersteuning
-5. **Google Colab:** Upload notebooks afzonderlijk, gratis GPU-laag beschikbaar
+5. **Google Colab:** Upload notebooks afzonderlijk; gratis GPU-laag beschikbaar
 
 ### Werken met notebooks
 
-- Notebooks zijn ontworpen om cel-voor-cel te worden uitgevoerd voor leerdoeleinden
-- Veel notebooks downloaden datasets bij de eerste uitvoering (kan tijd kosten)
-- Sommige modellen vereisen GPU voor redelijke trainingstijden
-- Voorgetrainde modellen worden waar mogelijk gebruikt om rekenvereisten te verminderen
+- Notebooks zijn bedoeld om cel voor cel uit te voeren tijdens het leren
+- Veel notebooks downloaden datasets bij de eerste uitvoering (kan even duren)
+- Voor sommige modellen is een GPU nodig om de training binnen redelijke tijd uit te voeren
+- Waar mogelijk worden vooraf getrainde modellen gebruikt om de benodigde rekenkracht te beperken
 
 ### Prestatieoverwegingen
 
-- Latere lessen over computer vision (CNN's, GAN's) profiteren van GPU
-- NLP-transformerlessen kunnen veel RAM vereisen
-- Training vanaf nul is educatief maar tijdrovend
-- Voorbeelden van transfer learning minimaliseren trainingstijd
+- Latere lessen over computer vision (CNN's, GAN's) profiteren van een GPU
+- Lessen over NLP-transformers kunnen veel RAM vereisen
+- Training vanaf nul is leerzaam, maar kost veel tijd
+- Voorbeelden van transfer learning beperken de trainingstijd
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

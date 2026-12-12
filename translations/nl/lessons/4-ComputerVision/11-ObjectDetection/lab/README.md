@@ -1,14 +1,14 @@
-# Hoofddetectie met behulp van Hollywood Heads Dataset
+# Hoofddetectie met de Hollywood Heads-dataset
 
-Practicumopdracht uit de [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Practicumopdracht uit [AI for Beginners-curriculum](https://github.com/microsoft/ai-for-beginners).
 
 ## Opdracht
 
-Het tellen van het aantal mensen op een videobewakingsstroom is een belangrijke taak die ons in staat stelt om het aantal bezoekers in winkels, drukke uren in een restaurant, enz. te schatten. Om deze taak op te lossen, moeten we in staat zijn om menselijke hoofden vanuit verschillende hoeken te detecteren. Om een objectdetectiemodel te trainen dat menselijke hoofden kan detecteren, kunnen we gebruik maken van de [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
+Het tellen van het aantal mensen op de videostream van een bewakingscamera is een belangrijke taak waarmee we het aantal bezoekers in winkels, drukke uren in een restaurant enzovoort kunnen schatten. Om deze taak op te lossen, moeten we menselijke hoofden vanuit verschillende hoeken kunnen detecteren. Om een objectdetectiemodel te trainen dat menselijke hoofden detecteert, kunnen we gebruikmaken van [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
-## De Dataset
+## De dataset
 
-De [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) bevat 369.846 menselijke hoofden die zijn geannoteerd in 224.740 filmframes uit Hollywoodfilms. Het wordt geleverd in [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC)-formaat, waarbij voor elke afbeelding ook een XML-beschrijvingsbestand aanwezig is dat er als volgt uitziet:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) bevat 369.846 menselijke hoofden die zijn geannoteerd in 224.740 filmbeelden uit Hollywoodfilms. De gegevens worden aangeleverd in [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) indeling, waarbij voor elke afbeelding ook een XML-beschrijvingsbestand aanwezig is dat er als volgt uitziet:
 
 ```xml
 <annotation>
@@ -48,21 +48,24 @@ De [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection
 </annotation>
 ```
 
-In deze dataset is er slechts één klasse van objecten, `head`, en voor elk hoofd krijg je de coördinaten van de begrenzingsvak. Je kunt XML parseren met behulp van Python-bibliotheken, of je kunt [deze bibliotheek](https://pypi.org/project/pascal-voc/) gebruiken om direct met het PASCAL VOC-formaat te werken.
+In deze dataset is er slechts één objectklasse `head`, en voor elk hoofd krijg je de coördinaten van het begrenzingsvak. Je kunt XML parseren met Python-bibliotheken, of [deze bibliotheek](https://pypi.org/project/pascal-voc/) gebruiken om rechtstreeks met de PASCAL VOC-indeling te werken.
 
-## Objectdetectie trainen
+## Objectdetectie trainen 
 
-Je kunt een objectdetectiemodel trainen met een van de volgende methoden:
+Je kunt een objectdetectiemodel op een van de volgende manieren trainen:
 
-* Gebruik maken van [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) en de Python API om het model in de cloud programmeerbaar te trainen. Custom Vision kan niet meer dan een paar honderd afbeeldingen gebruiken om het model te trainen, dus je moet mogelijk de dataset beperken.
-* Gebruik maken van het voorbeeld uit de [Keras-tutorial](https://keras.io/examples/vision/retinanet/) om een RetunaNet-model te trainen.
-* Gebruik maken van de [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) ingebouwde module in torchvision.
+* Met [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) en de Python-API ervan kun je het model programmatisch in de cloud trainen. Custom Vision kan niet meer dan een paar honderd afbeeldingen gebruiken om het model te trainen, dus moet je mogelijk de dataset beperken.
+* Met het voorbeeld uit [de Keras-tutorial](https://keras.io/examples/vision/retinanet/) kun je een RetinaNet-model trainen.
+* Gebruik [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) als ingebouwde module in torchvision.
+* Een vooraf getrainde detector van torchvision finetunen, zoals beschreven in de [TorchVision-tutorial over het finetunen van objectdetectie](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Dit is de snelste manier om een goed resultaat te behalen op een kleine subset van de dataset; het [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) notitieboek laat zien hoe je zo'n detector laadt en uitvoert.
 
-## Belangrijkste punten
+## Conclusie
 
-Objectdetectie is een taak die vaak vereist is in de industrie. Hoewel er enkele diensten zijn die kunnen worden gebruikt om objectdetectie uit te voeren (zoals [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), is het belangrijk om te begrijpen hoe objectdetectie werkt en om in staat te zijn je eigen modellen te trainen.
+Objectdetectie is een taak die vaak nodig is in de industrie. Hoewel er diensten zijn die kunnen worden gebruikt om objectdetectie uit te voeren (zoals [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), is het belangrijk te begrijpen hoe objectdetectie werkt en je eigen modellen te kunnen trainen.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, willen we u erop wijzen dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

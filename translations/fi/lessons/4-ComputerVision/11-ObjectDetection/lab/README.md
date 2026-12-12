@@ -1,14 +1,14 @@
-# Pään tunnistus Hollywood Heads -datastolla
+# Päiden tunnistus Hollywood Heads -aineiston avulla
 
-Lab-tehtävä [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) -materiaalista.
+Laboratoriotehtävä kurssilta [AI for Beginners -opetussuunnitelma](https://github.com/microsoft/ai-for-beginners).
 
 ## Tehtävä
 
-Ihmisten laskeminen videovalvontakameran streamista on tärkeä tehtävä, joka mahdollistaa esimerkiksi kaupan kävijämäärän arvioinnin tai ravintolan ruuhka-aikojen tunnistamisen. Tämän tehtävän ratkaisemiseksi meidän täytyy pystyä tunnistamaan ihmisten päät eri kulmista. Jotta voimme kouluttaa objektintunnistusmallin tunnistamaan ihmisten päät, voimme käyttää [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/) -datastoa.
+Ihmisten määrän laskeminen valvontakameran videovirrasta on tärkeä tehtävä, jonka avulla voimme arvioida esimerkiksi kauppojen kävijämäärää ja ravintolan ruuhka-aikoja. Tehtävän ratkaisemiseksi meidän on pystyttävä tunnistamaan ihmisten päät eri kulmista. Ihmisten päiden tunnistamiseen tarkoitetun kohteentunnistusmallin kouluttamiseen voimme käyttää aineistoa [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
-## Datasetti
+## Aineisto
 
-[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) sisältää 369,846 ihmisen päätä, jotka on merkitty 224,740 Hollywood-elokuvien kuvakehykseen. Datasetti on saatavilla [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC) -formaatissa, jossa jokaiselle kuvalle on myös XML-kuvaustiedosto, joka näyttää tältä:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) sisältää 369 846 ihmisten päätä, jotka on merkitty 224 740 Hollywood-elokuvien ruutuun. Aineisto toimitetaan [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) -muodossa, jossa kullekin kuvalle on myös tällainen XML-kuvaustiedosto:
 
 ```xml
 <annotation>
@@ -48,21 +48,24 @@ Ihmisten laskeminen videovalvontakameran streamista on tärkeä tehtävä, joka 
 </annotation>
 ```
 
-Tässä datasetissä on vain yksi objektiluokka, `head`, ja jokaiselle päälle annetaan rajauslaatikon koordinaatit. Voit käsitellä XML-tiedostoja Python-kirjastojen avulla tai käyttää [tätä kirjastoa](https://pypi.org/project/pascal-voc/) suoraan PASCAL VOC -formaatin käsittelyyn.
+Tässä aineistossa on vain yksi objektien luokka `head`, ja kunkin pään rajauslaatikon koordinaatit ovat saatavilla. Voit jäsentää XML-tiedostot Python-kirjastoilla tai käyttää [tätä kirjastoa](https://pypi.org/project/pascal-voc/) PASCAL VOC -muodon käsittelyyn suoraan.
 
-## Objektintunnistuksen kouluttaminen
+## Kohteentunnistuksen kouluttaminen 
 
-Voit kouluttaa objektintunnistusmallin jollakin seuraavista tavoista:
+Voit kouluttaa kohteentunnistusmallin jollakin seuraavista tavoista:
 
-* Käyttämällä [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) -palvelua ja sen Python-rajapintaa mallin ohjelmalliseen kouluttamiseen pilvessä. Custom Vision ei pysty käyttämään kuin muutamia satoja kuvia mallin kouluttamiseen, joten datasettiä voi olla tarpeen rajata.
-* Käyttämällä esimerkkiä [Keras-tutoriaalista](https://keras.io/examples/vision/retinanet/) RetunaNet-mallin kouluttamiseen.
-* Käyttämällä [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) -moduulia, joka on sisäänrakennettu torchvisioniin.
+* Käyttämällä [Azure Custom Visionia](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) ja sen Python-rajapintaa mallin ohjelmalliseen kouluttamiseen pilvessä. Custom Visionilla ei voi käyttää mallin koulutukseen kuin muutamaa sataa kuvaa, joten aineiston rajaaminen voi olla tarpeen.
+* Käyttämällä esimerkkiä, joka on peräisin [Keras-opetusohjelmasta](https://keras.io/examples/vision/retinanet/) RetinaNet-mallin kouluttamiseen.
+* Käyttämällä [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) torchvisionin sisäänrakennettua moduulia.
+* Hienosäätämällä valmiiksi koulutettua torchvision-tunnistinta, kuten ohjeessa [TorchVisionin kohteentunnistuksen hienosäätöopetusohjelma](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html)kuvataan. Tämä on nopein tapa saada hyvä tulos pienellä aineiston osajoukolla; [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) -muistikirjassa näytetään, miten tällainen tunnistin ladataan ja suoritetaan.
 
 ## Yhteenveto
 
-Objektintunnistus on tehtävä, jota tarvitaan usein teollisuudessa. Vaikka on olemassa palveluita, joita voidaan käyttää objektintunnistuksen suorittamiseen (kuten [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), on tärkeää ymmärtää, miten objektintunnistus toimii ja osata kouluttaa omia malleja.
+Kohteentunnistus on tehtävä, jota tarvitaan usein teollisuudessa. Kohteentunnistukseen voi käyttää joitakin palveluita, (kuten [Azure Custom Visionia](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), mutta on tärkeää ymmärtää, miten kohteentunnistus toimii, ja pystyä kouluttamaan omia malleja.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Pyrimme tarkkuuteen, mutta huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskääntämistä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

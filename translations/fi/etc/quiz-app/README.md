@@ -1,95 +1,112 @@
-# Visailut
+# Tietovisat
 
-Nämä visailut ovat AI-opetussuunnitelman ennen ja jälkeen luentojen tehtäviä osoitteessa https://aka.ms/ai-beginners
+Nämä tietovisat ovat tekoälyn opetussuunnitelman luentoja edeltävät ja niiden jälkeiset tietovisat osoitteessa https://aka.ms/ai-beginners
 
-## Käännetyn visailusarjan lisääminen
+## Käännetyn tietovisakokoelman lisääminen
 
-Lisää visailukäännös luomalla vastaavat visailurakenteet `assets/translations`-kansioihin. Alkuperäiset visailut löytyvät `assets/translations/en`-kansiosta. Visailut on jaettu useisiin ryhmiin oppituntien mukaan. Varmista, että numerointi vastaa oikeaa visailuosaa. Tässä opetussuunnitelmassa on yhteensä 40 visailua, ja numerointi alkaa nollasta.
+Lisää tietovisan käännös luomalla vastaavat tietovisarakenteet seuraaviin `assets/translations` kansioihin. Alkuperäiset tietovisat ovat kansiossa `assets/translations/en`. Tietovisat on jaettu useisiin oppituntikohtaisiin ryhmiin. Varmista, että numerointi vastaa oikeaa tietovisaosiota. Opetussuunnitelmassa on yhteensä 40 tietovisaa, ja numerointi alkaa nollasta.
 
-Kun olet muokannut käännöksiä, muokkaa käännöskansion `index.js`-tiedostoa tuodaksesi kaikki tiedostot `en`-kansion käytäntöjen mukaisesti.
+Kun olet muokannut käännöksiä, muokkaa käännöskansion index.js-tiedostoa ja tuo kaikki tiedostot käytäntöjen mukaisesti tiedostosta `en`.
 
-Muokkaa `assets/translations`-kansion `index.js`-tiedostoa tuodaksesi uudet käännetyt tiedostot.
+Muokkaa `index.js` tiedostoa kansiossa `assets/translations` tuodaksesi uudet käännetyt tiedostot.
 
-Lisäksi muokkaa tämän sovelluksen `App.vue`-tiedoston pudotusvalikkoa lisätäksesi kielesi. Varmista, että paikallinen lyhenne vastaa kielesi kansion nimeä.
+Muokkaa sitten tämän sovelluksen avattavaa valikkoa tiedostossa `App.vue` ja lisää kielesi. Varmista, että lokalisoitu lyhenne vastaa kielesi kansion nimeä.
 
-Lopuksi muokkaa kaikkia käännettyjen oppituntien visailulinkkejä, jos niitä on, lisäämällä lokalisaatio kyselyparametrina: esimerkiksi `?loc=fr`.
+Muokkaa lopuksi käännettyjen oppituntien kaikkia tietovisalinkkejä, jos niitä on, lisäämällä niihin tämä lokalisointi kyselyparametrina: `?loc=fr` esimerkiksi.
 
-## Projektin asennus
+## Projektin määritys
+
+Käytä Node.js 24 LTS:ää. Sovellus käyttää Vue 3:a ja Viteä. Tietovisan tekstit ovat
+olemassa olevissa käännöstiedostoissa; näiden tiedostojen valintaan ei tarvita Vue I18n:ää.
 
 ```
-npm install
+npm ci
 ```
 
-### Kääntää ja päivittää automaattisesti kehitystä varten
+### Kääntää ja lataa muutokset automaattisesti kehitystä varten
 
 ```
 npm run serve
 ```
 
-### Kääntää ja minimoi tuotantoa varten
+### Kääntää ja pienentää tuotantokäyttöä varten
 
 ```
 npm run build
 ```
 
-### Tarkistaa ja korjaa tiedostoja
+### Tarkistaa koodin
 
 ```
 npm run lint
 ```
 
-### Mukauta asetuksia
+Suorita saatavilla olevat korjaukset komennolla `npm run lint -- --fix`.
 
-Katso [Configuration Reference](https://cli.vuejs.org/config/).
+### Testaa tuotantosovelluksen
 
-Kiitokset: Alkuperäisen version tästä visailusovelluksesta on tehnyt: https://github.com/arpan45/simple-quiz-vue
+```
+npx playwright install chromium
+npm run build
+npm test
+```
 
-## Julkaisu Azureen
+Selaintestit kattavat tietovisassa siirtymisen, pisteytyksen, kielivalinnan ja
+ei-tuetut kieliparametrit. Suorita komento `npm audit --audit-level=low` tarkistaaksesi
+tunnetut haavoittuvuudet sekä ajonaikaisista että kehitysriippuvuuksista.
 
-Tässä on vaiheittainen opas, joka auttaa sinua pääsemään alkuun:
+### Mukauta määrityksiä
 
-1. Haarauta GitHub-repositorio
-Varmista, että staattisen verkkosovelluksesi koodi on GitHub-repositoriossasi. Haarauta tämä repositorio.
+Katso [Viten määritysopas](https://vite.dev/config/).
+
+Kiitokset: kiitos tämän tietovisäsovelluksen alkuperäisestä versiosta: https://github.com/arpan45/simple-quiz-vue
+
+## Käyttöönotto Azuressa
+
+Tässä on vaiheittainen opas, jonka avulla pääset alkuun:
+
+1. Tee fork GitHub-tietovarastosta
+Varmista, että staattisen verkkosovelluksesi koodi on GitHub-tietovarastossasi. Tee fork tästä tietovarastosta.
 
 2. Luo Azure Static Web App
 - Luo [Azure-tili](http://azure.microsoft.com)
 - Siirry [Azure-portaaliin](https://portal.azure.com) 
-- Klikkaa “Create a resource” ja etsi “Static Web App”.
-- Klikkaa “Create”.
+- Valitse ”Luo resurssi” ja hae ”Static Web App”.
+- Valitse ”Luo”.
 
 3. Määritä Static Web App
-- Perustiedot: Tilauksen valinta: Valitse Azure-tilauksesi.
+- Perustiedot: Tilaus: Valitse Azure-tilauksesi.
 - Resurssiryhmä: Luo uusi resurssiryhmä tai käytä olemassa olevaa.
 - Nimi: Anna staattiselle verkkosovelluksellesi nimi.
-- Alue: Valitse alue, joka on lähimpänä käyttäjiäsi.
+- Alue: Valitse käyttäjiäsi lähinnä oleva alue.
 
-- #### Julkaisun tiedot:
-- Lähde: Valitse “GitHub”.
-- GitHub-tili: Valtuuta Azure käyttämään GitHub-tiliäsi.
+- #### Käyttöönoton tiedot:
+- Lähde: Valitse ”GitHub”.
+- GitHub-tili: Anna Azurelle valtuutus käyttää GitHub-tiliäsi.
 - Organisaatio: Valitse GitHub-organisaatiosi.
-- Repositorio: Valitse repositorio, joka sisältää staattisen verkkosovelluksesi.
-- Haara: Valitse haara, josta haluat julkaista.
+- Tietovarasto: Valitse tietovarasto, joka sisältää staattisen verkkosovelluksesi.
+- Haara: Valitse haara, josta haluat ottaa sovelluksen käyttöön.
 
-- #### Rakennuksen tiedot:
-- Rakennusasetukset: Valitse kehys, jolla sovelluksesi on rakennettu (esim. React, Angular, Vue jne.).
-- Sovelluksen sijainti: Määritä kansio, joka sisältää sovelluskoodisi (esim. / jos se on juurihakemistossa).
-- API-sijainti: Jos sinulla on API, määritä sen sijainti (valinnainen).
-- Tulosteen sijainti: Määritä kansio, johon rakennuksen tuloste luodaan (esim. build tai dist).
+- #### Koontiversion tiedot:
+- Koontiversion esiasetukset: Valitse sovelluksesi käyttämä kehys (esim. React, Angular, Vue jne.).
+- Sovelluksen sijainti: Määritä sovelluskoodisi sisältävä kansio (esim. / jos se on juurikansiossa).
+- API:n sijainti: Jos käytössäsi on API, määritä sen sijainti (valinnainen).
+- Tulosteen sijainti: Määritä kansio, johon koontiversion tuloste luodaan (esim. build tai dist).
 
 4. Tarkista ja luo
-Tarkista asetuksesi ja klikkaa “Create”. Azure luo tarvittavat resurssit ja luo GitHub Actions -työnkulun repositoriossasi.
+Tarkista asetuksesi ja valitse ”Luo”. Azure määrittää tarvittavat resurssit ja luo GitHub Actions -työnkulun tietovarastoosi.
 
 5. GitHub Actions -työnkulku
-Azure luo automaattisesti GitHub Actions -työnkulun tiedoston repositoriossasi (.github/workflows/azure-static-web-apps-<name>.yml). Tämä työnkulku hoitaa rakennus- ja julkaisuprosessin.
+Azure luo automaattisesti GitHub Actions -työnkulkutiedoston tietovarastoosi (.github/workflows/azure-static-web-apps-<name>.yml). Tämä työnkulku hoitaa koontiversion luomisen ja käyttöönoton.
 
-6. Seuraa julkaisua
-Siirry GitHub-repositoriosi “Actions”-välilehteen.
-Näet työnkulun käynnissä. Tämä työnkulku rakentaa ja julkaisee staattisen verkkosovelluksesi Azureen.
+6. Seuraa käyttöönottoa
+Siirry GitHub-tietovarastosi ”Actions”-välilehdelle.
+Näet käynnissä olevan työnkulun. Tämä työnkulku luo staattisen verkkosovelluksesi koontiversion ja ottaa sen käyttöön Azuressa.
 Kun työnkulku on valmis, sovelluksesi on käytettävissä annetussa Azure-URL-osoitteessa.
 
-### Esimerkki työnkulun tiedostosta
+### Esimerkki työnkulkutiedostosta
 
-Tässä on esimerkki GitHub Actions -työnkulun tiedostosta:
+Tässä on esimerkki siitä, miltä GitHub Actions -työnkulkutiedosto voisi näyttää:
 name: Azure Static Web Apps CI/CD
 ```
 on:
@@ -120,10 +137,12 @@ jobs:
 ```
 
 ### Lisäresurssit
-- [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actions Documentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+- [Azure Static Web Apps -dokumentaatio](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions -dokumentaatio](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

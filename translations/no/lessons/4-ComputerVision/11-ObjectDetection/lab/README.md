@@ -1,14 +1,14 @@
-# Hodedeteksjon ved bruk av Hollywood Heads Dataset
+# Hodedeteksjon med Hollywood Heads-datasettet
 
-Laboppgave fra [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorieoppgave fra [AI for Beginners-læreplanen](https://github.com/microsoft/ai-for-beginners).
 
 ## Oppgave
 
-Å telle antall personer på videostrøm fra overvåkningskamera er en viktig oppgave som lar oss estimere antall besøkende i butikker, travle timer på en restaurant, osv. For å løse denne oppgaven må vi kunne oppdage menneskehoder fra ulike vinkler. For å trene en objektgjenkjenningsmodell til å oppdage menneskehoder, kan vi bruke [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
+Å telle antall personer i videostrømmen fra et overvåkningskamera er en viktig oppgave som lar oss anslå antall besøkende i butikker, travle perioder på restauranter osv. For å løse denne oppgaven må vi kunne oppdage menneskehoder fra ulike vinkler. For å trene en objektdeteksjonsmodell til å oppdage menneskehoder kan vi bruke [Hollywood Heads-datasettet](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## Datasettet
 
-[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) inneholder 369,846 menneskehoder annotert i 224,740 filmrammer fra Hollywood-filmer. Det er levert i [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC)-format, hvor det for hvert bilde også finnes en XML-beskrivelsesfil som ser slik ut:
+[Hollywood Heads-datasettet](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) inneholder 369 846 menneskehoder annotert i 224 740 filmruter fra Hollywood-filmer. Det leveres i [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) -formatet, der det også finnes en XML-beskrivelsesfil for hvert bilde, som ser slik ut:
 
 ```xml
 <annotation>
@@ -48,21 +48,24 @@ Laboppgave fra [AI for Beginners Curriculum](https://github.com/microsoft/ai-for
 </annotation>
 ```
 
-I dette datasettet er det kun én klasse av objekter, `head`, og for hvert hode får du koordinatene til avgrensningsboksen. Du kan analysere XML ved hjelp av Python-biblioteker, eller bruke [dette biblioteket](https://pypi.org/project/pascal-voc/) for å jobbe direkte med PASCAL VOC-formatet.
+I dette datasettet finnes det bare én objektklasse `head`, og for hvert hode får du koordinatene til avgrensningsboksen. Du kan analysere XML ved hjelp av Python-biblioteker eller bruke [dette biblioteket](https://pypi.org/project/pascal-voc/) for å håndtere PASCAL VOC-formatet direkte.
 
-## Trening av objektgjenkjenning
+## Trening av objektdeteksjon 
 
-Du kan trene en objektgjenkjenningsmodell ved hjelp av en av følgende metoder:
+Du kan trene en objektdeteksjonsmodell på en av følgende måter:
 
-* Bruke [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) og dens Python-API for å programmere treningen av modellen i skyen. Custom Vision vil ikke kunne bruke mer enn noen få hundre bilder til å trene modellen, så du må kanskje begrense datasettet.
-* Bruke eksempelet fra [Keras tutorial](https://keras.io/examples/vision/retinanet/) for å trene RetunaNet-modellen.
-* Bruke [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html), en innebygd modul i torchvision.
+* Ved å bruke [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) og Python-API-et til å trene modellen programmatisk i skyen. Custom Vision kan ikke bruke mer enn noen få hundre bilder til å trene modellen, så du må kanskje begrense datasettet.
+* Ved å bruke eksempelet fra [Keras-veiledningen](https://keras.io/examples/vision/retinanet/) til å trene en RetinaNet-modell.
+* Ved å bruke [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) den innebygde modulen i torchvision.
+* Finjustere en forhåndstrent detektor fra torchvision, slik det beskrives i [veiledningen for finjustering av objektdeteksjon i TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Dette er den raskeste måten å oppnå et godt resultat på med et lite delsett av datasettet; [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) notatboken viser hvordan du laster inn og kjører en slik detektor.
 
-## Lærdom
+## Hovedpoeng
 
-Objektgjenkjenning er en oppgave som ofte er nødvendig i industrien. Selv om det finnes tjenester som kan brukes til å utføre objektgjenkjenning (som [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), er det viktig å forstå hvordan objektgjenkjenning fungerer og å kunne trene dine egne modeller.
+Objektdeteksjon er en oppgave som ofte er nødvendig i industrien. Selv om det finnes noen tjenester som kan brukes til å utføre objektdeteksjon, (for eksempel [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), er det viktig å forstå hvordan objektdeteksjon fungerer, og å kunne trene dine egne modeller.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

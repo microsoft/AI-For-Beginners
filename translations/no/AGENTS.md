@@ -2,24 +2,24 @@
 
 ## Prosjektoversikt
 
-AI for Beginners er et omfattende 12-ukers, 24-leksjons pensum som dekker grunnleggende prinsipper innen kunstig intelligens. Dette utdanningslageret inkluderer praktiske leksjoner med Jupyter Notebooks, quizzer og praktiske laboratorier. Pensumet dekker:
+AI for Beginners er et omfattende 12-ukerspensum med 24 leksjoner som dekker grunnleggende kunstig intelligens. Dette pedagogiske repositoriet inneholder praktiske leksjoner med Jupyter Notebooks, quizer og praktiske laboratorieøvelser. Pensumet dekker:
 
-- Symbolsk AI med kunnskapsrepresentasjon og ekspertssystemer
+- Symbolsk KI med kunnskapsrepresentasjon og ekspertsystemer
 - Nevrale nettverk og dyp læring med TensorFlow og PyTorch
-- Datamaskinsynsteknikker og arkitekturer
-- Naturlig språkbehandling (NLP) inkludert transformatorer og BERT
-- Spesialiserte emner: genetiske algoritmer, forsterkende læring, multi-agent systemer
-- AI-etikk og prinsipper for ansvarlig AI
+- Datavisjonsteknikker og -arkitekturer
+- Naturlig språkbehandling (NLP) inkludert transformere og BERT
+- Spesialiserte emner: genetiske algoritmer, forsterkende læring, multiagentsystemer
+- KI-etikk og prinsipper for ansvarlig KI
 
-**Nøkkelteknologier:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (for quiz-app)
+**Nøkkelteknologier:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (for quizappen)
 
-**Arkitektur:** Utdanningsinnholdslager med Jupyter Notebooks organisert etter emneområder, supplert med en Vue.js-basert quiz-applikasjon og omfattende flerspråklig støtte.
+**Arkitektur:** Pedagogisk innholdsrepositorium med Jupyter Notebooks organisert etter emneområder, supplert med en quizapplikasjon basert på Vue.js og omfattende støtte for flere språk.
 
 ## Oppsettskommandoer
 
 ### Primært utviklingsmiljø (Python/Jupyter)
 
-Pensumet er designet for å kjøre med Python og Jupyter Notebooks. Den anbefalte tilnærmingen er å bruke miniconda:
+Pensumet er laget for å kjøres med Python og Jupyter Notebooks. Den anbefalte fremgangsmåten er å bruke miniconda:
 
 ```bash
 # Clone the repository
@@ -36,16 +36,16 @@ jupyter notebook
 jupyter lab
 ```
 
-### Alternativ: Bruke devcontainer
+### Alternativ: Bruk devcontainer
 
 ```bash
 # Open in VS Code and select "Reopen in Container" when prompted
 # The devcontainer will automatically set up the environment
 ```
 
-### Oppsett av quiz-applikasjon
+### Oppsett av quizapplikasjonen
 
-Quiz-appen er en separat Vue.js-applikasjon som ligger i `etc/quiz-app/`:
+Quizappen er en separat Vue.js-applikasjon som ligger i `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -57,52 +57,52 @@ npm run lint   # Lint and fix files
 
 ## Utviklingsarbeidsflyt
 
-### Arbeide med Jupyter Notebooks
+### Arbeid med Jupyter Notebooks
 
 1. **Lokal utvikling:**
-   - Aktiver conda-miljø: `conda activate ai4beg`
+   - Aktiver conda-miljøet: `conda activate ai4beg`
    - Start Jupyter: `jupyter notebook` eller `jupyter lab`
-   - Naviger til leksjonsmapper og åpne `.ipynb`-filer
-   - Kjør celler interaktivt for å følge leksjonene
+   - Gå til leksjonsmappene og åpne `.ipynb` filene
+   - Kjør cellene interaktivt for å følge leksjonene
 
-2. **VS Code med Python-utvidelse:**
-   - Åpne lageret i VS Code
+2. **VS Code med Python-utvidelsen:**
+   - Åpne repositoriet i VS Code
    - Installer Python-utvidelsen
-   - VS Code oppdager og bruker automatisk conda-miljøet
-   - Åpne `.ipynb`-filer direkte i VS Code
+   - VS Code finner og bruker conda-miljøet automatisk
+   - Åpne `.ipynb` filene direkte i VS Code
 
-3. **Skyutvikling:**
-   - **GitHub Codespaces:** Klikk "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Bruk Binder-merket på README for å starte i nettleseren
-   - Merk: Binder har begrensede ressurser og noen begrensninger for nettverkstilgang
+3. **Skybasert utvikling:**
+   - **GitHub Codespaces:** Klikk på «Code» → «Codespaces» → «Create codespace on main»
+   - **Binder:** Bruk Binder-merket i README for å åpne i nettleseren
+   - Merk: Binder har begrensede ressurser og enkelte begrensninger for nettilgang
 
 ### GPU-støtte for avanserte leksjoner
 
-Senere leksjoner drar betydelig nytte av GPU-akselerasjon:
+Senere leksjoner har stor nytte av GPU-akselerasjon:
 
-- **Azure Data Science VM:** Bruk NC-serie VM-er med GPU-støtte
-- **Azure Machine Learning:** Bruk notatbokfunksjoner med GPU-beregning
-- **Google Colab:** Last opp notatbøker individuelt (har gratis GPU-støtte)
+- **Azure Data Science VM:** Bruk virtuelle maskiner i NC-serien med GPU-støtte
+- **Azure Machine Learning:** Bruk notatbokfunksjonene med GPU-beregning
+- **Google Colab:** Last opp notatbøkene enkeltvis (har gratis GPU-støtte)
 
-### Utvikling av quiz-app
+### Utvikling av quizappen
 
 ```bash
 cd etc/quiz-app
 npm run serve  # Hot-reload development server at http://localhost:8080
 ```
 
-## Testinstruksjoner
+## Instruksjoner for testing
 
-Dette er et utdanningslager fokusert på læringsinnhold snarere enn programvaretesting. Det finnes ingen tradisjonell testpakke.
+Dette er et pedagogisk repositorium med fokus på læringsinnhold snarere enn programvaretesting. Det finnes ingen tradisjonell testpakke.
 
 ### Valideringsmetoder:
 
-1. **Jupyter Notebooks:** Kjør celler sekvensielt for å bekrefte at kodeeksempler fungerer
-2. **Quiz-app testing:** Manuell testing via utviklingsserver
-3. **Validering av oversettelser:** Sjekk oversatt innhold i `translations/`-mappen
-4. **Linting av quiz-app:** `npm run lint` i `etc/quiz-app/`
+1. **Jupyter Notebooks:** Kjør cellene i rekkefølge for å kontrollere at kodeeksemplene fungerer
+2. **Testing av quizappen:** Manuell testing via utviklingsserveren
+3. **Validering av oversettelser:** Kontroller det oversatte innholdet i `translations/` mappen
+4. **Linting av quizappen:** `npm run lint` i `etc/quiz-app/`
 
-### Kjøre kodeeksempler:
+### Kjøring av kodeeksempler:
 
 ```bash
 # Activate environment first
@@ -119,17 +119,17 @@ jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 
 ### Python-kodestil
 
-- Standard Python-konvensjoner for utdanningskode
-- Klar, lesbar kode som prioriterer læring fremfor optimalisering
+- Følg vanlige Python-konvensjoner for pedagogisk kode
+- Skriv tydelig og lesbar kode, og prioriter læring fremfor optimalisering
 - Kommentarer som forklarer viktige konsepter
-- Jupyter Notebook-vennlig: celler bør være selvstendige der det er mulig
-- Ingen strenge lintingkrav for leksjonsinnhold
+- Tilpasset Jupyter Notebook: cellene bør være selvstendige der det er mulig
+- Det stilles ingen strenge krav til linting av leksjonsinnhold
 
-### JavaScript/Vue.js (Quiz-app)
+### JavaScript/Vue.js (Quizapp)
 
-- ESLint-konfigurasjon i `etc/quiz-app/package.json`
-- Kjør `npm run lint` for å sjekke og automatisk fikse problemer
-- Vue 2.x-konvensjoner
+- ESLint-konfigurasjon i `etc/quiz-app/eslint.config.js`
+- Kjør `npm run lint` for å se etter problemer, eller `npm run lint -- --fix` for å rette dem
+- Vue 3-konvensjoner for Options API med Vite og Node.js 24 LTS
 - Komponentbasert arkitektur
 
 ### Filorganisering
@@ -157,9 +157,9 @@ translations/                  # Multi-language translations
 
 ### Jupyter-innhold
 
-Ingen byggeprosess kreves - Jupyter Notebooks kjøres direkte.
+Ingen byggeprosess er nødvendig – Jupyter Notebooks kjøres direkte.
 
-### Quiz-applikasjon
+### Quizapplikasjon
 
 ```bash
 cd etc/quiz-app
@@ -177,38 +177,38 @@ npm run build  # Outputs to etc/quiz-app/dist/
 
 ### Dokumentasjonsnettsted
 
-Lageret bruker Docsify for dokumentasjon:
+Repositoriet bruker Docsify til dokumentasjonen:
 - `index.html` fungerer som inngangspunkt
-- Ingen bygging kreves - serveres direkte via GitHub Pages
-- Tilgang på: https://microsoft.github.io/AI-For-Beginners/
+- Ingen bygging er nødvendig – innholdet publiseres direkte via GitHub Pages
+- Gå til: https://microsoft.github.io/AI-For-Beginners/
 
 ## Retningslinjer for bidrag
 
 ### Prosess for pull requests
 
-1. **Tittelformat:** Klare, beskrivende titler som beskriver endringen
-2. **CLA-krav:** Microsoft CLA må signeres (automatisk sjekk)
-3. **Innholdsretningslinjer:**
-   - Oppretthold fokus på utdanning og nybegynnervennlig tilnærming
-   - Test alle kodeeksempler i notatbøker
-   - Sørg for at notatbøker kjører fra start til slutt
-   - Oppdater oversettelser hvis du endrer innhold på engelsk
-4. **Endringer i quiz-app:** Kjør `npm run lint` før du sender inn
+1. **Tittelformat:** Bruk tydelige og beskrivende titler som forklarer endringen
+2. **Krav om CLA:** Microsoft CLA må være signert (automatisert kontroll)
+3. **Retningslinjer for innhold:**
+   - Behold det pedagogiske fokuset og en tilnærming som passer for nybegynnere
+   - Test alle kodeeksempler i notatbøkene
+   - Kontroller at notatbøkene kjører fra start til slutt
+   - Oppdater oversettelsene hvis du endrer engelsk innhold
+4. **Endringer i quizappen:** Kjør `npm run lint` før du committer
 
-### Oversettelsesbidrag
+### Bidrag til oversettelser
 
-- Oversettelser er automatisert via GitHub Actions ved bruk av co-op-translator
+- Oversettelser automatiseres via GitHub Actions med co-op-translator
 - Manuelle oversettelser legges i `translations/<language-code>/`
-- Quiz-oversettelser i `etc/quiz-app/src/assets/translations/`
-- Støttede språk: 40+ språk (se README for full liste)
+- Quizoversettelser i `etc/quiz-app/src/assets/translations/`
+- Støttede språk: over 40 språk (se README for hele listen)
 
 ### Aktive bidragsområder
 
-Se `etc/CONTRIBUTING.md` for nåværende behov:
-- Seksjoner om dyp forsterkende læring
-- Forbedringer i objektdeteksjon
+Se `etc/CONTRIBUTING.md` for aktuelle behov:
+- Deler om dyp forsterkende læring
+- Forbedringer av objektdeteksjon
 - Eksempler på navngitt enhetsgjenkjenning
-- Eksempler på tilpasset embedding-trening
+- Eksempler på trening av egendefinerte embedding-er
 
 ## Miljøkonfigurasjon
 
@@ -230,33 +230,33 @@ jupyter
 
 ### Miljøvariabler
 
-Ingen spesielle miljøvariabler kreves for grunnleggende bruk.
+Ingen spesielle miljøvariabler er nødvendige for grunnleggende bruk.
 
-For Azure-distribusjoner (quiz-app):
+For Azure-distribusjoner (quizappen):
 - `AZURE_STATIC_WEB_APPS_API_TOKEN` (settes automatisk av Azure)
 
-## Feilsøking og problemløsning
+## Feilsøking
 
 ### Vanlige problemer
 
-**Problem:** Oppretting av conda-miljø mislykkes
-- **Løsning:** Oppdater først conda: `conda update conda -y`
-- Sørg for tilstrekkelig diskplass (50GB anbefalt)
+**Problem:** Oppretting av conda-miljøet mislykkes
+- **Løsning:** Oppdater conda først: `conda update conda -y`
+- Sørg for at det er nok diskplass (50 GB anbefales)
 
-**Problem:** Jupyter-kjerne ikke funnet
+**Problem:** Jupyter-kjernen ble ikke funnet
 - **Løsning:** 
   ```bash
   conda activate ai4beg
   python -m ipykernel install --user --name ai4beg
   ```
 
-**Problem:** GPU ikke oppdaget i notatbøker
+**Problem:** GPU-en oppdages ikke i notatbøkene
 - **Løsning:** 
-  - Verifiser CUDA-installasjon: `nvidia-smi`
-  - Sjekk PyTorch GPU: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Sjekk TensorFlow GPU: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+  - Kontroller CUDA-installasjonen: `nvidia-smi`
+  - Kontroller PyTorch GPU: `python -c "import torch; print(torch.cuda.is_available())"`
+  - Kontroller TensorFlow GPU: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
-**Problem:** Quiz-app starter ikke
+**Problem:** Quizappen starter ikke
 - **Løsning:**
   ```bash
   cd etc/quiz-app
@@ -265,53 +265,55 @@ For Azure-distribusjoner (quiz-app):
   npm run serve
   ```
 
-**Problem:** Binder tidsavbryter eller blokkerer nedlastinger
-- **Løsning:** Bruk GitHub Codespaces eller lokal oppsett for bedre ressursbruk
+**Problem:** Binder får tidsavbrudd eller blokkerer nedlastinger
+- **Løsning:** Bruk GitHub Codespaces eller et lokalt oppsett for bedre tilgang til ressurser
 
 ### Minneproblemer
 
-Noen leksjoner krever betydelig RAM (8GB+ anbefalt):
-- Bruk sky-VM-er for ressurskrevende leksjoner
-- Lukk andre applikasjoner når du trener modeller
-- Reduser batch-størrelser i notatbøker hvis du går tom for minne
+Noen leksjoner krever mye RAM (8 GB eller mer anbefales):
+- Bruk virtuelle maskiner i skyen til ressurskrevende leksjoner
+- Lukk andre programmer når du trener modeller
+- Reduser batchstørrelsene i notatbøkene hvis du går tom for minne
 
-## Tilleggsnotater
+## Ytterligere merknader
 
 ### For kursinstruktører
 
-- Se `lessons/0-course-setup/for-teachers.md` for undervisningsveiledning
-- Leksjonene er selvstendige og kan undervises i rekkefølge eller velges individuelt
-- Estimert tid: 12 uker med 2 leksjoner per uke
+- Se `lessons/0-course-setup/for-teachers.md` for veiledning om undervisning
+- Leksjonene er selvstendige og kan undervises i rekkefølge eller velges enkeltvis
+- Anslått tidsbruk: 12 uker med 2 leksjoner per uke
 
 ### Skyressurser
 
-- **Azure for Students:** Gratis kreditter tilgjengelig for studenter
-- **Microsoft Learn:** Supplerende læringsstier lenket gjennom hele kurset
-- **Binder:** Gratis, men begrensede ressurser og noen nettverksrestriksjoner
+- **Azure for Students:** Gratis kreditter er tilgjengelige for studenter
+- **Microsoft Learn:** Supplerende læringsløp er lenket til gjennom hele materialet
+- **Binder:** Gratis, men med begrensede ressurser og enkelte nettverksbegrensninger
 
 ### Alternativer for kodekjøring
 
-1. **Lokal (anbefalt):** Full kontroll, best ytelse, GPU-støtte
-2. **GitHub Codespaces:** Skybasert VS Code, bra for rask tilgang
-3. **Binder:** Nettleserbasert Jupyter, gratis men begrenset
+1. **Lokalt (Anbefalt):** Full kontroll, best ytelse og GPU-støtte
+2. **GitHub Codespaces:** Skybasert VS Code, godt egnet for rask tilgang
+3. **Binder:** Nettleserbasert Jupyter, gratis, men begrenset
 4. **Azure ML Notebooks:** Bedriftsalternativ med GPU-støtte
-5. **Google Colab:** Last opp notatbøker individuelt, gratis GPU-nivå tilgjengelig
+5. **Google Colab:** Last opp notatbøkene enkeltvis; gratis GPU-nivå er tilgjengelig
 
-### Arbeide med notatbøker
+### Arbeid med notatbøker
 
-- Notatbøker er designet for å kjøres celle-for-celle for læring
-- Mange notatbøker laster ned datasett ved første kjøring (kan ta tid)
-- Noen modeller krever GPU for rimelige treningstider
-- Forhåndstrente modeller brukes der det er mulig for å redusere beregningskrav
+- Notatbøkene er laget for å kjøres celle for celle som del av læringen
+- Mange notatbøker laster ned datasett første gang de kjøres (kan ta tid)
+- Noen modeller krever GPU for å kunne trenes på rimelig tid
+- Forhåndstrente modeller brukes der det er mulig, for å redusere beregningsbehovet
 
 ### Ytelseshensyn
 
-- Senere leksjoner om datamaskinsyn (CNNs, GANs) drar nytte av GPU
-- NLP-transformatorleksjoner kan kreve betydelig RAM
+- Senere leksjoner i datavisjon (CNN-er, GAN-er) har nytte av GPU
+- Leksjoner om NLP-transformere kan kreve mye RAM
 - Trening fra bunnen av er lærerikt, men tidkrevende
-- Eksempler på overføringslæring minimerer treningstid
+- Eksempler på overføringslæring reduserer treningstiden
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
