@@ -26,6 +26,8 @@ Main technologies: Python, Jupyter, PyTorch, TensorFlow and Keras, OpenCV, sciki
 
 ```text
 README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
 lessons/               The course content, in English
   0-course-setup/      Setup, how to run the code, notes for teachers
   1-Intro/ ... 7-Ethics/
@@ -37,6 +39,7 @@ etc/
   quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
   notebook-tests/      Harness that runs notebooks and saves evidence
   model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
   CONTRIBUTING.md      The "Looking for Contributions" list
   TRANSLATIONS.md      Translation policy
 data/, images/         Shared data and images
@@ -141,6 +144,7 @@ Run commands from the repository root.
 | Notebook harness tests | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
 | Model preflight tests | `python -m unittest discover -s etc/model-preflight/tests -v` | Standard library only. Run on Python 3.13. |
 | NLP helper tests | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. One optional parity test is skipped unless torchtext is installed. |
+| Compatibility checker tests | `python -m unittest discover -s etc/compat-check/tests -v` | Standard library only. The checker itself needs network access to the package index. See [etc/compat-check/README.md](./etc/compat-check/README.md). |
 | MAI image lab tests | `cd lessons/4-ComputerVision/X1-MAIVision`, then `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` in that folder. The tests are offline and use a fake server. |
 | Quiz app | `cd etc/quiz-app`, then `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
@@ -211,6 +215,7 @@ Rules:
 | File | Purpose |
 |---|---|
 | [changelog.md](./changelog.md) | What changed, newest first, with links to the lessons. |
+| [study_guide.md](./study_guide.md) | A learner guide with paths, planning times and common problems. Update it when lessons, extras or setup steps change. |
 | [troubleshoot.md](./troubleshoot.md) | Setup and runtime fixes for learners. |
 | [etc/CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Topics where contributions are especially welcome. |
 | [etc/TRANSLATIONS.md](./etc/TRANSLATIONS.md) | The translation policy. |

@@ -20,6 +20,8 @@
 
 Explore the world of **Artificial Intelligence** (AI) with our 12-week, 24-lesson curriculum!  It includes practical lessons, quizzes, and labs. The curriculum is beginner-friendly and covers tools like TensorFlow and PyTorch, as well as ethics in AI
 
+Not sure where to start? The [study guide](./study_guide.md) helps you choose a path (new to AI, fast track, no GPU, TensorFlow or PyTorch), shows planning times for each stage, and lists common problems.
+
 
 ### 🌐 Multi-Language Support
 
