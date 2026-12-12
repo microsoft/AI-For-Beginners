@@ -42,6 +42,7 @@ class FakeMAIServer:
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(body)))
                 for name, value in (headers or {}).items():
+                    value = value.replace("\r", "%0D").replace("\n", "%0A")
                     self.send_header(name, quote(value, safe=":/?#[]@!$&'()*+,;=%"))
                 self.end_headers()
                 self.wfile.write(body)
