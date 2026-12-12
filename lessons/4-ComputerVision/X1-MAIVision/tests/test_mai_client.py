@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import unittest
+from http.client import HTTPConnection
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -161,6 +162,24 @@ class ErrorTests(unittest.TestCase):
             self.assertEqual(elsewhere.requests, [])
         self.assertEqual(caught.exception.status, 307)
         self.assertIn("redirect", str(caught.exception))
+
+    def test_redirect_header_encodes_line_breaks(self):
+        destination = "http://127.0.0.1:9/\r\nX-Injected: yes"
+        with FakeMAIServer("redirect", redirect_to=destination) as server:
+            connection = HTTPConnection(server.url.removeprefix("http://"), timeout=2)
+            try:
+                connection.request("POST", "/mai/v1/images/generations", body=b"{}",
+                                   headers={"api-key": "not-a-real-key"})
+                response = connection.getresponse()
+                self.assertEqual(response.status, 307)
+                self.assertIsNone(response.getheader("X-Injected"))
+                self.assertEqual(
+                    response.getheader("Location"),
+                    "http://127.0.0.1:9/%0D%0AX-Injected:%20yes/mai/v1/images/generations",
+                )
+                response.read()
+            finally:
+                connection.close()
 
     def test_unauthorised_is_a_clear_error(self):
         with FakeMAIServer() as server:
