@@ -25,6 +25,11 @@ Continue your learning in the following notebooks:
 * [Training CBoW Word2Vec with TensorFlow](CBoW-TF.ipynb)
 * [Training CBoW Word2Vec with PyTorch](CBoW-PyTorch.ipynb)
 
+## Training Word2Vec and FastText with Gensim
+
+After writing a training loop yourself, try a library that handles the loop for you. [Training Word2Vec and FastText with Gensim](Embeddings-Gensim.ipynb), originally contributed by @pravin-python, trains CBoW, skip-gram and FastText embeddings on AG News. It explores similar words, visualizes the vectors, saves and reloads them, and compares frozen and fine-tuned embeddings in a news classifier.
+
+Use Python 3.11 or 3.12 for the course's Gensim 4.3.3 pin. Install this notebook's [requirements](requirements-gensim.txt) in a separate environment; Gensim 4.3.3 does not support Python 3.13. A full CPU run took 151 seconds (about 2.5 minutes) in Linux Docker on 2026-12-12, with a three-CPU limit and Python 3.12.16. This is a measurement, not a time limit; other machines can take longer. The notebook explains how it handles articles with no known words.
 
 ## Conclusion
 
@@ -36,7 +41,7 @@ In the previous lesson we have seen that words embeddings work like magic! Now w
 
 * [Official PyTorch tutorial on Language Modeling](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
 * [Official TensorFlow tutorial on training Word2Vec model](https://www.TensorFlow.org/tutorials/text/word2vec).
-* Using the **gensim** framework to train most commonly used embeddings in a few lines of code is described [in this documentation](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
+* See the [Gensim Word2Vec documentation](https://radimrehurek.com/gensim/models/word2vec.html) for the library's training parameters.
 
 ## 🚀 [Assignment: Train Skip-Gram Model](lab/README.md)
 
