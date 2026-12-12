@@ -4,6 +4,8 @@ This file records notable changes to the English course content, newest first. T
 
 ## December 12, 2026
 
+- **Deep Q-Networks.** [Lesson 22](./lessons/6-Other/22-DeepRL/README.md) adds a PyTorch CartPole DQN notebook based on @pravin-python's contribution. It uses Gymnasium, replay memory and a target network, distinguishes termination from time limits, and reports seeded training and held-out evaluation results.
+
 A content refresh. It moves notebooks to current libraries and models, corrects explanations, repairs links, and adds tools that show whether a notebook really ran.
 
 ### Models and AI services
@@ -22,6 +24,7 @@ A content refresh. It moves notebooks to current libraries and models, corrects 
 
 ### Code that no longer ran
 
+- **Train your own embeddings.** [Lesson 15](./lessons/5-NLP/15-LanguageModeling/README.md#training-word2vec-and-fasttext-with-gensim) adds @pravin-python's Gensim notebook for Word2Vec and FastText, reconciled with the current course helpers. It includes a separate Python 3.11/3.12 environment and checks that blank or unknown-only articles produce empty embedding bags, not an unrelated word.
 - **Computer vision.** The notebooks for [transfer learning](./lessons/4-ComputerVision/08-TransferLearning/README.md), [autoencoders](./lessons/4-ComputerVision/09-Autoencoders/README.md), [style transfer](./lessons/4-ComputerVision/10-GANs/README.md) and [segmentation](./lessons/4-ComputerVision/12-Segmentation/README.md) use current TorchVision and Keras APIs.
 - **Segmentation.** The PyTorch notebook in [lesson 12](./lessons/4-ComputerVision/12-Segmentation/README.md) no longer produces masks that are all foreground.
 - **Natural language processing.** The shared `torchnlp.py` helper in lessons 14, 16, 17 and 18 and the notebooks for [embeddings](./lessons/5-NLP/14-Embeddings/README.md), [RNNs](./lessons/5-NLP/16-RNN/README.md), [transformers](./lessons/5-NLP/18-Transformers/README.md) and [named entity recognition](./lessons/5-NLP/19-NER/README.md) fix the BERT inputs, unknown-token handling and the NER evaluation.
