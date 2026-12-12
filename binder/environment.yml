@@ -18,9 +18,7 @@ dependencies:
   - conda-forge::opencv
   - setuptools
   - pytorch::pytorch
-  - pytorch::torchtext
   - pytorch::torchvision
-  - pytorch::torchdata
   - pip:
     - -r requirements.txt
     - --default-timeout=120

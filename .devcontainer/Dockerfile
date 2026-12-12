@@ -14,7 +14,7 @@ RUN umask 0002 \
     && /opt/conda/bin/conda install -y -c conda-forge -c pytorch -c defaults \
         python pip ipykernel ipython ipywidgets jupyter matplotlib=3.9 numpy=1.26 \
         requests=2.32 scikit-learn scipy=1.13 opencv setuptools \
-        pytorch torchtext torchvision torchdata \
+        pytorch torchvision \
     && /opt/conda/bin/pip install --no-cache-dir -r /tmp/conda-tmp/requirements.txt \
     && rm -rf /tmp/conda-tmp
 

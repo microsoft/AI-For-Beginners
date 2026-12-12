@@ -28,8 +28,8 @@ The runner does not install packages or download PR code for you.
 
 The harness tools do not include PyTorch, TensorFlow, datasets or model weights.
 Use a separate environment for each incompatible dependency stack. Do not mix
-the legacy torchtext NLP environment with a newer Lightning/Transformers
-environment simply to run all suites in one command.
+the TensorFlow and PyTorch lesson environments simply to run all suites in one
+command.
 
 ## Run a full notebook
 

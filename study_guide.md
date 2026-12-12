@@ -90,7 +90,7 @@ Most lessons give both versions of a notebook. Lesson 5 says you can choose your
 | 20 | PyTorch only. |
 | 23, 24 | No framework. Lesson 23 uses NetLogo. Lesson 24 is reading. |
 
-Check the lesson page before you install anything. For example, the NLP README says some PyTorch notebooks use `torchtext`, which is no longer developed, and the TensorFlow transformer and embeddings notebooks depend on older library versions.
+Check the lesson page before you install anything. For example, the NLP lessons have one requirements file for the PyTorch notebooks and another for the TensorFlow notebooks, and the TensorFlow named entity recognition notebook needs a dataset that you download from Kaggle first.
 
 ### Local or hosted AI models
 

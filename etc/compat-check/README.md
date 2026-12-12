@@ -182,8 +182,8 @@ download link, a file hash or a local path.
 
 ## What the checker cannot tell you
 
-- **Conda packages.** `pytorch`, `torchtext`, `torchvision`, `torchdata` and
-  `opencv` in the conda files are not pip packages and are not checked. The
+- **Conda packages.** `pytorch`, `torchvision` and `opencv` in the conda files
+  are not pip packages and are not checked. The
   `conda-pins-proxy` set only asks pip about the same version pins
   (`numpy==1.26.*`, `scipy==1.13.*`, `matplotlib==3.9.*` and so on). The conda
   builds are separate, so treat that set as a hint, not as proof.
