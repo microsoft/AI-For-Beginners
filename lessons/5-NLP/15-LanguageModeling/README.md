@@ -29,7 +29,7 @@ Continue your learning in the following notebooks:
 
 After writing a training loop yourself, try a library that handles the loop for you. [Training Word2Vec and FastText with Gensim](Embeddings-Gensim.ipynb), originally contributed by @pravin-python, trains CBoW, skip-gram and FastText embeddings on AG News. It explores similar words, visualizes the vectors, saves and reloads them, and compares frozen and fine-tuned embeddings in a news classifier.
 
-Use Python 3.11 or 3.12 for the course's Gensim 4.3.3 pin. Install this notebook's [requirements](requirements-gensim.txt) in a separate environment; Gensim 4.3.3 does not support Python 3.13. A full CPU run took 151 seconds (about 2.5 minutes) in Linux Docker on 2026-12-12, with a three-CPU limit and Python 3.12.16. This is a measurement, not a time limit; other machines can take longer. The notebook explains how it handles articles with no known words.
+Use Python 3.11 or 3.12 with Gensim 4.4.0. Install this notebook's [requirements](requirements-gensim.txt) in a separate environment; the file keeps NumPy 1.26.4 and SciPy 1.17.1 together. Full CPU runs in Linux Docker on 2026-12-12 took 143 seconds with Python 3.11.18 and 151 seconds with Python 3.12.16, using a four-CPU limit and the default data and training settings. These are measurements, not time limits; other machines can take longer. The notebook explains how it handles articles with no known words.
 
 ## Conclusion
 
