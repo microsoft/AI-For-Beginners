@@ -1,29 +1,31 @@
 # Berkontribusi
 
-Proyek ini menyambut kontribusi dan saran. Sebagian besar kontribusi mengharuskan Anda
-menyetujui Perjanjian Lisensi Kontributor (CLA) yang menyatakan bahwa Anda memiliki hak,
-dan benar-benar memberikan kami hak untuk menggunakan kontribusi Anda. Untuk detail lebih lanjut, kunjungi
+Proyek ini menyambut kontribusi dan saran. Sebagian besar kontribusi mengharuskan Anda untuk
+menyetujui Perjanjian Lisensi Kontributor (CLA) yang menyatakan bahwa Anda berhak untuk,
+dan memang memberikan kepada kami hak untuk menggunakan kontribusi Anda. Untuk detailnya, kunjungi
 https://cla.microsoft.com.
 
-Ketika Anda mengajukan pull request, CLA-bot akan secara otomatis menentukan apakah Anda perlu
-menyediakan CLA dan menandai PR dengan tepat (misalnya, label, komentar). Cukup ikuti
-instruksi yang diberikan oleh bot. Anda hanya perlu melakukannya sekali untuk semua repositori yang menggunakan CLA kami.
+Saat Anda mengirim pull request, bot CLA akan secara otomatis menentukan apakah Anda perlu
+memberikan CLA dan memberi label PR dengan tepat (misalnya label, komentar). Cukup ikuti
+petunjuk yang diberikan oleh bot. Anda hanya perlu melakukannya sekali untuk semua repositori kami yang menggunakan CLA.
 
 Proyek ini telah mengadopsi [Kode Etik Sumber Terbuka Microsoft](https://opensource.microsoft.com/codeofconduct/).
 Untuk informasi lebih lanjut, lihat [FAQ Kode Etik](https://opensource.microsoft.com/codeofconduct/faq/)
-atau hubungi [opencode@microsoft.com](mailto:opencode@microsoft.com) untuk pertanyaan atau komentar tambahan.
+atau hubungi [opencode@microsoft.com](mailto:opencode@microsoft.com) jika ada pertanyaan atau komentar tambahan.
 
 # Mencari Kontribusi
 
-Saat ini kami secara aktif mencari kontribusi pada topik berikut:
+Saat ini kami secara aktif mencari kontribusi untuk topik berikut:
 
-- [ ] Menulis bagian tentang Deep Reinforcement Learning
-- [ ] Meningkatkan bagian + notebook tentang Object Detection
-- [ ] PyTorch Lightning (untuk [bagian ini](https://github.com/microsoft/AI-For-Beginners/blob/main/3-NeuralNetworks/05-Frameworks/README.md))
-- [ ] Menulis bagian + contoh tentang Named Entity Recognition
-- [ ] Membuat contoh untuk melatih embedding kita sendiri untuk [bagian ini](https://github.com/microsoft/AI-For-Beginners/tree/main/5-NLP/15-LanguageModeling)
+- [ ] Menulis bagian tentang Pembelajaran Penguatan Mendalam
+- [ ] Meningkatkan bagian dan notebook tentang Deteksi Objek
+- [ ] PyTorch Lightning (untuk [bagian ini](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/README.md))
+- [ ] Menulis bagian dan contoh tentang Pengenalan Entitas Bernama
+- [ ] Membuat contoh untuk melatih embedding kami sendiri untuk [bagian ini](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/5-NLP/15-LanguageModeling)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

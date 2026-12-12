@@ -1,89 +1,93 @@
-# Giới thiệu về Mạng Neural. Perceptron Đa Tầng
+# Giới thiệu về mạng nơ-ron. Perceptron nhiều lớp
 
-Trong phần trước, bạn đã tìm hiểu về mô hình mạng neural đơn giản nhất - perceptron một tầng, một mô hình phân loại hai lớp tuyến tính.
+Ở phần trước, bạn đã tìm hiểu về mô hình mạng nơ-ron đơn giản nhất — perceptron một lớp, một mô hình phân loại tuyến tính hai lớp.
 
-Trong phần này, chúng ta sẽ mở rộng mô hình này thành một khung linh hoạt hơn, cho phép chúng ta:
+Trong phần này, chúng ta sẽ mở rộng mô hình này thành một khuôn khổ linh hoạt hơn, cho phép chúng ta:
 
-* thực hiện **phân loại đa lớp** ngoài phân loại hai lớp
-* giải quyết **bài toán hồi quy** ngoài phân loại
-* phân tách các lớp không thể phân tách tuyến tính
+* thực hiện **phân loại đa lớp** bên cạnh phân loại hai lớp
+* giải **các bài toán hồi quy** bên cạnh phân loại
+* tách các lớp không thể phân tách tuyến tính
 
-Chúng ta cũng sẽ phát triển một khung mô-đun riêng trong Python, cho phép xây dựng các kiến trúc mạng neural khác nhau.
+Chúng ta cũng sẽ phát triển khuôn khổ mô-đun của riêng mình bằng Python, cho phép xây dựng các kiến trúc mạng nơ-ron khác nhau.
 
-## [Câu hỏi trước bài giảng](https://ff-quizzes.netlify.app/en/ai/quiz/7)
+## [Bài kiểm tra trước bài giảng](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
-## Formal hóa Học Máy
+## Định dạng bài toán Học máy
 
-Hãy bắt đầu bằng cách formal hóa bài toán Học Máy. Giả sử chúng ta có một tập dữ liệu huấn luyện **X** với nhãn **Y**, và cần xây dựng một mô hình *f* để đưa ra dự đoán chính xác nhất. Chất lượng của dự đoán được đo lường bằng **Hàm mất mát** &lagran;. Các hàm mất mát thường được sử dụng bao gồm:
+Trước tiên, hãy định dạng bài toán Học máy. Giả sử chúng ta có một tập dữ liệu huấn luyện **X** cùng các nhãn **Y**, và cần xây dựng một mô hình *f* để đưa ra các dự đoán chính xác nhất. Chất lượng dự đoán được đo bằng **Hàm mất mát** &lagran;. Các hàm mất mát sau thường được sử dụng:
 
-* Đối với bài toán hồi quy, khi cần dự đoán một con số, chúng ta có thể sử dụng **lỗi tuyệt đối** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, hoặc **lỗi bình phương** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Đối với phân loại, chúng ta sử dụng **mất mát 0-1** (về cơ bản giống với **độ chính xác** của mô hình), hoặc **mất mát logistic**.
+* Với bài toán hồi quy, khi cần dự đoán một số, chúng ta có thể dùng **sai số tuyệt đối** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, hoặc **sai số bình phương** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Với bài toán phân loại, chúng ta dùng **hàm mất mát 0-1** (về cơ bản tương đương với **độ chính xác** của mô hình), hoặc **hàm mất mát logistic**.
 
-Đối với perceptron một tầng, hàm *f* được định nghĩa là một hàm tuyến tính *f(x)=wx+b* (ở đây *w* là ma trận trọng số, *x* là vector các đặc trưng đầu vào, và *b* là vector độ lệch). Đối với các kiến trúc mạng neural khác nhau, hàm này có thể có dạng phức tạp hơn.
+Với perceptron một lớp, hàm *f* được định nghĩa là một hàm tuyến tính *f(x)=wx+b* (trong đó *w* là ma trận trọng số, *x* là vectơ các đặc trưng đầu vào, và *b* là vectơ độ lệch). Với các kiến trúc mạng nơ-ron khác nhau, hàm này có thể có dạng phức tạp hơn.
 
-> Trong trường hợp phân loại, thường mong muốn đầu ra của mạng là xác suất của các lớp tương ứng. Để chuyển đổi các số bất kỳ thành xác suất (ví dụ: để chuẩn hóa đầu ra), chúng ta thường sử dụng hàm **softmax** &sigma;, và hàm *f* trở thành *f(x)=&sigma;(wx+b)*
+> Trong bài toán phân loại, ta thường muốn đầu ra của mạng là xác suất thuộc các lớp tương ứng. Để chuyển các số bất kỳ thành xác suất (ví dụ như để chuẩn hóa đầu ra), chúng ta thường dùng hàm **softmax** hàm &sigma;, và hàm *f* trở thành *f(x)=&sigma;(wx+b)*
 
-Trong định nghĩa của *f* ở trên, *w* và *b* được gọi là **tham số** &theta;=⟨*w,b*⟩. Với tập dữ liệu ⟨**X**,**Y**⟩, chúng ta có thể tính toán lỗi tổng thể trên toàn bộ tập dữ liệu dưới dạng một hàm của tham số &theta;.
+Trong định nghĩa của *f* ở trên, *w* và *b* được gọi là các **tham số** &theta;=⟨*w,b*⟩. Với tập dữ liệu ⟨**X**,**Y**⟩, chúng ta có thể tính tổng sai số trên toàn bộ tập dữ liệu theo các tham số &theta;.
 
-> ✅ **Mục tiêu của việc huấn luyện mạng neural là giảm thiểu lỗi bằng cách thay đổi tham số &theta;**
+> ✅ **Mục tiêu của việc huấn luyện mạng nơ-ron là giảm thiểu sai số bằng cách thay đổi các tham số &theta;**
 
-## Tối ưu hóa Gradient Descent
+## Tối ưu hóa bằng Gradient Descent
 
-Có một phương pháp tối ưu hóa hàm nổi tiếng gọi là **gradient descent**. Ý tưởng là chúng ta có thể tính đạo hàm (trong trường hợp đa chiều gọi là **gradient**) của hàm mất mát đối với các tham số, và thay đổi tham số sao cho lỗi giảm đi. Điều này có thể được formal hóa như sau:
+Có một phương pháp tối ưu hóa hàm nổi tiếng gọi là **gradient descent**. Ý tưởng là ta có thể tính đạo hàm (trong trường hợp nhiều chiều, đạo hàm này được gọi là **gradient**) của hàm mất mát theo các tham số, rồi thay đổi các tham số sao cho sai số giảm xuống. Có thể diễn đạt điều này như sau:
 
-* Khởi tạo tham số bằng một số giá trị ngẫu nhiên w<sup>(0)</sup>, b<sup>(0)</sup>
+* Khởi tạo các tham số bằng một số giá trị ngẫu nhiên w<sup>(0)</sup>, b<sup>(0)</sup>
 * Lặp lại bước sau nhiều lần:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Trong quá trình huấn luyện, các bước tối ưu hóa được tính toán dựa trên toàn bộ tập dữ liệu (nhớ rằng hàm mất mát được tính bằng tổng qua tất cả các mẫu huấn luyện). Tuy nhiên, trong thực tế, chúng ta lấy các phần nhỏ của tập dữ liệu gọi là **minibatches**, và tính toán gradient dựa trên một tập con của dữ liệu. Vì tập con được lấy ngẫu nhiên mỗi lần, phương pháp này được gọi là **stochastic gradient descent** (SGD).
+Trong quá trình huấn luyện, các bước tối ưu hóa cần được tính toán dựa trên toàn bộ tập dữ liệu (hãy nhớ rằng hàm mất mát được tính bằng tổng trên tất cả các mẫu huấn luyện). Tuy nhiên, trong thực tế, chúng ta lấy các phần nhỏ của tập dữ liệu, gọi là **các minibatch**, rồi tính gradient dựa trên một tập con dữ liệu. Vì tập con được lấy ngẫu nhiên mỗi lần, phương pháp này được gọi là **stochastic gradient descent** (SGD).
 
-## Perceptron Đa Tầng và Backpropagation
+## Perceptron nhiều lớp và lan truyền ngược
 
-Mạng một tầng, như chúng ta đã thấy ở trên, có khả năng phân loại các lớp có thể phân tách tuyến tính. Để xây dựng một mô hình phong phú hơn, chúng ta có thể kết hợp nhiều tầng của mạng. Về mặt toán học, điều này có nghĩa là hàm *f* sẽ có dạng phức tạp hơn và được tính toán qua nhiều bước:
+Như đã thấy ở trên, mạng một lớp có thể phân loại các lớp phân tách tuyến tính. Để xây dựng mô hình phong phú hơn, chúng ta có thể kết hợp nhiều lớp của mạng. Về mặt toán học, điều này có nghĩa là hàm *f* sẽ có dạng phức tạp hơn và được tính qua nhiều bước:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Ở đây, &alpha; là một **hàm kích hoạt phi tuyến**, &sigma; là hàm softmax, và tham số &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Ở đây, &alpha; là một **hàm kích hoạt phi tuyến**, &sigma; là hàm softmax, còn các tham số &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Thuật toán gradient descent vẫn giữ nguyên, nhưng việc tính toán gradient sẽ khó khăn hơn. Dựa vào quy tắc đạo hàm chuỗi, chúng ta có thể tính đạo hàm như sau:
+Thuật toán gradient descent vẫn giữ nguyên, nhưng việc tính gradient sẽ khó hơn. Dựa vào quy tắc đạo hàm của hàm hợp, ta có thể tính các đạo hàm như sau:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Quy tắc đạo hàm chuỗi được sử dụng để tính đạo hàm của hàm mất mát đối với các tham số.
+> ✅ Quy tắc đạo hàm của hàm hợp được dùng để tính đạo hàm của hàm mất mát theo các tham số.
 
-Lưu ý rằng phần bên trái nhất của tất cả các biểu thức này là giống nhau, và do đó chúng ta có thể tính toán hiệu quả các đạo hàm bắt đầu từ hàm mất mát và đi "ngược lại" qua đồ thị tính toán. Vì vậy, phương pháp huấn luyện perceptron đa tầng được gọi là **backpropagation**, hay 'backprop'.
+Lưu ý rằng phần ngoài cùng bên trái của tất cả các biểu thức này đều giống nhau, vì vậy ta có thể tính đạo hàm một cách hiệu quả, bắt đầu từ hàm mất mát rồi đi "ngược" qua đồ thị tính toán. Do đó, phương pháp huấn luyện perceptron nhiều lớp được gọi là **lan truyền ngược**, hay 'backprop'.
 
 <img alt="compute graph" src="../../../../../translated_images/vi/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Hình ảnh của [Dmitry Soshnikov](http://soshnikov.com)
 
-> ✅ Chúng ta sẽ tìm hiểu backprop chi tiết hơn trong ví dụ notebook của chúng ta.  
+> ✅ Chúng ta sẽ tìm hiểu kỹ hơn nhiều về backprop trong ví dụ notebook.  
 
 ## Kết luận
 
-Trong bài học này, chúng ta đã xây dựng thư viện mạng neural của riêng mình và sử dụng nó cho một bài toán phân loại hai chiều đơn giản.
+Trong bài học này, chúng ta đã xây dựng thư viện mạng nơ-ron của riêng mình và sử dụng nó cho một bài toán phân loại hai chiều đơn giản.
 
 ## 🚀 Thử thách
 
-Trong notebook đi kèm, bạn sẽ triển khai khung của riêng mình để xây dựng và huấn luyện perceptron đa tầng. Bạn sẽ có cơ hội tìm hiểu chi tiết cách các mạng neural hiện đại hoạt động.
+Trong notebook đi kèm, bạn sẽ triển khai khuôn khổ của riêng mình để xây dựng và huấn luyện perceptron nhiều lớp. Bạn sẽ có thể thấy chi tiết cách thức hoạt động của các mạng nơ-ron hiện đại.
 
-Hãy tiếp tục với notebook [OwnFramework](OwnFramework.ipynb) và làm việc qua nó.
+Chuyển đến [OwnFramework](OwnFramework.ipynb) notebook và thực hành theo hướng dẫn.
 
-## [Câu hỏi sau bài giảng](https://ff-quizzes.netlify.app/en/ai/quiz/8)
+## [Bài kiểm tra sau bài giảng](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Ôn tập & Tự học
+## Ôn tập và tự học
 
-Backpropagation là một thuật toán phổ biến được sử dụng trong AI và ML, đáng để nghiên cứu [chi tiết hơn](https://wikipedia.org/wiki/Backpropagation)
+Lan truyền ngược là một thuật toán phổ biến được dùng trong AI và ML, rất đáng để tìm hiểu [chi tiết hơn](https://wikipedia.org/wiki/Backpropagation)
 
 ## [Bài tập](lab/README.md)
 
-Trong bài thực hành này, bạn được yêu cầu sử dụng khung mà bạn đã xây dựng trong bài học này để giải bài toán phân loại chữ số viết tay MNIST.
+Trong bài thực hành này, bạn sẽ sử dụng khuôn khổ đã xây dựng trong bài học để giải quyết bài toán phân loại chữ số viết tay MNIST.
 
 * [Hướng dẫn](lab/README.md)
 * [Notebook](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,108 +1,108 @@
 # Trik Pelatihan Deep Learning
 
-Seiring dengan semakin dalamnya jaringan saraf, proses pelatihannya menjadi semakin menantang. Salah satu masalah utama adalah yang disebut [vanishing gradients](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) atau [exploding gradients](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Tulisan ini](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) memberikan pengantar yang baik tentang masalah-masalah tersebut.
+Seiring jaringan saraf semakin dalam, proses pelatihannya menjadi semakin menantang. Salah satu masalah utama disebut [gradien yang menghilang](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) atau [gradien yang meledak](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Tulisan ini](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) memberikan pengantar yang baik tentang masalah-masalah tersebut.
 
 Untuk membuat pelatihan jaringan dalam lebih efisien, ada beberapa teknik yang dapat digunakan.
 
-## Menjaga nilai dalam interval yang masuk akal
+## Menjaga nilai dalam rentang yang wajar
 
-Untuk membuat perhitungan numerik lebih stabil, kita ingin memastikan semua nilai dalam jaringan saraf berada dalam skala yang masuk akal, biasanya [-1..1] atau [0..1]. Ini bukan persyaratan yang sangat ketat, namun sifat perhitungan floating point adalah bahwa nilai dengan magnitudo berbeda tidak dapat dimanipulasi secara akurat bersama. Misalnya, jika kita menambahkan 10<sup>-10</sup> dan 10<sup>10</sup>, kita kemungkinan mendapatkan 10<sup>10</sup>, karena nilai yang lebih kecil akan "dikonversi" ke orde yang sama dengan nilai yang lebih besar, dan sehingga mantissa akan hilang.
+Untuk membuat perhitungan numerik lebih stabil, kita ingin memastikan bahwa semua nilai di dalam jaringan saraf kita berada dalam skala yang wajar, biasanya [-1..1] atau [0..1]. Ini bukan persyaratan yang sangat ketat, tetapi sifat perhitungan titik mengambang membuat nilai dengan magnitudo berbeda tidak dapat diolah secara akurat secara bersamaan. Misalnya, jika kita menjumlahkan 10<sup>-10</sup> dan 10<sup>10</sup>, kemungkinan hasilnya adalah 10<sup>10</sup>, karena nilai yang lebih kecil akan "diubah" ke orde yang sama dengan nilai yang lebih besar, sehingga mantisanya akan hilang.
 
-Sebagian besar fungsi aktivasi memiliki non-linearitas di sekitar [-1..1], dan oleh karena itu masuk akal untuk mengskala semua data input ke interval [-1..1] atau [0..1].
+Sebagian besar fungsi aktivasi memiliki bagian nonlinear di sekitar [-1..1], sehingga masuk akal untuk menskalakan semua data masukan ke [-1..1] atau [0..1] .
 
 ## Inisialisasi Bobot Awal
 
-Idealnya, kita ingin nilai berada dalam rentang yang sama setelah melewati lapisan jaringan. Oleh karena itu penting untuk menginisialisasi bobot sedemikian rupa agar mempertahankan distribusi nilai.
+Idealnya, kita ingin nilai-nilai berada dalam rentang yang sama setelah melewati lapisan-lapisan jaringan. Karena itu, penting untuk menginisialisasi bobot sedemikian rupa agar distribusi nilai tetap terjaga.
 
-Distribusi normal **N(0,1)** bukan ide yang baik, karena jika kita memiliki *n* input, standar deviasi output akan menjadi *&radic;n*, dan nilai mungkin melompat keluar dari interval [0..1].
+Distribusi normal **N(0,1)** bukan pilihan yang baik, karena jika kita memiliki *n* masukan, simpangan baku keluaran akan menjadi *&radic;n*, dan nilai-nilai kemungkinan akan keluar dari rentang [0..1] .
 
 Inisialisasi berikut sering digunakan:
 
- * Distribusi uniform -- `uniform`
+ * Distribusi seragam -- `uniform`
  * **N(0,1/n)** -- `gaussian`
- * **N(0,1/&radic;n_in)** menjamin bahwa untuk input dengan mean nol dan standar deviasi 1, mean/standar deviasi yang sama akan tetap ada
- * **N(0,&radic;2/(n_in+n_out))** -- yang disebut **inisialisasi Xavier** (`glorot`), membantu menjaga sinyal dalam rentang selama propagasi maju dan mundur
+ * **N(0,1/&radic;n_in)** menjamin bahwa untuk masukan dengan rata-rata nol dan simpangan baku 1, rata-rata yang sama serta/simpangan baku akan tetap
+ * **N(0,&radic;2/(n_in+n_out))** -- yang disebut **inisialisasi Xavier** (`glorot`), yang membantu menjaga sinyal tetap dalam rentang selama propagasi maju maupun mundur
 
-## Batch Normalization
+## Normalisasi Batch
 
-Bahkan dengan inisialisasi bobot yang tepat, bobot bisa menjadi sangat besar atau kecil selama pelatihan, dan akan membuat sinyal keluar dari rentang yang tepat. Kita bisa mengembalikan sinyal dengan menggunakan salah satu teknik **normalisasi**. Ada beberapa di antaranya (Weight normalization, Layer Normalization), yang paling sering digunakan adalah Batch Normalization.
+Bahkan dengan inisialisasi bobot yang tepat, bobot dapat menjadi sangat besar atau kecil selama pelatihan, sehingga sinyal keluar dari rentang yang semestinya. Kita dapat mengembalikan sinyal ke rentang tersebut dengan menggunakan salah satu teknik **normalisasi** . Meskipun ada beberapa teknik (Normalisasi Bobot, Normalisasi Lapisan), yang paling sering digunakan adalah Normalisasi Batch.
 
-Ide **batch normalization** adalah untuk mempertimbangkan semua nilai di seluruh minibatch, dan melakukan normalisasi (yaitu mengurangi mean dan membagi dengan standar deviasi) berdasarkan nilai tersebut. Ini diimplementasikan sebagai lapisan jaringan yang melakukan normalisasi setelah penerapan bobot, namun sebelum fungsi aktivasi. Akibatnya, kita cenderung melihat akurasi akhir yang lebih tinggi dan pelatihan yang lebih cepat.
+Gagasan **normalisasi batch** adalah memperhitungkan semua nilai di seluruh minibatch dan melakukan normalisasi (yaitu mengurangi rata-rata dan membaginya dengan simpangan baku) berdasarkan nilai-nilai tersebut. Teknik ini diterapkan sebagai lapisan jaringan yang melakukan normalisasi setelah bobot diterapkan, tetapi sebelum fungsi aktivasi. Hasilnya, kita kemungkinan akan mendapatkan akurasi akhir yang lebih tinggi dan pelatihan yang lebih cepat.
 
-Ini adalah [makalah asli](https://arxiv.org/pdf/1502.03167.pdf) tentang batch normalization, [penjelasan di Wikipedia](https://en.wikipedia.org/wiki/Batch_normalization), dan [posting blog pengantar yang bagus](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (dan yang satu [dalam Bahasa Rusia](https://habrahabr.ru/post/309302/)).
+Berikut [makalah asli](https://arxiv.org/pdf/1502.03167.pdf) tentang normalisasi batch, [penjelasan di Wikipedia](https://en.wikipedia.org/wiki/Batch_normalization), dan [tulisan blog pengantar yang bagus](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (serta tulisan [dalam bahasa Rusia](https://habrahabr.ru/post/309302/)).
 
 ## Dropout
 
-**Dropout** adalah teknik menarik yang menghilangkan persentase tertentu dari neuron secara acak selama pelatihan. Ini juga diimplementasikan sebagai lapisan dengan satu parameter (persentase neuron yang dihapus, biasanya 10%-50%), dan selama pelatihan itu meng-nol-kan elemen acak dari vektor input, sebelum meneruskannya ke lapisan berikutnya.
+**Dropout** adalah teknik menarik yang menghilangkan persentase tertentu dari neuron secara acak selama pelatihan. Teknik ini juga diterapkan sebagai lapisan dengan satu parameter (persentase neuron yang akan dihilangkan, biasanya 10%-50%), dan selama pelatihan, teknik ini membuat elemen-elemen masukan vektor yang dipilih secara acak menjadi nol sebelum meneruskannya ke lapisan berikutnya.
 
-Meskipun ini terdengar seperti ide aneh, Anda dapat melihat efek dropout pada pelatihan pengklasifikasi digit MNIST di notebook [`Dropout.ipynb`](Dropout.ipynb). Ini mempercepat pelatihan dan memungkinkan kita mencapai akurasi lebih tinggi dalam lebih sedikit epoch pelatihan.
+Meskipun mungkin terdengar seperti gagasan yang aneh, Anda dapat melihat efek dropout pada pelatihan pengklasifikasi digit MNIST di [`Dropout.ipynb`](Dropout.ipynb) notebook. Teknik ini mempercepat pelatihan dan memungkinkan kita mencapai akurasi yang lebih tinggi dengan jumlah epoch pelatihan yang lebih sedikit.
 
 Efek ini dapat dijelaskan dengan beberapa cara:
 
- * Ini dapat dianggap sebagai faktor kejutan acak bagi model, yang mengeluarkan optimasi dari minimum lokal
- * Ini dapat dianggap sebagai *pemusatan model implisit*, karena kita dapat mengatakan bahwa selama dropout kita melatih model yang sedikit berbeda
+ * Teknik ini dapat dianggap sebagai faktor pengguncang acak bagi model, yang membantu optimisasi keluar dari minimum lokal
+ * Teknik ini dapat dianggap sebagai *perataan model implisit*, karena kita dapat mengatakan bahwa selama dropout, kita melatih model yang sedikit berbeda
 
-> *Beberapa orang mengatakan bahwa ketika seseorang yang mabuk mencoba belajar sesuatu, dia akan lebih mengingatnya keesokan paginya dibandingkan orang yang sadar, karena otak dengan neuron yang berfungsi tidak sepenuhnya mencoba beradaptasi lebih baik untuk menangkap makna. Kami tidak pernah menguji sendiri apakah ini benar atau tidak*
+> *Ada yang mengatakan bahwa ketika seseorang yang mabuk mencoba mempelajari sesuatu, ia akan mengingatnya lebih baik keesokan paginya dibandingkan orang yang tidak mabuk, karena otak dengan beberapa neuron yang tidak berfungsi berusaha beradaptasi lebih baik untuk memahami maknanya. Kami belum pernah menguji sendiri apakah hal ini benar atau tidak*
 
 ## Mencegah overfitting
 
-Salah satu aspek yang sangat penting dalam deep learning adalah kemampuan untuk mencegah [overfitting](../../3-NeuralNetworks/05-Frameworks/Overfitting.md). Meskipun mungkin menggoda untuk menggunakan model jaringan saraf yang sangat kuat, kita harus selalu menyeimbangkan jumlah parameter model dengan jumlah sampel pelatihan.
+Salah satu aspek yang sangat penting dalam deep learning adalah kemampuan untuk mencegah [overfitting](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting). Meskipun kita mungkin tergoda untuk menggunakan model jaringan saraf yang sangat kuat, kita harus selalu menyeimbangkan jumlah parameter model dengan jumlah sampel pelatihan.
 
-> Pastikan Anda memahami konsep [overfitting](../../3-NeuralNetworks/05-Frameworks/Overfitting.md) yang sudah kami perkenalkan sebelumnya!
+> Pastikan Anda memahami konsep [overfitting](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting) yang telah kita bahas sebelumnya!
 
 Ada beberapa cara untuk mencegah overfitting:
 
- * Early stopping -- memantau terus-menerus kesalahan pada set validasi dan menghentikan pelatihan saat kesalahan validasi mulai meningkat.
- * Explicit Weight Decay / Regularization -- menambahkan penalti ekstra pada fungsi kehilangan untuk nilai bobot absolut yang tinggi, yang mencegah model menghasilkan hasil yang sangat tidak stabil
- * Model Averaging -- melatih beberapa model dan kemudian meratakan hasilnya. Ini membantu meminimalkan varians.
- * Dropout (Pemodelan Rata-rata Implisit)
+ * Penghentian dini -- pantau terus galat pada set validasi dan hentikan pelatihan ketika galat validasi mulai meningkat.
+ * Peluruhan Bobot Eksplisit / Regularisasi -- menambahkan penalti ekstra pada fungsi loss untuk nilai absolut bobot yang besar, sehingga model tidak menghasilkan keluaran yang sangat tidak stabil
+ * Perataan Model -- melatih beberapa model lalu merata-ratakan hasilnya. Ini membantu meminimalkan varians.
+ * Dropout (Perataan Model Implisit)
 
-## Optimizer / Algoritma Pelatihan
+## Pengoptimal / Algoritma Pelatihan
 
-Aspek penting lain dari pelatihan adalah memilih algoritma pelatihan yang baik. Meski **gradient descent** klasik adalah pilihan yang wajar, kadang kala bisa terlalu lambat, atau menimbulkan masalah lain.
+Aspek penting lainnya dalam pelatihan adalah memilih algoritma pelatihan yang baik. Meskipun **penurunan gradien** merupakan pilihan yang wajar, terkadang metode ini terlalu lambat atau menimbulkan masalah lain.
 
-Dalam deep learning, kita menggunakan **Stochastic Gradient Descent** (SGD), yaitu gradient descent yang diterapkan pada minibatch yang dipilih acak dari set pelatihan. Bobot disesuaikan menggunakan rumus:
+Dalam deep learning, kita menggunakan **Stochastic Gradient Descent** (SGD), yaitu penurunan gradien yang diterapkan pada minibatch yang dipilih secara acak dari set pelatihan. Bobot disesuaikan menggunakan rumus berikut:
 
 w<sup>t+1</sup> = w<sup>t</sup> - &eta;&nabla;&lagran;
 
 ### Momentum
 
-Dalam **momentum SGD**, kita menyimpan sebagian dari gradien langkah sebelumnya. Ini mirip dengan ketika kita bergerak dengan inerasi, dan menerima pukulan ke arah berbeda, lintasan kita tidak langsung berubah, tetapi mempertahankan sebagian dari gerakan awal. Di sini kita memperkenalkan vektor lain v untuk mewakili *kecepatan*:
+Dalam **SGD momentum**, kita mempertahankan sebagian gradien dari langkah-langkah sebelumnya. Ini mirip dengan bergerak ke suatu tempat karena inersia, lalu menerima pukulan dari arah berbeda: lintasan kita tidak langsung berubah, tetapi tetap mempertahankan sebagian gerakan awal. Di sini kita memperkenalkan vektor lain, v, untuk merepresentasikan *kecepatan*:
 
 * v<sup>t+1</sup> = &gamma; v<sup>t</sup> - &eta;&nabla;&lagran;
 * w<sup>t+1</sup> = w<sup>t</sup>+v<sup>t+1</sup>
 
-Parameter &gamma; menunjukkan sejauh mana kita mempertimbangkan inersia: &gamma;=0 sesuai dengan SGD klasik; &gamma;=1 adalah persamaan gerak murni.
+Di sini parameter &gamma; menunjukkan sejauh mana kita memperhitungkan inersia: &gamma;=0 sesuai dengan SGD klasik; &gamma;=1 adalah persamaan gerak murni.
 
 ### Adam, Adagrad, dll.
 
-Karena di setiap lapisan kita mengalikan sinyal dengan beberapa matriks W<sub>i</sub>, tergantung pada ||W<sub>i</sub>||, gradien bisa mengecil mendekati 0, atau naik tak terbatas. Ini adalah inti dari masalah Exploding/Vanishing Gradients.
+Karena di setiap lapisan kita mengalikan sinyal dengan suatu matriks W<sub>i</sub>, bergantung pada ||W<sub>i</sub>||, gradien dapat menyusut hingga mendekati 0 atau meningkat tanpa batas. Inilah inti dari masalah Gradien yang Meledak dan/Menghilang.
 
-Salah satu solusi masalah ini adalah menggunakan hanya arah gradien dalam persamaan, dan mengabaikan nilai absolutnya, yaitu
+Salah satu solusi untuk masalah ini adalah hanya menggunakan arah gradien dalam persamaan dan mengabaikan nilai absolutnya, yaitu
 
-w<sup>t+1</sup> = w<sup>t</sup> - &eta;(&nabla;&lagran;/||&nabla;&lagran;||), di mana ||&nabla;&lagran;|| = &radic;&sum;(&nabla;&lagran;)<sup>2</sup>
+w<sup>t+1</sup> = w<sup>t</sup> - &eta;(&nabla;&lagran;/||&nabla;&lagran;||), dengan ||&nabla;&lagran;|| = &radic;&sum;(&nabla;&lagran;)<sup>2</sup>
 
-Algoritma ini disebut **Adagrad**. Algoritma lain yang menggunakan ide serupa: **RMSProp**, **Adam**
+Algoritma ini disebut **Adagrad**. Algoritma lain yang menggunakan gagasan serupa: **RMSProp**, **Adam**
 
-> **Adam** dianggap sebagai algoritma yang sangat efisien untuk banyak aplikasi, jadi jika Anda tidak yakin menggunakan yang mana - gunakan Adam.
+> **Adam** dianggap sebagai algoritma yang sangat efisien untuk banyak penerapan. Jadi, jika Anda tidak yakin harus menggunakan yang mana, gunakan Adam.
 
-### Gradient clipping
+### Pemotongan gradien
 
-Gradient clipping adalah perpanjangan dari ide di atas. Ketika ||&nabla;&lagran;|| &le; &theta;, kita mempertimbangkan gradien asli dalam optimasi bobot, dan ketika ||&nabla;&lagran;|| > &theta; - kita membagi gradien dengan normanya. Di sini &theta; adalah parameter, dalam sebagian besar kasus kita bisa mengambil &theta;=1 atau &theta;=10.
+Pemotongan gradien merupakan pengembangan dari gagasan di atas. Ketika ||&nabla;&lagran;|| &le; &theta;, kita menggunakan gradien asli dalam optimisasi bobot, dan ketika ||&nabla;&lagran;|| > &theta; , kita membagi gradien dengan normanya. Di sini &theta; adalah parameter; dalam kebanyakan kasus, kita dapat menggunakan &theta;=1 atau &theta;=10.
 
-### Penurunan learning rate
+### Penurunan laju pembelajaran
 
-Keberhasilan pelatihan sering bergantung pada parameter learning rate &eta;. Logis untuk mengasumsikan bahwa nilai &eta; yang lebih besar menghasilkan pelatihan yang lebih cepat, yang biasanya kita inginkan di awal pelatihan, dan kemudian nilai &eta; yang lebih kecil memungkinkan penyetelan jaringan. Oleh karena itu, dalam sebagian besar kasus kita ingin menurunkan &eta; selama proses pelatihan.
+Keberhasilan pelatihan sering kali bergantung pada parameter laju pembelajaran &eta;. Masuk akal untuk menganggap bahwa nilai &eta; yang lebih besar menghasilkan pelatihan yang lebih cepat, sesuatu yang biasanya kita inginkan pada awal pelatihan, sedangkan nilai &eta; yang lebih kecil memungkinkan kita menyempurnakan jaringan. Karena itu, dalam kebanyakan kasus, kita ingin mengurangi &eta; selama proses pelatihan.
 
-Ini bisa dilakukan dengan mengalikan &eta; dengan angka tertentu (misalnya 0.98) setelah setiap epoch pelatihan, atau menggunakan **learning rate schedule** yang lebih rumit.
+Hal ini dapat dilakukan dengan mengalikan &eta; dengan suatu angka (misalnya 0.98) setelah setiap epoch pelatihan, atau dengan menggunakan **jadwal laju pembelajaran**.
 
-## Arsitektur Jaringan Berbeda
+## Arsitektur Jaringan yang Berbeda
 
-Memilih arsitektur jaringan yang tepat untuk masalah Anda bisa jadi sulit. Biasanya, kita akan mengambil arsitektur yang telah terbukti berhasil untuk tugas spesifik kita (atau yang serupa). Berikut ini adalah [ulasan bagus](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) mengenai arsitektur jaringan saraf untuk computer vision.
+Memilih arsitektur jaringan yang tepat untuk masalah Anda bisa jadi sulit. Biasanya, kita akan memilih arsitektur yang telah terbukti berhasil untuk tugas spesifik kita (atau tugas serupa). Berikut [ikhtisar yang bagus](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) tentang arsitektur jaringan saraf untuk visi komputer.
 
-> Penting memilih arsitektur yang akan cukup kuat untuk jumlah sampel pelatihan yang kita miliki. Memilih model yang terlalu kuat bisa mengakibatkan [overfitting](../../3-NeuralNetworks/05-Frameworks/Overfitting.md)
+> Penting untuk memilih arsitektur yang cukup kuat untuk jumlah sampel pelatihan yang kita miliki. Memilih model yang terlalu kuat dapat menyebabkan [overfitting](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting)
 
-Cara bagus lain adalah menggunakan arsitektur yang akan secara otomatis menyesuaikan dengan kompleksitas yang diperlukan. Sampai batas tertentu, arsitektur **ResNet** dan **Inception** adalah self-adjusting. [Lebih lanjut tentang arsitektur computer vision](../07-ConvNets/CNN_Architectures.md)
+Cara lain yang baik adalah menggunakan arsitektur yang dapat menyesuaikan diri secara otomatis dengan kompleksitas yang diperlukan. Sampai batas tertentu, **ResNet** dan arsitektur **Inception** dapat menyesuaikan diri. [Informasi lebih lanjut tentang arsitektur visi komputer](../07-ConvNets/CNN_Architectures.md)
 
 ---
 

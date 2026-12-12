@@ -1,93 +1,103 @@
-# Phát Hiện Đối Tượng
+# Phát hiện đối tượng
 
-Các mô hình phân loại hình ảnh mà chúng ta đã làm việc trước đây nhận một hình ảnh và đưa ra kết quả phân loại, chẳng hạn như lớp 'số' trong bài toán MNIST. Tuy nhiên, trong nhiều trường hợp, chúng ta không chỉ muốn biết rằng một bức ảnh có chứa các đối tượng - mà còn muốn xác định vị trí chính xác của chúng. Đây chính là mục đích của **phát hiện đối tượng**.
+Các mô hình phân loại hình ảnh mà chúng ta đã tìm hiểu cho đến nay nhận một hình ảnh và đưa ra kết quả phân loại, chẳng hạn như lớp 'chữ số' trong bài toán MNIST. Tuy nhiên, trong nhiều trường hợp, chúng ta không chỉ muốn biết hình ảnh có những đối tượng nào mà còn muốn xác định chính xác vị trí của chúng. Đây chính là mục đích của **phát hiện đối tượng**.
 
-## [Câu hỏi trước bài giảng](https://ff-quizzes.netlify.app/en/ai/quiz/21)
+## [Câu đố trước bài học](https://ff-quizzes.netlify.app/en/ai/quiz/21)
 
-![Phát Hiện Đối Tượng](../../../../../translated_images/vi/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
+![Phát hiện đối tượng](../../../../../translated_images/vi/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
 
 > Hình ảnh từ [trang web YOLO v2](https://pjreddie.com/darknet/yolov2/)
 
-## Một Cách Tiếp Cận Đơn Giản Để Phát Hiện Đối Tượng
+## Cách tiếp cận ngây thơ để phát hiện đối tượng
 
-Giả sử chúng ta muốn tìm một con mèo trong một bức ảnh, một cách tiếp cận rất đơn giản để phát hiện đối tượng sẽ là:
+Giả sử chúng ta muốn tìm một con mèo trong ảnh, một cách tiếp cận rất ngây thơ để phát hiện đối tượng sẽ là:
 
-1. Chia bức ảnh thành nhiều ô nhỏ.
+1. Chia ảnh thành nhiều ô
 2. Chạy phân loại hình ảnh trên từng ô.
-3. Những ô có kết quả kích hoạt đủ cao có thể được coi là chứa đối tượng cần tìm.
+3. Những ô cho kết quả kích hoạt đủ cao có thể được xem là chứa đối tượng cần tìm.
 
-![Phát Hiện Đối Tượng Đơn Giản](../../../../../translated_images/vi/naive-detection.e7f1ba220ccd08c6.webp)
+![Phát hiện đối tượng ngây thơ](../../../../../translated_images/vi/naive-detection.e7f1ba220ccd08c6.webp)
 
-> *Hình ảnh từ [Notebook Bài Tập](ObjectDetection-TF.ipynb)*
+> *Hình ảnh từ [Sổ tay bài tập](ObjectDetection.ipynb)*
 
-Tuy nhiên, cách tiếp cận này còn xa mới đạt được lý tưởng, vì nó chỉ cho phép thuật toán xác định hộp bao đối tượng một cách rất không chính xác. Để có vị trí chính xác hơn, chúng ta cần chạy một loại **hồi quy** để dự đoán tọa độ của các hộp bao - và để làm điều đó, chúng ta cần các tập dữ liệu cụ thể.
+Tuy nhiên, cách tiếp cận này chưa lý tưởng vì nó chỉ cho phép thuật toán xác định hộp giới hạn của đối tượng với độ chính xác rất thấp. Để xác định vị trí chính xác hơn, chúng ta cần chạy một dạng **hồi quy** để dự đoán tọa độ của các hộp giới hạn — và để làm vậy, chúng ta cần các tập dữ liệu chuyên biệt.
 
-## Hồi Quy Cho Phát Hiện Đối Tượng
+## Hồi quy để phát hiện đối tượng
 
-[Bài viết blog này](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) cung cấp một giới thiệu nhẹ nhàng về việc phát hiện hình dạng.
+[Bài đăng trên blog này](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) có phần giới thiệu dễ hiểu về cách phát hiện hình dạng.
 
-## Tập Dữ Liệu Cho Phát Hiện Đối Tượng
+## Tập dữ liệu phát hiện đối tượng
 
-Bạn có thể gặp các tập dữ liệu sau cho nhiệm vụ này:
+Bạn có thể gặp các tập dữ liệu sau cho tác vụ này:
 
 * [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) - 20 lớp
-* [COCO](http://cocodataset.org/#home) - Các Đối Tượng Thông Thường Trong Ngữ Cảnh. 80 lớp, hộp bao và mặt nạ phân đoạn
+* [COCO](http://cocodataset.org/#home) - Common Objects in Context. 80 lớp, hộp giới hạn và mặt nạ phân đoạn
 
 ![COCO](../../../../../translated_images/vi/coco-examples.71bc60380fa6cceb.webp)
 
-## Các Chỉ Số Đánh Giá Phát Hiện Đối Tượng
+## Các chỉ số phát hiện đối tượng
 
-### Intersection over Union
+### Giao trên hợp
 
-Trong khi đối với phân loại hình ảnh, việc đo lường hiệu suất của thuật toán khá dễ dàng, thì đối với phát hiện đối tượng, chúng ta cần đo lường cả độ chính xác của lớp, cũng như độ chính xác của vị trí hộp bao được suy ra. Đối với yếu tố sau, chúng ta sử dụng chỉ số **Intersection over Union** (IoU), đo lường mức độ chồng lấp giữa hai hộp (hoặc hai khu vực bất kỳ).
+Trong khi với phân loại hình ảnh, việc đo lường hiệu quả của thuật toán khá dễ dàng, thì với phát hiện đối tượng, chúng ta cần đo cả độ chính xác của lớp lẫn độ chính xác của vị trí hộp giới hạn được suy ra. Với yếu tố sau, chúng ta dùng chỉ số có tên là **Giao trên hợp** (IoU), chỉ số này đo mức độ chồng lấp giữa hai hộp (hoặc hai vùng bất kỳ) .
 
 ![IoU](../../../../../translated_images/vi/iou_equation.9a4751d40fff4e11.webp)
 
-> *Hình 2 từ [bài viết blog xuất sắc về IoU này](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
+> *Hình 2 từ [bài đăng blog rất hay này về IoU](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
 
-Ý tưởng rất đơn giản - chúng ta chia diện tích giao nhau giữa hai hình cho diện tích hợp của chúng. Đối với hai khu vực giống hệt nhau, IoU sẽ là 1, trong khi đối với các khu vực hoàn toàn không giao nhau, nó sẽ là 0. Trong các trường hợp khác, nó sẽ dao động từ 0 đến 1. Chúng ta thường chỉ xem xét các hộp bao có IoU vượt qua một giá trị nhất định.
+Ý tưởng rất đơn giản: lấy diện tích phần giao của hai hình chia cho diện tích phần hợp của chúng. Với hai vùng giống hệt nhau, IoU bằng 1; còn với hai vùng hoàn toàn không giao nhau, IoU bằng 0. Các trường hợp khác có giá trị từ 0 đến 1. Thông thường, chúng ta chỉ xét các hộp giới hạn có IoU cao hơn một giá trị nhất định.
 
-### Độ Chính Xác Trung Bình
+### Độ chính xác trung bình
 
-Giả sử chúng ta muốn đo lường mức độ nhận diện tốt của một lớp đối tượng $C$ nào đó. Để đo lường điều này, chúng ta sử dụng chỉ số **Độ Chính Xác Trung Bình** (Average Precision - AP), được tính như sau:
+Giả sử chúng ta muốn đo lường mức độ nhận diện một lớp đối tượng $C$ . Để đo lường điều này, chúng ta dùng chỉ số **Độ chính xác trung bình** , được tính như sau:
 
-1. Xem xét đường cong Precision-Recall thể hiện độ chính xác phụ thuộc vào giá trị ngưỡng phát hiện (từ 0 đến 1).
-2. Tùy thuộc vào ngưỡng, chúng ta sẽ phát hiện được nhiều hoặc ít đối tượng trong hình ảnh, và các giá trị precision và recall khác nhau.
-3. Đường cong sẽ trông như thế này:
+1. Xét đường cong Precision-Recall, biểu diễn độ chính xác tùy theo giá trị ngưỡng phát hiện (từ 0 đến 1).
+2. Tùy theo ngưỡng, số đối tượng được phát hiện trong ảnh sẽ nhiều hoặc ít hơn, đồng thời các giá trị precision và recall cũng khác nhau.
+3. Đường cong sẽ có dạng như sau:
 
 <img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png"/>
 
 > *Hình ảnh từ [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-Độ Chính Xác Trung Bình cho một lớp $C$ là diện tích dưới đường cong này. Cụ thể hơn, trục Recall thường được chia thành 10 phần, và Precision được tính trung bình trên tất cả các điểm đó:
+Độ chính xác trung bình cho một lớp $C$ là diện tích bên dưới đường cong này. Cụ thể hơn, trục Recall thường được chia thành 10 phần và Precision được lấy trung bình trên tất cả các điểm đó:
 
 $$
-AP = {1\over11}\sum_{i=0}^{10}\mbox{Precision}(\mbox{Recall}={i\over10})
+AP = {1\từ 0 đến 11}\tổng_{i=0}^{10}\mbox{Precision}(\mbox{Recall}={i\trên 10})
 $$
 
 ### AP và IoU
 
-Chúng ta chỉ xem xét các phát hiện mà IoU vượt qua một giá trị nhất định. Ví dụ, trong tập dữ liệu PASCAL VOC, thường giả định $\mbox{IoU Threshold} = 0.5$, trong khi trong COCO, AP được đo lường cho các giá trị khác nhau của $\mbox{IoU Threshold}$.
+Chúng ta chỉ xét các kết quả phát hiện có IoU cao hơn một giá trị nhất định. Ví dụ, trong tập dữ liệu PASCAL VOC, thường giả định $\mbox{Ngưỡng IoU} = 0.5$ ; còn trong COCO, AP được đo ở nhiều giá trị $\mbox{Ngưỡng IoU}$.
 
 <img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png"/>
 
 > *Hình ảnh từ [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-### Độ Chính Xác Trung Bình Tổng Hợp - mAP
+### Độ chính xác trung bình của các lớp - mAP
 
-Chỉ số chính cho Phát Hiện Đối Tượng được gọi là **Độ Chính Xác Trung Bình Tổng Hợp** (Mean Average Precision - mAP). Đây là giá trị của Độ Chính Xác Trung Bình, được tính trung bình trên tất cả các lớp đối tượng, và đôi khi cũng trên cả $\mbox{IoU Threshold}$. Quá trình tính toán **mAP** được mô tả chi tiết hơn
-[trong bài viết blog này](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3)), và cũng [ở đây với các ví dụ mã](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
+Chỉ số chính để đánh giá phát hiện đối tượng được gọi là **Độ chính xác trung bình của các lớp**, hay **mAP**. Đây là giá trị Độ chính xác trung bình, lấy trung bình trên tất cả các lớp đối tượng và đôi khi cả trên $\mbox{Ngưỡng IoU}$. Quy trình tính **mAP** được mô tả
+[trong bài đăng blog này](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3), và cả [ở đây với các ví dụ mã](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
 
-## Các Phương Pháp Phát Hiện Đối Tượng Khác Nhau
+## Loại bỏ phi cực đại
 
-Có hai loại thuật toán phát hiện đối tượng chính:
+Các bộ phát hiện thường dự đoán nhiều hộp chồng lấp cho cùng một đối tượng. Để chỉ giữ lại một hộp cho mỗi đối tượng, gần như mọi bộ phát hiện đều kết thúc bằng bước **Loại bỏ phi cực đại** (NMS):
 
-* **Mạng Đề Xuất Vùng** (R-CNN, Fast R-CNN, Faster R-CNN). Ý tưởng chính là tạo ra các **Vùng Quan Tâm** (ROI) và chạy CNN trên chúng, tìm kiếm kích hoạt tối đa. Điều này hơi giống với cách tiếp cận đơn giản, ngoại trừ việc các ROI được tạo ra một cách thông minh hơn. Một trong những nhược điểm lớn của các phương pháp này là chúng chậm, vì cần nhiều lần chạy bộ phân loại CNN trên hình ảnh.
-* Các phương pháp **Một Lần Duy Nhất** (YOLO, SSD, RetinaNet). Trong các kiến trúc này, chúng ta thiết kế mạng để dự đoán cả lớp và ROI trong một lần chạy.
+1. Sắp xếp các hộp theo điểm tin cậy và giữ lại hộp tốt nhất.
+2. Loại bỏ mọi hộp còn lại chồng lấp với hộp được giữ lại, với IoU cao hơn ngưỡng (ví dụ: 0.5) - nhiều khả năng chúng mô tả cùng một đối tượng.
+3. Lặp lại với các hộp còn lại.
 
-### R-CNN: CNN Dựa Trên Vùng
+Một **ngưỡng điểm số** riêng sẽ loại bỏ các hộp có độ tin cậy thấp. Hai tham số này cùng kiểm soát sự đánh đổi giữa bỏ sót đối tượng và cảnh báo sai. Bạn có thể tự triển khai IoU, NMS và AP trong [sổ tay PyTorch](ObjectDetectionPyTorch.ipynb).
 
-[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) sử dụng [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) để tạo ra cấu trúc phân cấp của các vùng ROI, sau đó được đưa qua các bộ trích xuất đặc trưng CNN và các bộ phân loại SVM để xác định lớp đối tượng, và hồi quy tuyến tính để xác định tọa độ *hộp bao*. [Bài báo chính thức](https://arxiv.org/pdf/1506.01497v1.pdf)
+## Các cách tiếp cận khác nhau để phát hiện đối tượng
+
+Có hai nhóm thuật toán phát hiện đối tượng chính:
+
+* **Mạng đề xuất vùng** (R-CNN, Fast R-CNN, Faster R-CNN). Ý tưởng chính là tạo ra các **vùng quan tâm** (ROI) rồi chạy CNN trên chúng để tìm mức kích hoạt cao nhất. Cách này hơi giống phương pháp ngây thơ, ngoại trừ việc các ROI được tạo ra thông minh hơn. Một trong những nhược điểm lớn của các phương pháp này là tốc độ chậm, vì cần chạy bộ phân loại CNN trên ảnh nhiều lần.
+* **Một lượt** (YOLO, SSD, RetinaNet) . Trong các kiến trúc này, chúng ta thiết kế mạng để dự đoán cả lớp lẫn ROI chỉ trong một lượt.
+
+### R-CNN: CNN dựa trên vùng
+
+[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) sử dụng [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) để tạo cấu trúc phân cấp của các vùng ROI, sau đó đưa chúng qua bộ trích xuất đặc trưng CNN và bộ phân loại SVM để xác định lớp đối tượng, đồng thời dùng hồi quy tuyến tính để xác định *tọa độ hộp giới hạn* . [Bài báo chính thức](https://arxiv.org/abs/1311.2524)
 
 ![RCNN](../../../../../translated_images/vi/rcnn1.cae407020dfb1d1f.webp)
 
@@ -95,85 +105,98 @@ Có hai loại thuật toán phát hiện đối tượng chính:
 
 ![RCNN-1](../../../../../translated_images/vi/rcnn2.2d9530bb83516484.webp)
 
-> *Hình ảnh từ [bài blog này](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
+> *Hình ảnh từ [bài đăng blog này](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
 
 ### F-RCNN - Fast R-CNN
 
-Phương pháp này tương tự như R-CNN, nhưng các vùng được xác định sau khi các lớp tích chập đã được áp dụng.
+Cách tiếp cận này tương tự R-CNN, nhưng các vùng được xác định sau khi áp dụng các lớp tích chập.
 
 ![FRCNN](../../../../../translated_images/vi/f-rcnn.3cda6d9bb4188875.webp)
 
-> Hình ảnh từ [Bài báo chính thức](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
+> Hình ảnh từ [bài báo chính thức](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
 
 ### Faster R-CNN
 
-Ý tưởng chính của phương pháp này là sử dụng mạng nơ-ron để dự đoán các ROI - được gọi là *Mạng Đề Xuất Vùng* (Region Proposal Network). [Bài báo](https://arxiv.org/pdf/1506.01497.pdf), 2016
+Ý tưởng chính của cách tiếp cận này là dùng mạng nơ-ron để dự đoán ROI — mạng này được gọi là *Mạng đề xuất vùng*. [Bài báo](https://arxiv.org/pdf/1506.01497.pdf), 2016
 
 ![FasterRCNN](../../../../../translated_images/vi/faster-rcnn.8d46c099b87ef30a.webp)
 
 > Hình ảnh từ [bài báo chính thức](https://arxiv.org/pdf/1506.01497.pdf)
 
-### R-FCN: Mạng Tích Chập Hoàn Toàn Dựa Trên Vùng
+### R-FCN: Mạng tích chập hoàn toàn dựa trên vùng
 
-Thuật toán này thậm chí còn nhanh hơn Faster R-CNN. Ý tưởng chính là:
+Thuật toán này thậm chí còn nhanh hơn Faster R-CNN. Ý tưởng chính như sau:
 
-1. Chúng ta trích xuất đặc trưng bằng ResNet-101.
-2. Các đặc trưng được xử lý bởi **Bản Đồ Điểm Nhạy Cảm Vị Trí**. Mỗi đối tượng từ $C$ lớp được chia thành các vùng $k\times k$, và chúng ta huấn luyện để dự đoán các phần của đối tượng.
-3. Đối với mỗi phần từ các vùng $k\times k$, tất cả các mạng bỏ phiếu cho các lớp đối tượng, và lớp đối tượng có số phiếu cao nhất được chọn.
+1. Trích xuất đặc trưng bằng ResNet-101
+1. Các đặc trưng được xử lý bằng **Bản đồ điểm số nhạy với vị trí**. Mỗi đối tượng thuộc $C$ lớp được chia thành $k\lần k$ vùng, và chúng ta huấn luyện mô hình để dự đoán các phần của đối tượng.
+1. Với mỗi phần thuộc $k\lần k$ vùng, tất cả các mạng đều bỏ phiếu cho các lớp đối tượng; lớp có số phiếu cao nhất sẽ được chọn.
 
-![r-fcn image](../../../../../translated_images/vi/r-fcn.13eb88158b99a3da.webp)
+![hình ảnh r-fcn](../../../../../translated_images/vi/r-fcn.13eb88158b99a3da.webp)
 
 > Hình ảnh từ [bài báo chính thức](https://arxiv.org/abs/1605.06409)
 
-### YOLO - You Only Look Once
+### YOLO - Bạn chỉ nhìn một lần
 
-YOLO là một thuật toán một lần duy nhất thời gian thực. Ý tưởng chính là:
+YOLO là thuật toán một lượt hoạt động theo thời gian thực. Ý tưởng chính như sau:
 
- * Hình ảnh được chia thành các vùng $S\times S$.
- * Đối với mỗi vùng, **CNN** dự đoán $n$ đối tượng có thể, tọa độ *hộp bao* và *độ tin cậy* = *xác suất* * IoU.
+ * Ảnh được chia thành $S\lần S$ vùng
+ * Với mỗi vùng, **CNN** dự đoán $n$ đối tượng có thể có, *tọa độ hộp giới hạn và* xác suất *độ tin cậy*=*IoU* * .
 
  ![YOLO](../../../../../translated_images/vi/yolo.a2648ec82ee8bb4e.webp)
 
 > Hình ảnh từ [bài báo chính thức](https://arxiv.org/abs/1506.02640)
 
-### Các Thuật Toán Khác
+### Các thuật toán khác
 
 * RetinaNet: [bài báo chính thức](https://arxiv.org/abs/1708.02002)
-   - [Triển khai PyTorch trong Torchvision](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
-   - [Triển khai Keras](https://github.com/fizyr/keras-retinanet)
+   - [Bản triển khai PyTorch trong Torchvision](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
+   - [Bản triển khai Keras](https://github.com/fizyr/keras-retinanet)
    - [Phát hiện đối tượng với RetinaNet](https://keras.io/examples/vision/retinanet/) trong Keras Samples
-* SSD (Single Shot Detector): [bài báo chính thức](https://arxiv.org/abs/1512.02325)
+* SSD (Bộ phát hiện một lần chụp): [bài báo chính thức](https://arxiv.org/abs/1512.02325)
 
-## ✍️ Bài Tập: Phát Hiện Đối Tượng
+### Các bộ phát hiện hiện đại
 
-Tiếp tục học trong notebook sau:
+Lĩnh vực phát hiện đối tượng phát triển rất nhanh, và các kiến trúc trên là nền tảng cho những phương pháp được sử dụng hiện nay:
 
-[ObjectDetection.ipynb](ObjectDetection.ipynb)
+* Họ mô hình **YOLO** tiếp tục phát triển vượt xa phiên bản ban đầu (YOLOv2, v3, ... và các mô hình được duy trì [Ultralytics YOLO](https://docs.ultralytics.com/) của). Các mô hình này phổ biến trong các ứng dụng thời gian thực và dễ sử dụng chỉ với vài dòng Python.
+* **DETR** ([bài báo](https://arxiv.org/abs/2005.12872)) sử dụng transformer để dự đoán trực tiếp một *tập hợp* các hộp có kích thước cố định, nên không cần NMS hay các vùng đề xuất được thiết kế thủ công. Các mô hình DETR đã huấn luyện trước có sẵn trong thư viện [Hugging Face Transformers](https://huggingface.co/docs/transformers/tasks/object_detection) .
+* Các bộ phát hiện Faster R-CNN, RetinaNet, SSD và những bộ khác đã huấn luyện trên COCO được cung cấp sẵn trong [torchvision](https://pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection). Trên thực tế, bạn thường sẽ bắt đầu với một mô hình như vậy rồi tinh chỉnh mô hình trên dữ liệu của riêng mình.
 
-## Kết Luận
+## ✍️ Bài tập: Phát hiện đối tượng
 
-Trong bài học này, bạn đã có một cái nhìn tổng quan nhanh về tất cả các cách khác nhau mà phát hiện đối tượng có thể được thực hiện!
+Tiếp tục học qua các sổ tay sau:
 
-## 🚀 Thử Thách
+* [ObjectDetection.ipynb](ObjectDetection.ipynb) - cách tiếp cận ngây thơ dựa trên các ô và mô hình hồi quy hộp giới hạn đơn giản trong Keras.
+* [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) - tự triển khai IoU, loại bỏ phi cực đại và Độ chính xác trung bình từ đầu, đồng thời chạy bộ phát hiện đối tượng đã huấn luyện trước `torchvision` trên ảnh thực tế.
 
-Đọc qua các bài viết và notebook về YOLO và thử nghiệm chúng:
+## Kết luận
 
-* [Bài blog hay](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) mô tả YOLO
- * [Trang web chính thức](https://pjreddie.com/darknet/yolo/)
- * Yolo: [Triển khai Keras](https://github.com/experiencor/keras-yolo2), [notebook từng bước](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
- * Yolo v2: [Triển khai Keras](https://github.com/experiencor/keras-yolo2), [notebook từng bước](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
+Trong bài học này, bạn đã tìm hiểu nhanh về các cách khác nhau để thực hiện phát hiện đối tượng!
 
-## [Câu hỏi sau bài giảng](https://ff-quizzes.netlify.app/en/ai/quiz/22)
+## 🚀 Thử thách
 
-## Ôn Tập & Tự Học
+Đọc các bài viết và sổ tay về YOLO này, rồi tự mình thử nghiệm
 
-* [Phát Hiện Đối Tượng](https://tjmachinelearning.com/lectures/1718/obj/) của Nikhil Sardana
-* [So sánh tốt về các thuật toán phát hiện đối tượng](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
-* [Đánh giá các thuật toán học sâu cho phát hiện đối tượng](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
+* [Bài đăng blog hay](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) mô tả YOLO
+ * [Trang chính thức](https://pjreddie.com/darknet/yolo/)
+ * Yolo: [bản triển khai Keras](https://github.com/experiencor/keras-yolo2), [sổ tay hướng dẫn từng bước](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo v2: [bản triển khai Keras](https://github.com/experiencor/keras-yolo2), [sổ tay hướng dẫn từng bước](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
+
+## [Câu đố sau bài học](https://ff-quizzes.netlify.app/en/ai/quiz/22)
+
+## Ôn tập & Tự học
+
+* [Phát hiện đối tượng](https://tjmachinelearning.com/lectures/1718/obj/) của Nikhil Sardana
+* [Một bài so sánh hay về các thuật toán phát hiện đối tượng](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
+* [Đánh giá các thuật toán học sâu để phát hiện đối tượng](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
 * [Giới thiệu từng bước về các thuật toán phát hiện đối tượng cơ bản](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
-* [Triển khai Faster R-CNN trong Python cho phát hiện đối tượng](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
+* [Triển khai Faster R-CNN bằng Python để phát hiện đối tượng](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
 
-## [Bài tập: Phát Hiện Đối Tượng](lab/README.md)
+## [Bài tập: Phát hiện đối tượng](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
