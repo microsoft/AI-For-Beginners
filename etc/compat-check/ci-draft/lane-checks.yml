@@ -9,11 +9,10 @@
 # it asks pip's resolver, without installing anything, whether the lane's
 # requirement sets resolve to wheels. It never builds from source.
 #
-# Registry note: GitHub-hosted runners reach the PUBLIC package registry,
-# because no approved replica exists there. A green run therefore shows that the
-# public registry serves wheels for the lane; it does not prove that an
-# approved internal replica serves the same files. Run the same command on a
-# machine that is configured for the replica before relying on the result.
+# Registry note: GitHub-hosted runners use the PUBLIC package registry. A green
+# run therefore shows that the public registry serves wheels for the lane; it
+# does not prove that the package index configured on another machine serves
+# the same files. Run the same command there before relying on the result.
 # Do not add an index URL, token or credential to this file.
 # =====================================================================
 name: Python lane checks (draft, not active)
@@ -73,7 +72,7 @@ jobs:
             title: Python 3.15.3, core packages
           - lane: B
             title: Python 3.14, TensorFlow, scikit-image and Foundry Local
-          # Lane C is temporary: it exists for torchtext and legacy gym only.
+          # Lane C is temporary: it exists for the torchtext and Gensim notebooks only.
           # Delete this entry (and the lane in lanes.json) when those lessons move on.
           - lane: C
             title: Python 3.12, temporary legacy lane

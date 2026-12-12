@@ -75,10 +75,6 @@
       "inline": ["torch==2.3.0", "torchtext==0.18.0"],
       "note": "TorchText is retired; 0.18.0 is the last release and pairs with torch 2.3.0."
     },
-    "gym-legacy": {
-      "inline": ["gym==0.26.2"],
-      "note": "Source-only on every Python."
-    },
     "pygame-latest": {
       "inline": ["pygame>=2.6.1"],
       "note": "The pygame release that the course pins."
@@ -144,17 +140,10 @@
       ]
     },
     "C": {
-      "title": "Python 3.12 (temporary): TorchText, Gensim and gym notebooks",
+      "title": "Python 3.12 (temporary): TorchText and Gensim notebooks",
       "python": "3.12",
       "platforms": ["win_amd64", "manylinux_2_28_x86_64"],
-      "sets": ["notebook-harness", "torchtext-legacy", "gensim-latest"],
-      "expected_fail": [
-        {
-          "set": "gym-legacy",
-          "packages": ["gym"],
-          "reason": "gym 0.26.2 is published only as a source release, on every Python version. A wheels-only check cannot install it; a normal install builds it, so this is not evidence about Python 3.12."
-        }
-      ]
+      "sets": ["notebook-harness", "torchtext-legacy", "gensim-latest"]
     }
   }
 }

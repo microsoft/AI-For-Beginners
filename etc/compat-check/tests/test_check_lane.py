@@ -309,18 +309,18 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("unknown requirement set", self.problems(lambda c: c["lanes"]["A"]["sets"].append("nope")))
         self.assertIn("not in allowed_marker_overrides", self.problems(lambda c: c["lanes"]["A"].update(marker_overrides={"python_version": "3.9"})))
         self.assertIn("Python version must look like", self.problems(lambda c: c["lanes"]["A"].update(python="three")))
-        self.assertIn("give exactly one of file or inline", self.problems(lambda c: c["requirement_sets"]["gym-legacy"].update(file="requirements.txt")))
+        self.assertIn("give exactly one of file or inline", self.problems(lambda c: c["requirement_sets"]["torchtext-legacy"].update(file="requirements.txt")))
         self.assertIn("relative path", self.problems(lambda c: c["requirement_sets"].update(bad={"file": "../outside.txt"})))
 
     def test_expected_fail_rules(self):
         def too_short(cfg):
-            cfg["lanes"]["A"]["expected_fail"] = [{"set": "gym-legacy", "packages": ["gym"], "reason": "no wheel"}]
+            cfg["lanes"]["A"]["expected_fail"] = [{"set": "torchtext-legacy", "packages": ["torchtext"], "reason": "no wheel"}]
 
         def also_required(cfg):
             cfg["lanes"]["A"]["expected_fail"] = [{"set": "notebook-harness", "packages": ["x"], "reason": "this reason is long enough to count"}]
 
         def no_packages(cfg):
-            cfg["lanes"]["A"]["expected_fail"] = [{"set": "gym-legacy", "packages": [], "reason": "this reason is long enough to count"}]
+            cfg["lanes"]["A"]["expected_fail"] = [{"set": "torchtext-legacy", "packages": [], "reason": "this reason is long enough to count"}]
 
         self.assertIn("reason of at least 20 characters", self.problems(too_short))
         self.assertIn("both in sets and in expected_fail", self.problems(also_required))

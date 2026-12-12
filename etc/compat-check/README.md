@@ -151,7 +151,7 @@ Everything lives in `lanes.json`.
    packages and a reason of at least a sentence:
 
    ```json
-   {"set": "gym-legacy", "packages": ["gym"], "reason": "gym 0.26.2 is published only as a source release, on every Python version."}
+   {"set": "tensorflow-datasets", "packages": ["promise"], "reason": "tensorflow-datasets 4.9.6 needs promise, which is published only as a source release."}
    ```
 
 4. Run the lane again. When a blocker clears you will see `UNEXPECTED-PASS`,
@@ -199,11 +199,11 @@ download link, a file hash or a local path.
 - **Whether the code runs.** A resolved set can still fail at import or run
   time. Use `etc/notebook-tests` to run notebooks.
 - **The upstream truth.** The result describes the package index that your pip
-  is configured to use. A newer wheel may exist elsewhere, and a mirror can lag
-  behind the public registry.
-- **Public CI.** GitHub-hosted runners use the public registry, because no
-  approved replica exists there. A green run there shows what the public
-  registry serves. It does not prove that your own replica serves the same files.
+  is configured to use. A newer wheel may exist on another index, and an index
+  can lag behind the public registry.
+- **Public CI.** GitHub-hosted runners use the public registry. A green run
+  there shows what the public registry serves. It does not prove that the index
+  on your own machine serves the same files.
 - **Packages that install from Git.** Requirement lines with URLs or paths are
   refused on purpose, so a requirement file cannot send the checker to another index.
 
