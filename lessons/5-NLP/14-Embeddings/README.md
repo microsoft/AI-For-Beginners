@@ -56,6 +56,10 @@ In this lesson, you discovered how to build and use embedding layers in TensorFl
 
 Word2Vec has been used for some interesting applications, including generating song lyrics and poetry. Take a look at [this article](https://www.politetype.com/blog/word2vec-color-poems) which walks through how the author used Word2Vec to generate poetry. Watch [this video by Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) as well to discover a different explanation of this technique. Then try to apply these techniques to your own text corpus, perhaps sourced from Kaggle.
 
+## Optional Extra: Compare Embeddings on Your Own Computer
+
+If you want to see a modern embedding model next to a plain bag of words, try the optional [Compare Embeddings with a Local Model](../../X-Extras/X4-Embeddings/README.md) lab. It runs a small model with Foundry Local on your own computer, needs no account or key, and downloads about 495 MB only if you agree. Nothing else in the course depends on it.
+
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/28)
 
 ## Review & Self Study

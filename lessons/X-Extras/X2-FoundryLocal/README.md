@@ -428,7 +428,7 @@ The lesson asks for the **CPU variant** of a model on purpose, so that every lea
 
 ## Where to Go Next
 
-If you want to try a hosted model instead, see the [Microsoft Foundry extra](../X3-Foundry/README.md). That route needs an Azure subscription and may cost money, and this lesson does not depend on it.
+If you want to try a hosted model instead, see the [Microsoft Foundry extra](../X3-Foundry/README.md). That route needs an Azure subscription and may cost money, and this lesson does not depend on it. To see how a local model turns sentences into vectors, try the [embeddings extra](../X4-Embeddings/README.md).
 
 ## Files in This Folder
 
