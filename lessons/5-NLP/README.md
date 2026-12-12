@@ -24,9 +24,9 @@ We have already learned about using neural networks for dealing with tabular dat
 
 ## Install Libraries
 
-The PyTorch lesson requirement files are historical and have not yet been validated as compatible environments; do not rely on installing them unchanged. The TensorFlow requirements (`requirements-tf.txt`) were updated and tested. In particular:
+The PyTorch requirements (`requirements-pytorch.txt`) were updated for the current notebooks and checked with a pip resolver dry run on Python 3.13; the TensorFlow requirements (`requirements-tf.txt`) were updated and tested. In particular:
 
-* Several PyTorch notebooks use `torchtext`, whose [development has stopped](https://docs.pytorch.org/text/stable/). Its final release, 0.18, was [released for PyTorch 2.3](https://github.com/pytorch/text/releases/tag/v0.18.0); it should not be assumed compatible with newer PyTorch releases. These notebooks need a data-loading and vocabulary migration.
+* The PyTorch notebooks no longer use `torchtext`, whose [development has stopped](https://docs.pytorch.org/text/stable/). They load data and build vocabularies with the small `nlpdata.py` helper in each lesson folder, and the GloVe vectors in the embeddings notebook come from `gensim.downloader`.
 * The TensorFlow notebooks use Keras 3 with the versions pinned in [requirements-tf.txt](requirements-tf.txt) (TensorFlow 2.21, Keras 3.16, Gensim 4, Transformers 5). [Transformers v5 removes the TensorFlow backend](https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md#removal-of-tensorflow-and-jax), so the TensorFlow transformer notebook builds its own transformer block and does not fine-tune Hugging Face BERT models; use the PyTorch notebook for that.
 * `tensorflow_text` has no Windows wheels, so it is installed on Linux and macOS only. None of the TensorFlow notebooks need it.
 * The TensorFlow named entity recognition notebook needs the `ner_dataset.csv` file from [Kaggle](https://www.kaggle.com/datasets/abhinavwalia95/entity-annotated-corpus), which you must download into the notebook folder.
