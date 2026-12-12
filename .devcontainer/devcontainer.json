@@ -7,7 +7,7 @@
   "customizations": {
     "vscode": {
       "settings": { 
-        "python.defaultInterpreterPath": "/opt/conda/bin/python",
+        "python.defaultInterpreterPath": "/opt/conda/envs/ai4beg/bin/python",
         "python.linting.enabled": true,
         "python.linting.pylintEnabled": true,
         "python.formatting.autopep8Path": "/usr/local/py-utils/bin/autopep8",
