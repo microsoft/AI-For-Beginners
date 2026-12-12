@@ -4,6 +4,7 @@ import ast
 import contextlib
 import io
 import json
+import re
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -97,6 +98,26 @@ class LessonLogicTests(unittest.TestCase):
         board = []
         self.assertFalse(self.queens()(board, 2, False))
         self.assertEqual(board, [])
+
+    def test_pytorch_segmentation_models_return_logits_for_the_loss_and_threshold(self):
+        path = Path("lessons") / "4-ComputerVision" / "12-Segmentation" / "SemanticSegmentationPytorch.ipynb"
+        notebook = json.loads((ROOT / path).read_text(encoding="utf-8-sig"))
+        code = ["".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code"]
+        models = {}
+        for source in code:
+            if "class SegNet(" in source or "class UNet(" in source:
+                for node in ast.parse(source).body:
+                    if isinstance(node, ast.ClassDef):
+                        models[node.name] = ast.unparse(node).lower()
+        self.assertEqual(sorted(models), ["SegNet", "UNet"])
+        for name, text in models.items():
+            # A sigmoid squeezes the scores into (0, 1), so a threshold of 0 would mark every pixel as foreground.
+            self.assertFalse("sigmoid" in text, f"{name} applies a sigmoid, but the loss and mask threshold expect raw scores")
+        combined = "\n".join(code)
+        self.assertIn("nn.BCEWithLogitsLoss()", combined)
+        thresholds = re.findall(r"\[0\]\s*>\s*([0-9.]+)\)\.float\(\)", combined)
+        self.assertEqual(len(thresholds), 2, "expected one mask threshold per model")
+        self.assertTrue(all(float(value) == 0 for value in thresholds), thresholds)
 
 
 if __name__ == "__main__":

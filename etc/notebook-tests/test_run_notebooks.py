@@ -85,7 +85,7 @@ class NotebookEvidenceTests(unittest.TestCase):
             for item in cell.get("outputs", [])
         )
         self.assertIn(sys.executable, text)
-        self.assertIn(str(source.parent), text)
+        self.assertIn(str(source.parent.resolve()), text)
         self.assertIn("42", text)
         self.assertNotIn("STALE", text)
 

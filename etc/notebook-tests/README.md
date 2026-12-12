@@ -143,8 +143,11 @@ datasets or model downloads.
 The tests cover source preservation, interpreter/working-directory selection,
 fresh kernels, visible cell failures and timeouts, missing notebooks, explicit
 smoke reporting, dependency conflicts and excluded paths.
-The lesson checks cover parameter/gradient updates and N-queens backtracking;
-they do not establish real PyTorch execution or training convergence.
+The lesson checks cover parameter/gradient updates, N-queens backtracking and
+the output of the PyTorch segmentation models. For the last one they read the
+notebook source and check that the models return raw scores, as the loss and
+the mask threshold expect. They do not establish real PyTorch execution or
+training convergence.
 
 The NLP helper and NER regressions additionally require NumPy from the lesson
 dependencies, but not PyTorch, TensorFlow, datasets or model downloads:
