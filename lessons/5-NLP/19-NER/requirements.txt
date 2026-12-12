@@ -1,6 +1,7 @@
 datasets==5.2.0
 ipykernel==7.4.0
-numpy==1.26.4
+numpy==2.2.6
+pyarrow==26.0.1
 seqeval==1.2.2
 torch==2.15.0
 transformers==5.26.0

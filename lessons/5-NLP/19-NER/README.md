@@ -169,7 +169,20 @@ Continue your learning in the following notebooks:
 * [NER with TensorFlow](NER-TF.ipynb)
 * [NER with PyTorch and Transformers](NER-PyTorch.ipynb) - fine-tuning a small pre-trained transformer (DistilBERT) on a subset of CoNLL-2003
 
-For the PyTorch notebook, use Python 3.11 or 3.12 in a separate environment from the TensorFlow lessons. From this folder, run `python -m pip install -r requirements.txt`, then open the notebook in VS Code or your existing Jupyter installation and select that environment's kernel. The first notebook cell also runs `%pip install -r requirements.txt`; there are no hidden, unpinned installs. Internet access is needed for the initial package, dataset and model downloads. The default experiment uses 2,000 training sentences for 3 epochs and 500 sentences each for validation and testing.
+For the PyTorch notebook, use Python 3.11 or 3.12 in a separate environment from the TensorFlow lessons. From this folder, create an environment with `python -m venv .venv` (check `python --version` first). Install the lesson packages using the command for your operating system:
+
+| Operating system | Install command |
+|---|---|
+| Windows PowerShell | `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` |
+| macOS or Linux | `.venv/bin/python -m pip install -r requirements.txt` |
+
+Open the notebook in VS Code or your existing Jupyter installation and select this `.venv` environment's kernel. Keep the notebook's working directory in this lesson folder. The first notebook cell also runs `%pip install -r requirements.txt`; there are no hidden, unpinned installs. Internet access is needed for the initial package, dataset and model downloads. The default experiment uses 2,000 training sentences for 3 epochs and 500 sentences each for validation and testing.
+
+This lesson pins NumPy 2 and PyArrow together because the current PyArrow wheels need NumPy 2. Do not install this stack over the course's Gensim environment, which needs NumPy 1.
+
+**EXECUTED-FULL, 2026-12-12:** all 17 code cells ran with the default settings in Linux Docker on a CPU, using Python 3.12.16, PyTorch 2.15.0, Transformers 5.26.0, Datasets 5.2.0, seqeval 1.2.2, NumPy 2.2.6 and PyArrow 26.0.1. The notebook took 630.29 seconds (about 10.5 minutes), with two computation threads and a four-CPU container limit. Validation entity precision/recall/F1 were 0.860/0.868/0.864; test entity F1 was 0.829. Validation token accuracy was 97.7%, versus 83.6% for always predicting `O`. These are one seeded run's results, not guaranteed scores or a hardware benchmark. The custom-sentence example still misclassified `Eiffel Tower` as an organization.
+
+From the repository root, run the decoder regression tests with `python -m unittest discover -s lessons/5-NLP/19-NER -p "test_*.py" -v`. **EXECUTED-FULL:** all four tests passed in the same environment, checking both this lesson's snippet and the notebook against `seqeval`. To repeat the full notebook with an executed copy and a JSON report, use the [notebook harness](../../../etc/notebook-tests/README.md); its execution dependencies are separate from this lesson's requirements. Native Windows, macOS and GPU training are **NOT RUN**: this check used Linux Docker CPU only. The TensorFlow notebook and optional challenge variants were not changed or re-run.
 
 **Open-weight model check, 2026-12-12.** Model and tokenizer both load `distilbert/distilbert-base-cased` at revision `6ea81172465e8b0ad3fddeed32b986cdcdcffcf0`, using safetensors weights. The [publisher's pinned model card](https://huggingface.co/distilbert/distilbert-base-cased/blob/6ea81172465e8b0ad3fddeed32b986cdcdcffcf0/README.md) and [current Transformers documentation](https://huggingface.co/docs/transformers/model_doc/distilbert) describe token-classification support. The publisher gives no deprecation or retirement dates, so lifecycle dates and six-month availability are **UNVERIFIED**. This is a local exercise, not a hosted-model lifecycle approval. The dataset is also pinned to revision `3a0c0677d3177b6122fceed3239dda7a5de6a514`; review its [dataset card and license](https://huggingface.co/datasets/tomaarsen/conll2003) before other uses.
 
