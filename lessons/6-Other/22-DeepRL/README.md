@@ -9,15 +9,15 @@ To perform RL, we need:
 * An **environment** or **simulator** that sets the rules of the game. We should be able to run the experiments in the simulator and observe the results.
 * Some **Reward function**, which indicate how successful our experiment was. In case of learning to play a computer game, the reward would be our final score.
 
-Based on the reward function, we should be able to adjust our behavior and improve our skills, so that the next time we play better. The main difference between other types of machine learning and RL is that in RL we typically do not know whether we win or lose until we finish the game. Thus, we cannot say whether a certain move alone is good or not - we only receive a reward at the end of the game.
+An agent uses rewards to adjust its behavior over many episodes, although individual episodes need not improve. Some environments give feedback after every action, while others provide sparse or delayed rewards. A single reward does not always reveal how much an earlier action contributed to the final outcome.
 
 During RL, we typically perform many experiments. During each experiment, we need to balance between following the optimal strategy that we have learned so far (**exploitation**) and exploring new possible states (**exploration**).
 
-## OpenAI Gym
+## Gymnasium
 
-A great tool for RL is the [OpenAI Gym](https://gym.openai.com/) - a **simulation environment**, which can simulate many different environments starting from Atari games, to the physics behind pole balancing. It is one of the most popular simulation environments for training reinforcement learning algorithms, and is maintained by [OpenAI](https://openai.com/).
+[Gymnasium](https://gymnasium.farama.org/) is a maintained successor to OpenAI Gym. It provides a common interface to environments such as CartPole and Mountain Car; some environments require extra packages. See the [basic usage guide](https://gymnasium.farama.org/introduction/basic_usage/) for setup.
 
-> **Note**: You can see all the environments available from OpenAI Gym [here](https://gym.openai.com/envs/#classic_control).
+> The CartPole notebooks below use Gymnasium. One uses TensorFlow and the other uses PyTorch. The optional visualization needs the `classic-control` extra (`pip install "gymnasium[classic-control]"`) and a display. Training results vary from run to run, and an agent may need more training before it keeps the pole balanced.
 
 ## CartPole Balancing
 
@@ -30,24 +30,36 @@ A simplified version of balancing is known as a **CartPole** problem. In the car
 To create and use this environment, we need a couple of lines of Python code:
 
 ```python
-import gym
+import gymnasium as gym
 env = gym.make("CartPole-v1")
 
-env.reset()
+# The seeds make this random run repeatable.
+observation, info = env.reset(seed=42)
+env.action_space.seed(42)
 done = False
 total_reward = 0
 while not done:
-   env.render()
-   action = env.action_space.sample()
-   observaton, reward, done, info = env.step(action)
-   total_reward += reward
+    action = env.action_space.sample()
+    observation, reward, terminated, truncated, info = env.step(action)
+    total_reward += reward
+    done = terminated or truncated
 
 print(f"Total reward: {total_reward}")
+env.close()
 ```
 
 Each environment can be accessed exactly in the same way:
-* `env.reset` starts a new experiment
-* `env.step` performs a simulation step. It receives an **action** from the **action space**, and returns an **observation** (from the observation space), as well as a reward and a termination flag.
+* `env.reset()` starts an episode. It returns the first observation and an `info` dictionary with extra information.
+* `env.step(action)` takes an action and returns five values: the next observation, the reward, `terminated`, `truncated` and `info`.
+  * `terminated` is `True` when the task reaches an end state. In CartPole, this happens when the pole tilts too far or the cart moves too far from the centre.
+  * `truncated` is `True` when an outside limit, such as a maximum number of steps, stops the episode.
+  * Either one ends the episode, so we loop until `terminated or truncated`.
+
+Why two flags? After a time limit, the pole could have kept balancing, so a learning algorithm may use its own estimate of the reward still to come. Learning from your own estimate of the future reward, instead of waiting for the real rewards, is called **bootstrapping**. After a fall nothing more can be earned, so there is nothing to estimate. You will meet this idea again in the actor-critic notebooks.
+
+This example runs without a display and uses a random policy, so it does not train an agent. For a visual window, create a separate environment with `render_mode="human"`; rendering requires a compatible display and the classic-control dependencies.
+
+> Many older tutorials were written for earlier versions of the `gym` package, where `step()` returns four values. If you see `ValueError: too many values to unpack (expected 4)`, the code expects four values; Gymnasium returns five, as shown above.
 
 In the example above we perform a random action at each step, which is why the experiment life is very short:
 
@@ -59,7 +71,7 @@ The goal of a RL algorithm is to train a model - the so called **policy** &pi; -
 
 The most obvious way to model a policy is by creating a neural network that will take states as input, and return corresponding actions (or rather the probabilities of all actions). In a sense, it would be similar to a normal classification task, with a major difference - we do not know in advance which actions should we take at each of the steps.
 
-The idea here is to estimate those probabilities. We build a vector of **cumulative rewards** which shows our total reward at each step of the experiment. We also apply **reward discounting** by multiplying earlier rewards by some coefficient &gamma;=0.99, in order to diminish the role of earlier rewards. Then, we reinforce those steps along the experiment path that yield larger rewards.
+The idea here is to estimate those probabilities. For each step we calculate a **discounted return**: the reward at that step plus future rewards, weighted by successive powers of &gamma; (for example, 0.99). Thus, rewards further in the future have less weight from that step's perspective. The policy update increases the likelihood of actions associated with higher returns.
 
 > Learn more about the Policy Gradient algorithm and see it in action in the [example notebook](CartPole-RL-TF.ipynb).
 
@@ -70,7 +82,7 @@ An improved version of the Policy Gradients approach is called **Actor-Critic**.
 * The policy, which determines which action to take. This part is called **actor**
 * The estimation of the total reward we can expect to get at this state - this part is called **critic**.
 
-In a sense, this architecture resembles a [GAN](../../4-ComputerVision/10-GANs/README.md), where we have two networks that are trained against each other. In the actor-critic model, the actor proposes the action we need to take, and the critic tries to be critical and estimate the result. However, our goal is to train those networks in unison.
+Unlike the adversarial roles in a [GAN](../../4-ComputerVision/10-GANs/README.md), the actor and critic cooperate: the critic estimates expected return and helps train the actor. They may share some network layers.
 
 Because we know both the real cumulative rewards and the results returned by the critic during the experiment, it is relatively easy to build a loss function that will minimize the difference between them. That would give us **critic loss**. We can compute **actor loss** by using the same approach as in the policy gradient algorithm.
 
@@ -89,13 +101,24 @@ Continue your learning in the following notebooks:
 
 Reinforcement Learning nowadays is a fast growing field of research. Some of the interesting examples of reinforcement learning are:
 
-* Teaching a computer to play **Atari Games**. The challenging part in this problem is that we do not have simple state represented as a vector, but rather a screenshot - and we need to use the CNN to convert this screen image to a feature vector, or to extract reward information. Atari games are available in the Gym.
-* Teaching a computer to play board games, such as Chess and Go. Recently state-of-the-art programs like **Alpha Zero** were trained from scratch by two agents playing against each other, and improving at each step.
-* In industry, RL is used to create control systems from simulation. A service called [Bonsai](https://azure.microsoft.com/services/project-bonsai/?WT.mc_id=academic-77998-cacaste) is specifically designed for that.
+* Teaching a computer to play **Atari Games**. An agent can use screen images as observations, with a CNN to extract features; the environment supplies the reward. Atari environments need the separate `ale-py` package; see the [Arcade Learning Environment installation guide](https://ale.farama.org/getting-started/).
+* Teaching a computer to play board games, such as Chess and Go. In 2017, **AlphaZero** learned chess, shogi and Go from scratch by playing against itself, improving at each step.
+* In industry, RL is used to create control systems from simulation. Microsoft's Project Bonsai was built for that, but it is no longer available (its product page has been removed).
 
 ## Conclusion
 
-We have now learned how to train agents to achieve good results just by providing them a reward function that defines the desired state of the game, and by giving them an opportunity to intelligently explore the search space. We have successfully tried two algorithms, and achieved a good result in a relatively short period of time. However, this is just the beginning of your journey into RL, and you should definitely consider taking a separate course is you want to dig deeper.
+We have introduced two ways to train agents from rewards: policy gradients and actor-critic learning. Results depend on the environment, the algorithm and random choices, so a training run does not always succeed. That is normal in reinforcement learning, and trying again with more training or other settings is part of the work.
+
+To judge an agent fairly:
+
+* Write down the library versions, hyperparameters, environment and random seeds you used.
+* Test the trained policy in separate episodes, with seeds you did not use for training.
+* Compare it with an agent that picks random actions.
+* Report the average and the spread of the returns over many episodes and several training runs, not only your best score.
+
+Seeds make a run easier to repeat, but results can still differ on other hardware or software.
+
+This is just the beginning of your journey into RL. The Challenge and the Assignment below let you practise, and a separate course is the best way to dig deeper.
 
 ## 🚀 Challenge
 
@@ -111,4 +134,4 @@ Watch [this great video](https://www.youtube.com/watch?v=qv6UVOQ0F44) talking ab
 
 ## Assignment: [Train a Mountain Car](lab/README.md)
 
-Your goal during this assignment would be to train a different Gym environment - [Mountain Car](https://www.gymlibrary.ml/environments/classic_control/mountain_car/).
+Your goal during this assignment is to train an agent in a different Gymnasium environment: [Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/).

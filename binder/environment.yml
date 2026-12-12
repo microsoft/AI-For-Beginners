@@ -1,3 +1,8 @@
+# Binder (repo2docker) reads the Python version from this file and ignores runtime.txt.
+# Python stays at 3.11. repo2docker documents its best support for Python 3.7 to 3.11, and
+# tensorflow-text==2.17.0 (requirements.txt) resolved for 3.11 but not for 3.12 in a December
+# 2026 check with pip's resolver (see etc/compat-check/README.md). Python 3.11 is supported
+# until October 2027.
 name: ai4beg
 channels:
   - defaults
@@ -18,9 +23,7 @@ dependencies:
   - conda-forge::opencv
   - setuptools
   - pytorch::pytorch
-  - pytorch::torchtext
   - pytorch::torchvision
-  - pytorch::torchdata
   - pip:
     - -r requirements.txt
     - --default-timeout=120

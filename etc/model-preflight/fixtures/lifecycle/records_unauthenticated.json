@@ -1,0 +1,5 @@
+{
+  "description": "What an export looks like when it was attempted without signing in. The lifecycle preflight reports NOT EXECUTED and makes no network call.",
+  "authenticated": false,
+  "records": []
+}

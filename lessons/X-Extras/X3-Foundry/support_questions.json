@@ -1,0 +1,22 @@
+[
+  {"id": "q01", "text": "How do I create the conda environment for the course from the environment.yml file?", "label": "setup"},
+  {"id": "q02", "text": "In the Perceptron notebook the training cell finishes, but the accuracy never rises above 50 percent. Did I skip a step?", "label": "notebook"},
+  {"id": "q03", "text": "What is the difference between overfitting and underfitting?", "label": "concept"},
+  {"id": "q04", "text": "How can a training set that under-represents some groups lead to unfair results?", "label": "ethics"},
+  {"id": "q05", "text": "Is there a printable version of the lessons that I can read offline?", "label": "other"},
+  {"id": "q06", "text": "Jupyter says there is no kernel named ai4beg after I installed everything. What should I do?", "label": "setup"},
+  {"id": "q07", "text": "The ConvNets notebook stops at the cell that downloads the dataset and shows a connection error. Can I run that cell again?", "label": "notebook"},
+  {"id": "q08", "text": "Why does a neural network need an activation function between its layers?", "label": "concept"},
+  {"id": "q09", "text": "Is it acceptable to train a model on photos of people without asking them first?", "label": "ethics"},
+  {"id": "q10", "text": "I found a spelling mistake in a lesson. How can I suggest a correction?", "label": "other"},
+  {"id": "q11", "text": "Can I follow the course in a GitHub Codespace instead of installing Python on my own laptop?", "label": "setup"},
+  {"id": "q12", "text": "After I changed the learning rate in the OwnFramework notebook, the loss turned into NaN. Is my edit wrong?", "label": "notebook"},
+  {"id": "q13", "text": "In simple words, what does a convolution do to an image?", "label": "concept"},
+  {"id": "q14", "text": "Who is responsible when an automated decision system makes a harmful mistake?", "label": "ethics"},
+  {"id": "q15", "text": "Can I reuse the lesson text and images in my own classroom slides?", "label": "other"},
+  {"id": "q16", "text": "How can I check whether Python can see my graphics card before I start the later lessons?", "label": "setup"},
+  {"id": "q17", "text": "The kernel keeps restarting when I run the cell that loads the images in the Transfer Learning notebook. What can I change in that cell?", "label": "notebook"},
+  {"id": "q18", "text": "How is a language model different from an expert system that follows hand-written rules?", "label": "concept"},
+  {"id": "q19", "text": "How should I tell users that an AI answer might be wrong, so that they do not trust it blindly?", "label": "ethics"},
+  {"id": "q20", "text": "Are the lessons available in languages other than English?", "label": "other"}
+]

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Translation feedback or a new language
+    url: https://github.com/Azure/co-op-translator/issues/new/choose
+    about: Translations are completed automatically by Microsoft Co-op Translator. Report a problem in a language, or ask for a new language, in the Azure/co-op-translator repository instead of editing translated files.
+  - name: Ask a question or get help
+    url: https://github.com/microsoft/AI-For-Beginners/discussions
+    about: Ask about using the course or talk with other learners.

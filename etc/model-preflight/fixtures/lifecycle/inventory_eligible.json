@@ -1,0 +1,34 @@
+{
+  "description": "SYNTHETIC inventory of shipped cloud samples that should be accepted on 2026-12-11. The paths are placeholders, not files in this repository. Run it against records.json.",
+  "samples": [
+    {
+      "sample_path": "example-samples/eligible/chat-basic.ipynb",
+      "publisher": "Example Publisher",
+      "model": "example-chat-model",
+      "version": "2026-09-01",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade"
+    },
+    {
+      "sample_path": "example-samples/eligible/chat-with-grader.ipynb",
+      "publisher": "Example Publisher",
+      "model": "example-chat-model",
+      "version": "2026-09-01",
+      "location": "swedencentral",
+      "deployment_type": "GlobalStandard",
+      "upgrade_policy": "NoAutoUpgrade",
+      "dependencies": [
+        {
+          "role": "grader",
+          "publisher": "Example Publisher",
+          "model": "example-grader-model",
+          "version": "2026-08-15",
+          "location": "swedencentral",
+          "deployment_type": "GlobalStandard",
+          "upgrade_policy": "NoAutoUpgrade"
+        }
+      ]
+    }
+  ]
+}

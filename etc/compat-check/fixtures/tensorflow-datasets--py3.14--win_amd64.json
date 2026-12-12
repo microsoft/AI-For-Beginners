@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "set": "tensorflow-datasets",
+ "python": "3.14",
+ "platform": "win_amd64",
+ "pre": false,
+ "markers": {"os_name": "nt", "sys_platform": "win32", "platform_system": "Windows", "platform_machine": "AMD64", "python_version": "3.14", "python_full_version": "3.14.0", "implementation_name": "cpython", "platform_python_implementation": "CPython", "implementation_version": "3.14.0"},
+ "lines": ["tensorflow-datasets==4.9.6"],
+ "lines_digest": "95630226f78174e5",
+ "pip_version": "26.1.2",
+ "recorded": "2026-12-11",
+ "runs": [
+  {"kind":"full","lines":["tensorflow-datasets==4.9.6"],"pre":false,"returncode":1,"stderr":["ERROR: Could not find a version that satisfies the requirement promise (from tensorflow-datasets) (from versions: none)","ERROR: No matching distribution found for promise"],"report":null,"error":"","seconds":27.8},
+  {"kind":"probe","lines":["tensorflow-datasets==4.9.6"],"pre":false,"returncode":0,"stderr":[],"report":{"pip_version":"26.1.2","install":[{"name":"tensorflow-datasets","version":"4.9.6","wheel":"tensorflow_datasets-4.9.6-py3-none-any.whl","requested":true,"yanked":false,"requires_python":">=3.10"}],"environment":{"implementation_name":"cpython","implementation_version":"3.14.0","os_name":"nt","platform_machine":"AMD64","platform_system":"Windows","python_full_version":"3.14.0","platform_python_implementation":"CPython","python_version":"3.14","sys_platform":"win32"}},"error":"","seconds":20.9}
+ ]
+}

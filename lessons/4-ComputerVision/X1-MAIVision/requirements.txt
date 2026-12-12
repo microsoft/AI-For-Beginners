@@ -1,0 +1,4 @@
+requests==2.34.2
+pillow==13.0.0
+azure-identity==1.27.1
+ipython==9.19.1

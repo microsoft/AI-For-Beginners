@@ -8,7 +8,7 @@ Imagine you need to develop and application for pet nursery to catalog all pets.
 
 ## The Dataset
 
-We will use the original [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset, which contains 35 different breeds of dogs and cats.
+We will use the original [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset, which contains 37 different breeds of dogs and cats.
 
 To download the dataset, use this code snippet:
 

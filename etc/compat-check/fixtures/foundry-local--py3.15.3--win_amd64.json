@@ -1,0 +1,17 @@
+{
+ "format": 1,
+ "set": "foundry-local",
+ "python": "3.15.3",
+ "platform": "win_amd64",
+ "pre": true,
+ "markers": {"os_name": "nt", "sys_platform": "win32", "platform_system": "Windows", "platform_machine": "AMD64", "python_version": "3.15", "python_full_version": "3.15.3", "implementation_name": "cpython", "platform_python_implementation": "CPython", "implementation_version": "3.15.3"},
+ "lines": ["foundry-local-sdk>=2.5.0", "agent-framework-foundry-local>=1.0.0b261106"],
+ "lines_digest": "a1c9839706de850c",
+ "pip_version": "",
+ "recorded": "2026-12-11",
+ "runs": [
+  {"kind":"full","lines":["foundry-local-sdk>=2.5.0","agent-framework-foundry-local>=1.0.0b261106"],"pre":true,"returncode":1,"stderr":["ERROR: Ignored the following versions that require a different python version: 2.0.1 Requires-Python >=3.11,<3.15; 2.1.0 Requires-Python >=3.11,<3.15; 2.2.0 Requires-Python >=3.11,<3.15; 2.2.1 Requires-Python >=3.11,<3.15; 2.3.0 Requires-Python >=3.11,<3.15; 2.3.1 Requires-Python >=3.11,<3.15; 2.4.0 Requires-Python >=3.11,<3.15; 2.4.1 Requires-Python >=3.11,<3.15; 2.5.0 Requires-Python >=3.11,<3.15","ERROR: Could not find a version that satisfies the requirement foundry-local-sdk>=2.5.0 (from versions: 0.3.0, 0.3.1, 0.4.0, 0.5.0, 0.5.1, 1.0.0, 1.1.0, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.2.4)","ERROR: No matching distribution found for foundry-local-sdk>=2.5.0"],"report":null,"error":"","seconds":13.1},
+  {"kind":"probe","lines":["agent-framework-foundry-local>=1.0.0b261106"],"pre":true,"returncode":1,"stderr":["ERROR: Ignored the following versions that require a different python version: 1.0.0b261106 Requires-Python >=3.11,<3.15","ERROR: Could not find a version that satisfies the requirement agent-framework-foundry-local>=1.0.0b261106 (from versions: 1.0.0b251223, 1.0.0b260106, 1.0.0b260107, 1.0.0b260114, 1.0.0b260116, 1.0.0b260123, 1.0.0b260127, 1.0.0b260128, 1.0.0b260130, 1.0.0b260210, 1.0.0b260212, 1.0.0b260219, 1.0.0b260225, 1.0.0b260304, 1.0.0b260311, 1.0.0b260319, 1.0.0b260330, 1.0.0b260402, 1.0.0b260409, 1.0.0b260421, 1.0.0b260423, 1.0.0b260424, 1.0.0b260428, 1.0.0b260429, 1.0.0b260507, 1.0.0b260514, 1.0.0b260519, 1.0.0b260521, 1.0.0b260721, 1.0.0b260730, 1.0.0b261015, 1.0.0b261030)","ERROR: No matching distribution found for agent-framework-foundry-local>=1.0.0b261106"],"report":null,"error":"","seconds":17.6},
+  {"kind":"probe","lines":["foundry-local-sdk>=2.5.0"],"pre":true,"returncode":1,"stderr":["ERROR: Ignored the following versions that require a different python version: 2.0.1 Requires-Python >=3.11,<3.15; 2.1.0 Requires-Python >=3.11,<3.15; 2.2.0 Requires-Python >=3.11,<3.15; 2.2.1 Requires-Python >=3.11,<3.15; 2.3.0 Requires-Python >=3.11,<3.15; 2.3.1 Requires-Python >=3.11,<3.15; 2.4.0 Requires-Python >=3.11,<3.15; 2.4.1 Requires-Python >=3.11,<3.15; 2.5.0 Requires-Python >=3.11,<3.15","ERROR: Could not find a version that satisfies the requirement foundry-local-sdk>=2.5.0 (from versions: 0.3.0, 0.3.1, 0.4.0, 0.5.0, 0.5.1, 1.0.0, 1.1.0, 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.2.4)","ERROR: No matching distribution found for foundry-local-sdk>=2.5.0"],"report":null,"error":"","seconds":21.5}
+ ]
+}

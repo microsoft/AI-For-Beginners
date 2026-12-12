@@ -25,7 +25,7 @@ While reconstructing original images does not seem useful in its own right, ther
 
 ## Variational Autoencoders (VAE)
 
-Traditional autoencoders reduce the dimension of the input data somehow, figuring out the important features of input images. However, latent vectors ofter do not make much sense. In other words, taking MNIST dataset as an example, figuring out which digits correspond to different latent vectors is not an easy task, because close latent vectors would not necessarily correspond to the same digits.
+Traditional autoencoders reduce the dimension of the input data somehow, figuring out the important features of input images. However, latent vectors often do not make much sense. In other words, taking MNIST dataset as an example, figuring out which digits correspond to different latent vectors is not an easy task, because close latent vectors would not necessarily correspond to the same digits.
 
 On the other hand, to train *generative* models it is better to have some understanding of the latent space. This idea leads us to **variational auto-encoder** (VAE).
 
@@ -37,7 +37,7 @@ To summarize:
  * We sample a vector `sample` from the distribution N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
  * The decoder tries to decode the original image using `sample` as an input vector
 
- <img src="images/vae.png" width="50%">
+ <img src="images/vae.png" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
 > Image from [this blog post](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) by Isaak Dykeman
 
@@ -64,6 +64,8 @@ Learn more about autoencoders in these corresponding notebooks:
 
 * [Autoencoders in TensorFlow](AutoencodersTF.ipynb)
 * [Autoencoders in PyTorch](AutoEncodersPyTorch.ipynb)
+
+The TensorFlow notebook's VAE section uses legacy graph-mode APIs and is not compatible with Keras 3. For a current implementation, use the [Keras VAE example](https://keras.io/examples/generative/vae/).
 
 ## Properties of Autoencoders
 

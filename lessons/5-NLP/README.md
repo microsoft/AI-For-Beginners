@@ -5,12 +5,12 @@
 In this section, we will focus on using Neural Networks to handle tasks related to **Natural Language Processing (NLP)**. There are many NLP problems that we want computers to be able to solve:
 
 * **Text classification** is a typical classification problem pertaining to text sequences. Examples include classifying e-mail messages as spam vs. no-spam, or categorizing articles as sport, business, politics, etc. Also, when developing chat bots, we often need to understand what a user wanted to say -- in this case we are dealing with **intent classification**. Often, in intent classification we need to deal with many categories.
-* **Sentiment analysis** is a typical regression problem, where we need to attribute a number (a sentiment) corresponding to how positive/negative the meaning of a sentence is. A more advanced version of sentiment analysis is **aspect-based sentiment analysis** (ABSA), where we attribute sentiment not to the whole sentence, but to different parts of it (aspects), eg. *In this restaurant, I liked the cuisine, but the atmosphere was awful*.
+* **Sentiment analysis** identifies the sentiment of a text. It can be a classification task (for example, positive or negative) or a regression task (predicting a continuous score). In **aspect-based sentiment analysis** (ABSA), we attribute sentiment to different aspects, for example: *In this restaurant, I liked the cuisine, but the atmosphere was awful*.
 * **Named Entity Recognition** (NER) refers to the problem of extracting certain entities from text. For example, we might need to understand that in the phrase *I need to fly to Paris tomorrow* the word *tomorrow* refers to DATE, and *Paris* is a LOCATION.  
 * **Keyword extraction** is similar to NER, but we need to extract words important to the meaning of the sentence automatically, without pre-training for specific entity types.
 * **Text clustering** can be useful when we want to group together similar sentences, for example, similar requests in technical support conversations.
 * **Question answering** refers to the ability of a model to answer a specific question. The model receives a text passage and a question as inputs, and it needs to provide a place in the text where the answer to the question is contained (or, sometimes, to generate the answer text).
-* **Text Generation** is the ability of a model to generate new text. It can be considered as classification task that predicts next letter/word based on some *text prompt*. Advanced text generation models, such as GPT-3, are able to solve other NLP tasks such as classification using a technique called [prompt programming](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0) or [prompt engineering](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29)
+* **Text Generation** is the ability of a model to generate new text. It can be considered as classification task that predicts next letter/word based on some *text prompt*. Advanced text generation models, known as large language models (the GPT family is one example, see [lesson 20](./20-LangModels/README.md)), are able to solve other NLP tasks such as classification using a technique called [prompt programming](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0) or [prompt engineering](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29)
 * **Text summarization** is a technique when we want a computer to "read" long text and summarize it in a few sentences.
 * **Machine translation** can be viewed as a combination of text understanding in one language, and text generation in another one.
 
@@ -24,18 +24,21 @@ We have already learned about using neural networks for dealing with tabular dat
 
 ## Install Libraries
 
-If you are using local Python installation to run this course, you may need to install all required libraries for NLP using the following commands:
+The PyTorch requirements (`requirements-pytorch.txt`) and the TensorFlow requirements (`requirements-tf.txt`) were updated for the current notebooks. In particular:
 
-**For PyTorch**
-```bash
-pip install -r requirements-pytorch.txt
-```
-**For TensorFlow**
-```bash
-pip install -r requirements-tf.txt
-```
+* The PyTorch notebooks no longer use `torchtext`, whose [development has stopped](https://docs.pytorch.org/text/stable/). They load data and build vocabularies with the small `nlpdata.py` helper in each lesson folder, and the GloVe vectors in the embeddings notebook come from `gensim.downloader`.
+* The TensorFlow notebooks use Keras 3 with the versions pinned in [requirements-tf.txt](requirements-tf.txt) (TensorFlow 2.21, Keras 3.16, Gensim 4). The file does not list Hugging Face Transformers: [Transformers v5 removes the TensorFlow backend](https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md#removal-of-tensorflow-and-jax), so the TensorFlow transformer notebook builds its own transformer block and does not fine-tune Hugging Face BERT models; use the PyTorch notebook for that.
+* `tensorflow_text` has no Windows wheels, so it is installed on Linux and macOS only. None of the TensorFlow notebooks need it.
+* `tensorflow-datasets` imports `importlib_resources` but declares it only for Python below 3.9, so `requirements-tf.txt` lists it. Without it, `tfds.load` fails on a fresh install with `No module named 'importlib_resources'`. Use this file, in its own environment, for the notebooks that call `tfds.load`: with the older TensorFlow 2.17 packages pinned in the root `requirements.txt`, `import tensorflow_datasets` fails (see [troubleshoot.md](../../troubleshoot.md)).
+* The TensorFlow named entity recognition notebook needs the `ner_dataset.csv` file from [Kaggle](https://www.kaggle.com/datasets/abhinavwalia95/entity-annotated-corpus), which you must download into the notebook folder.
+
+Use an isolated environment and check the dependencies for the notebook you choose. Each requirements file was installed into a new Python 3.13 environment. The six TensorFlow notebooks that use TensorFlow Datasets and the seven notebooks of the PyTorch track were run there through their first six code cells; the other notebooks in this lesson were not part of that check, and the TensorFlow requirements also resolve on Python 3.12. The two frameworks have separate sets of requirements. Some notebooks download datasets or pretrained models (the embeddings notebook downloads about 1.7 GB), which may require substantial disk space and network access.
 
 > You can try NLP with TensorFlow on [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste)
+
+## Notes on the PyTorch helper code
+
+The PyTorch helpers reserve index 0 for padding and index 1 for unknown words in their dataset vocabulary. When using an external vocabulary without `<unk>`, provide an `unk` index to `encode` and ensure the model has a corresponding embedding row. Reported epoch loss is the sample-weighted average of scalar batch losses; sum-reduced losses are divided by the example count.
 
 ## GPU Warning
 
@@ -64,3 +67,5 @@ In this section we will learn about:
 * [Recurrent Neural Networks](16-RNN/README.md)
 * [Generative Networks](17-GenerativeNetworks/README.md)
 * [Transformers](18-Transformers/README.md)
+* [Named Entity Recognition](19-NER/README.md)
+* [Pre-Trained Large Language Models](20-LangModels/README.md)

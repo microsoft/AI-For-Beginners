@@ -210,7 +210,7 @@ Lesson 9B Autoencoders: Pre Quiz
 - pre-trained
 + raw
 - labeled
-* Encoder Network coverts input images into latent spaces
+* Encoder Network converts input images into latent spaces
 + true
 - false
 * VAE is short for?
@@ -446,7 +446,7 @@ Lesson 17E Generative networks: Post Quiz
 - one-to-many
 
 Lesson 18B Transformers: Pre Quiz
-* Attention mechanism provides a means of _____ the impact of an inout vector on an output prediction of RNN
+* Attention mechanism provides a means of _____ the impact of an input vector on an output prediction of RNN
 + weighting
 - training
 - testing
@@ -621,10 +621,10 @@ Lesson 24B Ethical and Responsible AI: Pre Quiz
 + false
 
 Lesson 24E Ethical and Responsible AI: Post Quiz
-* Why an AI model can discriminate?
+* Which of these is a common reason an AI model can discriminate?
 - Because it may become unfriendly
-+ Because datasets were not properly balanced
-- Because developers programmed it in such a way
++ Because it learned from historical data that reflects past discrimination
+- Because the computer it runs on is too slow
 * Which of the following is not a principle of Responsible AI?
 - Transparency
 - Fairness

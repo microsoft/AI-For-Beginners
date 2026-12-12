@@ -1,0 +1,15 @@
+{
+ "format": 1,
+ "set": "scikit-image-stable",
+ "python": "3.15.3",
+ "platform": "win_amd64",
+ "pre": false,
+ "markers": {"os_name": "nt", "sys_platform": "win32", "platform_system": "Windows", "platform_machine": "AMD64", "python_version": "3.15", "python_full_version": "3.15.3", "implementation_name": "cpython", "platform_python_implementation": "CPython", "implementation_version": "3.15.3"},
+ "lines": ["scikit-image>=0.26.0"],
+ "lines_digest": "4c927b4b6b9b123a",
+ "pip_version": "26.1.2",
+ "recorded": "2026-12-11",
+ "runs": [
+  {"kind":"full","lines":["scikit-image>=0.26.0"],"pre":false,"returncode":0,"stderr":[],"report":{"pip_version":"26.1.2","install":[{"name":"scikit-image","version":"0.27.0rc1","wheel":"scikit_image-0.27.0rc1-cp315-cp315-win_amd64.whl","requested":true,"yanked":false,"requires_python":">=3.12"},{"name":"ImageIO","version":"2.38.2","wheel":"imageio-2.38.2-py3-none-any.whl","requested":false,"yanked":false,"requires_python":">=3.11"},{"name":"lazy-loader","version":"0.6","wheel":"lazy_loader-0.6-py3-none-any.whl","requested":false,"yanked":false,"requires_python":">=3.9"},{"name":"networkx","version":"3.7","wheel":"networkx-3.7-py3-none-any.whl","requested":false,"yanked":false,"requires_python":"!=3.14.1,>=3.12"},{"name":"numpy","version":"2.5.5","wheel":"numpy-2.5.5-cp315-cp315-win_amd64.whl","requested":false,"yanked":false,"requires_python":">=3.12"},{"name":"packaging","version":"26.4","wheel":"packaging-26.4-py3-none-any.whl","requested":false,"yanked":false,"requires_python":">=3.10"},{"name":"pillow","version":"13.0.0","wheel":"pillow-13.0.0-cp315-cp315-win_amd64.whl","requested":false,"yanked":false,"requires_python":">=3.11"},{"name":"scipy","version":"1.18.1","wheel":"scipy-1.18.1-cp315-cp315-win_amd64.whl","requested":false,"yanked":false,"requires_python":">=3.12"},{"name":"tifffile","version":"2026.11.26","wheel":"tifffile-2026.11.26-py3-none-any.whl","requested":false,"yanked":false,"requires_python":">=3.12"}],"environment":{"implementation_name":"cpython","implementation_version":"3.15.3","os_name":"nt","platform_machine":"AMD64","platform_system":"Windows","python_full_version":"3.15.3","platform_python_implementation":"CPython","python_version":"3.15","sys_platform":"win32"}},"error":"","seconds":36.9}
+ ]
+}

@@ -1,0 +1,3 @@
+# The checker writes its recorded fixtures with LF endings and a test checks that.
+# Keep them that way when Git converts line endings on a Windows checkout.
+fixtures/*.json text eol=lf

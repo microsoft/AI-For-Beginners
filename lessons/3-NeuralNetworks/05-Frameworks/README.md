@@ -11,17 +11,19 @@ While the `numpy` library can do the first part, we need some mechanism to compu
 
 Another important thing is to be able to perform computations on GPU, or any other specialized compute units, such as [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Deep neural network training requires *a lot* of computations, and to be able to parallelize those computations on GPUs is very important.
 
-> ✅ The term 'parallelize' means to distribute the computations over multiple devices.
+> ✅ To **parallelize** a computation is to perform independent parts at the same time, for example on many processing units within a GPU or across multiple devices.
 
-Currently, the two most popular neural frameworks are: [TensorFlow](http://TensorFlow.org) and [PyTorch](https://pytorch.org/). Both provide a low-level API to operate with tensors on both CPU and GPU. On top of the low-level API, there is also higher-level API, called [Keras](https://keras.io/) and [PyTorch Lightning](https://pytorchlightning.ai/) correspondingly.
+Two widely used neural network frameworks are [TensorFlow](https://www.tensorflow.org/) and [PyTorch](https://pytorch.org/). Both provide tensor operations and automatic differentiation. [Keras](https://keras.io/keras_3/) offers higher-level model-building and training APIs; Keras 3 can use TensorFlow, PyTorch, or JAX as its backend. [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/) provides higher-level training tools for PyTorch.
 
-Low-Level API | [TensorFlow](http://TensorFlow.org) | [PyTorch](https://pytorch.org/)
+Low-Level API | [TensorFlow](https://www.tensorflow.org/) | [PyTorch](https://pytorch.org/)
 --------------|-------------------------------------|--------------------------------
-High-level API| [Keras](https://keras.io/) | [PyTorch Lightning](https://pytorchlightning.ai/)
+High-level API| [Keras](https://keras.io/) | [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/)
+
+> Keras 3 can also run on PyTorch or JAX, so this table shows the usual pairing, not the only one.
 
 **Low-level APIs** in both frameworks allow you to build so-called **computational graphs**. This graph defines how to compute the output (usually the loss function) with given input parameters, and can be pushed for computation on GPU, if it is available. There are functions to differentiate this computational graph and compute gradients, which can then be used for optimizing model parameters.
 
-**High-level APIs** pretty much consider neural networks as a **sequence of layers**, and make constructing most of the neural networks much easier. Training the model usually requires preparing the data and then calling a `fit` function to do the job.
+**High-level APIs** make constructing and training neural networks easier. A simple model can be a sequence of layers, while more complex models can have branches or shared layers. Keras provides a `fit` method; other libraries may organize their training interfaces differently.
 
 The high-level API allows you to construct typical neural networks very quickly without worrying about lots of details. At the same time, low-level API offer much more control over the training process, and thus they are used a lot in research, when you are dealing with new neural network architectures.
 
@@ -78,7 +80,7 @@ If you can see that overfitting occurs, you can do one of the following:
 
  * Increase the amount of training data
  * Decrease the complexity of the model
- * Use some [regularization technique](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), such as [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#Dropout), which we will consider later.
+ * Use some [regularization technique](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), such as [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#dropout), which we will consider later.
 
 ## Overfitting and Bias-Variance Tradeoff
 
@@ -87,7 +89,7 @@ Overfitting is actually a case of a more generic problem in statistics called [B
 * **Bias errors** are caused by our algorithm not being able to capture the relationship between training data correctly. It can result from the fact that our model is not powerful enough (**underfitting**).
 * **Variance errors**, which are caused by the model approximating noise in the input data instead of meaningful relationship (**overfitting**).
 
-During training, bias error decreases (as our model learns to approximate the data), and variance error increases. It is important to stop training - either manually (when we detect overfitting) or automatically (by introducing regularization) - to prevent overfitting.
+In bias-variance terms, a model with high variance fits noise in the training data, so training error can keep falling while validation error starts to rise. **Early stopping** means ending training when validation error stops improving. Regularization is another way to reduce overfitting. Neither guarantees that a model will generalize well.
 
 ## Conclusion
 

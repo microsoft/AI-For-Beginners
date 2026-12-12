@@ -1,10 +1,10 @@
 # Multi-Agent Systems
 
-One of the possible ways of achieving intelligence is so-called **emergent** (or **synergetic**) approach, which is based on the fact that the combined behavior of many relatively simple agents can result in the overall more complex (or intelligent) behavior of the system as a whole. Theoretically, this is based on the principles of [Collective Intelligence](https://en.wikipedia.org/wiki/Collective_intelligence), [Emergentism](https://en.wikipedia.org/wiki/Global_brain) and [Evolutionary Cybernetics](https://en.wikipedia.org/wiki/Global_brain), which state that higher-level systems gain some sort of added value when being properly combined from lower-level systems (so-called *principle of metasystem transition*).
+One of the possible ways of achieving intelligence is so-called **emergent** (or **synergetic**) approach, which is based on the fact that the combined behavior of many relatively simple agents can result in the overall more complex (or intelligent) behavior of the system as a whole. Theoretically, this is based on the principles of [Collective Intelligence](https://en.wikipedia.org/wiki/Collective_intelligence), [Emergentism](https://en.wikipedia.org/wiki/Emergentism) and [Evolutionary Cybernetics](https://en.wikipedia.org/wiki/Global_brain), which state that higher-level systems gain some sort of added value when being properly combined from lower-level systems (so-called *principle of metasystem transition*).
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/45)
 
-The direction of **Multi-Agent Systems** has emerged in AI in 1990s as a response to growth of the Internet and distributed systems. On of the classical AI textbooks, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), focuses on the view of classical AI from the point of view of Multi-agent systems.
+The direction of **Multi-Agent Systems** has emerged in AI in 1990s as a response to growth of the Internet and distributed systems. One of the classical AI textbooks, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), focuses on the view of classical AI from the point of view of Multi-agent systems.
 
 Central to Multi-agent approach is the notion of **Agent** - an entity that lives in some **environment**, which it can perceive, and act upon. This is a very broad definition, and there could be many different types and classifications of agents:
 
@@ -32,9 +32,9 @@ We will not spend a lot of time going deep into multi-agent systems, but conside
 
 [NetLogo](https://ccl.northwestern.edu/netlogo/) is a multi-agent modeling environment based on a modified version of the [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) programming language. This language was developed for teaching programming concepts to kids, and it allows you to control an agent called **turtle**, which can move, leaving a trace behind. This allows creating complex geometric figures, which is a very visual way to understand the behavior of an agent.
 
-In NetLogo, we can create many turtles by using the `create-turtles` command. We can then command all turtles to do some actions (in the example below - more 10 point forward):
+In NetLogo, we can create many turtles by using the `create-turtles` command. We can then command all turtles to do some actions (in the example below, every turtle moves forward 10 steps):
 
-```
+```netlogo
 create-turtles 10
 ask turtles [
   forward 10
@@ -75,10 +75,10 @@ On this screen, you can see:
 
 In most cases, the interface would have a **Setup** button, which initializes the simulation state, and a **Go** button that starts the execution. Those are handled by corresponding handlers in the code that look like this:
 
-```
-to go [
+```netlogo
+to go
 ...
-]
+end
 ```
 
 NetLogo's world consists of the following objects:
@@ -87,7 +87,7 @@ NetLogo's world consists of the following objects:
 * **Patches** are square areas of the field, on which agents live. You can refer to all agents on the same patch, or you can change patch colors and some other properties. You can also `ask patches` to do something.
 * **Observer** is a unique agent that controls the world. All button handlers are executed in *observer mode*.
 
-> ✅ The beauty of a multi-agent environment is that the code that runs in turtle mode or in patch mode is executed at the same time by all agents in parallel. Thus, by writing a little code and programming the behavior of individual agent, you can create complex behavior of the simulation system as a whole.
+> **Note:** In NetLogo, `ask` gives the commands to each agent in a group (such as all turtles) one at a time, in random order, not all at once. The order can affect the results (see the [NetLogo programming guide](https://docs.netlogo.org/programming.html#ask)). Even so, writing a little code for individual agents is enough to create complex behavior in the simulation as a whole.
 
 ### Flocking
 
@@ -117,7 +117,7 @@ As you can see from these examples, multi-agent simulations can be quite a usefu
 
 The agents described above are very simple, reacting to changes in environment using some kind of algorithm. As such they are **reactive agents**. However, sometimes agents can reason and plan their action, in which case they are called **deliberative**.
 
-A typical example would be a personal agent that receives an instruction from a human to book a vacation tour. Suppose that there are many agents that live on the internet, who can help it. It should then contact other agents to see which flights are available, what are the hotel prices for different dates, and try to negotiate the best price. When the vacation plan is complete and confirmed by the owner, it can proceed with booking.
+A hypothetical example is a personal agent that is asked to plan a trip. It could contact other agents that it is allowed to use, such as airline and hotel agents, to find available flights and hotel prices, and try to negotiate a good price. Before it books or pays for anything, it should show the plan to its owner and wait for explicit approval. Its access and actions should be limited to what the task needs.
 
 In order to do that, agents need to **communicate**. For successful communication they need:
 
@@ -126,13 +126,13 @@ In order to do that, agents need to **communicate**. For successful communicatio
 * A **common ontology** to use, so that they refer to the same concepts knowing their semantics
 * A way to **discover** what different agents can do, also based on some sort of ontology
 
-Deliberative agents are much more complex than reactive, because they do not only react to changes in environment, they should also be able to *intiate* actions. One of the proposed architectures for deliberative agents is the so-called Belief-Desire-Intention (BDI) agent:
+Deliberative agents are much more complex than reactive, because they do not only react to changes in environment, they should also be able to *initiate* actions. One of the proposed architectures for deliberative agents is the so-called Belief-Desire-Intention (BDI) agent:
 
 * **Beliefs** form a set of knowledge about an agent's environment. It can be structured as a knowledge base or set of rules that an agent can apply to a specific situation in the environment.
-* **Desires** define what an agent wants to do, i.e. its goals. For example, the goal of the personal assistant agent above is to book a tour, and the goal of a hotel agent is to maximize profit.
+* **Desires** define what an agent wants to do, i.e. its goals. For example, the goal of the personal assistant agent above is to plan a trip that its owner approves, and the goal of a hotel agent is to maximize profit.
 * **Intentions** are specific actions that an agent plans to achieve its goals. Actions typically change the environment and cause communication with other agents.
 
-There are some platforms available for building multi-agent systems, such as [JADE](https://jade.tilab.com/). [This paper](https://arxiv.org/ftp/arxiv/papers/2007/2007.08961.pdf) contains a review of multi-agent platforms, together with a brief history of multi-agent systems and their different usage scenarios.
+There are some platforms available for building multi-agent systems, such as [JADE](https://jade.tilab.com/). [This paper](https://arxiv.org/pdf/2007.08961) contains a review of multi-agent platforms, together with a brief history of multi-agent systems and their different usage scenarios.
 
 ## Conclusion
 

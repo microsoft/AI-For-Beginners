@@ -1,5 +1,5 @@
 {
-  "name": "Miniconda (Python 3)",
+  "name": "AI for Beginners (conda, Python 3.12)",
   "image": "mcr.microsoft.com/devcontainers/miniconda",
   "hostRequirements": { 
     "cpus": 2
@@ -7,7 +7,7 @@
   "customizations": {
     "vscode": {
       "settings": { 
-        "python.defaultInterpreterPath": "/opt/conda/bin/python",
+        "python.defaultInterpreterPath": "/opt/conda/envs/ai4beg/bin/python",
         "python.linting.enabled": true,
         "python.linting.pylintEnabled": true,
         "python.formatting.autopep8Path": "/usr/local/py-utils/bin/autopep8",

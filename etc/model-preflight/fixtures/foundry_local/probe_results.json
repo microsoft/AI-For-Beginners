@@ -1,0 +1,67 @@
+{
+  "description": "Probe results in the shape the preflight's probe returns, used as test doubles. tool_round_trip_refusal and tool_markers_missing are RECORDED from SDK 2.5.0 on Python 3.13 with qwen2.5-0.5b-instruct-generic-cpu:4 and qwen3.5-0.8b-generic-cpu:3. The pinned SDK 2.4.1 is not claimed to behave this way: they only show the shape of a failure that a tool flag of true did not predict. tool_round_trip_passed, chat_passed (the numbers are from a recorded 2.5.0 chat run) and variant_not_cached show the shapes of the other outcomes. No probe was run against Foundry Local to produce this file's pass shapes.",
+  "probes": {
+    "tool_round_trip_passed": {
+      "kind": "tool_round_trip",
+      "variant": "qwen2.5-0.5b-instruct-generic-cpu:4",
+      "status": "passed",
+      "tool_call": {
+        "name": "lookup_course_topic",
+        "arguments": "{\"topic\":\"perceptron\"}"
+      },
+      "final_answer": "The perceptron is covered in lessons/3-NeuralNetworks/03-Perceptron.",
+      "checks": {
+        "tool_called": true,
+        "tool_name_ok": true,
+        "arguments_valid": true,
+        "lookup_found": true,
+        "answer_uses_result": true
+      }
+    },
+    "tool_round_trip_refusal": {
+      "kind": "tool_round_trip",
+      "variant": "qwen2.5-0.5b-instruct-generic-cpu:4",
+      "status": "failed",
+      "tool_call": {
+        "name": "lookup_course_topic",
+        "arguments": "{\"topic\":\"perceptron\"}"
+      },
+      "final_answer": "I'm sorry, but I can't assist with that request.",
+      "checks": {
+        "tool_called": true,
+        "tool_name_ok": true,
+        "arguments_valid": true,
+        "lookup_found": true,
+        "answer_uses_result": false
+      }
+    },
+    "tool_markers_missing": {
+      "kind": "tool_round_trip",
+      "variant": "qwen3.5-0.8b-generic-cpu:3",
+      "status": "failed",
+      "error": "FoundryLocalException: chat_session.cc:1490 fl::`anonymous-namespace'::BuildToolCallContextForRequest structured tool calling requires model-published opening and closing tool markers"
+    },
+    "chat_passed": {
+      "kind": "chat",
+      "variant": "qwen2.5-0.5b-instruct-generic-cpu:4",
+      "status": "passed",
+      "response": "Neural networks process data through layers of interconnected nodes to learn patterns and make predictions.",
+      "word_count": 15,
+      "prompt_tokens": 38,
+      "completion_tokens": 17
+    },
+    "chat_empty_response": {
+      "kind": "chat",
+      "variant": "qwen2.5-0.5b-instruct-generic-cpu:4",
+      "status": "failed",
+      "response": "",
+      "word_count": 0
+    },
+    "variant_not_cached": {
+      "kind": "tool_round_trip",
+      "variant": "qwen3-0.6b-generic-cpu:4",
+      "status": "skipped",
+      "reason": "variant is not cached; this preflight never downloads"
+    }
+  }
+}

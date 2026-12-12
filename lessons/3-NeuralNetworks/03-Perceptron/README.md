@@ -74,7 +74,7 @@ In this lesson, you learned about a perceptron, which is a binary classification
 
 ## 🚀 Challenge
 
-If you'd like to try to build your own perceptron, try [this lab on Microsoft Learn](https://docs.microsoft.com/en-us/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) which uses the [Azure ML designer](https://docs.microsoft.com/en-us/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
+If you'd like to try to build your own perceptron, try the [Two-Class Averaged Perceptron component reference](https://learn.microsoft.com/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) in the [Azure ML designer](https://learn.microsoft.com/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/6)
 

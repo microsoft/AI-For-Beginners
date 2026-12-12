@@ -1,0 +1,10 @@
+[
+  {"id": "p01", "kind": "same_meaning", "a": "How do I install the course software?", "b": "What steps set up everything I need for these lessons?"},
+  {"id": "p02", "kind": "same_meaning", "a": "My model memorises the training data and fails on new data.", "b": "The network does great on examples it has seen but badly on fresh ones."},
+  {"id": "p03", "kind": "same_meaning", "a": "Can I run the notebooks without a graphics card?", "b": "Is a GPU optional for these exercises?"},
+  {"id": "p04", "kind": "same_meaning", "a": "Who is accountable if an algorithm treats people unfairly?", "b": "Which person answers for a biased automated system?"},
+  {"id": "p05", "kind": "shared_words", "a": "The bank approved the loan for the new shop.", "b": "We sat on the bank of the river and watched the boats."},
+  {"id": "p06", "kind": "shared_words", "a": "The model predicts the price of a house.", "b": "The model walked down the runway in a red coat."},
+  {"id": "p07", "kind": "shared_words", "a": "Please do not start the training before you save the notebook.", "b": "Please start the training before you save the notebook."},
+  {"id": "p08", "kind": "shared_words", "a": "The kernel stopped because the cell used too much memory.", "b": "The kernel of the seed is soft and sweet."}
+]

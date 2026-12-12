@@ -1,3 +1,7 @@
+# Python is pinned to 3.12. For Python 3.13 or newer, pip finds no wheels for tensorflow==2.17.0,
+# gensim==4.3.3 and pandas==2.2.2 (requirements.txt), or for the numpy=1.26 and scipy=1.13
+# pins below. Checked in December 2026 with pip's resolver (see etc/compat-check/README.md);
+# no conda solve was run.
 name: ai4beg
 channels:
   - defaults
@@ -10,7 +14,7 @@ dependencies:
   - matplotlib=3.9
   - numpy=1.26
   - pyarrow<26
-  - python
+  - python=3.12
   - requests=2.32
   - scikit-learn
   - scipy=1.13
@@ -18,8 +22,6 @@ dependencies:
   - conda-forge::opencv
   - setuptools
   - pytorch::pytorch
-  - pytorch::torchtext
   - pytorch::torchvision
-  - pytorch::torchdata
   - pip:
     - -r requirements.txt

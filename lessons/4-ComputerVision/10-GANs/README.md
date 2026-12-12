@@ -8,7 +8,7 @@ However, if we try to generate something really meaningful, like a painting at r
 
 The main idea of a GAN is to have two neural networks that will be trained against each other:
 
-<img src="images/gan_architecture.png" width="70%"/>
+<img src="images/gan_architecture.png" width="70%" alt="GAN architecture: a generator turns a noise vector into a fake painting; the discriminator must tell fake paintings from real ones."/>
 
 > Image by [Dmitry Soshnikov](http://soshnikov.com)
 
@@ -32,7 +32,7 @@ A Generator is slightly more tricky. You can consider it to be a reversed discri
 
 > ✅ Because the convolution layer is implemented as a linear filter traversing the image, deconvolution is essentially similar to convolution, and can be implemented using the same layer logic.
 
-<img src="images/gan_arch_detail.png" width="70%"/>
+<img src="images/gan_arch_detail.png" width="70%" alt="DCGAN in detail: the generator reshapes 100 random numbers and applies two deconvolution layers to make a flower painting; the discriminator passes an image through convolution layers to a feature vector and a classifier."/>
 
 > Image by [Dmitry Soshnikov](http://soshnikov.com)
 
@@ -56,7 +56,7 @@ During this process, both the generator and the discriminator losses are not goi
 
 GANs are known to be especially difficult to train. Here are a few problems:
 
-* **Mode Collapse**. By this term we mean that the generator learns to produce one successful image that tricks the generator, and not a variety of different images.
+* **Mode Collapse**. The generator produces a narrow variety of images that can fool the discriminator, rather than capturing the diversity of the training data.
 * **Sensitivity to hyperparameters**. Often you can see that a GAN does not converge at all, and then suddenly decreases in the learning rate leading to convergence.
 * Keeping a **balance** between the generator and the discriminator. In many cases discriminator loss can drop to zero relatively quickly, which results in the generator being unable to train further. To overcome this, we can try setting different learning rates for the generator and discriminator, or skip discriminator training if the loss is already too low.
 * Training for **high resolution**. Reflecting the same problem as with autoencoders, this problem is triggered because reconstructing too many layers of convolutional network leads to artifacts. This problem is typically solved with so-called **progressive growing**, when first a few layers are trained on low-res images, and then layers are "unblocked" or added. Another solution would be adding extra connections between layers and training several resolutions at once - see this [Multi-Scale Gradient GANs paper](https://arxiv.org/abs/1903.06048) for details.
@@ -74,6 +74,10 @@ The way it works is the following:
 * The main optimization loop adjusts current image using gradient descent (or some other optimization algorithm) to minimize the total loss, which is a weighted sum of all three losses. 
 
 ## ✍️ Example: [Style Transfer](StyleTransfer.ipynb)
+
+## A modern route: hosted image models
+
+Today, many image generators and editors are built on diffusion models instead of GANs. A diffusion model starts from random noise and removes it step by step, guided by a text prompt. If you want to try a hosted model of this kind, the optional [MAI image models lab](../X1-MAIVision/README.md) shows how to generate and edit images. It needs an Azure account, costs money per image, and was tested live on one model on 2026-12-11. It does not replace this lesson: here you learn how a generator and a discriminator train against each other.
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/20)
 

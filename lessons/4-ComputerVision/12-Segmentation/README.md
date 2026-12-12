@@ -11,7 +11,7 @@ Segmentation can be viewed as **pixel classification**, whereas for **each** pix
 
 For instance segmentation, these sheep are different objects, but for semantic segmentation all sheep are represented by one class.
 
-<img src="images/instance_vs_semantic.jpeg" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="images/instance_vs_semantic.jpeg" width="50%">
 
 > Image from [this blog post](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
@@ -20,7 +20,7 @@ There are different neural architectures for segmentation, but they all have the
 * **Encoder** extracts features from input image
 * **Decoder** transforms those features into the **mask image**, with the same size and number of channels corresponding to the number of classes.
 
-<img src="images/segm.png" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="images/segm.png" width="80%">
 
 > Image from [this publication](https://arxiv.org/pdf/2001.05566.pdf)
 
@@ -30,7 +30,7 @@ We should especially mention the loss function that is used for segmentation. Wh
 
 ## Segmentation for Medical Imaging
 
-In this lesson, we will see the segmentation in action by training the network to recognize human nevi (also known as moles) on medical images. We will be using <a href="https://www.fc.up.pt/addi/ph2%20database.html">PH<sup>2</sup> Database</a> of dermoscopy images as the image source. This dataset contains 200 images of three classes: typical nevus, atypical nevus, and melanoma. All images also contain a corresponding **mask** that outlines the nevus.
+In this lesson, we will see the segmentation in action by training the network to recognize human nevi (also known as moles) on medical images. The image source is the PH² dermoscopic image database, described in [Mendonça and colleagues' 2013 paper](https://doi.org/10.1109/EMBC.2013.6610779). The previous archive link is unavailable, and a current authorized download and its terms have not been verified. See the dataset setup note in either notebook before proceeding. This dataset contains 200 images of three classes: typical nevus, atypical nevus, and melanoma. All images also contain a corresponding **mask** that outlines the nevus.
 
 > ✅ This technique is particularly appropriate for this type of medical imaging, but what other real-world applications could you envision?
 

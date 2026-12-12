@@ -17,7 +17,7 @@ We will also develop our own modular framework in Python that will allow us to c
 Let's start with formalizing the Machine Learning problem. Suppose we have a training dataset **X** with labels **Y**, and we need to build a model *f* that will make most accurate predictions. The quality of predictions is measured by **Loss function** &lagran;. The following loss functions are often used:
 
 * For regression problem, when we need to predict a number, we can use **absolute error** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, or **squared error** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* For classification, we use **0-1 loss** (which is essentially the same as **accuracy** of the model), or **logistic loss**.
+* For classification, we can measure **0-1 loss**, the fraction of predictions that are incorrect. For ordinary single-label classification, it equals 1 minus accuracy. To train with gradient descent, a differentiable loss such as **logistic loss** is commonly used instead.
 
 For one-level perceptron, function *f* was defined as a linear function *f(x)=wx+b* (here *w* is the weight matrix, *x* is the vector of input features, and *b* is bias vector). For different neural network architectures, this function can take more complex form.
 
@@ -54,7 +54,7 @@ The gradient descent algorithm would remain the same, but it would be more diffi
 
 > ✅ The chain differentiation rule is used to calculate derivatives of the loss function with respect to parameters.
 
-Note that the left-most part of all those expressions is the same, and thus we can effectively calculate derivatives starting from the loss function and going "backwards" through the computational graph. Thus the method of training a multi-layered perceptron is called **backpropagation**, or 'backprop'.
+Note that the left-most part of all those expressions is the same, and thus we can effectively calculate derivatives starting from the loss function and going "backwards" through the computational graph. This gradient computation is called **backpropagation**, or 'backprop'; an optimizer such as gradient descent then uses the gradients to update the parameters.
 
 <img alt="compute graph" src="images/ComputeGraphGrad.png"/>
 

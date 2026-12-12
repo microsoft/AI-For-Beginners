@@ -26,7 +26,7 @@ Most often, we do not strictly define knowledge, but we align it with other rela
 * **Knowledge** is information being integrated into our world model. For example, once we learn what a computer is, we start having some ideas about how it works, how much it costs, and what it can be used for. This network of interrelated concepts forms our knowledge.
 * **Wisdom** is yet one more level of our understanding of the world, and it represents *meta-knowledge*, eg. some notion on how and when the knowledge should be used.
 
-<img src="images/DIKW_Pyramid.png" width="30%"/>
+<img src="images/DIKW_Pyramid.png" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
 *Image [from Wikipedia](https://commons.wikimedia.org/w/index.php?curid=37705247), By Longlivetheux - Own work, CC BY-SA 4.0*
 
@@ -51,10 +51,10 @@ We can classify different computer knowledge representation methods in the follo
 
 Object | Attribute | Value
 -------|-----------|------
-Python | is | Untyped-Language
+Python | is | Dynamically-Typed-Language
 Python | invented-by | Guido van Rossum
 Python | block-syntax | indentation
-Untyped-Language | doesn't have | type definitions
+Dynamically-Typed-Language | associates | types with values at runtime
 
 > ✅ Think how triplets can be used to represent other types of knowledge.
 
@@ -68,18 +68,18 @@ Untyped-Language | doesn't have | type definitions
 Slot | Value | Default value | Interval |
 -----|-------|---------------|----------|
 Name | Python | | |
-Is-A | Untyped-Language | | |
+Is-A | Dynamically-Typed-Language | | |
 Variable Case | | CamelCase | |
 Program Length | | | 5-5000 lines |
 Block Syntax | Indent | | |
 
 3. **Procedural representations** are based on representing knowledge by a list of actions that can be executed when a certain condition occurs.
-   - Production rules are if-then statements that allow us to draw conclusions. For example, a doctor can have a rule saying that **IF** a patient has high fever **OR** high level of C-reactive protein in blood test **THEN** he has an inflammation. Once we encounter one of the conditions, we can make a conclusion about inflammation, and then use it in further reasoning.
+   - Production rules are if-then statements that allow us to draw conclusions. For example, a toy rule might say **IF** an animal has feathers **THEN** classify it as a bird. Real-world rules usually have exceptions, so experts need to review them before a system relies on them.
    - Algorithms can be considered another form of procedural representation, although they are almost never used directly in knowledge-based systems.
 
 4. **Logic** was originally proposed by Aristotle as a way to represent universal human knowledge.
    - Predicate Logic as a mathematical theory is too rich to be computable, therefore some subset of it is normally used, such as Horn clauses used in Prolog.
-   - Descriptive Logic is a family of logical systems used to represent and reason about hierarchies of objects distributed knowledge representations such as *semantic web*.
+   - Description Logic is a family of logical systems used to represent and reason about hierarchies of objects and distributed knowledge representations such as the *semantic web*.
 
 ## Expert Systems
 
@@ -159,25 +159,27 @@ See [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/less
 At the end of 20th century there was an initiative to use knowledge representation to annotate Internet resources, so that it would be possible to find resources that correspond to very specific queries. This motion was called **Semantic Web**, and it relied on several concepts:
 
 - A special knowledge representation based on **[description logics](https://en.wikipedia.org/wiki/Description_logic)** (DL). It is similar to frame knowledge representation, because it builds a hierarchy of objects with properties, but it has formal logical semantics and inference. There is a whole family of DLs which balance between expressiveness and algorithmic complexity of inference.
-- Distributed knowledge representation, where all concepts are represented by a global URI identifier, making it possible to create knowledge hierarchies that span the internet.
-- A family of XML-based languages for knowledge description: RDF (Resource Description Framework), RDFS (RDF Schema), OWL (Ontology Web Language).
+- Distributed knowledge representation, where all concepts are represented by a global identifier called an IRI, making it possible to create knowledge hierarchies that span the internet.
+- A family of standards for knowledge description: RDF (Resource Description Framework), RDFS (RDF Schema), and OWL (Web Ontology Language). RDF can be written in several text formats, such as Turtle and RDF/XML, so it is not limited to XML.
 
 A core concept in the Semantic Web is a concept of **Ontology**. It refers to a explicit specification of a problem domain using some formal knowledge representation. The simplest ontology can be just a hierarchy of objects in a problem domain, but more complex ontologies will include rules that can be used for inference.
 
-In the semantic web, all representations are based on triplets. Each object and each relation are uniquely identified by the URI. For example, if we want to state the fact that this AI Curriculum has been developed by Dmitry Soshnikov on Jan 1st, 2022 - here are the triplets we can use:
+RDF stores each fact as a **triple**: subject, predicate, object. Subjects and predicates are usually identified by IRIs, which look like web addresses. The object can be an IRI or a plain value, such as a date. For example, these illustrative triples give a creation date and a creator:
 
-<img src="images/triplet.png" width="30%"/>
+<img src="images/triplet.png" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Here `http://www.example.com/terms/creation-date` and `http://purl.org/dc/elements/1.1/creator` are some well-known and universally accepted URIs to express the concepts of *creator* and *creation date*.
+> ✅ The `example.com` creation-date identifier is illustrative, not a standardized term. The creator identifier is a term from the Dublin Core vocabulary.
+
+RDF triples resemble the object-attribute-value triplets earlier in this lesson, with different names. The RDF subject plays the role of the earlier object, the predicate plays the attribute, and the RDF object plays the value.
 
 In a more complex case, if we want to define a list of creators, we can use some data structures defined in RDF.
 
-<img src="images/triplet-complex.png" width="40%"/>
+<img src="images/triplet-complex.png" width="40%" alt="RDF graph illustrating a list of creators"/>
 
 > Diagrams above by [Dmitry Soshnikov](http://soshnikov.com)
 
@@ -201,28 +203,28 @@ GROUP BY ?eyeColorLabel
 
 > ✅ If you want to experiment with building your own ontologies, or opening existing ones, there is a great visual ontology editor called [Protégé](https://protege.stanford.edu/). Download it, or use it online.
 
-<img src="images/protege.png" width="70%"/>
+<img src="images/protege.png" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
 *Web Protégé editor open with the Romanov Family ontology. Screenshot by Dmitry Soshnikov*
 
 ## ✍️ Exercise: A Family Ontology
 
 
-See [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) for an example of using Semantic Web techniques to reason about family relationships. We will take a family tree represented in common GEDCOM format and an ontology of family relationships and build a graph of all family relationships for given set of individuals.
+See the [family ontology notebook](FamilyOntology.ipynb) for an example of using Semantic Web techniques to reason about family relationships. We will take a family tree represented in common GEDCOM format and an ontology of family relationships and build a graph of all family relationships for given set of individuals.
 
 ## Microsoft Concept Graph
 
 In most of the cases, ontologies are carefully created by hand. However, it is also possible to **mine** ontologies from unstructured data, for example, from natural language texts.
 
-One such attempt was done by Microsoft Research, and resulted in [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+One such attempt was done by Microsoft Research, and resulted in [Microsoft Concept Graph](https://www.microsoft.com/en-us/research/project/probase/) (the Probase research project).
 
 It is a large collection of entities grouped together using `is-a` inheritance relationship. It allows answering questions like "What is Microsoft?" - the answer being something like "a company with probability 0.87, and a brand with probability 0.75".
 
-The Graph is available either as REST API, or as a large downloadable text file that lists all entity pairs.
+The original project also published a downloadable text file of entity pairs. The exercise below uses ConceptNet rather than the original Microsoft Concept Graph API.
 
 ## ✍️ Exercise: A Concept Graph
 
-Try the [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) notebook to see how we can use Microsoft Concept Graph to group news articles into several categories.
+Try the [Concept Graph notebook](MSConceptGraph.ipynb) to explore how ConceptNet relations can help group news articles into several categories.
 
 ## Conclusion
 

@@ -1,0 +1,4 @@
+nbclient>=0.10.2,<0.11
+nbformat>=5.10.4,<6
+ipykernel>=6.29,<8
+jupyter-client>=8.6,<9

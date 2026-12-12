@@ -14,8 +14,8 @@ The convolutional networks that we have talked about in the previous section con
 
 Both Keras and PyTorch contain functions to easily load pre-trained neural network weights for some common architectures, most of which were trained on ImageNet images. The most often used ones are described on the [CNN Architectures](../07-ConvNets/CNN_Architectures.md) page from the prior lesson. In particular, you may want to consider using one of the following:
 
-* **VGG-16/VGG-19** which are relatively simple models that still give good accuracy. Often using VGG as a first attempt is a good choice to see how transfer learning is working.
-* **ResNet** is a family of models proposed by Microsoft Research in 2015. They have more layers, and thus take more resources.
+* **VGG-16/VGG-19** are relatively simple models that still give good accuracy, so they are a good first attempt to see how transfer learning works. They are large, though (the VGG-16 weights are about 500 MB), so for real projects you will often get better accuracy for the size from newer models such as ResNet.
+* **ResNet** is a family of models proposed by Microsoft Research in 2015. They have more layers than VGG, but they are usually more accurate and need fewer parameters.
 * **MobileNet** is a family of models with reduced size, suitable for mobile devices. Use them if you are short in resources and can sacrifice a little bit of accuracy.
 
 Here are sample features extracted from a picture of a cat by VGG-16 network:
@@ -74,4 +74,4 @@ Read through [TrainingTricks.md](TrainingTricks.md) to deepen your knowledge of 
 
 ## [Assignment](lab/README.md)
 
-In this lab, we will use real-life [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset with 35 breeds of cats and dogs, and we will build a transfer learning classifier.
+In this lab, we will use real-life [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset with 37 breeds of cats and dogs, and we will build a transfer learning classifier.

@@ -16,11 +16,11 @@ As you can see, VGG follows a traditional pyramid architecture, which is a seque
 
 ResNet is a family of models proposed by Microsoft Research in 2015. The main idea of ResNet is to use **residual blocks**:
 
-<img src="images/resnet-block.png" width="300"/>
+<img src="images/resnet-block.png" width="300" alt="Residual block: the input x goes through two weight layers with a ReLU between them to give F(x), while an identity shortcut carries x around them; the two are added to give F(x) + x, followed by a ReLU."/>
 
 > Image from [this paper](https://arxiv.org/pdf/1512.03385.pdf)
 
-The reason for using identity pass-through is to have our layer predict **the difference** between the result of a previous layer and the output of the residual block - hence the name *residual*. Those blocks are much easier to train, and one can construct networks with several hundreds of those blocks (most common variants are ResNet-52, ResNet-101 and ResNet-152).
+The reason for using identity pass-through is to have our layer predict **the difference** between the result of a previous layer and the output of the residual block - hence the name *residual*. Those blocks are much easier to train, and one can construct very deep networks by stacking many of those blocks (the most common variants are ResNet-50, ResNet-101 and ResNet-152, where the number is the count of layers).
 
 You can also think of this network as being able to adjust its complexity to the dataset. Initially, when you are starting to train the network, the weights values are small, and most of the signal goes through passthrough identity layers. As training progresses and weights become larger, the significance of network parameters grow, and the networks adjusts to accommodate required expressive power to correctly classify training images.
 
@@ -28,7 +28,7 @@ You can also think of this network as being able to adjust its complexity to the
 
 Google Inception architecture takes this idea one step further, and builds each network layer as a combination of several different paths:
 
-<img src="images/inception.png" width="400"/>
+<img src="images/inception.png" width="400" alt="Inception module: the previous layer feeds four parallel paths (a 1x1 convolution; a 1x1 then a 3x3 convolution; a 1x1 then a 5x5 convolution; 3x3 max pooling then a 1x1 convolution) whose outputs are joined by filter concatenation."/>
 
 > Image from [Researchgate](https://www.researchgate.net/figure/Inception-module-with-dimension-reductions-left-and-schema-for-Inception-ResNet-v1_fig2_355547454)
 
