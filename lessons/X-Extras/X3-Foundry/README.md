@@ -14,6 +14,7 @@ None of the other lessons depends on this one, so you can skip it now and come b
 | 2 | [`02_model_connections.md`](02_model_connections.md) | Learn the two ways a model reaches a project, and list what your project has (read-only) |
 | 3 | [`03_prompt_agent.py`](03_prompt_agent.py) | Create a versioned prompt agent with a disposable name, call it, and delete it |
 | 4 | [`04_agent_framework.py`](04_agent_framework.py) | Run the same questions and the same rubric through two Agent Framework routes, and compare them |
+| 5 (optional) | [`05_agent_skill.py`](05_agent_skill.py) | Run the same questions with and without a small text-only **agent skill**, and see when the model loads it |
 
 ## What You Will Learn
 
@@ -24,6 +25,7 @@ None of the other lessons depends on this one, so you can skip it now and come b
 * How to create, call and delete a versioned prompt agent
 * How an application-owned agent differs from a service-managed one, using the same task and the same rubric
 * How to score answers with a fixed rubric, report the denominator, and review one error by hand
+* What an agent skill is, how it reaches a model step by step, and how to review a skill before you trust it (optional part 5)
 * What a first request, an agent run and a full lesson can cost, before you run them
 
 ## What Is Microsoft Foundry?
@@ -137,13 +139,15 @@ Read more in Microsoft's pages on [quotas](https://learn.microsoft.com/azure/fou
 | `03_prompt_agent.py` | 6 | 3 |
 | `04_agent_framework.py --limit 5` | 18 | 14 |
 | `04_agent_framework.py` (all 20 questions) | 48 | 44 |
+| `05_agent_skill.py --limit 5` | 11 | 10 |
+| `05_agent_skill.py` (all 20 questions) | 41 | 40 |
 
-*Requests* include the read-only lookups and the create and delete calls for an agent. *Model calls* are the Responses requests that use tokens. The counts are **minimums**: they assume that the model calls the tool once, for the tool question, and never on a labelling question. If it calls the tool more often, the script sends more requests, up to a fixed limit. In our live run the full script 04 sent 49 requests, 45 of them model calls, because in Route 2 the model called the tool on one labelling question.
+*Requests* include the read-only lookups and the create and delete calls for an agent. *Model calls* are the Responses requests that use tokens. The counts are **minimums**: they assume that the model calls the tool once, for the tool question, and never on a labelling question. If it calls the tool more often, the script sends more requests, up to a fixed limit. In our live run the full script 04 sent 49 requests, 45 of them model calls, because in Route 2 the model called the tool on one labelling question. For script 05 the minimum is one deployment lookup plus one model call per question in each of the two runs. Every time the model loads the skill or reads one of its files, run B sends one more model call (up to 3 more per question), and each of those calls repeats the skill's text, so the input tokens grow. In our one live run, `--limit 5` made 13 model calls (5 in run A and 8 in run B), and run B read 6,706 input tokens against 624 in run A.
 
 A full run of script 04 uses roughly 10,000 to 15,000 tokens. That is a rough estimate from the size of the prompts. Our one live run measured about 12,400 tokens, both routes together. Script 04 prints the real totals when it finishes.
 
 * Cost data can take 8 to 24 hours to show up in Azure. A budget in Azure Cost Management sends alerts, but it does not stop spending. See [Manage costs](https://learn.microsoft.com/azure/foundry/concepts/manage-costs).
-* Delete what you no longer need (see [Step 8](#step-8-clean-up)).
+* Delete what you no longer need (see [Step 9](#step-9-clean-up)).
 
 ## Steps
 
@@ -250,16 +254,47 @@ python 04_agent_framework.py
 
 The script also checks the tool path. The tool, `lookup_lesson`, accepts only a string of 1 to 60 characters, and arguments that do not fit are never passed to the function.
 
-### Step 8: Clean up
+### Step 8: Run the same questions with and without an agent skill (optional)
 
-* Scripts 03 and 04 delete the agent that they create. Open your project's agent list in the Foundry portal anyway, look for names that start with `ai4beg-disposable-`, and delete any that are left. If you cannot find the list, ask your instructor.
+```text
+python 05_agent_skill.py --limit 5
+```
+
+An **agent skill** is a folder with a file named `SKILL.md`: a short description at the top, and instructions below it. The format is an open specification (the Agent Skills specification, linked from the Agent Framework page in [References](#references)), and Microsoft Agent Framework reads such folders from your own disk. The skill in this folder is [`skills/support-triage/`](skills/support-triage/SKILL.md): plain text with tie-breaker advice for the five labels. The script prints each step:
+
+1. **Discover.** Your code reads the folder. The model is told only the skill's name and description.
+2. **Load.** When a question fits, the model asks for the skill by name (the `load_skill` tool). Your code returns the text of `SKILL.md`. Your code runs the tool, never the service.
+3. **Read more.** The model may ask for one extra file of the folder (the `read_skill_resource` tool).
+
+Run A uses the course rubric alone. Run B uses the same rubric, the same questions and the same scorer, plus the skill. The script prints both scores with their denominators, how many questions made the model load the skill, and the extra requests and tokens that the skill cost. A model may never load the skill, and the script says so when that happens. **One run of 5 or 20 questions cannot show that a skill helps**, and a skill adds tokens and requests.
+
+**Nothing is stored in your project.** Route 1 is application-owned, so the skill lives in your Python process and the script creates no agent, no skill and no other object in the project. There is nothing to delete. This extra does not use Foundry's service-side skills feature, which Microsoft Learn describes as a preview; the skills support used here is in the stable `agent-framework-core` package that you already installed, so `requirements.txt` did not change.
+
+The script runs the offline review below on the folder before it sends any request, and stops if the skill fails it.
+
+#### Review a Skill Before You Use It
+
+A skill is text that a model will follow, so treat it like code that you downloaded. Only use skills from sources you trust, and read every file. The Agent Framework documentation gives the same advice. The checklist that `skill_review.py` applies automatically:
+
+* The folder name equals the `name` in `SKILL.md` (lowercase letters, digits and single hyphens, up to 64 characters), and the `description` is present and up to 1024 characters.
+* Only the fields of the Agent Skills specification appear. `allowed-tools`, which pre-approves tools, is refused.
+* Only `.md` and `.txt` files, at most 10 files, 8,000 bytes each and 20,000 bytes in all. No scripts, hidden files, links or odd bytes.
+* No web addresses and no code blocks. A text-only skill has neither.
+* No wording that tries to take over from the application, such as "ignore the previous instructions" or "reveal your instructions".
+* Every file that `SKILL.md` names exists.
+
+Then **you** read the text: does it only say what its description says? Does it ask the model to do, hide or send anything? A script cannot judge that. The script turns off the confirmation prompts for the two read-only skill tools, which is acceptable only for a folder that has passed this review. A skill with scripts would need the prompts on, and this extra ships none.
+
+### Step 9: Clean up
+
+* Scripts 03 and 04 delete the agent that they create. Script 05 creates nothing in your project. Open your project's agent list in the Foundry portal anyway, look for names that start with `ai4beg-disposable-`, and delete any that are left. If you cannot find the list, ask your instructor.
 * Microsoft Learn says that response data is kept for 30 days by default, and the scripts do not delete it. You can [delete a stored response by its ID](https://learn.microsoft.com/azure/foundry/openai/how-to/responses#retrieve-a-response).
 * If you created a resource group only for this lesson, ask its owner to delete it, which removes everything inside it. Do this only when nothing else lives there, because deleting a resource group also deletes the deployments in it.
 * Close the terminal window to remove the environment variables from it.
 
 ## How to Read the Output
 
-Scripts 01, 03 and 04 each print a **Live-validated** line first (it says what was and was not run live). After that:
+Scripts 01, 03, 04 and 05 each print a **Live-validated** line first (it says what was and was not run live). After that:
 
 * **The deployment report** (script 01, and the start of script 04) shows the publisher, the model, the version, the deployment type and the capabilities. If it says **UNVERIFIED**, the model identity is not confirmed: check the deployment in the portal and write down what you find.
 * **`Score: N of M correct; ...`** always shows its denominator. A **confusion table** follows. Each row is the label we expected, and each column is what the model said, so a number off the diagonal is a mistake.
@@ -268,6 +303,7 @@ Scripts 01, 03 and 04 each print a **Live-validated** line first (it says what w
 * **`Tool check`** shows the arguments that the model sent, the result, and a last line that says `The answer contains the lesson path the tool returned: yes` or `no`. A `no` can mean that the model never called the tool, or that it ignored the result.
 * **`Side by side`** (script 04) puts the two routes next to each other: the score, the answers that were not a label, the mean latency, the tokens and the tool line.
 * In Route 2, Agent Framework logs one notice that tool declarations are not sent with an agent request. That is expected: the stored version already declares the tool, and your code only runs the call.
+* **Script 05** prints, for each run, the score with its denominator, the usage and `Model calls counted from the responses`, which is read from the responses, not estimated. Run B adds `The model loaded the skill for N of M questions` and the skill tool calls, such as `load_skill(support-triage)`. If it says `The model never called a skill tool`, the skill had no effect on that run. The side-by-side table shows what the skill cost in model calls and tokens.
 
 ## Evaluation exercise
 
@@ -295,6 +331,7 @@ Optional exercises:
 * **Your text leaves your computer.** A prompt goes to a cloud service. Send only made-up or consented text, and never secrets or personal data. The 20 questions here are made up.
 * **A score on 20 questions is not a benchmark.** Report it with its denominator, the model version, the deployment type, the date and any change you made to the instructions.
 * **Check the model's text, even after a tool call.** The tool returns a lesson path from a fixed table, but the sentence around it is still the model's.
+* **A skill is text that a model follows.** Use only skills you trust, read every file before you use it, and keep the script and approval prompts off unless you have reviewed what they run (see [Review a Skill Before You Use It](#review-a-skill-before-you-use-it)). A skill does not make answers correct: it can also add tokens, cost and new mistakes.
 * **Tools need guard rails.** `lookup_lesson` accepts one short string, reads a fixed table in memory, and never touches files or the network. Malformed arguments never run it. Give a model a tool only when you would be happy to run whatever arguments it sends.
 * **No secrets in files.** The scripts use Microsoft Entra ID, not keys. Keep keys, tokens and `.env` files out of git. The project endpoint is not a secret, but do not post it in public issues.
 * **Shared cost and quota.** Everyone who can call a deployment shares its quota and its bill. Tell your instructor before you run script 04 in a class, and delete what you create.
@@ -320,6 +357,8 @@ When the service answers with an error, the scripts print a short explanation on
 | a message that says *connection* instead of *deployment* | you set `FOUNDRY_MODEL_DEPLOYMENT` to a project connection, and it is missing, unavailable or not allowed | read [`02_model_connections.md`](02_model_connections.md). The script stops and does not fall back to a native deployment |
 | `Deployment lookup failed (HTTP n), so the model identity is UNVERIFIED ...` | the lookup got no usable answer. HTTP 404 means that your project has no deployment with that name. HTTP 401 or 403 means that your account may not be allowed to read deployments | the run goes on. For a 404, check the name. For a 401 or 403, ask your instructor. Either way, check the deployment in the portal and write down what you find |
 | `Stopped during <stage>.` | script 04 names the step where it stopped, then explains the cause as above | fix the cause, then run again |
+| `The skill folder failed the offline review, so no request was sent (N problems)` | script 05 found a problem in `skills/support-triage/`, such as a changed name, a link or a script. Nothing was sent to the service | read each problem that is printed, fix the file, or restore it with `git checkout -- skills`. Do not turn the checks off |
+| `The model never called a skill tool, so the skill had no effect on this run.` | the model answered from the rubric alone, which is allowed. A skill is offered, not forced | nothing is broken. Read the score as a run without a skill. Try again, or read the question to see whether it fits the skill's description |
 | `WARNING: could not delete the disposable agent '<name>' ...` | the cleanup failed, so the agent may still exist | delete it in the Foundry portal. Agents from this extra start with `ai4beg-disposable-` |
 | `The model did NOT call lookup_lesson, so its answer did not use the tool.` (script 04) or `The agent did NOT call lookup_lesson, so this answer did not use the tool.` (script 03) | the model answered without the tool | models do this sometimes. Run again and report the result as it is. A model that never calls tools does not suit this lab |
 | `N answers did not end normally: ...` | the service stopped some answers early, so the score may undercount | read the reason that is printed, and try again |
@@ -337,6 +376,7 @@ When the service answers with an error, the scripts print a short explanation on
 | Script 03, the prompt agent | **Executed in full** | 6 requests, 3 model calls, about 24 seconds (creating the agent took about 11 of them). The stored version used the deployment, the tool round trip worked, the agent was deleted, and a later look-up found no agent of ours left over |
 | Script 04 with `--limit 5` | **Executed (smoke)** | 18 requests, 14 model calls, about 36 seconds. Both routes got 4 of 5 right |
 | Script 04, all 20 questions | **Executed in full** | 49 requests, 45 model calls (the cost table gives minimums), about 78 seconds, about 12,400 tokens. Route 1 got 18 of 20 right and Route 2 got 17 of 20, with one `invalid` answer (see [Evaluation exercise](#evaluation-exercise)). This is one run: the scores do not show which route is better |
+| Script 05 with `--limit 5` | **Executed (smoke)** | one live run on Python 3.13.14 against the same kind of deployment, 2026-12-12, about 32 seconds: 13 model calls (5 in run A, 8 in run B) plus the deployment lookup, and nothing left in the project's agent list afterwards. The model loaded the skill for 3 of 5 questions. Both runs got 4 of 5 right and made the same mistake, so this run does not show whether the skill helps. Run B used 6,706 input tokens against 624 in run A. Script 05 on all 20 questions was **not run** |
 | A wrong deployment name or an invented connection reference | **Executed** | an unknown deployment name gave HTTP 404 and an invented `<connection-name>/<model-name>` reference gave HTTP 400 (connection not found). Scripts 01, 03 and 04 stopped with the messages in [Troubleshooting](#troubleshooting). Script 03 still deleted its agent, and script 04 tried neither Route 2 nor another model |
 | A real project connection, and part A of `02_model_connections.md` | **Not run** | our project had no connection, so only an invented reference was tried |
 | Foundry User as the only role | **Unverified** | the account that we used for the live run also held broader roles. Microsoft Learn's recommendation is the only evidence that Foundry User is enough |
@@ -371,6 +411,9 @@ Passing these tests shows that the *code* builds the requests that we expect. It
 | [`02_model_connections.md`](02_model_connections.md) | instructor guide and read-only learner exercise on native deployments and project connections |
 | [`03_prompt_agent.py`](03_prompt_agent.py) | creates, calls and deletes a disposable prompt agent |
 | [`04_agent_framework.py`](04_agent_framework.py) | runs the same questions through two Agent Framework routes and compares them |
+| [`05_agent_skill.py`](05_agent_skill.py) | optional: runs the same questions with and without a text-only agent skill |
+| [`skill_review.py`](skill_review.py) | the offline checks for a skill folder (standard library only, no network). Script 05 runs it before any request |
+| [`skills/`](skills/support-triage/SKILL.md) | the skill that script 05 uses: `support-triage/SKILL.md` and `support-triage/references/examples.md` |
 | [`foundry_common.py`](foundry_common.py) | helpers that the scripts share: the instructions, the scorer, the tool, the error messages. It makes no network calls |
 | [`support_questions.json`](support_questions.json) | 20 made-up questions with gold labels, the same file as in the Foundry Local extra |
 | [`requirements.txt`](requirements.txt) | the exact package versions that we tested |
@@ -386,6 +429,7 @@ Passing these tests shows that the *code* builds the requests that we expect. It
 * [Connected models](https://learn.microsoft.com/azure/foundry/agents/how-to/connected-models)
 * [Agent Framework: Foundry as a model provider](https://learn.microsoft.com/agent-framework/integrations/by-component/model-providers/microsoft-foundry)
 * [Agent Framework: Foundry Agent Service](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/foundry)
+* [Agent Framework: agent skills](https://learn.microsoft.com/agent-framework/agents/skills?pivots=programming-language-python), which links to the open Agent Skills specification
 * [Quotas](https://learn.microsoft.com/azure/foundry/how-to/quota) and [region availability](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability)
 * [Deployment types](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types) and [provisioned throughput billing](https://learn.microsoft.com/azure/foundry/openai/concepts/provisioned-throughput-billing)
 * [Billing concepts](https://learn.microsoft.com/azure/foundry/concepts/billing-concepts), [estimate costs](https://learn.microsoft.com/azure/foundry/how-to/estimate-costs) and [manage costs](https://learn.microsoft.com/azure/foundry/concepts/manage-costs)
