@@ -1,25 +1,25 @@
 # AGENTS.md
 
-## 專案概述
+## 專案概覽
 
-AI for Beginners 是一個為期 12 週、共 24 節課的全面課程，涵蓋人工智慧的基礎知識。本教育資源庫包含使用 Jupyter Notebooks 的實作課程、小測驗以及實作實驗室。課程內容包括：
+AI for Beginners 是一套全面的 12 週、24 課程，涵蓋人工智能基礎。本教育存放庫包含使用 Jupyter Notebooks 的實踐課程、測驗及實作實驗。課程涵蓋：
 
-- 使用知識表示和專家系統的符號 AI
-- 使用 TensorFlow 和 PyTorch 的神經網路與深度學習
-- 電腦視覺技術與架構
-- 自然語言處理 (NLP)，包括 transformers 和 BERT
-- 專題：遺傳演算法、強化學習、多代理系統
-- AI 倫理與負責任的 AI 原則
+- 符號式人工智能，包括知識表示及專家系統
+- 使用 TensorFlow 及 PyTorch 的神經網絡與深度學習
+- 電腦視覺技術及架構
+- 自然語言處理 (NLP) 包括 transformers 及 BERT
+- 專門主題：遺傳算法、強化學習、多智能體系統
+- 人工智能倫理及負責任人工智能原則
 
-**主要技術：** Python 3、Jupyter Notebooks、TensorFlow、PyTorch、Keras、OpenCV、Vue.js（用於測驗應用程式）
+**主要技術:** Python 3、Jupyter Notebooks、TensorFlow、PyTorch、Keras、OpenCV、Vue.js (測驗應用程式)
 
-**架構：** 教育內容資源庫，按主題區域組織的 Jupyter Notebooks，輔以基於 Vue.js 的測驗應用程式以及廣泛的多語言支援。
+**架構:** 教育內容存放庫，按主題分類整理 Jupyter Notebooks，並附有基於 Vue.js 的測驗應用程式及多語言支援。
 
-## 設置指令
+## 設定指令
 
 ### 主要開發環境 (Python/Jupyter)
 
-課程設計基於 Python 和 Jupyter Notebooks 運行。推薦使用 miniconda：
+本課程旨在使用 Python 及 Jupyter Notebooks 執行。建議使用 miniconda：
 
 ```bash
 # Clone the repository
@@ -43,9 +43,9 @@ jupyter lab
 # The devcontainer will automatically set up the environment
 ```
 
-### 測驗應用程式設置
+### 測驗應用程式設定
 
-測驗應用程式是一個獨立的 Vue.js 應用程式，位於 `etc/quiz-app/`：
+測驗應用程式是一個獨立的 Vue.js 應用程式，位於 `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -55,34 +55,34 @@ npm run build  # Production build
 npm run lint   # Lint and fix files
 ```
 
-## 開發工作流程
+## 開發流程
 
 ### 使用 Jupyter Notebooks
 
-1. **本地開發：**
-   - 啟用 conda 環境：`conda activate ai4beg`
-   - 啟動 Jupyter：`jupyter notebook` 或 `jupyter lab`
-   - 瀏覽到課程資料夾並打開 `.ipynb` 文件
-   - 互動式執行單元以跟隨課程
+1. **本機開發:**
+   - 啟用 conda 環境： `conda activate ai4beg`
+   - 啟動 Jupyter： `jupyter notebook` 或 `jupyter lab`
+   - 前往課程資料夾並開啟 `.ipynb` 檔案
+   - 互動式執行儲存格，跟隨課程學習
 
-2. **使用 VS Code 和 Python 擴展：**
-   - 在 VS Code 中打開資源庫
-   - 安裝 Python 擴展
-   - VS Code 會自動檢測並使用 conda 環境
-   - 直接在 VS Code 中打開 `.ipynb` 文件
+2. **搭配 Python 擴充功能的 VS Code:**
+   - 在 VS Code 中開啟存放庫
+   - 安裝 Python 擴充功能
+   - VS Code 會自動偵測並使用 conda 環境
+   - 開啟 `.ipynb` 檔案（可直接在 VS Code 中開啟）
 
-3. **雲端開發：**
-   - **GitHub Codespaces：** 點擊 "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder：** 使用 README 中的 Binder 徽章在瀏覽器中啟動
-   - 注意：Binder 資源有限，且有部分網路訪問限制
+3. **雲端開發:**
+   - **GitHub Codespaces:** 按一下「Code」→「Codespaces」→「Create codespace on main」
+   - **Binder:** 使用 README 上的 Binder 徽章，在瀏覽器中啟動
+   - 注意：Binder 資源有限，並且對部分網絡存取設有限制
 
-### 高級課程的 GPU 支援
+### 進階課程的 GPU 支援
 
-後期課程顯著受益於 GPU 加速：
+較後部分的課程可大幅受惠於 GPU 加速：
 
-- **Azure Data Science VM：** 使用支援 GPU 的 NC 系列虛擬機
-- **Azure Machine Learning：** 使用具備 GPU 計算的筆記本功能
-- **Google Colab：** 單獨上傳筆記本（提供免費 GPU 支援）
+- **Azure Data Science VM:** 使用支援 GPU 的 NC 系列 VM
+- **Azure Machine Learning:** 使用具備 GPU 運算能力的 Notebook 功能
+- **Google Colab:** 逐一上載 Notebooks (提供免費 GPU 支援)
 
 ### 測驗應用程式開發
 
@@ -91,16 +91,16 @@ cd etc/quiz-app
 npm run serve  # Hot-reload development server at http://localhost:8080
 ```
 
-## 測試說明
+## 測試指引
 
-這是一個專注於學習內容的教育資源庫，而非軟體測試，因此沒有傳統的測試套件。
+這是一個著重學習內容而非軟件測試的教育存放庫，沒有傳統的測試套件。
 
 ### 驗證方法：
 
-1. **Jupyter Notebooks：** 按順序執行單元以驗證程式碼範例是否正常運行
-2. **測驗應用程式測試：** 通過開發伺服器進行手動測試
-3. **翻譯驗證：** 檢查 `translations/` 資料夾中的翻譯內容
-4. **測驗應用程式檢查：** 在 `etc/quiz-app/` 中執行 `npm run lint`
+1. **Jupyter Notebooks:** 依次執行儲存格，確認程式碼範例能正常運作
+2. **測驗應用程式測試:** 透過開發伺服器進行手動測試
+3. **翻譯驗證:** 檢查以下位置的已翻譯內容： `translations/` 資料夾
+4. **測驗應用程式程式碼檢查:** `npm run lint` 位於 `etc/quiz-app/`
 
 ### 執行程式碼範例：
 
@@ -119,20 +119,20 @@ jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 
 ### Python 程式碼風格
 
-- 遵循教育程式碼的標準 Python 慣例
-- 優先考慮學習的清晰、可讀性程式碼，而非最佳化
-- 添加註解以解釋關鍵概念
-- 適合 Jupyter Notebook：單元應儘可能自包含
-- 對課程內容無嚴格的程式碼檢查要求
+- 教育程式碼遵循標準 Python 慣例
+- 程式碼清晰易讀，以便學習為先，不以最佳化為重
+- 加入解釋關鍵概念的註解
+- 適合 Jupyter Notebook：盡可能讓每個儲存格都能獨立執行
+- 課程內容沒有嚴格的程式碼檢查要求
 
-### JavaScript/Vue.js（測驗應用程式）
+### JavaScript/Vue.js (測驗應用程式)
 
-- ESLint 配置位於 `etc/quiz-app/package.json`
-- 執行 `npm run lint` 以檢查並自動修復問題
-- 遵循 Vue 2.x 慣例
-- 基於元件的架構
+- ESLint 設定位於 `etc/quiz-app/eslint.config.js`
+- 執行 `npm run lint` 以檢查問題，或執行 `npm run lint -- --fix` 以套用修正
+- 採用 Vue 3 Options API 慣例，搭配 Vite 及 Node.js 24 LTS
+- 元件式架構
 
-### 文件組織
+### 檔案組織
 
 ```
 lessons/
@@ -153,11 +153,11 @@ etc/
 translations/                  # Multi-language translations
 ```
 
-## 構建與部署
+## 建置及部署
 
 ### Jupyter 內容
 
-無需構建過程 - Jupyter Notebooks 可直接執行。
+無需建置流程——直接執行 Jupyter Notebooks 即可。
 
 ### 測驗應用程式
 
@@ -177,42 +177,42 @@ npm run build  # Outputs to etc/quiz-app/dist/
 
 ### 文件網站
 
-資源庫使用 Docsify 作為文件系統：
-- `index.html` 作為入口點
-- 無需構建 - 直接通過 GitHub Pages 提供服務
-- 訪問地址：https://microsoft.github.io/AI-For-Beginners/
+此存放庫使用 Docsify 提供文件：
+- `index.html` 作為進入點
+- 無需建置——透過 GitHub Pages 直接提供
+- 存取位置： https://microsoft.github.io/AI-For-Beginners/
 
-## 貢獻指南
+## 貢獻指引
 
-### 提交請求流程
+### Pull Request 流程
 
-1. **標題格式：** 清晰、描述性的標題，說明更改內容
-2. **CLA 要求：** 必須簽署 Microsoft CLA（自動檢查）
-3. **內容指南：**
-   - 保持教育重點和適合初學者的方式
-   - 測試筆記本中的所有程式碼範例
-   - 確保筆記本能從頭到尾運行
-   - 如果修改英文內容，請更新翻譯
-4. **測驗應用程式更改：** 提交前執行 `npm run lint`
+1. **標題格式:** 標題清晰明確，並能說明變更內容
+2. **CLA 要求:** 必須簽署 Microsoft CLA (自動化檢查)
+3. **內容指引:**
+   - 保持教育導向，並採用適合初學者的方式
+   - 測試 Notebook 中的所有程式碼範例
+   - 確保 Notebook 能從頭到尾順利執行
+   - 如修改英文內容，請更新翻譯
+4. **測驗應用程式變更:** 執行 `npm run lint` 然後再提交
 
 ### 翻譯貢獻
 
-- 翻譯通過 GitHub Actions 使用 co-op-translator 自動完成
-- 手動翻譯存放於 `translations/<language-code>/`
-- 測驗翻譯存放於 `etc/quiz-app/src/assets/translations/`
-- 支援語言：40+ 種語言（完整列表見 README）
+- 翻譯由 GitHub Actions 使用 co-op-translator 自動處理
+- 手動翻譯請放入 `translations/<language-code>/`
+- 測驗翻譯請放入 `etc/quiz-app/src/assets/translations/`
+- 支援的語言：40 多種語言 (完整清單請參閱 README)
 
-### 活躍貢獻領域
+### 目前的貢獻領域
 
-請參閱 `etc/CONTRIBUTING.md` 了解當前需求：
-- 深度強化學習部分
-- 物件檢測改進
+請參閱 `etc/CONTRIBUTING.md` 了解目前的需求：
+- 深度強化學習章節
+- 物件偵測改進
 - 命名實體識別範例
-- 自定義嵌入訓練範例
+- 自訂嵌入訓練範例
 
-## 環境配置
+## 環境設定
 
-### 必需的依賴項
+### 必要依賴項
 
 ```bash
 # Core Python packages (from requirements.txt)
@@ -230,34 +230,34 @@ jupyter
 
 ### 環境變數
 
-基本使用無需特殊環境變數。
+基本使用不需要特別的環境變數。
 
-對於 Azure 部署（測驗應用程式）：
-- `AZURE_STATIC_WEB_APPS_API_TOKEN`（由 Azure 自動設置）
+如需部署至 Azure (測驗應用程式):
+- `AZURE_STATIC_WEB_APPS_API_TOKEN` (由 Azure 自動設定)
 
-## 偵錯與故障排除
+## 偵錯及疑難排解
 
 ### 常見問題
 
-**問題：** Conda 環境創建失敗  
-- **解決方案：** 先更新 conda：`conda update conda -y`  
-- 確保有足夠的磁碟空間（建議 50GB）
+**問題:** 無法建立 Conda 環境
+- **解決方法:** 先更新 conda： `conda update conda -y`
+- 確保有足夠的磁碟空間 (建議 50GB)
 
-**問題：** 找不到 Jupyter 核心  
-- **解決方案：**  
+**問題:** 找不到 Jupyter 核心
+- **解決方法:** 
   ```bash
   conda activate ai4beg
   python -m ipykernel install --user --name ai4beg
   ```
 
-**問題：** 筆記本中未檢測到 GPU  
-- **解決方案：**  
-  - 驗證 CUDA 安裝：`nvidia-smi`  
-  - 檢查 PyTorch GPU：`python -c "import torch; print(torch.cuda.is_available())"`  
-  - 檢查 TensorFlow GPU：`python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+**問題:** Notebook 未偵測到 GPU
+- **解決方法:** 
+  - 確認 CUDA 已安裝： `nvidia-smi`
+  - 檢查 PyTorch GPU： `python -c "import torch; print(torch.cuda.is_available())"`
+  - 檢查 TensorFlow GPU： `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
-**問題：** 測驗應用程式無法啟動  
-- **解決方案：**  
+**問題:** 測驗應用程式無法啟動
+- **解決方法:**
   ```bash
   cd etc/quiz-app
   rm -rf node_modules package-lock.json
@@ -265,53 +265,55 @@ jupyter
   npm run serve
   ```
 
-**問題：** Binder 超時或阻止下載  
-- **解決方案：** 使用 GitHub Codespaces 或本地設置以獲得更好的資源訪問
+**問題:** Binder 逾時或封鎖下載
+- **解決方法:** 使用 GitHub Codespaces 或本機設定，以取得更佳的資源存取能力
 
 ### 記憶體問題
 
-某些課程需要大量 RAM（建議 8GB+）：  
-- 對於資源密集型課程，使用雲端虛擬機  
-- 在訓練模型時關閉其他應用程式  
-- 如果記憶體不足，減小筆記本中的批次大小
+部分課程需要大量 RAM (建議 8GB 或以上):
+- 資源需求較高的課程請使用雲端 VM
+- 訓練模型時請關閉其他應用程式
+- 如記憶體不足，請減少 Notebook 中的批次大小
 
-## 附加說明
+## 補充說明
 
-### 對課程講師的建議
+### 課程導師須知
 
-- 請參閱 `lessons/0-course-setup/for-teachers.md` 獲取教學指導
-- 課程是自包含的，可以按順序教學或單獨選擇
-- 預估時間：每週 2 節課，共 12 週
+- 請參閱 `lessons/0-course-setup/for-teachers.md` 了解教學指引
+- 各課程內容完整，可按順序教授，亦可獨立選用
+- 預計時間：每週 2 節課，共 12 週
 
 ### 雲端資源
 
-- **Azure for Students：** 學生可獲得免費額度
-- **Microsoft Learn：** 課程中鏈接的補充學習路徑
-- **Binder：** 免費但資源有限，且有部分網路限制
+- **Azure for Students:** 學生可獲免費額度
+- **Microsoft Learn:** 各處均提供補充學習路徑連結
+- **Binder:** 免費，但資源有限且有部分網絡限制
 
 ### 程式碼執行選項
 
-1. **本地（推薦）：** 完全控制，最佳效能，支援 GPU
-2. **GitHub Codespaces：** 基於雲端的 VS Code，快速訪問
-3. **Binder：** 基於瀏覽器的 Jupyter，免費但有限制
-4. **Azure ML Notebooks：** 企業級選項，支援 GPU
-5. **Google Colab：** 單獨上傳筆記本，提供免費 GPU 層
+1. **本機 (建議):** 完全掌控、效能最佳，並支援 GPU
+2. **GitHub Codespaces:** 雲端 VS Code，適合快速使用
+3. **Binder:** 以瀏覽器執行的 Jupyter，免費但資源有限
+4. **Azure ML Notebooks:** 支援 GPU 的企業級方案
+5. **Google Colab:** 逐一上載 Notebooks，並提供免費 GPU 使用層級
 
-### 使用筆記本
+### 使用 Notebooks
 
-- 筆記本設計為逐單元運行以便學習
-- 許多筆記本在首次運行時會下載數據集（可能需要一些時間）
-- 某些模型需要 GPU 才能在合理時間內完成訓練
-- 儘可能使用預訓練模型以減少計算需求
+- Notebook 設計為逐個儲存格執行，以便學習
+- 許多 Notebook 會在首次執行時下載資料集 (可能需要一些時間)
+- 部分模型需要 GPU，才能在合理時間內完成訓練
+- 盡可能使用預先訓練的模型，以減少運算需求
 
 ### 效能考量
 
-- 後期的電腦視覺課程（CNNs、GANs）受益於 GPU
-- NLP transformer 課程可能需要大量 RAM
-- 從頭開始訓練具有教育意義，但耗時
-- 遷移學習範例可最大限度減少訓練時間
+- 較後部分的電腦視覺課程 (CNN、GAN) 可受惠於 GPU
+- NLP transformers 課程可能需要大量 RAM
+- 從頭開始訓練有助學習，但需要較多時間
+- 遷移學習範例可縮短訓練時間
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

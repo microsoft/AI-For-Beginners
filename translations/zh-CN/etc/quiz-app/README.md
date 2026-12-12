@@ -1,97 +1,113 @@
 # 测验
 
-这些测验是 AI 课程（https://aka.ms/ai-beginners）的课前和课后测验。
+这些测验是 AI 课程的课前和课后测验，课程位于 https://aka.ms/ai-beginners
 
 ## 添加翻译后的测验集
 
-通过在 `assets/translations` 文件夹中创建相应的测验结构来添加测验翻译。原始测验位于 `assets/translations/en` 文件夹中。测验按照课程分为多个组别。请确保编号与正确的测验部分对齐。整个课程共有 40 个测验，编号从 0 开始。
+要添加测验翻译，请在 `assets/translations` 文件夹中创建结构相同的测验。规范测验位于 `assets/translations/en`中。这些测验按课程分为几个组。请确保编号与正确的测验部分对应。本课程总共有 40 个测验，编号从 0 开始。
 
-编辑翻译内容后，修改翻译文件夹中的 `index.js` 文件，按照 `en` 文件夹中的约定导入所有文件。
+编辑完翻译后，请编辑翻译文件夹中的 index.js 文件，按照 `en`.
 
-接着，编辑 `assets/translations` 文件夹中的 `index.js` 文件，导入新翻译的文件。
+编辑 `index.js` 中的 `assets/translations` 文件，以导入新的翻译文件。
 
-然后，编辑此应用中的 `App.vue` 文件中的下拉菜单，添加您的语言。确保本地化缩写与您的语言文件夹名称匹配。
+然后，编辑此应用中 `App.vue` 的下拉菜单，以添加你的语言。请确保本地化缩写与语言对应的文件夹名称一致。
 
-最后，编辑翻译课程中的所有测验链接（如果存在），将本地化作为查询参数添加，例如：`?loc=fr`。
+最后，如果翻译后的课程中存在测验链接，请编辑这些链接，并将此本地化设置作为查询参数添加进去： `?loc=fr` 例如。
 
 ## 项目设置
 
+使用 Node.js 24 LTS。此应用使用 Vue 3 和 Vite。测验文本保存在
+现有的翻译文件中；无需使用 Vue I18n 来选择这些文件。
+
 ```
-npm install
+npm ci
 ```
 
-### 编译并热加载用于开发
+### 编译并热重载以用于开发
 
 ```
 npm run serve
 ```
 
-### 编译并压缩用于生产
+### 编译并压缩以用于生产环境
 
 ```
 npm run build
 ```
 
-### 检查并修复文件
+### 检查代码
 
 ```
 npm run lint
 ```
 
+如需应用可用的修复，请运行 `npm run lint -- --fix`.
+
+### 测试生产应用
+
+```
+npx playwright install chromium
+npm run build
+npm test
+```
+
+浏览器测试涵盖测验导航、评分、语言选择以及
+不受支持的语言参数。运行 `npm audit --audit-level=low` 以检查
+运行时和开发依赖项是否存在已知漏洞。
+
 ### 自定义配置
 
-请参阅 [配置参考](https://cli.vuejs.org/config/)。
+请参阅 [Vite 配置参考](https://vite.dev/config/).
 
-致谢：感谢此测验应用的原始版本：https://github.com/arpan45/simple-quiz-vue
+致谢：感谢此测验应用的原始版本： https://github.com/arpan45/simple-quiz-vue
 
 ## 部署到 Azure
 
-以下是帮助您入门的分步指南：
+以下是帮助你入门的分步指南：
 
-1. Fork GitHub 仓库  
-确保您的静态 Web 应用代码在 GitHub 仓库中。Fork 此仓库。
+1. Fork 一个 GitHub 仓库
+确保静态 Web 应用代码位于你的 GitHub 仓库中。Fork 此仓库。
 
-2. 创建 Azure 静态 Web 应用  
-- 创建一个 [Azure 账户](http://azure.microsoft.com)  
-- 访问 [Azure 门户](https://portal.azure.com)  
-- 点击“创建资源”，搜索“静态 Web 应用”。  
+2. 创建 Azure 静态 Web 应用
+- 创建 [Azure 帐户](http://azure.microsoft.com)
+- 前往 [Azure 门户](https://portal.azure.com) 
+- 点击“创建资源”，然后搜索“静态 Web 应用”。
 - 点击“创建”。
 
-3. 配置静态 Web 应用  
-- 基本信息：  
-  - 订阅：选择您的 Azure 订阅。  
-  - 资源组：创建一个新的资源组或使用现有的资源组。  
-  - 名称：为您的静态 Web 应用提供一个名称。  
-  - 区域：选择离您的用户最近的区域。
+3. 配置静态 Web 应用
+- 基本信息：订阅：选择你的 Azure 订阅。
+- 资源组：新建资源组或使用现有资源组。
+- 名称：为静态 Web 应用指定名称。
+- 区域：选择最靠近用户的区域。
 
-- #### 部署详情：  
-  - 源：选择“GitHub”。  
-  - GitHub 账户：授权 Azure 访问您的 GitHub 账户。  
-  - 组织：选择您的 GitHub 组织。  
-  - 仓库：选择包含静态 Web 应用的仓库。  
-  - 分支：选择您要部署的分支。
+- #### 部署详细信息：
+- 源：选择“GitHub”。
+- GitHub 帐户：授权 Azure 访问你的 GitHub 帐户。
+- 组织：选择你的 GitHub 组织。
+- 仓库：选择包含静态 Web 应用的仓库。
+- 分支：选择要用于部署的分支。
 
-- #### 构建详情：  
-  - 构建预设：选择您的应用所使用的框架（例如 React、Angular、Vue 等）。  
-  - 应用位置：指定包含应用代码的文件夹（例如，如果在根目录，则为 /）。  
-  - API 位置：如果有 API，请指定其位置（可选）。  
-  - 输出位置：指定生成的构建输出所在的文件夹（例如 build 或 dist）。
+- #### 生成详细信息：
+- 生成预设：选择应用所使用的框架 (例如 React、Angular、Vue 等。).
+- 应用位置：指定包含应用代码的文件夹 (例如， / 如果它位于根目录中).
+- API 位置：如果你有 API，请指定其位置 (可选).
+- 输出位置：指定生成构建输出的文件夹 (例如 build 或 dist).
 
-4. 审核并创建  
-审核您的设置并点击“创建”。Azure 将设置必要的资源，并在您的仓库中创建一个 GitHub Actions 工作流。
+4. 检查并创建
+检查你的设置并点击“创建”。Azure 将设置所需资源，并在你的仓库中创建 GitHub Actions 工作流。
 
-5. GitHub Actions 工作流  
-Azure 会自动在您的仓库中创建一个 GitHub Actions 工作流文件（.github/workflows/azure-static-web-apps-<name>.yml）。此工作流将处理构建和部署过程。
+5. GitHub Actions 工作流
+Azure 将自动在你的仓库中创建 GitHub Actions 工作流文件 (.github/workflows/azure-static-web-apps-<name>.yml)。此工作流将负责构建和部署过程。
 
-6. 监控部署  
-前往 GitHub 仓库中的“Actions”标签页。  
-您应该会看到一个正在运行的工作流。此工作流将构建并部署您的静态 Web 应用到 Azure。  
-工作流完成后，您的应用将在提供的 Azure URL 上上线。
+6. 监控部署
+前往 GitHub 仓库中的“Actions”选项卡。
+你应该会看到一个正在运行的工作流。此工作流将构建静态 Web 应用并将其部署到 Azure。
+工作流完成后，你的应用将在提供的 Azure URL 上线。
 
-### 示例工作流文件
+### 工作流文件示例
 
-以下是 GitHub Actions 工作流文件的示例：  
-name: Azure Static Web Apps CI/CD  
+以下是 GitHub Actions 工作流文件的示例：
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -120,9 +136,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### 其他资源
-- [Azure 静态 Web 应用文档](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions 文档](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### 更多资源
+- [Azure Static Web Apps 文档](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions 文档](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于关键信息，建议使用专业人工翻译。因使用本翻译而引起的任何误解或误读，我们概不负责。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

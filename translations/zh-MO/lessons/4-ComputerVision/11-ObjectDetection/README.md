@@ -1,65 +1,65 @@
 # 物件偵測
 
-我們之前處理的影像分類模型，會將影像輸入並產生一個分類結果，例如在 MNIST 問題中，分類為「數字」的類別。然而，在許多情況下，我們不僅僅想知道圖片中有物件，我們還希望能夠確定它們的精確位置。這正是**物件偵測**的目的。
+到目前為止，我們接觸過的影像分類模型會輸入一張影像，並輸出分類結果，例如在 MNIST 問題中判定類別為「數字」。不過，在很多情況下，我們不只想知道圖片描繪了甚麼物件，還希望能確定物件的準確位置。這正是 <strong>物件偵測</strong>.
 
 ## [課前測驗](https://ff-quizzes.netlify.app/en/ai/quiz/21)
 
 ![物件偵測](../../../../../translated_images/zh-MO/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
 
-> 圖片來源：[YOLO v2 網站](https://pjreddie.com/darknet/yolov2/)
+> 圖片來自 [YOLO v2 網站](https://pjreddie.com/darknet/yolov2/)
 
-## 一個簡單的物件偵測方法
+## 物件偵測的簡單方法
 
-假設我們想在一張圖片中找到一隻貓，一個非常簡單的物件偵測方法如下：
+假設我們想在圖片中找出一隻貓，物件偵測的一種非常簡單的方法如下：
 
-1. 將圖片分割成多個小區塊。
-2. 對每個區塊進行影像分類。
-3. 將分類結果中激活值足夠高的區塊視為包含目標物件的區域。
+1. 將圖片分割成多個區域
+2. 對每個區域執行影像分類。
+3. 啟動值足夠高的區域可視為包含目標物件。
 
 ![簡單的物件偵測](../../../../../translated_images/zh-MO/naive-detection.e7f1ba220ccd08c6.webp)
 
-> *圖片來源：[練習筆記本](ObjectDetection-TF.ipynb)*
+> *圖片來自 [練習 Notebook](ObjectDetection.ipynb)*
 
-然而，這種方法並不理想，因為它只能非常粗略地定位物件的邊界框。為了更精確地定位，我們需要進行某種**迴歸**來預測邊界框的座標，而這需要特定的數據集。
+不過，這種方法並不理想，因為它只能非常粗略地定位物件的邊界框。若要更準確地定位，我們需要執行某種 <strong>回歸</strong> 來預測邊界框的座標，而這需要專門的資料集。
 
-## 用迴歸進行物件偵測
+## 用於物件偵測的回歸
 
-[這篇部落格文章](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491)對於偵測形狀提供了一個很好的入門介紹。
+[這篇網誌文章](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) 對形狀偵測作出了很好的淺白介紹。
 
-## 物件偵測的數據集
+## 物件偵測資料集
 
-在這個任務中，你可能會遇到以下數據集：
+你可能會遇到以下用於此任務的資料集：
 
-* [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) - 包含 20 個類別
-* [COCO](http://cocodataset.org/#home) - 常見物件的上下文。包含 80 個類別、邊界框和分割遮罩
+* [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) －20 個類別
+* [COCO](http://cocodataset.org/#home) －上下文中的常見物件。80 個類別、邊界框及分割遮罩
 
 ![COCO](../../../../../translated_images/zh-MO/coco-examples.71bc60380fa6cceb.webp)
 
-## 物件偵測的評估指標
+## 物件偵測指標
 
-### 交集比聯集 (IoU)
+### 交集比聯集
 
-對於影像分類來說，衡量演算法的表現相對簡單；但對於物件偵測，我們需要同時衡量類別的正確性以及推測邊界框位置的精確性。後者使用所謂的**交集比聯集**（IoU）來衡量，這是一種用來評估兩個框（或任意兩個區域）重疊程度的方法。
+對於影像分類，我們很容易衡量演算法的表現；但對於物件偵測，我們需要同時衡量類別判斷是否正確，以及推斷出的邊界框位置是否準確。至於後者，我們會使用所謂的 <strong>交集比聯集</strong> (IoU)，用以衡量兩個框 (或任意兩個區域) 的重疊程度。
 
 ![IoU](../../../../../translated_images/zh-MO/iou_equation.9a4751d40fff4e11.webp)
 
-> *圖片來源：[這篇優秀的 IoU 部落格文章](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
+> *圖 2，摘自 [這篇關於 IoU 的優秀網誌文章](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
 
-概念很簡單——將兩個區域的交集面積除以它們的聯集面積。對於完全相同的區域，IoU 值為 1；對於完全不相交的區域，IoU 值為 0。其他情況下，IoU 值介於 0 到 1 之間。我們通常只考慮 IoU 超過某個值的邊界框。
+概念很簡單：將兩個圖形的交集面積除以聯集面積。兩個區域完全相同時，IoU 為 1；完全沒有重疊時，IoU 則為 0。其他情況下，其值會介乎 0 和 1 之間。我們通常只考慮 IoU 高於某個指定值的邊界框。
 
-### 平均精度 (AP)
+### 平均精確率
 
-假設我們想衡量某個類別 $C$ 的物件被識別的效果。為此，我們使用**平均精度**（AP）指標，其計算方式如下：
+假設我們想衡量對某一物件類別 $C$ 的識別效果。為此，我們會使用 <strong>平均精確率</strong> 指標，其計算方法如下：
 
-1. 考慮一條精度-召回曲線，該曲線顯示了檢測閾值（從 0 到 1）對應的準確性。
-2. 根據閾值，我們會在圖片中檢測到更多或更少的物件，並得到不同的精度和召回值。
-3. 曲線看起來如下：
+1. 考慮精確率－召回率曲線，它顯示準確率如何隨偵測閾值變化 (由 0 至 1).
+2. 視乎閾值而定，我們會在影像中偵測到較多或較少物件，精確率和召回率的值亦會有所不同。
+3. 曲線會如下所示：
 
 <img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png"/>
 
-> *圖片來源：[NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
+> *圖片來自 [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-對於給定類別 $C$ 的平均精度是這條曲線下的面積。更精確地說，召回軸通常被分為 10 個部分，並在這些點上平均精度值：
+某個類別的平均精確率 $C$ 即為此曲線下方的面積。更準確地說，召回率軸通常會分成 10 個部分，並對所有這些點的精確率取平均值：
 
 $$
 AP = {1\over11}\sum_{i=0}^{10}\mbox{Precision}(\mbox{Recall}={i\over10})
@@ -67,113 +67,136 @@ $$
 
 ### AP 和 IoU
 
-我們只考慮那些 IoU 超過某個值的檢測。例如，在 PASCAL VOC 數據集中，通常假設 $\mbox{IoU Threshold} = 0.5$，而在 COCO 中，AP 是針對不同的 $\mbox{IoU Threshold}$ 值進行測量的。
+我們只會考慮 IoU 高於某個指定值的偵測結果。例如，在 PASCAL VOC 資料集中，通常會假設 $\mbox{IoU 閾值} = 0.5$ 而在 COCO 中，AP 則會針對不同的 $\mbox{IoU 閾值}$.
 
 <img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png"/>
 
-> *圖片來源：[NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
+> *圖片來自 [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-### 平均平均精度 - mAP
+### 平均精確率均值－mAP
 
-物件偵測的主要評估指標稱為**平均平均精度**（mAP）。它是所有物件類別的平均精度值，有時也包括不同 $\mbox{IoU Threshold}$ 的平均值。更詳細的 mAP 計算過程可以參考
-[這篇部落格文章](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3))，以及[這裡的程式碼範例](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734)。
+物件偵測的主要指標稱為 <strong>平均精確率均值</strong>, 或 **mAP**. 它是所有物件類別的平均精確率平均值，有時亦會對不同的 $\mbox{IoU 閾值}$取平均。計算 **mAP** 的詳細方法載於
+[這篇網誌文章](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3)以及 [這裡的程式碼範例](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
+
+## 非極大值抑制
+
+偵測器通常會為同一物件預測多個互相重疊的框。為每個物件只保留一個框，幾乎所有偵測器都會以 <strong>非極大值抑制</strong> (NMS):
+
+1. 按信心分數排列框，並保留分數最高的一個。
+2. 捨棄其餘與保留框重疊且 IoU 高於閾值的框 (例如 0.5) －它們很可能描述的是同一個物件。
+3. 對剩下的框重複以上步驟。
+
+另外， <strong>分數閾值</strong> 會移除信心不足的框。這兩個參數共同控制漏掉物件與誤報之間的取捨。你可以在 [PyTorch Notebook](ObjectDetectionPyTorch.ipynb).
 
 ## 不同的物件偵測方法
 
 物件偵測演算法大致分為兩類：
 
-* **區域提議網路**（R-CNN、Fast R-CNN、Faster R-CNN）。主要思想是生成**感興趣區域**（ROI），並對其運行 CNN，尋找最大激活值。這與簡單方法有些相似，但 ROI 是以更聰明的方式生成的。這類方法的主要缺點是速度較慢，因為需要對圖片進行多次 CNN 分類。
-* **單次通過**（YOLO、SSD、RetinaNet）方法。在這些架構中，網路設計為一次性預測類別和 ROI。
+* <strong>區域提議網絡</strong> (R-CNN、Fast R-CNN、Faster R-CNN)。其主要概念是產生 <strong>感興趣區域</strong> (ROI) ，並對這些區域執行 CNN，以尋找最高啟動值。這與簡單方法有點相似，不同之處在於 ROI 的產生方式更巧妙。這類方法的主要缺點之一是速度慢，因為我們需要對影像多次執行 CNN 分類器。
+* <strong>單次偵測</strong> (YOLO、SSD、RetinaNet) 方法。在這些架構中，我們會設計網絡，讓它一次執行便能同時預測類別和 ROI。
 
-### R-CNN: 基於區域的 CNN
+### R-CNN：基於區域的 CNN
 
-[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) 使用 [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) 生成層次結構的 ROI 區域，然後通過 CNN 特徵提取器和 SVM 分類器來確定物件類別，並通過線性迴歸確定*邊界框*座標。[官方論文](https://arxiv.org/pdf/1506.01497v1.pdf)
+[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) 使用 [選擇性搜尋](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) 來產生 ROI 區域的階層結構，然後將這些區域輸入 CNN 特徵提取器和 SVM 分類器，以判定物件類別；並使用線性回歸來確定 <em>邊界框</em> 座標。 [官方論文](https://arxiv.org/abs/1311.2524)
 
 ![RCNN](../../../../../translated_images/zh-MO/rcnn1.cae407020dfb1d1f.webp)
 
-> *圖片來源：van de Sande et al. ICCV’11*
+> *圖片來自 van de Sande 等人，ICCV’11*
 
 ![RCNN-1](../../../../../translated_images/zh-MO/rcnn2.2d9530bb83516484.webp)
 
-> *圖片來源：[這篇部落格](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
+> *圖片來自 [這篇網誌文章](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
 
-### F-RCNN - 快速 R-CNN
+### F-RCNN－Fast R-CNN
 
-這種方法與 R-CNN 類似，但區域是在卷積層應用之後定義的。
+這種方法與 R-CNN 相似，但會在套用卷積層後才定義區域。
 
 ![FRCNN](../../../../../translated_images/zh-MO/f-rcnn.3cda6d9bb4188875.webp)
 
-> 圖片來源：[官方論文](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf)，[arXiv](https://arxiv.org/pdf/1504.08083.pdf)，2015
+> 圖片來自 [官方論文](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
 
 ### Faster R-CNN
 
-這種方法的主要思想是使用神經網路來預測 ROI，即所謂的*區域提議網路*。[論文](https://arxiv.org/pdf/1506.01497.pdf)，2016
+這種方法的主要概念是使用神經網絡預測 ROI，即所謂的 <em>區域提議網絡</em>. [論文](https://arxiv.org/pdf/1506.01497.pdf), 2016
 
 ![FasterRCNN](../../../../../translated_images/zh-MO/faster-rcnn.8d46c099b87ef30a.webp)
 
-> 圖片來源：[官方論文](https://arxiv.org/pdf/1506.01497.pdf)
+> 圖片來自 [官方論文](https://arxiv.org/pdf/1506.01497.pdf)
 
-### R-FCN: 基於區域的全卷積網路
+### R-FCN：基於區域的全卷積網絡
 
-這種演算法比 Faster R-CNN 更快。主要思想如下：
+這種演算法甚至比 Faster R-CNN 更快。其主要概念如下：
 
-1. 使用 ResNet-101 提取特徵。
-2. 特徵經過**位置敏感分數圖**處理。每個來自 $C$ 類別的物件被劃分為 $k\times k$ 區域，並訓練網路預測物件的部分。
-3. 對於 $k\times k$ 區域中的每個部分，所有網路對物件類別進行投票，選擇得票最多的物件類別。
+1. 使用 ResNet-101 提取特徵
+1. 使用 <strong>位置敏感分數圖</strong>. 將每個物件所屬的 $C$ 個類別分成 $k\乘 k$ 個區域，並訓練模型預測物件的各個部分。
+1. 對於每個屬於 $k\乘 k$ 個區域的部分，所有網絡都會為物件類別投票，並選出得票最多的物件類別。
 
 ![r-fcn 圖片](../../../../../translated_images/zh-MO/r-fcn.13eb88158b99a3da.webp)
 
-> 圖片來源：[官方論文](https://arxiv.org/abs/1605.06409)
+> 圖片來自 [官方論文](https://arxiv.org/abs/1605.06409)
 
-### YOLO - 你只需看一次
+### YOLO－You Only Look Once
 
-YOLO 是一種實時的單次通過演算法。主要思想如下：
+YOLO 是一種即時單次偵測演算法。其主要概念如下：
 
- * 將圖片劃分為 $S\times S$ 區域。
- * 對於每個區域，**CNN** 預測 $n$ 個可能的物件、*邊界框*座標以及*置信度*=*概率* * IoU。
+ * 將影像分成 $S\乘 S$ 個區域
+ * 對每個區域， **CNN** 會預測 $n$ 個可能的物件、 <em>邊界框</em> 座標和 <em>信心</em>=<em>機率</em> * IoU。
 
  ![YOLO](../../../../../translated_images/zh-MO/yolo.a2648ec82ee8bb4e.webp)
 
-> 圖片來源：[官方論文](https://arxiv.org/abs/1506.02640)
+> 圖片來自 [官方論文](https://arxiv.org/abs/1506.02640)
 
 ### 其他演算法
 
-* RetinaNet: [官方論文](https://arxiv.org/abs/1708.02002)
-   - [PyTorch 實現](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
-   - [Keras 實現](https://github.com/fizyr/keras-retinanet)
-   - [Keras 範例中的 RetinaNet](https://keras.io/examples/vision/retinanet/)
-* SSD (單次檢測器): [官方論文](https://arxiv.org/abs/1512.02325)
+* RetinaNet： [官方論文](https://arxiv.org/abs/1708.02002)
+   - [Torchvision 中的 PyTorch 實作](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
+   - [Keras 實作](https://github.com/fizyr/keras-retinanet)
+   - [使用 RetinaNet 進行物件偵測](https://keras.io/examples/vision/retinanet/) 見 Keras 範例
+* SSD (單次偵測器): [官方論文](https://arxiv.org/abs/1512.02325)
+
+### 現代偵測器
+
+物件偵測是發展迅速的領域，而上述架構正是現今技術的基礎：
+
+* 以 **YOLO** 為代表的系列，在最初版本之後持續演進 (包括 YOLOv2、v3 等，以及持續維護的 [Ultralytics YOLO](https://docs.ultralytics.com/) 模型)。這些模型常用於即時應用，而且只需幾行 Python 程式碼便可輕鬆使用。
+* **DETR** ([論文](https://arxiv.org/abs/2005.12872)) 使用 Transformer 直接預測固定大小的 <em>集合</em> 框，因此不需要 NMS 或手動設計區域提議。Hugging Face Transformers [Hugging Face Transformers](https://huggingface.co/docs/transformers/tasks/object_detection) 程式庫中提供了預訓練的 DETR 模型。
+* 在 COCO 上訓練的預訓練 Faster R-CNN、RetinaNet、SSD 及其他偵測器，都可在 [torchvision](https://pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection)中直接使用。實際上，你通常可以先使用這類模型，再以自己的資料進行微調。
 
 ## ✍️ 練習：物件偵測
 
-繼續學習以下筆記本：
+請透過以下 Notebook 繼續學習：
 
-[ObjectDetection.ipynb](ObjectDetection.ipynb)
+* [ObjectDetection.ipynb](ObjectDetection.ipynb) －以 Keras 實作簡單的分區方法和邊界框回歸模型。
+* [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) －從頭實作 IoU、非極大值抑制及平均精確率，並在真實影像上執行預訓練的物件偵測器 `torchvision` 。
 
-## 結論
+## 總結
 
-在本課中，你快速瀏覽了各種物件偵測的方法！
+本課帶你快速瀏覽了物件偵測的各種實現方法!
 
 ## 🚀 挑戰
 
-閱讀以下關於 YOLO 的文章和筆記本，並嘗試實作：
+閱讀以下關於 YOLO 的文章和 Notebook，並親自試用
 
-* [優秀的部落格文章](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) 描述 YOLO
+* [優質網誌文章](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) 介紹 YOLO
  * [官方網站](https://pjreddie.com/darknet/yolo/)
- * Yolo: [Keras 實現](https://github.com/experiencor/keras-yolo2)，[逐步筆記本](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
- * Yolo v2: [Keras 實現](https://github.com/experiencor/keras-yolo2)，[逐步筆記本](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo： [Keras 實作](https://github.com/experiencor/keras-yolo2), [逐步教學 Notebook](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo v2： [Keras 實作](https://github.com/experiencor/keras-yolo2), [逐步教學 Notebook](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
 
 ## [課後測驗](https://ff-quizzes.netlify.app/en/ai/quiz/22)
 
-## 回顧與自學
+## 複習及自學
 
-* [物件偵測](https://tjmachinelearning.com/lectures/1718/obj/) by Nikhil Sardana
-* [物件偵測演算法的良好比較](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
-* [深度學習物件偵測演算法回顧](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
-* [物件偵測基本演算法的逐步介紹](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
-* [用 Python 實現 Faster R-CNN 進行物件偵測](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
+* [物件偵測](https://tjmachinelearning.com/lectures/1718/obj/) 作者：Nikhil Sardana
+* [物件偵測演算法的優質比較](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
+* [物件偵測深度學習演算法回顧](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
+* [物件偵測基本演算法逐步入門](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
+* [以 Python 實作 Faster R-CNN 進行物件偵測](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
 
 ## [作業：物件偵測](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
