@@ -1,5 +1,4 @@
 gensim==4.3.3 
-gym==0.26.2
 gymnasium>=1.0,<2
 huggingface==0.0.1
 imageio==2.35.0
@@ -17,7 +16,8 @@ tensorflow-datasets==4.9.6
 tensorflow-hub==0.16.1
 tensorflow==2.17.0
 tensorboard==2.17.1
-tokenizers==0.20.0
+tokenizers==0.23.3
 torchinfo==1.8.0
 tqdm==4.70.1
+transformers==5.26.0
 
