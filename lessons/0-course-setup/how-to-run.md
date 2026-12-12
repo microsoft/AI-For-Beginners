@@ -15,11 +15,9 @@ conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-The course includes examples written for different framework versions. Check the
-lesson's compatibility notes before installing extra packages; the newest Python
-or framework release is not necessarily compatible with an older notebook. Keep
-incompatible lesson dependencies in separate environments rather than upgrading
-every package in your course environment.
+The course uses TensorFlow 2.17, which has no release for Python 3.13 or later. If you create your own environment, use Python 3.11 or 3.12. The Binder environment uses 3.11.
+
+Some lessons were written for other versions of TensorFlow or PyTorch, and a few of them say so in their README or notebook. Read any such note before you install extra packages. If a lesson needs different versions, create a separate environment for it instead of upgrading packages in `ai4beg`.
 
 > **Windows note**: If environment creation fails while installing `gdk-pixbuf` with a `UnicodeDecodeError` that mentions the `gbk` codec, enable Python's UTF-8 mode in your terminal and retry. Use the syntax for the terminal you are using:
 >
@@ -67,7 +65,7 @@ See the [VS Code notebook guide](https://code.visualstudio.com/docs/datascience/
 You can also use Jupyter Notebook or JupyterLab in a browser on your own computer.
 Both provide an interactive environment for editing and running notebook cells.
 
-To start Jupyter locally, go to the directory of the course, and execute:
+To start Jupyter locally, activate your environment with `conda activate ai4beg`, go to the directory of the course, and run:
 
 ```bash
 jupyter notebook
@@ -78,11 +76,9 @@ jupyter lab
 ```
 You then can navigate to any of the `.ipynb` files, open them and start working.
 
-Run cells from top to bottom in a fresh kernel when checking an example. Old
-outputs do not show whether the current code works. Review code before running
-it, and do not load notebooks or model checkpoints from untrusted sources.
-Contributors can use the [notebook execution guide](../../etc/notebook-tests/README.md)
-to capture source hashes, environment versions and executed notebook copies.
+Run cells from top to bottom in a fresh kernel when checking an example. Old outputs do not show whether the current code runs. Review code before running it, and do not open notebooks or downloaded models from sources you do not trust.
+
+> **For contributors**: to test notebooks and record the results, see the [notebook execution guide](../../etc/notebook-tests/README.md).
 
 ### Running in container
 
@@ -95,26 +91,25 @@ If you do not want to install Python locally, and have access to some cloud reso
 * Using **[GitHub Codespaces](https://github.com/features/codespaces)**, which is a virtual environment created for you on GitHub, accessible through a VS Code browser interface. If you have access to Codespaces, you can just click the **Code** button in the repo, start a codespace, and get running in no time.
 * Using **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) offers free computing resources provided in the cloud for people like you to test out some code on GitHub. There is a button at the front page to open the repository in Binder - this should quickly take you to the binder site, which will build an underlying container and start a Jupyter web interface for you seamlessly.
 
-> **Note**: Binder blocks access to some web resources, so notebooks that download models or datasets may not work there. Use a compatible local environment or an approved cloud environment instead of bypassing network restrictions. Binder also has limited compute resources, so training may be slow in later lessons.
+> **Note**: Binder blocks access to some web resources, so notebooks that download models or datasets may not work there. Use a compatible local environment or a cloud service you have access to instead of trying to get around the restrictions. Binder also has limited compute resources, so training may be slow in later lessons.
 
 ## Running in the Cloud with GPU
 
 Some of the later lessons in this curriculum would greatly benefit from GPU support. Model training, for instance, can be painfully slow otherwise. There are a few options you can follow, especially if you have access to the cloud either through [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), or through your institution:
 
-GPU availability depends on your hardware, service quotas and subscription.
-Check pricing and stop cloud compute when you finish. For TensorFlow 2.11 and
-later, native Windows does not support CUDA GPU execution; use a supported WSL2
-or Linux setup, or run on CPU. Follow the [TensorFlow installation guide](https://www.tensorflow.org/install/pip)
-or [PyTorch installation selector](https://pytorch.org/get-started/locally/) for
-your framework and platform rather than mixing CUDA package versions.
-
-* Create [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) and connect to it through Jupyter. You can then clone the repo right onto the machine, and start learning. NC-series VMs have GPU support.
+* Create [Data Science Virtual Machine](https://azure.microsoft.com/products/virtual-machines/data-science-virtual-machines/?WT.mc_id=academic-77998-cacaste) and connect to it through Jupyter. You can then clone the repo right onto the machine, and start learning. NC-series VMs have GPU support.
 
 > **Note**: Some subscriptions, including Azure for Students, do not provide GPU support out of the box. You may need to request additional GPU cores with a technical support request.
 
 * Create [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) and then use the Notebook feature there. [This video](https://azure-for-academics.github.io/quickstart/azureml-papers/) shows how to clone a repository into Azure ML notebook and start using it.
 
 You can also use Google Colab, which comes with some free GPU support, and upload Jupyter Notebooks there to execute them one-by-one.
+
+**Before you rely on a GPU**
+
+* GPU availability depends on your hardware, service quotas, and subscription. Check pricing, and stop cloud compute when you finish.
+* TensorFlow 2.11 and later cannot use a CUDA GPU on native Windows. Use WSL2 or Linux, or run on CPU.
+* Follow the [TensorFlow installation guide](https://www.tensorflow.org/install/pip) or the [PyTorch installation selector](https://pytorch.org/get-started/locally/) for your platform. Do not mix CUDA package versions.
 
 ## Optional: language-model extras
 
