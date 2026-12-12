@@ -1,6 +1,5 @@
 gensim==4.3.3 
 gymnasium>=1.0,<2
-huggingface==0.0.1
 imageio==2.35.0
 keras==3.16.0
 nltk==3.10.4
