@@ -1,7 +1,8 @@
 """03 - A versioned prompt agent: create it, look at what it stores, use it, delete it.
 
-NOT LIVE-VALIDATED: this script has never been run against a real Microsoft Foundry project.
-The offline tests in tests/ check the requests it builds against a fake, in-process transport only.
+Live-validated against a Foundry project with a GlobalStandard gpt-5.4-mini deployment, 2026-12-11
+(a native deployment only; see README.md, "What We Tested, and What We Did Not"). The offline tests in
+tests/ check the requests it builds against a fake, in-process transport.
 
 A prompt agent is stored in your Foundry project as numbered versions. Each version keeps a model
 (or a connection), instructions and tool declarations on the service. This script:

@@ -1,7 +1,8 @@
 """01 - Your first hosted response.
 
-NOT LIVE-VALIDATED: this script has never been run against a real Microsoft Foundry project.
-The offline tests in tests/ check the request it builds against a fake, in-process transport only.
+Live-validated against a Foundry project with a GlobalStandard gpt-5.4-mini deployment, 2026-12-11
+(a native deployment only; see README.md, "What We Tested, and What We Did Not"). The offline tests in
+tests/ check the request it builds against a fake, in-process transport.
 
 What it does:
   1. reads FOUNDRY_PROJECT_ENDPOINT and FOUNDRY_MODEL_DEPLOYMENT (there is no default for either),

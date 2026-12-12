@@ -1,6 +1,6 @@
 # Model Connections: A Native Deployment or a Connection to Another Model?
 
-> **NOT LIVE-VALIDATED.** Nothing in this guide has been run against a real Microsoft Foundry project. The script in Part B ran only against a fake service in this folder's offline tests. Those tests check what the script sends and what it prints. They cannot tell you what your project allows. See [README.md](README.md) for the whole extra.
+> **Live-validated against a Foundry project with a GlobalStandard gpt-5.4-mini deployment, 2026-12-11**, for Part B only: the listing script ran once for real. **Not validated live:** Part A (the instructor guide and the portal steps), a real project connection, and Foundry User as the only role. See [README.md](README.md) for the whole extra, and the end of this guide for what stays unverified.
 
 Welcome! Every lab in this folder sends text to a **model** that runs in the cloud. Your code never says "use this model file". It names something that exists in your Foundry project, and the project works out the rest. This guide explains the two kinds of names you can use, and helps you decide which one is safe for a class.
 
@@ -176,7 +176,7 @@ with (
 
 What the script does, in words: it signs in with `DefaultAzureCredential` (your `az login` session), opens your project, and makes two **read** requests, one for deployments and one for connections. Each list sits in its own `try`, so if one list is not allowed, you still see the other. It prints the names and types of the connections and *nothing else about them*: the address, the credentials and the metadata of a connection can hold secrets, and the script never asks the service for credentials.
 
-We did not run this script against a real project. The offline tests run it against a fake service and check that it sends only `GET` requests and never prints a secret.
+We ran this script once against a real project. It sent two `GET` requests and printed both lists. The offline tests also run it against a fake service and check that it sends only `GET` requests and never prints a secret.
 
 ### B2. Run It
 
@@ -184,7 +184,7 @@ We did not run this script against a real project. The offline tests run it agai
 python list_models.py
 ```
 
-The output below comes from the offline fake in `tests/`. The names are made up for the test and are not from a real project:
+The output below comes from the offline fake in `tests/`. The names are made up for the test and are not from a real project. In our live run, the real list had the same columns: one native deployment with its model, version and `GlobalStandard` type, and an empty connections list.
 
 ```text
 Deployments (name | model | version | deployment type | connection)
@@ -198,13 +198,13 @@ Connections (name | type)
 
 * **name** is what your code puts in `FOUNDRY_MODEL_DEPLOYMENT` for a native deployment.
 * **model** and **version** are what your project says is behind that name. `not reported` means that the project did not say, which is not the same as "nothing".
-* **deployment type** says how the deployment is hosted and billed. `Standard` is an example.
+* **deployment type** says how the deployment is hosted and billed. `Standard` and `GlobalStandard` are examples.
 * **connection** is `none (native)` for a native deployment. A name means that the deployment comes through that connection.
 * **Connections** show only a name and a type. The list does not show which models a connection exposes. Ask your instructor, or open **Models > Connections** in the portal.
 
 Two results are valid and not mistakes:
 
-* `could not list: Sign-in or permission problem ...` means that your role may not read that list. Write "not allowed" in the table below and move on. (We have not verified which roles may list deployments or connections.)
+* `could not list: Sign-in or permission problem ...` means that your role may not read that list. Write "not allowed" in the table below and move on. (Both lists worked in our live run, but the account held broader roles than Foundry User, so which roles may list deployments or connections is UNVERIFIED.)
 * An empty connections list means that your project has no connections.
 
 Every service error that these scripts explain ends with the sentence `No other model, connection or endpoint was tried.` Some of those messages mention `FOUNDRY_MODEL_DEPLOYMENT`, which this script does not use. Ignore that part here.
@@ -236,15 +236,15 @@ You set `FOUNDRY_MODEL_DEPLOYMENT` to a connection reference and then run `01_fi
 | B4.2 | A named connection means that the deployment comes through that connection, so the model runs in the destination, not in your resource. An empty result proves nothing: we have not verified that the service lists connected models this way |
 | B4.3 | Native: `<your-deployment-name>`. Connection: `<connection-name>/<model-name>`. The model name, or the gateway's alias, comes from the instructor or from **Models > Connections** in the portal, because the listing does not show it |
 | B4.4 | The owner of the destination. They could delete the deployment, rotate a key, withdraw the project's access, move an alias to another model or retire the model. A refused request shows up as an error, but an alias that silently points at another model does not, which is why A3 asks for the backend in writing |
-| B5 | It prints the note "`FOUNDRY_MODEL_DEPLOYMENT` looks like a project connection ('<connection-name>/<model-name>'), not a deployment name, so this script does not look it up ...". It sends **no** deployment lookup. It then sends the prompt with the reference as the model. If the service refuses it, the script prints the explained error and stops, and says that no other model, connection or endpoint was tried. Whether the service accepts a connection reference on this direct route is not verified |
+| B5 | It prints the note "`FOUNDRY_MODEL_DEPLOYMENT` looks like a project connection ('<connection-name>/<model-name>'), not a deployment name, so this script does not look it up ...". It sends **no** deployment lookup. It then sends the prompt with the reference as the model. If the service refuses it, the script prints the explained error and stops, and says that no other model, connection or endpoint was tried. In our live run, an invented reference was refused with HTTP 400 (connection not found), which shows that the service reads the part before the slash as a connection name. A real connection was not tested |
 
 ## What This Guide Did Not Verify
 
 | Not verified | Why it matters |
 |---|---|
-| That the Responses route on the project endpoint accepts `<connection-name>/<model-name>` when you call it directly (`01_first_response.py`) | the Learn page describes the reference for agents. `03_prompt_agent.py` and `04_agent_framework.py` store it in an agent, which is the documented use |
-| That a deployment that comes through a connection reports its connection name in the list | the SDK has a `connection_name` field, but we did not see a real list |
-| The real status code for a deleted or unreachable connection | the scripts handle it safely, but the exact hint may differ |
+| That the Responses route on the project endpoint accepts a real `<connection-name>/<model-name>` when you call it directly (`01_first_response.py`) | our project had no connection. An invented reference was read as a connection name and refused (HTTP 400), both on this direct route and when an agent was invoked (`03_prompt_agent.py`). `03_prompt_agent.py` and `04_agent_framework.py` store the reference in an agent, which is the documented use |
+| That a deployment that comes through a connection reports its connection name in the list | the SDK has a `connection_name` field, but the real list that we saw had no connected deployment |
+| The real status code for a deleted or unreachable connection | an invented connection gave HTTP 400. For a real connection that was deleted or cannot be reached, the scripts handle it safely, but the exact hint may differ |
 | Which roles may list deployments and connections | Part B may show `could not list` |
 | How usage on a connected model is billed, and which quota applies | ask the destination's owner |
 | Which role the destination must grant to the project's managed identity | the Learn page does not name one |

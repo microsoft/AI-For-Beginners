@@ -1,6 +1,6 @@
 """Offline tests for the documents, the requirements and the source files of this folder.
 
-NOT LIVE-VALIDATED: nothing here contacts a Microsoft Foundry project. Most tests only read files. Two groups run
+OFFLINE TESTS: nothing here contacts a Microsoft Foundry project. Most tests only read files. Two groups run
 code in this process against the fake service: the listing script in 02_model_connections.md, and the scripts that
 the cost table in the README describes.
 
@@ -247,10 +247,12 @@ class RequirementsTests(unittest.TestCase):
             with self.subTest(line=line):
                 self.assertRegex(line, r"^[A-Za-z0-9][A-Za-z0-9_.\-]*==\d+(\.\d+)+$")
 
-    def test_the_header_says_it_is_not_live_validated_and_names_the_python_range(self):
+    def test_the_header_names_the_live_run_and_the_python_range(self):
         header = "\n".join(line for line in read(REQUIREMENTS).split("\n") if line.startswith("#"))
-        self.assertIn("NOT LIVE-VALIDATED", header)
+        self.assertIn("Live-validated " + fc.LIVE_SCOPE, header)
+        self.assertNotIn("NOT LIVE-VALIDATED", header)
         self.assertIn("3.11 to 3.14", header)
+        self.assertIn("Only 3.13 was exercised", header)
 
     def test_the_packages_that_the_scripts_use_are_pinned(self):
         pinned = {line.split("==")[0].lower() for line in self.pins()}
@@ -280,9 +282,10 @@ class RequirementsTests(unittest.TestCase):
 
 class SourceTests(unittest.TestCase):
     def test_no_file_names_a_model(self):
+        # The one place that may name the model is the sentence that says what the live run used.
         for path in [*DOCS, REQUIREMENTS, DATASET, *CODE, *TESTS]:
             with self.subTest(file=path.name):
-                match = MODEL_NAMES.search(read(path))
+                match = MODEL_NAMES.search(read(path).replace(fc.LIVE_SCOPE, ""))
                 self.assertIsNone(match, match and f"{match.group(0)!r} is a model name: the learner chooses one")
 
     def test_no_file_holds_an_identifier_or_anything_that_looks_like_a_key(self):
@@ -361,11 +364,16 @@ class SourceTests(unittest.TestCase):
         }
         self.assertLessEqual({"Agent", "FoundryChatClient", "FoundryAgent"}, imported)
 
-    def test_every_python_file_says_that_it_is_not_live_validated(self):
-        for path in [*CODE, *TESTS, THIS_FILE]:
+    def test_every_python_file_says_what_was_and_was_not_run_live(self):
+        for path in CODE:
             with self.subTest(file=path.name):
                 docstring = ast.get_docstring(ast.parse(read(path))) or ""
-                self.assertIn("not live-validated", docstring.lower())
+                self.assertIn("Live-validated " + fc.LIVE_SCOPE, docstring.replace("\n", " "))
+                self.assertNotIn("not live-validated", docstring.lower())
+        for path in [*TESTS, THIS_FILE]:
+            with self.subTest(file=path.name):
+                docstring = ast.get_docstring(ast.parse(read(path))) or ""
+                self.assertIn("offline tests", docstring.lower())
 
 
 # --------------------------------------------------------------------------------------
@@ -374,10 +382,11 @@ class SourceTests(unittest.TestCase):
 
 
 class DocumentTests(unittest.TestCase):
-    def test_each_document_says_up_front_that_it_is_not_live_validated(self):
+    def test_each_document_says_up_front_what_was_run_live(self):
         for path in DOCS:
             with self.subTest(file=path.name):
-                self.assertIn("NOT LIVE-VALIDATED", read(path)[:700])
+                self.assertIn(fc.LIVE_SCOPE, read(path)[:900])
+                self.assertNotIn("NOT LIVE-VALIDATED", read(path))
 
     def test_each_document_has_one_title_unique_anchors_and_no_skipped_heading_level(self):
         for path in DOCS:
@@ -686,6 +695,68 @@ class CostTableTests(unittest.TestCase):
         requests, calls = table[COST_KEYS["listing"]]
         self.assertEqual(calls, 0)
         self.assertIn(f"Cost: {requests} requests, no model calls", readme)
+
+
+class LiveRunClaimTests(unittest.TestCase):
+    """The live label must say what ran, and no more: the label, the banner and the status table stay together."""
+
+    @staticmethod
+    def status() -> dict[str, str]:
+        rows = {}
+        for cells in table_rows(body_of(read(README), "What We Tested, and What We Did Not")):
+            if len(cells) == 3:
+                rows[without_ticks(cells[0])] = cells[1].replace("*", "")
+        return rows
+
+    def test_the_status_table_claims_a_live_run_only_for_what_ran(self):
+        status = self.status()
+        for name in (
+            "Script 01, the first response",
+            "The listing in part 2 of 02_model_connections.md",
+            "Script 03, the prompt agent",
+            "Script 04, all 20 questions",
+        ):
+            with self.subTest(row=name):
+                self.assertEqual(status[name], "Executed in full")
+        self.assertEqual(status["Script 04 with --limit 5"], "Executed (smoke)")
+
+    def test_the_status_table_keeps_what_was_not_run_visible(self):
+        status = self.status()
+        for name in (
+            "A real project connection, and part A of 02_model_connections.md",
+            "Malformed tool arguments, live",
+            "HTTP 429 (quota)",
+            "Any other model or deployment type",
+            "Python 3.11, 3.12 and 3.14",
+            "macOS and Linux",
+            "The portal steps and role names",
+        ):
+            with self.subTest(row=name):
+                self.assertEqual(status[name], "Not run")
+        self.assertEqual(status["Foundry User as the only role"], "Unverified")
+
+    def test_the_status_table_names_the_run_that_the_label_describes(self):
+        self.assertIn(fc.LIVE_SCOPE, body_of(read(README), "What We Tested, and What We Did Not"))
+
+    def test_the_banner_and_the_readme_name_what_the_live_run_did_not_cover(self):
+        self.assertTrue(fc.BANNER.startswith("Live-validated " + fc.LIVE_SCOPE))
+        for what in ("project connections", "other models", "Foundry User as the only role"):
+            with self.subTest(item=what):
+                self.assertIn(what, fc.BANNER)
+                self.assertIn(what, read(README)[:900])
+
+    def test_the_foundry_user_claim_is_called_unverified(self):
+        self.assertRegex(read(README), r"Foundry User is enough \(UNVERIFIED\)")
+        self.assertIn("UNVERIFIED", read(GUIDE))
+
+    def test_the_cost_table_gives_minimums_and_the_text_says_what_the_live_run_sent(self):
+        cost = body_of(read(README), "Cost")
+        self.assertIn("(at least)", cost)
+        self.assertIn("minimums", cost)
+        self.assertIn("49 requests, 45 of them model calls", cost)
+
+    def test_the_model_line_is_explained_as_the_deployment_name(self):
+        self.assertIn("in our live run it was the deployment name", read(README))
 
 
 if __name__ == "__main__":

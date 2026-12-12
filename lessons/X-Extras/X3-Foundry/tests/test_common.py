@@ -1,6 +1,6 @@
 """Offline tests for foundry_common.py: the dataset, the scorer, the lookup tool and the message helpers.
 
-NOT LIVE-VALIDATED: these tests show what the helpers compute, not what a real Foundry service answers.
+OFFLINE TESTS: these tests show what the helpers compute, not what a real Foundry service answers.
 They need no Azure account, no model and no network.
 
 Run them from the lesson folder:
@@ -571,6 +571,21 @@ class DescribeTests(unittest.TestCase):
                 self.assertIn("no other deployment is tried", text)
                 self.assertIn(fc.PORTAL_CHECK, text)
                 self.assertNotIn("SECRET", text)
+
+    def test_a_failed_lookup_says_what_the_status_means(self):
+        hints = {
+            404: "has no deployment with that name",
+            403: "may not be allowed to read deployments",
+            500: "the prompt that follows is the real test",
+        }
+        for status, hint in hints.items():
+            with self.subTest(status=status):
+                text = fc.describe_deployment("a-deployment", error=StubError(status))
+                self.assertIn(f"HTTP {status}", text)
+                self.assertIn(hint, text)
+                self.assertNotIn("SECRET", text)
+                for other in set(hints) - {status}:
+                    self.assertNotIn(hints[other], text)
 
     def test_the_connection_note_is_honest_about_what_is_not_verified(self):
         self.assertIn("not verified", fc.CONNECTION_NOTE)

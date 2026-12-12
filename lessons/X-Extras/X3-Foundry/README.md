@@ -1,6 +1,6 @@
 # Use Microsoft Foundry in the Cloud (Optional Extra)
 
-> **NOT LIVE-VALIDATED.** The scripts in this folder have never been run against a real Microsoft Foundry project. We checked them only against a fake service in offline tests (see [What We Tested, and What We Did Not](#what-we-tested-and-what-we-did-not)).
+> **Live-validated against a Foundry project with a GlobalStandard gpt-5.4-mini deployment, 2026-12-11**, with a native deployment only. **Not validated live:** project connections, other models, Foundry User as the only role, HTTP 429 limits, malformed tool arguments, and any system other than Windows with Python 3.13 (see [What We Tested, and What We Did Not](#what-we-tested-and-what-we-did-not)).
 >
 > **This extra needs an Azure subscription, and it can cost money** (see [Cost](#cost)). If you do not have a subscription, start with [Foundry Local](../X2-FoundryLocal/README.md), which runs a model on your own computer with no account.
 
@@ -82,7 +82,7 @@ Script 01 is the simplest case: your code sends a prompt straight to a deploymen
 | What you must clean up | nothing that you created by hand | the disposable agent. The scripts delete it in a `finally` block |
 | What you pay for | model tokens | model tokens (an agent run is billed for its model calls plus any tools; this extra uses no service-side tool) |
 
-* **Each question starts fresh** in both routes. Within one question, the follow-up request after a tool call refers to the previous response by its ID: both routes send `previous_response_id` for that follow-up. We confirmed this only against the offline fake, not against a real service.
+* **Each question starts fresh** in both routes. Within one question, the follow-up request after a tool call refers to the previous response by its ID: both routes send `previous_response_id` for that follow-up. Our live run confirmed that a real service accepts this follow-up in script 03 and in both routes of script 04.
 * An `Agent` in your Python process is **not** a Foundry-hosted agent. Deploying a hosted agent, and building systems of several agents, are out of scope for this extra.
 * The scripts use no older Assistants API (threads and runs) and no preview-only feature.
 
@@ -97,20 +97,20 @@ In a class, your instructor usually prepares the project, the deployment and the
 | A model deployment in that project | a deployment whose model supports the Responses API and tool calling, in a region where you have quota. This extra does not recommend a model: ask your instructor which deployment to use. It should stay available for at least six months after your class, so check its retirement date |
 | Microsoft Entra sign-in | the Azure CLI, signed in with `az login` ([install it](https://learn.microsoft.com/cli/azure/install-azure-cli)) |
 | A role | **Foundry User** on your project or its Foundry resource (see below) |
-| Python | 3.11 to 3.14. The scripts stop with a message outside this range. We ran only the offline tests, on Python 3.13.14 |
+| Python | 3.11 to 3.14. The scripts stop with a message outside this range. Our offline tests and our live run used Python 3.13.14 on Windows only |
 | Disk space | about 110 MB for the Python packages |
-| Time | we have no live timings. The first start of each script takes a while because Python loads large packages (30 to 60 seconds in our offline runs on a busy Windows computer) |
+| Time | measured once on Windows, so not a promise: script 01 took about 10 seconds, script 03 about 24 (creating the agent took about 11 of them), script 04 with `--limit 5` about 36, and the full script 04 about 78. Signing in can add about a second while the sign-in library tries other credential sources before it uses your `az login` session. The first start of each script can take longer because Python loads large packages (30 to 60 seconds in some of our offline runs on a busy Windows computer) |
 
 If you have not set up Python for the course yet, start with [How to run the code](../../0-course-setup/how-to-run.md).
 
 ### The Role You Need: Foundry User
 
-**Foundry User** is the least-privilege role that Microsoft Learn recommends for people who build and test agents and use deployed models. Ask for it, not for Owner or Contributor.
+**Foundry User** is the least-privilege role that Microsoft Learn recommends for people who build and test agents and use deployed models. Ask for it, not for Owner or Contributor. **We have not verified that Foundry User is enough (UNVERIFIED):** the account that we used for our live run also held broader roles, so the run does not show what Foundry User alone can do.
 
 * **Name:** Foundry User was called **Azure AI User** until Microsoft renamed the Foundry roles. The permissions did not change. Older pages, and some places in the portal, may still show the old name while the rename rolls out.
 * **Scope:** Microsoft's role page says to assign it on the **Foundry resource**, and the SDK overview says on the **Foundry project**. Ask for it on the project, and if sign-in or calls still fail, ask for it on the resource. We have not verified which scope is enough for every call in this extra.
 * **What it cannot do:** create projects or accounts, manage model deployments, or publish agents. This extra needs none of those.
-* **The read-only lookups:** scripts 01 and 04 read your deployment's details, and part 2 lists deployments and connections. We have not verified that Foundry User may read all of them. If a lookup is refused, the script says that the model identity is `UNVERIFIED` and carries on with the deployment you named. It never switches to another one.
+* **The read-only lookups:** scripts 01 and 04 read your deployment's details, and part 2 lists deployments and connections. These lookups worked in our live run, but the account held broader roles, so we have not verified that Foundry User alone may read them. If a lookup is refused, the script says that the model identity is `UNVERIFIED` and carries on with the deployment you named. It never switches to another one.
 * **Who grants it:** an owner of the project or the resource. In the Foundry portal, an owner opens **Manage**, then **Project details**, then **Users**, then **Add user**.
 * **In scripts:** Microsoft Learn advises using a role's definition ID instead of its name while the rename rolls out. This extra assigns no roles in code, so it needs neither.
 
@@ -124,13 +124,13 @@ Read more in Microsoft's pages on [quotas](https://learn.microsoft.com/azure/fou
 
 ### Cost
 
-> **Running these scripts is not free.** We have not run them live, so we cannot tell you what they cost. Use this section to estimate it before you run anything.
+> **Running these scripts is not free.** We measured request counts and tokens once, in a live run, but we quote no prices and cannot tell you what it cost in money. Use this section to estimate it before you run anything.
 
 * Standard deployment types bill **per token**: the tokens in your prompt plus the tokens in the answer. A *provisioned* deployment type bills for reserved capacity by the hour, whether or not it handles requests. Script 01 prints your deployment's type.
 * An agent run is billed for its model calls, plus any tools that the service runs. This extra uses no service-side tool.
 * We quote no prices, because they depend on the model, the region and the deployment type. Use Microsoft's [guide to estimating costs](https://learn.microsoft.com/azure/foundry/how-to/estimate-costs) with your own price list.
 
-| Script | Requests it sends | Of which model calls |
+| Script | Requests it sends (at least) | Of which model calls (at least) |
 |---|---|---|
 | `01_first_response.py` | 2 | 1 |
 | the listing in part 2 | 2 | 0 |
@@ -138,9 +138,9 @@ Read more in Microsoft's pages on [quotas](https://learn.microsoft.com/azure/fou
 | `04_agent_framework.py --limit 5` | 18 | 14 |
 | `04_agent_framework.py` (all 20 questions) | 48 | 44 |
 
-*Requests* include the read-only lookups and the create and delete calls for an agent. *Model calls* are the Responses requests that use tokens. The counts assume that the model calls the tool once for the tool question. If it calls the tool more often, the script sends more requests, up to a fixed limit.
+*Requests* include the read-only lookups and the create and delete calls for an agent. *Model calls* are the Responses requests that use tokens. The counts are **minimums**: they assume that the model calls the tool once, for the tool question, and never on a labelling question. If it calls the tool more often, the script sends more requests, up to a fixed limit. In our live run the full script 04 sent 49 requests, 45 of them model calls, because in Route 2 the model called the tool on one labelling question.
 
-A full run of script 04 uses roughly 10,000 to 15,000 tokens. That is a rough estimate from the size of the prompts, not a measurement. Script 04 prints the real totals when it finishes.
+A full run of script 04 uses roughly 10,000 to 15,000 tokens. That is a rough estimate from the size of the prompts. Our one live run measured about 12,400 tokens, both routes together. Script 04 prints the real totals when it finishes.
 
 * Cost data can take 8 to 24 hours to show up in Azure. A budget in Azure Cost Management sends alerts, but it does not stop spending. See [Manage costs](https://learn.microsoft.com/azure/foundry/concepts/manage-costs).
 * Delete what you no longer need (see [Step 8](#step-8-clean-up)).
@@ -215,7 +215,7 @@ python 01_first_response.py
 The script does two things:
 
 1. It **looks up** your deployment (read-only) and prints what your project says is behind the name: the publisher, the model, its version, the deployment type and the capabilities. A deployment name is only a nickname, so read this report before you trust any answer. The report cannot show the cloud, the region or the upgrade policy: check those in the portal, and check the model's [retirement date](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule).
-2. It sends one short, made-up prompt ("Explain what a perceptron is in one sentence.") with `responses.create`, and prints the answer, the model name that the service reports, the latency and the token counts. The latency includes your first sign-in.
+2. It sends one short, made-up prompt ("Explain what a perceptron is in one sentence.") with `responses.create`, and prints the answer, the name that the service reports in the `Model:` line (in our live run it was the deployment name, so read the deployment report above it to learn the real model), the latency and the token counts. The latency includes your first sign-in.
 
 Cost: 2 requests, 1 model call. If the lookup is refused, the script says that the model identity is **UNVERIFIED** and sends the prompt to the deployment you named. It never tries another deployment.
 
@@ -235,7 +235,7 @@ Cost: 2 requests, no model calls.
 python 03_prompt_agent.py
 ```
 
-The script creates a prompt agent with a unique, disposable name (`ai4beg-disposable-` followed by 12 random characters), reads the stored version back to show which model (or connection) it uses, asks it one labelling question and one tool question, and then deletes the agent in a `finally` block, so the cleanup runs even when something fails. Cost: 6 requests, 3 model calls.
+The script creates a prompt agent with a unique, disposable name (`ai4beg-disposable-` followed by 12 random characters), reads the stored version back to show which model (or connection) it uses, asks it one labelling question and one tool question, and then deletes the agent in a `finally` block, so the cleanup runs even when something fails. Cost: 6 requests, 3 model calls. Creating the agent took about 11 seconds in our live run, so do not stop the script while it waits.
 
 ### Step 7: Compare the two Agent Framework routes
 
@@ -259,7 +259,7 @@ The script also checks the tool path. The tool, `lookup_lesson`, accepts only a 
 
 ## How to Read the Output
 
-Scripts 01, 03 and 04 each print a **NOT LIVE-VALIDATED** line first. After that:
+Scripts 01, 03 and 04 each print a **Live-validated** line first (it says what was and was not run live). After that:
 
 * **The deployment report** (script 01, and the start of script 04) shows the publisher, the model, the version, the deployment type and the capabilities. If it says **UNVERIFIED**, the model identity is not confirmed: check the deployment in the portal and write down what you find.
 * **`Score: N of M correct; ...`** always shows its denominator. A **confusion table** follows. Each row is the label we expected, and each column is what the model said, so a number off the diagonal is a mistake.
@@ -279,7 +279,7 @@ Script 04 is also a small evaluation. You measure how well each route labels que
 4. **Write the denominator.** Report "N of 20", never a bare percentage. If you used `--limit`, N is smaller.
 5. **Read the confusion table.** Look for the largest number off the diagonal.
 6. **Review one error by hand.** Script 04 prints the first wrong answer for each route, if there is one. Decide whether it is a *model error*, an *arguable label* (a person could also choose the model's label), or a *scorer problem*. For example, the answer "I think this is a setup question" is scored `invalid` because its first word is "i". The model may be right, but the scorer is strict.
-7. **Look at latency and usage.** Compare the mean latency and the tokens of the two routes. The first call includes your sign-in, and the tool question costs an extra request, so read these numbers with care.
+7. **Look at latency and usage.** Compare the mean latency and the tokens of the two routes. The first call includes your sign-in, and the tool question costs an extra request, so read these numbers with care. A tool can also pull a model away from the labelling job: in our live run, one Route 2 answer was scored `invalid` because the model called `lookup_lesson` on a labelling question and answered with a lesson path instead of a label.
 8. **Write it down.** Record the score with its denominator, the model and version from the deployment report, the deployment type, the date, and any change you made to the instructions. Do not write a score that your own run did not print. This README contains none, on purpose.
 
 Two limits to remember. A difference of one or two answers between the routes says nothing about which route is better: 20 questions are too few, and a model can answer differently each time. And the scripts do not turn on tracing or service-side evaluation. Foundry offers both. If your instructor wants you to try them, use made-up or consented data, remove personal details first, and keep the run small. Do not use a model as the grader here, because we want a score that you can check by hand.
@@ -314,27 +314,37 @@ When the service answers with an error, the scripts print a short explanation on
 | `This extra is written for Python 3.11 to 3.14; you are running X.Y.` | your Python is outside the supported range | create the virtual environment with Python 3.11 to 3.14 |
 | `Sign-in or permission problem. Run az login, then check that your account has the Foundry User role ...` | HTTP 401 or 403, or no sign-in was found | run `az login`, ask an owner to check your role, and check for stray `AZURE_` variables (Step 2) |
 | `Not found (HTTP 404). Check the project endpoint and that the deployment named in FOUNDRY_MODEL_DEPLOYMENT exists in this project.` | the endpoint or the deployment name is wrong | copy both from the portal again. The name is the deployment's name, not the model's |
-| `The service rejected the request (HTTP 400). ...` | the deployment may be missing, unavailable or not usable for this call | ask your instructor, and check that its model works with the Responses API and with tools |
+| `The service rejected the request (HTTP 400). ...` | the deployment may be missing, unavailable or not usable for this call. In our live run, an invented `<connection-name>/<model-name>` reference also got this answer | ask your instructor, and check that its model works with the Responses API and with tools |
 | `Rate or quota limit (HTTP 429). ...` | the deployment's quota is used up | wait a minute and run again, use `--limit 5`, or ask for more quota |
 | `The run stopped with an error that is not an HTTP answer from the service (...)` | the request never got an answer | check your network, any VPN or proxy, and the project endpoint |
 | a message that says *connection* instead of *deployment* | you set `FOUNDRY_MODEL_DEPLOYMENT` to a project connection, and it is missing, unavailable or not allowed | read [`02_model_connections.md`](02_model_connections.md). The script stops and does not fall back to a native deployment |
-| `Deployment lookup failed (HTTP n), so the model identity is UNVERIFIED ...` | your account may not be allowed to read deployments | the run goes on. Check the deployment in the portal and write down what you find |
+| `Deployment lookup failed (HTTP n), so the model identity is UNVERIFIED ...` | the lookup got no usable answer. HTTP 404 means that your project has no deployment with that name. HTTP 401 or 403 means that your account may not be allowed to read deployments | the run goes on. For a 404, check the name. For a 401 or 403, ask your instructor. Either way, check the deployment in the portal and write down what you find |
 | `Stopped during <stage>.` | script 04 names the step where it stopped, then explains the cause as above | fix the cause, then run again |
 | `WARNING: could not delete the disposable agent '<name>' ...` | the cleanup failed, so the agent may still exist | delete it in the Foundry portal. Agents from this extra start with `ai4beg-disposable-` |
 | `The model did NOT call lookup_lesson, so its answer did not use the tool.` (script 04) or `The agent did NOT call lookup_lesson, so this answer did not use the tool.` (script 03) | the model answered without the tool | models do this sometimes. Run again and report the result as it is. A model that never calls tools does not suit this lab |
 | `N answers did not end normally: ...` | the service stopped some answers early, so the score may undercount | read the reason that is printed, and try again |
 | Agent Framework logs a notice about tool declarations (Route 2) | expected, see [How to Read the Output](#how-to-read-the-output) | nothing to do |
 | PowerShell refuses to run `Activate.ps1` | script execution is restricted on your computer | run Python straight from the environment: `.venv\Scripts\python.exe 01_first_response.py` |
-| a slow first start | the packages are large | wait. In our offline runs each start took 30 to 60 seconds on a busy Windows computer |
+| a slow first start | the packages are large | wait. In some of our offline runs each start took 30 to 60 seconds on a busy Windows computer. In our live run script 01 took about 10 seconds in all |
 
 ## What We Tested, and What We Did Not
 
 | What | Status | Details |
 |---|---|---|
 | The offline tests in `tests/` | **Executed** | all of them pass on Python 3.13.14 on Windows, which is our only lane. They check the request shapes, the scorer, the tool guard rails, the cleanup and this README against a fake service. One test, the dataset comparison with the Foundry Local extra, is skipped when that folder is missing |
-| A real Foundry project, deployment, agent or connection | **Not run** | no script in this folder has ever sent a request to a hosted service. Everything above that describes live behaviour comes from Microsoft Learn and from the installed package source |
-| Any model, score, latency, token count or cost | **Not run** | no model was called, so this README contains no measured value of any of these |
-| Python 3.11, 3.12 and 3.14 | **Not run** | the packages' metadata allows them, but we did not run the tests there |
+| Script 01, the first response | **Executed in full** | one live run against a Foundry project with a GlobalStandard gpt-5.4-mini deployment, 2026-12-11, with a native deployment: 2 requests, 1 model call, about 10 seconds, response status `completed`. The deployment report matched the deployment, and the `Model:` line printed the deployment name |
+| The listing in part 2 of `02_model_connections.md` | **Executed in full** | 2 read-only requests. The deployment list showed our deployment with its model, version and type, and the connections list was empty. The account held broader roles than Foundry User, so this does not show what Foundry User alone can read |
+| Script 03, the prompt agent | **Executed in full** | 6 requests, 3 model calls, about 24 seconds (creating the agent took about 11 of them). The stored version used the deployment, the tool round trip worked, the agent was deleted, and a later look-up found no agent of ours left over |
+| Script 04 with `--limit 5` | **Executed (smoke)** | 18 requests, 14 model calls, about 36 seconds. Both routes got 4 of 5 right |
+| Script 04, all 20 questions | **Executed in full** | 49 requests, 45 model calls (the cost table gives minimums), about 78 seconds, about 12,400 tokens. Route 1 got 18 of 20 right and Route 2 got 17 of 20, with one `invalid` answer (see [Evaluation exercise](#evaluation-exercise)). This is one run: the scores do not show which route is better |
+| A wrong deployment name or an invented connection reference | **Executed** | an unknown deployment name gave HTTP 404 and an invented `<connection-name>/<model-name>` reference gave HTTP 400 (connection not found). Scripts 01, 03 and 04 stopped with the messages in [Troubleshooting](#troubleshooting). Script 03 still deleted its agent, and script 04 tried neither Route 2 nor another model |
+| A real project connection, and part A of `02_model_connections.md` | **Not run** | our project had no connection, so only an invented reference was tried |
+| Foundry User as the only role | **Unverified** | the account that we used for the live run also held broader roles. Microsoft Learn's recommendation is the only evidence that Foundry User is enough |
+| Malformed tool arguments, live | **Not run** | we could not make a real model send them. The offline tests check that they never run the tool |
+| HTTP 429 (quota) | **Not run** | it needs a deployment with a low quota |
+| Any other model or deployment type | **Not run** | the live run used one deployment |
+| Everything else that describes live behaviour | **Not run** | it comes from Microsoft Learn and from the installed package source |
+| Python 3.11, 3.12 and 3.14 | **Not run** | the packages' metadata allows them, but we did not run the tests or the scripts there. Our live run used Python 3.13.14 on Windows |
 | macOS and Linux | **Not run** | the bash commands are written from the PowerShell ones and have not been run |
 | The portal steps and role names | **Not run** | they come from Microsoft Learn as we read it. We did not click through the portal, and menu names move |
 | Newer package releases | **Not run** | newer releases exist than the ones pinned in `requirements.txt`. Upgrade only after you re-run the offline tests |
@@ -347,9 +357,9 @@ The tests in `tests/` need no account, no sign-in and no network. They use fake 
 python -m unittest discover -s tests
 ```
 
-Run it from this folder, with the virtual environment active. In our runs it took one to two minutes on a quiet computer and about ten minutes on a very busy one, mostly because Python loads the large packages. You should see `OK` at the end. One test, which compares the dataset with the Foundry Local extra's copy, is skipped when that folder is missing.
+Run it from this folder, with the virtual environment active. In our runs it took about 8 seconds on a quiet computer and several minutes on a very busy one, mostly because Python loads the large packages. You should see `OK` at the end. One test, which compares the dataset with the Foundry Local extra's copy, is skipped when that folder is missing.
 
-Passing these tests shows that the *code* builds the requests that we expect. It does **not** show that a real Foundry service accepts them.
+Passing these tests shows that the *code* builds the requests that we expect. It does **not** show that a real Foundry service accepts them: the live run in the table above is a separate check, and it covers only what the table says.
 
 ## Files in This Folder
 

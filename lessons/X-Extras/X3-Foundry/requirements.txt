@@ -1,8 +1,8 @@
-# Microsoft Foundry hosted extra (X3). NOT LIVE-VALIDATED.
-# These exact versions were installed and exercised only against an offline fake of the service
-# (see README.md, "Run the offline tests"). Nothing here has been run against a real Foundry project.
+# Microsoft Foundry hosted extra (X3). Live-validated against a Foundry project with a GlobalStandard gpt-5.4-mini deployment, 2026-12-11.
+# These exact versions were installed and exercised against an offline fake of the service (see README.md,
+# "Run the offline tests") and once against a real project (see README.md, "What We Tested, and What We Did Not").
 #
-# Python 3.11 to 3.14. Only 3.13 was exercised.
+# Python 3.11 to 3.14. Only 3.13 was exercised, on Windows.
 # Install into a fresh virtual environment (not the course's conda environment):
 #
 #     pip install -r requirements.txt

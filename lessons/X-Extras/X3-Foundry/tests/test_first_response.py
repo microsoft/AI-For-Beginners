@@ -1,6 +1,6 @@
 """Offline contract tests for 01_first_response.py.
 
-NOT LIVE-VALIDATED: these tests show what the script SENDS to a fake, in-process service. They do not show
+OFFLINE TESTS: these tests show what the script SENDS to a fake, in-process service. They do not show
 what a real Microsoft Foundry project answers. They need no Azure account, no model and no network.
 
 Run them from the lesson folder:

@@ -1,6 +1,6 @@
 """Tests of the test harness itself: they prove that "offline" is real and not just an assumption.
 
-NOT LIVE-VALIDATED: nothing here contacts a Microsoft Foundry project.
+OFFLINE TESTS: nothing here contacts a Microsoft Foundry project.
 """
 
 import json

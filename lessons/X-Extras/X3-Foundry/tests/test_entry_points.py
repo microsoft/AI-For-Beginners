@@ -1,6 +1,6 @@
 """Run each script as a real program, with no settings, to prove it stops early and says why.
 
-NOT LIVE-VALIDATED: these tests never contact a Microsoft Foundry project. Each script is started in its own
+OFFLINE TESTS: these tests never contact a Microsoft Foundry project. Each script is started in its own
 process with the FOUNDRY_* settings removed, so it must stop before it signs in or sends anything. A dead local
 proxy is also set, so that a request that slipped through would fail on this machine instead of leaving it.
 
@@ -78,7 +78,7 @@ class EntryPointTests(unittest.TestCase):
                 self.assertEqual(code, 2, err)
                 self.assertIn("FOUNDRY_PROJECT_ENDPOINT is not set", err)
                 self.assertNotIn("Traceback", err)
-                self.assertEqual(out.strip(), fc.BANNER, "only the not-live-validated banner is printed")
+                self.assertEqual(out.strip(), fc.BANNER, "only the live-validation banner is printed")
 
     def test_with_only_the_endpoint_each_script_asks_for_the_deployment_name_and_offers_no_default(self):
         for script in SCRIPTS:

@@ -1,7 +1,8 @@
 """04 - The same task through Microsoft Agent Framework, with two different owners for the agent.
 
-NOT LIVE-VALIDATED: this script has never been run against a real Microsoft Foundry project.
-The offline tests in tests/ check the requests it builds against a fake, in-process transport only.
+Live-validated against a Foundry project with a GlobalStandard gpt-5.4-mini deployment, 2026-12-11
+(a native deployment only; see README.md, "What We Tested, and What We Did Not"). The offline tests in
+tests/ check the requests it builds against a fake, in-process transport.
 
 Microsoft Agent Framework (the `agent-framework-foundry` package) is a Python library for building agents.
 It can use Foundry in two ways, and this script runs the same questions through both:
@@ -17,8 +18,9 @@ Both routes get the same rubric, the same 20 synthetic questions and the same re
 In both routes the tool runs here, in your code, and its arguments are checked first: a malformed call never
 runs it. No route falls back to another model, connection or endpoint: the first failure stops the run.
 
-Requests: about 50 small ones (about 44 of them model calls), roughly 10,000 to 15,000 tokens in all (an
-estimate, not a measurement), billed to your Azure subscription. `--limit 5` uses only the first 5 questions.
+Requests: at least 48 small ones (at least 44 of them model calls; our live run made 49 and 45), roughly
+10,000 to 15,000 tokens in all (about 12,400 in our live run), billed to your Azure subscription. The model may call
+the tool on a labelling question, which adds a request. `--limit 5` uses only the first 5 questions.
 Run it:  python 04_agent_framework.py     or     python 04_agent_framework.py --limit 5
 If the script is killed before it can clean up, delete agents named "ai4beg-disposable-*" in the portal.
 """

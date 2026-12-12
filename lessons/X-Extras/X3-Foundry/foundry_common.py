@@ -1,7 +1,8 @@
 """Shared helpers for the hosted Foundry extra (X3).
 
-NOT LIVE-VALIDATED: nothing in this folder has been run against a real Microsoft Foundry
-project. The tests in tests/ run the code against a fake, in-process transport only.
+Live-validated against a Foundry project with a GlobalStandard gpt-5.4-mini deployment, 2026-12-11
+(a native deployment only; see README.md, "What We Tested, and What We Did Not"). The tests in
+tests/ run the code against a fake, in-process transport only.
 
 This module makes no network calls and imports the Foundry packages only inside the two
 functions that need them, so the scorer, the lookup tool and their tests run without any
@@ -41,7 +42,12 @@ AGENT_NAME_PREFIX = "ai4beg-disposable-"  # lets you find and delete a leftover 
 FIRST_PROMPT = "Explain what a perceptron is in one sentence."
 LOOKUP_QUESTION = "Which lesson in the course covers the perceptron? Use the tool to find it."
 
-BANNER = "NOT LIVE-VALIDATED: this script has never been run against a real Microsoft Foundry project."
+LIVE_SCOPE = "against a Foundry project with a GlobalStandard gpt-5.4-mini deployment, 2026-12-11"
+BANNER = (
+    f"Live-validated {LIVE_SCOPE}, with a native deployment only. "
+    "Not validated live: project connections, other models, Foundry User as the only role. "
+    "See README.md, 'What We Tested, and What We Did Not'."
+)
 
 # The rubric: the same wording is used for every route in this extra.
 RUBRIC = """You sort questions from learners of an AI course into exactly one label.
@@ -209,9 +215,9 @@ def describe_model(model: str | None) -> str:
 
 CONNECTION_NOTE = (
     f"{DEPLOYMENT_VARIABLE} looks like a project connection ('<connection-name>/<model-name>'), not a deployment "
-    "name, so this script does not look it up. Whether the direct Responses route accepts a connection reference "
-    "is not verified here. If the service refuses it, the script stops with that answer and tries nothing else "
-    "(02_model_connections.md explains connections)."
+    "name, so this script does not look it up. A real connection reference is not verified here: in our live run "
+    "an invented one was read as a connection name and refused (HTTP 400). If the service refuses yours, the "
+    "script stops with that answer and tries nothing else (02_model_connections.md explains connections)."
 )
 
 PORTAL_CHECK = (
@@ -235,10 +241,18 @@ def describe_deployment(name: str, details: Any = None, error: BaseException | N
     if error is not None:
         status = getattr(error, "status_code", None)
         detail = f"HTTP {status}" if isinstance(status, int) else type(error).__name__
+        if status == 404:
+            hint = (
+                f"Your project has no deployment with that name. Check {DEPLOYMENT_VARIABLE}: it is the name you "
+                "gave the deployment, not the name of the model."
+            )
+        elif status in (401, 403):
+            hint = "Your account may not be allowed to read deployments."
+        else:
+            hint = "The lookup did not get an answer; the prompt that follows is the real test."
         return (
             f"Deployment lookup failed ({detail}), so the model identity is UNVERIFIED: only the name you set is known. "
-            "The run goes on with that same deployment; no other deployment is tried. Your account may not be "
-            f"allowed to read deployments. {PORTAL_CHECK}"
+            f"The run goes on with that same deployment; no other deployment is tried. {hint} {PORTAL_CHECK}"
         )
     sku = getattr(details, "sku", None)
     deployment_type = _field(getattr(sku, "name", None), 40)

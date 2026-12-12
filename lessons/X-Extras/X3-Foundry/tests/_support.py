@@ -1,6 +1,6 @@
 """Shared fakes for the offline contract tests of the hosted Foundry extra (X3).
 
-NOT LIVE-VALIDATED: these tests prove what the code SENDS, not what a real Foundry service ANSWERS.
+OFFLINE TESTS: these tests prove what the code SENDS, not what a real Foundry service ANSWERS.
 
 Nothing here opens a network connection. The code under test runs for real: the real azure-ai-projects
 client, the real OpenAI client and the real Agent Framework. Only the transport underneath them is swapped
