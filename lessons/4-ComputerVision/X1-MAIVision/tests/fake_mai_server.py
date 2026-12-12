@@ -57,7 +57,7 @@ class FakeMAIServer:
                     return self._send(307, {}, {"Location": outer.redirect_to + self.path})
                 if outer.mode == "ratelimit":
                     return self._send(429, {"error": {"code": "429", "message": "rate limit"}},
-                                      {"Retry-After": "7"})
+                                      {"retry-after-ms": "6600"})  # the live service sends milliseconds
                 if outer.mode == "filter":
                     return self._send(400, {"error": {"code": "content_filter",
                                                       "message": "The request was blocked."}})

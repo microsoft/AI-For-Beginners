@@ -9,7 +9,7 @@ A content refresh. It moves notebooks to current libraries and models, corrects 
 ### Models and AI services
 
 - **DALL·E is retired.** [Multi-modal networks](./lessons/X-Extras/X1-MultiModal/README.md) now presents DALL·E as history and describes the image models that replaced it. The Pixray VQGAN+CLIP library is labelled as a historical example.
-- **New optional lab.** [Generate and edit images with an MAI image model](./lessons/4-ComputerVision/X1-MAIVision/README.md) is a hosted lab that costs money. It is not live-validated, and its client does not follow redirects. The [computer vision overview](./lessons/4-ComputerVision/README.md), the [GANs lesson](./lessons/4-ComputerVision/10-GANs/README.md) and the multimodal lesson link to it.
+- **New optional lab.** [Generate and edit images with an MAI image model](./lessons/4-ComputerVision/X1-MAIVision/README.md) is a hosted lab that costs money. It was tested live on one model on 2026-12-11 (generate and edit), and its client does not follow redirects. The [computer vision overview](./lessons/4-ComputerVision/README.md), the [GANs lesson](./lessons/4-ComputerVision/10-GANs/README.md) and the multimodal lesson link to it.
 - **Language models.** [Lesson 20](./lessons/5-NLP/20-LangModels/README.md) replaces unverified GPT claims and labels the Write With Transformer link as an older GPT-2 demo. The [NLP overview](./lessons/5-NLP/README.md) no longer presents GPT-3 as the example.
 - **Transformers lesson.** [Lesson 18](./lessons/5-NLP/18-Transformers/README.md) drops the OpenGPT3 wording and uses the canonical BERT identifier.
 - **Named entity recognition.** The [lab](./lessons/5-NLP/19-NER/lab/README.md) uses the BiomedBERT model name, and its sample code is fixed.

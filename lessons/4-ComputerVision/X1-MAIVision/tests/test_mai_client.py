@@ -140,6 +140,18 @@ class ErrorTests(unittest.TestCase):
         self.assertEqual(caught.exception.status, 429)
         self.assertIn("7 seconds", str(caught.exception))
 
+    def test_rate_limited_request_does_not_use_up_the_budget(self):
+        with FakeMAIServer("ratelimit") as server:
+            client = make_client(server)
+            with self.assertRaises(mai.MAIRateLimitError):
+                client.generate("anything")
+        self.assertEqual(client.budget.used, 0)
+
+    def test_retry_after_header_is_understood_in_both_forms(self):
+        self.assertEqual(mai._retry_seconds({"retry-after-ms": "50956"}), 51)
+        self.assertEqual(mai._retry_seconds({"Retry-After": "12"}), 12)
+        self.assertIsNone(mai._retry_seconds({}))
+
     def test_redirects_are_reported_and_never_followed(self):
         with FakeMAIServer() as elsewhere:
             with FakeMAIServer("redirect", redirect_to=elsewhere.url) as server:

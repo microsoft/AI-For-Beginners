@@ -77,7 +77,7 @@ The way it works is the following:
 
 ## A modern route: hosted image models
 
-Today, many image generators and editors are built on diffusion models instead of GANs. A diffusion model starts from random noise and removes it step by step, guided by a text prompt. If you want to try a hosted model of this kind, the optional [MAI image models lab](../X1-MAIVision/README.md) shows how to generate and edit images. It needs an Azure account, costs money per image, and has not been live-validated. It does not replace this lesson: here you learn how a generator and a discriminator train against each other.
+Today, many image generators and editors are built on diffusion models instead of GANs. A diffusion model starts from random noise and removes it step by step, guided by a text prompt. If you want to try a hosted model of this kind, the optional [MAI image models lab](../X1-MAIVision/README.md) shows how to generate and edit images. It needs an Azure account, costs money per image, and was tested live on one model on 2026-12-11. It does not replace this lesson: here you learn how a generator and a discriminator train against each other.
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/20)
 

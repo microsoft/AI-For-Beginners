@@ -11,4 +11,4 @@ In this section we will learn about:
 * [Generative Adversarial Networks](10-GANs/README.md)
 * [Object Detection](11-ObjectDetection/README.md)
 * [Semantic Segmentation](12-Segmentation/README.md)
-* [Optional: generate and edit images with an MAI image model](X1-MAIVision/README.md) (hosted, costs money, not live-validated)
+* [Optional: generate and edit images with an MAI image model](X1-MAIVision/README.md) (hosted, costs money, tested live on one model on 2026-12-11)

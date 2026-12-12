@@ -102,7 +102,7 @@ Generated images can reflect biases in training data or misrepresent people and 
 
 ## Trying a hosted text-to-image model
 
-If you want to generate and edit images with a current hosted model, see the optional [MAI image models lab](../../4-ComputerVision/X1-MAIVision/README.md). It needs an Azure account, costs money per image, and has not been live-validated.
+If you want to generate and edit images with a current hosted model, see the optional [MAI image models lab](../../4-ComputerVision/X1-MAIVision/README.md). It needs an Azure account, costs money per image, and was tested live on one model on 2026-12-11.
 
 ## References
 

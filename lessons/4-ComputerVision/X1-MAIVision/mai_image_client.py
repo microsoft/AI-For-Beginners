@@ -4,7 +4,9 @@ Written for the course from the public API description in
 https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image
 It only uses `requests`, so every step is visible to a beginner.
 
-Not live-validated: it has only been run against a local fake server.
+Live status: on 2026-12-11 `generate` and `edit` were run with Microsoft Entra
+ID against one MAI image deployment. API-key sign-in, content-filter errors and
+redirects were only tested against a local fake server.
 """
 
 import base64
@@ -75,6 +77,10 @@ class ImageBudget:
             )
         self.used += 1
 
+    def refund(self):
+        """Give one image back after a request that produced no image."""
+        self.used = max(0, self.used - 1)
+
 
 def validate_size(width, height, limits=Limits()):
     """Raise MAIConfigError before any request if the size breaks a rule."""
@@ -117,7 +123,14 @@ class MAIImageClient:
             timeout=self.timeout,
             allow_redirects=False,  # a redirect could carry your API key to another address
         )
-        return _read_png(response)
+        return self._png_or_refund(response)
+
+    def _png_or_refund(self, response):
+        try:
+            return _read_png(response)
+        except MAIRateLimitError:
+            self.budget.refund()  # a 429 made no image, so it should not use up the budget
+            raise
 
     def edit(self, images, prompt):
         """Return PNG bytes. `images` is a path or bytes, or a list of them (PNG or JPEG)."""
@@ -143,7 +156,7 @@ class MAIImageClient:
             timeout=self.timeout,
             allow_redirects=False,
         )
-        return _read_png(response)
+        return self._png_or_refund(response)
 
 
 def _read_file(path):
@@ -186,7 +199,7 @@ def _raise_for_status(response):
             "so your key is never sent to another address. Check MAI_ENDPOINT.",
         )
     if status == 429:
-        wait = response.headers.get("Retry-After")
+        wait = _retry_seconds(response.headers)
         hint = f" Retry after {wait} seconds." if wait else " Wait a minute and try again."
         raise MAIRateLimitError(status, f"Too many requests.{hint} {message}".strip())
     # The article does not describe the content-filter payload, so this is a
@@ -196,6 +209,18 @@ def _raise_for_status(response):
                           or "safety" in lowered or "responsible ai" in lowered):
         raise MAIContentFilterError(status, f"Blocked by content filtering. {message}")
     raise MAIRequestError(status, message)
+
+
+def _retry_seconds(headers):
+    """Seconds to wait. The live service sends `retry-after-ms`; also accept `Retry-After`."""
+    try:
+        if headers.get("retry-after-ms"):
+            return max(1, round(float(headers["retry-after-ms"]) / 1000))
+        if headers.get("Retry-After"):
+            return max(1, round(float(headers["Retry-After"])))
+    except ValueError:
+        pass
+    return None
 
 
 def _error_message(response):

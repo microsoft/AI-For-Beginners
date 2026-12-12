@@ -1,6 +1,6 @@
 # Optional: Generating and editing images with an MAI image model
 
-> **Status: not live-validated.** The code and notebook in this folder were tested only against a small local fake server that imitates the documented API. Nobody has run them against a real Microsoft Foundry deployment yet. See [Before you start](#before-you-start) for what that means for you.
+> **Status: tested live on one model, with limits.** On 2026-12-11 the `generate` and `edit` operations, Microsoft Entra ID sign-in, size checks, the image budget and the error messages for a wrong deployment name and for too many requests (429) were run against a private test deployment of one MAI image model. API-key sign-in, content-filter errors, redirects, JPEG and multi-image edits, and sizes above 1,048,576 pixels were **not** run live (only some were tested against a local fake server). That test model retires on 2027-05-01, so it does not meet this course's six-month rule; this lab names no default model and does not recommend one. See [Before you start](#before-you-start).
 
 This is an **optional** hosted lab. The rest of the vision lessons run on your own computer. This one calls a model that lives in the cloud, so it needs an Azure account, a deployed model, and it costs money per image.
 
@@ -39,7 +39,9 @@ The notebook uses **5 images** and stops at **10**. Change the budget only if yo
 
 ### Rate limits
 
-New accounts can hit low limits. Learn lists tier 1 at 6 requests per minute for 2.6 models and 2 per minute for 2.5 models, and tier 0 (free) at 0. If you get a "too many requests" error, wait and try again. The code does not retry for you, on purpose, so you never pay for a hidden retry.
+New accounts can hit low limits. Learn lists tier 1 at 6 requests per minute for 2.6 models and 2 per minute for 2.5 models, and tier 0 (free) at 0. If you get a "too many requests" error (HTTP 429, code `RateLimitReached`), wait for the time the service sends in the `retry-after-ms` header (the message shows it in seconds) and try again. A deployment with a very small capacity returns this error often, even for back-to-back single requests. The code does not retry for you, on purpose, so you never pay for a hidden retry. A 429 produced no image, so it does not count against your image budget.
+
+Two other things seen in the live test: a wrong deployment name gives HTTP 404 with code `DeploymentNotFound`, and an edit returns a PNG whose size is not always the size of the input (a 768 x 768 input came back as 1024 x 1024), so read the size of the result instead of assuming it.
 
 ### What you need
 
