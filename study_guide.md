@@ -225,6 +225,7 @@ The [section overview](./lessons/3-NeuralNetworks/README.md) introduces the mode
 
 Notes for this stage:
 
+- Lesson 15 also offers [training Word2Vec and FastText with Gensim](./lessons/5-NLP/15-LanguageModeling/Embeddings-Gensim.ipynb). It trains your own vectors and compares them in a news classifier. Use its [separate requirements](./lessons/5-NLP/15-LanguageModeling/requirements-gensim.txt) with Python 3.11 or 3.12.
 - The [Lesson 9 README](./lessons/4-ComputerVision/09-Autoencoders/README.md) says the TensorFlow notebook's VAE section uses legacy APIs that Keras 3 does not support, and points to a Keras example instead.
 - The [Lesson 11 README](./lessons/4-ComputerVision/11-ObjectDetection/README.md) marks the YOLO articles as historical. Read them for the ideas.
 - The MAI lab creates and edits images. It does not classify or detect, so it does not replace Lessons 7 to 12.
