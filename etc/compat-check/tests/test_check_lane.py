@@ -108,6 +108,8 @@ ERROR: Could not find a version that satisfies the requirement promise (from ten
 ERROR: No matching distribution found for promise
 """
 
+# In a real run of root requirements.txt on Python 3.11, the skipped 2026.11.26 was tifffile (a dependency of
+# scikit-image), not promise: pip does not name the project in this line.
 NEEDS_PROMISE_OLD_PYTHON = """
 INFO: Ignored the following versions that require a different python version: 2026.11.26 Requires-Python >=3.12
 ERROR: Could not find a version that satisfies the requirement promise (from tensorflow-datasets) (from versions: none)
@@ -427,11 +429,17 @@ class FailureTests(unittest.TestCase):
         self.assertEqual(newest, "1.2.4")
         self.assertEqual(detail, "2.5.0 requires Python >=3.11,<3.15")
 
-    def test_newer_release_needing_a_newer_python_does_not_hide_the_missing_wheel(self):
+    def test_versions_skipped_for_another_project_are_not_blamed_on_a_dependency(self):
         failure = cl.parse_failure(NEEDS_PROMISE_OLD_PYTHON.strip().splitlines())
         kind, detail, newest = cl.classify_missing(failure.requirement, failure)
-        self.assertEqual((kind, newest), ("requires-python", ""))
-        self.assertEqual(detail, "no release usable on this Python has a wheel; 2026.11.26 also requires Python >=3.12")
+        self.assertEqual((kind, newest), ("no-wheel", ""))
+        self.assertEqual(detail, "no wheel matches any version; no version has a wheel for this target")
+
+    def test_a_run_of_several_requirements_does_not_use_the_skipped_versions(self):
+        failure = cl.parse_failure(OLD_PYTHON.strip().splitlines())
+        kind, detail, newest = cl.classify_missing(failure.requirement, failure, shared_log=True)
+        self.assertEqual((kind, newest), ("no-wheel", "1.2.4"))
+        self.assertEqual(detail, "no wheel matches >=2.5.0; newest usable version is 1.2.4")
 
     def test_missing_wheel_with_older_versions_reports_the_newest_usable(self):
         text = "ERROR: Could not find a version that satisfies the requirement tensorflow>=2.22.0 (from versions: 2.16.2, 2.17.1)"

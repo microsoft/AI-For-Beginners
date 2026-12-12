@@ -25,9 +25,9 @@ Linux. The target Python is only a number that pip is told about.
 ## Run a lane
 
 1. From the repository root, make a small environment for the checker. Use
-   Python 3.12 or newer: the unit tests pass on 3.12, 3.13, 3.14 and 3.15, and
-   older versions were not tried. The lane's Python does not need to be
-   installed.
+   Python 3.10 or newer: the unit tests pass on 3.10, 3.11, 3.12, 3.13, 3.14
+   and 3.15, and older versions were not tried. The lane's Python does not need
+   to be installed.
 
    ```powershell
    python -m venv .venv-compat
@@ -69,6 +69,13 @@ file in this folder.
 The package table lists each resolved package with its version and wheel tag.
 A `*` marks a package that is written in the requirement file. The others were
 pulled in as dependencies.
+
+A blocker marked `(needed by <package>)` is a dependency that pip met through
+another package. pip's note about skipped releases does not name the project that
+each release belongs to, so the checker does not use that note for such a blocker.
+It reports `no-wheel` unless pip itself says that the package needs a different
+Python. The checker uses the note only when it asks pip about one requirement
+alone.
 
 To get the full picture for one Python, check a requirement file directly:
 

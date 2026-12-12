@@ -1223,15 +1223,22 @@ def newest_version(versions: Iterable[str]) -> str:
     return max(stable or parsed, key=lambda item: item[0])[1]
 
 
-def classify_missing(requirement: str, failure: Failure) -> Tuple[str, str, str]:
-    """Explain a 'no matching distribution' failure: (kind, detail, newest usable version)."""
+def classify_missing(requirement: str, failure: Failure, shared_log: bool = False) -> Tuple[str, str, str]:
+    """Explain a 'no matching distribution' failure: (kind, detail, newest usable version).
+
+    pip's "Ignored the following versions that require a different python version" line does
+    not say which project each version belongs to. It is about this requirement only when pip
+    was asked for this one requirement (a probe). A run of a whole set (shared_log=True), or a
+    dependency that pip met through another package, can list versions of other projects.
+    """
     try:
         spec = split_requirement(requirement)[1]
     except ConfigError:
         spec = ""
     newest = newest_version(failure.versions)
+    ignored = [] if shared_log or failure.parent else failure.ignored_python
     blocked = []
-    for version, python_spec in failure.ignored_python:
+    for version, python_spec in ignored:
         try:
             if version and version_matches(version, spec):
                 blocked.append((version, python_spec))
@@ -1384,7 +1391,7 @@ def _evaluate(cell: CellResult, sdef: SetDef, provider: Any, diagnose: bool, res
         if more.kind == "requires-python":
             cell.blockers.append(Blocker(more.package, "requires-python", more.requirement, more.message))
             break
-        kind, detail, newest = classify_missing(more.requirement, more)
+        kind, detail, newest = classify_missing(more.requirement, more, shared_log=True)
         marker = (more.package, more.parent)
         if marker in seen:
             break
