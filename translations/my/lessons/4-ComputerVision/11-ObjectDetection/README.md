@@ -1,65 +1,65 @@
-# Object Detection
+# အရာဝတ္ထုများကို ရှာဖွေသတ်မှတ်ခြင်း
 
-ယခင်က ကျွန်တော်တို့ handling လုပ်ခဲ့တဲ့ image classification models တွေဟာ ပုံတစ်ပုံကိုယူပြီး categorical ရလဒ်တစ်ခုထုတ်ပေးခဲ့ပါတယ်၊ ဥပမာ MNIST ပြဿနာမှာ 'number' class တစ်ခုလိုပါပဲ။ သို့သော် အများဆုံးအခြေအနေတွေမှာ ပုံတစ်ပုံမှာ object တွေရှိတယ်ဆိုတာကိုသိရုံမကဘဲ၊ အဲ့ဒီ object တွေရှိတဲ့တိကျတဲ့နေရာကိုသိချင်ပါတယ်။ ဒါဟာ **object detection** ရဲ့အဓိကရည်ရွယ်ချက်ပဲဖြစ်ပါတယ်။
+ယခုအထိ လေ့လာခဲ့သော ရုပ်ပုံအမျိုးအစားခွဲခြားခြင်း မော်ဒယ်များသည် ရုပ်ပုံတစ်ပုံကို ထည့်သွင်းပြီး MNIST ပြဿနာတွင် 'number' အတန်းအစားကဲ့သို့ အမျိုးအစားရလဒ်တစ်ခုကို ထုတ်ပေးခဲ့သည်။ သို့သော် များစွာသောအခြေအနေများတွင် ရုပ်ပုံတစ်ပုံ၌ အရာဝတ္ထုများ ပါရှိကြောင်းကိုသာ သိလိုခြင်းမဟုတ်ဘဲ ၎င်းတို့၏ တိကျသောတည်နေရာကို သတ်မှတ်နိုင်လိုကြသည်။ ဤသည်မှာ **အရာဝတ္ထုများကို ရှာဖွေသတ်မှတ်ခြင်း**.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/21)
+## [သင်ခန်းစာမစမီ မေးခွန်းတို](https://ff-quizzes.netlify.app/en/ai/quiz/21)
 
-![Object Detection](../../../../../translated_images/my/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
+![အရာဝတ္ထုများကို ရှာဖွေသတ်မှတ်ခြင်း](../../../../../translated_images/my/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
 
-> ပုံကို [YOLO v2 web site](https://pjreddie.com/darknet/yolov2/) မှရယူထားသည်။
+> ပုံရင်းမြစ် [YOLO v2 ဝဘ်ဆိုက်](https://pjreddie.com/darknet/yolov2/)
 
-## Object Detection အတွက် Naive Approach
+## အရာဝတ္ထုများကို ရှာဖွေသတ်မှတ်ခြင်းအတွက် ရိုးရှင်းသောနည်းလမ်း
 
-ပုံတစ်ပုံမှာ ကြောင်တစ်ကောင်ကိုရှာဖွေချင်တယ်လို့ယူဆရင်၊ object detection အတွက် naive approach တစ်ခုက အောက်ပါအတိုင်းဖြစ်နိုင်ပါတယ်-
+ရုပ်ပုံတစ်ပုံထဲရှိ ကြောင်တစ်ကောင်ကို ရှာလိုသည်ဟု ယူဆပါက၊ အရာဝတ္ထုရှာဖွေသတ်မှတ်ရန် အလွန်ရိုးရှင်းသောနည်းလမ်းမှာ အောက်ပါအတိုင်းဖြစ်သည်-
 
-1. ပုံကို tiles အများကြီးအဖြစ်ခွဲခြားပါ။
-2. တစ်ခုချင်းစီ tile တွေမှာ image classification ကို run လုပ်ပါ။
-3. activation အဆင့်မြင့်တဲ့ tiles တွေကို object ရှိတယ်လို့ယူဆနိုင်ပါတယ်။
+1. ရုပ်ပုံကို အကွက်ငယ်များစွာအဖြစ် ပိုင်းခြားပါ
+2. အကွက်တစ်ခုစီတွင် ရုပ်ပုံအမျိုးအစားခွဲခြားမှုကို လုပ်ဆောင်ပါ။
+3. လုံလောက်စွာမြင့်သော activation ရလဒ်ရသည့် အကွက်များတွင် သက်ဆိုင်ရာအရာဝတ္ထု ပါဝင်သည်ဟု ယူဆနိုင်သည်။
 
-![Naive Object Detection](../../../../../translated_images/my/naive-detection.e7f1ba220ccd08c6.webp)
+![ရိုးရှင်းသော အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်း](../../../../../translated_images/my/naive-detection.e7f1ba220ccd08c6.webp)
 
-> *ပုံကို [Exercise Notebook](ObjectDetection-TF.ipynb) မှရယူထားသည်*
+> *ပုံရင်းမြစ် [လေ့ကျင့်ခန်း Notebook](ObjectDetection.ipynb)*
 
-သို့သော် ဒီနည်းလမ်းက အလွန်မကျွမ်းကျင်တဲ့နည်းလမ်းဖြစ်ပြီး၊ object's bounding box ကိုတိကျစွာသတ်မှတ်နိုင်ခြင်းမရှိပါဘူး။ ပိုမိုတိကျတဲ့နေရာကိုသတ်မှတ်ဖို့ **regression** တစ်ခု run လုပ်ဖို့လိုအပ်ပြီး၊ bounding box တွေရဲ့ coordinates ကို predict လုပ်ဖို့အတွက် dataset အထူးလိုအပ်ပါတယ်။
+သို့သော် ဤနည်းလမ်းသည် အကောင်းဆုံးနှင့် အလှမ်းဝေးနေသည်၊ အဘယ်ကြောင့်ဆိုသော် ၎င်းက အရာဝတ္ထု၏ bounding box ကို မတိကျဘဲသာ ရှာဖွေနိုင်သောကြောင့်ဖြစ်သည်။ ပိုမိုတိကျသော တည်နေရာရှာဖွေရန်၊ **ရီဂရက်ရှင်း** ကို အသုံးပြုပြီး bounding box များ၏ ကိုဩဒိနိတ်များကို ခန့်မှန်းရန် လိုအပ်သည်။ ထိုသို့လုပ်ရန် သီးသန့်ဒေတာအစုများ လိုအပ်သည်။
 
-## Regression for Object Detection
+## အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်းအတွက် ရီဂရက်ရှင်း
 
-[ဒီ blog post](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) မှာ shapes တွေကို detect လုပ်တဲ့အကြောင်းအရာကို gentle introduction အနေနဲ့ဖော်ပြထားပါတယ်။
+[ဤဘလော့ဂ်ပို့စ်](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) တွင် ပုံသဏ္ဌာန်များကို ရှာဖွေသတ်မှတ်ခြင်းအကြောင်း အလွယ်တကူ နားလည်နိုင်သော မိတ်ဆက်တစ်ခု ပါရှိသည်။
 
-## Object Detection အတွက် Datasets
+## အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်းအတွက် ဒေတာအစုများ
 
-ဒီ task အတွက် dataset အမျိုးမျိုးတွေကိုတွေ့နိုင်ပါတယ်-
+ဤလုပ်ငန်းအတွက် အောက်ပါဒေတာအစုများကို တွေ့နိုင်သည်-
 
-* [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) - 20 classes
-* [COCO](http://cocodataset.org/#home) - Common Objects in Context. 80 classes, bounding boxes နှင့် segmentation masks
+* [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) - အတန်းအစား ၂၀ မျိုး
+* [COCO](http://cocodataset.org/#home) - အကြောင်းအရာထဲရှိ သာမန်အရာဝတ္ထုများ။ အတန်းအစား ၈၀ မျိုး၊ bounding box များနှင့် segmentation mask များ
 
 ![COCO](../../../../../translated_images/my/coco-examples.71bc60380fa6cceb.webp)
 
-## Object Detection Metrics
+## အရာဝတ္ထုရှာဖွေသတ်မှတ်မှု တိုင်းတာချက်များ
 
-### Intersection over Union
+### ထပ်နေမှုအချိုး
 
-Image classification အတွက် algorithm ရဲ့ performance ကိုတိုင်းတာရလွယ်ကူသလို၊ object detection အတွက် class ရဲ့တိကျမှုနှင့် bounding box ရဲ့တိကျမှုကိုတိုင်းတာဖို့လိုအပ်ပါတယ်။ Bounding box ရဲ့တိကျမှုကိုတိုင်းတာဖို့ **Intersection over Union** (IoU) ကိုသုံးပါတယ်၊ ဒါဟာ box နှစ်ခု (သို့မဟုတ် arbitrary areas နှစ်ခု) overlap ဖြစ်ပုံကိုတိုင်းတာပေးပါတယ်။
+ရုပ်ပုံအမျိုးအစားခွဲခြားခြင်းတွင် အယ်လ်ဂိုရစ်သမ်၏ လုပ်ဆောင်ပုံကို တိုင်းတာရန် လွယ်ကူသော်လည်း၊ အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်းအတွက် အတန်းအစား၏ မှန်ကန်မှုနှင့် ခန့်မှန်းထားသော bounding box တည်နေရာ၏ တိကျမှု နှစ်မျိုးစလုံးကို တိုင်းတာရန် လိုအပ်သည်။ နောက်ဆုံးအချက်အတွက် ကျွန်ုပ်တို့သည် အောက်ပါဟုခေါ်သော **ထပ်နေမှုအချိုး** (IoU)ဟူသည်ကို အသုံးပြုပြီး အကွက်နှစ်ခု (သို့မဟုတ် မည်သည့်ဧရိယာနှစ်ခု) မည်မျှထပ်နေသည်ကို တိုင်းတာသည်။
 
 ![IoU](../../../../../translated_images/my/iou_equation.9a4751d40fff4e11.webp)
 
-> *ပုံကို [IoU အကြောင်း blog post](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/) မှရယူထားသည်*
+> *ပုံ ၂၊ ရင်းမြစ် [IoU အကြောင်း ဤအလွန်ကောင်းသော ဘလော့ဂ်ပို့စ်](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
 
-အကြောင်းအရာကရိုးရှင်းပါတယ် - figures နှစ်ခုရဲ့ intersection area ကို union area နဲ့စားခွဲပါတယ်။ identical areas နှစ်ခုအတွက် IoU က 1 ဖြစ်ပြီး၊ completely disjointed areas အတွက် 0 ဖြစ်ပါတယ်။ အခြားအခြေအနေတွေမှာ 0 မှ 1 အတွင်း variation ဖြစ်ပါတယ်။ IoU တန်ဖိုးတစ်ခုထက်ကြီးတဲ့ bounding boxes တွေကိုသာ typically consider လုပ်ပါတယ်။
+အယူအဆမှာ ရိုးရှင်းသည် - ပုံသဏ္ဌာန်နှစ်ခု၏ ထပ်နေသောဧရိယာကို ၎င်းတို့ပေါင်းစည်းထားသော ဧရိယာဖြင့် စားသည်။ တူညီသောဧရိယာနှစ်ခုအတွက် IoU သည် 1 ဖြစ်ပြီး၊ လုံးဝမထပ်သောဧရိယာများအတွက် 0 ဖြစ်သည်။ အခြားအခြေအနေများတွင် 0 နှင့် 1 ကြား တန်ဖိုးရှိမည်။ ပုံမှန်အားဖြင့် သတ်မှတ်ထားသောတန်ဖိုးထက် IoU မြင့်သော bounding box များကိုသာ ထည့်သွင်းစဉ်းစားသည်။
 
-### Average Precision
+### ပျမ်းမျှတိကျမှု
 
-Class $C$ တစ်ခုကိုဘယ်လောက်ကောင်းကောင်း detect လုပ်နိုင်တယ်ဆိုတာတိုင်းတာချင်တယ်ဆိုရင် **Average Precision** metrics ကိုသုံးပါတယ်၊ calculation နည်းလမ်းကအောက်ပါအတိုင်းဖြစ်ပါတယ်-
+အရာဝတ္ထုအတန်းအစားတစ်ခုကို မည်မျှကောင်းစွာ $C$ မှတ်မိသည်ကို တိုင်းတာလိုသည်ဟု ယူဆပါ။ ၎င်းကို တိုင်းတာရန် **ပျမ်းမျှတိကျမှု** မက်ထရစ်များကို အသုံးပြုပြီး အောက်ပါအတိုင်း တွက်ချက်သည်-
 
-1. Precision-Recall curve ကို threshold value (0 မှ 1) အပေါ်မူတည်ပြီး accuracy ကိုပြသပါ။
-2. Threshold အပေါ်မူတည်ပြီး ပုံထဲမှာ detect လုပ်နိုင်တဲ့ object အရေအတွက်ကွဲပြားမှု၊ precision နှင့် recall values ကွဲပြားမှုရှိပါမယ်။
-3. Curve ကအောက်ပါအတိုင်းဖြစ်ပါမယ်-
+1. Precision-Recall မျဉ်းကွေးသည် ရှာဖွေသတ်မှတ်မှု သတ်မှတ်ချက်တန်ဖိုးအပေါ်မူတည်သော တိကျမှုကို ပြသသည်ဟု ယူဆပါ (0 မှ 1 အထိ).
+2. သတ်မှတ်ချက်တန်ဖိုးအပေါ်မူတည်၍ ရုပ်ပုံထဲတွင် ရှာဖွေသတ်မှတ်မိသော အရာဝတ္ထု အရေအတွက်နှင့် precision၊ recall တန်ဖိုးများ ကွဲပြားမည်။
+3. မျဉ်းကွေးသည် အောက်ပါအတိုင်း ဖြစ်မည်-
 
 <img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png"/>
 
-> *ပုံကို [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop) မှရယူထားသည်*
+> *ပုံရင်းမြစ် [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-Class $C$ အတွက် Average Precision က curve ရဲ့ area ဖြစ်ပါတယ်။ Recall axis ကို typically 10 parts ခွဲပြီး Precision ကိုအဲ့ဒီ points တွေမှာ average လုပ်ပါတယ်-
+အတန်းအစားတစ်ခုအတွက် ပျမ်းမျှ Precision $C$ သည် ဤမျဉ်းကွေးအောက်ရှိ ဧရိယာဖြစ်သည်။ ပိုမိုတိကျစွာဆိုရလျှင် Recall ဝင်ရိုးကို ပုံမှန်အားဖြင့် အပိုင်း ၁၀ ပိုင်းခွဲပြီး အမှတ်အားလုံးတွင် Precision ၏ ပျမ်းမျှကို တွက်ချက်သည်-
 
 $$
 AP = {1\over11}\sum_{i=0}^{10}\mbox{Precision}(\mbox{Recall}={i\over10})
@@ -67,112 +67,136 @@ $$
 
 ### AP နှင့် IoU
 
-IoU တန်ဖိုးတစ်ခုထက်ကြီးတဲ့ detections တွေကိုသာ consider လုပ်ပါမယ်။ ဥပမာ PASCAL VOC dataset မှာ typically $\mbox{IoU Threshold} = 0.5$ ကိုယူဆပြီး၊ COCO မှာ $\mbox{IoU Threshold}$ values များစွာအတွက် AP ကိုတိုင်းတာပါတယ်။
+သတ်မှတ်တန်ဖိုးတစ်ခုထက် IoU မြင့်သော ရှာဖွေတွေ့ရှိမှုများကိုသာ ထည့်သွင်းစဉ်းစားမည်။ ဥပမာ PASCAL VOC ဒေတာအစုတွင် ပုံမှန်အားဖြင့် $\mbox{IoU သတ်မှတ်ချက်} = 0.5$ ဟု သတ်မှတ်ပြီး၊ COCO တွင်မူ AP ကို $\mbox{IoU သတ်မှတ်ချက်}$.
 
 <img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png"/>
 
-> *ပုံကို [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop) မှရယူထားသည်*
+> *ပုံရင်းမြစ် [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-### Mean Average Precision - mAP
+### ပျမ်းမျှ ပျမ်းမျှတိကျမှု - mAP
 
-Object Detection အတွက်အဓိက metric ကို **Mean Average Precision** (mAP) လို့ခေါ်ပါတယ်။ ဒါဟာ Average Precision ရဲ့တန်ဖိုးဖြစ်ပြီး၊ object classes အားလုံးအတွက် average လုပ်ထားတာဖြစ်ပါတယ်၊ တစ်ခါတစ်ရံ $\mbox{IoU Threshold}$ အပေါ်လည်း average လုပ်ထားပါတယ်။ **mAP** ကိုတွက်ချက်နည်းလမ်းကို [ဒီ blog post](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3) မှာဖော်ပြထားပြီး၊ [code samples](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734) နဲ့လည်းဖော်ပြထားပါတယ်။
+အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်းအတွက် အဓိကမက်ထရစ်ကို **ပျမ်းမျှ ပျမ်းမျှတိကျမှု**, သို့မဟုတ် **mAP**. ဟုခေါ်သည်။ ၎င်းသည် အရာဝတ္ထုအတန်းအစားအားလုံးအတွက် ပျမ်းမျှတွက်ထားသော ပျမ်းမျှတိကျမှုတန်ဖိုးဖြစ်ပြီး၊ တစ်ခါတစ်ရံ $\mbox{IoU သတ်မှတ်ချက်}$များအလိုက်လည်း ပျမ်းမျှတွက်သည်။ **mAP** ကို တွက်ချက်သည့် လုပ်ငန်းစဉ်ကို
+[ဤဘလော့ဂ်ပို့စ်တွင်](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3)နှင့် [ဤနေရာတွင် ကုဒ်နမူနာများနှင့်အတူ](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
 
-## Object Detection အတွက် နည်းလမ်းများ
+## အများဆုံးမဟုတ်သော ရှာဖွေတွေ့ရှိမှုများကို ဖယ်ရှားခြင်း
 
-Object detection algorithms တွေကို broad classes နှစ်ခုအဖြစ်ခွဲခြားနိုင်ပါတယ်-
+ရှာဖွေသတ်မှတ်ကိရိယာများသည် အရာဝတ္ထုတစ်ခုတည်းအတွက် ထပ်နေသောအကွက်များစွာကို ပုံမှန်အားဖြင့် ခန့်မှန်းကြသည်။ အရာဝတ္ထုတစ်ခုစီအတွက် အကွက်တစ်ခုသာ ချန်ထားရန် ရှာဖွေသတ်မှတ်ကိရိယာတိုင်းနီးပါးသည် အဆုံးတွင် **အများဆုံးမဟုတ်သော ရှာဖွေတွေ့ရှိမှုများကို ဖယ်ရှားခြင်း** (NMS):
 
-* **Region Proposal Networks** (R-CNN, Fast R-CNN, Faster R-CNN). အဓိကအကြောင်းအရာက **Regions of Interests** (ROI) တွေကို generate လုပ်ပြီး CNN ကို run လုပ်တာဖြစ်ပါတယ်၊ maximum activation ရှာဖွေဖို့။ Naive approach နဲ့တူပေမယ့် ROIs တွေကိုပိုမိုကျွမ်းကျင်စွာ generate လုပ်ပါတယ်။ ဒီနည်းလမ်းရဲ့အဓိက drawback က အလွန်နှေးကွေးတယ်၊ image အပေါ် CNN classifier ကို passes အများကြီး run လုပ်ရလို့။
-* **One-pass** (YOLO, SSD, RetinaNet) methods. ဒီ architectures တွေမှာ network ကို classes နှင့် ROIs ကိုတစ်ခါတည်း predict လုပ်ဖို့ design လုပ်ထားပါတယ်။
+1. အကွက်များကို ယုံကြည်မှုရမှတ်အလိုက် စီပြီး အကောင်းဆုံးတစ်ခုကို ချန်ထားပါ။
+2. ချန်ထားသောအကွက်နှင့် IoU သတ်မှတ်တန်ဖိုးထက် ပိုထပ်နေသည့် ကျန်အကွက်များအားလုံးကို ဖယ်ရှားပါ (ဥပမာ 0.5) - ၎င်းတို့သည် အရာဝတ္ထုတစ်ခုတည်းကို ဖော်ပြခြင်းဖြစ်နိုင်ခြေများသည်။
+3. ကျန်ရှိသောအကွက်များဖြင့် ထပ်လုပ်ပါ။
 
-### R-CNN: Region-Based CNN
+သီးခြား **ရမှတ်သတ်မှတ်ချက်** သည် ယုံကြည်မှုနည်းသော အကွက်များကို ဖယ်ရှားသည်။ ဤသတ်မှတ်ချက်နှစ်ခုသည် လွတ်သွားသောအရာဝတ္ထုများနှင့် မှားယွင်းသော သတိပေးချက်များအကြား အလဲအလှယ်ကို ထိန်းချုပ်သည်။ IoU၊ NMS နှင့် AP တို့ကို [PyTorch notebook](ObjectDetectionPyTorch.ipynb).
 
-[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) က [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) ကိုသုံးပြီး ROI regions တွေကို hierarchical structure အဖြစ် generate လုပ်ပါတယ်၊ အဲ့ဒီ regions တွေကို CNN feature extractors နှင့် SVM-classifiers တွေက object class ကိုသတ်မှတ်ဖို့၊ linear regression က *bounding box* coordinates ကိုသတ်မှတ်ဖို့သုံးပါတယ်။ [Official Paper](https://arxiv.org/pdf/1506.01497v1.pdf)
+## အရာဝတ္ထုရှာဖွေသတ်မှတ်နည်းလမ်း အမျိုးမျိုး
+
+အရာဝတ္ထုရှာဖွေသတ်မှတ်မှု အယ်လ်ဂိုရစ်သမ်များကို အုပ်စုကြီးနှစ်ခု ခွဲနိုင်သည်-
+
+* **ဒေသအဆိုပြုကွန်ရက်များ** (R-CNN၊ Fast R-CNN၊ Faster R-CNN)။ အဓိကအယူအဆမှာ **စိတ်ဝင်စားဖွယ်ဒေသများ** (ROI) ကို ဖန်တီးပြီး အများဆုံး activation ကို ရှာဖွေရန် ၎င်းတို့ကို CNN ဖြင့် လုပ်ဆောင်ခြင်းဖြစ်သည်။ ROI များကို ပိုမိုထက်မြက်သောနည်းဖြင့် ဖန်တီးသည့်အချက်မှလွဲ၍ ၎င်းသည် ရိုးရှင်းသောနည်းလမ်းနှင့် အနည်းငယ်ဆင်တူသည်။ ဤနည်းလမ်းများ၏ အဓိကအားနည်းချက်တစ်ခုမှာ နှေးကွေးခြင်းဖြစ်သည်၊ အကြောင်းမှာ ရုပ်ပုံတစ်ပုံကို CNN အမျိုးအစားခွဲကိရိယာဖြင့် အကြိမ်များစွာ လုပ်ဆောင်ရန် လိုအပ်သောကြောင့်ဖြစ်သည်။
+* **တစ်ကြိမ်တည်းလုပ်ဆောင်သော** (YOLO၊ SSD၊ RetinaNet) နည်းလမ်းများ။ ဤဗိသုကာပုံစံများတွင် ကွန်ရက်ကို တစ်ကြိမ်တည်းဖြင့် အတန်းအစားများနှင့် ROI များ နှစ်မျိုးစလုံး ခန့်မှန်းစေရန် ဒီဇိုင်းဆွဲသည်။
+
+### R-CNN: ဒေသအခြေပြု CNN
+
+[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) သည် [ရွေးချယ်ရှာဖွေမှု](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) ကို အသုံးပြုပြီး ROI ဒေသများ၏ အဆင့်ဆင့်ဖွဲ့စည်းပုံကို ဖန်တီးသည်။ ထို့နောက် ၎င်းတို့ကို CNN အင်္ဂါရပ်ထုတ်ယူကိရိယာများနှင့် SVM အမျိုးအစားခွဲကိရိယာများမှတစ်ဆင့် ပေးပို့ကာ အရာဝတ္ထုအတန်းအစားကို သတ်မှတ်ပြီး၊ *bounding box* ကိုဩဒိနိတ်များကို သတ်မှတ်ရန် မျဉ်းဖြောင့် ရီဂရက်ရှင်းကို အသုံးပြုသည်။ [တရားဝင်စာတမ်း](https://arxiv.org/abs/1311.2524)
 
 ![RCNN](../../../../../translated_images/my/rcnn1.cae407020dfb1d1f.webp)
 
-> *ပုံကို van de Sande et al. ICCV’11 မှရယူထားသည်*
+> *van de Sande et al. ICCV’11 မှပုံ*
 
 ![RCNN-1](../../../../../translated_images/my/rcnn2.2d9530bb83516484.webp)
 
-> *ပုံကို [ဒီ blog](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e) မှရယူထားသည်*
+> *ပုံရင်းမြစ်များ [ဤဘလော့ဂ်](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
 
 ### F-RCNN - Fast R-CNN
 
-ဒီနည်းလမ်းက R-CNN နဲ့တူပေမယ့် regions တွေကို convolution layers apply လုပ်ပြီးမှသတ်မှတ်ပါတယ်။
+ဤနည်းလမ်းသည် R-CNN နှင့် ဆင်တူသော်လည်း convolution အလွှာများကို အသုံးပြုပြီးနောက် ဒေသများကို သတ်မှတ်သည်။
 
 ![FRCNN](../../../../../translated_images/my/f-rcnn.3cda6d9bb4188875.webp)
 
-> ပုံကို [Official Paper](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015 မှရယူထားသည်။
+> ပုံရင်းမြစ် [တရားဝင်စာတမ်း](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
 
 ### Faster R-CNN
 
-ဒီနည်းလမ်းရဲ့အဓိကအကြောင်းအရာက neural network ကိုသုံးပြီး ROIs ကို predict လုပ်တာဖြစ်ပါတယ် - *Region Proposal Network* လို့ခေါ်ပါတယ်။ [Paper](https://arxiv.org/pdf/1506.01497.pdf), 2016
+ဤနည်းလမ်း၏ အဓိကအယူအဆမှာ ROI များကို ခန့်မှန်းရန် နျူရယ်ကွန်ရက်ကို အသုံးပြုခြင်းဖြစ်ပြီး ၎င်းကို *ဒေသအဆိုပြုကွန်ရက်*. [စာတမ်း](https://arxiv.org/pdf/1506.01497.pdf), 2016
 
 ![FasterRCNN](../../../../../translated_images/my/faster-rcnn.8d46c099b87ef30a.webp)
 
-> ပုံကို [Official Paper](https://arxiv.org/pdf/1506.01497.pdf) မှရယူထားသည်။
+> ပုံရင်းမြစ် [တရားဝင်စာတမ်း](https://arxiv.org/pdf/1506.01497.pdf)
 
-### R-FCN: Region-Based Fully Convolutional Network
+### R-FCN: ဒေသအခြေပြု အပြည့်အဝ Convolutional ကွန်ရက်
 
-ဒီ algorithm က Faster R-CNN ထက်ပိုမိုမြန်ဆန်ပါတယ်။ အဓိကအကြောင်းအရာက-
+ဤအယ်လ်ဂိုရစ်သမ်သည် Faster R-CNN ထက်ပင် ပိုမြန်သည်။ အဓိကအယူအဆမှာ အောက်ပါအတိုင်းဖြစ်သည်-
 
-1. ResNet-101 ကိုသုံးပြီး features တွေကို extract လုပ်ပါ။
-2. Features တွေကို **Position-Sensitive Score Map** မှာ process လုပ်ပါ။ $C$ classes ထဲက object တစ်ခုစီကို $k\times k$ regions တွေခွဲပြီး၊ object parts တွေကို predict လုပ်ဖို့ training လုပ်ပါတယ်။
-3. $k\times k$ regions ထဲက part တစ်ခုစီအတွက် networks အားလုံးက object classes အတွက် vote လုပ်ပြီး၊ maximum vote ရတဲ့ object class ကိုရွေးချယ်ပါတယ်။
+1. ResNet-101 ကို အသုံးပြု၍ အင်္ဂါရပ်များကို ထုတ်ယူသည်
+1. အင်္ဂါရပ်များကို **တည်နေရာအာရုံခံ ရမှတ်မြေပုံ**. အရာဝတ္ထုတစ်ခုစီကို $C$ အတန်းအစားများမှ $k\မြှောက်$ k ဒေသများအဖြစ် ပိုင်းခြားပြီး အရာဝတ္ထုအစိတ်အပိုင်းများကို ခန့်မှန်းရန် လေ့ကျင့်သည်။
+1. အစိတ်အပိုင်းတစ်ခုစီအတွက် $k\မြှောက်$ k ဒေသများမှ ကွန်ရက်အားလုံးက အရာဝတ္ထုအတန်းအစားများအတွက် မဲပေးပြီး မဲအများဆုံးရသည့် အတန်းအစားကို ရွေးချယ်သည်။
 
-![r-fcn image](../../../../../translated_images/my/r-fcn.13eb88158b99a3da.webp)
+![r-fcn ပုံ](../../../../../translated_images/my/r-fcn.13eb88158b99a3da.webp)
 
-> ပုံကို [Official Paper](https://arxiv.org/abs/1605.06409) မှရယူထားသည်။
+> ပုံရင်းမြစ် [တရားဝင်စာတမ်း](https://arxiv.org/abs/1605.06409)
 
-### YOLO - You Only Look Once
+### YOLO - တစ်ချက်ကြည့်ရုံဖြင့် ရှာဖွေခြင်း
 
-YOLO က realtime one-pass algorithm ဖြစ်ပါတယ်။ အဓိကအကြောင်းအရာက-
+YOLO သည် အချိန်နှင့်တပြေးညီ လုပ်ဆောင်နိုင်သော တစ်ကြိမ်တည်းလုပ်ဆောင်သည့် အယ်လ်ဂိုရစ်သမ်ဖြစ်သည်။ အဓိကအယူအဆမှာ အောက်ပါအတိုင်းဖြစ်သည်-
 
- * ပုံကို $S\times S$ regions တွေခွဲပါ။
- * Region တစ်ခုစီအတွက် **CNN** က $n$ possible objects, *bounding box* coordinates နှင့် *confidence*=*probability* * IoU ကို predict လုပ်ပါတယ်။
+ * ရုပ်ပုံကို $S\မြှောက်$ S ဒေသများအဖြစ် ပိုင်းခြားသည်
+ * ဒေသတစ်ခုစီအတွက် **CNN** သည် $n$ ဖြစ်နိုင်သော အရာဝတ္ထုများ၊ *bounding box* ကိုဩဒိနိတ်များနှင့် *ယုံကြည်မှု*=*ဖြစ်နိုင်ခြေ* * IoU တို့ကို ခန့်မှန်းသည်။
 
  ![YOLO](../../../../../translated_images/my/yolo.a2648ec82ee8bb4e.webp)
 
-> ပုံကို [Official Paper](https://arxiv.org/abs/1506.02640) မှရယူထားသည်။
+> ပုံရင်းမြစ် [တရားဝင်စာတမ်း](https://arxiv.org/abs/1506.02640)
 
-### အခြားနည်းလမ်းများ
+### အခြားအယ်လ်ဂိုရစ်သမ်များ
 
-* RetinaNet: [Official Paper](https://arxiv.org/abs/1708.02002)
-   - [PyTorch Implementation in Torchvision](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
-   - [Keras Implementation](https://github.com/fizyr/keras-retinanet)
-   - [Object Detection with RetinaNet](https://keras.io/examples/vision/retinanet/) in Keras Samples
-* SSD (Single Shot Detector): [Official Paper](https://arxiv.org/abs/1512.02325)
+* RetinaNet: [တရားဝင်စာတမ်း](https://arxiv.org/abs/1708.02002)
+   - [Torchvision တွင် PyTorch ဖြင့် အကောင်အထည်ဖော်ထားသည်](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
+   - [Keras ဖြင့် အကောင်အထည်ဖော်ထားသည်](https://github.com/fizyr/keras-retinanet)
+   - [RetinaNet ဖြင့် အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်း](https://keras.io/examples/vision/retinanet/) Keras နမူနာများတွင်
+* SSD (တစ်ချက်တည်းဖြင့် ရှာဖွေသတ်မှတ်ကိရိယာ): [တရားဝင်စာတမ်း](https://arxiv.org/abs/1512.02325)
 
-## ✍️ Exercises: Object Detection
+### ခေတ်မီ ရှာဖွေသတ်မှတ်ကိရိယာများ
 
-အောက်ပါ notebook မှာ သင့်ရဲ့လေ့လာမှုကိုဆက်လက်လုပ်ဆောင်ပါ-
+အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်းနယ်ပယ်သည် လျင်မြန်စွာ တိုးတက်ပြောင်းလဲနေပြီး အထက်ပါဗိသုကာပုံစံများသည် ယနေ့အသုံးပြုနေသော နည်းလမ်းများ၏ အခြေခံဖြစ်သည်-
 
-[ObjectDetection.ipynb](ObjectDetection.ipynb)
+* ဤ **YOLO** မျိုးဆက်သည် မူလဗားရှင်းထက် များစွာပို၍ ဆက်လက်တိုးတက်လာခဲ့သည် (YOLOv2၊ v3၊ ... နှင့် ထိန်းသိမ်းပြုပြင်နေသော [Ultralytics YOLO](https://docs.ultralytics.com/) မော်ဒယ်များ)။ ဤမော်ဒယ်များသည် အချိန်နှင့်တပြေးညီ အသုံးချမှုများတွင် လူကြိုက်များပြီး Python ကုဒ်လိုင်းအနည်းငယ်ဖြင့် အလွယ်တကူ အသုံးပြုနိုင်သည်။
+* **DETR** ([စာတမ်း](https://arxiv.org/abs/2005.12872)) သည် အရွယ်အစားသတ်မှတ်ထားသော *အစု* တစ်ခုအဖြစ် အကွက်များကို တိုက်ရိုက်ခန့်မှန်းရန် transformer ကို အသုံးပြုသောကြောင့် NMS သို့မဟုတ် လူကဒီဇိုင်းဆွဲထားသော ဒေသအဆိုပြုမှုများ မလိုအပ်ပါ။ ကြိုတင်လေ့ကျင့်ထားသော DETR မော်ဒယ်များကို [Hugging Face Transformers](https://huggingface.co/docs/transformers/tasks/object_detection) စာကြည့်တိုက်တွင် ရရှိနိုင်သည်။
+* COCO ဒေတာအစုဖြင့် လေ့ကျင့်ထားသော Faster R-CNN၊ RetinaNet၊ SSD နှင့် အခြားရှာဖွေသတ်မှတ်ကိရိယာများကို [torchvision](https://pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection)တွင် အသင့်အသုံးပြုနိုင်သည်။ လက်တွေ့တွင် မကြာခဏ ထိုကဲ့သို့သော မော်ဒယ်ဖြင့် စတင်ပြီး ကိုယ်ပိုင်ဒေတာဖြင့် ထပ်မံညှိနှိုင်းလေ့ကျင့်မည်။
 
-## Conclusion
+## ✍️ လေ့ကျင့်ခန်းများ- အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်း
 
-ဒီသင်ခန်းစာမှာ object detection ကိုအမျိုးမျိုးသောနည်းလမ်းများဖြင့် accomplish လုပ်နိုင်ပုံကို whirlwind tour အနေနဲ့လေ့လာခဲ့ပါတယ်။
+အောက်ပါ notebook များတွင် ဆက်လက်လေ့လာပါ-
 
-## 🚀 Challenge
+* [ObjectDetection.ipynb](ObjectDetection.ipynb) - ရိုးရှင်းသော tile အခြေပြုနည်းလမ်းနှင့် Keras တွင် ရိုးရှင်းသော bounding box ရီဂရက်ရှင်းမော်ဒယ်။
+* [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) - IoU၊ အများဆုံးမဟုတ်သော ရှာဖွေတွေ့ရှိမှုများကို ဖယ်ရှားခြင်းနှင့် ပျမ်းမျှတိကျမှုတို့ကို အစမှ အကောင်အထည်ဖော်ပြီး ကြိုတင်လေ့ကျင့်ထားသော အရာဝတ္ထုရှာဖွေကိရိယာကို `torchvision` တကယ့်ရုပ်ပုံတစ်ပုံတွင် အသုံးပြုပါ။
 
-YOLO အကြောင်းအရာများနှင့် notebooks တွေကိုဖတ်ရှုပြီး ကိုယ်တိုင်စမ်းသပ်ကြည့်ပါ-
+## နိဂုံးချုပ်
 
-* [YOLO ကိုဖော်ပြထားတဲ့ blog post](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/)
- * [Official Site](https://pjreddie.com/darknet/yolo/)
- * Yolo: [Keras Implementation](https://github.com/experiencor/keras-yolo2), [Step-by-Step Notebook](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
- * Yolo v2: [Keras Implementation](https://github.com/experiencor/keras-yolo2), [Step-by-Step Notebook](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
+ဤသင်ခန်းစာတွင် အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်းကို လုပ်ဆောင်နိုင်သည့် နည်းလမ်းအမျိုးမျိုးကို အမြန်လေ့လာခဲ့သည်!
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/22)
+## 🚀 စိန်ခေါ်မှု
 
-## Review & Self Study
+YOLO အကြောင်း ဤဆောင်းပါးများနှင့် notebook များကို ဖတ်ရှုပြီး ကိုယ်တိုင်စမ်းကြည့်ပါ
 
-* [Object Detection](https://tjmachinelearning.com/lectures/1718/obj/) by Nikhil Sardana
-* [Object Detection Algorithms တွေကိုနှိုင်းယှဉ်ထားတဲ့ blog post](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
-* [Deep Learning Algorithms for Object Detection ကို Review လုပ်ထားတဲ့ blog post](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
-* [Basic Object Detection Algorithms အကြောင်း Step-by-Step Introduction](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
-* [Python မှာ Faster R-CNN ကို Object Detection အတွက် Implementation လုပ်ပုံ](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
+* [ကောင်းမွန်သော ဘလော့ဂ်ပို့စ်](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) YOLO အကြောင်း ရှင်းပြထားသော
+ * [တရားဝင်ဝဘ်ဆိုက်](https://pjreddie.com/darknet/yolo/)
+ * Yolo: [Keras အကောင်အထည်ဖော်မှု](https://github.com/experiencor/keras-yolo2), [အဆင့်ဆင့် လမ်းညွှန်ထားသော notebook](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo v2: [Keras အကောင်အထည်ဖော်မှု](https://github.com/experiencor/keras-yolo2), [အဆင့်ဆင့် လမ်းညွှန်ထားသော notebook](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
 
-## [Assignment: Object Detection](lab/README.md)
+## [သင်ခန်းစာပြီးနောက် မေးခွန်းတို](https://ff-quizzes.netlify.app/en/ai/quiz/22)
+
+## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
+
+* [အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်း](https://tjmachinelearning.com/lectures/1718/obj/) Nikhil Sardana ရေးသားသည်
+* [အရာဝတ္ထုရှာဖွေသတ်မှတ်မှု အယ်လ်ဂိုရစ်သမ်များကို ကောင်းစွာနှိုင်းယှဉ်ထားသည်](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
+* [အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်းအတွက် နက်ရှိုင်းသောသင်ယူမှု အယ်လ်ဂိုရစ်သမ်များကို ပြန်လည်သုံးသပ်ခြင်း](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
+* [အခြေခံ အရာဝတ္ထုရှာဖွေသတ်မှတ်မှု အယ်လ်ဂိုရစ်သမ်များအကြောင်း အဆင့်ဆင့်မိတ်ဆက်ခြင်း](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
+* [အရာဝတ္ထုရှာဖွေသတ်မှတ်ရန် Faster R-CNN ကို Python ဖြင့် အကောင်အထည်ဖော်ခြင်း](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
+
+## [တာဝန်ပေးစာ- အရာဝတ္ထုရှာဖွေသတ်မှတ်ခြင်း](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

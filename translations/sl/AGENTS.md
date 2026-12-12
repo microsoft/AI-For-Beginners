@@ -2,24 +2,24 @@
 
 ## Pregled projekta
 
-AI for Beginners je obsežen 12-tedenski, 24-lekcijski učni načrt, ki pokriva osnove umetne inteligence. Ta izobraževalni repozitorij vključuje praktične lekcije z uporabo Jupyter Notebooks, kvize in praktične laboratorijske vaje. Učni načrt zajema:
+AI for Beginners je obsežen 12-tedenski učni načrt s 24 lekcijami, ki zajema osnove umetne inteligence. To izobraževalno skladišče vključuje praktične lekcije z zvezki Jupyter, kvizi in praktičnimi vajami. Učni načrt zajema:
 
-- Simbolno AI z reprezentacijo znanja in ekspertnih sistemov
-- Nevronske mreže in globoko učenje z TensorFlow in PyTorch
+- Simbolno umetno inteligenco s predstavitvijo znanja in ekspertnimi sistemi
+- Nevronske mreže in globoko učenje s TensorFlow in PyTorch
 - Tehnike in arhitekture računalniškega vida
-- Obdelavo naravnega jezika (NLP), vključno s transformatorji in BERT
-- Specializirane teme: genetski algoritmi, okrepljeno učenje, sistemi z več agenti
-- Etika AI in načela odgovorne umetne inteligence
+- Obdelavo naravnega jezika (NLP) vključno s transformatorji in BERT
+- Specializirane teme: genetski algoritmi, spodbujevalno učenje, večagentski sistemi
+- Etiko umetne inteligence in načela odgovorne umetne inteligence
 
-**Ključne tehnologije:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (za aplikacijo kvizov)
+**Ključne tehnologije:** Python 3, zvezki Jupyter, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (za aplikacijo za kvize)
 
-**Arhitektura:** Izobraževalni repozitorij z vsebinami, organiziranimi po tematskih področjih, dopolnjen z aplikacijo za kvize, ki temelji na Vue.js, ter obsežno podporo za več jezikov.
+**Arhitektura:** Skladišče izobraževalnih vsebin z zvezki Jupyter, organiziranimi po tematskih področjih, ki ga dopolnjujeta aplikacija za kvize, zasnovana z Vue.js, in obsežna podpora za več jezikov.
 
 ## Ukazi za nastavitev
 
 ### Primarno razvojno okolje (Python/Jupyter)
 
-Učni načrt je zasnovan za uporabo s Pythonom in Jupyter Notebooks. Priporočena metoda je uporaba miniconda:
+Učni načrt je zasnovan za uporabo s Pythonom in zvezki Jupyter. Priporočamo uporabo miniconda:
 
 ```bash
 # Clone the repository
@@ -36,7 +36,7 @@ jupyter notebook
 jupyter lab
 ```
 
-### Alternativa: Uporaba devcontainer
+### Druga možnost: uporaba devcontainerja
 
 ```bash
 # Open in VS Code and select "Reopen in Container" when prompted
@@ -55,34 +55,34 @@ npm run build  # Production build
 npm run lint   # Lint and fix files
 ```
 
-## Razvojni potek dela
+## Potek razvoja
 
-### Delo z Jupyter Notebooks
+### Delo z zvezki Jupyter
 
 1. **Lokalni razvoj:**
-   - Aktivirajte conda okolje: `conda activate ai4beg`
+   - Aktivirajte okolje conda: `conda activate ai4beg`
    - Zaženite Jupyter: `jupyter notebook` ali `jupyter lab`
    - Pomaknite se do map z lekcijami in odprite `.ipynb` datoteke
-   - Interaktivno izvajajte celice za sledenje lekcijam
+   - Za spremljanje lekcij interaktivno izvajajte celice
 
-2. **VS Code z razširitvijo za Python:**
-   - Odprite repozitorij v VS Code
-   - Namestite razširitev za Python
-   - VS Code samodejno zazna in uporabi conda okolje
-   - Neposredno odprite `.ipynb` datoteke v VS Code
+2. **VS Code z razširitvijo Python:**
+   - Odprite skladišče v VS Code
+   - Namestite razširitev Python
+   - VS Code samodejno zazna okolje conda in ga uporabi
+   - Odprite `.ipynb` datoteke neposredno v VS Code
 
 3. **Razvoj v oblaku:**
-   - **GitHub Codespaces:** Kliknite "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Uporabite značko Binder v README za zagon v brskalniku
+   - **GitHub Codespaces:** Kliknite »Code« → »Codespaces« → »Create codespace on main«
+   - **Binder:** Uporabite značko Binder v datoteki README za zagon v brskalniku
    - Opomba: Binder ima omejene vire in nekatere omejitve dostopa do spleta
 
 ### Podpora za GPU pri naprednih lekcijah
 
-Kasnejše lekcije močno koristijo pospeševanje z GPU:
+Naprednejšim lekcijam bistveno koristi pospeševanje z GPU:
 
-- **Azure Data Science VM:** Uporabite NC-serijo VM-jev z GPU podporo
-- **Azure Machine Learning:** Uporabite funkcije zvezkov z GPU računalništvom
-- **Google Colab:** Posamezno naložite zvezke (ima brezplačno GPU podporo)
+- **Azure Data Science VM:** Uporabite navidezne računalnike serije NC s podporo za GPU
+- **Azure Machine Learning:** Uporabite funkcije zvezkov z računsko zmogljivostjo GPU
+- **Google Colab:** Zvezke naložite posamično (ponuja brezplačno podporo za GPU)
 
 ### Razvoj aplikacije za kvize
 
@@ -93,14 +93,14 @@ npm run serve  # Hot-reload development server at http://localhost:8080
 
 ## Navodila za testiranje
 
-To je izobraževalni repozitorij, osredotočen na učne vsebine, ne na testiranje programske opreme. Tradicionalni testni paket ni na voljo.
+To izobraževalno skladišče je osredotočeno na učno vsebino in ne na testiranje programske opreme. Tradicionalnega nabora testov ni.
 
-### Pristopi za validacijo:
+### Načini preverjanja:
 
-1. **Jupyter Notebooks:** Zaporedno izvajajte celice, da preverite delovanje primerov kode
+1. **Zvezki Jupyter:** Zaženite celice po vrsti in preverite, ali primeri kode delujejo
 2. **Testiranje aplikacije za kvize:** Ročno testiranje prek razvojnega strežnika
-3. **Validacija prevodov:** Preverite prevedene vsebine v mapi `translations/`
-4. **Linting aplikacije za kvize:** `npm run lint` v `etc/quiz-app/`
+3. **Preverjanje prevodov:** Preverite prevedeno vsebino v mapi `translations/` mapi
+4. **Preverjanje sloga kode aplikacije za kvize:** `npm run lint` v `etc/quiz-app/`
 
 ### Izvajanje primerov kode:
 
@@ -117,20 +117,20 @@ jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 
 ## Slog kode
 
-### Slog Python kode
+### Slog kode Python
 
-- Standardne Python konvencije za izobraževalno kodo
-- Jasna, berljiva koda, ki daje prednost učenju pred optimizacijo
+- Za izobraževalno kodo upoštevajte običajne smernice za Python
+- Jasna in berljiva koda, pri kateri ima učenje prednost pred optimizacijo
 - Komentarji, ki pojasnjujejo ključne koncepte
-- Prijazno za Jupyter Notebook: celice naj bodo čim bolj samostojne
-- Brez strogih zahtev za linting pri vsebinah lekcij
+- Prilagojeno zvezkom Jupyter: celice naj bodo, kjer je mogoče, samostojne
+- Za vsebino lekcij ni strogih zahtev glede preverjanja sloga
 
 ### JavaScript/Vue.js (aplikacija za kvize)
 
-- ESLint konfiguracija v `etc/quiz-app/package.json`
-- Zaženite `npm run lint` za preverjanje in samodejno odpravljanje težav
-- Konvencije Vue 2.x
-- Arhitektura, ki temelji na komponentah
+- Konfiguracija ESLint v `etc/quiz-app/eslint.config.js`
+- Zaženite `npm run lint` za preverjanje težav ali `npm run lint -- --fix` za njihovo odpravo
+- Smernice za Vue 3 Options API z Vite in Node.js 24 LTS
+- Arhitektura na osnovi komponent
 
 ### Organizacija datotek
 
@@ -157,7 +157,7 @@ translations/                  # Multi-language translations
 
 ### Vsebina Jupyter
 
-Gradnja ni potrebna - Jupyter Notebooks se izvajajo neposredno.
+Postopek gradnje ni potreben – zvezki Jupyter se izvajajo neposredno.
 
 ### Aplikacija za kvize
 
@@ -175,40 +175,40 @@ npm run build  # Outputs to etc/quiz-app/dist/
 # See etc/quiz-app/README.md for detailed deployment instructions
 ```
 
-### Spletno mesto dokumentacije
+### Spletno mesto z dokumentacijo
 
-Repozitorij uporablja Docsify za dokumentacijo:
+Skladišče za dokumentacijo uporablja Docsify:
 - `index.html` služi kot vstopna točka
-- Gradnja ni potrebna - neposredno dostopno prek GitHub Pages
+- Gradnja ni potrebna – vsebina je neposredno dostopna prek GitHub Pages
 - Dostop na: https://microsoft.github.io/AI-For-Beginners/
 
-## Smernice za prispevanje
+## Smernice za prispevke
 
-### Postopek za Pull Request
+### Postopek za zahteve za združitev
 
-1. **Oblika naslova:** Jasni, opisni naslovi, ki opisujejo spremembo
-2. **Zahteva CLA:** Microsoft CLA mora biti podpisan (samodejna preverba)
+1. **Oblika naslova:** Jasni in opisni naslovi, ki pojasnjujejo spremembo
+2. **Zahteva glede CLA:** Microsoft CLA mora biti podpisan (samodejno preverjanje)
 3. **Smernice za vsebino:**
-   - Ohranjajte izobraževalni fokus in pristop, prijazen začetnikom
-   - Testirajte vse primere kode v zvezkih
-   - Zagotovite, da zvezki delujejo od začetka do konca
-   - Posodobite prevode, če spreminjate vsebine v angleščini
-4. **Spremembe aplikacije za kvize:** Zaženite `npm run lint` pred potrditvijo
+   - Ohranite izobraževalno usmeritev in pristop, primeren za začetnike
+   - Preizkusite vse primere kode v zvezkih
+   - Preverite, ali se zvezki izvedejo od začetka do konca
+   - Če spreminjate angleško vsebino, posodobite prevode
+4. **Spremembe aplikacije za kvize:** Zaženite `npm run lint` pred potrditvijo sprememb
 
-### Prispevki k prevodom
+### Prispevki prevodov
 
-- Prevajanja so avtomatizirana prek GitHub Actions z uporabo co-op-translator
-- Ročni prevodi gredo v `translations/<language-code>/`
-- Prevodi kvizov v `etc/quiz-app/src/assets/translations/`
-- Podprti jeziki: več kot 40 jezikov (glejte README za celoten seznam)
+- Prevodi se samodejno ustvarjajo prek GitHub Actions z uporabo co-op-translator
+- Ročne prevode dodajte v `translations/<language-code>/`
+- Prevode kvizov dodajte v `etc/quiz-app/src/assets/translations/`
+- Podprti jeziki: več kot 40 jezikov (celoten seznam je v datoteki README)
 
-### Aktivna področja prispevkov
+### Področja, na katerih trenutno sprejemamo prispevke
 
-Glejte `etc/CONTRIBUTING.md` za trenutne potrebe:
-- Sekcije globokega okrepljenega učenja
-- Izboljšave pri zaznavanju objektov
-- Primeri prepoznavanja imenovanih entitet
-- Vzorci za usposabljanje prilagojenih vdelav
+Za trenutne potrebe glejte `etc/CONTRIBUTING.md` :
+- razdelke o globokem spodbujevalnem učenju
+- izboljšave zaznavanja objektov
+- primere prepoznavanja imenovanih entitet
+- primere učenja vdelav po meri
 
 ## Konfiguracija okolja
 
@@ -232,31 +232,31 @@ jupyter
 
 Za osnovno uporabo niso potrebne posebne spremenljivke okolja.
 
-Za uvajanje na Azure (aplikacija za kvize):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (samodejno nastavljeno prek Azure)
+Za uvajanja v Azure (aplikacije za kvize):
+- `AZURE_STATIC_WEB_APPS_API_TOKEN` (jih Azure nastavi samodejno)
 
 ## Odpravljanje napak in težav
 
 ### Pogoste težave
 
-**Težava:** Ustvarjanje conda okolja ne uspe
+**Težava:** Ustvarjanje okolja conda ne uspe
 - **Rešitev:** Najprej posodobite conda: `conda update conda -y`
-- Prepričajte se, da imate dovolj prostora na disku (priporočeno 50GB)
+- Preverite, ali je na disku dovolj prostora (Priporočeno je 50 GB)
 
-**Težava:** Jupyter jedro ni najdeno
+**Težava:** Jedra Jupyter ni mogoče najti
 - **Rešitev:** 
   ```bash
   conda activate ai4beg
   python -m ipykernel install --user --name ai4beg
   ```
 
-**Težava:** GPU ni zaznan v zvezkih
+**Težava:** GPU v zvezkih ni zaznan
 - **Rešitev:** 
   - Preverite namestitev CUDA: `nvidia-smi`
   - Preverite GPU v PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
   - Preverite GPU v TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
-**Težava:** Aplikacija za kvize se ne zažene
+**Težava:** Aplikacije za kvize ni mogoče zagnati
 - **Rešitev:**
   ```bash
   cd etc/quiz-app
@@ -265,53 +265,55 @@ Za uvajanje na Azure (aplikacija za kvize):
   npm run serve
   ```
 
-**Težava:** Binder se izteče ali blokira prenose
-- **Rešitev:** Uporabite GitHub Codespaces ali lokalno nastavitev za boljši dostop do virov
+**Težava:** Binder prekine povezavo zaradi časovne omejitve ali blokira prenose
+- **Rešitev:** Za boljši dostop do virov uporabite GitHub Codespaces ali lokalno namestitev
 
-### Težave z pomnilnikom
+### Težave s pomnilnikom
 
-Nekatere lekcije zahtevajo veliko RAM-a (priporočeno 8GB+):
-- Uporabite VM-je v oblaku za lekcije, ki zahtevajo veliko virov
-- Zaprite druge aplikacije med usposabljanjem modelov
-- Zmanjšajte velikosti serij v zvezkih, če zmanjkuje pomnilnika
+Nekatere lekcije zahtevajo precej RAM-a (Priporočeno je vsaj 8 GB):
+- Za lekcije, ki zahtevajo veliko virov, uporabite navidezne računalnike v oblaku
+- Med učenjem modelov zaprite druge aplikacije
+- Če zmanjkuje pomnilnika, zmanjšajte velikost paketov v zvezkih
 
 ## Dodatne opombe
 
-### Za učitelje tečaja
+### Za predavatelje
 
-- Glejte `lessons/0-course-setup/for-teachers.md` za smernice poučevanja
-- Lekcije so samostojne in jih je mogoče učiti zaporedno ali izbrati posamezno
-- Ocenjen čas: 12 tednov, 2 lekciji na teden
+- Za navodila za poučevanje glejte `lessons/0-course-setup/for-teachers.md` za navodila za poučevanje
+- Lekcije so samostojne in jih je mogoče izvajati po vrsti ali izbrati posamezno
+- Predviden čas: 12 tednov, po 2 lekciji na teden
 
 ### Viri v oblaku
 
-- **Azure za študente:** Brezplačni krediti na voljo za študente
-- **Microsoft Learn:** Dodatne učne poti, povezane skozi celoten tečaj
-- **Binder:** Brezplačno, vendar omejeni viri in nekatere omejitve omrežja
+- **Azure for Students:** Študentom so na voljo brezplačni dobropisi
+- **Microsoft Learn:** Povezane dodatne učne poti
+- **Binder:** Brezplačni, vendar omejeni viri in nekatere omrežne omejitve
 
 ### Možnosti izvajanja kode
 
-1. **Lokalno (priporočeno):** Popoln nadzor, najboljša zmogljivost, podpora za GPU
-2. **GitHub Codespaces:** Oblak, ki temelji na VS Code, dobro za hiter dostop
-3. **Binder:** Jupyter v brskalniku, brezplačno, vendar omejeno
-4. **Azure ML Notebooks:** Možnost za podjetja z GPU podporo
-5. **Google Colab:** Posamezno naložite zvezke, na voljo brezplačna GPU raven
+1. **Lokalno (Priporočeno):** Popoln nadzor, najboljša zmogljivost, podpora za GPU
+2. **GitHub Codespaces:** VS Code v oblaku, primeren za hiter dostop
+3. **Binder:** Jupyter v brskalniku, brezplačen, vendar omejen
+4. **Azure ML Notebooks:** Možnost za podjetja s podporo za GPU
+5. **Google Colab:** Zvezke naložite posamično; na voljo je brezplačna raven uporabe GPU
 
 ### Delo z zvezki
 
-- Zvezki so zasnovani za izvajanje celice po celici za učenje
-- Veliko zvezkov ob prvem zagonu prenese podatkovne nabore (lahko traja nekaj časa)
-- Nekateri modeli zahtevajo GPU za razumno časovno usposabljanje
-- Predhodno usposobljeni modeli se uporabljajo, kjer je mogoče, za zmanjšanje zahtev po računalniški moči
+- Zvezki so zasnovani za učenje z izvajanjem celice za celico
+- Številni zvezki ob prvem zagonu prenesejo nabore podatkov (prenos lahko traja nekaj časa)
+- Nekateri modeli za sprejemljivo hitrost učenja zahtevajo GPU
+- Kjer je mogoče, uporabljamo predhodno naučene modele, da zmanjšamo potrebne računske vire
 
-### Premisleki o zmogljivosti
+### Premisleki glede zmogljivosti
 
-- Kasnejše lekcije računalniškega vida (CNN, GAN) koristijo GPU
-- Lekcije NLP transformatorjev lahko zahtevajo veliko RAM-a
-- Usposabljanje od začetka je poučno, vendar zamudno
-- Primeri prenosa učenja zmanjšujejo čas usposabljanja
+- Poznejšim lekcijam o računalniškem vidu (CNN, GAN) koristi GPU
+- Lekcije o transformatorjih za NLP lahko zahtevajo precej RAM-a
+- Učenje od začetka je poučno, vendar zamudno
+- Primeri prenosa učenja skrajšajo čas učenja
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

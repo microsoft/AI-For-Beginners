@@ -1,89 +1,93 @@
 # Uvod v nevronske mreže. Večplastni perceptron
 
-V prejšnjem poglavju ste spoznali najpreprostejši model nevronske mreže - enoplastni perceptron, linearen model za klasifikacijo dveh razredov.
+V prejšnjem razdelku ste spoznali najpreprostejši model nevronske mreže – enoslojni perceptron, linearni model za klasifikacijo v dva razreda.
 
-V tem poglavju bomo ta model razširili v bolj prilagodljiv okvir, ki nam omogoča:
+V tem razdelku bomo ta model razširili v prilagodljivejši okvir, ki nam omogoča:
 
-* izvajanje **klasifikacije več razredov** poleg klasifikacije dveh razredov
-* reševanje **regresijskih problemov** poleg klasifikacije
-* ločevanje razredov, ki niso linearno ločljivi
+* izvajati **večrazredno klasifikacijo** poleg klasifikacije v dva razreda
+* reševati **regresijske probleme** poleg klasifikacije
+* ločevati razrede, ki jih ni mogoče linearno ločiti
 
-Prav tako bomo razvili svoj modularni okvir v Pythonu, ki nam bo omogočil sestavljanje različnih arhitektur nevronskih mrež.
+Razvili bomo tudi lasten modularni okvir v Pythonu, ki nam bo omogočal sestavljanje različnih arhitektur nevronskih mrež.
 
-## [Predavanje kviz](https://ff-quizzes.netlify.app/en/ai/quiz/7)
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
 ## Formalizacija strojnega učenja
 
-Začnimo s formalizacijo problema strojnega učenja. Predpostavimo, da imamo učni podatkovni niz **X** z oznakami **Y**, in moramo zgraditi model *f*, ki bo zagotavljal najbolj natančne napovedi. Kakovost napovedi merimo z **funkcijo izgube** &lagran;. Pogosto uporabljene funkcije izgube so:
+Začnimo s formalizacijo problema strojnega učenja. Predpostavimo, da imamo učni nabor podatkov **X** z oznakami **Y**, in moramo zgraditi model *f* ki bo podajal čim natančnejše napovedi. Kakovost napovedi merimo s **funkcijo izgube** &lagran;. Pogosto se uporabljajo naslednje funkcije izgube:
 
-* Pri regresijskem problemu, ko moramo napovedati število, lahko uporabimo **absolutno napako** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>| ali **kvadratno napako** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Pri klasifikaciji uporabljamo **0-1 izgubo** (ki je v bistvu enaka **natančnosti** modela) ali **logistično izgubo**.
+* Pri regresijskem problemu, ko moramo napovedati število, lahko uporabimo **absolutno napako** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, ali **kvadratno napako** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Pri klasifikaciji uporabljamo **izgubo 0-1** (ki je v bistvu enaka **točnosti** modela), ali **logistično izgubo**.
 
-Pri enoplastnem perceptronu je bila funkcija *f* definirana kot linearna funkcija *f(x)=wx+b* (kjer je *w* matrika uteži, *x* je vektor vhodnih značilnosti, in *b* je vektor pristranskosti). Pri različnih arhitekturah nevronskih mrež lahko ta funkcija prevzame bolj zapleteno obliko.
+Pri enoslojnem perceptronu je funkcija *f* določena kot linearna funkcija *f(x)=wx+b* (kjer *w* je matrika uteži, *x* je vektor vhodnih značilk in *b* je vektor odmika). Pri različnih arhitekturah nevronskih mrež je lahko ta funkcija kompleksnejša.
 
-> Pri klasifikaciji je pogosto zaželeno, da kot izhod mreže dobimo verjetnosti ustreznih razredov. Za pretvorbo poljubnih števil v verjetnosti (npr. za normalizacijo izhoda) pogosto uporabljamo funkcijo **softmax** &sigma;, in funkcija *f* postane *f(x)=&sigma;(wx+b)*.
+> V primeru klasifikacije je pogosto zaželeno, da je izhod omrežja verjetnost posameznih razredov. Za pretvorbo poljubnih števil v verjetnosti (npr. za normalizacijo izhoda)pogosto uporabimo **softmax** funkcijo &sigma;, funkcija *f* pa postane *f(x)=&sigma;(wx+b)*
 
-V zgornji definiciji *f* sta *w* in *b* imenovana **parametra** &theta;=⟨*w,b*⟩. Glede na podatkovni niz ⟨**X**,**Y**⟩ lahko izračunamo skupno napako na celotnem podatkovnem nizu kot funkcijo parametrov &theta;.
+V definiciji funkcije *f* zgoraj *w* in *b* imenujemo **parametra** &theta;=⟨*w,b*⟩. Glede na nabor podatkov ⟨**X**,**Y**⟩, lahko izračunamo skupno napako na celotnem naboru kot funkcijo parametrov &theta;.
 
-> ✅ **Cilj učenja nevronske mreže je zmanjšati napako z variiranjem parametrov &theta;**
+> ✅ **Cilj učenja nevronske mreže je zmanjšati napako s spreminjanjem parametrov &theta;**
 
 ## Optimizacija z gradientnim spustom
 
-Obstaja dobro poznana metoda optimizacije funkcij, imenovana **gradientni spust**. Ideja je, da lahko izračunamo odvod (v večdimenzionalnem primeru imenovan **gradient**) funkcije izgube glede na parametre in spreminjamo parametre tako, da se napaka zmanjša. To lahko formaliziramo na naslednji način:
+Obstaja dobro znana metoda optimizacije funkcij, imenovana **gradientni spust**. Ideja je, da lahko izračunamo odvod (v večdimenzionalnem primeru imenovan **gradient**) funkcije izgube glede na parametre in spreminjamo parametre tako, da se napaka zmanjšuje. To lahko formaliziramo takole:
 
-* Inicializiramo parametre z naključnimi vrednostmi w<sup>(0)</sup>, b<sup>(0)</sup>
-* Večkrat ponovimo naslednji korak:
+* Inicializirajte parametre z naključnimi vrednostmi w<sup>(0)</sup>, b<sup>(0)</sup>
+* Večkrat ponovite naslednji korak:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Med učenjem naj bi se koraki optimizacije izračunavali glede na celoten podatkovni niz (spomnite se, da se izguba izračuna kot vsota skozi vse učne vzorce). V praksi pa vzamemo majhne dele podatkovnega niza, imenovane **minibatchi**, in izračunamo gradiente na podlagi podmnožice podatkov. Ker je podmnožica vsakič izbrana naključno, se takšna metoda imenuje **stohastični gradientni spust** (SGD).
+Med učenjem naj bi optimizacijske korake izračunavali ob upoštevanju celotnega nabora podatkov ((ne pozabite, da se izguba izračuna kot vsota vseh učnih primerov)). V praksi pa uporabimo manjše dele nabora podatkov, imenovane **mini pakete**, in izračunavamo gradiente na podlagi podmnožice podatkov. Ker je podmnožica vsakič izbrana naključno, se ta metoda imenuje **stohastični gradientni spust** (SGD).
 
-## Večplastni perceptroni in povratno razširjanje
+## Večplastni perceptroni in povratno širjenje
 
-Enoplastna mreža, kot smo videli zgoraj, je sposobna klasificirati linearno ločljive razrede. Za gradnjo bogatejšega modela lahko združimo več plasti mreže. Matematično to pomeni, da bo funkcija *f* imela bolj zapleteno obliko in bo izračunana v več korakih:
+Enoslojna mreža, kot smo videli zgoraj, lahko razvršča linearno ločljive razrede. Za izdelavo bogatejšega modela lahko združimo več plasti mreže. Matematično to pomeni, da ima funkcija *f* kompleksnejšo obliko in se izračuna v več korakih:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Tu je &alpha; **nelinearna aktivacijska funkcija**, &sigma; je funkcija softmax, in parametri &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Tukaj &alpha; je **nelinearna aktivacijska funkcija**, &sigma; je funkcija softmax, parametri &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Algoritem gradientnega spusta ostane enak, vendar je izračun gradientov bolj zahteven. Glede na pravilo verižnega diferenciiranja lahko izračunamo odvode kot:
+Algoritem gradientnega spusta ostane enak, vendar je izračun gradientov zahtevnejši. Z uporabo pravila za odvajanje sestavljenih funkcij lahko izračunamo odvode:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Pravilo verižnega diferenciiranja se uporablja za izračun odvoda funkcije izgube glede na parametre.
+> ✅ Pravilo za odvajanje sestavljenih funkcij se uporablja za izračun odvodov funkcije izgube glede na parametre.
 
-Opazite, da je skrajno levi del vseh teh izrazov enak, zato lahko učinkovito izračunamo odvode, začenši s funkcijo izgube in gremo "nazaj" skozi računski graf. Zato se metoda učenja večplastnega perceptrona imenuje **povratno razširjanje** ali 'backprop'.
+Upoštevajte, da je skrajno levi del vseh teh izrazov enak, zato lahko odvode učinkovito izračunavamo od funkcije izgube in se pomikamo »nazaj« po računskem grafu. Zato se metoda učenja večplastnega perceptrona imenuje **povratno širjenje**, ali »backprop«.
 
-<img alt="računski graf" src="../../../../../translated_images/sl/ComputeGraphGrad.4626252c0de03507.webp"/>
+<img alt="compute graph" src="../../../../../translated_images/sl/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Avtor slike: [Dmitry Soshnikov](http://soshnikov.com)
 
-> ✅ Povratno razširjanje bomo podrobneje obravnavali v našem zvezku z zgledom.  
+> ✅ Povratno širjenje bomo podrobneje obravnavali v primeru v našem zvezku.  
 
 ## Zaključek
 
-V tej lekciji smo zgradili svojo knjižnico nevronskih mrež in jo uporabili za preprosto nalogo klasifikacije v dveh dimenzijah.
+V tej lekciji smo izdelali lastno knjižnico nevronskih mrež in jo uporabili za preprosto dvodimenzionalno klasifikacijsko nalogo.
 
 ## 🚀 Izziv
 
-V priloženem zvezku boste implementirali svoj okvir za gradnjo in učenje večplastnih perceptronov. Podrobno boste lahko videli, kako delujejo sodobne nevronske mreže.
+V priloženem zvezku boste implementirali lasten okvir za gradnjo in učenje večplastnih perceptronov. Podrobno boste lahko videli, kako delujejo sodobne nevronske mreže.
 
-Nadaljujte z zvezkom [OwnFramework](OwnFramework.ipynb) in ga preučite.
+Nadaljujte do [OwnFramework](OwnFramework.ipynb) zvezka in ga predelajte.
 
 ## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Pregled in samostojno učenje
+## Pregled in samostojni študij
 
-Povratno razširjanje je pogost algoritem, ki se uporablja v AI in ML, vredno ga je [podrobneje preučiti](https://wikipedia.org/wiki/Backpropagation).
+Povratno širjenje je pogost algoritem, ki se uporablja v UI in strojnem učenju; vredno ga je preučiti [podrobneje](https://wikipedia.org/wiki/Backpropagation)
 
 ## [Naloga](lab/README.md)
 
-V tej laboratorijski nalogi boste uporabili okvir, ki ste ga zgradili v tej lekciji, za reševanje klasifikacije ročno napisanih številk MNIST.
+V tej laboratorijski vaji morate uporabiti okvir, ki ste ga sestavili v tej lekciji, za klasifikacijo ročno napisanih števk MNIST.
 
 * [Navodila](lab/README.md)
 * [Zvezek](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

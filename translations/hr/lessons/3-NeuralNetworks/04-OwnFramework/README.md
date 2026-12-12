@@ -1,89 +1,93 @@
 # Uvod u neuronske mreže. Višeslojni perceptron
 
-U prethodnom dijelu naučili ste o najjednostavnijem modelu neuronske mreže - jednoslojnom perceptronu, linearnom modelu za klasifikaciju s dvije klase.
+U prethodnom odjeljku naučili ste o najjednostavnijem modelu neuronske mreže – jednoslojnom perceptronu, linearnom modelu za klasifikaciju u dvije klase.
 
-U ovom dijelu proširit ćemo ovaj model u fleksibilniji okvir koji nam omogućuje:
+U ovom ćemo odjeljku proširiti taj model u fleksibilniji okvir koji će nam omogućiti da:
 
-* obavljanje **klasifikacije s više klasa** uz klasifikaciju s dvije klase
-* rješavanje **problema regresije** uz klasifikaciju
-* razdvajanje klasa koje nisu linearno razdvojive
+* provodimo **klasifikaciju u više klasa** uz klasifikaciju u dvije klase
+* rješavamo **regresijske probleme** uz klasifikaciju
+* razdvajamo klase koje nisu linearno separabilne
 
-Također ćemo razviti vlastiti modularni okvir u Pythonu koji će nam omogućiti konstrukciju različitih arhitektura neuronskih mreža.
+Razvit ćemo i vlastiti modularni okvir u Pythonu koji će nam omogućiti izradu različitih arhitektura neuronskih mreža.
 
 ## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
 ## Formalizacija strojnog učenja
 
-Započnimo formalizacijom problema strojnog učenja. Pretpostavimo da imamo skup podataka za treniranje **X** s oznakama **Y**, i trebamo izgraditi model *f* koji će davati najtočnije predikcije. Kvaliteta predikcija mjeri se pomoću **funkcije gubitka** &lagran;. Često se koriste sljedeće funkcije gubitka:
+Započnimo formalizacijom problema strojnog učenja. Pretpostavimo da imamo skup podataka za treniranje **X** s oznakama **Y**, i da trebamo izraditi model *f* koji će davati što točnija predviđanja. Kvaliteta predviđanja mjeri se pomoću **funkcije gubitka** &lagran;. Često se upotrebljavaju sljedeće funkcije gubitka:
 
-* Za problem regresije, kada trebamo predvidjeti broj, možemo koristiti **apsolutnu pogrešku** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>| ili **kvadratnu pogrešku** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Za klasifikaciju koristimo **0-1 gubitak** (što je u suštini isto kao **točnost** modela) ili **logistički gubitak**.
+* Za regresijski problem, u kojem trebamo predvidjeti broj, možemo upotrijebiti **apsolutnu pogrešku** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, ili **kvadratnu pogrešku** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Za klasifikaciju upotrebljavamo **gubitak 0-1** (koji je u biti jednak **točnosti** modela), ili **logistički gubitak**.
 
-Za jednoslojni perceptron, funkcija *f* bila je definirana kao linearna funkcija *f(x)=wx+b* (ovdje je *w* matrica težina, *x* je vektor ulaznih značajki, a *b* je vektor pomaka). Za različite arhitekture neuronskih mreža, ova funkcija može poprimiti složeniji oblik.
+Za jednoslojni perceptron funkcija *f* definirana je kao linearna funkcija *f(x)=wx+b* (ovdje *w* je matrica težina, *x* je vektor ulaznih značajki, a *b* je vektor pomaka). Za različite arhitekture neuronskih mreža ova funkcija može imati složeniji oblik.
 
-> U slučaju klasifikacije, često je poželjno dobiti vjerojatnosti odgovarajućih klasa kao izlaz mreže. Kako bismo pretvorili proizvoljne brojeve u vjerojatnosti (npr. normalizirali izlaz), često koristimo **softmax** funkciju &sigma;, pa funkcija *f* postaje *f(x)=&sigma;(wx+b)*
+> U slučaju klasifikacije često je poželjno da izlaz mreže predstavlja vjerojatnosti pripadnosti odgovarajućim klasama. Da bismo proizvoljne brojeve pretvorili u vjerojatnosti (npr. za normalizaciju izlaza), često upotrebljavamo funkciju **softmax** funkciju &sigma;, a funkcija *f* postaje *f(x)=&sigma;(wx+b)*
 
-U definiciji *f* iznad, *w* i *b* nazivaju se **parametri** &theta;=⟨*w,b*⟩. S obzirom na skup podataka ⟨**X**,**Y**⟩, možemo izračunati ukupnu pogrešku na cijelom skupu podataka kao funkciju parametara &theta;.
+U definiciji funkcije *f* iznad, *w* i *b* nazivaju se **parametrima** &theta;=⟨*w,b*⟩. S obzirom na skup podataka ⟨**X**,**Y**⟩, možemo izračunati ukupnu pogrešku na cijelom skupu podataka kao funkciju parametara &theta;.
 
-> ✅ **Cilj treniranja neuronske mreže je minimizirati pogrešku mijenjanjem parametara &theta;**
+> ✅ **Cilj treniranja neuronske mreže jest minimizirati pogrešku mijenjanjem parametara &theta;**
 
-## Optimizacija gradijentnim spuštanjem
+## Optimizacija gradijentnim spustom
 
-Postoji dobro poznata metoda optimizacije funkcija nazvana **gradijentno spuštanje**. Ideja je da možemo izračunati derivaciju (u višedimenzionalnom slučaju nazvanu **gradijent**) funkcije gubitka u odnosu na parametre i mijenjati parametre na način da se pogreška smanji. To se može formalizirati na sljedeći način:
+Postoji poznata metoda optimizacije funkcija koja se naziva **gradijentni spust**. Ideja je da možemo izračunati derivaciju (koja se u višedimenzionalnom slučaju naziva **gradijent**) funkcije gubitka u odnosu na parametre te mijenjati parametre tako da se pogreška smanjuje. To možemo formalizirati na sljedeći način:
 
-* Inicijalizirajte parametre s nekim slučajnim vrijednostima w<sup>(0)</sup>, b<sup>(0)</sup>
-* Ponavljajte sljedeći korak mnogo puta:
+* Inicijalizirajte parametre nekim nasumičnim vrijednostima w<sup>(0)</sup>, b<sup>(0)</sup>
+* Mnogo puta ponovite sljedeći korak:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Tijekom treniranja, koraci optimizacije trebali bi se izračunavati uzimajući u obzir cijeli skup podataka (sjetite se da se gubitak računa kao zbroj kroz sve uzorke za treniranje). Međutim, u stvarnosti uzimamo male dijelove skupa podataka nazvane **minibatch**, i izračunavamo gradijente na temelju podskupa podataka. Budući da se podskup uzima slučajno svaki put, takva metoda naziva se **stohastičko gradijentno spuštanje** (SGD).
+Tijekom treniranja optimizacijski se koraci trebaju izračunavati uzimajući u obzir cijeli skup podataka (imajte na umu da se gubitak izračunava kao zbroj po svim uzorcima za treniranje). Međutim, u stvarnosti uzimamo manje dijelove skupa podataka koji se nazivaju **mini-serije**, i računamo gradijente na temelju podskupa podataka. Budući da se podskup svaki put odabire nasumično, ta se metoda naziva **stohastički gradijentni spust** (SGD).
 
-## Višeslojni perceptroni i povratna propagacija
+## Višeslojni perceptroni i povratno prostiranje
 
-Jednoslojna mreža, kao što smo vidjeli gore, sposobna je klasificirati linearno razdvojive klase. Kako bismo izgradili bogatiji model, možemo kombinirati nekoliko slojeva mreže. Matematički bi to značilo da funkcija *f* ima složeniji oblik i računa se u nekoliko koraka:
+Kao što smo vidjeli iznad, jednoslojna mreža može klasificirati linearno separabilne klase. Da bismo izgradili složeniji model, možemo kombinirati nekoliko slojeva mreže. Matematički to znači da bi funkcija *f* imala složeniji oblik i računala bi se u nekoliko koraka:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Ovdje je &alpha; **nelinearna aktivacijska funkcija**, &sigma; je softmax funkcija, a parametri su &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Ovdje &alpha; je **nelinearna aktivacijska funkcija**, &sigma; je funkcija softmax, a parametri su &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Algoritam gradijentnog spuštanja ostaje isti, ali postaje teže izračunati gradijente. S obzirom na pravilo diferencijacije lanca, možemo izračunati derivacije kao:
+Algoritam gradijentnog spusta ostaje isti, no izračun gradijenata postaje složeniji. Primjenom pravila deriviranja složene funkcije možemo izračunati derivacije na sljedeći način:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Pravilo diferencijacije lanca koristi se za izračunavanje derivacija funkcije gubitka u odnosu na parametre.
+> ✅ Pravilo deriviranja složene funkcije upotrebljava se za izračun derivacija funkcije gubitka u odnosu na parametre.
 
-Primijetite da je lijevi dio svih tih izraza isti, i stoga možemo učinkovito izračunavati derivacije počevši od funkcije gubitka i idući "unatrag" kroz računski graf. Stoga se metoda treniranja višeslojnog perceptrona naziva **povratna propagacija**, ili 'backprop'.
+Imajte na umu da je krajnji lijevi dio svih tih izraza jednak pa možemo učinkovito računati derivacije počevši od funkcije gubitka i krećući se „unatrag” kroz računalni graf. Zato se metoda treniranja višeslojnog perceptrona naziva **povratno prostiranje**, ili „backprop”.
 
-<img alt="računski graf" src="../../../../../translated_images/hr/ComputeGraphGrad.4626252c0de03507.webp"/>
+<img alt="compute graph" src="../../../../../translated_images/hr/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Autor slike: [Dmitry Soshnikov](http://soshnikov.com)
 
-> ✅ Povratnu propagaciju ćemo detaljnije obraditi u našem primjeru u bilježnici.
+> ✅ Povratno prostiranje detaljnije ćemo obraditi u primjeru u našoj bilježnici.  
 
 ## Zaključak
 
-U ovoj lekciji izgradili smo vlastitu biblioteku za neuronske mreže i koristili je za jednostavan zadatak klasifikacije u dvije dimenzije.
+U ovoj smo lekciji izradili vlastitu biblioteku neuronske mreže i upotrijebili je za jednostavan dvodimenzionalni klasifikacijski zadatak.
 
 ## 🚀 Izazov
 
-U pratećoj bilježnici implementirat ćete vlastiti okvir za izgradnju i treniranje višeslojnih perceptrona. Moći ćete detaljno vidjeti kako moderne neuronske mreže funkcioniraju.
+U priloženoj bilježnici implementirat ćete vlastiti okvir za izradu i treniranje višeslojnih perceptrona. Moći ćete detaljno vidjeti kako funkcioniraju moderne neuronske mreže.
 
-Nastavite na bilježnicu [OwnFramework](OwnFramework.ipynb) i prođite kroz nju.
+Prijeđite na [OwnFramework](OwnFramework.ipynb) bilježnicu i prođite kroz nju.
 
 ## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Povratna propagacija je uobičajeni algoritam koji se koristi u AI i ML, vrijedan proučavanja [detaljnije](https://wikipedia.org/wiki/Backpropagation)
+Povratno prostiranje čest je algoritam koji se upotrebljava u AI-ju i strojnom učenju te ga vrijedi proučiti [detaljnije](https://wikipedia.org/wiki/Backpropagation)
 
 ## [Zadatak](lab/README.md)
 
-U ovom laboratorijskom zadatku traži se da koristite okvir koji ste izgradili u ovoj lekciji za rješavanje klasifikacije rukom pisanih znamenki iz MNIST skupa podataka.
+U ovoj vježbi trebate upotrijebiti okvir koji ste izradili u ovoj lekciji za klasifikaciju rukom pisanih znamenki iz skupa MNIST.
 
 * [Upute](lab/README.md)
 * [Bilježnica](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

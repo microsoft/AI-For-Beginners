@@ -1,73 +1,73 @@
-# AI
+# ဉာဏ်ရည်တု
 
-## [AI ကို မိတ်ဆက်ခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/1-Intro/README.md)
- - AI ဆိုတာဘာလဲ
- - AI ၏ သမိုင်းဖြစ်ရပ်များ
- - AI ကို ရောက်ရှိစေမည့် နည်းလမ်းများ
-     - အပေါ်မှ အောက်သို့/သင်္ကေတအခြေခံ
-     - အောက်မှ အပေါ်သို့/နယူးရယ်
-     - ဖွံ့ဖြိုးတိုးတက်မှုအခြေခံ
-     - ပူးပေါင်းညီညွတ် / Emergent AI
- - [Microsoft AI စီးပွားရေးပညာရှင်ကျောင်း](https://www.microsoft.com/ai/ai-business-school/?WT.mc_id=academic-77998-cacaste)
+## [ဉာဏ်ရည်တုအကြောင်း မိတ်ဆက်](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/1-Intro/README.md)
+ - ဉာဏ်ရည်တု၏ အဓိပ္ပာယ်ဖွင့်ဆိုချက်
+ - ဉာဏ်ရည်တု၏ သမိုင်းကြောင်း
+ - ဉာဏ်ရည်တုဆိုင်ရာ ချဉ်းကပ်နည်းများ
+     - အပေါ်မှအောက်သို့/သင်္ကေတအခြေပြု
+     - အောက်မှအပေါ်သို့/နျူရယ်
+     - ဆင့်ကဲဖြစ်စဉ်အခြေပြု
+     - ပူးပေါင်းလုပ်ဆောင်မှုအခြေပြု / ပေါ်ထွန်းလာသော ဉာဏ်ရည်တု
+ - [Microsoft AI စီးပွားရေးကျောင်း](https://www.microsoft.com/ai/ai-business-school/?WT.mc_id=academic-77998-cacaste)
 
-## [သင်္ကေတအခြေခံ AI](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/README.md)
- - နည်းပညာတင်စားမှု
+## [သင်္ကေတအခြေပြု ဉာဏ်ရည်တု](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/README.md)
+ - အသိပညာ ကိုယ်စားပြုဖော်ပြခြင်း
  - [ကျွမ်းကျင်သူစနစ်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb)
- - [သဘင်အင်္ဂါရပ်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb)
- - အဓိပ္ပါယ် စနစ် ဝက်ဘ်
+ - [အွန်တိုလိုဂျီများ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb)
+ - ဆီမန်းတစ် ဝဘ်
 
-## [နယူးရယ်ကွန်ရက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/README.md)
+## [နျူရယ်ကွန်ရက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/README.md)
  - [Perceptron](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/03-Perceptron/README.md)
- - [အလွှာများစွာရှိ ကွန်ရက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/04-OwnFramework/README.md)
- - [Framework များ သို့မဟုတ် အခြေခံသဘောတရား မိတ်ဆက်ခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/README.md)
+ - [အလွှာစုံကွန်ရက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/04-OwnFramework/README.md)
+ - [Framework များအကြောင်း မိတ်ဆက်](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/README.md)
    - [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb)
-   - [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.md)
-   - [Overfitting](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/Overfitting.md)
+   - [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)
+   - [အလွန်အကျွံ ကိုက်ညီအောင် သင်ယူခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/Overfitting.md)
 
-## [ကွန်ပျူတာမြင်မြင်ကွင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/README.md)
- - MS Learn ပေါ်တွင်
-    - [AI အခြေခံ: ကွန်ပျူတာမြင်မြင်ကွင်းကို ရှာဖွေမည်](https://docs.microsoft.com/learn/paths/explore-computer-vision-microsoft-azure/?WT.mc_id=academic-77998-cacaste)
-    - [PyTorch နဲ့ CV](https://docs.microsoft.com/learn/modules/intro-computer-vision-pytorch/?WT.mc_id=academic-77998-cacaste)
-    - [TensorFlow နဲ့ CV](https://docs.microsoft.com/learn/modules/intro-computer-vision-TensorFlow/?WT.mc_id=academic-77998-cacaste)
- - [CV မိတ်ဆက်. OpenCV](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/06-IntroCV/README.md)
- - [သုံးနိုင်သော ကွန်ဗွယ်ရှင်းကွန်ရက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/07-ConvNets/README.md)
-   - [CNN တည်ဆောက်ပုံများ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md)
- - [အမြည့်တက်သင်ယူမှု (Trasnsfer Learning)](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/08-TransferLearning/README.md)
-   - [လေ့ကျင့်မှုလွှာအတတ်ပညာများ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)
- - [Autoencoders နှင့် VAE များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/09-Autoencoders/README.md)
- - [Generative Adversarial Networks](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/10-GANs/README.md)
- - [စတိုင်လ်လဲခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/10-GANs/StyleTransfer.ipynb)
- - [ပစ္စည်းတွေကို ရှာဖွေရေး](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/11-ObjectDetection/README.md)
- - [အစိတ်အပိုင်းခွဲခြားခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/12-Segmentation/README.md)
+## [ကွန်ပျူတာအမြင်](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/README.md)
+ - MS Learn တွင်
+    - [ဉာဏ်ရည်တု အခြေခံများ- ကွန်ပျူတာအမြင်ကို လေ့လာရန်](https://docs.microsoft.com/learn/paths/explore-computer-vision-microsoft-azure/?WT.mc_id=academic-77998-cacaste)
+    - [PyTorch ဖြင့် ကွန်ပျူတာအမြင်](https://docs.microsoft.com/learn/modules/intro-computer-vision-pytorch/?WT.mc_id=academic-77998-cacaste)
+    - [TensorFlow ဖြင့် ကွန်ပျူတာအမြင်](https://docs.microsoft.com/learn/modules/intro-computer-vision-TensorFlow/?WT.mc_id=academic-77998-cacaste)
+ - [ကွန်ပျူတာအမြင် မိတ်ဆက်။ OpenCV](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/06-IntroCV/README.md)
+ - [ကွန်ဗိုလူးရှင်းနယ် ကွန်ရက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/07-ConvNets/README.md)
+   - [CNN ဗိသုကာပုံစံများ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md)
+ - [လွှဲပြောင်းသင်ယူမှု](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/08-TransferLearning/README.md)
+   - [လေ့ကျင့်မှုဆိုင်ရာ နည်းလမ်းကောင်းများ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)
+ - [အော်တိုအင်ကုဒ်ဒါများနှင့် VAE များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/09-Autoencoders/README.md)
+ - [ဖန်တီးမှုဆိုင်ရာ ပြိုင်ဘက်ကွန်ရက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/10-GANs/README.md)
+ - [စတိုင်လ်လွှဲပြောင်းခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/10-GANs/StyleTransfer.ipynb)
+ - [အရာဝတ္ထု ရှာဖွေသတ်မှတ်ခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/11-ObjectDetection/README.md)
+ - [အပိုင်းခွဲခြားခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/4-ComputerVision/12-Segmentation/README.md)
  
-## [သဘာဝဘာသာစကား ခြုံငုံလေ့လာမှု](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/README.md)
- - MS Learn ပေါ်တွင်
-    - [AI အခြေခံ: NLP ကို ရှာဖွေမယ်](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77998-cacaste)
-    - [PyTorch နဲ့ NLP](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
-    - [TensorFlow နဲ့ NLP](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-TensorFlow/?WT.mc_id=academic-77998-cacaste)
- - [စာသား ကိုယ်စားပြုမှု](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/README.md)
-    - စကားလုံးအထုပ်
+## [သဘာဝဘာသာစကား လုပ်ဆောင်ခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/README.md)
+ - MS Learn တွင်
+    - [ဉာဏ်ရည်တု အခြေခံများ- NLP ကို လေ့လာရန်](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77998-cacaste)
+    - [PyTorch ဖြင့် NLP](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
+    - [TensorFlow ဖြင့် NLP](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-TensorFlow/?WT.mc_id=academic-77998-cacaste)
+ - [စာသားကို ကိုယ်စားပြုဖော်ပြခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/README.md)
+    - စကားလုံးအိတ်ပုံစံ
     - TF/IDF
- - [အဓိပ္ပါယ်ဆိုင်ရာ တပ်ဆင်မှုများ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/README.md)
+ - [ဆီမန်းတစ် မြှုပ်သွင်းဖော်ပြချက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/README.md)
     - Word2Vec
     - GloVE
- - [ဘာသာစကားပုံစံဖန်တီးခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling)
- - [Recurrent Neural Networks](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/README.md)
+ - [ဘာသာစကားပုံစံ ဖန်တီးခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling)
+ - [ပြန်လည်ဖြစ်ပွားသော နျူရယ်ကွန်ရက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/README.md)
      - LSTM
      - GRU
- - [Generative Recurrent Networks](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/README.md)
+ - [ဖန်တီးမှုဆိုင်ရာ ပြန်လည်ဖြစ်ပွားသော ကွန်ရက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/README.md)
  - [Transformers နှင့် BERT](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/README.md)
- - [နာမည်ရှိ အရာဝတ္ထု အသိအမှတ်ပြုခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/19-NER/README.md)
- - [စာသားဖန်တီးခြင်းနှင့် GPT](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/20-LanguageModels/README.md)
+ - [အမည်ပေးထားသော အရာဝတ္ထုများကို မှတ်သားသတ်မှတ်ခြင်း](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/19-NER/README.md)
+ - [စာသားဖန်တီးခြင်းနှင့် GPT](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/20-LangModels/README.md)
 ## အခြားနည်းပညာများ
- - [ဂျီနက်တစ် အယ်လ်ဂိုရီသမ်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/6-Other/21-GeneticAlgorithms/README.md)
- - [နက်ရှိုင်းသော တိုးတက်မှု သင်ယူမှု](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/6-Other/22-DeepRL/README.md)
- - [အဖွဲ့ဝင်များစွာ ပါဝင်သော စနစ်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/6-Other/23-MultiagentSystems/README.md)
+ - [မျိုးဗီဇ အယ်လ်ဂိုရစ်သမ်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/6-Other/21-GeneticAlgorithms/README.md)
+ - [နက်ရှိုင်းသော အားဖြည့်သင်ယူမှု](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/6-Other/22-DeepRL/README.md)
+ - [အေးဂျင့်အများအပြားပါ စနစ်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/6-Other/23-MultiagentSystems/README.md)
 
-## [AI ယဉ်ကျေးမှုနှင့် သဘာဝကျမှု](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/7-Ethics/README.md)
- - [MS Learn ရဲ့ တာဝန်ယူသော AI အကြောင်း](https://docs.microsoft.com/learn/paths/responsible-ai-business-principles/?WT.mc_id=academic-77998-cacaste)
-## အပိုပညာများ
- - [အမျိုးမျိုးသော မျက်နှာပြင်ကွန်ရက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/X-Extras/X1-MultiModal/README.md)
+## [ဉာဏ်ရည်တုဆိုင်ရာ ကျင့်ဝတ်](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/7-Ethics/README.md)
+ - [တာဝန်ယူမှုရှိသော ဉာဏ်ရည်တုဆိုင်ရာ MS Learn](https://docs.microsoft.com/learn/paths/responsible-ai-business-principles/?WT.mc_id=academic-77998-cacaste)
+## အပိုဆောင်းအကြောင်းအရာများ
+ - [မီဒီယာပုံစံမျိုးစုံပါဝင်သော ကွန်ရက်များ](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/X-Extras/X1-MultiModal/README.md)
    - [CLIP](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/X-Extras/X1-MultiModal/Clip.ipynb)
    - DALL-E
    - VQ-GAN
@@ -75,6 +75,6 @@
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**အရေးကြီးသတိပေးချက်**  
-ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ဖြင့် ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေပါသော်လည်း၊ မှန်ကန်မှုမရှိခြင်း သို့မဟုတ် အမှားများပါရှိနိုင်မှုကို သိရှိထားရန် လိုသည်။ မူလစာတမ်းကို သူ့ရိုးရာဘာသာစကားဖြင့်သာ အတည်ပြုအချက်အလက်အဖြစ် သတ်မှတ်ထားသင့်ပါသည်။ အရေးကြီးသော သတင်းအချက်အလက်များအတွက် ကျွမ်းကျင်သော လူ့ဘာသာပြန်ကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုအသုံးပြုမှုကြောင့် ဖြစ်ပေါ်သည့် နားလည်မှုလွဲမှားများ သို့မဟုတ် ချိုးဖောက်မှုများအတွက် ကျွန်ုပ်တို့ တာဝန်ယူမှု မရှိပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,95 +1,112 @@
 # Kvizovi
 
-Ovi kvizovi su uvodni i završni kvizovi za AI kurikulum na https://aka.ms/ai-beginners
+Ovi kvizovi služe kao kvizovi prije i nakon predavanja za kurikulum umjetne inteligencije na https://aka.ms/ai-beginners
 
-## Dodavanje prevedenog seta kvizova
+## Dodavanje prevedenog skupa kvizova
 
-Dodajte prijevod kviza tako da kreirate odgovarajuće strukture kvizova u mapama `assets/translations`. Izvorni kvizovi nalaze se u `assets/translations/en`. Kvizovi su podijeljeni u nekoliko grupa prema lekcijama. Pobrinite se da uskladite numeraciju s odgovarajućim dijelom kviza. Ukupno postoji 40 kvizova u ovom kurikulumu, a brojenje počinje od 0.
+Dodajte prijevod kviza stvaranjem odgovarajućih struktura kviza u `assets/translations` mapama. Kanonski kvizovi nalaze se u `assets/translations/en`. Kvizovi su podijeljeni u nekoliko skupina prema lekcijama. Pazite da numeriranje odgovara odgovarajućem odjeljku kviza. U ovom kurikulumu ukupno su 40 kvizova, a brojanje počinje od 0.
 
-Nakon uređivanja prijevoda, uredite datoteku index.js u mapi za prijevod kako biste uvezli sve datoteke prema konvencijama u `en`.
+Nakon uređivanja prijevoda uredite datoteku index.js u mapi prijevoda kako biste uvezli sve datoteke prema konvencijama u `en`.
 
 Uredite datoteku `index.js` u `assets/translations` kako biste uvezli nove prevedene datoteke.
 
-Zatim uredite padajući izbornik u `App.vue` u ovoj aplikaciji kako biste dodali svoj jezik. Uskladite lokaliziranu skraćenicu s nazivom mape za vaš jezik.
+Zatim uredite padajući izbornik u `App.vue` u ovoj aplikaciji da biste dodali svoj jezik. Lokalizirana kratica mora odgovarati nazivu mape za vaš jezik.
 
-Na kraju, uredite sve poveznice kvizova u prevedenim lekcijama, ako postoje, kako biste uključili ovu lokalizaciju kao parametar upita: `?loc=fr`, na primjer.
+Naposljetku, uredite sve poveznice na kvizove u prevedenim lekcijama, ako postoje, tako da kao parametar upita uključuju ovu lokalizaciju: `?loc=fr` na primjer.
 
 ## Postavljanje projekta
 
+Upotrijebite Node.js 24 LTS. Aplikacija koristi Vue 3 i Vite. Tekst kvizova ostaje u
+postojećim datotekama prijevoda; za odabir tih datoteka nije potreban Vue I18n.
+
 ```
-npm install
+npm ci
 ```
 
-### Kompajlira i automatski ponovno učitava za razvoj
+### Kompilira i ponovno učitava promjene uživo za razvoj
 
 ```
 npm run serve
 ```
 
-### Kompajlira i minimizira za produkciju
+### Kompilira i minimizira za produkciju
 
 ```
 npm run build
 ```
 
-### Provjerava i popravlja datoteke
+### Provjerava kôd
 
 ```
 npm run lint
 ```
 
+Da biste primijenili dostupne popravke, pokrenite `npm run lint -- --fix`.
+
+### Testira produkcijsku aplikaciju
+
+```
+npx playwright install chromium
+npm run build
+npm test
+```
+
+Testovi u pregledniku obuhvaćaju navigaciju kvizovima, bodovanje, odabir jezika i
+nepodržane parametre jezika. Pokrenite `npm audit --audit-level=low` kako biste provjerili
+ima li poznatih ranjivosti u ovisnostima aplikacije i razvojnim ovisnostima.
+
 ### Prilagodba konfiguracije
 
-Pogledajte [Referencu konfiguracije](https://cli.vuejs.org/config/).
+Pogledajte [referencu za konfiguraciju Vitea](https://vite.dev/config/).
 
-Zasluge: Zahvala originalnoj verziji ove aplikacije za kvizove: https://github.com/arpan45/simple-quiz-vue
+Zahvale: Hvala izvornim autorima ove aplikacije za kvizove: https://github.com/arpan45/simple-quiz-vue
 
-## Postavljanje na Azure
+## Implementacija na Azureu
 
-Evo korak-po-korak vodiča koji će vam pomoći da započnete:
+Evo vodiča korak po korak koji će vam pomoći da započnete:
 
-1. Forkajte GitHub repozitorij
-Osigurajte da je kod vaše statične web aplikacije u vašem GitHub repozitoriju. Forkajte ovaj repozitorij.
+1. Izradite fork GitHubova repozitorija
+Provjerite nalazi li se kôd vaše statične web-aplikacije u vašem GitHubovu repozitoriju. Izradite fork ovog repozitorija.
 
-2. Kreirajte Azure Static Web App
-- Kreirajte [Azure račun](http://azure.microsoft.com)
-- Idite na [Azure portal](https://portal.azure.com) 
-- Kliknite na “Create a resource” i potražite “Static Web App”.
-- Kliknite “Create”.
+2. Izradite Azure Static Web App
+- Izradite [Azure račun](http://azure.microsoft.com)
+- Idite na [portal Azure](https://portal.azure.com) 
+- Kliknite „Create a resource” i potražite „Static Web App”.
+- Kliknite „Create”.
 
 3. Konfigurirajte Static Web App
-- Osnovno: Pretplata: Odaberite svoju Azure pretplatu.
-- Resource Group: Kreirajte novu grupu resursa ili koristite postojeću.
-- Naziv: Dodijelite naziv svojoj statičnoj web aplikaciji.
-- Regija: Odaberite regiju najbližu vašim korisnicima.
+- Osnove: Pretplata: Odaberite svoju pretplatu na Azure.
+- Grupa resursa: Izradite novu grupu resursa ili upotrijebite postojeću.
+- Naziv: Unesite naziv svoje statične web-aplikacije.
+- Regija: Odaberite regiju koja je najbliža vašim korisnicima.
 
-- #### Detalji implementacije:
-- Izvor: Odaberite “GitHub”.
-- GitHub račun: Autorizirajte Azure za pristup vašem GitHub računu.
-- Organizacija: Odaberite svoju GitHub organizaciju.
-- Repozitorij: Odaberite repozitorij koji sadrži vašu statičnu web aplikaciju.
-- Grana: Odaberite granu iz koje želite implementirati.
+- #### Pojedinosti o implementaciji:
+- Izvor: Odaberite „GitHub”.
+- GitHub račun: Ovlastite Azure za pristup vašem GitHub računu.
+- Organizacija: Odaberite svoju GitHubovu organizaciju.
+- Repozitorij: Odaberite repozitorij koji sadrži vašu statičnu web-aplikaciju.
+- Grana: Odaberite granu iz koje želite izvršiti implementaciju.
 
-- #### Detalji izgradnje:
-- Presets za izgradnju: Odaberite okvir na kojem je vaša aplikacija izgrađena (npr. React, Angular, Vue, itd.).
-- Lokacija aplikacije: Navedite mapu koja sadrži kod vaše aplikacije (npr. / ako je u korijenu).
-- Lokacija API-ja: Ako imate API, navedite njegovu lokaciju (opcionalno).
-- Lokacija izlaza: Navedite mapu u kojoj se generira izlaz izgradnje (npr. build ili dist).
+- #### Pojedinosti o izgradnji:
+- Unaprijed postavljene konfiguracije izgradnje: Odaberite okvir na kojem je izrađena vaša aplikacija (npr. React, Angular, Vue itd.).
+- Lokacija aplikacije: Navedite mapu koja sadrži kôd vaše aplikacije (npr. / ako se nalazi u korijenskoj mapi).
+- Lokacija API-ja: Ako imate API, navedite njegovu lokaciju (neobavezno).
+- Lokacija izlazne mape: Navedite mapu u koju se generira izlazna datoteka izgradnje (npr. build ili dist).
 
-4. Pregled i kreiranje
-Pregledajte svoje postavke i kliknite “Create”. Azure će postaviti potrebne resurse i kreirati GitHub Actions workflow u vašem repozitoriju.
+4. Pregled i izrada
+Pregledajte postavke i kliknite „Create”. Azure će postaviti potrebne resurse i izraditi tijek rada GitHub Actions u vašem repozitoriju.
 
-5. GitHub Actions Workflow
-Azure će automatski kreirati GitHub Actions workflow datoteku u vašem repozitoriju (.github/workflows/azure-static-web-apps-<name>.yml). Ovaj workflow će upravljati procesom izgradnje i implementacije.
+5. Tijek rada GitHub Actions
+Azure će automatski izraditi datoteku tijeka rada GitHub Actions u vašem repozitoriju (.github/workflows/azure-static-web-apps-<name>.yml). Taj će tijek rada upravljati postupkom izgradnje i implementacije.
 
 6. Praćenje implementacije
-Idite na karticu “Actions” u vašem GitHub repozitoriju.
-Trebali biste vidjeti workflow koji se pokreće. Ovaj workflow će izgraditi i implementirati vašu statičnu web aplikaciju na Azure.
-Nakon što workflow završi, vaša aplikacija će biti dostupna na dodijeljenom Azure URL-u.
+Otvorite karticu „Actions” u svom GitHubovu repozitoriju.
+Trebali biste vidjeti pokrenut tijek rada. Taj će tijek rada izgraditi i implementirati vašu statičnu web-aplikaciju na Azureu.
+Kada se tijek rada dovrši, vaša će aplikacija biti dostupna na navedenom URL-u Azurea.
 
-### Primjer datoteke workflowa
+### Primjer datoteke tijeka rada
 
-Evo primjera kako bi GitHub Actions workflow datoteka mogla izgledati:
+Evo primjera kako bi mogla izgledati datoteka tijeka rada GitHub Actions:
 name: Azure Static Web Apps CI/CD
 ```
 on:
@@ -123,5 +140,9 @@ jobs:
 - [Dokumentacija za Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
 - [Dokumentacija za GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
