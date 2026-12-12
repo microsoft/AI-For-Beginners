@@ -71,6 +71,7 @@ A content refresh. It moves notebooks to current libraries and models, corrects 
 - [etc/compat-check](./etc/compat-check/README.md) is an optional checker. It asks pip's resolver whether each requirement file can be installed from wheels on Python 3.11 to 3.15, on Windows and Linux, and it never installs anything. It ships recorded results, so that its tests run offline, and a draft CI workflow that is kept outside `.github` and is not active.
 - The MAI, Foundry Local and hosted Foundry labs each have offline tests. The hosted lab's README says which parts were run against a real service and which were not.
 - We ran the offline tests on Windows on several Python releases. The compat-check tests (87) and the model preflight tests (172) pass on Python 3.10 to 3.15, and the Foundry Local lab's tests (62) pass on 3.11 to 3.15. The Foundry Local SDK 2.4.1 also installs and imports on 3.14. The hosted Foundry lab's tests (236) pass on 3.11, 3.12, 3.13 and 3.14; on 3.15 its scripts stop with the version message, as designed. The notebook harness tests (18) and the NLP helper tests (18, one skipped) pass on 3.14 and 3.15.
+- We installed `lessons/5-NLP/requirements-pytorch.txt` and `lessons/5-NLP/requirements-tf.txt` into new Python 3.13 environments (`pip check` was clean) and ran the seven PyTorch notebooks and the six TensorFlow Datasets notebooks through their first six code cells. These were smoke runs, not full runs. This check found the missing `importlib_resources` line in the TensorFlow file.
 
 ### Documentation
 

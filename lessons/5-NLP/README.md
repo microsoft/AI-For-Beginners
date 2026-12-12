@@ -24,7 +24,7 @@ We have already learned about using neural networks for dealing with tabular dat
 
 ## Install Libraries
 
-The PyTorch requirements (`requirements-pytorch.txt`) were updated for the current notebooks and checked with a pip resolver dry run on Python 3.13; the TensorFlow requirements (`requirements-tf.txt`) were updated and tested. In particular:
+The PyTorch requirements (`requirements-pytorch.txt`) and the TensorFlow requirements (`requirements-tf.txt`) were updated for the current notebooks. In particular:
 
 * The PyTorch notebooks no longer use `torchtext`, whose [development has stopped](https://docs.pytorch.org/text/stable/). They load data and build vocabularies with the small `nlpdata.py` helper in each lesson folder, and the GloVe vectors in the embeddings notebook come from `gensim.downloader`.
 * The TensorFlow notebooks use Keras 3 with the versions pinned in [requirements-tf.txt](requirements-tf.txt) (TensorFlow 2.21, Keras 3.16, Gensim 4). The file does not list Hugging Face Transformers: [Transformers v5 removes the TensorFlow backend](https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md#removal-of-tensorflow-and-jax), so the TensorFlow transformer notebook builds its own transformer block and does not fine-tune Hugging Face BERT models; use the PyTorch notebook for that.
@@ -32,7 +32,7 @@ The PyTorch requirements (`requirements-pytorch.txt`) were updated for the curre
 * `tensorflow-datasets` imports `importlib_resources` but declares it only for Python below 3.9, so `requirements-tf.txt` lists it. Without it, `tfds.load` fails on a fresh install with `No module named 'importlib_resources'`. Use this file, in its own environment, for the notebooks that call `tfds.load`: with the older TensorFlow 2.17 packages pinned in the root `requirements.txt`, `import tensorflow_datasets` fails (see [troubleshoot.md](../../troubleshoot.md)).
 * The TensorFlow named entity recognition notebook needs the `ner_dataset.csv` file from [Kaggle](https://www.kaggle.com/datasets/abhinavwalia95/entity-annotated-corpus), which you must download into the notebook folder.
 
-Use an isolated environment and check the dependencies for the notebook you choose. The TensorFlow requirements were installed on Python 3.13, where the notebooks that use TensorFlow Datasets were run through their first cells (the requirements also resolve on Python 3.12); the PyTorch notebooks have a separate set of requirements. Some notebooks download datasets or pretrained models (the embeddings notebook downloads about 1.7 GB), which may require substantial disk space and network access.
+Use an isolated environment and check the dependencies for the notebook you choose. Each requirements file was installed into a new Python 3.13 environment. The six TensorFlow notebooks that use TensorFlow Datasets and the seven notebooks of the PyTorch track were run there through their first six code cells; the other notebooks in this lesson were not part of that check, and the TensorFlow requirements also resolve on Python 3.12. The two frameworks have separate sets of requirements. Some notebooks download datasets or pretrained models (the embeddings notebook downloads about 1.7 GB), which may require substantial disk space and network access.
 
 > You can try NLP with TensorFlow on [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste)
 
