@@ -15,7 +15,7 @@ conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-The course uses TensorFlow 2.17, which has no release for Python 3.13 or later. The `environment.yml` file pins Python 3.12, and the Binder environment uses 3.11. If you create your own environment instead, use Python 3.11 or 3.12.
+The course uses TensorFlow 2.21 with NumPy 1.26, SciPy 1.13 and pandas 2.2.2. The `environment.yml` file pins Python 3.12, and the Binder environment uses 3.11. If you create your own environment instead, use Python 3.11 or 3.12 so the whole set of pinned packages can be installed together.
 
 Some lessons were written for other versions of TensorFlow or PyTorch, and a few of them say so in their README or notebook. Read any such note before you install extra packages. If a lesson needs different versions, create a separate environment for it instead of upgrading packages in `ai4beg`.
 

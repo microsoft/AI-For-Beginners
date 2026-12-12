@@ -71,7 +71,7 @@ This guide helps you resolve common issues encountered while using or contributi
    pip install -r requirements.txt
    ```
 3. **Check Python version.**  
-   Use Python 3.11 or 3.12. Keras 3.16 and Transformers 5.26 need Python 3.11 or newer, and TensorFlow 2.17 and pandas 2.2.2 have no ready-made packages for Python 3.13 or newer, so the pinned versions do not install on older or newer Python releases.
+   Use Python 3.11 or 3.12. Keras 3.15 and Transformers 5.26 need Python 3.11 or newer. The course's NumPy 1.26, SciPy 1.13 and pandas 2.2.2 pins do not provide ready-made packages for Python 3.13 or newer, even though newer TensorFlow releases support it.
    ```bash
    python --version
    ```
@@ -121,12 +121,14 @@ This guide helps you resolve common issues encountered while using or contributi
    ```
    If this fails, manually install missing packages as described in README.
 3. **`No module named 'importlib_resources'` when a notebook calls `tfds.load`.**
-   `tensorflow-datasets` imports this package but declares it only for Python below 3.9. Install the lesson's TensorFlow requirements (`lessons/5-NLP/requirements-tf.txt` lists it) or run:
+   `tensorflow-datasets` imports this package but declares it only for Python below 3.9. The updated course and NLP TensorFlow requirements both list it. Reinstall those requirements or run:
    ```bash
-   pip install importlib_resources
+   pip install importlib_resources==7.1.0
    ```
 4. **`cannot import name 'runtime_version' from 'google.protobuf'` when you import `tensorflow_datasets`.**
-   The newest `tensorflow-metadata` needs protobuf 5, and the TensorFlow 2.17 packages pinned in the root `requirements.txt` keep protobuf below 5. Use `lessons/5-NLP/requirements-tf.txt` (TensorFlow 2.21) in a separate environment for the notebooks that call `tfds.load`.
+   Older course environments used TensorFlow 2.17, which kept protobuf below 5 and conflicted with newer TensorFlow Datasets metadata. Create a fresh environment with the updated `requirements.txt`, rather than upgrading protobuf alone. TensorFlow now stays on 2.21 to match Binder's `tensorflow-text==2.21.1`; the separate NLP requirements also keep `tf-keras` on 2.21. Do not update one of these to 2.22 on its own.
+5. **`ValueError: NoneType copy mode not allowed` when saving a Keras model.**
+   Keras 3.16 passes `copy=None` to NumPy when saving weights, but the course's NumPy 1.26 does not support that argument value. The requirements pin Keras 3.15, which saves and reloads models with NumPy 1.26. Reinstall the updated requirements rather than changing NumPy in an existing course environment.
 
 ---
 

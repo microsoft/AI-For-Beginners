@@ -4,10 +4,11 @@ nltk==3.10.4
 numpy>=1.26.0
 opencv-python
 pandas
+pyarrow==25.0.0
 Pillow==13.0.0
 scikit-learn
 scipy
-keras==3.16.0
+keras==3.15.0
 tf-keras==2.21.0
 TensorFlow==2.21.0
 TensorFlow_datasets==4.9.10
