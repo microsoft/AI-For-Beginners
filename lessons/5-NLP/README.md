@@ -24,13 +24,14 @@ We have already learned about using neural networks for dealing with tabular dat
 
 ## Install Libraries
 
-The lesson-specific requirement files are historical and have not yet been validated as compatible environments. Do not rely on installing them unchanged. In particular:
+The PyTorch lesson requirement files are historical and have not yet been validated as compatible environments; do not rely on installing them unchanged. The TensorFlow requirements (`requirements-tf.txt`) were updated and tested. In particular:
 
 * Several PyTorch notebooks use `torchtext`, whose [development has stopped](https://docs.pytorch.org/text/stable/). Its final release, 0.18, was [released for PyTorch 2.3](https://github.com/pytorch/text/releases/tag/v0.18.0); it should not be assumed compatible with newer PyTorch releases. These notebooks need a data-loading and vocabulary migration.
-* The TensorFlow transformer notebook uses Hugging Face's TensorFlow models. [Transformers v5 removes the TensorFlow backend](https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md#removal-of-tensorflow-and-jax), so the version currently listed in the TensorFlow requirements cannot run that notebook as written.
-* The TensorFlow embeddings notebook uses Gensim 3-era APIs, including `w2v.vocab` and `get_keras_embedding`. Migrating to Gensim 4 requires updating both the vocabulary and embedding layer code; see the [Gensim migration guide](https://github.com/piskvorky/gensim/wiki/Migrating-from-Gensim-3.x-to-4) and its [Keras integration guidance](https://github.com/piskvorky/gensim/wiki/Using-Gensim-Embeddings-with-Keras-and-Tensorflow).
+* The TensorFlow notebooks use Keras 3 with the versions pinned in [requirements-tf.txt](requirements-tf.txt) (TensorFlow 2.21, Keras 3.16, Gensim 4, Transformers 5). [Transformers v5 removes the TensorFlow backend](https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md#removal-of-tensorflow-and-jax), so the TensorFlow transformer notebook builds its own transformer block and does not fine-tune Hugging Face BERT models; use the PyTorch notebook for that.
+* `tensorflow_text` has no Windows wheels, so it is installed on Linux and macOS only. None of the TensorFlow notebooks need it.
+* The TensorFlow named entity recognition notebook needs the `ner_dataset.csv` file from [Kaggle](https://www.kaggle.com/datasets/abhinavwalia95/entity-annotated-corpus), which you must download into the notebook folder.
 
-Use an isolated environment and check the dependencies for the notebook you choose. A tested replacement environment and end-to-end migration are still needed; installing an older version alone does not establish that the lesson works. Some notebooks download datasets or pretrained models, which may require substantial disk space and network access.
+Use an isolated environment and check the dependencies for the notebook you choose. The TensorFlow requirements were tested with Python 3.12 and 3.13; the PyTorch notebooks have a separate set of requirements. Some notebooks download datasets or pretrained models (the embeddings notebook downloads about 1.7 GB), which may require substantial disk space and network access.
 
 The PyTorch helpers reserve index 0 for padding and index 1 for unknown words in their dataset vocabulary. When using an external vocabulary without `<unk>`, provide an `unk` index to `encode` and ensure the model has a corresponding embedding row. Reported epoch loss is the sample-weighted average of scalar batch losses; sum-reduced losses are divided by the example count.
 
