@@ -64,25 +64,27 @@ New | B-LOC | a new location starts here
 York | I-LOC | ...and continues
 . | O |
 
-Going from tags back to entities is a simple loop: start a new entity on each `B-X`, extend it on each `I-X` of the same type, and close it on `O` (or on the next `B-`). Here is a minimal version of this idea:
+Going from tags back to entities is a simple loop: start a new entity on each `B-X`, extend it on each `I-X` of the same type, and close it on `O` (or on the next entity). A model can produce an orphan `I-X`: an inside tag with no preceding entity of that type. Like `seqeval`'s default evaluation, we treat it as the beginning of a new entity, including when the entity type changes:
 
 ```python
 def tags_to_entities(tokens, tags):
     entities, current = [], None
     for token, tag in zip(tokens, tags):
-        if tag.startswith("B-"):                      # a new entity starts
+        if tag.startswith("B-") or (
+            tag.startswith("I-") and (current is None or current[0] != tag[2:])
+        ):                                           # also start orphan I- entities
             current = [tag[2:], [token]]
             entities.append(current)
         elif tag.startswith("I-") and current and current[0] == tag[2:]:
             current[1].append(token)                  # continue the current entity
-        else:                                         # "O" (or a broken I- tag) closes the entity
+        else:                                         # "O" closes the entity
             current = None
     return [(label, " ".join(words)) for label, words in entities]
 ```
 
 Calling it on the table above returns `[('PER', 'Angela Merkel'), ('ORG', 'United Nations'), ('LOC', 'New York')]`.
 
-> ✅ What would happen with a tag sequence such as `O I-PER I-PER`? There is no `B-PER` to start the entity, so it is an *invalid* sequence. Models can sometimes produce such sequences, and evaluation libraries have to decide how to treat them.
+For `["met", "Angela", "Merkel", "."]` with tags `O I-PER I-PER O`, the decoder returns `[("PER", "Angela Merkel")]`. Against gold tags `O B-PER I-PER O`, `seqeval` gives F1 = 1.0: the returned entity and the scored entity agree. If `I-ORG` follows `I-PER`, it starts an organization rather than extending the person.
 
 The scheme described above is sometimes called IOB2. You may also meet *IOB1* (where `B-` is only used to separate two adjacent entities of the same type) and *BIOES* (which adds `E-` for the **e**nd of an entity and `S-` for **s**ingle-token entities). The ideas are the same; just make sure that you use one scheme consistently for training and evaluation.
 
@@ -94,7 +96,7 @@ Since we need to build a one-to-one correspondence between tokens and classes, w
 
 ## Training NER models
 
-Since a NER model is essentially a token classification model, we can use RNNs that we are already familiar with for this task. In this case, each block of recurrent network will return the token ID. The following example notebook shows how to train LSTM for token classification.
+Since a NER model is essentially a token classification model, we can use RNNs that we are already familiar with for this task. In this case, each block of the recurrent network returns a tag ID. The [TensorFlow notebook](NER-TF.ipynb) shows how to train an LSTM for token classification.
 
 ### Fine-tuning a pre-trained transformer
 
@@ -162,10 +164,14 @@ print(classification_report(y_true, y_pred))  # per-type precision, recall and F
 
 ## ✍️ Example Notebooks: NER
 
-Continue your learning in the following notebook:
+Continue your learning in the following notebooks:
 
 * [NER with TensorFlow](NER-TF.ipynb)
 * [NER with PyTorch and Transformers](NER-PyTorch.ipynb) - fine-tuning a small pre-trained transformer (DistilBERT) on a subset of CoNLL-2003
+
+For the PyTorch notebook, use Python 3.11 or 3.12 in a separate environment from the TensorFlow lessons. From this folder, run `python -m pip install -r requirements.txt`, then open the notebook in VS Code or your existing Jupyter installation and select that environment's kernel. The first notebook cell also runs `%pip install -r requirements.txt`; there are no hidden, unpinned installs. Internet access is needed for the initial package, dataset and model downloads. The default experiment uses 2,000 training sentences for 3 epochs and 500 sentences each for validation and testing.
+
+**Open-weight model check, 2026-12-12.** Model and tokenizer both load `distilbert/distilbert-base-cased` at revision `6ea81172465e8b0ad3fddeed32b986cdcdcffcf0`, using safetensors weights. The [publisher's pinned model card](https://huggingface.co/distilbert/distilbert-base-cased/blob/6ea81172465e8b0ad3fddeed32b986cdcdcffcf0/README.md) and [current Transformers documentation](https://huggingface.co/docs/transformers/model_doc/distilbert) describe token-classification support. The publisher gives no deprecation or retirement dates, so lifecycle dates and six-month availability are **UNVERIFIED**. This is a local exercise, not a hosted-model lifecycle approval. The dataset is also pinned to revision `3a0c0677d3177b6122fceed3239dda7a5de6a514`; review its [dataset card and license](https://huggingface.co/datasets/tomaarsen/conll2003) before other uses.
 
 > **Dataset.** `NER-TF.ipynb` trains on the Kaggle [Annotated Corpus for Named Entity Recognition](https://www.kaggle.com/datasets/abhinavwalia95/entity-annotated-corpus). The file `ner_dataset.csv` is not in this repository: download it from Kaggle and place it next to the notebook before you run it.
 
