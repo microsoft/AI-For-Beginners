@@ -19,8 +19,17 @@ SECRET_LIKE = re.compile(r"\bsk-[A-Za-z0-9]{20,}|AccountKey=|eyJ[A-Za-z0-9_\-]{2
 GUID = re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.IGNORECASE)
 
 
+SHIPPED_NAMES = {"README.md", "requirements.txt", "pairs.json", "support_questions.json"}
+
+
 def table_rows(text):
     return [[cell.strip() for cell in line.strip("|").split("|")] for line in text.splitlines() if line.startswith("|")]
+
+
+def shipped_files():
+    """The files that belong to this lab. A learner's own files (a .venv folder, a saved results file) are left out."""
+    found = [*LAB.glob("*.*"), *(LAB / "tests").glob("*.py")]
+    return [path for path in found if path.is_file() and (path.name in SHIPPED_NAMES or path.suffix == ".py")]
 
 
 class RequirementsTests(unittest.TestCase):
@@ -88,10 +97,9 @@ class LinkTests(unittest.TestCase):
             self.assertTrue((LAB / target).exists(), target)
 
     def test_readme_lists_every_file(self):
-        for path in list(LAB.glob("*.*")) + list((LAB / "tests").glob("*.py")):
-            if path.suffix in {".py", ".json", ".txt", ".md"}:
-                name = f"tests/{path.name}" if path.parent.name == "tests" else path.name
-                self.assertIn(f"`{name}`", README, name)
+        for path in shipped_files():
+            name = f"tests/{path.name}" if path.parent.name == "tests" else path.name
+            self.assertIn(f"`{name}`", README, name)
 
     def test_lesson_14_links_to_this_lab(self):
         if not LESSON_14.exists():
@@ -107,9 +115,10 @@ class HygieneTests(unittest.TestCase):
             self.assertIsNone(GUID.search(text), path.name)
             self.assertIsNone(re.search(r"\b(TODO|TBD|FIXME)\b", text), path.name)
 
-    def test_files_use_lf_line_endings(self):
-        for path in [*LAB.glob("*.*"), *(LAB / "tests").glob("*.py")]:
-            self.assertNotIn(b"\r\n", path.read_bytes(), path.name)
+    def test_files_have_no_stray_carriage_returns(self):
+        # Git for Windows may check files out with CR LF line endings, which is fine. A lone CR is not.
+        for path in shipped_files():
+            self.assertNotIn(b"\r", path.read_bytes().replace(b"\r\n", b""), path.name)
 
 
 if __name__ == "__main__":

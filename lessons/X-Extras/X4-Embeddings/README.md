@@ -143,7 +143,7 @@ Score, bag of words: 7 of 20
 Score, embedding:    15 of 20
 ```
 
-In three runs on the same computer, both scores were the same (7 of 20 and 15 of 20); only the times changed. This is **one** small experiment: see Honest Limits.
+In four runs on the same computer, both scores were the same (7 of 20 and 15 of 20); only the times changed. This is **one** small experiment: see Honest Limits.
 
 ## Step 3: Same Meaning or Same Words?
 
