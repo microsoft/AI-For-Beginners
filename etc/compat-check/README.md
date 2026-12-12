@@ -72,10 +72,12 @@ pulled in as dependencies.
 
 A blocker marked `(needed by <package>)` is a dependency that pip met through
 another package. pip's note about skipped releases does not name the project that
-each release belongs to, so the checker does not use that note for such a blocker.
-It reports `no-wheel` unless pip itself says that the package needs a different
+each release belongs to, so the checker does not use that note for such a blocker,
+or for any blocker that it finds in a run of several requirements. It reports
+`no-wheel` unless pip itself says that the package needs a different
 Python. The checker uses the note only when it asks pip about one requirement
-alone.
+alone. That is why `--no-diagnose`, which skips those single-requirement runs,
+shows a package whose newest release needs another Python as `no-wheel`.
 
 To get the full picture for one Python, check a requirement file directly:
 

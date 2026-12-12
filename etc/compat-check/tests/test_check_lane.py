@@ -116,6 +116,14 @@ ERROR: Could not find a version that satisfies the requirement promise (from ten
 ERROR: No matching distribution found for promise
 """
 
+# The same skipped version, now for a requirement that is written in the file. In a run of the whole set it still
+# belongs to another project.
+TOP_LEVEL_OLD_PYTHON = """
+INFO: Ignored the following versions that require a different python version: 2026.11.26 Requires-Python >=3.12
+ERROR: Could not find a version that satisfies the requirement promise (from versions: none)
+ERROR: No matching distribution found for promise
+"""
+
 OLD_PYTHON = """
 INFO: Ignored the following versions that require a different python version: 2.5.0 Requires-Python >=3.11,<3.15; 2.4.0 Requires-Python >=3.11,<3.15
 ERROR: Could not find a version that satisfies the requirement foundry-local-sdk>=2.5.0 (from versions: 1.0.0, 1.2.4)
@@ -611,6 +619,20 @@ class EvaluationTests(unittest.TestCase):
         )
         self.assertEqual(cell.status, cl.NO_WHEEL)
         self.assertEqual({kind for kind, _, _ in provider.calls}, {"full"})
+
+    def test_without_diagnosis_a_version_skipped_for_another_project_is_not_blamed(self):
+        sdef = cl.SetDef("demo", ("promise", "idna"))
+        cell, provider = self.evaluate(
+            sdef,
+            failed_run("full", sdef.lines, TOP_LEVEL_OLD_PYTHON),
+            ok_run("full", ["idna"], pure("idna", "3.10")),
+            diagnose=False,
+        )
+        self.assertEqual({kind for kind, _, _ in provider.calls}, {"full"})
+        self.assertEqual(cell.status, cl.NO_WHEEL)
+        blocker = cell.blockers[0]
+        self.assertEqual((blocker.package, blocker.kind), ("promise", "no-wheel"))
+        self.assertEqual(blocker.detail, "no wheel matches any version; no version has a wheel for this target")
 
     def test_probes_run_side_by_side_but_keep_the_order_of_the_lines(self):
         names = [f"pkg{number}" for number in range(6)]

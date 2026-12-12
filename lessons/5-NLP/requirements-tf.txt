@@ -13,4 +13,3 @@ tf-keras==2.21.0
 TensorFlow==2.21.0
 TensorFlow_datasets==4.9.10
 TensorFlow_text==2.21.1; sys_platform != "win32"
-transformers==5.26.0
