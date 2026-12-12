@@ -1,4 +1,4 @@
-gensim>=4.3.0,<5
+gensim>=4.4.0,<5
 numpy>=1.26.0
 scikit-learn
 torch==2.15.0
