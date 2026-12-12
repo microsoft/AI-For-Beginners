@@ -11,6 +11,7 @@ import threading
 from email.parser import BytesParser
 from email.policy import default
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import quote
 
 from PIL import Image
 
@@ -41,7 +42,7 @@ class FakeMAIServer:
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(body)))
                 for name, value in (headers or {}).items():
-                    self.send_header(name, value)
+                    self.send_header(name, quote(value, safe=":/?#[]@!$&'()*+,;=%"))
                 self.end_headers()
                 self.wfile.write(body)
 
