@@ -49,6 +49,50 @@ class Scalar:
 
 
 class LessonLogicTests(unittest.TestCase):
+    def test_dqn_evaluation_reuses_held_out_seeds_and_stops_at_either_end_flag(self):
+        created = []
+
+        class Environment:
+            def __init__(self):
+                self.seeds = []
+                self.closed = False
+
+            def reset(self, *, seed):
+                self.seeds.append(seed)
+                return seed, {}
+
+            def step(self, action):
+                # Alternate task termination and a time-limit truncation.
+                terminal = len(self.seeds) % 2 == 1
+                return 0, float(self.seeds[-1]), terminal, not terminal, {}
+
+            def close(self):
+                self.closed = True
+
+        def make(name, *, render_mode):
+            self.assertEqual(name, "CartPole-v1")
+            self.assertIsNone(render_mode)
+            environment = Environment()
+            created.append(environment)
+            return environment
+
+        def select_action(state, epsilon):
+            self.assertEqual(epsilon, 0.0)
+            return 0
+
+        namespace = load_definitions(
+            Path("lessons") / "6-Other" / "22-DeepRL" / "CartPole-DQN-PyTorch.ipynb",
+            ["evaluate"],
+            {"gym": SimpleNamespace(make=make), "select_action": select_action, "EVAL_SEED": 10000},
+        )
+        evaluate = namespace["evaluate"]
+        first = evaluate(n_episodes=3)
+        self.assertEqual(first, [10000.0, 10001.0, 10002.0])
+        self.assertEqual(evaluate(n_episodes=3), first)
+        self.assertEqual(evaluate(n_episodes=2, seed=20000), [20000.0, 20001.0])
+        self.assertTrue(all(environment.closed for environment in created))
+        self.assertEqual(created[0].seeds, [10000, 10001, 10002])
+
     def network(self):
         namespace = load_definitions(
             Path("lessons") / "3-NeuralNetworks" / "05-Frameworks" / "IntroPyTorch.ipynb",

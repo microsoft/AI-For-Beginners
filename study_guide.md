@@ -279,7 +279,7 @@ Notes for this stage:
 | 22 | [Deep Reinforcement Learning](./lessons/6-Other/22-DeepRL/README.md) | One CartPole notebook: [PyTorch](./lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb) or [TensorFlow](./lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb). Lab: [train a Mountain Car](./lessons/6-Other/22-DeepRL/lab/README.md). | PyTorch, TensorFlow | 1.5 to 3 h, lab +1 to 3 h |
 | 23 | [Multi-Agent Systems](./lessons/6-Other/23-MultiagentSystems/README.md) | Reading and NetLogo models. Assignment: [NetLogo](./lessons/6-Other/23-MultiagentSystems/assignment.md). | None | 1 to 2 h |
 
-Lesson 22 uses Gymnasium. Its README says the training performance of the notebooks has not been validated, and that drawing the environment on screen needs extra libraries and a display.
+Lesson 22 uses Gymnasium. After trying a policy-gradient or actor-critic notebook, compare it with [Deep Q-Networks in PyTorch](./lessons/6-Other/22-DeepRL/CartPole-DQN-PyTorch.ipynb), which learns the value of each action. Allow extra time for its 400 training episodes. Drawing the environment on screen needs extra libraries and a display. Results from one seeded run do not establish reliability across runs.
 
 **Checkpoint.** Ready to move on when you can:
 

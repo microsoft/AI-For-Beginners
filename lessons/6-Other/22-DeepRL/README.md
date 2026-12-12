@@ -17,7 +17,7 @@ During RL, we typically perform many experiments. During each experiment, we nee
 
 [Gymnasium](https://gymnasium.farama.org/) is a maintained successor to OpenAI Gym. It provides a common interface to environments such as CartPole and Mountain Car; some environments require extra packages. See the [basic usage guide](https://gymnasium.farama.org/introduction/basic_usage/) for setup.
 
-> The CartPole notebooks below use Gymnasium. One uses TensorFlow and the other uses PyTorch. The optional visualization needs the `classic-control` extra (`pip install "gymnasium[classic-control]"`) and a display. Training results vary from run to run, and an agent may need more training before it keeps the pole balanced.
+> The CartPole notebooks below use Gymnasium. One uses TensorFlow and two use PyTorch. The optional visualization needs the `classic-control` extra (`pip install "gymnasium[classic-control]"`) and a display. Training results vary from run to run, and an agent may need more training before it keeps the pole balanced.
 
 ## CartPole Balancing
 
@@ -92,7 +92,7 @@ After running one of those algorithms, we can expect our CartPole to behave like
 
 ## Value-Based RL: Deep Q-Networks (DQN)
 
-Policy gradients and actor-critic learn the **policy** directly. There is another big family of RL algorithms that does something different: it learns how **valuable** each action is, and then derives the policy from those values.
+Policy-gradient methods, including actor-critic, learn the **policy** directly. Another family of RL algorithms learns how **valuable** each action is, and then derives the policy from those values.
 
 The central object is the **Q-function** (Q stands for *quality*). *Q*(*s*, *a*) is the total discounted reward we expect to collect if we take action *a* in state *s*, and then keep playing as well as we can. If we knew *Q*, the policy would be trivial - in every state we simply pick the action with the highest value:
 
@@ -110,7 +110,7 @@ The Q-function has a nice recursive property. The value of taking action *a* in 
 Q(s, a) = r + γ · max over a' of Q(s', a')
 ```
 
-Here &gamma; is the same discount factor we used for the policy gradients. Classical **Q-learning** stores *Q* in a table (one row per state, one column per action) and repeatedly nudges each entry towards the right-hand side of this equation:
+Here &gamma; is the same discount factor we used for the policy gradients. Classical **Q-learning** stores *Q* in a table (one row per state, one column per action) and repeatedly nudges each entry towards the right-hand side of this equation. The learning rate &alpha; controls the size of each update:
 
 ```
 Q(s, a) ← Q(s, a) + α · ( r + γ · max over a' of Q(s', a') - Q(s, a) )
@@ -120,14 +120,16 @@ A table only works when there are few states. In CartPole the state consists of 
 
 ```
 target = r + γ · max over a' of Q_target(s', a')      (just r if terminated, but still bootstrap if only time-limit truncated)
-loss   = (Q(s, a) - target)²
+loss   = smooth_l1_loss(Q(s, a), target)
 ```
+
+The notebook uses **Huber loss** (`smooth_l1_loss` with its default threshold of 1): it is quadratic for small errors and linear for large ones, so occasional large errors have less influence than with squared error. Only `terminated` cuts off future reward. A time-limit truncation ends the episode loop, but still allows bootstrapping from the final observation.
 
 ### Tricks that make DQN work
 
 Training a network on its own predictions is unstable, because the target keeps moving while we learn, and because consecutive steps of one episode are highly correlated (unlike shuffled examples in a normal dataset). The DQN algorithm, made famous by [DeepMind's results on Atari games](https://www.nature.com/articles/nature14236), uses three ingredients to deal with this:
 
-* **Replay buffer**. We store every transition (*s*, *a*, *r*, *s'*, *done*) in a large memory and train on small random batches from it. This breaks the correlation between consecutive steps and lets us re-use each experience many times.
+* **Replay buffer**. We store every transition (*s*, *a*, *r*, *s'*, *terminated*) in a large memory and train on small random batches from it. This reduces the correlation between examples in a batch and lets us re-use each experience many times.
 * **Target network**. We keep a second copy of the network that is used only to compute the targets, and update it slowly (copy the weights every once in a while, or blend them in a little at each step). The target stays still for a while, which makes the regression problem much more stable.
 * **&epsilon;-greedy exploration**. With probability &epsilon; we take a random action, otherwise we take the action with the highest Q-value. We start with &epsilon; close to 1 (mostly **exploration**) and gradually decrease it (more and more **exploitation**), which is exactly the balance we discussed at the beginning of this lesson.
 
@@ -142,7 +144,7 @@ Training a network on its own predictions is unstable, because the target keeps 
 | Data re-use | High - old experience stays useful (replay buffer) | Low - typically each experience is used for one update |
 | Typical weakness | Can be unstable and sensitive to hyper-parameters | High variance, many episodes are needed |
 
-**Which one should you pick?** For problems with a small set of discrete actions (CartPole, Atari games) DQN is a great and sample-efficient choice. When actions are continuous (for example, the torque of a robot joint), or when you need a stochastic policy, use policy-based methods. In practice, most of the modern algorithms (such as A2C/A3C, DDPG or SAC) combine both ideas, in the same way as actor-critic does.
+**Which one should you pick?** DQN is an option for a small set of discrete actions, such as pushing the CartPole cart left or right. For continuous actions, such as the torque of a robot joint, consider a policy-gradient or actor-critic method designed for continuous actions. The table describes these introductory implementations, not every variant of each method.
 
 ## ✍️ Exercises: Policy Gradients, Actor-Critic and DQN
 
