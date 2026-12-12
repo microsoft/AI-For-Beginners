@@ -1,14 +1,14 @@
-# హాలీవుడ్ హెడ్ డేటాసెట్ ఉపయోగించి తల గుర్తింపు
+# హాలీవుడ్ హెడ్స్ డేటాసెట్‌ను ఉపయోగించి తలలను గుర్తించడం
 
-[AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) నుండి ల్యాబ్ అసైన్‌మెంట్.
+దీనిలోని ల్యాబ్ అసైన్‌మెంట్ [AI for Beginners పాఠ్యప్రణాళిక](https://github.com/microsoft/ai-for-beginners).
 
 ## పని
 
-వీడియో సర్వేలెన్స్ కెమెరా స్ట్రీమ్‌లో ఉన్న వ్యక్తుల సంఖ్యను లెక్కించడం ఒక ముఖ్యమైన పని, ఇది షాపుల్లో సందర్శకుల సంఖ్య, రెస్టారెంట్‌లో బిజీ గంటలు మొదలైన వాటిని అంచనా వేయడానికి సహాయపడుతుంది. ఈ పనిని పరిష్కరించడానికి, మనం వివిధ కోణాల నుండి మానవ తలలను గుర్తించగలగాలి. మానవ తలలను గుర్తించడానికి ఆబ్జెక్ట్ డిటెక్షన్ మోడల్‌ను శిక్షణ ఇవ్వడానికి, మనం [హాలీవుడ్ హెడ్ డేటాసెట్](https://www.di.ens.fr/willow/research/headdetection/) ఉపయోగించవచ్చు.
+వీడియో నిఘా కెమెరా ప్రసారంలో వ్యక్తుల సంఖ్యను లెక్కించడం ఒక ముఖ్యమైన పని. దీని ద్వారా దుకాణానికి వచ్చిన సందర్శకుల సంఖ్య, రెస్టారెంట్‌లో రద్దీగా ఉండే సమయాలు మొదలైనవాటిని అంచనా వేయవచ్చు. ఈ పనిని పరిష్కరించడానికి, మనం వివిధ కోణాల నుంచి మానవ తలలను గుర్తించగలగాలి. మానవ తలలను గుర్తించే ఆబ్జెక్ట్ డిటెక్షన్ మోడల్‌కు శిక్షణ ఇవ్వడానికి, మనం [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## డేటాసెట్
 
-[హాలీవుడ్ హెడ్ డేటాసెట్](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip)లో 224,740 హాలీవుడ్ సినిమాల ఫ్రేమ్‌లలో 369,846 మానవ తలలు అనోటేట్ చేయబడ్డాయి. ఇది [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC) ఫార్మాట్‌లో అందించబడింది, ఇందులో ప్రతి చిత్రానికి ఒక XML వివరణ ఫైల్ కూడా ఉంటుంది, ఇది ఇలా ఉంటుంది:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) లోని హాలీవుడ్ సినిమాల 224,740 ఫ్రేమ్‌లలో 369,846 మానవ తలలకు గుర్తులు ఉన్నాయి. ఇది [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) ఫార్మాట్‌లో అందించబడుతుంది. ఈ ఫార్మాట్‌లో, ప్రతి చిత్రానికి ఇలా కనిపించే XML వివరణ ఫైల్ కూడా ఉంటుంది:
 
 ```xml
 <annotation>
@@ -48,23 +48,24 @@
 </annotation>
 ```
 
-ఈ డేటాసెట్‌లో, ఒకే ఒక ఆబ్జెక్ట్ క్లాస్ `head` మాత్రమే ఉంటుంది, మరియు ప్రతి తల కోసం బౌండింగ్ బాక్స్ యొక్క కోఆర్డినేట్లు అందిస్తారు. మీరు XML ను Python లైబ్రరీలతో పార్స్ చేయవచ్చు, లేదా [ఈ లైబ్రరీ](https://pypi.org/project/pascal-voc/) ఉపయోగించి PASCAL VOC ఫార్మాట్‌ను నేరుగా హ్యాండిల్ చేయవచ్చు.
+ఈ డేటాసెట్‌లో వస్తువుల తరగతి ఒక్కటే `head`గా ఉంది. ప్రతి తలకు బౌండింగ్ బాక్స్ కోఆర్డినేట్లు ఉంటాయి. XMLను పార్స్ చేయడానికి Python లైబ్రరీలను ఉపయోగించవచ్చు లేదా PASCAL VOC ఫార్మాట్‌తో నేరుగా పని చేయడానికి [ఈ లైబ్రరీని](https://pypi.org/project/pascal-voc/) ఉపయోగించవచ్చు.
 
-## ఆబ్జెక్ట్ డిటెక్షన్ శిక్షణ
+## ఆబ్జెక్ట్ డిటెక్షన్‌కు శిక్షణ 
 
-మీరు క్రింది మార్గాల్లో ఒకదాన్ని ఉపయోగించి ఆబ్జెక్ట్ డిటెక్షన్ మోడల్‌ను శిక్షణ ఇవ్వవచ్చు:
+కింది మార్గాల్లో ఒకదాన్ని ఉపయోగించి ఆబ్జెక్ట్ డిటెక్షన్ మోడల్‌కు శిక్షణ ఇవ్వవచ్చు:
 
-* [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) మరియు దాని Python API ఉపయోగించి క్లౌడ్‌లో ప్రోగ్రామాటిక్‌గా మోడల్‌ను శిక్షణ ఇవ్వడం. కస్టమ్ విజన్ మోడల్ శిక్షణకు కొన్ని వందల చిత్రాలకంటే ఎక్కువ ఉపయోగించలేకపోవచ్చు, కాబట్టి డేటాసెట్ పరిమితం చేయాల్సి రావచ్చు.
-* [Keras ట్యుటోరియల్](https://keras.io/examples/vision/retinanet/) నుండి ఉదాహరణ ఉపయోగించి RetinaNet మోడల్ శిక్షణ ఇవ్వడం.
-* torchvisionలోని [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) బిల్ట్-ఇన్ మాడ్యూల్ ఉపయోగించడం.
+* ను ఉపయోగించి [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) మరియు దాని Python API ద్వారా క్లౌడ్‌లో మోడల్‌కు ప్రోగ్రామాటిక్‌గా శిక్షణ ఇవ్వడం. Custom Vision మోడల్‌కు శిక్షణ ఇవ్వడానికి కొన్ని వందల కంటే ఎక్కువ చిత్రాలను ఉపయోగించలేకపోవచ్చు, కాబట్టి మీరు డేటాసెట్ పరిమాణాన్ని తగ్గించాల్సి రావచ్చు.
+* దీనిలోని ఉదాహరణను ఉపయోగించి [Keras ట్యుటోరియల్](https://keras.io/examples/vision/retinanet/) ను ఉపయోగించి RetinaNet మోడల్‌కు శిక్షణ ఇవ్వడం.
+* ను ఉపయోగించి [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) torchvisionలోని అంతర్నిర్మిత మాడ్యూల్.
+* లో వివరించిన విధంగా, torchvision నుంచి ముందే శిక్షణ పొందిన డిటెక్టర్‌ను [TorchVision ఆబ్జెక్ట్ డిటెక్షన్ ఫైన్‌ట్యూనింగ్ ట్యుటోరియల్](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html)లో ఉన్న సూచనలతో ఫైన్‌ట్యూనింగ్ చేయడం. డేటాసెట్‌లోని చిన్న ఉపసమితిపై మంచి ఫలితాన్ని పొందడానికి ఇది అత్యంత వేగవంతమైన మార్గం; [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) నోట్‌బుక్ అటువంటి డిటెక్టర్‌ను ఎలా లోడ్ చేసి అమలు చేయాలో చూపిస్తుంది.
 
 ## ముఖ్యాంశం
 
-ఆబ్జెక్ట్ డిటెక్షన్ అనేది పరిశ్రమలో తరచుగా అవసరమయ్యే పని. కొన్ని సర్వీసులు (ఉదాహరణకు [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)) ఆబ్జెక్ట్ డిటెక్షన్ చేయడానికి ఉపయోగించవచ్చు, కానీ ఆబ్జెక్ట్ డిటెక్షన్ ఎలా పనిచేస్తుందో అర్థం చేసుకోవడం మరియు మీ స్వంత మోడల్స్‌ను శిక్షణ ఇవ్వగలగడం చాలా ముఖ్యం.
+పరిశ్రమలో తరచుగా అవసరమయ్యే పని ఆబ్జెక్ట్ డిటెక్షన్. ఆబ్జెక్ట్ డిటెక్షన్ నిర్వహించడానికి ఉపయోగించగల కొన్ని సేవలు ఉన్నప్పటికీ (ఉదాహరణకు [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste))వంటి సేవలు, ఆబ్జెక్ట్ డిటెక్షన్ ఎలా పనిచేస్తుందో అర్థం చేసుకోవడం, అలాగే మీ స్వంత మోడళ్లకు శిక్షణ ఇవ్వగలగడం ముఖ్యం.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలో అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారితీసే అర్థాలు కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

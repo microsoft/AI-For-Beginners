@@ -1,86 +1,86 @@
 # Introduction to Neural Networks. Multi-Layered Perceptron
 
-For di last section, you don learn about di simplest neural network model - one-layered perceptron, wey be linear two-class classification model.
+For di section wey pass, you don learn about di simplest neural network model - one-layered perceptron, wey be linear model for classify two classes.
 
-For dis section, we go expand di model make e dey more flexible, so e go fit:
+For dis section, we go make dis model more flexible, so e fit:
 
-* do **multi-class classification** join di two-class one
-* solve **regression problems** join di classification
+* do **classification for plenty classes** join classification for two classes
+* solve **regression problems** join classification
 * separate classes wey no fit separate with straight line
 
-We go also build our own modular framework for Python wey go help us create different neural network architectures.
+We go still build our own modular framework for Python wey go allow us make different neural network structures.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/7)
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
-## Formalization of Machine Learning
+## How to define Machine Learning formally
 
-Make we start with how Machine Learning problem dey formalize. Imagine say we get training dataset **X** with labels **Y**, and we need build model *f* wey go give di most correct predictions. Di quality of di predictions dey measure by **Loss function** &lagran;. Di following loss functions dey common:
+Make we start by defining di Machine Learning problem formally. Make we assume say we get training dataset **X** wey get labels **Y**, and we need build model *f* wey go make predictions wey accurate pass. We dey measure how good di predictions be with **Loss function** &lagran;. Dem dey often use dis loss functions:
 
-* For regression problem, when we need predict number, we fit use **absolute error** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, or **squared error** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* For classification, we dey use **0-1 loss** (wey be di same as **accuracy** of di model), or **logistic loss**.
+* For regression problem, wey we need predict number, we fit use **absolute error** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, or **squared error** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* For classification, we dey use **0-1 loss** (wey basicly be di same thing as **accuracy** of di model), or **logistic loss**.
 
-For one-level perceptron, function *f* na linear function *f(x)=wx+b* (here *w* na di weight matrix, *x* na di vector of input features, and *b* na bias vector). For different neural network architectures, dis function fit get more complex form.
+For one-layer perceptron, function *f* na linear function *f(x)=wx+b* (for dis case *w* na weight matrix, *x* na vector of input features, and *b* na bias vector). For different neural network structures, dis function fit get more complex form.
 
-> For classification, e dey good to get probabilities of di classes as network output. To change random numbers to probabilities (like to normalize di output), we dey use **softmax** function &sigma;, and di function *f* go be *f(x)=&sigma;(wx+b)*
+> For classification, e dey useful make network output probability for each class. To change any numbers to probabilities (for example, to normalize di output), we dey often use **softmax** function &sigma;, and di function *f* go turn to *f(x)=&sigma;(wx+b)*
 
-For di definition of *f* above, *w* and *b* na **parameters** &theta;=⟨*w,b*⟩. If we get dataset ⟨**X**,**Y**⟩, we fit calculate di overall error for di whole dataset as function of parameters &theta;.
+For di definition of *f* wey dey above, *w* and *b* dem dey call **parameters** &theta;=⟨*w,b*⟩. If we get di dataset ⟨**X**,**Y**⟩, we fit calculate total error for di whole dataset as function of parameters &theta;.
 
-> ✅ **Di goal of neural network training na to reduce di error by changing parameters &theta;**
+> ✅ **Di aim of training neural network na to reduce di error by changing parameters &theta;**
 
 ## Gradient Descent Optimization
 
-One popular method for function optimization na **gradient descent**. Di idea be say we fit calculate di derivative (for multi-dimensional case na **gradient**) of loss function with respect to parameters, and change di parameters so di error go reduce. E fit formalize like dis:
+Get one method wey plenty people sabi for function optimization wey dem dey call **gradient descent**. Di idea be say we fit calculate derivative (wey dem dey call gradient for multi-dimensional case **gradient**) of di loss function based on parameters, then change di parameters so di error go reduce. We fit define am like dis:
 
-* Start parameters with random values w<sup>(0)</sup>, b<sup>(0)</sup>
-* Repeat di following step many times:
+* Set parameters with any random values w<sup>(0)</sup>, b<sup>(0)</sup>
+* Do dis step plenty times:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-For training, di optimization steps suppose calculate based on di whole dataset (remember say loss dey calculate as sum of all training samples). But for real life, we dey use small portions of di dataset wey dem dey call **minibatches**, and calculate gradients based on di subset of data. Because di subset dey pick randomly each time, dis method na **stochastic gradient descent** (SGD).
+As we dey train am, we suppose calculate optimization steps using di whole dataset (remember say we dey calculate loss by adding am across all training samples). But for real life, we dey use small parts of di dataset wey dem dey call **minibatches**, and calculate gradients with part of di data. Since we dey pick di part randomly every time, dem dey call dis method **stochastic gradient descent** (SGD).
 
 ## Multi-Layered Perceptrons and Backpropagation
 
-One-layer network, as we don see before, fit classify linearly separable classes. To build richer model, we fit join plenty layers for di network. Mathematically, e mean say di function *f* go get more complex form, and e go calculate in steps:
+One-layer network, as we don see above, fit classify classes wey straight line fit separate. To build model wey get more ability, we fit join some network layers. For maths, dis mean say di function *f* go get more complex form, and we go calculate am in some steps:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Here, &alpha; na **non-linear activation function**, &sigma; na softmax function, and parameters &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+For dis case, &alpha; na **non-linear activation function**, &sigma; na softmax function, and parameters &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Di gradient descent algorithm go still dey di same, but e go hard to calculate gradients. With di chain differentiation rule, we fit calculate derivatives like dis:
+Di gradient descent algorithm go still be di same, but e go harder to calculate gradients. If we use chain differentiation rule, we fit calculate derivatives like dis:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Di chain differentiation rule dey use to calculate derivatives of di loss function with respect to parameters.
+> ✅ Dem dey use chain differentiation rule to calculate derivatives of di loss function based on parameters.
 
-Notice say di left-most part of all di expressions dey di same, so we fit calculate derivatives well starting from di loss function and go "backwards" through di computational graph. So di method of training multi-layered perceptron na **backpropagation**, or 'backprop'.
+Notice say di part wey dey far left for all dis expressions na di same, so we fit calculate derivatives from di loss function and waka "backwards" through di computational graph. Na why dem dey call di way dem train multi-layered perceptron **backpropagation**, or 'backprop'.
 
 <img alt="compute graph" src="../../../../../translated_images/pcm/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Image wey [Dmitry Soshnikov](http://soshnikov.com)
 
-> ✅ We go talk about backprop well for di notebook example.  
+> ✅ We go explain backprop plenty more for our notebook example.  
 
 ## Conclusion
 
-For dis lesson, we don build our own neural network library, and we don use am for simple two-dimensional classification task.
+For dis lesson, we don build our own neural network library, and use am for one simple two-dimensional classification task.
 
 ## 🚀 Challenge
 
-For di notebook wey follow, you go build your own framework for creating and training multi-layered perceptrons. You go see how modern neural networks dey work.
+For di notebook wey come with dis lesson, you go build your own framework to make and train multi-layered perceptrons. You go fit see clearly how modern neural networks dey work.
 
-Go di [OwnFramework](OwnFramework.ipynb) notebook and work through am.
+Go to di [OwnFramework](OwnFramework.ipynb) notebook and do wetin dey inside.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/8)
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Review & Self Study
+## Review and study by yourself
 
-Backpropagation na common algorithm for AI and ML, e good make you study [am well](https://wikipedia.org/wiki/Backpropagation)
+Backpropagation na common algorithm wey dem dey use for AI and ML, and e good make you study am [well well](https://wikipedia.org/wiki/Backpropagation)
 
 ## [Assignment](lab/README.md)
 
-For dis lab, dem ask you to use di framework wey you build for dis lesson to solve MNIST handwritten digit classification.
+For dis lab, dem ask you use di framework wey you build for dis lesson to solve MNIST handwritten digit classification.
 
 * [Instructions](lab/README.md)
 * [Notebook](lab/MyFW_MNIST.ipynb)
@@ -88,6 +88,6 @@ For dis lab, dem ask you to use di framework wey you build for dis lesson to sol
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu wey you dey see don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, make you sabi say automatic translation fit get mistake or no too accurate. Di original docu for di language wey dem first write am na im you go take as di correct one. If na important information, e go better make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

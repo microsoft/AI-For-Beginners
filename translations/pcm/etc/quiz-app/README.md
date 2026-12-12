@@ -1,95 +1,112 @@
-# Quizzes
+# Kwiz dem
 
-Dis quizzes na di pre- and post-lecture quizzes for di AI curriculum wey dey for https://aka.ms/ai-beginners
+Dis quiz dem na quiz wey dem dey do before and after lecture for AI curriculum wey dey https://aka.ms/ai-beginners
 
-## How to add quiz wey dem don translate
+## How to add translated quiz set
 
-To add quiz wey dem don translate, you go create di same quiz structure for di `assets/translations` folders. Di original quizzes dey inside `assets/translations/en`. Di quizzes dey divide into different group by lesson. Make sure say di numbering dey match di correct quiz section. Dis curriculum get 40 quizzes in total, and di count dey start from 0.
+Add translation for quiz by creating matching quiz structures inside the `assets/translations` folders. The original quizzes dey inside `assets/translations/en`. Dem divide quiz dem into different groups by lesson. Make sure say numbering match the correct quiz section. E get 40 quizzes altogether for dis curriculum, and counting start from 0.
 
-After you don edit di translations, edit di index.js file wey dey di translation folder to import all di files wey follow di way dem do am for `en`.
+After you don edit the translations, edit the index.js file for the translation folder to import all the files according to the rules for `en`.
 
-Edit di `index.js` file wey dey `assets/translations` to import di new translated files.
+Edit the `index.js` file for `assets/translations` to import the new translated files.
 
-Then, edit di dropdown wey dey `App.vue` for dis app to add your language. Make sure say di localized abbreviation dey match di folder name for your language.
+Den, edit the dropdown inside `App.vue` for dis app to add your language. Make the localized abbreviation match your language folder name.
 
-Finally, edit all di quiz links wey dey di translated lessons, if dem dey, to include dis localization as query parameter: `?loc=fr` for example.
+At last, edit all the quiz links for the translated lessons, if dem dey, make dem include dis localization as query parameter: `?loc=fr` for example.
 
 ## Project setup
 
+Use Node.js 24 LTS. The app dey use Vue 3 and Vite. Quiz text dey inside the
+existing translation files; no need Vue I18n to choose dese files.
+
 ```
-npm install
+npm ci
 ```
 
-### How to compile and hot-reload for development
+### Compile am and hot-reload am for development
 
 ```
 npm run serve
 ```
 
-### How to compile and minify for production
+### Compile am and minify am for production
 
 ```
 npm run build
 ```
 
-### How to lint and fix files
+### Check code
 
 ```
 npm run lint
 ```
 
-### How to customize configuration
+To use the fixes wey dey available, run `npm run lint -- --fix`.
 
-Check [Configuration Reference](https://cli.vuejs.org/config/).
+### Test the production app
 
-Credits: Big thanks to di original version of dis quiz app: https://github.com/arpan45/simple-quiz-vue
+```
+npx playwright install chromium
+npm run build
+npm test
+```
 
-## How to deploy to Azure
+The browser tests check quiz navigation, scoring, language selection, and
+language parameters wey no dey supported. Run `npm audit --audit-level=low` to check
+both runtime and development dependencies for vulnerabilities wey people don know about.
 
-Dis na step-by-step guide to help you start:
+### Customize configuration
 
-1. Fork di GitHub Repository
-Make sure say your static web app code dey inside your GitHub repository. Fork dis repository.
+See the [Vite configuration reference](https://vite.dev/config/).
+
+Credits: We thank the original version of dis quiz app: https://github.com/arpan45/simple-quiz-vue
+
+## Deploy to Azure
+
+Na step-by-step guide to help you get started:
+
+1. Fork one GitHub repository
+Make sure say the code for your static web app dey inside your GitHub repository. Fork dis repository.
 
 2. Create Azure Static Web App
-- Create [Azure account](http://azure.microsoft.com)
-- Go di [Azure portal](https://portal.azure.com) 
+- Create and [Azure account](http://azure.microsoft.com)
+- Go to the [Azure portal](https://portal.azure.com) 
 - Click “Create a resource” and search for “Static Web App”.
 - Click “Create”.
 
-3. Configure di Static Web App
+3. Configure the Static Web App
 - Basics: Subscription: Choose your Azure subscription.
-- Resource Group: Create new resource group or use di one wey you don already get.
-- Name: Give name for your static web app.
-- Region: Choose di region wey dey near your users.
+- Resource Group: Create new resource group or use one wey don already dey.
+- Name: Give your static web app one name.
+- Region: Choose the region wey near your users pass.
 
 - #### Deployment Details:
 - Source: Choose “GitHub”.
-- GitHub Account: Allow Azure to access your GitHub account.
+- GitHub Account: Give Azure permission to access your GitHub account.
 - Organization: Choose your GitHub organization.
-- Repository: Pick di repository wey get your static web app.
-- Branch: Choose di branch wey you wan deploy from.
+- Repository: Choose the repository wey get your static web app.
+- Branch: Choose the branch wey you wan deploy from.
 
 - #### Build Details:
-- Build Presets: Pick di framework wey your app dey use (e.g., React, Angular, Vue, etc.).
-- App Location: Show di folder wey get your app code (e.g., / if e dey for root).
-- API Location: If you get API, show where e dey (optional).
-- Output Location: Show di folder wey di build output dey (e.g., build or dist).
+- Build Presets: Choose the framework wey you use build your app (for example, React, Angular, Vue, and so on.).
+- App Location: Specify the folder wey get your app code (for example, / if e dey for the root).
+- API Location: If you get API, specify where e dey (optional).
+- Output Location: Specify the folder wey dem generate the build output inside (for example, build or dist).
 
 4. Review and Create
-Check your settings and click “Create”. Azure go set up di resources wey you need and go create GitHub Actions workflow for your repository.
+Check your settings and click “Create”. Azure go set up the resources wey e need and create GitHub Actions workflow inside your repository.
 
 5. GitHub Actions Workflow
-Azure go automatically create GitHub Actions workflow file for your repository (.github/workflows/azure-static-web-apps-<name>.yml). Dis workflow go handle di build and deployment process.
+Azure go automatically create GitHub Actions workflow file inside your repository (.github/workflows/azure-static-web-apps-<name>.yml). Dis workflow go handle the build and deployment process.
 
-6. Monitor di Deployment
-Go di “Actions” tab for your GitHub repository.
-You go see workflow wey dey run. Dis workflow go build and deploy your static web app to Azure.
-Once di workflow finish, your app go dey live for di Azure URL wey dem give you.
+6. Monitor the Deployment
+Go to the “Actions” tab inside your GitHub repository.
+You suppose see workflow wey dey run. Dis workflow go build and deploy your static web app to Azure.
+When the workflow don finish, your app go dey live for the Azure URL wey dem provide.
 
 ### Example Workflow File
 
-Dis na example of how di GitHub Actions workflow file fit look like:
+Na example of how the GitHub Actions workflow file fit look:
 name: Azure Static Web Apps CI/CD
 ```
 on:
@@ -119,13 +136,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Extra Resources
+### Other Resources
 - [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)
 - [GitHub Actions Documentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

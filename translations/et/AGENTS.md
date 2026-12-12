@@ -2,24 +2,24 @@
 
 ## Projekti ülevaade
 
-AI for Beginners on põhjalik 12-nädalane, 24-õppetunniga õppekava, mis hõlmab tehisintellekti põhialuseid. See hariduslik repositoorium sisaldab praktilisi õppetunde Jupyter Notebookides, teste ja praktilisi laboreid. Õppekava hõlmab:
+AI for Beginners on põhjalik 12-nädalane ja 24 õppetunnist koosnev õppekava, mis käsitleb tehisintellekti põhialuseid. See õppehoidla sisaldab praktilisi Jupyter Notebooki õppetunde, viktoriine ja laboritöid. Õppekava hõlmab järgmist:
 
-- Sümboolne AI koos teadmiste esitluse ja ekspertsüsteemidega
-- Neuraalvõrgud ja süvaõpe TensorFlow ja PyTorch abil
+- Sümboolne tehisintellekt teadmiste esituse ja ekspertsüsteemidega
+- Närvivõrgud ja süvaõpe TensorFlow ja PyTorchiga
 - Arvutinägemise tehnikad ja arhitektuurid
-- Loodusliku keele töötlemine (NLP), sealhulgas transformerid ja BERT
-- Spetsialiseeritud teemad: geneetilised algoritmid, tugevdusõpe, multiagent-süsteemid
-- AI eetika ja vastutustundliku AI põhimõtted
+- Loomuliku keele töötlus (NLP) sh transformerid ja BERT
+- Erialateemad: geneetilised algoritmid, tugevdusõpe, mitme agendiga süsteemid
+- Tehisintellekti eetika ja vastutustundliku tehisintellekti põhimõtted
 
-**Peamised tehnoloogiad:** Python 3, Jupyter Notebookid, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (testirakenduse jaoks)
+**Põhitehnoloogiad:** Python 3, Jupyter Notebookid, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (viktoriinirakenduse jaoks)
 
-**Arhitektuur:** Haridusliku sisu repositoorium, kus Jupyter Notebookid on organiseeritud teemade kaupa, täiendatud Vue.js-põhise testirakenduse ja ulatusliku mitmekeelse toega.
+**Arhitektuur:** Õppematerjalide hoidla, mille Jupyter Notebookid on teemade kaupa korraldatud ning mida täiendavad Vue.js-il põhinev viktoriinirakendus ja ulatuslik mitmekeelne tugi.
 
-## Seadistamise käsud
+## Seadistuskäsud
 
 ### Peamine arenduskeskkond (Python/Jupyter)
 
-Õppekava on loodud töötama Pythoniga ja Jupyter Notebookidega. Soovitatav lähenemine on kasutada minicondat:
+Õppekava on loodud kasutamiseks Pythoni ja Jupyter Notebookidega. Soovitatav on kasutada minicondat:
 
 ```bash
 # Clone the repository
@@ -43,9 +43,9 @@ jupyter lab
 # The devcontainer will automatically set up the environment
 ```
 
-### Testirakenduse seadistamine
+### Viktoriinirakenduse seadistamine
 
-Testirakendus on eraldi Vue.js rakendus, mis asub kaustas `etc/quiz-app/`:
+Viktoriinirakendus on eraldiseisev Vue.js-i rakendus, mis asub kataloogis `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -55,36 +55,36 @@ npm run build  # Production build
 npm run lint   # Lint and fix files
 ```
 
-## Arenduse töövoog
+## Arendustöövoog
 
-### Töötamine Jupyter Notebookidega
+### Jupyter Notebookidega töötamine
 
 1. **Kohalik arendus:**
    - Aktiveeri conda keskkond: `conda activate ai4beg`
    - Käivita Jupyter: `jupyter notebook` või `jupyter lab`
    - Liigu õppetundide kaustadesse ja ava `.ipynb` failid
-   - Käivita lahtrid interaktiivselt, et õppetundidega kaasa minna
+   - Järgi õppetunde, käivitades lahtreid interaktiivselt
 
-2. **VS Code Python laiendiga:**
-   - Ava repositoorium VS Code'is
-   - Paigalda Python laiendus
-   - VS Code tuvastab ja kasutab automaatselt conda keskkonda
+2. **VS Code koos Pythoni laiendiga:**
+   - Ava hoidla VS Code'is
+   - Installi Pythoni laiend
+   - VS Code tuvastab conda keskkonna automaatselt ja kasutab seda
    - Ava `.ipynb` failid otse VS Code'is
 
 3. **Pilvearendus:**
-   - **GitHub Codespaces:** Klõpsa "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Kasuta README-s olevat Binderi märki, et käivitada brauseris
-   - Märkus: Binderil on piiratud ressursid ja mõned veebipääsu piirangud
+   - **GitHub Codespaces:** Klõpsa „Code“ → „Codespaces“ → „Create codespace on main“
+   - **Binder:** Käivita see brauseris, kasutades README-s olevat Binderi märki
+   - Märkus: Binderi ressursid on piiratud ja veebijuurdepääsul on mõned piirangud
 
-### GPU tugi edasijõudnud õppetundide jaoks
+### GPU tugi edasijõudnute õppetundides
 
-Hilisemad õppetunnid saavad GPU kiirendusest märkimisväärset kasu:
+Hilisemates õppetundides on GPU kiirendusest märkimisväärselt kasu:
 
-- **Azure Data Science VM:** Kasuta NC-seeria VM-e GPU toega
-- **Azure Machine Learning:** Kasuta GPU arvutusvõimalustega märkmikufunktsioone
-- **Google Colab:** Laadi märkmikud individuaalselt üles (pakub tasuta GPU tuge)
+- **Azure Data Science VM:** Kasuta GPU toega NC-seeria virtuaalmasinaid
+- **Azure Machine Learning:** Kasuta GPU-arvutusega sülearvutifunktsioone
+- **Google Colab:** Laadi sülearvutid ükshaaval üles (pakub tasuta GPU tuge)
 
-### Testirakenduse arendus
+### Viktoriinirakenduse arendus
 
 ```bash
 cd etc/quiz-app
@@ -93,14 +93,14 @@ npm run serve  # Hot-reload development server at http://localhost:8080
 
 ## Testimisjuhised
 
-See on hariduslik repositoorium, mis keskendub õppesisule, mitte tarkvara testimisele. Traditsioonilist testikomplekti ei ole.
+See on õppematerjalidele keskenduv õppehoidla, mitte tarkvara testimise projekt. Tavapärast testikomplekti pole.
 
-### Valideerimise lähenemised:
+### Valideerimisviisid:
 
-1. **Jupyter Notebookid:** Käivita lahtrid järjestikku, et kontrollida koodinäidete toimimist
-2. **Testirakenduse testimine:** Käsitsi testimine arendusserveri kaudu
-3. **Tõlgete valideerimine:** Kontrolli tõlgitud sisu kaustas `translations/`
-4. **Testirakenduse lintimine:** `npm run lint` kaustas `etc/quiz-app/`
+1. **Jupyter Notebookid:** Käivita lahtrid järjest, et kontrollida koodinäidete toimimist
+2. **Viktoriinirakenduse testimine:** Käsitsi testimine arendusserveri kaudu
+3. **Tõlgete valideerimine:** Kontrolli tõlgitud sisu kaustas `translations/` kaust
+4. **Viktoriinirakenduse lintimine:** `npm run lint` asukohas `etc/quiz-app/`
 
 ### Koodinäidete käivitamine:
 
@@ -119,20 +119,20 @@ jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 
 ### Pythoni koodistiil
 
-- Standardne Pythoni konventsioon haridusliku koodi jaoks
-- Selge ja loetav kood, mis eelistab õppimist optimeerimise asemel
-- Kommentaarid, mis selgitavad põhikontseptsioone
-- Jupyter Notebooki-sõbralik: lahtrid peaksid olema võimalikult iseseisvad
-- Õppetundide sisule ei kehti ranged lintimisnõuded
+- Haridusliku koodi puhul järgi Pythoni tavasid
+- Selge ja loetav kood, mille puhul on õppimine optimeerimisest olulisem
+- Põhimõisteid selgitavad kommentaarid
+- Jupyter Notebooki sobivus: võimaluse korral peaksid lahtrid olema iseseisvad
+- Õppesisu puhul pole rangeid lintimisnõudeid
 
-### JavaScript/Vue.js (testirakendus)
+### JavaScript/Vue.js (Viktoriinirakendus)
 
-- ESLinti konfiguratsioon kaustas `etc/quiz-app/package.json`
-- Käivita `npm run lint`, et kontrollida ja automaatselt parandada probleeme
-- Vue 2.x konventsioonid
-- Komponentidel põhinev arhitektuur
+- ESLinti konfiguratsioon failis `etc/quiz-app/eslint.config.js`
+- Käivita `npm run lint` probleemide kontrollimiseks või `npm run lint -- --fix` paranduste rakendamiseks
+- Vue 3 Options API tavad Vite'i ja Node.js 24 LTS-iga
+- Komponendipõhine arhitektuur
 
-### Failide organiseerimine
+### Failide korraldus
 
 ```
 lessons/
@@ -153,13 +153,13 @@ etc/
 translations/                  # Multi-language translations
 ```
 
-## Ehitamine ja juurutamine
+## Järk ja juurutamine
 
 ### Jupyteri sisu
 
-Ehitamisprotsessi ei ole vaja - Jupyter Notebookid käivitatakse otse.
+Järku pole vaja luua – Jupyter Notebookid käivitatakse otse.
 
-### Testirakendus
+### Viktoriinirakendus
 
 ```bash
 cd etc/quiz-app
@@ -175,42 +175,42 @@ npm run build  # Outputs to etc/quiz-app/dist/
 # See etc/quiz-app/README.md for detailed deployment instructions
 ```
 
-### Dokumentatsiooni sait
+### Dokumentatsiooni veebisait
 
-Repositoorium kasutab dokumentatsiooni jaoks Docsifyt:
-- `index.html` toimib sissepääsupunktina
-- Ehitamist ei ole vaja - teenindatakse otse GitHub Pages kaudu
+Hoidla kasutab dokumentatsiooni jaoks Docsifyt:
+- `index.html` toimib sisenemispunktina
+- Järku pole vaja luua – sisu avaldatakse otse GitHub Pagesi kaudu
 - Juurdepääs: https://microsoft.github.io/AI-For-Beginners/
 
-## Kaastöö juhised
+## Kaasamisjuhised
 
-### Pull Request protsess
+### Tõmbetaotluse protsess
 
-1. **Pealkirja formaat:** Selged ja kirjeldavad pealkirjad, mis kirjeldavad muudatust
-2. **CLA nõue:** Microsofti CLA peab olema allkirjastatud (automaatne kontroll)
-3. **Sisu juhised:**
-   - Säilita hariduslik fookus ja algajasõbralik lähenemine
-   - Testi kõiki koodinäiteid märkmikes
+1. **Pealkirja vorming:** Selged ja kirjeldavad pealkirjad, mis selgitavad muudatust
+2. **CLA nõue:** Microsoft CLA peab olema allkirjastatud (automaatne kontroll)
+3. **Sisujuhised:**
+   - Säilita õppimisele keskenduv ja algajasõbralik lähenemine
+   - Testi kõiki märkmike koodinäiteid
    - Veendu, et märkmikud töötavad algusest lõpuni
-   - Uuenda tõlkeid, kui muudate ingliskeelset sisu
-4. **Testirakenduse muudatused:** Käivita `npm run lint` enne commitimist
+   - Uuenda tõlkeid, kui muudad ingliskeelset sisu
+4. **Viktoriinirakenduse muudatused:** Käivita `npm run lint` enne sissekandmist
 
-### Tõlgete kaastöö
+### Tõlkimises osalemine
 
-- Tõlked tehakse automaatselt GitHub Actionsi kaudu, kasutades co-op-translatorit
-- Käsitsi tõlked lähevad kausta `translations/<language-code>/`
-- Testide tõlked kausta `etc/quiz-app/src/assets/translations/`
-- Toetatud keeled: üle 40 keele (vt README täieliku loendi jaoks)
+- Tõlkimine toimub automaatselt GitHub Actionsi kaudu, kasutades co-op-translatorit
+- Käsitsi tehtavad tõlked paiguta kataloogi `translations/<language-code>/`
+- Viktoriini tõlked kataloogis `etc/quiz-app/src/assets/translations/`
+- Toetatud keeled: üle 40 keele (täieliku loendi leiad README-st)
 
-### Aktiivsed kaastöövaldkonnad
+### Aktiivsed panustamisvaldkonnad
 
-Vaata `etc/CONTRIBUTING.md` praeguste vajaduste jaoks:
-- Süva tugevdusõppe sektsioonid
+Vaata `etc/CONTRIBUTING.md` praeguste vajaduste kohta:
+- Süvaõppega seotud tugevdusõppe jaotised
 - Objektituvastuse täiustused
-- Näidete lisamine nimeüksuste tuvastamiseks
-- Kohandatud embeddingu treeningnäidised
+- Nimega olemi tuvastamise näited
+- Kohandatud manuste treenimise näited
 
-## Keskkonna konfiguratsioon
+## Keskkonna seadistamine
 
 ### Nõutavad sõltuvused
 
@@ -230,33 +230,33 @@ jupyter
 
 ### Keskkonnamuutujad
 
-Põhikasutuseks ei ole vaja spetsiaalseid keskkonnamuutujaid.
+Põhikasutuseks pole erikeskkonnamuutujaid vaja.
 
-Azure'i juurutuste jaoks (testirakendus):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (Azure määrab automaatselt)
+Azure'i juurutuste puhul (viktoriinirakendus):
+- `AZURE_STATIC_WEB_APPS_API_TOKEN` (määratakse Azure'is automaatselt)
 
 ## Silumine ja tõrkeotsing
 
 ### Levinud probleemid
 
-**Probleem:** Conda keskkonna loomine ebaõnnestub
+**Probleem:** Conda keskkonna loomine nurjub
 - **Lahendus:** Uuenda esmalt condat: `conda update conda -y`
-- Veendu, et kettaruumi oleks piisavalt (soovitatav 50GB)
+- Veendu, et kettaruumi oleks piisavalt (Soovitatav on 50 GB)
 
-**Probleem:** Jupyteri kernelit ei leitud
+**Probleem:** Jupyteri kernelit ei leita
 - **Lahendus:** 
   ```bash
   conda activate ai4beg
   python -m ipykernel install --user --name ai4beg
   ```
 
-**Probleem:** GPU ei tuvastatud märkmikes
+**Probleem:** Märkmikud ei tuvasta GPU-d
 - **Lahendus:** 
   - Kontrolli CUDA paigaldust: `nvidia-smi`
-  - Kontrolli PyTorchi GPU-d: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Kontrolli TensorFlow GPU-d: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+  - Kontrolli PyTorchi GPU tuge: `python -c "import torch; print(torch.cuda.is_available())"`
+  - Kontrolli TensorFlow GPU tuge: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
-**Probleem:** Testirakendus ei käivitu
+**Probleem:** Viktoriinirakendus ei käivitu
 - **Lahendus:**
   ```bash
   cd etc/quiz-app
@@ -265,53 +265,55 @@ Azure'i juurutuste jaoks (testirakendus):
   npm run serve
   ```
 
-**Probleem:** Binder aegub või blokeerib allalaadimised
-- **Lahendus:** Kasuta GitHub Codespacesi või kohalikku seadistust parema ressursikasutuse jaoks
+**Probleem:** Binderi ühendus aegub või allalaadimised blokeeritakse
+- **Lahendus:** Kasuta paremaks juurdepääsuks ressurssidele GitHub Codespacesi või kohalikku seadistust
 
-### Mälu probleemid
+### Mäluprobleemid
 
-Mõned õppetunnid nõuavad märkimisväärset RAM-i (soovitatav 8GB+):
-- Kasuta pilve VM-e ressursimahukate õppetundide jaoks
-- Sulge muud rakendused mudelite treenimise ajal
-- Vähenda märkmikes batch-suurusi, kui mälu otsa saab
+Mõned õppetunnid vajavad palju muutmälu (Soovitatav on vähemalt 8 GB):
+- Kasuta palju ressursse nõudvate õppetundide jaoks pilve virtuaalmasinaid
+- Sulge mudelite treenimise ajaks muud rakendused
+- Kui mälu hakkab otsa saama, vähenda märkmikes pakisuurusi
 
-## Täiendavad märkused
+## Lisamärkused
 
 ### Kursuse juhendajatele
 
-- Vaata `lessons/0-course-setup/for-teachers.md` õpetamisjuhiste jaoks
-- Õppetunnid on iseseisvad ja neid saab õpetada järjestikku või individuaalselt valida
-- Hinnanguline kestus: 12 nädalat, 2 õppetundi nädalas
+- Vaata `lessons/0-course-setup/for-teachers.md` õpetamisjuhiseid
+- Õppetunnid on iseseisvad ning neid saab läbida järjest või eraldi valitud järjekorras
+- Eeldatav kestus: 12 nädalat, kaks õppetundi nädalas
 
 ### Pilveressursid
 
-- **Azure for Students:** Tasuta krediidid saadaval tudengitele
-- **Microsoft Learn:** Täiendavad õpiteed, mis on lingitud kogu kursuse jooksul
-- **Binder:** Tasuta, kuid piiratud ressursid ja mõned võrgupiirangud
+- **Azure for Students:** Õpilastele on saadaval tasuta krediit
+- **Microsoft Learn:** Kogu materjalis on lingid täiendavatele õpiteedele
+- **Binder:** Tasuta, kuid piiratud ressursside ja mõningate võrgupiirangutega
 
-### Koodi käivitamise valikud
+### Koodi käivitamise võimalused
 
-1. **Kohalik (soovitatav):** Täielik kontroll, parim jõudlus, GPU tugi
-2. **GitHub Codespaces:** Pilvepõhine VS Code, hea kiireks juurdepääsuks
+1. **Kohalikult (Soovitatav):** Täielik kontroll, parim jõudlus ja GPU tugi
+2. **GitHub Codespaces:** Pilvepõhine VS Code, sobib kiireks juurdepääsuks
 3. **Binder:** Brauseripõhine Jupyter, tasuta, kuid piiratud
-4. **Azure ML märkmikud:** Ettevõtte valik GPU toega
-5. **Google Colab:** Laadi märkmikud individuaalselt üles, saadaval tasuta GPU tase
+4. **Azure ML Notebooks:** Ettevõtetele mõeldud lahendus GPU toega
+5. **Google Colab:** Laadi märkmikud ükshaaval üles; saadaval on tasuta GPU kasutustase
 
-### Töötamine märkmikega
+### Märkmike kasutamine
 
-- Märkmikud on loodud lahtrite kaupa käivitamiseks õppimise eesmärgil
-- Paljud märkmikud laadivad esmakordsel käivitamisel andmekogumeid (võib võtta aega)
-- Mõned mudelid vajavad GPU-d mõistliku treeninguaja saavutamiseks
-- Eeltreenitud mudeleid kasutatakse võimalusel, et vähendada arvutusnõudeid
+- Märkmikud on mõeldud õppimiseks lahtri kaupa käivitamiseks
+- Paljud märkmikud laadivad esmakordsel käivitamisel alla andmestikud (see võib võtta aega)
+- Mõne mudeli treenimine mõistliku ajaga nõuab GPU-d
+- Arvutusvajaduse vähendamiseks kasutatakse võimaluse korral eeltreenitud mudeleid
 
-### Jõudluse kaalutlused
+### Jõudlusega seotud kaalutlused
 
-- Hilisemad arvutinägemise õppetunnid (CNN-id, GAN-id) saavad kasu GPU-st
-- NLP transformeri õppetunnid võivad vajada märkimisväärset RAM-i
-- Nullist treenimine on hariduslik, kuid aeganõudev
-- Ülekandeõppe näited vähendavad treeninguaega
+- Hilisemates arvutinägemise õppetundides (CNN-id, GAN-id) on GPU-st kasu
+- NLP transformeri õppetunnid võivad vajada palju muutmälu
+- Nullist treenimine on õpetlik, kuid aeganõudev
+- Siirdeõppe näited aitavad treeninguaega lühendada
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
