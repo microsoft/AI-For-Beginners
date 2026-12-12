@@ -177,7 +177,8 @@ class DataFileTests(unittest.TestCase):
         original = SIBLING / "support_questions.json"
         if not original.exists():
             self.skipTest("the X2-FoundryLocal folder is not checked out")
-        self.assertEqual((LAB / "support_questions.json").read_bytes(), original.read_bytes())
+        mine = (LAB / "support_questions.json").read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(mine, original.read_bytes().replace(b"\r\n", b"\n"))  # same text, whatever the line endings
 
     def test_pairs_cover_both_kinds_equally(self):
         pairs = tools.load_pairs()
