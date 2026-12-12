@@ -1,25 +1,25 @@
 # AGENTS.md
 
-## Panoramica del Progetto
+## Panoramica del progetto
 
-AI for Beginners è un curriculum completo di 12 settimane e 24 lezioni che copre i fondamenti dell'Intelligenza Artificiale. Questo repository educativo include lezioni pratiche con Jupyter Notebooks, quiz e laboratori pratici. Il curriculum tratta:
+AI for Beginners è un programma completo di 12 settimane e 24 lezioni che tratta i fondamenti dell'intelligenza artificiale. Questo repository didattico include lezioni pratiche con Jupyter Notebooks, quiz e laboratori pratici. Il programma tratta:
 
-- AI simbolica con rappresentazione della conoscenza e sistemi esperti
-- Reti neurali e Deep Learning con TensorFlow e PyTorch
-- Tecniche e architetture di Computer Vision
-- Elaborazione del linguaggio naturale (NLP) inclusi transformers e BERT
-- Argomenti specializzati: algoritmi genetici, apprendimento per rinforzo, sistemi multi-agente
-- Etica dell'AI e principi di AI responsabile
+- IA simbolica con rappresentazione della conoscenza e sistemi esperti
+- Reti neurali e deep learning con TensorFlow e PyTorch
+- Tecniche e architetture di computer vision
+- Elaborazione del linguaggio naturale (NLP) inclusi transformer e BERT
+- Argomenti specialistici: algoritmi genetici, apprendimento per rinforzo, sistemi multi-agente
+- Etica dell'IA e principi di IA responsabile
 
-**Tecnologie chiave:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (per l'app dei quiz)
+**Tecnologie principali:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (per l'app dei quiz)
 
-**Architettura:** Repository di contenuti educativi con Jupyter Notebooks organizzati per aree tematiche, integrati da un'app per quiz basata su Vue.js e supporto multilingue esteso.
+**Architettura:** Repository di contenuti didattici con Jupyter Notebooks organizzati per aree tematiche, integrato da un'applicazione quiz basata su Vue.js e da un ampio supporto multilingue.
 
-## Comandi di Configurazione
+## Comandi di configurazione
 
-### Ambiente di Sviluppo Primario (Python/Jupyter)
+### Ambiente di sviluppo principale (Python/Jupyter)
 
-Il curriculum è progettato per funzionare con Python e Jupyter Notebooks. L'approccio consigliato è utilizzare miniconda:
+Il programma è progettato per essere eseguito con Python e Jupyter Notebooks. L'approccio consigliato è usare miniconda:
 
 ```bash
 # Clone the repository
@@ -36,16 +36,16 @@ jupyter notebook
 jupyter lab
 ```
 
-### Alternativa: Utilizzo di devcontainer
+### Alternativa: usare devcontainer
 
 ```bash
 # Open in VS Code and select "Reopen in Container" when prompted
 # The devcontainer will automatically set up the environment
 ```
 
-### Configurazione dell'App per Quiz
+### Configurazione dell'app dei quiz
 
-L'app per quiz è un'applicazione Vue.js separata situata in `etc/quiz-app/`:
+L'app dei quiz è un'applicazione Vue.js separata, situata in `etc/quiz-app/`:
 
 ```bash
 cd etc/quiz-app
@@ -55,54 +55,54 @@ npm run build  # Production build
 npm run lint   # Lint and fix files
 ```
 
-## Flusso di Sviluppo
+## Flusso di lavoro di sviluppo
 
 ### Lavorare con Jupyter Notebooks
 
-1. **Sviluppo Locale:**
-   - Attivare l'ambiente conda: `conda activate ai4beg`
-   - Avviare Jupyter: `jupyter notebook` o `jupyter lab`
-   - Navigare nelle cartelle delle lezioni e aprire i file `.ipynb`
-   - Eseguire le celle interattivamente per seguire le lezioni
+1. **Sviluppo locale:**
+   - Attiva l'ambiente conda: `conda activate ai4beg`
+   - Avvia Jupyter: `jupyter notebook` oppure `jupyter lab`
+   - Passa alle cartelle delle lezioni e apri `.ipynb` file
+   - Esegui le celle in modo interattivo per seguire le lezioni
 
-2. **VS Code con Estensione Python:**
-   - Aprire il repository in VS Code
-   - Installare l'estensione Python
-   - VS Code rileva automaticamente e utilizza l'ambiente conda
-   - Aprire direttamente i file `.ipynb` in VS Code
+2. **VS Code con l'estensione Python:**
+   - Apri il repository in VS Code
+   - Installa l'estensione Python
+   - VS Code rileva e utilizza automaticamente l'ambiente conda
+   - Apri `.ipynb` file direttamente in VS Code
 
-3. **Sviluppo Cloud:**
-   - **GitHub Codespaces:** Cliccare su "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Utilizzare il badge Binder nel README per avviare nel browser
-   - Nota: Binder ha risorse limitate e alcune restrizioni di accesso web
+3. **Sviluppo nel cloud:**
+   - **GitHub Codespaces:** Fai clic su "Code" → "Codespaces" → "Create codespace on main"
+   - **Binder:** Usa il badge Binder nel README per avviare il progetto nel browser
+   - Nota: Binder dispone di risorse limitate e presenta alcune restrizioni sull'accesso al Web
 
-### Supporto GPU per Lezioni Avanzate
+### Supporto GPU per le lezioni avanzate
 
-Le lezioni successive beneficiano significativamente dell'accelerazione GPU:
+Le lezioni successive traggono notevoli vantaggi dall'accelerazione GPU:
 
-- **Azure Data Science VM:** Utilizzare VM della serie NC con supporto GPU
-- **Azure Machine Learning:** Utilizzare le funzionalità notebook con calcolo GPU
-- **Google Colab:** Caricare i notebook singolarmente (supporto GPU gratuito disponibile)
+- **Azure Data Science VM:** Usa VM della serie NC con supporto GPU
+- **Azure Machine Learning:** Usa le funzionalità dei notebook con elaborazione GPU
+- **Google Colab:** Carica i notebook singolarmente (offre supporto GPU gratuito)
 
-### Sviluppo dell'App per Quiz
+### Sviluppo dell'app dei quiz
 
 ```bash
 cd etc/quiz-app
 npm run serve  # Hot-reload development server at http://localhost:8080
 ```
 
-## Istruzioni per il Testing
+## Istruzioni per i test
 
-Questo è un repository educativo focalizzato sui contenuti di apprendimento piuttosto che sul testing software. Non esiste una suite di test tradizionale.
+Questo è un repository didattico incentrato sui contenuti formativi, non sui test software. Non è presente una suite di test tradizionale.
 
-### Approcci di Validazione:
+### Approcci di convalida:
 
-1. **Jupyter Notebooks:** Eseguire le celle in sequenza per verificare che gli esempi di codice funzionino
-2. **Testing dell'App per Quiz:** Test manuale tramite server di sviluppo
-3. **Validazione delle Traduzioni:** Controllare i contenuti tradotti nella cartella `translations/`
-4. **Linting dell'App per Quiz:** `npm run lint` in `etc/quiz-app/`
+1. **Jupyter Notebooks:** Esegui le celle in sequenza per verificare che gli esempi di codice funzionino
+2. **Test dell'app dei quiz:** Test manuali tramite il server di sviluppo
+3. **Convalida delle traduzioni:** Controlla i contenuti tradotti nella `translations/` cartella
+4. **Lint dell'app dei quiz:** `npm run lint` in `etc/quiz-app/`
 
-### Esecuzione degli Esempi di Codice:
+### Esecuzione degli esempi di codice:
 
 ```bash
 # Activate environment first
@@ -115,24 +115,24 @@ python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
 jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
 ```
 
-## Stile del Codice
+## Stile del codice
 
-### Stile del Codice Python
+### Stile del codice Python
 
-- Convenzioni standard Python per codice educativo
-- Codice chiaro e leggibile che privilegia l'apprendimento rispetto all'ottimizzazione
+- Convenzioni standard di Python per il codice didattico
+- Codice chiaro e leggibile, privilegiando l'apprendimento rispetto all'ottimizzazione
 - Commenti che spiegano i concetti chiave
-- Compatibile con Jupyter Notebook: le celle dovrebbero essere il più possibile autonome
-- Nessun requisito di linting rigoroso per i contenuti delle lezioni
+- Compatibilità con Jupyter Notebook: quando possibile, le celle devono essere autonome
+- Nessun requisito rigoroso di lint per i contenuti delle lezioni
 
-### JavaScript/Vue.js (App per Quiz)
+### JavaScript/Vue.js (App dei quiz)
 
-- Configurazione ESLint in `etc/quiz-app/package.json`
-- Eseguire `npm run lint` per controllare e correggere automaticamente i problemi
-- Convenzioni Vue 2.x
+- Configurazione ESLint in `etc/quiz-app/eslint.config.js`
+- Esegui `npm run lint` per verificare la presenza di problemi oppure `npm run lint -- --fix` per applicare le correzioni
+- Convenzioni dell'Options API di Vue 3 con Vite e Node.js 24 LTS
 - Architettura basata su componenti
 
-### Organizzazione dei File
+### Organizzazione dei file
 
 ```
 lessons/
@@ -153,13 +153,13 @@ etc/
 translations/                  # Multi-language translations
 ```
 
-## Build e Deployment
+## Build e distribuzione
 
 ### Contenuti Jupyter
 
-Non è richiesto alcun processo di build - i Jupyter Notebooks vengono eseguiti direttamente.
+Non è necessario alcun processo di build: i Jupyter Notebooks vengono eseguiti direttamente.
 
-### Applicazione per Quiz
+### Applicazione quiz
 
 ```bash
 cd etc/quiz-app
@@ -175,44 +175,44 @@ npm run build  # Outputs to etc/quiz-app/dist/
 # See etc/quiz-app/README.md for detailed deployment instructions
 ```
 
-### Sito di Documentazione
+### Sito della documentazione
 
 Il repository utilizza Docsify per la documentazione:
 - `index.html` funge da punto di ingresso
-- Non è richiesto alcun build - servito direttamente tramite GitHub Pages
-- Accesso: https://microsoft.github.io/AI-For-Beginners/
+- Non è necessaria alcuna build: il sito viene pubblicato direttamente tramite GitHub Pages
+- Accedi a: https://microsoft.github.io/AI-For-Beginners/
 
-## Linee Guida per i Contributi
+## Linee guida per i contributi
 
-### Processo di Pull Request
+### Procedura per le pull request
 
-1. **Formato del Titolo:** Titoli chiari e descrittivi che descrivono la modifica
-2. **Requisito CLA:** Deve essere firmato il Microsoft CLA (controllo automatico)
-3. **Linee Guida sui Contenuti:**
-   - Mantenere il focus educativo e l'approccio adatto ai principianti
-   - Testare tutti gli esempi di codice nei notebook
-   - Assicurarsi che i notebook funzionino dall'inizio alla fine
-   - Aggiornare le traduzioni se si modifica il contenuto in inglese
-4. **Modifiche all'App per Quiz:** Eseguire `npm run lint` prima di effettuare il commit
+1. **Formato del titolo:** Titoli chiari e descrittivi che illustrino la modifica
+2. **Requisito CLA:** È necessario firmare il CLA Microsoft (controllo automatico)
+3. **Linee guida per i contenuti:**
+   - Mantieni l'attenzione sugli aspetti didattici e un approccio adatto ai principianti
+   - Testa tutti gli esempi di codice nei notebook
+   - Verifica che i notebook vengano eseguiti dall'inizio alla fine
+   - Aggiorna le traduzioni se modifichi i contenuti in inglese
+4. **Modifiche all'app dei quiz:** Esegui `npm run lint` prima del commit
 
-### Contributi alle Traduzioni
+### Contributi alle traduzioni
 
-- Le traduzioni sono automatizzate tramite GitHub Actions utilizzando co-op-translator
-- Le traduzioni manuali vanno in `translations/<language-code>/`
+- Le traduzioni sono automatizzate tramite GitHub Actions usando co-op-translator
+- Inserisci le traduzioni manuali in `translations/<language-code>/`
 - Traduzioni dei quiz in `etc/quiz-app/src/assets/translations/`
-- Lingue supportate: oltre 40 lingue (vedere README per l'elenco completo)
+- Lingue supportate: oltre 40 lingue (consulta il README per l'elenco completo)
 
-### Aree di Contributo Attive
+### Aree di contribuzione attive
 
-Vedere `etc/CONTRIBUTING.md` per le necessità attuali:
-- Sezioni di Deep Reinforcement Learning
+Consulta `etc/CONTRIBUTING.md` per le necessità attuali:
+- Sezioni sull'apprendimento per rinforzo profondo
 - Miglioramenti al rilevamento degli oggetti
 - Esempi di riconoscimento di entità nominate
-- Campioni di addestramento di embedding personalizzati
+- Esempi di addestramento di embedding personalizzati
 
-## Configurazione dell'Ambiente
+## Configurazione dell'ambiente
 
-### Dipendenze Necessarie
+### Dipendenze richieste
 
 ```bash
 # Core Python packages (from requirements.txt)
@@ -228,20 +228,20 @@ matplotlib==3.9
 jupyter
 ```
 
-### Variabili d'Ambiente
+### Variabili d'ambiente
 
-Non sono richieste variabili d'ambiente speciali per l'uso di base.
+Per l'uso di base non sono necessarie variabili d'ambiente speciali.
 
-Per i deployment su Azure (app per quiz):
+Per le distribuzioni Azure (app dei quiz):
 - `AZURE_STATIC_WEB_APPS_API_TOKEN` (impostato automaticamente da Azure)
 
-## Debugging e Risoluzione dei Problemi
+## Debug e risoluzione dei problemi
 
-### Problemi Comuni
+### Problemi comuni
 
-**Problema:** Creazione dell'ambiente conda fallita
-- **Soluzione:** Aggiornare conda prima: `conda update conda -y`
-- Assicurarsi di avere spazio su disco sufficiente (50GB consigliati)
+**Problema:** La creazione dell'ambiente conda non riesce
+- **Soluzione:** Aggiorna prima conda: `conda update conda -y`
+- Assicurati di avere spazio sufficiente su disco (Si consigliano 50 GB)
 
 **Problema:** Kernel Jupyter non trovato
 - **Soluzione:** 
@@ -250,13 +250,13 @@ Per i deployment su Azure (app per quiz):
   python -m ipykernel install --user --name ai4beg
   ```
 
-**Problema:** GPU non rilevata nei notebook
+**Problema:** La GPU non viene rilevata nei notebook
 - **Soluzione:** 
-  - Verificare l'installazione di CUDA: `nvidia-smi`
-  - Controllare GPU con PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Controllare GPU con TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+  - Verifica l'installazione di CUDA: `nvidia-smi`
+  - Verifica la GPU di PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
+  - Verifica la GPU di TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
 
-**Problema:** L'app per quiz non si avvia
+**Problema:** L'app dei quiz non si avvia
 - **Soluzione:**
   ```bash
   cd etc/quiz-app
@@ -265,53 +265,55 @@ Per i deployment su Azure (app per quiz):
   npm run serve
   ```
 
-**Problema:** Binder si blocca o non scarica
-- **Soluzione:** Utilizzare GitHub Codespaces o configurazione locale per un migliore accesso alle risorse
+**Problema:** Binder scade o blocca i download
+- **Soluzione:** Per un accesso migliore alle risorse, usa GitHub Codespaces o una configurazione locale
 
-### Problemi di Memoria
+### Problemi di memoria
 
-Alcune lezioni richiedono una quantità significativa di RAM (consigliati 8GB+):
-- Utilizzare VM cloud per lezioni che richiedono molte risorse
-- Chiudere altre applicazioni durante l'addestramento dei modelli
-- Ridurre le dimensioni dei batch nei notebook se la memoria è insufficiente
+Alcune lezioni richiedono una quantità significativa di RAM (Si consigliano almeno 8 GB):
+- Usa VM cloud per le lezioni che richiedono molte risorse
+- Chiudi le altre applicazioni durante l'addestramento dei modelli
+- Riduci le dimensioni dei batch nei notebook se la memoria si esaurisce
 
-## Note Aggiuntive
+## Note aggiuntive
 
-### Per gli Istruttori del Corso
+### Per i docenti del corso
 
-- Vedere `lessons/0-course-setup/for-teachers.md` per le indicazioni didattiche
-- Le lezioni sono autonome e possono essere insegnate in sequenza o selezionate singolarmente
-- Tempo stimato: 12 settimane con 2 lezioni a settimana
+- Consulta `lessons/0-course-setup/for-teachers.md` per indicazioni didattiche
+- Le lezioni sono autonome e possono essere svolte in sequenza o selezionate singolarmente
+- Durata stimata: 12 settimane, con 2 lezioni a settimana
 
-### Risorse Cloud
+### Risorse cloud
 
 - **Azure for Students:** Crediti gratuiti disponibili per gli studenti
-- **Microsoft Learn:** Percorsi di apprendimento supplementari collegati
-- **Binder:** Gratuito ma con risorse limitate e alcune restrizioni di rete
+- **Microsoft Learn:** Percorsi di apprendimento supplementari collegati in tutto il materiale
+- **Binder:** Gratuito, ma con risorse limitate e alcune restrizioni di rete
 
-### Opzioni di Esecuzione del Codice
+### Opzioni di esecuzione del codice
 
-1. **Locale (Consigliato):** Controllo completo, migliori prestazioni, supporto GPU
-2. **GitHub Codespaces:** VS Code basato su cloud, buono per accesso rapido
-3. **Binder:** Jupyter basato su browser, gratuito ma limitato
+1. **Locale (Consigliato):** Controllo completo, prestazioni ottimali, supporto GPU
+2. **GitHub Codespaces:** VS Code basato sul cloud, pratico per l'accesso rapido
+3. **Binder:** Jupyter nel browser, gratuito ma limitato
 4. **Azure ML Notebooks:** Opzione aziendale con supporto GPU
-5. **Google Colab:** Caricare i notebook singolarmente, livello GPU gratuito disponibile
+5. **Google Colab:** Carica i notebook singolarmente; è disponibile un livello gratuito con GPU
 
-### Lavorare con i Notebook
+### Lavorare con i notebook
 
-- I notebook sono progettati per essere eseguiti cella per cella per l'apprendimento
-- Molti notebook scaricano dataset al primo avvio (potrebbe richiedere tempo)
-- Alcuni modelli richiedono GPU per tempi di addestramento ragionevoli
-- Dove possibile, vengono utilizzati modelli pre-addestrati per ridurre i requisiti di calcolo
+- I notebook sono progettati per essere eseguiti cella per cella a scopo didattico
+- Molti notebook scaricano i set di dati alla prima esecuzione (può richiedere tempo)
+- Alcuni modelli richiedono una GPU per tempi di addestramento ragionevoli
+- Quando possibile, si usano modelli preaddestrati per ridurre i requisiti di calcolo
 
-### Considerazioni sulle Prestazioni
+### Considerazioni sulle prestazioni
 
-- Le lezioni successive di visione artificiale (CNN, GAN) beneficiano della GPU
-- Le lezioni sui transformers NLP possono richiedere molta RAM
-- L'addestramento da zero è educativo ma richiede tempo
-- Gli esempi di apprendimento trasferito riducono i tempi di addestramento
+- Le lezioni successive di computer vision (CNN, GAN) traggono vantaggio dalla GPU
+- Le lezioni sui transformer NLP possono richiedere molta RAM
+- L'addestramento da zero è istruttivo, ma richiede tempo
+- Gli esempi di transfer learning riducono al minimo i tempi di addestramento
 
 ---
 
-**Clausola di esclusione della responsabilità**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

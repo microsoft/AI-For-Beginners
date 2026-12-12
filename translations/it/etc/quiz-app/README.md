@@ -1,26 +1,29 @@
 # Quiz
 
-Questi quiz sono i quiz pre- e post-lezione per il curriculum di AI disponibile su https://aka.ms/ai-beginners
+Questi quiz sono i quiz pre e post lezione del programma didattico sull'IA disponibile su https://aka.ms/ai-beginners
 
 ## Aggiungere un set di quiz tradotto
 
-Aggiungi una traduzione dei quiz creando strutture di quiz corrispondenti nelle cartelle `assets/translations`. I quiz canonici si trovano in `assets/translations/en`. I quiz sono suddivisi in diversi gruppi per le lezioni. Assicurati di allineare la numerazione con la sezione corretta del quiz. In totale, ci sono 40 quiz in questo curriculum, con la numerazione che inizia da 0.
+Aggiungi una traduzione dei quiz creando strutture di quiz corrispondenti nelle `assets/translations` cartelle. I quiz canonici si trovano in `assets/translations/en`. I quiz sono suddivisi in gruppi per lezione. Assicurati che la numerazione corrisponda alla sezione di quiz appropriata. Il programma didattico comprende 40 quiz in totale, numerati a partire da 0.
 
-Dopo aver modificato le traduzioni, modifica il file index.js nella cartella delle traduzioni per importare tutti i file seguendo le convenzioni di `en`.
+Dopo aver modificato le traduzioni, modifica il file index.js nella cartella delle traduzioni per importare tutti i file, seguendo le convenzioni indicate in `en`.
 
 Modifica il file `index.js` in `assets/translations` per importare i nuovi file tradotti.
 
-Successivamente, modifica il menu a discesa in `App.vue` in questa app per aggiungere la tua lingua. Abbina l'abbreviazione localizzata al nome della cartella della tua lingua.
+Quindi, modifica il menu a discesa in `App.vue` in questa app per aggiungere la tua lingua. Fai corrispondere l'abbreviazione localizzata al nome della cartella della tua lingua.
 
-Infine, modifica tutti i link ai quiz nelle lezioni tradotte, se esistono, per includere questa localizzazione come parametro di query: `?loc=fr`, ad esempio.
+Infine, modifica tutti i link ai quiz nelle lezioni tradotte, se presenti, aggiungendo questa localizzazione come parametro di query: `?loc=fr` ad esempio.
 
 ## Configurazione del progetto
 
+Usa Node.js 24 LTS. L'app usa Vue 3 e Vite. Il testo dei quiz rimane nei
+file di traduzione esistenti; Vue I18n non è necessario per selezionare questi file.
+
 ```
-npm install
+npm ci
 ```
 
-### Compila e ricarica automaticamente per lo sviluppo
+### Compila e ricarica automaticamente durante lo sviluppo
 
 ```
 npm run serve
@@ -32,66 +35,79 @@ npm run serve
 npm run build
 ```
 
-### Analizza e corregge i file
+### Controlla il codice
 
 ```
 npm run lint
 ```
 
-### Personalizza la configurazione
+Per applicare le correzioni disponibili, esegui `npm run lint -- --fix`.
 
-Consulta [Configuration Reference](https://cli.vuejs.org/config/).
+### Esegue i test dell'app in produzione
 
-Crediti: Grazie alla versione originale di questa app per quiz: https://github.com/arpan45/simple-quiz-vue
+```
+npx playwright install chromium
+npm run build
+npm test
+```
 
-## Distribuzione su Azure
+I test nel browser verificano la navigazione tra i quiz, il punteggio, la selezione della lingua e i parametri di lingua
+non supportati. Esegui `npm audit --audit-level=low` per controllare
+le dipendenze sia di runtime che di sviluppo e individuare vulnerabilità note.
 
-Ecco una guida passo-passo per aiutarti a iniziare:
+### Personalizzare la configurazione
 
-1. Fai un fork del repository GitHub  
-Assicurati che il codice della tua app web statica sia nel tuo repository GitHub. Fai un fork di questo repository.
+Consulta la [documentazione di riferimento sulla configurazione di Vite](https://vite.dev/config/).
 
-2. Crea un'app web statica su Azure  
-- Crea un [account Azure](http://azure.microsoft.com)  
-- Vai al [portale di Azure](https://portal.azure.com)  
-- Clicca su “Crea una risorsa” e cerca “App Web Statica”.  
-- Clicca su “Crea”.
+Ringraziamenti: grazie agli autori della versione originale di questa app per quiz: https://github.com/arpan45/simple-quiz-vue
 
-3. Configura l'app web statica  
-- **Base**:  
-  - Sottoscrizione: Seleziona la tua sottoscrizione Azure.  
-  - Gruppo di risorse: Crea un nuovo gruppo di risorse o utilizza uno esistente.  
-  - Nome: Fornisci un nome per la tua app web statica.  
-  - Regione: Scegli la regione più vicina ai tuoi utenti.  
+## Distribuzione in Azure
 
-- **Dettagli di distribuzione**:  
-  - Origine: Seleziona “GitHub”.  
-  - Account GitHub: Autorizza Azure ad accedere al tuo account GitHub.  
-  - Organizzazione: Seleziona la tua organizzazione GitHub.  
-  - Repository: Scegli il repository contenente la tua app web statica.  
-  - Branch: Seleziona il branch da cui vuoi distribuire.  
+Ecco una guida passo passo per iniziare:
 
-- **Dettagli di build**:  
-  - Preset di build: Scegli il framework con cui è costruita la tua app (es. React, Angular, Vue, ecc.).  
-  - Posizione dell'app: Specifica la cartella contenente il codice della tua app (es. / se è nella radice).  
-  - Posizione API: Se hai un'API, specifica la sua posizione (opzionale).  
-  - Posizione output: Specifica la cartella in cui viene generato l'output della build (es. build o dist).  
+1. Crea un fork di un repository GitHub
+Assicurati che il codice della tua app Web statica sia nel tuo repository GitHub. Crea un fork di questo repository.
 
-4. Rivedi e crea  
-Rivedi le impostazioni e clicca su “Crea”. Azure configurerà le risorse necessarie e creerà un file di workflow GitHub Actions nel tuo repository.
+2. Crea un'app Web statica di Azure
+- Crea un [account Azure](http://azure.microsoft.com)
+- Vai al [portale Azure](https://portal.azure.com) 
+- Fai clic su «Crea una risorsa» e cerca «Static Web App».
+- Fai clic su «Crea».
 
-5. Workflow GitHub Actions  
-Azure creerà automaticamente un file di workflow GitHub Actions nel tuo repository (.github/workflows/azure-static-web-apps-<name>.yml). Questo workflow gestirà il processo di build e distribuzione.
+3. Configura l'app Web statica
+- Informazioni di base: sottoscrizione: seleziona la tua sottoscrizione Azure.
+- Gruppo di risorse: crea un nuovo gruppo di risorse o usane uno esistente.
+- Nome: assegna un nome alla tua app Web statica.
+- Area: scegli l'area più vicina ai tuoi utenti.
 
-6. Monitora la distribuzione  
-Vai alla scheda “Actions” nel tuo repository GitHub.  
-Dovresti vedere un workflow in esecuzione. Questo workflow costruirà e distribuirà la tua app web statica su Azure.  
-Una volta completato il workflow, la tua app sarà online all'URL fornito da Azure.
+- #### Dettagli di distribuzione:
+- Origine: seleziona «GitHub».
+- Account GitHub: autorizza Azure ad accedere al tuo account GitHub.
+- Organizzazione: seleziona la tua organizzazione GitHub.
+- Repository: scegli il repository che contiene la tua app Web statica.
+- Branch: seleziona il branch da cui vuoi eseguire la distribuzione.
 
-### Esempio di file Workflow
+- #### Dettagli della compilazione:
+- Preimpostazioni di compilazione: scegli il framework con cui è stata creata la tua app (ad es., React, Angular, Vue, ecc.).
+- Percorso dell'app: specifica la cartella che contiene il codice della tua app (ad es., / se si trova nella directory principale).
+- Percorso dell'API: se hai un'API, specificane il percorso (facoltativo).
+- Percorso di output: specifica la cartella in cui viene generato l'output della compilazione (ad es., build o dist).
 
-Ecco un esempio di come potrebbe apparire il file di workflow GitHub Actions:  
-name: Azure Static Web Apps CI/CD  
+4. Verifica e crea
+Verifica le impostazioni e fai clic su «Crea». Azure configurerà le risorse necessarie e creerà un flusso di lavoro GitHub Actions nel tuo repository.
+
+5. Flusso di lavoro GitHub Actions
+Azure creerà automaticamente un file del flusso di lavoro GitHub Actions nel tuo repository (.github/workflows/azure-static-web-apps-<name>.yml). Questo flusso di lavoro gestirà il processo di compilazione e distribuzione.
+
+6. Monitora la distribuzione
+Vai alla scheda «Actions» nel tuo repository GitHub.
+Dovresti vedere un flusso di lavoro in esecuzione. Questo flusso di lavoro compilerà e distribuirà la tua app Web statica in Azure.
+Al termine del flusso di lavoro, la tua app sarà disponibile all'URL Azure fornito.
+
+### File di flusso di lavoro di esempio
+
+Ecco un esempio di come potrebbe apparire il file del flusso di lavoro GitHub Actions:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -120,9 +136,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Risorse aggiuntive  
-- [Documentazione Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Documentazione GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Risorse aggiuntive
+- [Documentazione di Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Documentazione di GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

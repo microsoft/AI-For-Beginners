@@ -1,97 +1,113 @@
 # Questionários
 
-Estes questionários são os questionários pré e pós-aula para o currículo de IA em https://aka.ms/ai-beginners
+Estes questionários são os questionários realizados antes e depois das aulas do currículo de IA em https://aka.ms/ai-beginners
 
-## Adicionar um conjunto de questionários traduzidos
+## Adicionar um conjunto de questionários traduzido
 
-Adicione uma tradução de questionário criando estruturas de questionários correspondentes nas pastas `assets/translations`. Os questionários originais estão em `assets/translations/en`. Os questionários estão divididos em vários grupos por lição. Certifique-se de alinhar a numeração com a secção correta do questionário. Existem 40 questionários no total neste currículo, começando a contagem em 0.
+Adicione uma tradução dos questionários criando estruturas correspondentes na `assets/translations` pastas. Os questionários originais encontram-se em `assets/translations/en`. Os questionários estão divididos em vários grupos, por aula. Certifique-se de que a numeração corresponde à secção de questionários adequada. Este currículo contém 40 questionários, numerados a partir de 0.
 
-Depois de editar as traduções, edite o ficheiro index.js na pasta de tradução para importar todos os ficheiros seguindo as convenções em `en`.
+Depois de editar as traduções, edite o ficheiro index.js na pasta de tradução para importar todos os ficheiros, seguindo as convenções de `en`.
 
 Edite o ficheiro `index.js` em `assets/translations` para importar os novos ficheiros traduzidos.
 
-De seguida, edite o menu suspenso em `App.vue` nesta aplicação para adicionar o seu idioma. Combine a abreviatura localizada com o nome da pasta do seu idioma.
+Em seguida, edite o menu pendente em `App.vue` nesta aplicação para adicionar o seu idioma. Faça corresponder a abreviatura localizada ao nome da pasta do seu idioma.
 
-Por fim, edite todos os links dos questionários nas lições traduzidas, se existirem, para incluir esta localização como um parâmetro de consulta: `?loc=fr`, por exemplo.
+Por fim, edite todas as ligações para os questionários nas aulas traduzidas, caso existam, para incluir esta localização como parâmetro de consulta: `?loc=fr` por exemplo.
 
 ## Configuração do projeto
 
+Utilize o Node.js 24 LTS. A aplicação utiliza Vue 3 e Vite. O texto dos questionários permanece nos
+ficheiros de tradução existentes; não é necessário utilizar Vue I18n para selecionar estes ficheiros.
+
 ```
-npm install
+npm ci
 ```
 
-### Compilar e recarregar automaticamente para desenvolvimento
+### Compila e atualiza automaticamente durante o desenvolvimento
 
 ```
 npm run serve
 ```
 
-### Compilar e minimizar para produção
+### Compila e minifica para produção
 
 ```
 npm run build
 ```
 
-### Verificar e corrigir ficheiros
+### Verifica o código
 
 ```
 npm run lint
 ```
 
-### Personalizar configuração
+Para aplicar as correções disponíveis, execute `npm run lint -- --fix`.
 
-Consulte [Referência de Configuração](https://cli.vuejs.org/config/).
+### Testa a aplicação de produção
 
-Créditos: Agradecimentos à versão original desta aplicação de questionários: https://github.com/arpan45/simple-quiz-vue
+```
+npx playwright install chromium
+npm run build
+npm test
+```
 
-## Implementar no Azure
+Os testes no navegador abrangem a navegação pelos questionários, a pontuação, a seleção do idioma e os parâmetros de idioma não suportados. Execute
+para verificar `npm audit --audit-level=low` ambas as dependências de execução e de desenvolvimento quanto a vulnerabilidades conhecidas.
+Personalizar a configuração
 
-Aqui está um guia passo a passo para o ajudar a começar:
+### Consulte a
 
-1. Faça um fork do repositório GitHub  
-Certifique-se de que o código da sua aplicação web estático está no seu repositório GitHub. Faça um fork deste repositório.
+Consulte a [referência de configuração do Vite](https://vite.dev/config/).
 
-2. Crie uma Aplicação Web Estática no Azure  
-- Crie uma [conta Azure](http://azure.microsoft.com)  
-- Aceda ao [portal do Azure](https://portal.azure.com)  
-- Clique em “Criar um recurso” e procure por “Aplicação Web Estática”.  
-- Clique em “Criar”.  
+Agradecimentos: obrigado aos autores da versão original desta aplicação de questionários: https://github.com/arpan45/simple-quiz-vue
 
-3. Configure a Aplicação Web Estática  
-- Básico:  
-  - Subscrição: Selecione a sua subscrição do Azure.  
-  - Grupo de Recursos: Crie um novo grupo de recursos ou utilize um existente.  
-  - Nome: Forneça um nome para a sua aplicação web estática.  
-  - Região: Escolha a região mais próxima dos seus utilizadores.  
+## Implementação no Azure
 
-- #### Detalhes de Implementação:  
-  - Fonte: Selecione “GitHub”.  
-  - Conta GitHub: Autorize o Azure a aceder à sua conta GitHub.  
-  - Organização: Selecione a sua organização GitHub.  
-  - Repositório: Escolha o repositório que contém a sua aplicação web estática.  
-  - Ramo: Selecione o ramo a partir do qual deseja implementar.  
+Segue-se um guia passo a passo para começar:
 
-- #### Detalhes de Construção:  
-  - Predefinições de Construção: Escolha o framework com o qual a sua aplicação foi construída (por exemplo, React, Angular, Vue, etc.).  
-  - Localização da Aplicação: Especifique a pasta que contém o código da sua aplicação (por exemplo, / se estiver na raiz).  
-  - Localização da API: Se tiver uma API, especifique a sua localização (opcional).  
-  - Localização de Saída: Especifique a pasta onde a saída da construção é gerada (por exemplo, build ou dist).  
+1. Faça fork de um repositório do GitHub
+Certifique-se de que o código da sua aplicação Web estática se encontra no seu repositório do GitHub. Faça fork deste repositório.
 
-4. Rever e Criar  
-Revise as suas definições e clique em “Criar”. O Azure configurará os recursos necessários e criará um ficheiro de workflow do GitHub Actions no seu repositório.
+2. Criar uma aplicação Web estática do Azure
+- Crie uma [conta do Azure](http://azure.microsoft.com)
+- Aceda ao [portal do Azure](https://portal.azure.com) 
+- Clique em «Criar um recurso» e procure «Aplicação Web estática».
+- Clique em «Criar».
 
-5. Workflow do GitHub Actions  
-O Azure criará automaticamente um ficheiro de workflow do GitHub Actions no seu repositório (.github/workflows/azure-static-web-apps-<name>.yml). Este workflow irá gerir o processo de construção e implementação.
+3. Configurar a aplicação Web estática
+- Noções básicas: Subscrição: selecione a sua subscrição do Azure.
+- Grupo de recursos: crie um novo grupo de recursos ou utilize um existente.
+- Nome: atribua um nome à sua aplicação Web estática.
+- Região: escolha a região mais próxima dos seus utilizadores.
 
-6. Monitorizar a Implementação  
-Aceda ao separador “Actions” no seu repositório GitHub.  
-Deverá ver um workflow em execução. Este workflow irá construir e implementar a sua aplicação web estática no Azure.  
-Assim que o workflow for concluído, a sua aplicação estará ativa no URL fornecido pelo Azure.
+- #### Detalhes da implementação:
+- Origem: selecione «GitHub».
+- Conta do GitHub: autorize o Azure a aceder à sua conta do GitHub.
+- Organização: selecione a sua organização do GitHub.
+- Repositório: escolha o repositório que contém a sua aplicação Web estática.
+- Ramo: selecione o ramo a partir do qual pretende implementar.
 
-### Exemplo de Ficheiro de Workflow
+- #### Detalhes da compilação:
+- Predefinições de compilação: escolha a framework com que a sua aplicação foi criada (por exemplo, React, Angular, Vue, etc.).
+- Localização da aplicação: especifique a pasta que contém o código da sua aplicação (por exemplo, / se estiver na raiz).
+- Localização da API: se tiver uma API, especifique a respetiva localização (opcional).
+- Localização da saída: especifique a pasta onde é gerada a saída da compilação (por exemplo, build ou dist).
 
-Aqui está um exemplo de como poderá ser o ficheiro de workflow do GitHub Actions:  
-name: Azure Static Web Apps CI/CD  
+4. Rever e criar
+Reveja as suas definições e clique em «Criar». O Azure irá configurar os recursos necessários e criar um fluxo de trabalho do GitHub Actions no seu repositório.
+
+5. Fluxo de trabalho do GitHub Actions
+O Azure irá criar automaticamente um ficheiro de fluxo de trabalho do GitHub Actions no seu repositório (.github/workflows/azure-static-web-apps-<name>.yml). Este fluxo de trabalho tratará do processo de compilação e implementação.
+
+6. Monitorizar a implementação
+Aceda ao separador «Actions» no seu repositório do GitHub.
+Deverá ver um fluxo de trabalho em execução. Este fluxo de trabalho irá compilar e implementar a sua aplicação Web estática no Azure.
+Quando o fluxo de trabalho terminar, a sua aplicação estará disponível no URL do Azure fornecido.
+
+### Exemplo de ficheiro de fluxo de trabalho
+
+Segue-se um exemplo do aspeto que poderá ter o ficheiro de fluxo de trabalho do GitHub Actions:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -120,9 +136,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Recursos Adicionais  
-- [Documentação de Aplicações Web Estáticas do Azure](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Documentação do GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Recursos adicionais
+- [Documentação do Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Documentação do GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

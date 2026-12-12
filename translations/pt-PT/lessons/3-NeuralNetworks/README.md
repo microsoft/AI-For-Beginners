@@ -1,51 +1,51 @@
-# Introdução às Redes Neuronais
+# Introdução às redes neuronais
 
-![Resumo do conteúdo introdutório sobre Redes Neuronais em um rabisco](../../../../translated_images/pt-PT/ai-neuralnetworks.1c687ae40bc86e83.webp)
+![Resumo do conteúdo sobre redes neuronais introdutórias, sob a forma de um desenho](../../../../translated_images/pt-PT/ai-neuralnetworks.1c687ae40bc86e83.webp)
 
-Como discutimos na introdução, uma das formas de alcançar a inteligência é treinar um **modelo computacional** ou um **cérebro artificial**. Desde meados do século XX, os investigadores tentaram diferentes modelos matemáticos, até que nos últimos anos esta direção se revelou extremamente bem-sucedida. Estes modelos matemáticos do cérebro são chamados **redes neuronais**.
+Como discutimos na introdução, uma das formas de alcançar inteligência é treinar um **modelo computacional** ou um **cérebro artificial**. Desde meados do século XX, os investigadores experimentaram diferentes modelos matemáticos, até que, nos últimos anos, esta abordagem se revelou extremamente bem-sucedida. Estes modelos matemáticos do cérebro são chamados **redes neuronais**.
 
-> Por vezes, as redes neuronais são chamadas *Redes Neuronais Artificiais*, RNA, para indicar que estamos a falar de modelos, e não de redes reais de neurónios.
+> Por vezes, as redes neuronais são chamadas *Redes Neuronais Artificiais*, (RNA), para indicar que estamos a falar de modelos, e não de redes reais de neurónios.
 
-## Aprendizagem Automática
+## Aprendizagem automática
 
-As Redes Neuronais fazem parte de uma disciplina mais ampla chamada **Aprendizagem Automática**, cujo objetivo é usar dados para treinar modelos computacionais capazes de resolver problemas. A Aprendizagem Automática constitui uma grande parte da Inteligência Artificial, no entanto, não abordamos a aprendizagem automática clássica neste currículo.
+As redes neuronais fazem parte de uma disciplina mais abrangente chamada **aprendizagem automática**, cujo objetivo é utilizar dados para treinar modelos computacionais capazes de resolver problemas. A aprendizagem automática constitui uma grande parte da inteligência artificial; no entanto, este currículo não aborda a aprendizagem automática clássica.
 
-> Visite o nosso currículo separado **[Aprendizagem Automática para Iniciantes](http://github.com/microsoft/ml-for-beginners)** para aprender mais sobre Aprendizagem Automática clássica.
+> Consulte o nosso currículo separado sobre **[Aprendizagem Automática para Principiantes](http://github.com/microsoft/ml-for-beginners)** para saber mais sobre a aprendizagem automática clássica.
 
-Na Aprendizagem Automática, assumimos que temos um conjunto de dados de exemplos **X**, e valores de saída correspondentes **Y**. Os exemplos são frequentemente vetores N-dimensionais que consistem em **características**, e as saídas são chamadas de **rótulos**.
+Na aprendizagem automática, partimos do princípio de que temos um conjunto de dados com exemplos **X**, e os valores de saída correspondentes **Y**. Os exemplos são frequentemente vetores N-dimensionais constituídos por **características**, e as saídas são chamadas **rótulos**.
 
-Consideraremos os dois problemas de aprendizagem automática mais comuns:
+Vamos considerar os dois problemas de aprendizagem automática mais comuns:
 
-* **Classificação**, onde precisamos classificar um objeto de entrada em duas ou mais classes.
-* **Regressão**, onde precisamos prever um número numérico para cada uma das amostras de entrada.
+* **Classificação**, em que temos de classificar um objeto de entrada em duas ou mais classes.
+* **Regressão**, em que temos de prever um valor numérico para cada amostra de entrada.
 
-> Quando representamos entradas e saídas como tensores, o conjunto de dados de entrada é uma matriz de tamanho M&times;N, onde M é o número de amostras e N é o número de características. Os rótulos de saída Y são um vetor de tamanho M.
+> Ao representar as entradas e as saídas como tensores, o conjunto de dados de entrada é uma matriz de dimensão M&times;N, em que M é o número de amostras e N é o número de características. Os rótulos de saída Y formam um vetor de dimensão M.
 
-Neste currículo, focaremos apenas em modelos de redes neuronais.
+Neste currículo, vamos concentrar-nos apenas nos modelos de redes neuronais.
 
-## Um Modelo de um Neurónio
+## Um modelo de neurónio
 
-Da biologia, sabemos que o nosso cérebro consiste em células neuronais (neurónios), cada uma delas tendo múltiplas "entradas" (dendrites) e uma única "saída" (axônio). Tanto os dendrites como os axônios podem conduzir sinais elétricos, e as conexões entre eles — conhecidas por sinapses — podem exibir diferentes graus de condutividade, que são regulados por neurotransmissores.
+Sabemos, pela biologia, que o nosso cérebro é constituído por células nervosas (neurónios), cada uma com várias «entradas» (dendrites) e uma única «saída» (axónio). Tanto as dendrites como os axónios podem conduzir sinais elétricos, e as ligações entre eles — conhecidas como sinapses — podem apresentar diferentes graus de condutividade, regulados por neurotransmissores.
 
-![Modelo de um Neurónio](../../../../translated_images/pt-PT/synapse-wikipedia.ed20a9e4726ea1c6.webp) | ![Modelo de um Neurónio](../../../../translated_images/pt-PT/artneuron.1a5daa88d20ebe6f.webp)
+![Modelo de um neurónio](../../../../translated_images/pt-PT/synapse-wikipedia.ed20a9e4726ea1c6.webp) | ![Modelo de um neurónio](../../../../translated_images/pt-PT/artneuron.1a5daa88d20ebe6f.webp)
 ----|----
-Neurónio Real *([Imagem](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) da Wikipedia)* | Neurónio Artificial *(Imagem pelo Autor)*
+Neurónio real *([Imagem](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) da Wikipédia)* | Neurónio artificial *(Imagem do autor)*
 
-Assim, o modelo matemático mais simples de um neurónio contém várias entradas X<sub>1</sub>, ..., X<sub>N</sub> e uma saída Y, e uma série de pesos W<sub>1</sub>, ..., W<sub>N</sub>. Uma saída é calculada como:
+Assim, o modelo matemático mais simples de um neurónio contém várias entradas X<sub>1</sub>, ..., X<sub>N</sub> e uma saída Y, bem como uma série de pesos W<sub>1</sub>, ..., W<sub>N</sub>. A saída é calculada da seguinte forma:
 
 <img src="../../../../translated_images/pt-PT/netout.1eb15eb76fd76731.webp" alt="Y = f\left(\sum_{i=1}^N X_iW_i\right)" width="131" height="53" align="center"/>
 
-onde f é alguma **função de ativação** não linear.
+em que f é uma **função de ativação não linear**.
 
-> Os primeiros modelos de neurónios foram descritos no artigo clássico [A logical calculus of the ideas immanent in nervous activity](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) por Warren McCullock e Walter Pitts em 1943. Donald Hebb, no seu livro "[The Organization of Behavior: A Neuropsychological Theory](https://books.google.com/books?id=VNetYrB8EBoC)", propôs a forma como essas redes podem ser treinadas.
+> Os primeiros modelos de neurónio foram descritos no artigo clássico [Um cálculo lógico das ideias imanentes à atividade nervosa](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) de Warren McCullock e Walter Pitts, publicado em 1943. Donald Hebb, no seu livro «A[Organização do Comportamento: Uma Teoria Neuropsicológica](https://books.google.com/books?id=VNetYrB8EBoC)», propôs uma forma de treinar essas redes.
 
-## Nesta Secção
+## Nesta secção
 
-Nesta secção vamos aprender sobre:
-* [Perceptron](03-Perceptron/README.md), um dos primeiros modelos de rede neuronal para classificação de duas classes
-* [Redes multicamadas](04-OwnFramework/README.md) com um caderno emparelhado [como construir o nosso próprio framework](04-OwnFramework/OwnFramework.ipynb)
-* [Frameworks de Redes Neuronais](05-Frameworks/README.md), com estes cadernos: [PyTorch](05-Frameworks/IntroPyTorch.ipynb) e [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
-* [Sobreajuste](../../../../lessons/3-NeuralNetworks/05-Frameworks#overfitting)
+Nesta secção, vamos aprender sobre:
+* [Perceptrão](03-Perceptron/README.md), um dos primeiros modelos de rede neuronal para classificação em duas classes
+* [Redes multicamada](04-OwnFramework/README.md) com um caderno associado [como construir a nossa própria estrutura](04-OwnFramework/OwnFramework.ipynb)
+* [Estruturas para redes neuronais](05-Frameworks/README.md), com estes cadernos: [PyTorch](05-Frameworks/IntroPyTorch.ipynb) e [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
+* [Sobreajuste](05-Frameworks/README.md#overfitting)
 
 ---
 
