@@ -65,6 +65,7 @@ A content refresh. It moves notebooks to current libraries and models, corrects 
 
 ### Setup and environment
 
+- Update Gensim to 4.4.0 and smart-open to 10.0.3 together in the course, dev container and Binder requirements. Keep the existing NumPy, SciPy and TensorFlow versions. Add offline checks for training a tiny Word2Vec model and reading and writing compressed word vectors; the full pretrained embeddings notebooks still need separate validation.
 - Removed the unused legacy `.devcontainer/Dockerfile`, which installed packages without checking artifact hashes. The active dev container still uses the image and conda environment selected by `.devcontainer/devcontainer.json`; its setup is unchanged. The MAI image lab's offline fake server now encodes response-header control characters, with a regression test for redirect headers.
 - The [setup](./lessons/0-course-setup/setup.md) and [how to run](./lessons/0-course-setup/how-to-run.md) guides are updated. The supported Python versions are now stated: Python 3.11 or 3.12, as [troubleshoot.md](./troubleshoot.md) explains.
 - `requirements.txt`, `.devcontainer/requirements.txt` and `binder/requirements.txt` add Gymnasium and PyTorch Lightning, and Binder's Keras pin is fixed.
