@@ -8,8 +8,8 @@ Pillow==13.0.0
 scikit-learn
 scipy
 keras==3.16.0
-tf-keras==2.21.0
-TensorFlow==2.21.0
+tf-keras==2.22.0
+TensorFlow==2.22.0
 TensorFlow_datasets==4.9.10
 # tensorflow-datasets imports importlib_resources but declares it only for Python below 3.9
 importlib_resources==7.1.0
