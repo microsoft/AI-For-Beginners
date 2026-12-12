@@ -225,6 +225,7 @@ The [section overview](./lessons/3-NeuralNetworks/README.md) introduces the mode
 
 Notes for this stage:
 
+- Lesson 15 also offers [training Word2Vec and FastText with Gensim](./lessons/5-NLP/15-LanguageModeling/Embeddings-Gensim.ipynb). It trains your own vectors and compares them in a news classifier. Use its [separate requirements](./lessons/5-NLP/15-LanguageModeling/requirements-gensim.txt) with Python 3.11 or 3.12.
 - The [Lesson 9 README](./lessons/4-ComputerVision/09-Autoencoders/README.md) says the TensorFlow notebook's VAE section uses legacy APIs that Keras 3 does not support, and points to a Keras example instead.
 - The [Lesson 11 README](./lessons/4-ComputerVision/11-ObjectDetection/README.md) marks the YOLO articles as historical. Read them for the ideas.
 - The MAI lab creates and edits images. It does not classify or detect, so it does not replace Lessons 7 to 12.
@@ -279,7 +280,7 @@ Notes for this stage:
 | 22 | [Deep Reinforcement Learning](./lessons/6-Other/22-DeepRL/README.md) | One CartPole notebook: [PyTorch](./lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb) or [TensorFlow](./lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb). Lab: [train a Mountain Car](./lessons/6-Other/22-DeepRL/lab/README.md). | PyTorch, TensorFlow | 1.5 to 3 h, lab +1 to 3 h |
 | 23 | [Multi-Agent Systems](./lessons/6-Other/23-MultiagentSystems/README.md) | Reading and NetLogo models. Assignment: [NetLogo](./lessons/6-Other/23-MultiagentSystems/assignment.md). | None | 1 to 2 h |
 
-Lesson 22 uses Gymnasium. Its README says the training performance of the notebooks has not been validated, and that drawing the environment on screen needs extra libraries and a display.
+Lesson 22 uses Gymnasium. After trying a policy-gradient or actor-critic notebook, compare it with [Deep Q-Networks in PyTorch](./lessons/6-Other/22-DeepRL/CartPole-DQN-PyTorch.ipynb), which learns the value of each action. Allow extra time for its 400 training episodes. Drawing the environment on screen needs extra libraries and a display. Results from one seeded run do not establish reliability across runs.
 
 **Checkpoint.** Ready to move on when you can:
 
