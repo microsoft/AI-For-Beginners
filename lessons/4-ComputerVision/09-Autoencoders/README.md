@@ -37,7 +37,7 @@ To summarize:
  * We sample a vector `sample` from the distribution N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
  * The decoder tries to decode the original image using `sample` as an input vector
 
- <img src="images/vae.png" width="50%">
+ <img src="images/vae.png" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
 > Image from [this blog post](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) by Isaak Dykeman
 
