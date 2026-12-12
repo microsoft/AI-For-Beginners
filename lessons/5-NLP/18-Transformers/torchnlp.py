@@ -28,7 +28,7 @@ def encode(x,voc=None,unk=None,tokenizer=tokenizer):
     if v in stoi_hash.keys():
         stoi = stoi_hash[v]
     else:
-        # Handle both vocab.vocab objects (with get_stoi() method) and GloVe objects (with stoi attribute)
+        # Accept vocabularies with a get_stoi() method (see nlpdata.Vocab) and GloVe-style objects with a stoi dictionary
         if hasattr(v, 'get_stoi'):
             stoi = v.get_stoi()
         else:
@@ -43,11 +43,11 @@ def encode(x,voc=None,unk=None,tokenizer=tokenizer):
         elif unk is not None:
             result.append(unk)
         else:
-            raise ValueError("Vocabulary has no <unk> token; provide an unknown-token index and a corresponding embedding row.")
+            raise ValueError("Vocabulary has no <unk> token. Pass encode(..., unk=index) and add a matching row to your embedding layer.")
     return result
 
 def _batch_loss_total(loss, loss_fn, batch_size):
-    """Convert a scalar batch loss into a total for reporting per example."""
+    """Return the batch's total loss, so that total_loss / count is the average loss per example."""
     reduction = getattr(loss_fn, 'reduction', 'mean')
     if reduction == 'mean':
         return loss.item() * batch_size
