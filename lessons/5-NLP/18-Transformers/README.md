@@ -95,7 +95,7 @@ Continue your learning in the following notebooks:
 
 ## Conclusion
 
-In this lesson you learned about Transformers and Attention Mechanisms, all essential tools in the NLP toolbox. There are many variations of Transformer architectures including BERT, DistilBERT, BigBird, GPT and more that can be fine tuned. The [HuggingFace package](https://github.com/huggingface/) provides repository for training many of these architectures with both PyTorch and TensorFlow.
+In this lesson you learned about Transformers and Attention Mechanisms, all essential tools in the NLP toolbox. There are many variations of Transformer architectures including BERT, DistilBERT, BigBird, GPT and more that can be fine tuned. The [HuggingFace package](https://github.com/huggingface/) provides repository for training many of these architectures with PyTorch. Transformers v5 no longer supports TensorFlow, so the [TensorFlow notebook](TransformersTF.ipynb) implements a transformer block with Keras and does not use Hugging Face models.
 
 ## 🚀 Challenge
 
