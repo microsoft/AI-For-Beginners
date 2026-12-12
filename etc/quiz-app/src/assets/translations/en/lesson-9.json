@@ -26,7 +26,7 @@
             ]
           },
           {
-            "questionText": "Encoder Network coverts input images into latent spaces",
+            "questionText": "Encoder Network converts input images into latent spaces",
             "answerOptions": [
               {
                 "answerText": "true",

@@ -62,18 +62,18 @@
         "title": "Ethical and Responsible AI: Post Quiz",
         "quiz": [
           {
-            "questionText": "Why an AI model can discriminate?",
+            "questionText": "Which of these is a common reason an AI model can discriminate?",
             "answerOptions": [
               {
                 "answerText": "Because it may become unfriendly",
                 "isCorrect": false
               },
               {
-                "answerText": "Because datasets were not properly balanced",
+                "answerText": "Because it learned from historical data that reflects past discrimination",
                 "isCorrect": true
               },
               {
-                "answerText": "Because developers programmed it in such a way",
+                "answerText": "Because the computer it runs on is too slow",
                 "isCorrect": false
               }
             ]
