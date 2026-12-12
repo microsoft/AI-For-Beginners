@@ -1,20 +1,31 @@
 # Katkıda Bulunma
 
-Bu proje katkılara ve önerilere açıktır. Çoğu katkı, bir Katkıda Bulunma Lisans Sözleşmesi'ni (CLA) kabul etmenizi gerektirir. Bu sözleşme, katkınızı kullanma hakkını bize verdiğinizi ve bu hakkı gerçekten sağladığınızı beyan eder. Ayrıntılar için https://cla.microsoft.com adresini ziyaret edebilirsiniz.
+Çoğu katkı için
+Katkıda Bulunan Lisans Sözleşmesini kabul etmeniz (CLA) katkınızı kullanma haklarını bize verme hakkına sahip olduğunuzu beyan ederek,
+ve bu hakları bize gerçekten de vermeniz gerekir. Ayrıntılar için şu adresi ziyaret edin
+https://cla.microsoft.com.
 
-Bir pull request gönderdiğinizde, bir CLA-bot otomatik olarak bir CLA sağlamanız gerekip gerekmediğini belirleyecek ve PR'ı uygun şekilde işaretleyecektir (örneğin, etiket, yorum). Bot tarafından sağlanan talimatları takip etmeniz yeterlidir. CLA'yı yalnızca CLA kullanan tüm depolar için bir kez sağlamanız gerekecek.
+Bir pull request gönderdiğinizde, CLA-bot otomatik olarak
+bir CLA sağlamanız gerekip gerekmediğini ve PR'ı uygun şekilde düzenler (ör. etiket, yorum). Botun verdiği
+talimatları uygulamanız yeterlidir. CLA'mızı kullanan tüm depolar için bunu yalnızca bir kez yapmanız gerekir.
 
-Bu proje [Microsoft Açık Kaynak Davranış Kuralları](https://opensource.microsoft.com/codeofconduct/) benimsemiştir. Daha fazla bilgi için [Davranış Kuralları SSS](https://opensource.microsoft.com/codeofconduct/faq/) sayfasını inceleyebilir veya [opencode@microsoft.com](mailto:opencode@microsoft.com) adresine ek sorularınızı veya yorumlarınızı iletebilirsiniz.
+Bu proje, [Microsoft Açık Kaynak Davranış Kurallarını](https://opensource.microsoft.com/codeofconduct/).
+Daha fazla bilgi için [Davranış Kuralları SSS'sine](https://opensource.microsoft.com/codeofconduct/faq/)
+bakın veya [opencode@microsoft.com](mailto:opencode@microsoft.com) adresine ek sorularınızı ya da yorumlarınızı iletin.
 
-# Katkı Arayışı
+# Katkı Arıyoruz
 
-Şu anda aşağıdaki konularda aktif olarak katkılar arıyoruz:
+Şu anda aşağıdaki konularda katkı arıyoruz:
 
-- [ ] Derin Pekiştirmeli Öğrenme üzerine bir bölüm yazın
-- [ ] Nesne Tespiti bölümü + defterini geliştirin
-- [ ] PyTorch Lightning (bu bölüm için: [bu bölüm](https://github.com/microsoft/AI-For-Beginners/blob/main/3-NeuralNetworks/05-Frameworks/README.md))
-- [ ] Adlandırılmış Varlık Tanıma üzerine bir bölüm + örnekler yazın
-- [ ] [bu bölüm](https://github.com/microsoft/AI-For-Beginners/tree/main/5-NLP/15-LanguageModeling) için kendi gömme modellerimizi eğitmek üzere örnekler oluşturun
+- [ ] Derin Pekiştirmeli Öğrenme hakkında bir bölüm yazın
+- [ ] Nesne Algılama bölümünü ve not defterini geliştirin
+- [ ] PyTorch Lightning (için [bu bölüm](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/README.md))
+- [ ] Adlandırılmış Varlık Tanıma hakkında bir bölüm ve örnekler yazın
+- [ ] Kendi gömmelerimizi eğitmek için örnekler oluşturun: [bu bölüm](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/5-NLP/15-LanguageModeling)
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çeviriler hata veya yanlışlıklar içerebilir. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan herhangi bir yanlış anlama veya yanlış yorumlama durumunda sorumluluk kabul edilmez.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

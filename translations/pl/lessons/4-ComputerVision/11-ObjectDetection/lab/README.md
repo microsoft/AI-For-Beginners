@@ -1,14 +1,14 @@
-# Wykrywanie głów za pomocą zbioru danych Hollywood Heads
+# Wykrywanie głów przy użyciu zbioru danych Hollywood Heads
 
-Zadanie laboratoryjne z [Kursu AI dla początkujących](https://github.com/microsoft/ai-for-beginners).
+Zadanie laboratoryjne z programu nauczania [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
 
 ## Zadanie
 
-Liczenie liczby osób na strumieniu z kamery monitoringu to ważne zadanie, które pozwala oszacować liczbę odwiedzających w sklepach, godziny szczytu w restauracjach itp. Aby rozwiązać to zadanie, musimy być w stanie wykrywać ludzkie głowy z różnych kątów. Do trenowania modelu wykrywającego obiekty, który potrafi rozpoznawać ludzkie głowy, możemy wykorzystać [zbiór danych Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/).
+Zliczanie osób w strumieniu wideo z kamery monitoringu to ważne zadanie, które pozwala oszacować liczbę odwiedzających sklep, godziny największego ruchu w restauracji itp. Aby je rozwiązać, musimy umieć wykrywać ludzkie głowy pod różnymi kątami. Do trenowania modelu wykrywania obiektów w celu wykrywania ludzkich głów możemy użyć [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## Zbiór danych
 
-[Zbiór danych Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) zawiera 369 846 ludzkich głów oznaczonych na 224 740 klatkach filmowych z hollywoodzkich filmów. Dane są dostarczone w formacie [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC), gdzie dla każdego obrazu dostępny jest również plik XML, który wygląda tak:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) zawiera 369 846 opisanych ludzkich głów na 224 740 kadrach filmów z Hollywood. Jest udostępniany w formacie [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) format, w którym dla każdego obrazu dostępny jest również plik opisu XML, wyglądający tak:
 
 ```xml
 <annotation>
@@ -48,19 +48,24 @@ Liczenie liczby osób na strumieniu z kamery monitoringu to ważne zadanie, któ
 </annotation>
 ```
 
-W tym zbiorze danych istnieje tylko jedna klasa obiektów `head`, a dla każdej głowy podane są współrzędne ramki ograniczającej. Możesz analizować pliki XML za pomocą bibliotek Pythona lub skorzystać z [tej biblioteki](https://pypi.org/project/pascal-voc/), aby bezpośrednio pracować z formatem PASCAL VOC.
+W tym zbiorze danych jest tylko jedna klasa obiektów `head`, a dla każdej głowy podane są współrzędne ramki ograniczającej. Pliki XML można przetwarzać za pomocą bibliotek Pythona albo użyć [tej biblioteki](https://pypi.org/project/pascal-voc/) do bezpośredniej obsługi formatu PASCAL VOC.
 
-## Trenowanie modelu wykrywającego obiekty
+## Trenowanie modelu wykrywania obiektów 
 
-Możesz trenować model wykrywający obiekty na jeden z następujących sposobów:
+Model wykrywania obiektów można wytrenować na jeden z następujących sposobów:
 
-* Korzystając z [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) i jego API dla Pythona, aby programowo trenować model w chmurze. Custom Vision nie pozwala na użycie więcej niż kilkuset obrazów do trenowania modelu, więc może być konieczne ograniczenie zbioru danych.
-* Korzystając z przykładu z [samouczka Keras](https://keras.io/examples/vision/retinanet/), aby wytrenować model RetunaNet.
-* Korzystając z wbudowanego modułu [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) w torchvision.
+* Korzystając z [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) i jego API w Pythonie do programowego trenowania modelu w chmurze. Custom Vision nie obsługuje trenowania modelu na więcej niż kilkuset obrazach, więc może być konieczne ograniczenie zbioru danych.
+* Korzystając z przykładu z [samouczka Keras](https://keras.io/examples/vision/retinanet/) do trenowania modelu RetinaNet.
+* Korzystając z [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) wbudowanego modułu w torchvision.
+* Dostrajając wstępnie wytrenowany detektor z torchvision, zgodnie z opisem w [samouczku dostrajania modeli wykrywania obiektów w TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). To najszybszy sposób na uzyskanie dobrego wyniku na małym podzbiorze zbioru danych; notatnik [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) pokazuje, jak wczytać i uruchomić taki detektor.
 
-## Wnioski
+## Najważniejsze wnioski
 
-Wykrywanie obiektów to zadanie często wymagane w przemyśle. Chociaż istnieją usługi, które można wykorzystać do wykrywania obiektów (takie jak [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), ważne jest, aby zrozumieć, jak działa wykrywanie obiektów i być w stanie trenować własne modele.
+Wykrywanie obiektów to zadanie często wymagane w przemyśle. Choć istnieją usługi, których można użyć do wykrywania obiektów (takie jak [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), ważne jest, aby rozumieć, jak działa wykrywanie obiektów, i umieć trenować własne modele.
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy mieć na uwadze, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

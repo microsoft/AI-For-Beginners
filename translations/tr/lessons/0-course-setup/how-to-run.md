@@ -1,12 +1,12 @@
-# Kodu Nasıl Çalıştırılır
+# Kodu Çalıştırma
 
-Bu müfredat, çalıştırmak isteyeceğiniz birçok yürütülebilir örnek ve laboratuvar içermektedir. Bunu yapabilmek için, bu müfredatın bir parçası olarak sağlanan Jupyter Notebooks içinde Python kodu çalıştırma yeteneğine sahip olmanız gerekir. Kodu çalıştırmak için birkaç seçeneğiniz vardır:
+Bu müfredatta çalıştırmak isteyeceğiniz çok sayıda çalıştırılabilir örnek ve laboratuvar çalışması bulunuyor. Bunun için müfredatın parçası olarak sunulan Jupyter Notebooks’ta Python kodunu çalıştırabilmeniz gerekir. Kodu çalıştırmak için birkaç seçeneğiniz var:
 
-## Bilgisayarınızda Yerel Olarak Çalıştırma
+## Bilgisayarınızda yerel olarak çalıştırma
 
-Kodu bilgisayarınızda yerel olarak çalıştırmak için, bir Python kurulumu gereklidir. Bir öneri **[miniconda](https://conda.io/en/latest/miniconda.html)** kurmaktır - bu, farklı Python **sanal ortamları** için `conda` paket yöneticisini destekleyen oldukça hafif bir kurulumdur.
+Kodu bilgisayarınızda yerel olarak çalıştırmak için Python’ın yüklü olması gerekir. Önerilerden biri **[miniconda](https://conda.io/en/latest/miniconda.html)** yüklemektir; farklı Python `conda` sanal ortamları için paket yöneticisini destekleyen, oldukça hafif bir kurulumdur. **sanal ortamlar**.
 
-Miniconda'yı kurduktan sonra, depo klonlayın ve bu kurs için kullanılacak bir sanal ortam oluşturun:
+miniconda’yı yükledikten sonra depoyu klonlayın ve bu ders için kullanılacak bir sanal ortam oluşturun:
 
 ```bash
 git clone http://github.com/microsoft/ai-for-beginners
@@ -15,53 +15,83 @@ conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-### Visual Studio Code ve Python Eklentisi ile Kullanma
+> **Windows notu**: Ortam oluşturma işlemi yükleme sırasında başarısız olursa `gdk-pixbuf` ve içinde `UnicodeDecodeError` öğesinden söz eden bir `gbk` codec varsa terminalinizde Python’ın UTF-8 modunu etkinleştirip yeniden deneyin. Kullandığınız terminalin söz dizimini kullanın:
+>
+> **PowerShell:**
+>
+> ```powershell
+> $env:PYTHONUTF8 = "1"
+> conda env create --name ai4beg --file .devcontainer/environment.yml
+> ```
+>
+> **Komut İstemi (`cmd.exe`) veya Anaconda İstemi:**
+>
+> ```cmd
+> set PYTHONUTF8=1
+> conda env create --name ai4beg --file .devcontainer/environment.yml
+> ```
+>
+> **Git Bash dâhil Bash:**
+>
+> ```bash
+> export PYTHONUTF8=1
+> conda env create --name ai4beg --file .devcontainer/environment.yml
+> ```
+>
+> Başarısız bir deneme geride `ai4beg` ortamını bıraktıysa, etkin durumdaysa önce devre dışı bırakın ve yeniden denemeden önce bu ortamı kaldırın. Etkin bir ortam varsa önce `conda deactivate` komutunu kullanın:
+>
+> ```text
+> conda deactivate
+> conda env remove --name ai4beg
+> ```
 
-Bu müfredat, [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) ve [Python Eklentisi](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) ile açıldığında en iyi şekilde kullanılır.
+### Python Eklentisiyle Visual Studio Code Kullanma
 
-> **Not**: Depoyu klonlayıp dizini VS Code'da açtığınızda, Python uzantılarını yüklemenizi otomatik olarak önerir. Ayrıca yukarıda açıklandığı gibi miniconda'yı da kurmanız gerekir.
+Bu müfredat en iyi, şu uygulamada açıldığında kullanılır: [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) ve [Python Eklentisi](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste).
 
-> **Not**: VS Code, depoyu bir konteyner içinde yeniden açmanızı önerirse, yerel Python kurulumunu kullanmak için bunu reddetmelisiniz.
+> **Not**: Depoyu klonlayıp dizini VS Code’da açtığınızda, Python eklentilerini yüklemenizi otomatik olarak önerir. Ayrıca yukarıda açıklandığı şekilde miniconda’yı da yüklemeniz gerekir.
+
+> **Not**: VS Code depoyu bir kapsayıcıda yeniden açmanızı önerirse yerel Python kurulumunu kullanmak için bu öneriyi reddetmelisiniz. 
 
 ### Tarayıcıda Jupyter Kullanma
 
-Kendi bilgisayarınızda tarayıcı üzerinden Jupyter ortamı da kullanabilirsiniz. Klasik Jupyter ve JupyterHub, otomatik tamamlama, kod vurgulama vb. özelliklerle kullanışlı bir geliştirme ortamı sunar.
+Kendi bilgisayarınızda tarayıcı üzerinden bir Jupyter ortamı da kullanabilirsiniz. Hem klasik Jupyter hem de JupyterHub; otomatik tamamlama, kod vurgulama vb. özelliklere sahip kullanışlı bir geliştirme ortamı sunar.
 
-Jupyter'ı yerel olarak başlatmak için, kurs dizinine gidin ve şunu çalıştırın:
+Jupyter’ı yerel olarak başlatmak için dersin dizinine gidip şu komutu çalıştırın:
 
 ```bash
 jupyter notebook
 ```
- veya
+veya
 ```bash
 jupyterhub
 ```
- Ardından `.ipynb` dosyalarından herhangi birine gidip açabilir ve çalışmaya başlayabilirsiniz.
+Ardından istediğiniz `.ipynb` dosyaya gidip dosyayı açabilir ve çalışmaya başlayabilirsiniz.
 
-### Konteyner İçinde Çalıştırma
+### Kapsayıcıda çalıştırma
 
-Python kurulumu yerine kodu bir konteyner içinde çalıştırmak da bir alternatiftir. Depomuz, bu depo için bir konteyner nasıl oluşturulacağını belirten özel bir `.devcontainer` klasörü sağladığından, VS Code kodu bir konteyner içinde yeniden açma olanağı sunar. Bu Docker kurulumu gerektirir ve daha karmaşık olabilir, bu yüzden daha deneyimli kullanıcılar için tavsiye ederiz.
+Python’ı yüklemek yerine kodu bir kapsayıcıda çalıştırabilirsiniz. Depomuz, bu depo için kapsayıcı oluşturma talimatlarını içeren özel bir `.devcontainer` klasör sağladığından, VS Code kodu bir kapsayıcıda yeniden açma seçeneği sunar. Bunun için Docker’ı yüklemeniz gerekir ve süreç daha karmaşık olabilir; bu nedenle bu seçeneği daha deneyimli kullanıcılara öneriyoruz.
 
-## Bulutta Çalıştırma
+## Bulutta çalıştırma
 
-Python'ı yerel olarak kurmak istemiyorsanız ve bazı bulut kaynaklarına erişiminiz varsa, kodu bulutta çalıştırmak iyi bir alternatif olacaktır. Bunu yapabileceğiniz birkaç yol vardır:
+Python’ı yerel olarak yüklemek istemiyorsanız ve bazı bulut kaynaklarına erişiminiz varsa, kodu bulutta çalıştırmak iyi bir alternatif olabilir. Bunu yapmanın birkaç yolu var:
 
-* GitHub üzerinde sizin için oluşturulan ve VS Code tarayıcı arayüzüyle erişilen bir sanal ortam olan **[GitHub Codespaces](https://github.com/features/codespaces)** kullanmak. Eğer Codespaces erişiminiz varsa, depoda **Code** butonuna tıklayıp bir codespace başlatarak hemen çalışmaya başlayabilirsiniz.
-* **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)** kullanmak. [Binder](https://mybinder.org), GitHub'daki bazı kodları test etmek isteyenler için bulut üzerinden ücretsiz hesaplama kaynakları sunar. Ana sayfada depoyu Binder'da açmak için bir buton vardır – bu sizi hızla binder sitesine götürür, arka planda bir konteyner oluşturur ve sorunsuz bir Jupyter web arayüzü başlatır.
+* Kullanma: **[GitHub Codespaces](https://github.com/features/codespaces)**, GitHub’da sizin için oluşturulan ve tarayıcı tabanlı bir VS Code arayüzüyle erişilebilen sanal bir ortam. Codespaces’e erişiminiz varsa depodaki **Kod** düğmesine tıklayıp bir codespace başlatabilir ve hemen çalışmaya başlayabilirsiniz.
+* Kullanma: **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) sizin gibi kişilerin GitHub’daki kodları denemesi için bulutta ücretsiz bilgi işlem kaynakları sunar. Ana sayfada depoyu Binder’da açmaya yarayan bir düğme bulunur. Bu düğme sizi hızla Binder sitesine götürür; site, arka planda bir kapsayıcı oluşturup sizin için sorunsuz biçimde bir Jupyter web arayüzü başlatır.
 
-> **Not**: Kötüye kullanımı engellemek için, Binder bazı web kaynaklarına erişimi engeller. Bu, modelleri ve/veya veri setlerini genel Internet'ten alan bazı kodların çalışmasını engelleyebilir. Bazı çözümler bulmanız gerekebilir. Ayrıca, Binder tarafından sağlanan hesaplama kaynakları oldukça basit olduğundan, özellikle sonraki daha karmaşık derslerde eğitim yavaş olacaktır.
+> **Not**: Kötüye kullanımı önlemek için Binder bazı web kaynaklarına erişimi engeller. Bu durum, modelleri ve/veya veri kümelerini genel İnternet’ten alan kodların bazılarının çalışmasını engelleyebilir. Bazı geçici çözümler bulmanız gerekebilir. Ayrıca Binder’ın sağladığı bilgi işlem kaynakları oldukça sınırlıdır; bu nedenle özellikle daha sonraki ve daha karmaşık derslerde eğitim yavaş olacaktır.
 
 ## GPU ile Bulutta Çalıştırma
 
-Bu müfredattaki bazı ileri dersler GPU desteğinden büyük ölçüde faydalanacaktır. Örneğin model eğitimi, aksi takdirde çok yavaş olabilir. Özellikle [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste) veya kurumunuz vasıtasıyla buluta erişiminiz varsa, takip edebileceğiniz birkaç seçenek vardır:
+Bu müfredatın sonraki derslerinden bazıları GPU desteğinden büyük ölçüde yararlanır. Örneğin model eğitimi, aksi durumda son derece yavaş olabilir. Özellikle buluta şu yollarla erişiminiz varsa değerlendirebileceğiniz birkaç seçenek var: [Öğrenciler için Azure](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste)veya kurumunuz aracılığıyla:
 
-* [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) oluşturup Jupyter aracılığıyla bağlanmak. Ardından depoyu makineye klonlayıp öğrenmeye başlayabilirsiniz. NC-serisi VM'ler GPU desteğine sahiptir.
+* Oluşturun: [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) ve Jupyter üzerinden bağlanın. Ardından depoyu doğrudan makineye klonlayıp öğrenmeye başlayabilirsiniz. NC serisi VM’ler GPU desteğine sahiptir.
 
-> **Not**: Azure for Students dahil bazı abonelikler kutudan çıkar çıkmaz GPU desteği sağlamaz. Ek GPU çekirdeği talebinde bulunmak için teknik destek isteğinde bulunmanız gerekebilir.
+> **Not**: Öğrenciler için Azure dâhil bazı aboneliklerde GPU desteği varsayılan olarak sunulmaz. Teknik destek talebi oluşturarak ek GPU çekirdekleri istemeniz gerekebilir.
 
-* [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) oluşturup oradaki Notebook özelliğini kullanmak. [Bu video](https://azure-for-academics.github.io/quickstart/azureml-papers/) Azure ML notebook içine depo klonlama ve kullanmaya başlama gösterir.
+* Oluşturun: [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) ve ardından buradaki Notebook özelliğini kullanın. [Bu video](https://azure-for-academics.github.io/quickstart/azureml-papers/) Azure ML not defterine bir deponun nasıl klonlanacağını ve kullanmaya nasıl başlanacağını gösterir.
 
-Ayrıca, biraz ücretsiz GPU desteği ile gelen Google Colab'i kullanabilir ve Jupyter Notebooks'ları oraya yükleyip tek tek çalıştırabilirsiniz.
+Ücretsiz GPU desteği sunan Google Colab’ı da kullanabilir ve Jupyter Notebooks dosyalarını oraya yükleyerek teker teker çalıştırabilirsiniz.
 
 ---
 

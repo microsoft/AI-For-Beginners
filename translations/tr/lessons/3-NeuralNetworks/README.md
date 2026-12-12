@@ -1,51 +1,51 @@
 # Sinir Ağlarına Giriş
 
-![Sinir Ağlarına Giriş içeriğinin bir karikatürde özeti](../../../../translated_images/tr/ai-neuralnetworks.1c687ae40bc86e83.webp)
+![Karalama şeklinde Sinir Ağlarına Giriş içeriğinin özeti](../../../../translated_images/tr/ai-neuralnetworks.1c687ae40bc86e83.webp)
 
-Girişte tartıştığımız gibi, zekaya ulaşmanın yollarından biri bir **bilgisayar modeli** veya bir **yapay beyin** eğitmektir. 20. yüzyılın ortalarından itibaren araştırmacılar çeşitli matematiksel modeller denediler, ta ki son yıllarda bu yön çok başarılı olduğu kanıtlanana kadar. Beynin böyle matematiksel modellerine **sinir ağları** denir.
+Giriş bölümünde ele aldığımız gibi, zekâya ulaşmanın yollarından biri bir **bilgisayar modelini** veya bir **yapay beyni**. eğitmektir. 20. yüzyılın ortalarından itibaren araştırmacılar farklı matematiksel modeller denediler; son yıllarda bu yaklaşımın son derece başarılı olduğu kanıtlandı. Beynin bu tür matematiksel modellerine **sinir ağları**.
 
-> Bazen sinir ağları, gerçek nöron ağlarından bahsedilmediğini belirtmek için *Yapay Sinir Ağları*, ANN olarak anılır.
+> denir. Sinir ağlarına bazen *Yapay Sinir Ağları*, da denir; bununla gerçek nöron ağlarından değil, modellerden söz ettiğimizi belirtiriz.
 
-## Makine Öğrenimi
+## Makine Öğrenmesi
 
-Sinir Ağları, veri kullanarak problemi çözebilen bilgisayar modelleri eğitmeyi amaçlayan **Makine Öğrenimi** adlı daha geniş bir disiplinin parçasıdır. Makine Öğrenimi, Yapay Zekanın büyük bir bölümünü oluşturur ancak bu müfredatta klasik ML ele alınmamaktadır.
+Sinir Ağları, daha geniş bir disiplinin parçasıdır ve bu disiplinin adı **Makine Öğrenmesidir**, . Bu disiplinin amacı, sorunları çözebilen bilgisayar modellerini eğitmek için verileri kullanmaktır. Makine Öğrenmesi, Yapay Zekânın büyük bir bölümünü oluşturur; ancak bu müfredatta klasik Makine Öğrenmesini ele almıyoruz.
 
-> Klasik Makine Öğrenimi hakkında daha fazla bilgi edinmek için ayrı **[Makine Öğrenimine Yeni Başlayanlar İçin](http://github.com/microsoft/ml-for-beginners)** müfredatımıza göz atın.
+> Daha fazla bilgi edinmek için ayrı **[Yeni Başlayanlar için Makine Öğrenmesi](http://github.com/microsoft/ml-for-beginners)** müfredatımızı inceleyerek klasik Makine Öğrenmesi hakkında bilgi edinebilirsiniz.
 
-Makine Öğreniminde, elimizde bazı örnekler içeren bir veri kümesi **X** ve karşılık gelen çıktı değerleri **Y** olduğunu varsayarız. Örnekler genellikle **özelliklerden** oluşan N boyutlu vektörlerdir ve çıktılara **etiketler** denir.
+Makine Öğrenmesinde, bazı örneklerden oluşan bir veri kümesine sahip olduğumuzu varsayarız: **X**, ve bunlara karşılık gelen çıktı değerleri **Y**. . Örnekler genellikle şunlardan oluşan N boyutlu vektörlerdir: **özellikler**, ve çıktılara **etiketler**.
 
-En yaygın iki makine öğrenimi problemini ele alacağız:
+En yaygın iki makine öğrenmesi problemini ele alacağız:
 
-* Bir giriş nesnesini iki veya daha fazla sınıfa sınıflandırmamız gereken **Sınıflandırma**
-* Giriş örneklerinin her biri için sayısal bir sayı tahmin etmemiz gereken **Regresyon**
+* **Sınıflandırma**, ; burada bir girdi nesnesini iki veya daha fazla sınıftan birine sınıflandırmamız gerekir.
+* **Regresyon**, ; burada her bir girdi örneği için sayısal bir değer tahmin etmemiz gerekir.
 
-> Girişler ve çıktılar tensör olarak temsil edildiğinde, giriş veri kümesi M×N boyutunda bir matrise sahiptir; burada M örnek sayısı, N ise özellik sayısıdır. Çıktı etiketleri Y, M boyutunda bir vektördür.
+> Girdileri ve çıktıları tensörler olarak gösterdiğimizde, girdi veri kümesi M&times;N boyutlarında bir matristir; burada M örnek sayısı, N ise özellik sayısıdır. Çıktı etiketleri Y, M boyutunda bir vektördür.
 
 Bu müfredatta yalnızca sinir ağı modellerine odaklanacağız.
 
-## Bir Nöronun Modeli
+## Bir Nöron Modeli
 
-Biyolojiden biliyoruz ki beynimiz sinir hücrelerinden (nöronlardan) oluşur; her biri birden fazla "girişe" (dendritler) ve tek bir "çıktıya" (akson) sahiptir. Hem dendritler hem de aksonlar elektrik sinyallerini iletebilir ve aralarındaki bağlantılar — sinapslar — değişen iletkenlik seviyelerine sahip olabilir ve bu seviyeler nörotransmitterler tarafından düzenlenir.
+Biyolojiden, beynimizin sinir hücrelerinden oluştuğunu biliyoruz; bu hücrelere (nöron)denir ve her birinin birden fazla (dendriti) “girdisi” ve tek bir (aksonu)“çıktısı” vardır. Hem dendritler hem de aksonlar elektrik sinyallerini iletebilir ve aralarındaki sinaps olarak bilinen bağlantıların iletkenliği, nörotransmiterler tarafından düzenlenerek farklılık gösterebilir.
 
-![Bir Nöronun Modeli](../../../../translated_images/tr/synapse-wikipedia.ed20a9e4726ea1c6.webp) | ![Bir Nöronun Modeli](../../../../translated_images/tr/artneuron.1a5daa88d20ebe6f.webp)
+![Nöron modeli](../../../../translated_images/tr/synapse-wikipedia.ed20a9e4726ea1c6.webp) | ![Nöron modeli](../../../../translated_images/tr/artneuron.1a5daa88d20ebe6f.webp)
 ----|----
-Gerçek Nöron *([Resim](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) Vikipedi'den)* | Yapay Nöron *(Resim yazar tarafından)*
+Gerçek nöron *([Görsel](https://en.wikipedia.org/wiki/Synapse#/media/File:SynapseSchematic_lines.svg) Wikipedia'dan)* | Yapay nöron *(Yazarın görseli)*
 
-Böylece, en basit matematiksel nöron modeli, X<sub>1</sub>, ..., X<sub>N</sub> gibi birkaç girdi ve Y adlı bir çıktı ve W<sub>1</sub>, ..., W<sub>N</sub> dizisi ağırlıklara sahiptir. Çıktı şu şekilde hesaplanır:
+Dolayısıyla, bir nöronun en basit matematiksel modeli birkaç girdi X<sub>1</sub>, ..., X<sub>N</sub> ve bir çıktı Y ile bir dizi ağırlık W<sub>1</sub>, ..., W<sub>N</sub>içerir. Çıktı şu şekilde hesaplanır:
 
 <img src="../../../../translated_images/tr/netout.1eb15eb76fd76731.webp" alt="Y = f\left(\sum_{i=1}^N X_iW_i\right)" width="131" height="53" align="center"/>
 
-Burada f, bazı doğrusal olmayan **aktivasyon fonksiyonu**dur.
+Burada f, doğrusal olmayan bir **aktivasyon fonksiyonudur**.
 
-> Nöronun erken modelleri, Warren McCullock ve Walter Pitts'in 1943 tarihli klasik makalesi [A logical calculus of the ideas immanent in nervous activity](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) ile tanımlandı. Donald Hebb, "[The Organization of Behavior: A Neuropsychological Theory](https://books.google.com/books?id=VNetYrB8EBoC)" adlı kitabında bu ağların nasıl eğitilebileceğini önerdi.
+> Nöronun ilk modelleri, klasik makalede açıklanmıştır: [Sinirsel etkinliğin özündeki fikirlerin mantıksal bir hesabı](https://www.cs.cmu.edu/~./epxing/Class/10715/reading/McCulloch.and.Pitts.pdf) (A logical calculus of the ideas immanent in nervous activity), Warren McCullock ve Walter Pitts tarafından 1943'te yazılmıştır. Donald Hebb, “[Davranışın Organizasyonu: Nöropsikolojik Bir Kuram](https://books.google.com/books?id=VNetYrB8EBoC)” adlı kitabında bu ağların nasıl eğitilebileceğini önermiştir.
 
 ## Bu Bölümde
 
 Bu bölümde şunları öğreneceğiz:
-* [Perceptron](03-Perceptron/README.md), iki sınıflı sınıflandırma için en erken sinir ağı modellerinden biri
-* [Çok katmanlı ağlar](04-OwnFramework/README.md) ve eşlenmiş bir not defteri [kendi çerçevemizi nasıl kurarız](04-OwnFramework/OwnFramework.ipynb)
-* [Sinir Ağı Çerçeveleri](05-Frameworks/README.md), bu not defterleri ile: [PyTorch](05-Frameworks/IntroPyTorch.ipynb) ve [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
-* [Aşırı Öğrenme](../../../../lessons/3-NeuralNetworks/05-Frameworks#overfitting)
+* [Perceptron](03-Perceptron/README.md), iki sınıflı sınıflandırma için en eski sinir ağı modellerinden biri
+* [Çok katmanlı ağlar](04-OwnFramework/README.md) ve eşlik eden bir not defteriyle [kendi çerçevemizi nasıl oluşturacağımızı](04-OwnFramework/OwnFramework.ipynb)
+* [Sinir Ağı Çerçeveleri](05-Frameworks/README.md)ve şu not defterleriyle: [PyTorch](05-Frameworks/IntroPyTorch.ipynb) ve [Keras/Tensorflow](05-Frameworks/IntroKerasTF.ipynb)
+* [Aşırı öğrenme](05-Frameworks/README.md#overfitting)
 
 ---
 

@@ -1,89 +1,93 @@
-# Wprowadzenie do sieci neuronowych. Wielowarstwowy perceptron
+# Wprowadzenie do sieci neuronowych. Perceptron wielowarstwowy
 
-W poprzedniej sekcji poznaliśmy najprostszy model sieci neuronowej - jednowarstwowy perceptron, liniowy model klasyfikacji dla dwóch klas.
+W poprzedniej sekcji poznaliśmy najprostszy model sieci neuronowej — perceptron jednowarstwowy, liniowy model klasyfikacji dwuklasowej.
 
-W tej sekcji rozszerzymy ten model, tworząc bardziej elastyczne ramy, które pozwolą nam:
+W tej sekcji rozszerzymy ten model do bardziej elastycznych ram, które pozwolą nam:
 
-* przeprowadzać **klasyfikację wieloklasową** oprócz klasyfikacji dwuklasowej,
-* rozwiązywać **problemy regresji** oprócz klasyfikacji,
-* rozdzielać klasy, które nie są liniowo separowalne.
+* wykonywać **klasyfikację wieloklasową** oprócz klasyfikacji dwuklasowej
+* rozwiązywać **problemy regresji** oprócz problemów klasyfikacji
+* rozdzielać klasy, których nie da się rozdzielić liniowo
 
-Dodatkowo stworzymy własne modułowe ramy w Pythonie, które umożliwią konstruowanie różnych architektur sieci neuronowych.
+Opracujemy także własne modułowe środowisko programistyczne w Pythonie, które pozwoli nam tworzyć różne architektury sieci neuronowych.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ai/quiz/7)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
-## Formalizacja uczenia maszynowego
+## Formalizacja problemu uczenia maszynowego
 
-Zacznijmy od formalizacji problemu uczenia maszynowego. Załóżmy, że mamy zbiór danych treningowych **X** z etykietami **Y**, i musimy zbudować model *f*, który będzie generował jak najdokładniejsze przewidywania. Jakość przewidywań mierzymy za pomocą **funkcji straty** &lagran;. Często stosowane funkcje straty to:
+Zacznijmy od sformalizowania problemu uczenia maszynowego. Załóżmy, że mamy zbiór danych treningowych **X** z etykietami **Y**, i musimy zbudować model *f* który będzie generować jak najdokładniejsze predykcje. Jakość predykcji mierzy **funkcja straty** &lagran;. Często stosuje się następujące funkcje straty:
 
-* W przypadku problemu regresji, gdy musimy przewidzieć wartość liczbową, możemy użyć **błędu absolutnego** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>| lub **błędu kwadratowego** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>.
-* W przypadku klasyfikacji stosujemy **0-1 loss** (który zasadniczo odpowiada **dokładności** modelu) lub **logistyczną funkcję straty**.
+* W przypadku problemu regresji, w którym musimy przewidzieć liczbę, możemy użyć **błędu bezwzględnego** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, albo **błędu kwadratowego** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Do klasyfikacji używamy **straty 0-1** (która jest zasadniczo tym samym co **dokładność** modelu), albo **straty logistycznej**.
 
-Dla jednowarstwowego perceptronu funkcja *f* była zdefiniowana jako funkcja liniowa *f(x)=wx+b* (gdzie *w* to macierz wag, *x* to wektor cech wejściowych, a *b* to wektor przesunięcia). W przypadku różnych architektur sieci neuronowych funkcja ta może przyjmować bardziej złożoną formę.
+W przypadku perceptronu jednowarstwowego funkcję *f* zdefiniowano jako funkcję liniową *f(x)=wx+b* (gdzie *w* jest macierzą wag, *x* jest wektorem cech wejściowych, a *b* jest wektorem przesunięć). W przypadku różnych architektur sieci neuronowych funkcja ta może mieć bardziej złożoną postać.
 
-> W przypadku klasyfikacji często pożądane jest uzyskanie prawdopodobieństw odpowiadających klasom jako wynik sieci. Aby przekształcić dowolne liczby w prawdopodobieństwa (np. znormalizować wynik), często używamy funkcji **softmax** &sigma;, a funkcja *f* staje się *f(x)=&sigma;(wx+b)*.
+> W przypadku klasyfikacji często chcemy, aby sieć zwracała jako wynik prawdopodobieństwa przynależności do poszczególnych klas. Aby przekształcić dowolne liczby w prawdopodobieństwa (na przykład znormalizować wynik), często używamy funkcji **softmax** a &sigma;, funkcja *f* przyjmuje postać *f(x)=&sigma;(wx+b)*
 
-W powyższej definicji *f*, *w* i *b* nazywane są **parametrami** &theta;=⟨*w,b*⟩. Mając zbiór danych ⟨**X**,**Y**⟩, możemy obliczyć całkowity błąd dla całego zbioru danych jako funkcję parametrów &theta;.
+W powyższej definicji funkcji *f* , *w* i *b* nazywamy **parametrami** &theta;=⟨*w,b*⟩. Mając zbiór danych ⟨**X**,**Y**⟩, możemy obliczyć łączny błąd dla całego zbioru jako funkcję parametrów &theta;.
 
-> ✅ **Celem treningu sieci neuronowej jest minimalizacja błędu poprzez zmienianie parametrów &theta;**
+> ✅ **Celem trenowania sieci neuronowej jest minimalizacja błędu poprzez zmianę parametrów &theta;**
 
-## Optymalizacja metodą gradientu prostego
+## Optymalizacja metodą spadku gradientowego
 
-Istnieje dobrze znana metoda optymalizacji funkcji zwana **gradientem prostym**. Polega ona na obliczeniu pochodnej (w przypadku wielowymiarowym zwanej **gradientem**) funkcji straty względem parametrów i zmienianiu parametrów w taki sposób, aby błąd się zmniejszał. Można to sformalizować w następujący sposób:
+Istnieje dobrze znana metoda optymalizacji funkcji, nazywana **spadkiem gradientowym**. Jej idea polega na obliczeniu pochodnej (nazywanej w przypadku wielowymiarowym **gradientem**) funkcji straty względem parametrów, a następnie zmianie parametrów w taki sposób, aby błąd malał. Można to sformalizować w następujący sposób:
 
-* Zainicjalizuj parametry losowymi wartościami w<sup>(0)</sup>, b<sup>(0)</sup>.
-* Powtarzaj następujący krok wiele razy:
+* Zainicjuj parametry pewnymi losowymi wartościami w<sup>(0)</sup>, b<sup>(0)</sup>
+* Wielokrotnie powtarzaj następujący krok:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Podczas treningu kroki optymalizacji powinny być obliczane z uwzględnieniem całego zbioru danych (pamiętajmy, że strata jest obliczana jako suma dla wszystkich próbek treningowych). Jednak w praktyce bierzemy małe porcje zbioru danych, zwane **minibatchami**, i obliczamy gradienty na podstawie podzbioru danych. Ponieważ podzbiór jest wybierany losowo za każdym razem, taka metoda nazywana jest **stochastycznym gradientem prostym** (SGD).
+Podczas trenowania kroki optymalizacji należy obliczać z uwzględnieniem całego zbioru danych (pamiętaj, że stratę oblicza się jako sumę dla wszystkich próbek treningowych). W praktyce jednak pobieramy małe części zbioru danych, nazywane **minipartiami**, i obliczamy gradienty na podstawie podzbioru danych. Ponieważ za każdym razem podzbiór jest wybierany losowo, metodę tę nazywamy **stochastycznym spadkiem gradientowym** (SGD).
 
-## Wielowarstwowe perceptrony i propagacja wsteczna
+## Perceptrony wielowarstwowe i propagacja wsteczna
 
-Jednowarstwowa sieć, jak widzieliśmy powyżej, jest zdolna do klasyfikacji klas liniowo separowalnych. Aby zbudować bardziej zaawansowany model, możemy połączyć kilka warstw sieci. Matematycznie oznaczałoby to, że funkcja *f* przyjmie bardziej złożoną formę i będzie obliczana w kilku krokach:
+Jak widzieliśmy wcześniej, sieć jednowarstwowa potrafi klasyfikować klasy rozdzielne liniowo. Aby zbudować bogatszy model, możemy połączyć kilka warstw sieci. Z matematycznego punktu widzenia oznaczałoby to, że funkcja *f* miałaby bardziej złożoną postać i byłaby obliczana w kilku krokach:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Tutaj &alpha; to **nieliniowa funkcja aktywacji**, &sigma; to funkcja softmax, a parametry &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Tutaj, &alpha; jest **nieliniową funkcją aktywacji**, &sigma; jest funkcją softmax, a parametrami są &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Algorytm gradientu prostego pozostanie taki sam, ale obliczanie gradientów będzie bardziej skomplikowane. Zgodnie z regułą różniczkowania łańcuchowego możemy obliczyć pochodne jako:
+Algorytm spadku gradientowego pozostanie taki sam, ale obliczanie gradientów będzie trudniejsze. Korzystając z reguły różniczkowania funkcji złożonej, możemy obliczyć pochodne w następujący sposób:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Reguła różniczkowania łańcuchowego jest używana do obliczania pochodnych funkcji straty względem parametrów.
+> ✅ Reguła różniczkowania funkcji złożonej służy do obliczania pochodnych funkcji straty względem parametrów.
 
-Zauważ, że lewa część wszystkich tych wyrażeń jest taka sama, dzięki czemu możemy efektywnie obliczać pochodne, zaczynając od funkcji straty i przechodząc "wstecz" przez graf obliczeniowy. Dlatego metoda treningu wielowarstwowego perceptronu nazywana jest **propagacją wsteczną**, lub 'backprop'.
+Zwróć uwagę, że najbardziej lewa część wszystkich tych wyrażeń jest taka sama, dzięki czemu możemy efektywnie obliczać pochodne, zaczynając od funkcji straty i przechodząc „wstecz” przez graf obliczeniowy. Dlatego metodę trenowania perceptronu wielowarstwowego nazywa się **propagacją wsteczną**, lub „backprop”.
 
-<img alt="graf obliczeniowy" src="../../../../../translated_images/pl/ComputeGraphGrad.4626252c0de03507.webp"/>
+<img alt="compute graph" src="../../../../../translated_images/pl/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Ilustracja autorstwa [Dmitrija Soshnikova](http://soshnikov.com)
 
-> ✅ Omówimy propagację wsteczną znacznie bardziej szczegółowo w naszym przykładzie w notebooku.  
+> ✅ Propagację wsteczną omówimy znacznie dokładniej w przykładzie w notatniku.  
 
 ## Podsumowanie
 
-W tej lekcji stworzyliśmy własną bibliotekę sieci neuronowych i użyliśmy jej do prostego zadania klasyfikacji dwuwymiarowej.
+W tej lekcji zbudowaliśmy własną bibliotekę sieci neuronowych i wykorzystaliśmy ją do prostego zadania klasyfikacji dwuwymiarowej.
 
 ## 🚀 Wyzwanie
 
-W dołączonym notebooku zaimplementujesz własne ramy do budowy i treningu wielowarstwowych perceptronów. Będziesz mógł szczegółowo zobaczyć, jak działają nowoczesne sieci neuronowe.
+W dołączonym notatniku zaimplementujesz własne środowisko do tworzenia i trenowania perceptronów wielowarstwowych. Będziesz mieć okazję szczegółowo zobaczyć, jak działają współczesne sieci neuronowe.
 
-Przejdź do notebooka [OwnFramework](OwnFramework.ipynb) i wykonaj zadania.
+Przejdź do [OwnFramework](OwnFramework.ipynb) notatnika i wykonaj zawarte w nim ćwiczenia.
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ai/quiz/8)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Propagacja wsteczna to powszechny algorytm stosowany w AI i ML, warto go [zgłębić](https://wikipedia.org/wiki/Backpropagation).
+Propagacja wsteczna to powszechnie stosowany algorytm w dziedzinach AI i ML, któremu warto się przyjrzeć [dokładniej](https://wikipedia.org/wiki/Backpropagation)
 
 ## [Zadanie](lab/README.md)
 
-W tym laboratorium masz za zadanie użyć ram, które stworzyłeś w tej lekcji, do rozwiązania problemu klasyfikacji ręcznie pisanych cyfr MNIST.
+W tym laboratorium wykorzystasz środowisko utworzone w tej lekcji do rozwiązania zadania klasyfikacji odręcznie zapisanych cyfr MNIST.
 
 * [Instrukcje](lab/README.md)
-* [Notebook](lab/MyFW_MNIST.ipynb)
+* [Notatnik](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

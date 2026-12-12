@@ -1,30 +1,30 @@
 # Doğal Dil İşleme
 
-![Bir çizimdeki NLP görevlerinin özeti](../../../../translated_images/tr/ai-nlp.b22dcb8ca4707cea.webp)
+![Karalama çiziminde NLP görevlerinin özeti](../../../../translated_images/tr/ai-nlp.b22dcb8ca4707cea.webp)
 
-Bu bölümde, **Doğal Dil İşleme (NLP)** ile ilgili görevleri ele almak için Sinir Ağları kullanmaya odaklanacağız. Bilgisayarların çözebilmesini istediğimiz birçok NLP problemi vardır:
+Bu bölümde, aşağıdakilerle ilgili görevleri ele almak için Sinir Ağlarını kullanmaya odaklanacağız: **Doğal Dil İşleme (NLP)**. Bilgisayarların çözebilmesini istediğimiz pek çok NLP problemi vardır:
 
-* **Metin sınıflandırması**, metin dizileriyle ilgili tipik bir sınıflandırma problemidir. Örnekler arasında e-posta mesajlarını spam ve spam olmayan olarak sınıflandırmak ya da makaleleri spor, iş, politika gibi kategorilere ayırmak vardır. Ayrıca, sohbet botları geliştirirken, bir kullanıcının ne söylemek istediğini anlamamız gerekir - bu durumda **niyet sınıflandırması** ile ilgileniyoruz. Niyet sınıflandırmasında genellikle birçok kategoriyle başa çıkmamız gerekir.
-* **Duygu analizi**, tipik bir regresyon problemidir; burada bir cümlenin anlamının ne kadar olumlu/olumsuz olduğunu ifade eden bir sayı (duygu) atamamız gerekir. Duygu analizinin daha gelişmiş bir versiyonu, tüm cümleye değil, cümlenin farklı bölümlerine (yönlere) duygu atadığımız **yönebazlı duygu analizi** (ABSA)dır, örneğin *Bu restoranda mutfağı sevdim, ama atmosfer berbattı*.
-* **Adlandırılmış Varlık Tanıma** (NER), metinden belirli varlıkları çıkarmakla ilgilidir. Örneğin, *Yarın Paris'e uçmam gerekiyor* ifadesinde *yarın* kelimesinin TARİH, *Paris* kelimesinin KONUM olduğunu anlamamız gerekebilir.  
-* **Anahtar kelime çıkarımı** NER'e benzer, ancak belirli varlık türleri için önceden eğitim almadan, cümlenin anlamı için önemli kelimeleri otomatik olarak çıkarmamız gerekir.
-* **Metin kümeleme**, benzer cümleleri bir araya getirmek istediğimizde faydalı olabilir; örneğin, teknik destek konuşmalarındaki benzer talepler.
-* **Soru yanıtlama**, bir modelin belirli bir soruya cevap verme yeteneğine denir. Model bir metin parçası ve bir soru alır, ardından sorunun cevabının bulunduğu metin yerini sağlaması (veya bazen cevap metnini üretmesi) gerekir.
-* **Metin üretimi**, bir modelin yeni metin oluşturma yeteneğidir. Bu, bir *metin istemi* temelinde bir sonraki harfi/kelimeyi tahmin eden bir sınıflandırma görevi olarak düşünülebilir. GPT-3 gibi gelişmiş metin üretim modelleri, [prompt programlama](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0) veya [prompt mühendisliği](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29) olarak adlandırılan bir teknik kullanarak sınıflandırma gibi diğer NLP görevlerini de çözebilir.
-* **Metin özetleme**, uzun bir metni "okuyup" birkaç cümleye özetlemek istediğimiz bir tekniktir.
-* **Makine çevirisi**, bir dildeki metni anlama ve başka bir dilde metin üretme birleşimi olarak görülebilir.
+* **Metin sınıflandırma** metin dizileriyle ilgili tipik bir sınıflandırma problemidir. Örnek olarak e-posta iletilerini istenmeyen ve istenmeyen olmayan şeklinde sınıflandırmak veya makaleleri spor, iş dünyası, siyaset vb. kategorilere ayırmak verilebilir. Ayrıca sohbet botları geliştirirken, çoğu zaman kullanıcının ne demek istediğini anlamamız gerekir; bu durumda **niyet sınıflandırması**. ile uğraşırız. Niyet sınıflandırmasında çoğu zaman çok sayıda kategoriyi ele almamız gerekir.
+* **Duygu analizi** tipik bir regresyon problemidir; burada bir sayı atamamız gerekir: (bir duygu değeri) bir cümlenin anlamının ne kadar olumlu/olumsuz olduğunu gösteren. Duygu analizinin daha gelişmiş bir biçimi **yön temelli duygu analizi** (ABSA)olarak adlandırılır; burada duygu değerini tüm cümleye değil, cümlenin farklı bölümlerine atarız (yönlere), örneğin *Bu restoranda mutfağı beğendim ama atmosfer berbattı*.
+* **Adlandırılmış Varlık Tanıma** (NER) metinden belirli varlıkları çıkarma problemidir. Örneğin, şu ifadede *Yarın Paris'e uçmam gerekiyor* kelimesinin *yarın* DATE'i, *Paris'in* ise LOCATION'ı ifade ettiğini anlamamız gerekebilir.  
+* **Anahtar sözcük çıkarma** NER'e benzer; ancak belirli varlık türleri için önceden eğitim yapmadan, cümlenin anlamı açısından önemli sözcükleri otomatik olarak çıkarmamız gerekir.
+* **Metin kümeleme** benzer cümleleri bir arada gruplamak istediğimizde yararlı olabilir; örneğin teknik destek görüşmelerindeki benzer talepleri.
+* **Soru yanıtlama** bir modelin belirli bir soruyu yanıtlama yeteneğini ifade eder. Model, girdi olarak bir metin parçası ve bir soru alır; ardından sorunun yanıtının bulunduğu yeri metinde belirtmesi (veya bazen yanıt metnini oluşturması).
+* **Metin üretimi** bir modelin yeni metin üretme yeteneğidir. Bu, bir sonraki harfi tahmin eden bir sınıflandırma görevi olarak düşünülebilir/ya da kelimeyi bazı *metin istemlerine dayanarak*. GPT-3 gibi gelişmiş metin üretim modelleri, sınıflandırma gibi diğer NLP görevlerini de adı verilen bir teknikle çözebilir: [istem programlama](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0) veya [istem mühendisliği](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29)
+* **Metin özetleme** bir bilgisayarın uzun bir metni “okuyup” birkaç cümleyle özetlemesini sağlayan bir tekniktir.
+* **Makine çevirisi** bir dildeki metni anlamanın ve başka bir dilde metin üretmenin birleşimi olarak görülebilir.
 
-Başlangıçta, çoğu NLP görevi dil bilgisi gibi geleneksel yöntemlerle çözülüyordu. Örneğin makine çevirisinde parsers, ilk cümleyi sözdizimi ağacına dönüştürmek için kullanılır, sonra cümlenin anlamını temsil eden daha yüksek düzeyde anlamsal yapılar çıkarılırdı ve bu anlama ile hedef dilin dil bilgisi temel alınarak sonuç oluşturulurdu. Günümüzde birçok NLP görevi sinir ağları kullanılarak daha etkili şekilde çözülmektedir.
+Başlangıçta, NLP görevlerinin çoğu dilbilgisi kuralları gibi geleneksel yöntemlerle çözülüyordu. Örneğin makine çevirisinde, başlangıçtaki cümleyi bir sözdizimi ağacına dönüştürmek için ayrıştırıcılar kullanılıyor, ardından cümlenin anlamını temsil etmek üzere daha üst düzey anlamsal yapılar çıkarılıyordu. Sonuç da bu anlam ve hedef dilin dilbilgisi temel alınarak oluşturuluyordu. Günümüzde pek çok NLP görevi sinir ağları kullanılarak daha etkili biçimde çözülüyor.
 
-> Birçok klasik NLP yöntemi, [Natural Language Processing Toolkit (NLTK)](https://www.nltk.org) Python kitaplığında uygulanmıştır. Çevrimiçi erişilebilen harika bir [NLTK Kitabı](https://www.nltk.org/book/) vardır ve kitap NLTK ile farklı NLP görevlerinin nasıl çözülebileceğini kapsar.
+> Birçok klasik NLP yöntemi şu araçta uygulanmıştır: [Doğal Dil İşleme Araç Seti (NLTK)](https://www.nltk.org) Python kütüphanesi. Ayrıca farklı NLP görevlerinin NLTK kullanılarak nasıl çözülebileceğini anlatan harika bir [NLTK Kitabı](https://www.nltk.org/book/) çevrimiçi olarak mevcuttur.
 
-Kursumuzda çoğunlukla NLP için Sinir Ağları kullanmaya odaklanacağız ve gerektiğinde NLTK kullanacağız.
+Kursumuzda çoğunlukla NLP için Sinir Ağlarının kullanımına odaklanacağız ve gerektiğinde NLTK kullanacağız.
 
-Daha önce tablolarla ve görüntülerle çalışmak için sinir ağlarını kullanmayı öğrendik. Bu tür veriler ile metin arasındaki temel fark, metnin değişken uzunlukta bir dizi olmasıdır, oysa görüntülerde giriş boyutu önceden bellidir. Konvolüsyonel ağlar giriş verisinden desenler çıkarabilirken, metindeki desenler daha karmaşıktır. Örneğin, olumsuzlama çok kelimeden ayrılarak gelebilir (örn. *Portakalları sevmiyorum* vs. *O büyük renkli lezzetli portakalları sevmiyorum*), ama bu hala tek bir desen olarak yorumlanmalıdır. Bu yüzden dil işlemek için *geri dönüşümlü ağlar* ve *transformerlar* gibi yeni sinir ağı türleri getirmeliyiz.
+Sinir ağlarını tablolu veriler ve görüntülerle çalışmak için kullanmayı öğrendik. Bu veri türleriyle metin arasındaki temel fark, metnin değişken uzunlukta bir dizi olması, görüntülerde ise girdi boyutunun önceden bilinmesidir. Evrişimli ağlar girdi verilerindeki örüntüleri çıkarabilirken, metindeki örüntüler daha karmaşıktır. Örneğin olumsuzluk, öznesinden keyfi sayıda sözcükle ayrılmış olabilir (ör. *Portakalları sevmiyorum*, ve *Büyük, renkli, lezzetli portakalları sevmiyorum*)ifadelerinde olduğu gibi; yine de bu, tek bir örüntü olarak yorumlanmalıdır. Dolayısıyla dili ele almak için *tekrarlayan ağlar* ve *dönüştürücüler*.
 
-## Kütüphaneleri Yükleme
+## Kitaplıkları yükleme
 
-Bu kursu yerel Python kurulumuyla çalıştırıyorsanız, NLP için gereken tüm kütüphaneleri aşağıdaki komutlarla yüklemeniz gerekebilir:
+Bu kursu çalıştırmak için yerel Python kurulumunuzu kullanıyorsanız, NLP için gerekli tüm kitaplıkları aşağıdaki komutları kullanarak yüklemeniz gerekebilir:
 
 **PyTorch için**
 ```bash
@@ -35,17 +35,17 @@ pip install -r requirements-pytorch.txt
 pip install -r requirements-tf.txt
 ```
 
-> TensorFlow ile NLP’yi [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste) üzerinde deneyebilirsiniz.
+> TensorFlow ile NLP'yi şu kaynakta deneyebilirsiniz: [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste)
 
-## GPU Uyarısı
+## GPU uyarısı
 
-Bu bölümde bazı örneklerde oldukça büyük modelleri eğiteceğiz.
-* **GPU Destekli Bilgisayar Kullanın**: Büyük modellerle çalışırken bekleme sürelerini azaltmak için defterlerinizi GPU destekli bir bilgisayarda çalıştırmanız önerilir.
-* **GPU Bellek Sınırlamaları**: GPU üzerinde çalıştırmak, özellikle büyük modeller eğitildiğinde GPU bellek tükenmesine yol açabilir.
-* **GPU Bellek Tüketimi**: Eğitim sırasında tüketilen GPU belleği; minibatch boyutu gibi çeşitli faktörlere bağlıdır.
-* **Minibatch Boyutunu Azaltın**: GPU bellek sorunlarıyla karşılaşırsanız, kodunuzdaki minibatch boyutunu azaltmayı çözüm olarak düşünebilirsiniz.
-* **TensorFlow GPU Bellek Serbest Bırakma**: TensorFlow’un eski sürümleri, bir Python kernelinde birden fazla model eğitirken GPU belleğini doğru şekilde serbest bırakmayabilir. GPU bellek kullanımını etkili şekilde yönetmek için TensorFlow’u yalnızca ihtiyaç duyulduğunda GPU belleğini tahsis edecek şekilde yapılandırabilirsiniz.
-* **Kod Ekleme**: TensorFlow’un GPU bellek tahsisini sadece gerektiğinde artıracak şekilde ayarlamak için defterlerinize aşağıdaki kodu ekleyin:
+Bu bölümdeki bazı örneklerde oldukça büyük modeller eğiteceğiz.
+* **GPU destekli bir bilgisayar kullanın**: Büyük modellerle çalışırken bekleme sürelerini azaltmak için not defterlerinizi GPU destekli bir bilgisayarda çalıştırmanız önerilir.
+* **GPU belleği kısıtlamaları**: GPU'da çalıştırmak, özellikle büyük modelleri eğitirken GPU belleğinin tükenmesine yol açabilir.
+* **GPU bellek kullanımı**: Eğitim sırasında kullanılan GPU belleği miktarı, mini yığın boyutu da dahil olmak üzere çeşitli etkenlere bağlıdır.
+* **Mini yığın boyutunu küçültün**: GPU belleğiyle ilgili sorun yaşarsanız, olası bir çözüm olarak kodunuzdaki mini yığın boyutunu azaltmayı deneyin.
+* **TensorFlow'da GPU belleğini serbest bırakma**: TensorFlow'un eski sürümleri, tek bir Python çekirdeğinde birden fazla model eğitilirken GPU belleğini doğru biçimde serbest bırakmayabilir. GPU belleği kullanımını etkili bir şekilde yönetmek için TensorFlow'u GPU belleğini yalnızca gerektiğinde ayıracak şekilde yapılandırabilirsiniz.
+* **Kod ekleme**: TensorFlow'u GPU belleği ayırma miktarını yalnızca gerektiğinde artıracak şekilde ayarlamak için not defterlerinize aşağıdaki kodu ekleyin:
 
 ```python
 physical_devices = tf.config.list_physical_devices('GPU') 
@@ -53,17 +53,17 @@ if len(physical_devices)>0:
     tf.config.experimental.set_memory_growth(physical_devices[0], True) 
 ```
 
-Klasik ML bakış açısından NLP öğrenmek isterseniz, [bu ders setini](https://github.com/microsoft/ML-For-Beginners/tree/main/6-NLP) ziyaret edin.
+NLP'yi klasik makine öğrenimi perspektifinden öğrenmekle ilgileniyorsanız şu kaynağa göz atın: [bu dersler dizisi](https://github.com/microsoft/ML-For-Beginners/tree/main/6-NLP)
 
-## Bu Bölümde
+## Bu bölümde
 Bu bölümde şunları öğreneceğiz:
 
 * [Metni tensörler olarak temsil etme](13-TextRep/README.md)
-* [Kelime Gömme](14-Embeddings/README.md)
-* [Dil Modellemesi](15-LanguageModeling/README.md)
-* [Geri Dönüşümlü Sinir Ağları](16-RNN/README.md)
-* [Üretici Ağlar](17-GenerativeNetworks/README.md)
-* [Transformerlar](18-Transformers/README.md)
+* [Sözcük gömmeleri](14-Embeddings/README.md)
+* [Dil modelleme](15-LanguageModeling/README.md)
+* [Tekrarlayan sinir ağları](16-RNN/README.md)
+* [Üretici ağlar](17-GenerativeNetworks/README.md)
+* [Dönüştürücüler](18-Transformers/README.md)
 
 ---
 
