@@ -33,9 +33,11 @@ The PyTorch requirements (`requirements-pytorch.txt`) were updated for the curre
 
 Use an isolated environment and check the dependencies for the notebook you choose. The TensorFlow requirements were tested with Python 3.12 and 3.13; the PyTorch notebooks have a separate set of requirements. Some notebooks download datasets or pretrained models (the embeddings notebook downloads about 1.7 GB), which may require substantial disk space and network access.
 
-The PyTorch helpers reserve index 0 for padding and index 1 for unknown words in their dataset vocabulary. When using an external vocabulary without `<unk>`, provide an `unk` index to `encode` and ensure the model has a corresponding embedding row. Reported epoch loss is the sample-weighted average of scalar batch losses; sum-reduced losses are divided by the example count.
-
 > You can try NLP with TensorFlow on [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste)
+
+## Notes on the PyTorch helper code
+
+The PyTorch helpers reserve index 0 for padding and index 1 for unknown words in their dataset vocabulary. When using an external vocabulary without `<unk>`, provide an `unk` index to `encode` and ensure the model has a corresponding embedding row. Reported epoch loss is the sample-weighted average of scalar batch losses; sum-reduced losses are divided by the example count.
 
 ## GPU Warning
 
