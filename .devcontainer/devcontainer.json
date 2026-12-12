@@ -1,5 +1,5 @@
 {
-  "name": "Miniconda (Python 3)",
+  "name": "AI for Beginners (conda, Python 3.12)",
   "image": "mcr.microsoft.com/devcontainers/miniconda",
   "hostRequirements": { 
     "cpus": 2
