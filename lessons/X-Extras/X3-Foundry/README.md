@@ -343,6 +343,7 @@ When the service answers with an error, the scripts print a short explanation on
 | Malformed tool arguments, live | **Not run** | we could not make a real model send them. The offline tests check that they never run the tool |
 | HTTP 429 (quota) | **Not run** | it needs a deployment with a low quota |
 | Any other model or deployment type | **Not run** | the live run used one deployment |
+| The lifecycle check of the model in our live run | **Rejected** | on 2026-12-11 the course's lifecycle check (`etc/model-preflight`) rejected this deployment as a long-lived sample. Microsoft Learn gives the model's retirement date (2027-09-21) but no deprecation date, and its policy puts the deprecation stage, after which only existing customers can use a model, 12 months after launch, about 2027-03-17. That is inside the six months that this course asks for. We also did not read the deployment's upgrade policy. This is why the extra names no model for you to deploy: run the check on the model that you choose |
 | Everything else that describes live behaviour | **Not run** | it comes from Microsoft Learn and from the installed package source |
 | Python 3.11, 3.12 and 3.14 | **Not run** | the packages' metadata allows them, but we did not run the tests or the scripts there. Our live run used Python 3.13.14 on Windows |
 | macOS and Linux | **Not run** | the bash commands are written from the PowerShell ones and have not been run |
