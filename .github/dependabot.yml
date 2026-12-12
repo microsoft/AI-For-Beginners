@@ -9,3 +9,34 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+  - package-ecosystem: "npm"
+    directory: "/etc/quiz-app"
+    groups:
+      quiz-dependencies:
+        applies-to: "version-updates"
+        patterns: ["*"]
+      quiz-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "pip"
+    directories:
+      - "/"
+      - "/.devcontainer"
+      - "/binder"
+      - "/lessons/5-NLP"
+    groups:
+      python-dependencies:
+        applies-to: "version-updates"
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      python-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

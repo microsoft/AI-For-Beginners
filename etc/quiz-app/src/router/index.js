@@ -1,13 +1,10 @@
-import Vue from 'vue';
-import Router from 'vue-router';
+import { createRouter, createWebHistory } from 'vue-router';
 import Home from '@/views/Home.vue';
 import Quiz from '@/components/Quiz.vue';
 import NotFound from '@/views/NotFound.vue';
-Vue.use(Router);
 
-const router = new Router({
-	mode: 'history',
-	base: process.env.BASE_URL,
+const router = createRouter({
+	history: createWebHistory(import.meta.env.BASE_URL),
 	routes: [
 		{
 			path: '/',
@@ -28,7 +25,4 @@ const router = new Router({
 	],
 });
 
-router.beforeEach((to, from, next) => {
-	next();
-});
 export default router;
