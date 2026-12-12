@@ -25,6 +25,7 @@ A content refresh. It moves notebooks to current libraries and models, corrects 
 
 ### Code that no longer ran
 
+- **PyTorch NER contribution.** [Lesson 19](./lessons/5-NLP/19-NER/README.md) adds @pravin-python's transformer fine-tuning notebook alongside the TensorFlow LSTM example, with pinned lesson dependencies, immutable model and dataset revisions, and entity-level evaluation. The notebook and lesson decode orphan `I-` tags consistently with `seqeval`; focused tests cover orphan tags and entity-type changes. Open-weight lifecycle dates remain explicitly unverified.
 - **Train your own embeddings.** [Lesson 15](./lessons/5-NLP/15-LanguageModeling/README.md#training-word2vec-and-fasttext-with-gensim) adds @pravin-python's Gensim notebook for Word2Vec and FastText, reconciled with the current course helpers. It includes a separate Python 3.11/3.12 environment and checks that blank or unknown-only articles produce empty embedding bags, not an unrelated word.
 - **Computer vision.** The notebooks for [transfer learning](./lessons/4-ComputerVision/08-TransferLearning/README.md), [autoencoders](./lessons/4-ComputerVision/09-Autoencoders/README.md), [style transfer](./lessons/4-ComputerVision/10-GANs/README.md) and [segmentation](./lessons/4-ComputerVision/12-Segmentation/README.md) use current TorchVision and Keras APIs.
 - **Segmentation.** The PyTorch notebook in [lesson 12](./lessons/4-ComputerVision/12-Segmentation/README.md) no longer produces masks that are all foreground.
