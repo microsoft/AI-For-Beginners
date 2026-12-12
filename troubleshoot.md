@@ -71,7 +71,7 @@ This guide helps you resolve common issues encountered while using or contributi
    pip install -r requirements.txt
    ```
 3. **Check Python version.**  
-   Use Python 3.11 or 3.12. Keras 3.16 and Transformers 5.26 need Python 3.11 or newer, and TensorFlow 2.17, Gensim 4.3.3 and pandas 2.2.2 have no ready-made packages for Python 3.13 or newer, so the pinned versions do not install on older or newer Python releases.
+   Use Python 3.11 or 3.12. Keras 3.16 and Transformers 5.26 need Python 3.11 or newer, and TensorFlow 2.17 and pandas 2.2.2 have no ready-made packages for Python 3.13 or newer, so the pinned versions do not install on older or newer Python releases.
    ```bash
    python --version
    ```

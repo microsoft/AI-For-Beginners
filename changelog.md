@@ -4,6 +4,7 @@ This file records notable changes to the English course content, newest first. T
 
 ## December 12, 2026
 
+- **PyTorch Lightning introduction.** The [frameworks lesson](./lessons/3-NeuralNetworks/05-Frameworks/README.md) now links to a hands-on MNIST notebook comparing a manual PyTorch training loop with Lightning, including validation curves, testing and checkpoint restoration. Based on @pravin-python's contribution.
 - **Deep Q-Networks.** [Lesson 22](./lessons/6-Other/22-DeepRL/README.md) adds a PyTorch CartPole DQN notebook based on @pravin-python's contribution. It uses Gymnasium, replay memory and a target network, distinguishes termination from time limits, and reports seeded training and held-out evaluation results.
 
 A content refresh. It moves notebooks to current libraries and models, corrects explanations, repairs links, and adds tools that show whether a notebook really ran.
@@ -24,6 +25,7 @@ A content refresh. It moves notebooks to current libraries and models, corrects 
 
 ### Code that no longer ran
 
+- **PyTorch NER contribution.** [Lesson 19](./lessons/5-NLP/19-NER/README.md) adds @pravin-python's transformer fine-tuning notebook alongside the TensorFlow LSTM example, with pinned lesson dependencies, immutable model and dataset revisions, and entity-level evaluation. The notebook and lesson decode orphan `I-` tags consistently with `seqeval`; focused tests cover orphan tags and entity-type changes. Open-weight lifecycle dates remain explicitly unverified.
 - **Train your own embeddings.** [Lesson 15](./lessons/5-NLP/15-LanguageModeling/README.md#training-word2vec-and-fasttext-with-gensim) adds @pravin-python's Gensim notebook for Word2Vec and FastText, reconciled with the current course helpers. It includes a separate Python 3.11/3.12 environment and checks that blank or unknown-only articles produce empty embedding bags, not an unrelated word.
 - **Computer vision.** The notebooks for [transfer learning](./lessons/4-ComputerVision/08-TransferLearning/README.md), [autoencoders](./lessons/4-ComputerVision/09-Autoencoders/README.md), [style transfer](./lessons/4-ComputerVision/10-GANs/README.md) and [segmentation](./lessons/4-ComputerVision/12-Segmentation/README.md) use current TorchVision and Keras APIs.
 - **Segmentation.** The PyTorch notebook in [lesson 12](./lessons/4-ComputerVision/12-Segmentation/README.md) no longer produces masks that are all foreground.
@@ -63,6 +65,7 @@ A content refresh. It moves notebooks to current libraries and models, corrects 
 
 ### Setup and environment
 
+- Update Gensim to 4.4.0 and smart-open to 10.0.3 together in the course, dev container and Binder requirements. Keep the existing NumPy, SciPy and TensorFlow versions. Add offline checks for training a tiny Word2Vec model and reading and writing compressed word vectors; the full pretrained embeddings notebooks still need separate validation.
 - Removed the unused legacy `.devcontainer/Dockerfile`, which installed packages without checking artifact hashes. The active dev container still uses the image and conda environment selected by `.devcontainer/devcontainer.json`; its setup is unchanged. The MAI image lab's offline fake server now encodes response-header control characters, with a regression test for redirect headers.
 - The [setup](./lessons/0-course-setup/setup.md) and [how to run](./lessons/0-course-setup/how-to-run.md) guides are updated. The supported Python versions are now stated: Python 3.11 or 3.12, as [troubleshoot.md](./troubleshoot.md) explains.
 - `requirements.txt`, `.devcontainer/requirements.txt` and `binder/requirements.txt` add Gymnasium and PyTorch Lightning, and Binder's Keras pin is fixed.
