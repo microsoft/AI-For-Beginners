@@ -828,9 +828,27 @@ class SanitizerTests(unittest.TestCase):
 
     def test_assert_clean_refuses_leftovers(self):
         self.sanitizer.assert_clean("Collecting idna 3.10 py3-none-any", "ok")
-        for leftover in ("host example.invalid", "see https://docs.example/help", "idna.whl#sha256=abc", "hash sha256=abc"):
+        for leftover in (
+            "host example.invalid",
+            "see https://docs.example/help",
+            "idna.whl#sha256=abc",
+            "hash sha256=abc",
+            "/store/AAAA.blob?sv=2019-07-07",
+            "/x?sv=1&sig=FAKE",
+        ):
             with self.subTest(leftover=leftover), self.assertRaises(cl.SanitizerError):
                 self.sanitizer.assert_clean(leftover, "test")
+
+    def test_the_path_of_a_retried_request_is_removed(self):
+        line = (
+            "WARNING: Retrying (Retry(total=4, connect=None)) after connection broken by "
+            "'ConnectionResetError(10054, 'An existing connection was closed', None, 10054, None)': "
+            "/b-0000/AAAA.blob?sv=2019-07-07&sig=FAKE%3D&skoid=00000000-0000-0000-0000-000000000000"
+        )
+        cleaned = self.sanitizer.clean(line)
+        self.assertTrue(cleaned.endswith("None, 10054, None)': <path>"), cleaned)
+        self.assertNotIn("sig=", cleaned)
+        self.sanitizer.assert_clean(cleaned, "test")
 
     def test_tokens_come_from_pip_configuration_at_run_time(self):
         listing = "global.index-url='https://example.invalid/feed-name/simple/'\nglobal.timeout='30'\n"
@@ -1101,6 +1119,8 @@ class ShippedFilesTests(unittest.TestCase):
             "an index banner": re.compile(r"Looking in (?:indexes|links)"),
             "an index option": re.compile(r"index-url|extra-index|find-links", re.IGNORECASE),
             "a local path": re.compile(r"[A-Za-z]:\\\\?Users|/home/|/Users/"),
+            "a signed link": re.compile(r"[?&](?:sig|skoid|sktid)=|\.blob\?", re.IGNORECASE),
+            "the path of a retried request": re.compile(r"after connection broken by [^\n]*': /"),
         }
         shipped = sorted(FIXTURES.glob("*.json")) + [LANES, CI_DRAFT]
         for path in shipped:

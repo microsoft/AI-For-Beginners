@@ -751,6 +751,10 @@ def parse_failure(stderr: Sequence[str]) -> Failure:
 # --------------------------------------------------------------------------
 
 _URL_RE = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://[^\s'\"<>)\]]+")
+# pip names the request that it retries by its path and query only, without the host. Through a redirect to
+# storage, that path holds a signed download link.
+_RETRY_PATH_RE = re.compile(r"(after connection broken by .*?': )/\S*")
+_SIGNED_LINK_RE = re.compile(r"[?&](?:sig|skoid|sktid)=|\.blob\?", re.IGNORECASE)
 _GENERIC_PATH_WORDS = {"simple", "pypi", "pip", "index", "packages", "api", "v1", "v2", "v3", "files", "https", "http", "www", "org", "com", "net"}
 
 
@@ -800,6 +804,7 @@ class Sanitizer:
     def clean(self, text: str) -> str:
         # URLs go first, so that no "scheme://" is left behind when a token inside one is replaced
         out = _URL_RE.sub("<url>", text)
+        out = _RETRY_PATH_RE.sub(r"\1<path>", out)
         for token in self._tokens:
             out = re.sub(re.escape(token), "<index>", out, flags=re.IGNORECASE)
         if self._home:
@@ -817,12 +822,14 @@ class Sanitizer:
         return lines
 
     def assert_clean(self, text: str, label: str = "output") -> None:
-        """Raise if text still holds an index token, a URL, or a hashed download link."""
+        """Raise if text still holds an index token, a URL, a hashed download link or a signed link."""
         lowered = text.lower()
         if any(token.lower() in lowered for token in self._tokens):
             raise SanitizerError(f"{label} still contains a configured index string; refusing to write it")
         if "://" in text or re.search(r"\.whl#|\bsha256=", text):
             raise SanitizerError(f"{label} still contains a URL or download hash; refusing to write it")
+        if _SIGNED_LINK_RE.search(text):
+            raise SanitizerError(f"{label} still contains a signed download link; refusing to write it")
 
 
 # --------------------------------------------------------------------------
