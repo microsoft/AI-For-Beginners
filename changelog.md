@@ -4,6 +4,8 @@ This file records notable changes to the English course content, newest first. T
 
 ## December 12, 2026
 
+- **Deep Q-Networks.** [Lesson 22](./lessons/6-Other/22-DeepRL/README.md) adds a PyTorch CartPole DQN notebook based on @pravin-python's contribution. It uses Gymnasium, replay memory and a target network, distinguishes termination from time limits, and reports seeded training and held-out evaluation results.
+
 A content refresh. It moves notebooks to current libraries and models, corrects explanations, repairs links, and adds tools that show whether a notebook really ran.
 
 ### Models and AI services
