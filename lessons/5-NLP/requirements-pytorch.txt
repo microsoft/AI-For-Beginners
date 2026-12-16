@@ -2,4 +2,4 @@ gensim>=4.3.0,<5
 numpy>=1.26.0
 scikit-learn
 torch==2.15.0
-transformers==5.26.0
+transformers==5.27.0
