@@ -7,7 +7,7 @@ nltk==3.10.4
 pandas==2.2.2
 pillow==13.0.0
 pygame==2.6.1
-pyarrow==25.0.0
+pyarrow==26.0.1
 pytorch-lightning==2.6.6
 scikit-image==0.26.0
 seaborn==0.13.2
