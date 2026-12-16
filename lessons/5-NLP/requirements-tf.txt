@@ -4,7 +4,7 @@ nltk==3.10.4
 numpy>=1.26.0
 opencv-python
 pandas
-pyarrow==25.0.0
+pyarrow==26.0.1
 Pillow==13.0.0
 scikit-learn
 scipy
