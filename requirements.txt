@@ -1,5 +1,5 @@
 gensim==4.4.0
-gymnasium>=1.0,<2
+gymnasium>=1.4.0,<2
 imageio==2.38.2
 importlib_resources==7.1.0
 keras==3.15.0
