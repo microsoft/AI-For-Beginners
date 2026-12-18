@@ -1,81 +1,84 @@
-# 基因演算法
+# 遺傳演算法
 
 ## [課前測驗](https://ff-quizzes.netlify.app/en/ai/quiz/41)
 
-**基因演算法** (GA) 是基於一種**演化式方法**的人工智慧技術，透過模仿族群的演化過程來尋找特定問題的最佳解。此方法由 [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland) 在1975年提出。
+<strong>遺傳演算法</strong> (GA) 建基於一種 <strong>演化方法</strong> 以人工智能搜尋良好解答的候選解族群會不斷演化。遺傳演算法不保證能得出最佳結果。這種方法於 1975 年由 [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland).
 
-基因演算法的核心概念包括：
+遺傳演算法建基於以下理念：
 
-* 問題的有效解可以用**基因**來表示
-* **交叉**允許我們將兩個解結合，生成新的有效解
-* 使用某種**適應度函數**進行**選擇**，以篩選出更優的解
-* 引入**突變**以打破局部最小值的限制，促進全局最佳化
+* 問題的有效解可表示為 <strong>基因</strong>
+* <strong>交叉</strong> 讓我們可以將兩個解組合起來，以取得一個新的有效解
+* <strong>選擇</strong> 用於使用某種 <strong>適應度函數</strong>
+* <strong>突變</strong> 用來打破最佳化過程的穩定狀態，並讓我們脫離局部極小值
 
-若要實現基因演算法，需具備以下條件：
+要實作遺傳演算法，你需要以下各項：
 
-* 找到一種方法，使用**基因** g&in;&Gamma; 來編碼問題的解
-* 在基因集合 &Gamma; 上定義**適應度函數** fit: &Gamma;&rightarrow;**R**，函數值越小表示解越好
-* 定義**交叉**機制，用於結合兩個基因以生成新的有效解 crossover: &Gamma;<sup>2</sub>&rightarrow;&Gamma;
-* 定義**突變**機制 mutate: &Gamma;&rightarrow;&Gamma;
+ * 找出一種方法，使用以下方式為問題的解編碼： <strong>基因</strong> g&in;&Gamma;
+ * 在基因集合上 &Gamma; 我們需要定義 <strong>適應度函數</strong> fit: &Gamma;&rightarrow;**R**. 函數值越小，解答越好。
+ * 定義 <strong>交叉</strong> 將兩個基因組合起來，以取得一個新的有效解的機制 crossover: &Gamma;<sup>2</sup>&rightarrow;&Gamma;.
+ * 定義 <strong>突變</strong> 機制 mutate: &Gamma;&rightarrow;&Gamma;.
 
-在許多情況下，交叉和突變通常是操作基因（如數字序列或位元向量）的簡單算法。
+在許多情況下，交叉和突變都是相當簡單的演算法，用來將基因當作數值序列或位元向量處理。
 
-基因演算法的具體實現可能因案例而異，但其基本結構如下：
+遺傳演算法的具體實作會因情況而異，但整體結構如下：
 
-1. 選擇初始族群 G&subset;&Gamma;
-2. 隨機選擇本步驟要執行的操作：交叉或突變
-3. **交叉**：
-  * 隨機選擇兩個基因 g<sub>1</sub>, g<sub>2</sub> &in; G
-  * 計算交叉結果 g=crossover(g<sub>1</sub>,g<sub>2</sub>)
-  * 如果 fit(g)<fit(g<sub>1</sub>) 或 fit(g)<fit(g<sub>2</sub>)，則用 g 替換族群中的相應基因
-4. **突變** - 隨機選擇一個基因 g&in;G，並用 mutate(g) 替換
-5. 從第2步重複，直到適應度函數值足夠小，或達到步驟數限制為止。
+1. 選取初始族群 G&subset;&Gamma;
+2. 隨機選取此步驟要執行的其中一項操作：交叉或突變
+3. <strong>交叉</strong>:
+  * 隨機選取兩個基因 g<sub>1</sub>, g<sub>2</sub> &in; G
+  * 計算交叉 g=crossover(g<sub>1</sub>,g<sub>2</sub>)
+  * 若 fit(g)<fit(g<sub>1</sub>) 或 fit(g)<fit(g<sub>2</sub>) - 以 g 取代族群中相應的基因。
+4. <strong>突變</strong> - 選取隨機基因 g&in;G 並以 mutate(g)
+5. 從步驟 2 開始重複，直至 fit 的值足夠小，或達到步數上限為止。
 
-## 常見任務
+## 典型任務
 
-基因演算法通常用於解決以下任務：
+遺傳演算法通常用於解決以下任務：
 
 1. 排程最佳化
-1. 最佳化打包問題
-1. 最佳化切割問題
-1. 加速窮舉搜索
+1. 最佳裝箱
+1. 最佳切割
+1. 加快窮舉搜尋
 
-## ✍️ 練習：基因演算法
+## ✍️ 練習：遺傳演算法
 
-繼續學習以下筆記本中的內容：
+在以下筆記本中繼續學習：
 
-前往[此筆記本](Genetic.ipynb)，查看基因演算法的兩個應用範例：
+前往 [此筆記本](Genetic.ipynb) 查看兩個使用遺傳演算法的例子：
 
-1. 公平分配寶藏
+1. 寶藏公平分配
 1. 八皇后問題
 
 ## 結論
 
-基因演算法被廣泛應用於解決各種問題，包括物流和搜索問題。這一領域的靈感來自心理學與計算機科學的交叉研究。
+遺傳演算法用於解決許多問題，包括物流和搜尋問題。這個領域受到融合心理學與計算機科學的研究啟發。 
 
 ## 🚀 挑戰
 
-「基因演算法易於實現，但其行為難以理解。」[來源](https://wikipedia.org/wiki/Genetic_algorithm)  
-進行一些研究，找出基因演算法的實現範例，例如解數獨問題，並以草圖或流程圖的形式解釋其工作原理。
+「遺傳演算法容易實作，但其行為難以理解。」 [來源](https://wikipedia.org/wiki/Genetic_algorithm) 做些研究，找出遺傳演算法的一個實作例子，例如解數獨，並以草圖或流程圖解釋其運作方式。
 
 ## [課後測驗](https://ff-quizzes.netlify.app/en/ai/quiz/42)
 
-## 回顧與自學
+## 複習與自學
 
-觀看[這部精彩影片](https://www.youtube.com/watch?v=qv6UVOQ0F44)，了解如何使用基因演算法訓練的神經網絡讓電腦學習玩《超級瑪利歐》。我們將在[下一節](../22-DeepRL/README.md)中深入探討電腦學習玩遊戲的相關內容。
+觀看 [這段精彩影片](https://www.youtube.com/watch?v=qv6UVOQ0F44) 介紹電腦如何利用遺傳演算法訓練的神經網絡，學習玩超級瑪利歐。我們會在下一節進一步了解電腦如何學習玩這類遊戲 [在下一節](../22-DeepRL/README.md).
 
 ## [作業：丟番圖方程](Diophantine.ipynb)
 
-你的目標是解決所謂的**丟番圖方程**——一種具有整數根的方程。例如，考慮方程 a+2b+3c+4d=30，你需要找到滿足此方程的整數根。
+你的目標是解決所謂的 <strong>丟番圖方程</strong> - 一個具有整數根的方程。例如，考慮方程 a+2b+3c+4d=30。你需要找出符合此方程的整數根。
 
-*此作業的靈感來自[這篇文章](https://habr.com/post/128704/)。*
+*此作業的靈感來自 [這篇文章](https://habr.com/post/128704/).*
 
 提示：
 
-1. 可以考慮根的範圍為 [0;30]
-1. 作為基因，可以使用根值的列表
+1. 你可以將根視為位於區間 [0;30]
+1. 作為基因，可考慮使用根值列表
 
 使用 [Diophantine.ipynb](Diophantine.ipynb) 作為起點。
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

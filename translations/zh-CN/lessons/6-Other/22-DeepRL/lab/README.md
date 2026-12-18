@@ -1,14 +1,34 @@
+# 训练山地车以逃出山谷
+
+实验作业，来自 [AI for Beginners课程](https://github.com/microsoft/ai-for-beginners).
+
+## 任务
+
+你的目标是训练一个强化学习智能体来控制 [山地车](https://gymnasium.farama.org/environments/classic_control/mountain_car/) （Gymnasium 环境）。
+
+<img alt="Mountain Car" src="../../../../../../translated_images/zh-CN/mountaincar.f7b7a7f6d4f9933b.webp" width="300"/>
+
 ## 环境
 
-Mountain Car 环境中，汽车被困在一个山谷中。你的目标是跳出山谷并到达旗帜处。你可以执行的动作包括向左加速、向右加速或保持不动。你可以观察汽车在 x 轴上的位置以及速度。
+山地车环境中，一辆车被困在山谷里。目标是到达右侧山坡上的旗帜处。可执行的动作包括向左加速、向右加速或不加速。观测值包括位置和速度。每一步的奖励为 -1；到达目标时，回合结束；达到时间限制时，回合则会被截断。
 
-## 起始笔记本
+## 入门 Notebook
 
-通过打开 [MountainCar.ipynb](../../../../../../lessons/6-Other/22-DeepRL/lab/MountainCar.ipynb) 开始实验。
+打开 [MountainCar.ipynb](MountainCar.ipynb)
 
-## 收获
+## 任务要求
 
-在整个实验过程中，你应该学到将 RL 算法应用到一个新环境通常是非常直接的，因为 OpenAI Gym 对所有环境都提供了统一的接口，而算法本身并不太依赖于环境的具体性质。你甚至可以重新组织 Python 代码，以便将任何环境作为参数传递给 RL 算法。
+将课程中的 CartPole 代码改编用于山地车。Gymnasium 为每个环境提供相同的接口，但你的算法仍必须适应该环境的观测值、动作、奖励和结束条件。山地车有两项观测值： (位置和速度) ，有三种动作，其奖励也与 CartPole 不同。
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于关键信息，建议使用专业人工翻译。因使用本翻译而引起的任何误解或误读，我们概不负责。
+完成后，在许多独立回合中测试你训练好的策略，并将其与 Notebook 中的随机基线进行比较。记录随机种子和设置，以便他人能够重现你的运行结果。
+
+## 要点
+
+Gymnasium 为每个环境提供相同的接口，因此在新环境中尝试强化学习算法通常很简单。不过，你仍需检查算法是否适应该环境的观测值、动作和奖励。
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

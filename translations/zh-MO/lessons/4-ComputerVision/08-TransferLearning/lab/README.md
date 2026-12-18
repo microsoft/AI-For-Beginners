@@ -1,16 +1,16 @@
-# 使用遷移學習對牛津寵物進行分類
+# 使用遷移學習分類 Oxford Pets
 
-來自 [AI 初學者課程](https://github.com/microsoft/ai-for-beginners) 的實驗作業。
+來自 [AI for Beginners 課程](https://github.com/microsoft/ai-for-beginners).
 
 ## 任務
 
-假設你需要開發一個寵物托育應用程式，用來記錄所有的寵物。這樣的應用程式其中一個很棒的功能就是能夠透過照片自動辨識寵物的品種。在這次作業中，我們將使用遷移學習來對 [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) 寵物數據集中的真實寵物圖片進行分類。
+想像一下，你需要為寵物託管中心開發一個應用程式，用來為所有寵物建立目錄。這類應用程式的一項出色功能，是能夠自動從照片識別品種。在這項作業中，我們會使用遷移學習，對來自 [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) 寵物數據集的真實寵物影像進行分類。
 
 ## 數據集
 
-我們將使用原始的 [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) 寵物數據集，該數據集包含 35 種不同品種的狗和貓。
+我們會使用原始的 [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) 寵物數據集，其中包含 37 種不同品種的貓和狗。
 
-要下載數據集，請使用以下程式碼片段：
+使用以下程式碼片段下載數據集：
 
 ```python
 !wget https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
@@ -18,13 +18,17 @@
 !rm images.tar.gz
 ```
 
-## 啟動筆記本
+## 開始使用 Notebook
 
-開始實驗，打開 [OxfordPets.ipynb](../../../../../../lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb)
+開啟 [OxfordPets.ipynb](OxfordPets.ipynb)
 
 ## 重點
 
-遷移學習和預訓練網絡使我們能夠相對輕鬆地解決現實世界中的圖像分類問題。然而，預訓練網絡在處理相似類型的圖像時效果很好，但如果我們開始分類非常不同的圖像（例如醫學影像），結果可能會大幅下降。
+遷移學習和預先訓練的網絡，讓我們能相對輕易地解決現實世界中的影像分類問題。然而，預先訓練的網絡在類型相似的影像上表現良好；如果我們開始分類截然不同的影像 (例如醫學影像)，我們很可能會得到差得多的結果。
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
