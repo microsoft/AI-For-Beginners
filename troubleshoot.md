@@ -71,7 +71,7 @@ This guide helps you resolve common issues encountered while using or contributi
    pip install -r requirements.txt
    ```
 3. **Check Python version.**  
-   Use Python 3.11 or 3.12. Keras 3.15 and Transformers 5.26 need Python 3.11 or newer. The course's NumPy 1.26, SciPy 1.13 and pandas 2.2.2 pins do not provide ready-made packages for Python 3.13 or newer, even though newer TensorFlow releases support it.
+   Use Python 3.11 or 3.12. Keras 3.15 and Transformers 5.27 need Python 3.11 or newer. The course's NumPy 1.26, SciPy 1.13 and pandas 2.2.2 pins do not provide ready-made packages for Python 3.13 or newer, even though newer TensorFlow releases support it.
    ```bash
    python --version
    ```
