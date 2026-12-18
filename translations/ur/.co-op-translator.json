@@ -725,6 +725,12 @@
     "source_file": "lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb",
     "translation_date": "2026-12-18T11:57:00+00:00"
   },
+  "lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb": {
+    "original_hash": "3f0a8c73e809e29bff89419eadddd61f2dd34c775e88ae055551ad1e905171fc",
+    "translation_date": "2026-12-18T18:08:29+00:00",
+    "source_file": "lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb",
+    "language_code": "ur"
+  },
   "lessons/6-Other/22-DeepRL/README.md": {
     "language_code": "ur",
     "original_hash": "49d1f0fa7ddbbc75a686f1ffc735d2447be4391c9f932fffc9b0445975d115b1",
