@@ -1,14 +1,14 @@
-# الكشف عن الرؤوس باستخدام مجموعة بيانات Hollywood Heads
+# اكتشاف الرؤوس باستخدام مجموعة بيانات Hollywood Heads
 
-مهمة مختبر من [منهج الذكاء الاصطناعي للمبتدئين](https://github.com/microsoft/ai-for-beginners).
+تكليف مختبري من [منهج الذكاء الاصطناعي للمبتدئين](https://github.com/microsoft/ai-for-beginners).
 
 ## المهمة
 
-عدّ عدد الأشخاص في بث كاميرا المراقبة هو مهمة مهمة تتيح لنا تقدير عدد الزوار في المتاجر، وساعات الذروة في المطاعم، وما إلى ذلك. لحل هذه المهمة، نحتاج إلى القدرة على الكشف عن رؤوس البشر من زوايا مختلفة. لتدريب نموذج الكشف عن الكائنات للكشف عن رؤوس البشر، يمكننا استخدام [مجموعة بيانات Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/).
+يُعدّ إحصاء عدد الأشخاص في بثّ فيديو كاميرا مراقبة مهمة مهمة، إذ يتيح لنا تقدير عدد الزوار في المتاجر، وأوقات الذروة في المطاعم، وما إلى ذلك. ولحل هذه المهمة، نحتاج إلى القدرة على اكتشاف رؤوس الأشخاص من زوايا مختلفة. ولتدريب نموذج اكتشاف كائنات على اكتشاف رؤوس الأشخاص، يمكننا استخدام [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## مجموعة البيانات
 
-[مجموعة بيانات Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) تحتوي على 369,846 رأسًا بشريًا تم وضع علامات عليها في 224,740 إطارًا من أفلام هوليوود. يتم تقديمها بتنسيق [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC)، حيث لكل صورة يوجد أيضًا ملف وصف XML يبدو كالتالي:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) تتضمن 369,846 رأسًا بشريًا موضّحًا في 224,740 إطارًا من أفلام هوليوود. وهي مقدمة بتنسيق [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) حيث يوجد لكل صورة ملف وصف XML يبدو بهذا الشكل:
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@
 </annotation>
 ```
 
-في هذه المجموعة، هناك فئة واحدة فقط من الكائنات وهي `head`، ولكل رأس تحصل على إحداثيات صندوق الإحاطة. يمكنك تحليل ملفات XML باستخدام مكتبات Python، أو استخدام [هذه المكتبة](https://pypi.org/project/pascal-voc/) للتعامل مباشرة مع تنسيق PASCAL VOC.
+في مجموعة البيانات هذه، توجد فئة واحدة فقط من الكائنات `head`، ولكل رأس تحصل على إحداثيات المربع المحيط. يمكنك تحليل XML باستخدام مكتبات Python، أو استخدام [هذه المكتبة](https://pypi.org/project/pascal-voc/) للتعامل مباشرةً مع تنسيق PASCAL VOC.
 
-## تدريب نموذج الكشف عن الكائنات
+## تدريب اكتشاف الكائنات 
 
-يمكنك تدريب نموذج الكشف عن الكائنات باستخدام إحدى الطرق التالية:
+يمكنك تدريب نموذج لاكتشاف الكائنات بإحدى الطرق التالية:
 
-* استخدام [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) وواجهة برمجة التطبيقات الخاصة به في Python لتدريب النموذج برمجيًا في السحابة. لن يتمكن Custom Vision من استخدام أكثر من بضع مئات من الصور لتدريب النموذج، لذا قد تحتاج إلى تقليل حجم مجموعة البيانات.
-* استخدام المثال من [دليل Keras](https://keras.io/examples/vision/retinanet/) لتدريب نموذج RetunaNet.
-* استخدام [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) الوحدة المدمجة في مكتبة torchvision.
+* استخدام المثال الوارد في [دليل Keras التعليمي](https://keras.io/examples/vision/retinanet/) لتدريب نموذج RetinaNet.
+* استخدام نموذج [RetinaNet من torchvision](https://pytorch.org/vision/stable/models/retinanet.html).
+* ضبط كاشف مُدرَّب مسبقًا من torchvision، كما هو موضح في [الدليل التعليمي لضبط نموذج اكتشاف الكائنات في TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). يوضح دفتر الملاحظات [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) كيفية تحميل كاشف مُدرَّب مسبقًا وتشغيله.
+
+كان Azure Custom Vision خيارًا سحابيًا آخر، لكن Microsoft ستتقاعد منه في 25 سبتمبر 2028. راجع [إرشادات الترحيل](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) إذا كنت تستخدمه بالفعل. لا تتطلب الطرق المحلية المذكورة أعلاه اشتراكًا سحابيًا.
 
 ## الخلاصة
 
-الكشف عن الكائنات هو مهمة مطلوبة بشكل متكرر في الصناعة. بينما توجد بعض الخدمات التي يمكن استخدامها لتنفيذ الكشف عن الكائنات (مثل [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste))، من المهم فهم كيفية عمل الكشف عن الكائنات والقدرة على تدريب نماذجك الخاصة.
+غالبًا ما يكون اكتشاف الكائنات مطلوبًا في الصناعة. ويساعدك فهم آلية عمله على تقييم النماذج وتدريبها باستخدام بياناتك الخاصة.
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة الآلية [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية هو المصدر الموثوق. للحصول على معلومات حساسة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة تنشأ عن استخدام هذه الترجمة.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
