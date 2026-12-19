@@ -1,14 +1,14 @@
-# Oksfordo augintinių klasifikavimas naudojant perkėlimo mokymą
+# Oksfordo augintinių klasifikavimas naudojant perkėlimo mokymąsi
 
-Laboratorinis darbas iš [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorinis darbas iš [Dirbtinio intelekto pradedantiesiems mokymo programos](https://github.com/microsoft/ai-for-beginners).
 
 ## Užduotis
 
-Įsivaizduokite, kad jums reikia sukurti programą augintinių darželiui, kuri kataloguotų visus augintinius. Viena iš puikių tokios programos funkcijų būtų automatiškai nustatyti veislę iš nuotraukos. Šiame užduotyje naudosime perkėlimo mokymą, kad klasifikuotume realias augintinių nuotraukas iš [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) augintinių duomenų rinkinio.
+Įsivaizduokite, kad reikia sukurti programą augintinių dienos priežiūros centrui, kurioje būtų galima kataloguoti visus augintinius. Viena iš puikių tokios programos funkcijų būtų automatiškai nustatyti veislę iš nuotraukos. Atlikdami šią užduotį, naudosime perkėlimo mokymąsi, kad klasifikuotume tikras augintinių nuotraukas iš [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) augintinių duomenų rinkinio.
 
 ## Duomenų rinkinys
 
-Naudosime originalų [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) augintinių duomenų rinkinį, kuriame yra 35 skirtingos šunų ir kačių veislės.
+Naudosime originalų [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) augintinių duomenų rinkinį, kuriame yra 37 skirtingos šunų ir kačių veislės.
 
 Norėdami atsisiųsti duomenų rinkinį, naudokite šį kodo fragmentą:
 
@@ -18,15 +18,17 @@ Norėdami atsisiųsti duomenų rinkinį, naudokite šį kodo fragmentą:
 !rm images.tar.gz
 ```
 
-## Pradinis užrašų knygelės failas
+## Užrašinės pradžia
 
-Pradėkite laboratorinį darbą atidarydami [OxfordPets.ipynb](OxfordPets.ipynb)
+Laboratorinį darbą pradėkite atidarę [OxfordPets.ipynb](OxfordPets.ipynb)
 
-## Pamoka
+## Išvados
 
-Perkėlimo mokymas ir iš anksto apmokyti tinklai leidžia gana lengvai spręsti realaus pasaulio vaizdų klasifikavimo problemas. Tačiau iš anksto apmokyti tinklai gerai veikia su panašaus tipo vaizdais, o jei pradėsime klasifikuoti labai skirtingus vaizdus (pvz., medicininius vaizdus), rezultatai greičiausiai bus daug prastesni.
+Perkėlimo mokymasis ir iš anksto apmokyti tinklai leidžia gana lengvai spręsti realaus pasaulio vaizdų klasifikavimo uždavinius. Tačiau iš anksto apmokyti tinklai gerai veikia su panašaus tipo vaizdais, o jei pradėsime klasifikuoti labai skirtingus vaizdus (pvz., medicininius vaizdus), tikėtina, gausime daug prastesnius rezultatus.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

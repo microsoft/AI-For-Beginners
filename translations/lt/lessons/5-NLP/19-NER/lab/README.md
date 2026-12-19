@@ -1,14 +1,14 @@
 # NER
 
-Laboratorinis darbas iš [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorinė užduotis iš [Dirbtinio intelekto pradedantiesiems mokymo programos](https://github.com/microsoft/ai-for-beginners).
 
 ## Užduotis
 
-Šiame laboratoriniame darbe turite apmokyti modelį, atpažįstantį pavadintas medicinines sąvokas.
+Šioje laboratorinėje užduotyje reikia išmokyti medicinos terminų pavadintų esybių atpažinimo modelį.
 
 ## Duomenų rinkinys
 
-Norint apmokyti NER modelį, reikia tinkamai pažymėto duomenų rinkinio su medicininėmis sąvokomis. [BC5CDR duomenų rinkinys](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) apima pažymėtas ligų ir cheminių medžiagų sąvokas iš daugiau nei 1500 straipsnių. Duomenų rinkinį galite atsisiųsti užsiregistravę jų svetainėje.
+Norint išmokyti NER modelį, reikia tinkamai pažymėto duomenų rinkinio su medicininėmis esybėmis. [BC5CDR duomenų rinkinyje](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) yra pažymėtų ligų ir cheminių medžiagų esybių iš daugiau nei 1500 straipsnių. Duomenų rinkinį galite atsisiųsti užsiregistravę jų svetainėje.
 
 BC5CDR duomenų rinkinys atrodo taip:
 
@@ -21,32 +21,34 @@ BC5CDR duomenų rinkinys atrodo taip:
 ...
 ```
 
-Šiame duomenų rinkinyje pirmos dvi eilutės yra straipsnio pavadinimas ir santrauka, o po to pateikiamos atskiros sąvokos su pradžios ir pabaigos pozicijomis pavadinimo + santraukos bloke. Be sąvokos tipo, pateikiamas ir šios sąvokos ontologijos ID tam tikroje medicininėje ontologijoje.
+Šiame duomenų rinkinyje pirmose dviejose eilutėse pateikiamas straipsnio pavadinimas ir santrauka, o toliau – atskiros esybės su jų pradžios ir pabaigos pozicijomis pavadinimo ir santraukos tekste. Be esybės tipo, gaunate ir jos ontologijos ID tam tikroje medicinos ontologijoje.
 
-Jums reikės parašyti Python kodą, kad šiuos duomenis konvertuotumėte į BIO kodavimą.
+Reikės parašyti šiek tiek Python kodo, kad tai būtų konvertuota į BIO kodavimą.
 
 ## Tinklas
 
-Pirmąjį NER bandymą galima atlikti naudojant LSTM tinklą, kaip pavyzdyje, kurį matėte pamokoje. Tačiau NLP užduotyse [transformerių architektūra](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), o ypač [BERT kalbos modeliai](https://en.wikipedia.org/wiki/BERT_(language_model)) duoda daug geresnius rezultatus. Iš anksto apmokyti BERT modeliai supranta bendrą kalbos struktūrą ir gali būti pritaikyti specifinėms užduotims naudojant palyginti mažus duomenų rinkinius ir nedideles skaičiavimo sąnaudas.
+Pirmąjį NER modelį galima sukurti naudojant LSTM tinklą, kaip mūsų pavyzdyje, kurį matėte per pamoką. Tačiau atliekant NLP užduotis, [transformerių architektūros](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model))ir konkrečiai [BERT kalbos modeliai](https://en.wikipedia.org/wiki/BERT_(language_model)) duoda gerokai geresnių rezultatų. Iš anksto apmokyti BERT modeliai supranta bendrą kalbos struktūrą, todėl juos galima tikslinti konkrečioms užduotims, naudojant palyginti nedidelius duomenų rinkinius ir skaičiavimo išteklius.
 
-Kadangi planuojame taikyti NER medicininiame kontekste, logiška naudoti BERT modelį, apmokytą medicininių tekstų pagrindu. Microsoft Research išleido iš anksto apmokytą modelį, vadinamą [PubMedBERT][PubMedBERT] ([publikacija][PubMedBERT-Pub]), kuris buvo pritaikytas naudojant tekstus iš [PubMed](https://pubmed.ncbi.nlm.nih.gov/) saugyklos.
+Kadangi NER planuojame taikyti medicinoje, prasminga naudoti BERT modelį, apmokytą su medicininiais tekstais. „Microsoft Research“ išleido iš anksto apmokytą modelį, pavadintą [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (anksčiau jis buvo vadinamas *PubMedBERT*; žr. [publikaciją](https://arxiv.org/abs/2007.15779)). Jis buvo apmokytas nuo nulio naudojant santraukas iš [PubMed](https://pubmed.ncbi.nlm.nih.gov/) saugyklos.
 
-Standartas transformerių modelių apmokymui yra [Hugging Face Transformers](https://huggingface.co/) biblioteka. Ji taip pat turi bendruomenės palaikomų iš anksto apmokytų modelių saugyklą, įskaitant PubMedBERT. Norint įkelti ir naudoti šį modelį, tereikia kelių kodo eilučių:
+Vadinamasis *de facto* standartas transformerių modeliams mokyti yra [„Hugging Face Transformers“](https://huggingface.co/) biblioteka. Joje taip pat yra bendruomenės prižiūrimų iš anksto apmokytų modelių saugykla, kurioje rasite ir BiomedBERT. Norint įkelti ir naudoti šį modelį, tereikia kelių kodo eilučių:
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-Tai suteikia mums `modelį`, sukurtą žetonų klasifikavimo užduočiai naudojant `classes` klasių skaičių, taip pat `tokenizer` objektą, kuris gali suskaidyti įvesties tekstą į žetonus. Jums reikės konvertuoti duomenų rinkinį į BIO formatą, atsižvelgiant į PubMedBERT žetonizaciją. Galite pasinaudoti [šiuo Python kodo fragmentu](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) kaip įkvėpimu.
+Taip gauname `model` patį modelį, sukurtą žetonų klasifikavimo užduočiai, naudojant `classes` klasių skaičių, taip pat `tokenizer` objektą, galintį suskaidyti įvesties tekstą į žetonus. Duomenų rinkinį reikės konvertuoti į BIO formatą, atsižvelgiant į BiomedBERT žetonizavimą. Galite pasinaudoti [šiuo Python kodo fragmentu](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) kaip įkvėpimo šaltiniu.
 
-## Išvada
+## Apibendrinimas
 
-Ši užduotis yra labai artima realioms užduotims, kurias greičiausiai turėsite atlikti, jei norėsite gauti daugiau įžvalgų iš didelių natūralios kalbos tekstų apimčių. Mūsų atveju, galime pritaikyti apmokytą modelį [COVID susijusių straipsnių duomenų rinkiniui](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) ir pamatyti, kokias įžvalgas galime gauti. [Šis tinklaraščio įrašas](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) ir [šis straipsnis](https://www.mdpi.com/2504-2289/6/1/4) aprašo tyrimus, kurie gali būti atlikti su šiuo straipsnių korpusu naudojant NER.
+Ši užduotis labai panaši į tą, su kuria tikriausiai susidursite, jei norėsite gauti daugiau įžvalgų iš didelių natūraliosios kalbos tekstų kiekių. Mūsų atveju apmokytą modelį galime pritaikyti [su COVID-19 susijusių straipsnių duomenų rinkiniui](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) ir pažiūrėti, kokių įžvalgų pavyks gauti. [Šiame tinklaraščio įraše](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) ir [šiame straipsnyje](https://www.mdpi.com/2504-2289/6/1/4) aprašomi tyrimai, kuriuos galima atlikti taikant NER šiam straipsnių korpusui.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

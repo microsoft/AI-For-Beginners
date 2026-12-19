@@ -1,76 +1,80 @@
-# Teksto atvaizdavimas kaip tensoriai
+# Teksto vaizdavimas kaip tenzorių
 
-## [Prieš paskaitos testas](https://ff-quizzes.netlify.app/en/ai/quiz/25)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ai/quiz/25)
 
 ## Teksto klasifikavimas
 
-Pirmoje šios dalies dalyje mes sutelksime dėmesį į **teksto klasifikavimo** užduotį. Naudosime [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) duomenų rinkinį, kuriame yra naujienų straipsniai, tokie kaip šis:
+Visą pirmąją šio skyriaus dalį daugiausia dėmesio skirsime **teksto klasifikavimo** užduočiai. Naudosime [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) duomenų rinkinį, kuriame yra tokių naujienų straipsnių:
 
-* Kategorija: Mokslas/Technologijos
-* Pavadinimas: Ky. Įmonė laimi grantą peptidų tyrimui (AP)
-* Turinys: AP - Įmonė, įkurta chemijos tyrėjo iš Louisville universiteto, laimėjo grantą, skirtą plėtrai...
+* Kategorija: mokslas/technologijos
+* Pavadinimas: Kentukio įmonė laimėjo stipendiją peptidų tyrimams (AP)
+* Tekstas: AP – chemijos tyrėjo Luisvilio universitete įkurta įmonė laimėjo stipendiją, kad sukurtų...
 
-Mūsų tikslas bus klasifikuoti naujienų straipsnį į vieną iš kategorijų pagal tekstą.
+Mūsų tikslas – pagal tekstą priskirti naujienų straipsnį vienai iš kategorijų.
 
-## Teksto atvaizdavimas
+## Teksto vaizdavimas
 
-Jei norime spręsti natūralios kalbos apdorojimo (NLP) užduotis naudojant neuroninius tinklus, mums reikia būdo, kaip tekstą paversti tensoriais. Kompiuteriai jau atvaizduoja tekstinius simbolius kaip skaičius, kurie ekrane susiejami su šriftais, naudojant tokius kodavimus kaip ASCII ar UTF-8.
+Jei norime spręsti natūraliosios kalbos apdorojimo (NLP) užduotis naudodami neuroninius tinklus, turime rasti būdą tekstui pavaizduoti kaip tenzorius. Kompiuteriai tekstinius simbolius jau vaizduoja kaip skaičius, kurie pagal tokias koduotes kaip ASCII ar UTF-8 susiejami su ekrane rodomais šriftais.
 
-<img alt="Vaizdas, rodantis diagramą, kaip simbolis susiejamas su ASCII ir dvejetainiu atvaizdavimu" src="../../../../../translated_images/lt/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
+<img alt="Image showing diagram mapping a character to an ASCII and binary representation" src="../../../../../translated_images/lt/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
 
-> [Vaizdo šaltinis](https://www.seobility.net/en/wiki/ASCII)
+> [Paveikslėlio šaltinis](https://www.seobility.net/en/wiki/ASCII)
 
-Kaip žmonės, mes suprantame, ką kiekviena raidė **reiškia**, ir kaip visi simboliai susijungia į žodžius sakinyje. Tačiau kompiuteriai patys tokio supratimo neturi, o neuroninis tinklas turi išmokti reikšmę mokymo metu.
+Mes, žmonės, suprantame, ką kiekviena raidė **reiškia**, ir kaip visi simboliai susijungia į sakinio žodžius. Tačiau patys kompiuteriai tokio supratimo neturi, todėl neuroninis tinklas turi išmokti reikšmes mokymo metu.
 
-Todėl tekstą galima atvaizduoti įvairiais būdais:
+Todėl tekstui vaizduoti galime naudoti skirtingus metodus:
 
-* **Simbolių lygmens atvaizdavimas**, kai tekstą atvaizduojame kiekvieną simbolį traktuodami kaip skaičių. Turint *C* skirtingų simbolių teksto korpuse, žodis *Hello* būtų atvaizduotas kaip 5x*C* tensorius. Kiekviena raidė atitiktų tensoriaus stulpelį vieno karšto kodavimo būdu.
-* **Žodžių lygmens atvaizdavimas**, kai sukuriame **žodyną** iš visų žodžių tekste ir žodžius atvaizduojame vieno karšto kodavimo būdu. Šis metodas yra šiek tiek geresnis, nes kiekviena raidė pati savaime neturi daug reikšmės, todėl naudojant aukštesnio lygio semantinius konceptus – žodžius – supaprastiname užduotį neuroniniam tinklui. Tačiau dėl didelio žodyno dydžio tenka dirbti su aukštos dimensijos retai užpildytais tensoriais.
+* **Simbolių lygmens vaizdavimas**, kai tekstą vaizduojame kiekvieną simbolį laikydami skaičiumi. Tarkime, kad mūsų teksto korpuse yra *C* skirtingų simbolių; žodis *Hello* būtų vaizduojamas 5 ×*C* tenzoriu. Kiekviena raidė atitiktų tenzoriaus stulpelį, užkoduotą vienetiniu kodavimu.
+* **Žodžių lygmens vaizdavimas**, kai sudarome **žodyną** iš visų teksto žodžių, o tada vaizduojame žodžius naudodami vienetinį kodavimą. Šis metodas tam tikra prasme geresnis, nes atskiros raidės pačios savaime neturi daug reikšmės, todėl naudojant aukštesnio lygio semantines sąvokas – žodžius – supaprastinama neuroninio tinklo užduotis. Tačiau dėl didelio žodyno dydžio tenka dirbti su didelės dimensijos retaisiais tenzoriais.
 
-Nepriklausomai nuo atvaizdavimo, pirmiausia reikia tekstą paversti **žetonų** seka, kur žetonas gali būti simbolis, žodis ar net žodžio dalis. Tada žetoną paverčiame skaičiumi, paprastai naudojant **žodyną**, ir šį skaičių galima perduoti neuroniniam tinklui naudojant vieno karšto kodavimo būdą.
+Nepriklausomai nuo pasirinkto vaizdavimo būdo, pirmiausia tekstą reikia paversti **žetonų seka,**, kurioje kiekvienas žetonas yra simbolis, žodis arba kartais net žodžio dalis. Tada žetoną paverčiame skaičiumi, paprastai naudodami **žodyną,**, ir šį skaičių galima pateikti neuroniniam tinklui naudojant vienetinį kodavimą.
 
-## N-Gramai
+## N-gramos
 
-Natūralioje kalboje tikslus žodžių reikšmės supratimas galimas tik kontekste. Pavyzdžiui, *neuroninis tinklas* ir *žvejybos tinklas* turi visiškai skirtingas reikšmes. Vienas iš būdų tai atsižvelgti yra kurti modelį remiantis žodžių poromis ir traktuoti žodžių poras kaip atskirus žodyno žetonus. Tokiu būdu sakinys *Man patinka eiti žvejoti* bus atvaizduotas tokia žetonų seka: *Man patinka*, *patinka eiti*, *eiti žvejoti*. Problema su šiuo metodu yra ta, kad žodyno dydis žymiai padidėja, o tokios kombinacijos kaip *eiti žvejoti* ir *eiti apsipirkti* pateikiamos kaip skirtingi žetonai, kurie neturi jokio semantinio panašumo, nepaisant to paties veiksmažodžio.
+Natūraliojoje kalboje tikslią žodžių reikšmę galima nustatyti tik atsižvelgiant į kontekstą. Pavyzdžiui, reikšmės *neuroninis tinklas* ir *žvejybos tinklas* visiškai skiriasi. Vienas iš būdų į tai atsižvelgti – kurti modelį pagal žodžių poras ir laikyti jas atskirais žodyno žetonais. Taip sakinys *Man patinka eiti žvejoti* bus vaizduojamas tokia žetonų seka: *Man patinka*, *patinka eiti*, *eiti žvejoti*, *žvejoti*. Šio metodo problema ta, kad žodyno dydis labai išauga, o tokie junginiai kaip *eiti žvejoti* ir *eiti apsipirkti* žymimi skirtingais žetonais, kurie neturi jokio semantinio panašumo, nors veiksmažodis tas pats.  
 
-Kai kuriais atvejais galime apsvarstyti tri-gramų – trijų žodžių kombinacijų – naudojimą. Todėl šis metodas dažnai vadinamas **n-gramais**. Taip pat prasminga naudoti n-gramus su simbolių lygmens atvaizdavimu, tokiu atveju n-gramai apytiksliai atitiktų skiemenis.
+Kai kuriais atvejais galima naudoti ir trigramas – trijų žodžių junginius. Todėl šis metodas dažnai vadinamas **n-gramomis**. Be to, prasminga naudoti n-gramas ir simbolių lygmens vaizdavimui; tokiu atveju n-gramos apytiksliai atitiks skiemenis.
 
 ## Žodžių maišas ir TF/IDF
 
-Sprendžiant tokias užduotis kaip teksto klasifikavimas, mums reikia galimybės atvaizduoti tekstą vienu fiksuoto dydžio vektoriumi, kurį naudosime kaip įvestį galutiniam tankiam klasifikatoriui. Vienas paprasčiausių būdų tai padaryti yra sujungti visus atskirus žodžių atvaizdavimus, pvz., juos sudedant. Jei sudėsime kiekvieno žodžio vieno karšto kodavimą, gausime dažnių vektorių, kuris parodys, kiek kartų kiekvienas žodis pasirodo tekste. Toks teksto atvaizdavimas vadinamas **žodžių maišu** (BoW).
+Sprendžiant tokias užduotis kaip teksto klasifikavimas, tekstą reikia gebėti pavaizduoti vienu fiksuoto dydžio vektoriumi, kurį naudosime kaip įvestį galutiniam tankiajam klasifikatoriui. Vienas paprasčiausių būdų tai padaryti – sujungti atskirų žodžių vaizdinius, pavyzdžiui, juos sudedant. Sudėję kiekvieno žodžio vienetinius kodus, gausime dažnių vektorių, rodantį, kiek kartų kiekvienas žodis pasitaiko tekste. Toks teksto vaizdavimas vadinamas **žodžių maišu** (BoW).
 
 <img src="../../../../../translated_images/lt/bow.3811869cff59368d.webp" width="90%"/>
 
-> Vaizdas sukurtas autoriaus
+> Paveikslėlio autorius
 
-BoW iš esmės parodo, kurie žodžiai pasirodo tekste ir kokiais kiekiais, o tai gali būti geras rodiklis, apie ką tekstas yra. Pavyzdžiui, naujienų straipsnis apie politiką greičiausiai turės tokius žodžius kaip *prezidentas* ir *šalis*, o mokslinis straipsnis – tokius kaip *kolideris*, *atrasta* ir pan. Taigi, žodžių dažniai daugeliu atvejų gali būti geras teksto turinio indikatorius.
+BoW iš esmės parodo, kurie žodžiai ir kokiu dažniu pasitaiko tekste, o tai iš tiesų gali gerai parodyti, apie ką tekstas. Pavyzdžiui, politiniame naujienų straipsnyje greičiausiai bus tokių žodžių kaip *prezidentas* ir *šalis*, o moksliniame straipsnyje gali būti, pavyzdžiui, *greitintuvas*, *atrastas*, ir kt. Taigi žodžių dažniai daugeliu atvejų gali būti geras teksto turinio rodiklis.
 
-Problema su BoW yra ta, kad tam tikri dažni žodžiai, tokie kaip *ir*, *yra* ir pan., pasirodo daugumoje tekstų ir turi didžiausius dažnius, užgoždami tikrai svarbius žodžius. Šių žodžių svarbą galime sumažinti atsižvelgdami į dažnį, kuriuo žodžiai pasirodo visoje dokumentų kolekcijoje. Tai yra pagrindinė TF/IDF metodo idėja, kuri išsamiau aptariama šios pamokos pridedamuose užrašuose.
+BoW problema ta, kad kai kurie dažni žodžiai, tokie kaip *ir*, *yra*, ir kt., pasitaiko daugumoje tekstų ir jų dažnis yra didžiausias, todėl jie užgožia iš tiesų svarbius žodžius. Šių žodžių svarbą galime sumažinti atsižvelgdami į tai, kaip dažnai jie pasitaiko visame dokumentų rinkinyje. Tai pagrindinė TF/IDF metodo idėja; jis išsamiau aptariamas prie šios pamokos pridėtuose užrašų sąsiuviniuose.
 
-Tačiau nė vienas iš šių metodų negali visiškai atsižvelgti į teksto **semantiką**. Tam reikia galingesnių neuroninių tinklų modelių, kuriuos aptarsime vėliau šioje dalyje.
+Tačiau nė vienas iš šių metodų negali visapusiškai atsižvelgti į **semantiką** teksto. Tam reikia galingesnių neuroninių tinklų modelių, kuriuos aptarsime vėliau šiame skyriuje.
 
-## ✍️ Pratimai: Teksto atvaizdavimas
+## ✍️ Pratimai: Teksto vaizdavimas
 
-Tęskite mokymąsi šiuose užrašuose:
+Tęskite mokymąsi naudodami šiuos užrašų sąsiuvinius:
 
-* [Teksto atvaizdavimas su PyTorch](TextRepresentationPyTorch.ipynb)
-* [Teksto atvaizdavimas su TensorFlow](TextRepresentationTF.ipynb)
+* [Teksto vaizdavimas naudojant PyTorch](TextRepresentationPyTorch.ipynb)
+* [Teksto vaizdavimas naudojant TensorFlow](TextRepresentationTF.ipynb)
 
 ## Išvada
 
-Iki šiol išnagrinėjome metodus, kurie gali pridėti dažnio svorį skirtingiems žodžiams. Tačiau jie negali atvaizduoti reikšmės ar tvarkos. Kaip garsus lingvistas J. R. Firth sakė 1935 m., "Pilna žodžio reikšmė visada yra kontekstinė, ir joks reikšmės tyrimas be konteksto negali būti laikomas rimtu." Vėliau kurse sužinosime, kaip išgauti kontekstinę informaciją iš teksto naudojant kalbos modeliavimą.
+Iki šiol nagrinėjome metodus, galinčius suteikti skirtingiems žodžiams dažnio svorį. Tačiau jie negali atvaizduoti reikšmės ar tvarkos. Kaip 1935 m. pasakė garsus kalbininkas J. R. Firthas: „Visa žodžio reikšmė visada priklauso nuo konteksto, todėl jokio reikšmės tyrimo atskirai nuo konteksto negalima laikyti rimtu.“ Vėliau kurse sužinosime, kaip naudojant kalbos modeliavimą iš teksto išgauti kontekstinę informaciją.
 
 ## 🚀 Iššūkis
 
-Išbandykite kitus pratimus, naudodami žodžių maišą ir skirtingus duomenų modelius. Galbūt jus įkvėps ši [Kaggle konkurencija](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
+Išbandykite kitas užduotis, kuriose naudojami žodžių maišas ir skirtingi duomenų modeliai. Įkvėpimo galite semtis iš šio [Kaggle konkurso](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ai/quiz/26)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ai/quiz/26)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Praktikuokite savo įgūdžius su teksto įterpimais ir žodžių maišo technikomis [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
+Praktikuokite teksto įterpinių ir žodžių maišo metodus naudodami [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
 
-## [Užduotis: Užrašai](assignment.md)
+## [Užduotis: užrašų sąsiuviniai](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

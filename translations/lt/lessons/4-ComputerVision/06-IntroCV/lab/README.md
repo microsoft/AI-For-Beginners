@@ -1,24 +1,28 @@
-# Judėjimo aptikimas naudojant optinį srautą
+# Judesio aptikimas naudojant optinį srautą
 
-Laboratorinis darbas iš [AI pradedantiesiems mokymo programos](https://aka.ms/ai-beginners).
+Laboratorinis darbas pagal [„AI for Beginners“ mokymo programą](https://aka.ms/ai-beginners).
 
 ## Užduotis
 
-Apsvarstykite [šį vaizdo įrašą](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/palm-movement.mp4), kuriame žmogaus delnas juda į kairę/dešinę/aukštyn/žemyn stabiliame fone.
+Peržiūrėkite [šį vaizdo įrašą](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/palm-movement.mp4), kuriame žmogaus delnas juda į kairę/į dešinę/aukštyn/žemyn nejudančiame fone.
 
-**Jūsų tikslas** būtų naudoti optinį srautą, kad nustatytumėte, kurios vaizdo įrašo dalys apima judėjimą aukštyn/žemyn/kairėn/dešinėn.
+<img src="../../../../../../translated_images/lt/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Palm Movement Frame"/>
 
-**Papildomas tikslas** būtų iš tikrųjų sekti delno/piršto judėjimą naudojant odos toną, kaip aprašyta [šiame tinklaraščio įraše](https://dev.to/amarlearning/finger-detection-and-tracking-using-opencv-and-python-586m) arba [čia](http://www.benmeline.com/finger-tracking-with-opencv-and-python/).
+**Jūsų tikslas** būtų gebėti naudoti optinį srautą ir nustatyti, kuriose vaizdo įrašo dalyse vyksta judesiai aukštyn/žemyn/į kairę/į dešinę.
 
-## Pradinis užrašų knygelė
+**Papildomas tikslas** būtų iš tikrųjų sekti delno/ir pirštų judesius pagal odos atspalvį, kaip aprašyta [šiame tinklaraščio įraše](https://dev.to/amarlearning/finger-detection-and-tracking-using-opencv-and-python-586m) arba [čia.](http://www.benmeline.com/finger-tracking-with-opencv-and-python/).
 
-Pradėkite laboratorinį darbą atidarydami [MovementDetection.ipynb](MovementDetection.ipynb)
+## Pradinis bloknotas
 
-## Pamoka
+Pradėkite laboratorinį darbą atidarę [MovementDetection.ipynb](MovementDetection.ipynb)
 
-Kartais, palyginti sudėtingos užduotys, tokios kaip judėjimo aptikimas ar pirštų galiukų aptikimas, gali būti išspręstos vien tik kompiuteriniu matymu. Todėl labai naudinga žinoti, ką tokios bibliotekos kaip OpenCV gali atlikti.
+## Pagrindinė mintis
+
+Kartais gana sudėtingas užduotis, pavyzdžiui, judesio ar pirštų galiukų aptikimą, galima išspręsti vien kompiuterine rega. Todėl labai naudinga žinoti, ką gali tokios bibliotekos kaip OpenCV.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,123 +1,129 @@
 # Neuroninių tinklų karkasai
 
-Kaip jau išmokome, norint efektyviai treniruoti neuroninius tinklus, reikia atlikti du dalykus:
+Kaip jau sužinojome, norint veiksmingai mokyti neuroninius tinklus, reikia atlikti du dalykus:
 
-* Dirbti su tensoriais, pvz., dauginti, sudėti ir skaičiuoti tam tikras funkcijas, tokias kaip sigmoidinė ar softmax
-* Apskaičiuoti visų išraiškų gradientus, kad būtų galima atlikti gradientinio nusileidimo optimizaciją
+* Atlikti operacijas su tenzoriais, pavyzdžiui, juos dauginti, sudėti ir apskaičiuoti tokias funkcijas kaip sigmoidė ar softmaksas
+* Apskaičiuoti visų reiškinių gradientus, kad būtų galima optimizuoti gradientinio nusileidimo metodu
 
-## [Prieš paskaitą vykdomas testas](https://ff-quizzes.netlify.app/en/ai/quiz/9)
+## [Prieš paskaitą skirtas testas](https://ff-quizzes.netlify.app/en/ai/quiz/9)
 
-Nors `numpy` biblioteka gali atlikti pirmąją dalį, mums reikia mechanizmo gradientams apskaičiuoti. [Mūsų karkase](../04-OwnFramework/OwnFramework.ipynb), kurį sukūrėme ankstesniame skyriuje, turėjome rankiniu būdu programuoti visas išvestinių funkcijas `backward` metode, kuris atlieka atgalinį sklidimą. Idealiu atveju karkasas turėtų suteikti galimybę apskaičiuoti *bet kokios išraiškos* gradientus, kuriuos galime apibrėžti.
+Nors `numpy` biblioteka gali atlikti pirmąją dalį, mums reikia mechanizmo gradientams apskaičiuoti. Mūsų [karkase](../04-OwnFramework/OwnFramework.ipynb) kurį sukūrėme ankstesniame skyriuje, visas išvestinių funkcijas turėjome rankiniu būdu užprogramuoti metode `backward` kuris atlieka atgalinį sklidimą. Idealiu atveju karkasas turėtų suteikti galimybę apskaičiuoti gradientus pagal *bet kurį reiškinį* kurį galime apibrėžti.
 
-Kitas svarbus dalykas yra galimybė atlikti skaičiavimus GPU arba kitose specializuotose skaičiavimo vienetuose, pvz., [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Giliųjų neuroninių tinklų treniravimas reikalauja *daug* skaičiavimų, todėl galimybė juos paralelizuoti GPU yra labai svarbi.
+Dar vienas svarbus dalykas – galimybė skaičiuoti naudojant GPU ar kitus specializuotus skaičiavimo įrenginius, pavyzdžiui, [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Giliųjų neuroninių tinklų mokymui reikia *daug* skaičiavimų, todėl labai svarbu turėti galimybę juos lygiagretinti GPU.
 
-> ✅ Terminas „paralelizuoti“ reiškia paskirstyti skaičiavimus per kelis įrenginius.
+> ✅ **Lygiagretinti** skaičiavimą reiškia vienu metu atlikti nepriklausomas jo dalis, pavyzdžiui, naudojant daug GPU skaičiavimo blokų arba kelis įrenginius.
 
-Šiuo metu du populiariausi neuroninių tinklų karkasai yra: [TensorFlow](http://TensorFlow.org) ir [PyTorch](https://pytorch.org/). Abu suteikia žemo lygio API darbui su tensoriais tiek CPU, tiek GPU. Be žemo lygio API, yra ir aukšto lygio API, vadinami [Keras](https://keras.io/) ir [PyTorch Lightning](https://pytorchlightning.ai) atitinkamai.
+Du plačiai naudojami neuroninių tinklų karkasai yra [TensorFlow](https://www.tensorflow.org/) ir [PyTorch](https://pytorch.org/). Abu karkasai suteikia tenzorių operacijų ir automatinio diferencijavimo galimybes. [Keras](https://keras.io/keras_3/) siūlo aukštesnio lygio modelių kūrimo ir mokymo API; Keras 3 kaip vidinę sistemą gali naudoti TensorFlow, PyTorch arba JAX. [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/) siūlo PyTorch skirtus aukštesnio lygio mokymo įrankius.
 
-Žemo lygio API | [TensorFlow](http://TensorFlow.org) | [PyTorch](https://pytorch.org/)
----------------|-------------------------------------|--------------------------------
-Aukšto lygio API| [Keras](https://keras.io/) | [PyTorch Lightning](https://pytorchlightning.ai/)
+Žemo lygio API | [TensorFlow](https://www.tensorflow.org/) | [PyTorch](https://pytorch.org/)
+--------------|-------------------------------------|--------------------------------
+Aukšto lygio API| [Keras](https://keras.io/) | [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/)
 
-**Žemo lygio API** abiejuose karkasuose leidžia kurti vadinamuosius **skaičiavimo grafus**. Šis grafas apibrėžia, kaip apskaičiuoti išvestį (dažniausiai nuostolių funkciją) su pateiktais įvesties parametrais, ir gali būti perduotas skaičiavimui GPU, jei jis yra prieinamas. Yra funkcijos, skirtos diferencijuoti šį skaičiavimo grafą ir apskaičiuoti gradientus, kurie vėliau gali būti naudojami modelio parametrų optimizavimui.
+> Keras 3 taip pat gali veikti su PyTorch arba JAX, todėl lentelėje parodyta įprasta, bet ne vienintelė jų sąsaja.
 
-**Aukšto lygio API** daugiausia laiko neuroninius tinklus kaip **sluoksnių seką**, todėl daugumos neuroninių tinklų konstravimas tampa daug paprastesnis. Modelio treniravimas paprastai reikalauja paruošti duomenis ir tada iškviesti funkciją `fit`, kad atliktų darbą.
+**Žemo lygio API** abiejuose karkasuose leidžia kurti vadinamuosius **skaičiavimo grafus**. Šis grafas apibrėžia, kaip apskaičiuoti išvestį (paprastai nuostolio funkciją) pagal nurodytus įvesties parametrus; jei GPU yra, skaičiavimus galima atlikti jame. Yra funkcijų, kurios diferencijuoja šį skaičiavimo grafą ir apskaičiuoja gradientus, kuriuos vėliau galima naudoti modelio parametrams optimizuoti.
 
-Aukšto lygio API leidžia labai greitai sukurti tipinius neuroninius tinklus, nesirūpinant daugybe detalių. Tuo pačiu metu žemo lygio API suteikia daug daugiau kontrolės treniravimo procesui, todėl jie dažnai naudojami tyrimuose, kai dirbama su naujomis neuroninių tinklų architektūromis.
+**Aukšto lygio API** palengvina neuroninių tinklų kūrimą ir mokymą. Paprastą modelį gali sudaryti sluoksnių seka, o sudėtingesni modeliai gali turėti šakų arba bendrų sluoksnių. Keras teikia `fit` metodą; kitos bibliotekos mokymo sąsajas gali organizuoti kitaip.
 
-Taip pat svarbu suprasti, kad galite naudoti abu API kartu, pvz., galite sukurti savo tinklo sluoksnio architektūrą naudodami žemo lygio API, o tada naudoti ją didesniame tinkle, sukurtame ir treniruotame su aukšto lygio API. Arba galite apibrėžti tinklą naudodami aukšto lygio API kaip sluoksnių seką, o tada naudoti savo žemo lygio treniravimo ciklą optimizacijai atlikti. Abu API naudoja tuos pačius pagrindinius konceptus ir yra sukurti taip, kad gerai veiktų kartu.
+Naudojant aukšto lygio API, įprastus neuroninius tinklus galima labai greitai sukurti nesigilinant į daugybę detalių. Kita vertus, žemo lygio API suteikia daug daugiau mokymo proceso valdymo galimybių, todėl jos plačiai naudojamos moksliniuose tyrimuose, kai kuriamos naujos neuroninių tinklų architektūros.
+
+Taip pat svarbu suprasti, kad abi API galima naudoti kartu: pavyzdžiui, savo tinklo sluoksnių architektūrą galima sukurti naudojant žemo lygio API, o tada panaudoti ją didesniame tinkle, sukurtame ir išmokytame naudojant aukšto lygio API. Arba tinklą galima apibrėžti naudojant aukšto lygio API kaip sluoksnių seką, o optimizavimui pasitelkti savo žemo lygio mokymo ciklą. Abi API remiasi tomis pačiomis pagrindinėmis sąvokomis ir yra sukurtos taip, kad gerai veiktų kartu.
 
 ## Mokymasis
 
-Šiame kurse siūlome daugumą turinio tiek PyTorch, tiek TensorFlow. Galite pasirinkti savo mėgstamą karkasą ir peržiūrėti tik atitinkamus užrašus. Jei nesate tikri, kurį karkasą pasirinkti, perskaitykite diskusijas internete apie **PyTorch vs. TensorFlow**. Taip pat galite peržiūrėti abu karkasus, kad geriau suprastumėte.
+Šiame kurse didžiąją dalį medžiagos pateikiame ir PyTorch, ir TensorFlow naudotojams. Galite pasirinkti jums tinkamesnį karkasą ir peržiūrėti tik atitinkamus užrašinių failus. Jei nežinote, kurį karkasą pasirinkti, internete paskaitykite diskusijų apie **PyTorch ir TensorFlow palyginimą**. Taip pat galite susipažinti su abiem karkasais ir geriau juos suprasti.
 
-Kai tik įmanoma, naudosime aukšto lygio API dėl paprastumo. Tačiau manome, kad svarbu suprasti, kaip neuroniniai tinklai veikia nuo pat pradžių, todėl pradžioje dirbsime su žemo lygio API ir tensoriais. Tačiau, jei norite greitai pradėti ir nenorite skirti daug laiko šių detalių mokymuisi, galite praleisti šiuos skyrius ir pereiti tiesiai prie aukšto lygio API užrašų.
+Kur įmanoma, paprastumo dėlei naudosime aukšto lygio API. Tačiau manome, kad svarbu suprasti, kaip neuroniniai tinklai veikia nuo pat pagrindų, todėl pradžioje dirbsime su žemo lygio API ir tenzoriais. Vis dėlto, jei norite greitai pradėti ir nenorite skirti daug laiko šioms detalėms mokytis, galite jas praleisti ir iškart pereiti prie užrašinių failų, kuriuose naudojama aukšto lygio API.
 
-## ✍️ Pratimai: Karkasai
+## ✍️ Pratimai: karkasai
 
-Tęskite mokymąsi šiuose užrašuose:
+Toliau mokykitės naudodami šiuos užrašinių failus:
 
-Žemo lygio API | [TensorFlow+Keras Užrašai](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
----------------|-------------------------------------|--------------------------------
-Aukšto lygio API| [Keras](IntroKeras.ipynb) | *PyTorch Lightning*
+Žemo lygio API | [TensorFlow+Keras užrašinė](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
+--------------|-------------------------------------|--------------------------------
+Aukšto lygio API| [Keras](IntroKeras.ipynb) | [PyTorch Lightning](IntroPyTorchLightning.ipynb)
 
-Įvaldę karkasus, apžvelkime per didelio pritaikymo (overfitting) sąvoką.
+Įvaldę karkasus, aptarkime iš naujo persimokymo sąvoką.
 
-# Per didelis pritaikymas (Overfitting)
+# Persimokymas
 
-Per didelis pritaikymas yra itin svarbi sąvoka mašininio mokymosi srityje, ir labai svarbu ją suprasti teisingai!
+Persimokymas yra itin svarbi mašininio mokymosi sąvoka, todėl labai svarbu ją gerai suprasti!
 
-Apsvarstykite šią problemą, kurioje reikia aproksimuoti 5 taškus (grafikuose pažymėtus `x`):
+Panagrinėkime šią 5 taškų aproksimavimo užduotį, kai taškai yra (pavaizduoti `x` toliau pateiktuose grafikuose):
 
-![linear](../../../../../translated_images/lt/overfit1.f24b71c6f652e59e.webp) | ![overfit](../../../../../translated_images/lt/overfit2.131f5800ae10ca5e.webp)
+![tiesinis](../../../../../translated_images/lt/overfit1.f24b71c6f652e59e.webp) | ![persimokęs](../../../../../translated_images/lt/overfit2.131f5800ae10ca5e.webp)
 -------------------------|--------------------------
-**Linijinis modelis, 2 parametrai** | **Nelinijinis modelis, 7 parametrai**
-Mokymo klaida = 5.3 | Mokymo klaida = 0
-Validacijos klaida = 5.1 | Validacijos klaida = 20
+**Tiesinis modelis, 2 parametrai** | **Netiesinis modelis, 7 parametrai**
+Mokymo paklaida = 5,3 | Mokymo paklaida = 0
+Patikros paklaida = 5,1 | Patikros paklaida = 20
 
-* Kairėje matome gerą tiesės aproksimaciją. Kadangi parametrų skaičius yra tinkamas, modelis teisingai supranta taškų pasiskirstymo idėją.
-* Dešinėje modelis yra per daug galingas. Kadangi turime tik 5 taškus, o modelis turi 7 parametrus, jis gali prisitaikyti taip, kad praeitų per visus taškus, todėl mokymo klaida tampa 0. Tačiau tai neleidžia modeliui suprasti teisingo duomenų modelio, todėl validacijos klaida yra labai didelė.
+* Kairėje matome gerą aproksimaciją tiesia linija. Kadangi parametrų skaičius tinkamas, modelis teisingai užfiksuoja taškų pasiskirstymo dėsningumą.
+* Dešinėje modelis yra pernelyg galingas. Kadangi turime tik 5 taškus, o modelis turi 7 parametrus, jis gali prisitaikyti taip, kad eitų per visus taškus ir mokymo paklaida būtų 0. Tačiau dėl to modelis nesupranta tikrojo duomenų dėsningumo, todėl patikros paklaida yra labai didelė.
 
 Labai svarbu rasti tinkamą pusiausvyrą tarp modelio sudėtingumo (parametrų skaičiaus) ir mokymo pavyzdžių skaičiaus.
 
-## Kodėl atsiranda per didelis pritaikymas
+## Kodėl įvyksta persimokymas
 
-  * Nepakankamai mokymo duomenų
-  * Per daug galingas modelis
+  * Nepakanka mokymo duomenų
+  * Pernelyg galingas modelis
   * Per daug triukšmo įvesties duomenyse
 
-## Kaip aptikti per didelį pritaikymą
+## Kaip aptikti persimokymą
 
-Kaip matote iš aukščiau pateikto grafiko, per didelį pritaikymą galima aptikti pagal labai mažą mokymo klaidą ir didelę validacijos klaidą. Paprastai mokymo metu matysime, kaip tiek mokymo, tiek validacijos klaidos pradeda mažėti, o tada tam tikru momentu validacijos klaida gali nustoti mažėti ir pradėti didėti. Tai bus per didelio pritaikymo ženklas ir indikatorius, kad turėtume sustabdyti mokymą (arba bent jau išsaugoti modelio būseną).
+Kaip matyti iš pirmiau pateikto grafiko, persimokymą galima aptikti pagal labai mažą mokymo paklaidą ir didelę patikros paklaidą. Paprastai mokymo metu tiek mokymo, tiek patikros paklaidos iš pradžių mažėja, o vėliau patikros paklaida gali nustoti mažėti ir pradėti didėti. Tai reiškia, kad modelis persimoko, ir rodo, kad tikriausiai reikėtų tuo metu nutraukti mokymą (arba bent jau išsaugoti modelio momentinę kopiją).
 
-![overfitting](../../../../../translated_images/lt/Overfitting.408ad91cd90b4371.webp)
+![persimokymas](../../../../../translated_images/lt/Overfitting.408ad91cd90b4371.webp)
 
-## Kaip išvengti per didelio pritaikymo
+## Kaip išvengti persimokymo
 
-Jei pastebite, kad atsiranda per didelis pritaikymas, galite atlikti vieną iš šių veiksmų:
+Pastebėję persimokymą, galite imtis vieno iš šių veiksmų:
 
  * Padidinti mokymo duomenų kiekį
  * Sumažinti modelio sudėtingumą
- * Naudoti tam tikrą [reguliavimo techniką](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), pvz., [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#Dropout), kurią aptarsime vėliau.
+ * Taikyti kokį nors [reguliarizavimo metodą](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), pavyzdžiui, [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#dropout), kurį aptarsime vėliau.
 
-## Per didelis pritaikymas ir šališkumo-variacijos kompromisas
+## Persimokymas ir poslinkio bei dispersijos kompromisas
 
-Per didelis pritaikymas iš tiesų yra bendresnės statistikos problemos, vadinamos [šališkumo-variacijos kompromisu](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff), atvejis. Jei apsvarstysime galimus klaidų šaltinius mūsų modelyje, galime matyti dviejų tipų klaidas:
+Persimokymas iš tiesų yra bendresnės statistikos problemos, vadinamos [poslinkio ir dispersijos kompromisu](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff), atvejis. Panagrinėję galimus mūsų modelio paklaidos šaltinius, galime išskirti du paklaidų tipus:
 
-* **Šališkumo klaidos** atsiranda dėl to, kad mūsų algoritmas negali teisingai užfiksuoti ryšio tarp mokymo duomenų. Tai gali būti dėl to, kad mūsų modelis nėra pakankamai galingas (**nepakankamas pritaikymas**).
-* **Variacijos klaidos**, kurios atsiranda dėl to, kad modelis aproksimuoja triukšmą įvesties duomenyse, o ne prasmingą ryšį (**per didelis pritaikymas**).
+* **Poslinkio paklaidos** atsiranda tada, kai algoritmas nesugeba tinkamai užfiksuoti ryšio tarp mokymo duomenų. Taip gali nutikti dėl to, kad mūsų modelis nėra pakankamai galingas (**nepakankamas pritaikymas**).
+* **Dispersijos paklaidos**, atsiranda tada, kai modelis aproksimuoja įvesties duomenų triukšmą, o ne prasmingą ryšį (**persimokymas**).
 
-Mokymo metu šališkumo klaida mažėja (kai mūsų modelis mokosi aproksimuoti duomenis), o variacijos klaida didėja. Svarbu sustabdyti mokymą - arba rankiniu būdu (kai aptinkame per didelį pritaikymą), arba automatiškai (įvedant reguliavimą) - kad išvengtume per didelio pritaikymo.
+Poslinkio ir dispersijos požiūriu didelės dispersijos modelis prisitaiko prie mokymo duomenų triukšmo, todėl mokymo paklaida gali toliau mažėti, o patikros paklaida pradėti didėti. **Ankstyvasis stabdymas** reiškia mokymo nutraukimą, kai patikros paklaida nustoja mažėti. Reguliarizavimas yra dar vienas būdas sumažinti persimokymą. Nė vienas iš šių metodų negarantuoja, kad modelis gerai apibendrins duomenis.
 
-## Išvada
+## Išvados
 
-Šioje pamokoje sužinojote apie skirtumus tarp įvairių API dviejuose populiariausiuose AI karkasuose, TensorFlow ir PyTorch. Be to, sužinojote apie labai svarbią temą - per didelį pritaikymą.
+Šioje pamokoje sužinojote apie dviejų populiariausių dirbtinio intelekto karkasų – TensorFlow ir PyTorch – skirtingų API skirtumus. Taip pat susipažinote su labai svarbia tema – persimokymu.
 
 ## 🚀 Iššūkis
 
-Pridedamuose užrašuose rasite „užduotis“ apačioje; peržiūrėkite užrašus ir atlikite užduotis.
+Pridedamų užrašinių failų pabaigoje rasite užduotis; atlikite jas ir pereikite visus failus.
 
-## [Po paskaitos vykdomas testas](https://ff-quizzes.netlify.app/en/ai/quiz/10)
+## [Po paskaitos skirtas testas](https://ff-quizzes.netlify.app/en/ai/quiz/10)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Atlikite tyrimą šiomis temomis:
+Pasidomėkite šiomis temomis:
 
 - TensorFlow
 - PyTorch
-- Per didelis pritaikymas
+- Persimokymas
 
-Paklauskite savęs šių klausimų:
+Užduokite sau šiuos klausimus:
 
 - Kuo skiriasi TensorFlow ir PyTorch?
-- Kuo skiriasi per didelis pritaikymas ir nepakankamas pritaikymas?
+- Kuo skiriasi persimokymas ir nepakankamas pritaikymas?
 
 ## [Užduotis](lab/README.md)
 
-Šioje laboratorijoje jūsų prašoma išspręsti dvi klasifikavimo problemas, naudojant vieno ir daugiapakopius visiškai sujungtus tinklus su PyTorch arba TensorFlow.
+Šiame praktiniame darbe reikia išspręsti dvi klasifikavimo užduotis, naudojant vieno arba kelių sluoksnių visiškai sujungtus tinklus su PyTorch arba TensorFlow.
 
 * [Instrukcijos](lab/README.md)
-* [Užrašai](lab/LabFrameworks.ipynb)
+* [Užrašinė](lab/LabFrameworks.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

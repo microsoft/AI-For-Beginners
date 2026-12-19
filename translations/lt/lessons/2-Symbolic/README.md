@@ -1,107 +1,107 @@
-# Žinių Atstovavimas ir Ekspertų Sistemos
+# Žinių reprezentavimas ir ekspertinės sistemos
 
-![Santrauka apie simbolinį DI turinį](../../../../translated_images/lt/ai-symbolic.715a30cb610411a6.webp)
+![Simbolinio DI turinio santrauka](../../../../translated_images/lt/ai-symbolic.715a30cb610411a6.webp)
 
-> Sketchnote autorius [Tomomi Imura](https://twitter.com/girlie_mac)
+> Sketchnote sukūrė [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Dirbtinio intelekto paieška yra paremta žinių ieškojimu, siekiant suprasti pasaulį panašiai kaip žmonės. Bet kaip tai galima padaryti?
+Dirbtinio intelekto siekis grindžiamas žinių paieška, kad pasaulis būtų suprantamas taip, kaip jį supranta žmonės. Bet kaip tai padaryti?
 
-## [Prieš paskaitą - testas](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Pasiruošimo paskaitai testas](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-Ankstyvaisiais DI laikais buvo populiarus aukštesnio lygio požiūris į išmaniųjų sistemų kūrimą (aprašytas ankstesnėje pamokoje). Idėja buvo išgauti žinias iš žmonių į mašiniam supratimui tinkamą formą ir tuomet jas naudoti problemoms automatiškai spręsti. Šis požiūris buvo pagrįstas dviem didelėmis idėjomis:
+Ankstyvuoju DI laikotarpiu buvo populiarus iš viršaus į apačią nukreiptas požiūris į išmaniųjų sistemų kūrimą (aptartas ankstesnėje pamokoje) Idėja buvo išgauti žinias iš žmonių ir pateikti jas kokiu nors kompiuterio skaitomu formatu, o tada naudoti jas problemoms spręsti automatiškai. Šis požiūris rėmėsi dviem pagrindinėmis idėjomis:
 
-* Žinių atstovavimas
-* Išvedimas
+* Žinių reprezentavimas
+* Samprotavimas
 
-## Žinių atstovavimas
+## Žinių reprezentavimas
 
-Vienas iš svarbių simbolinio DI terminų yra **žinios**. Svarbu atskirti žinias nuo *informacijos* ar *duomenų*. Pavyzdžiui, galima sakyti, kad knygos turi žinių, nes galima studijuoti knygas ir tapti ekspertu. Tačiau tai, ką knygos turi, iš tiesų vadinama *duomenimis*, o skaitydami knygas ir integruodami šiuos duomenis į savo pasaulio modelį mes juos paverčiame žiniomis.
+Viena iš svarbių simbolinio DI sąvokų yra **žinios**. Svarbu atskirti žinias nuo *informacijos* arba *duomenų*. Pavyzdžiui, galima sakyti, kad knygose yra žinių, nes studijuodamas knygas žmogus gali tapti ekspertu. Tačiau tai, kas yra knygose, iš tikrųjų vadinama *duomenimis*, o skaitydami knygas ir įtraukdami šiuos duomenis į savo pasaulio modelį paverčiame juos žiniomis.
 
-> ✅ **Žinios** yra tai, kas yra mūsų galvoje ir reprezentuoja mūsų pasaulio supratimą. Žinios įgyjamos aktyvaus **mokymosi** proceso metu, kuris integruoja gautą informaciją į mūsų aktyvų pasaulio modelį.
+> ✅ **Žinios** yra tai, kas glūdi mūsų galvoje ir atspindi mūsų pasaulio supratimą. Jos įgyjamos aktyvaus **mokymosi** proceso metu, kai gaunama informacija įtraukiama į mūsų aktyvų pasaulio modelį.
 
-Dažniausiai mes griežtai neapibrėžiame žinių, tačiau jas susiejame su kitomis gretimomis sąvokomis naudodami [DIKW piramidę](https://en.wikipedia.org/wiki/DIKW_pyramid). Ji apima šias sąvokas:
+Dažniausiai žinių griežtai neapibrėžiame, bet siejame jas su kitomis panašiomis sąvokomis, naudodami [DIKW piramidę](https://en.wikipedia.org/wiki/DIKW_pyramid). Joje yra šios sąvokos:
 
-* **Duomenys** yra kažkas, kas yra atvaizduojama fizinėse laikmenose, pavyzdžiui, rašytinis tekstas ar kalbėti žodžiai. Duomenys egzistuoja nepriklausomai nuo žmogaus ir gali būti perduodami tarp žmonių.
-* **Informacija** yra tai, kaip mes interpretuojame duomenis savo galvoje. Pavyzdžiui, kai išgirstame žodį *kompiuteris*, turime supratimą, kas tai yra.
-* **Žinios** yra informacijos integracija į mūsų pasaulio modelį. Pavyzdžiui, kai sužinome, kas yra kompiuteris, pradedame turėti idėjų, kaip jis veikia, kiek kainuoja ir kam jis gali būti naudojamas. Šis sąvokų tinklas sudaro mūsų žinias.
-* **Išmintis** yra dar aukštesnis mūsų pasaulio supratimo lygmuo, atspindintis *metazinias*, pvz., idėją, kaip ir kada naudoti žinias.
+* **Duomenys** yra tai, kas pateikta fizinėse laikmenose, pavyzdžiui, rašytinis tekstas ar ištarti žodžiai. Duomenys egzistuoja nepriklausomai nuo žmonių ir gali būti perduodami iš vieno žmogaus kitam.
+* **Informacija** yra tai, kaip mintyse interpretuojame duomenis. Pavyzdžiui, išgirdę žodį *kompiuteris*, šiek tiek suprantame, kas tai yra.
+* **Žinios** yra informacija, įtraukta į mūsų pasaulio modelį. Pavyzdžiui, sužinoję, kas yra kompiuteris, pradedame suprasti, kaip jis veikia, kiek kainuoja ir kam gali būti naudojamas. Šis tarpusavyje susijusių sąvokų tinklas sudaro mūsų žinias.
+* **Išmintis** yra dar vienas mūsų pasaulio supratimo lygmuo, atspindintis *met žinias*, pvz., tam tikrą supratimą apie tai, kaip ir kada reikėtų taikyti žinias.
 
-<img src="../../../../translated_images/lt/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/lt/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
-*Paveikslėlis [iš Vikipedijos](https://commons.wikimedia.org/w/index.php?curid=37705247), autorius Longlivetheux - Own work, CC BY-SA 4.0*
+*Paveikslėlis [iš Vikipedijos](https://commons.wikimedia.org/w/index.php?curid=37705247), Longlivetheux darbas, CC BY-SA 4.0*
 
-Taigi, problema **žinių atstovavimas** reiškia efektyvų būdą reprezentuoti žinias kompiuterio viduje kaip duomenis, kad jos būtų automatiškai panaudojamos. Tai galima matyti kaip spektrą:
+Taigi, **žinių reprezentavimo** problema – rasti veiksmingą būdą kompiuteryje pateikti žinias duomenų pavidalu, kad jas būtų galima naudoti automatiškai. Tai galima pavaizduoti kaip spektrą:
 
-![Žinių atstovavimo spektras](../../../../translated_images/lt/knowledge-spectrum.b60df631852c0217.webp)
+![Žinių reprezentavimo spektras](../../../../translated_images/lt/knowledge-spectrum.b60df631852c0217.webp)
 
-> Paveikslėlis autorius [Dmitry Soshnikov](http://soshnikov.com)
+> Paveikslėlio autorius [Dmitry Soshnikov](http://soshnikov.com)
 
-* Kairėje yra labai paprasti žinių atstovavimo tipai, kuriuos kompiuteriai gali efektyviai naudoti. Paprasčiausias yra algoritminis, kai žinios pateikiamos kompiuterinės programos forma. Tačiau tai nėra geriausias būdas atstovauti žinias, nes jis nėra lankstus. Žinios mūsų galvoje dažnai nėra algoritminės.
-* Dešinėje yra tokios reprezentacijos kaip natūralus tekstas. Tai yra galingiausias būdas, bet negali būti naudojamas automatiškai samprotavimui.
+* Kairėje pateikti labai paprasti žinių reprezentavimo būdai, kuriuos kompiuteriai gali veiksmingai naudoti. Paprasčiausias yra algoritminis būdas, kai žinios pateikiamos kompiuterio programa. Tačiau tai nėra geriausias žinių pateikimo būdas, nes jis nėra lankstus. Mūsų galvoje esančios žinios dažnai nėra algoritminės.
+* Dešinėje pateikti tokie būdai kaip natūralusis tekstas. Jis yra galingiausias, tačiau negali būti naudojamas automatiniam samprotavimui.
 
-> ✅ Pagalvokite akimirkai, kaip jūs reprezentuojate žinias savo galvoje ir konvertuojate jas į užrašus. Ar yra tam tikras formatas, kuris jums gerai padeda išlaikyti informaciją?
+> ✅ Skirkite minutę pagalvoti, kaip mintyse pateikiate žinias ir paverčiate jas užrašais. Ar yra koks nors formatas, kuris padeda jas geriau įsiminti?
 
-## Kompiuterinių žinių atstovavimo klasifikavimas
+## Kompiuterinių žinių reprezentavimo būdų klasifikavimas
 
-Galime skirstyti skirtingus kompiuterinius žinių atstovavimo metodus į šias kategorijas:
+Skirtingus kompiuterinių žinių reprezentavimo metodus galime suskirstyti į šias kategorijas:
 
-* **Tinklų atstovimai** remiasi tuo, kad mūsų galvoje yra tarpusavyje susijusių sąvokų tinklas. Galime bandyti atkurti tuos pačius tinklus kaip grafinį vaizdą kompiuteryje – taip vadinamą **semantinį tinklą**.
+* **Tinklinės reprezentacijos** grindžiamos tuo, kad mūsų galvoje yra tarpusavyje susijusių sąvokų tinklas. Galime pamėginti kompiuteryje atkurti tokį patį tinklą grafu – vadinamuoju **semantiniu tinklu**.
 
-1. **Objektas-Atributas-Reikšmė trejetai** arba **atributo-reikšmės poros**. Kadangi grafas kompiuteryje gali būti atvaizduojamas kaip mazgų ir kraštinių sąrašas, mes galime reprezentuoti semantinį tinklą kaip trejetų sąrašą, jame esančius objektus, atributus ir reikšmes. Pavyzdžiui, sudarome tokius trejetus apie programavimo kalbas:
+1. **Objekto–atributo–reikšmės trejetai** arba **atributo ir reikšmės poros**. Kadangi grafą kompiuteryje galima pateikti kaip viršūnių ir briaunų sąrašą, semantinį tinklą galime pateikti trejetų, kuriuos sudaro objektai, atributai ir reikšmės, sąrašu. Pavyzdžiui, apie programavimo kalbas sudarome šiuos trejetus:
 
-Objektas | Atributas | Reikšmė  
---------|-----------|---------  
-Python  | yra       | Netipizuota kalba  
-Python  | sukūrė    | Guido van Rossum  
-Python  | blokų sintaksė | įtraukimas  
-Netipizuota kalba | neturi | tipo aprašų  
+Objektas | Atributas | Reikšmė
+-------|-----------|------
+Python | yra | dinamiškai tipizuota kalba
+Python | sukūrė | Guido van Rossum
+Python | blokų sintaksė | įtrauka
+dinamiškai tipizuota kalba | susieja | tipus su reikšmėmis vykdymo metu
 
-> ✅ Pagalvokite, kaip trejetai gali būti naudojami kitų rūšių žinioms atstovauti.
+> ✅ Pagalvokite, kaip trejetus galima naudoti kitų rūšių žinioms reprezentuoti.
 
-2. **Hierarchiniai atstovimai** pabrėžia, kad dažnai mūsų galvoje sukuriame objektų hierarchiją. Pavyzdžiui, žinome, kad kanarėlė yra paukštis, o visi paukščiai turi sparnus. Taip pat turime tam tikrą supratimą, koks dažniausiai yra kanarėlės spalvos ir kokiu greičiu skraido.
+2. **Hierarchinės reprezentacijos** pabrėžia tai, kad galvoje dažnai sudarome objektų hierarchijas. Pavyzdžiui, žinome, kad kanarėlė yra paukštis, o visi paukščiai turi sparnus. Taip pat apytiksliai žinome, kokios spalvos paprastai būna kanarėlė ir kokiu greičiu ji skrenda.
 
-   - **Rėmelių atstovimas** (Frame representation) remiasi tuo, kad kiekvienas objektas arba objektų klasė yra atstovaujama kaip **rėmelis**, kuriame yra **vietos** (slots). Vietos turi galimas numatytąsias reikšmes, reikšmių apribojimus arba saugomas procedūras, kurias galima iškviesti norint gauti vietos reikšmę. Visi rėmeliai sudaro hierarchiją, panašią į objektų hierarchiją objektiniame programavime.
-   - **Scenarijai** yra specialus rėmelių tipas, kuris atstovauja sudėtingas situacijas, galinčias vystytis laike.
+   - **Kadrų reprezentacija** grindžiama kiekvieno objekto arba objektų klasės pateikimu kaip **kadro** kurį sudaro **laukai**. Laukai gali turėti numatytąsias reikšmes, reikšmių apribojimus arba saugomas procedūras, kurias galima iškviesti lauko reikšmei gauti. Visi kadrai sudaro hierarchiją, panašią į objektinę hierarchiją objektinio programavimo kalbose.
+   - **Scenarijai** yra specialios rūšies kadrai, vaizduojantys sudėtingas situacijas, kurios gali vystytis laikui bėgant.
 
 **Python**
 
-Vieta | Reikšmė | Numatytoji reikšmė | Intervalas  
-------|---------|--------------------|------------
+Laukas | Reikšmė | Numatytoji reikšmė | Intervalas |
+-----|-------|---------------|----------|
 Pavadinimas | Python | | |
-Yra-tipass | Netipizuota kalba | | |
-Kintamojo rašyba | | CamelCase | |
-Programos ilgis | | | 5-5000 eilučių |
-Blokų sintaksė | Įtraukimas | | |
+Yra rūšis | dinamiškai tipizuota kalba | | |
+Kintamųjų pavadinimų rašymo stilius | | CamelCase | |
+Programos ilgis | | | 5–5000 eilučių |
+Blokų sintaksė | Įtrauka | | |
 
-3. **Procedūriniai atstovimai** remiasi žinių reprezentavimu kaip veiksmų sąrašu, kuriuos galima vykdyti, kai įvyksta tam tikra sąlyga.
-   - Produkcijos taisyklės yra if-tada teiginiai, leidžiantys daryti išvadas. Pavyzdžiui, gydytojas gali turėti taisyklę: **JEIGU** pacientui aukšta temperatūra **ARBA** aukštas C reaktyvaus baltymo lygis kraujo tyrime, **TADA** pacientas turi uždegimą. Susidūrus su viena iš sąlygų, galima priimti išvadą apie uždegimą ir tada ją naudoti tolesniam samprotavimui.
-   - Algoritmai gali būti laikomi dar vienu procedūrinės reprezentacijos formų, nors jie beveik niekada nenaudojami tiesiogiai žinių sistemose.
+3. **Procedūrinės reprezentacijos** grindžiamos žinių pateikimu veiksmų sąrašu, kurį galima vykdyti susidarius tam tikrai sąlygai.
+   - Gamybos taisyklės yra „jei–tai“ teiginiai, leidžiantys daryti išvadas. Pavyzdžiui, žaislinė taisyklė galėtų skambėti taip: **JEI** gyvūnas turi plunksnų **TAI** priskirkite jį paukščiams. Tikro pasaulio taisyklės paprastai turi išimčių, todėl ekspertai turi jas peržiūrėti, prieš sistemai pradedant jomis remtis.
+   - Algoritmus taip pat galima laikyti procedūrinės reprezentacijos forma, nors žiniomis grindžiamose sistemose jie beveik niekada nenaudojami tiesiogiai.
 
-4. **Logika** buvo pasiūlyta Aristotelio kaip būdas reprezentuoti universalias žmogaus žinias.
-   - Predikatų logika kaip matematinė teorija yra per plati, kad būtų tiesiogiai apskaičiuojama, todėl paprastai naudojamas jos poaibis, pavyzdžiui, Horn klausymai, naudojami Prolog kalboje.
-   - Aprašomoji logika yra loginių sistemų šeima, naudojama objektų hierarchijoms ir paskirstyto žinių atstovavimo, tokių kaip *semantinis internetas*, reprezentavimui ir samprotavimui.
+4. **Logiką** iš pradžių pasiūlė Aristotelis kaip būdą visuotinėms žmonių žinioms reprezentuoti.
+   - Predikatų logika, kaip matematinė teorija, yra pernelyg išraiškinga, kad ją būtų galima skaičiuoti, todėl paprastai naudojamas tik koks nors jos poaibis, pavyzdžiui, Prolog kalboje naudojamos Horn’o išlygos.
+   - Aprašymo logika – tai loginių sistemų šeima, naudojama objektų hierarchijoms ir paskirstytoms žinių reprezentacijoms, tokioms kaip *semantinis saitynas*.
 
-## Ekspertų Sistemos
+## Ekspertinės sistemos
 
-Viena iš ankstyvųjų simbolinio DI sėkmių buvo vadinamosios **ekspertų sistemos** – kompiuterinės sistemos, sukurtos veikti kaip ekspertas tam tikroje ribotoje problemų srityje. Jos buvo pagrįstos iš vieno ar kelių žmogiškųjų ekspertų išgautomis **žinių bazėmis** ir turėjo **išvedimo variklį**, kuris atlikdavo tam tikrus samprotavimus.
+Viena pirmųjų simbolinio DI sėkmių buvo vadinamosios **ekspertinės sistemos** – kompiuterinės sistemos, sukurtos veikti kaip ekspertas ribotoje probleminėje srityje. Jos buvo grindžiamos **žinių baze** išgauta iš vieno ar kelių žmonių ekspertų, ir turėjo **išvadų darymo variklį** kuris atlikdavo tam tikrą samprotavimą remdamasis šia baze.
 
-![Žmogaus architektūra](../../../../translated_images/lt/arch-human.5d4d35f1bba3ab1c.webp) | ![Žinių bazės sistema](../../../../translated_images/lt/arch-kbs.3ec5c150b09fa8da.webp)
+![Žmogaus sandara](../../../../translated_images/lt/arch-human.5d4d35f1bba3ab1c.webp) | ![Žiniomis grindžiama sistema](../../../../translated_images/lt/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Supaprastinta žmogaus nervų sistemos struktūra | Žinių bazės sistemos architektūra
+Supaprastinta žmogaus nervų sistemos struktūra | Žiniomis grindžiamos sistemos architektūra
 
-Ekspertų sistemos yra kuriamos panašiai kaip žmogaus mąstymo sistema, kuri turi **trumpalaikę atmintį** ir **ilgalaikę atmintį**. Panašiai žinių bazės sistemose išskiriami šie komponentai:
+Ekspertinės sistemos kuriamos pagal žmogaus samprotavimo sistemą, kurią sudaro **trumpalaikė atmintis** ir **ilgalaikė atmintis**. Panašiai ir žiniomis grindžiamose sistemose išskiriame šiuos komponentus:
 
-* **Problemos atmintis**: saugo žinias apie šiuo metu sprendžiamą problemą, pvz., temperatūrą ar paciento kraujospūdį, ar turi uždegimą ar ne. Šios žinios taip pat vadinamos **statinėmis žiniomis**, nes jose yra dabartinio problemos būsenos momentinė nuotrauka – taip vadinama *problemos būsena*.
-* **Žinių bazė**: reprezentuoja ilgalaikes žinias apie problemų sritį. Ji yra rankiniu būdu ištraukta iš žmogiškųjų ekspertų ir nekinta nuo konsultacijos iki konsultacijos. Kadangi ši bazė leidžia judėti iš vienos problemos būsenos į kitą, ji taip pat vadinama **dinaminėmis žiniomis**.
-* **Išvedimo variklis**: koordinuoja visą paieškos procesą problemų būsenų erdvėje ir, prireikus, užduoda klausimus vartotojui. Jis taip pat atsakingas už tinkamų taikomų taisyklių suradimą kiekvienai būsenai.
+* **Problemos atmintis**: joje saugomos žinios apie šiuo metu sprendžiamą problemą, t. y. paciento temperatūra ar kraujospūdis, ar jis turi uždegimą ir pan. Šios žinios dar vadinamos **statinėmis žiniomis**, nes jose pateikiama šiuo metu apie problemą turimų žinių momentinė kopija – vadinamoji *problemos būsena*.
+* **Žinių bazė**: joje pateikiamos ilgalaikės žinios apie probleminę sritį. Jos rankiniu būdu išgaunamos iš žmonių ekspertų ir konsultacijų metu nesikeičia. Kadangi jos leidžia pereiti iš vienos problemos būsenos į kitą, jos dar vadinamos **dinaminėmis žiniomis**.
+* **Išvadų darymo variklis**: koordinuoja visą problemos būsenų erdvės paieškos procesą ir prireikus užduoda naudotojui klausimus. Jis taip pat atsakingas už tinkamų taisyklių parinkimą kiekvienai būsenai.
 
-Pavyzdžiui, apsvarstykime ekspertų sistemą, kuri nustato gyvūną pagal jo fizines savybes:
+Pavyzdžiui, panagrinėkime šią ekspertinę sistemą, kuri pagal fizines savybes nustato gyvūną:
 
-![AND-ARBO medis](../../../../translated_images/lt/AND-OR-Tree.5592d2c70187f283.webp)
+![IRBA–ARBA medis](../../../../translated_images/lt/AND-OR-Tree.5592d2c70187f283.webp)
 
-> Paveikslėlis autorius [Dmitry Soshnikov](http://soshnikov.com)
+> Paveikslėlio autorius [Dmitry Soshnikov](http://soshnikov.com)
 
-Šis diagrama vadinama **AND-OR medis** ir yra grafinis gamybos taisyklių rinkinio atvaizdavimas. Medžio piešimas yra naudingas žinių iš ekspertų išgavimui pradžioje. Tačiau žinioms atstovauti kompiuteryje patogiau naudoti taisykles:
+Ši diagrama vadinama **IRBA–ARBA medžiu**, ir yra gamybos taisyklių rinkinio grafinis atvaizdas. Medį naudinga nubraižyti pradiniame žinių išgavimo iš eksperto etape. Žinioms pateikti kompiuteryje patogiau naudoti taisykles:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-Galite pastebėti, kad kiekviena sąlyga dešinėje taisyklės pusėje ir veiksmas iš esmės yra objektas-atributas-reikšmė (OAV) trejetai. **Darbinė atmintis** saugo OAV trejetus, kurie atitinka šiuo metu sprendžiamą problemą. **Taisyklių variklis** ieško taisyklių, kurių sąlyga yra tenkinama, ir jas taiko, pridedant naują trejetą į darbinę atmintį.
+Galite pastebėti, kad kiekviena sąlyga taisyklės kairėje pusėje ir veiksmas iš esmės yra objekto–atributo–reikšmės (OAV) trejetai. **Darbinėje atmintyje** saugomas OAV trejetų rinkinys, atitinkantis šiuo metu sprendžiamą problemą. Taisyklių **variklis** ieško taisyklių, kurių sąlyga yra įvykdyta, ir jas pritaiko, į darbinę atmintį įtraukdamas dar vieną trejetą.
 
-> ✅ Parašykite savo AND-OR medį patinkančia tema!
+> ✅ Sudarykite savo IRBA–ARBA medį jus dominančia tema!
 
-### Tiesioginis ir Atvirkštinis Išvedimas
+### Tiesioginis ir atgalinis išvadų darymas
 
-Aprašytas procesas vadinamas **tiesioginiu išvedimu**. Jis prasideda nuo pirminių duomenų apie problemą, esančių darbinėje atmintyje, ir vykdo šį samprotavimo ciklą:
+Pirmiau aprašytas procesas vadinamas **tiesioginiu išvadų darymu**. Jis prasideda nuo pradinių duomenų apie problemą, esančių darbinėje atmintyje, o tada vykdomas toks samprotavimo ciklas:
 
-1. Jei norimas atributas yra darbinėje atmintyje – sustokite ir pateikite rezultatą
-2. Ieškokite visų taisyklių, kurių sąlygos šiuo metu tenkinamos – gaunate **konflikto taisyklių rinkinį**.
-3. Atlikite **konflikto sprendimą** – pasirinkite vieną taisyklę, kuri bus įvykdyta šiame žingsnyje. Yra skirtingos konflikto sprendimo strategijos:
-   - Pasirinkite pirmą taikomą taisyklę žinių bazėje
-   - Pasirinkite atsitiktinę taisyklę
-   - Pasirinkite *specifiškesnę* taisyklę, t.y. atitinkančią daugiausiai sąlygų kairiajame šone (LHS)
-4. Taikykite pasirinktą taisyklę ir įterpkite naują žinių dalį į problemos būseną
-5. Kartokite nuo 1 žingsnio.
+1. Jei tikslinis atributas yra darbinėje atmintyje, sustokite ir pateikite rezultatą
+2. Ieškokite visų taisyklių, kurių sąlyga šiuo metu įvykdyta, – gaukite **konfliktų aibę** taisyklių.
+3. Atlikite **konflikto sprendimą** – pasirinkite vieną taisyklę, kuri bus vykdoma šiame žingsnyje. Konfliktą galima spręsti įvairiais būdais:
+   - Pasirinkti pirmą pritaikomą žinių bazės taisyklę
+   - Pasirinkti atsitiktinę taisyklę
+   - Pasirinkti *konkretesnę* taisyklę, t. y. tą, kurios kairiojoje pusėje tenkinama daugiausia sąlygų (LHS)
+4. Pritaikykite pasirinktą taisyklę ir įtraukite naują žinių elementą į problemos būseną
+5. Kartokite nuo 1-ojo žingsnio.
 
-Tačiau kai kuriais atvejais norime pradėti be jokių žinių apie problemą ir užduoti klausimus, kurie padėtų priartėti prie išvados. Pavyzdžiui, medicinos diagnozės metu mes įprastai nevykdome visų medicininių tyrimų iš anksto prieš pradedant diagnozuoti pacientą. Mes atliekame tyrimus tada, kai reikia priimti sprendimą.
+Tačiau kai kuriais atvejais galbūt norėsime pradėti nieko nežinodami apie problemą ir užduoti klausimus, kurie padėtų padaryti išvadą. Pavyzdžiui, nustatydami diagnozę, paprastai neatliekame visų medicininių tyrimų iš anksto, dar prieš pradėdami diagnozuoti pacientą. Verčiau tyrimus norime atlikti tada, kai reikia priimti sprendimą.
 
-Šis procesas gali būti modeliuojamas naudojant **atvirkštinį išvedimą**. Jį valdo **tikslo** paieška – atributo reikšmė, kurios norime rasti:
+Šį procesą galima modeliuoti naudojant **atgalinį išvadų darymą**. Jį lemia **tikslas** – atributo reikšmė, kurią siekiame nustatyti:
 
-1. Pasirinkite visas taisykles, kurios gali pateikti tikslo reikšmę (t.y. taisykles, kuriose tikslas yra dešinėje) – konfliktų rinkinys
-2. Jei nėra taisyklių šiam atributui arba yra taisyklė, kuri sako, kad reikia paklausti vartotojo reikšmės – paklauskite, kitaip:
-3. Panaudokite konflikto sprendimo strategiją, kad pasirinktumėte vieną taisyklę, kuri bus laikoma *hipoteze* – ją bandysime įrodyti
-4. Rekursyviai kartokite procesą visiems atributams taisyklės kairėje pusėje (LHS), bandydami įrodyti juos kaip tikslus
-5. Jei procesas bet kada nepavyksta – eikite prie kitos taisyklės 3 žingsnyje.
+1. Pasirinkite visas taisykles, pagal kurias galima gauti tikslo reikšmę (t. y. tas, kurių dešiniojoje pusėje yra tikslas („dešinioji pusė“)) – konfliktų aibę
+1. Jei šiam atributui nėra taisyklių arba yra taisyklė, nurodanti paklausti reikšmės naudotojo, paklauskite jo; kitu atveju:
+1. Naudokite konflikto sprendimo strategiją, kad pasirinktumėte taisyklę, kurią naudosime kaip *hipotezę* – bandysime ją įrodyti
+1. Kartokite procesą visiems taisyklės LHS esantiems atributams ir bandykite juos įrodyti kaip tikslus
+1. Jei bet kuriame etape procesas nepavyksta, 3-iajame žingsnyje pasirinkite kitą taisyklę.
 
-> ✅ Kokiose situacijose labiau tinka tiesioginis, o kokiose – atvirkštinis išvedimas?
+> ✅ Kokiose situacijose tinkamesnis tiesioginis išvadų darymas? O atgalinis?
 
-### Ekspertų sistemų įgyvendinimas
+### Ekspertinių sistemų įgyvendinimas
 
-Ekspertų sistemas galima įgyvendinti naudojant įvairius įrankius:
+Ekspertines sistemas galima įgyvendinti naudojant įvairias priemones:
 
-* Programavimas tiesiogiai aukšto lygio programavimo kalba. Tai nėra geriausia idėja, nes pagrindinis žinių bazės sistemos privalumas yra žinių ir išvedimo atskyrimas, o potencialiai problemų srities ekspertas turėtų galėti rašyti taisykles nesiimdamas išvedimo proceso detalių.
-* Naudojant **ekspertų sistemų apvalkalą** (shell), t.y. sistemą, specialiai sukurtą būti užpildyta žiniomis naudojant tam tikrą žinių atstovavimo kalbą.
+* Tiesiogiai programuojant jas kuria nors aukšto lygio programavimo kalba. Tai nėra geriausia mintis, nes pagrindinis žiniomis grindžiamos sistemos privalumas yra tas, kad žinios atskirtos nuo išvadų darymo, be to, probleminės srities ekspertas turėtų galėti rašyti taisykles nesuprasdamas išvadų darymo proceso detalių
+* Naudojant **ekspertinių sistemų karkasą**, t. y. sistemą, specialiai sukurtą žinioms pildyti naudojant tam tikrą žinių reprezentavimo kalbą.
 
-## ✍️ Užduotis: Gyvūnų atpažinimas
+## ✍️ Užduotis: išvadų apie gyvūnus darymas
 
-Žr. [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) kaip pavyzdį, įgyvendinant tiesioginio ir atvirkštinio išvedimo ekspertų sistemą.
+Žr. [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) pavyzdį, kaip įgyvendinti ekspertinę sistemą su tiesioginiu ir atgaliniu išvadų darymu.
 
-> **Pastaba**: Šis pavyzdys yra gana paprastas ir tik suteikia idėją, kaip atrodo ekspertų sistema. Kai pradėsite kurti tokią sistemą, pastebėsite „protingą“ elgesį tik pasiekę tam tikrą taisyklių skaičių – apie 200+. Tam tikru momentu taisyklės tampa pernelyg sudėtingos, kad visas jas atsimintumėte, ir tuomet galite pradėti klausti, kodėl sistema priima tam tikrus sprendimus. Tačiau svarbi žinių bazės sistemų charakteristika yra ta, kad visada galite *paaiškinti*, kaip buvo priimtas bet koks sprendimas.
+> **Pastaba**: Šis pavyzdys gana paprastas ir tik parodo, kaip atrodo ekspertinė sistema. Pradėję kurti tokią sistemą, joje pastebėsite šiokį tokį *intelektualų* elgesį tik sukūrę tam tikrą skaičių taisyklių – maždaug 200 ar daugiau. Galiausiai taisyklės tampa pernelyg sudėtingos, kad visas jas galėtumėte atsiminti, ir tuomet galite susimąstyti, kodėl sistema priima tam tikrus sprendimus. Tačiau svarbi žiniomis grindžiamų sistemų savybė yra ta, kad visada galite *paaiškinti* tiksliai, kaip buvo priimtas bet kuris sprendimas.
 
-## Ontologijos ir semantinis internetas
+## Ontologijos ir semantinis saitynas
 
-XX amžiaus pabaigoje kilo iniciatyva naudoti žinių atstovavimą žiniatinklio išteklių anotavimui, kad būtų įmanoma rasti išteklius, atitinkančius labai specifinius užklausimus. Ši iniciatyva vadinta **semantiniu internetu** ir remėsi keliomis sąvokomis:
+XX a. pabaigoje kilo iniciatyva naudoti žinių reprezentavimą interneto ištekliams anotuoti, kad būtų galima rasti išteklius, atitinkančius labai konkrečias užklausas. Ši iniciatyva buvo pavadinta **semantiniu saitynu**, ir rėmėsi keliomis sąvokomis:
 
-- Specialus žinių atstovavimo pagrindas, naudojantis **[aprašomąją logiką](https://en.wikipedia.org/wiki/Description_logic)** (DL). Ji panaši į rėmelių žinių atstovavimą, nes kuria objektų hierarchiją su savybėmis, tačiau turi formalią loginę semantiką ir išvedimą. Yra visa DL šeima, balansuojanti tarp išraiškingumo ir išvedimo algoritminio sudėtingumo.
-- Paskirstytas žinių atstovavimas, kai visos sąvokos yra reprezentuojamos globaliu URI identifikatoriumi, leidžiančiu kurti žinių hierarchijas, apimančias visą internetą.
-- XML pagrindu sukurtų kalbų šeima žinių aprašymui: RDF (Išteklių aprašymo pagrindas), RDFS (RDF schema), OWL (Ontologijų žiniatinklio kalba).
+- Speciali žinių reprezentacija, pagrįsta **[aprašymo logikomis](https://en.wikipedia.org/wiki/Description_logic)** (DL). Ji panaši į kadrų žinių reprezentaciją, nes sudaro objektų hierarchiją su savybėmis, tačiau turi formalią loginę semantiką ir išvadų darymo mechanizmą. Egzistuoja visa DL šeima, kurios nariai pasižymi skirtingu išraiškingumu ir išvadų darymo algoritminiu sudėtingumu.
+- Paskirstytas žinių reprezentavimas, kai visos sąvokos pateikiamos naudojant visuotinį identifikatorių, vadinamą IRI. Taip galima kurti visą internetą apimančias žinių hierarchijas.
+- Standartų šeima žinioms aprašyti: RDF (Išteklių aprašo sistema), RDFS (RDF schema)ir OWL (Žiniatinklio ontologijų kalba). RDF galima užrašyti keliais tekstiniais formatais, pavyzdžiui, Turtle ir RDF/XML, todėl RDF neapsiriboja XML.
 
-Vienas pagrindinių Semantinio tinklo konceptų yra **Ontologijos** sąvoka. Tai aiškus problemos srities formalaus žinių atvaizdavimo aprašymas. Paprasčiausia ontologija gali būti vien hierarchija objektų problemos srityje, tačiau sudėtingesnės ontologijos apims taisykles, kurias galima naudoti išvedimui.
+Viena pagrindinių semantinio žiniatinklio sąvokų yra **ontologija**. Tai aiškus problemų srities aprašas, naudojant tam tikrą formalų žinių vaizdavimo būdą. Paprasčiausia ontologija gali būti tiesiog problemų srities objektų hierarchija, tačiau sudėtingesnėse ontologijose pateikiamos ir išvadoms daryti naudojamos taisyklės.
 
-Semantiniame tinkle visi atvaizdavimai yra paremti tripletais. Kiekvienas objektas ir kiekvienas ryšys yra unikalūs identifikuojami pagal URI. Pavyzdžiui, jei norime nurodyti faktą, kad šis DI mokymas buvo sukurtas Dmitry Soshnikov 2022 m. sausio 1 d. – štai tripletai, kuriuos galime panaudoti:
+RDF kiekvieną faktą saugo kaip **trigubį**: subjekto, predikato ir objekto derinį. Subjektai ir predikatai paprastai identifikuojami IRI, kurie primena žiniatinklio adresus. Objektas gali būti IRI arba paprasta reikšmė, pavyzdžiui, data. Pavyzdžiui, šie iliustraciniai trigubiai nurodo sukūrimo datą ir kūrėją:
 
-<img src="../../../../translated_images/lt/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/lt/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Čia `http://www.example.com/terms/creation-date` ir `http://purl.org/dc/elements/1.1/creator` yra kai kurie gerai žinomi ir universaliai priimtini URI, išreiškiantys sąvokas *kūrėjas* ir *kūrimo data*.
+> ✅ `example.com` Sukūrimo datos identifikatorius yra iliustracinis, o ne standartizuotas terminas. Kūrėjo identifikatorius yra Dublin Core žodyno terminas.
 
-Sudėtingesniu atveju, jei norime apibrėžti kūrėjų sąrašą, galime naudoti kai kurias RDF apibrėžtas duomenų struktūras.
+RDF trigubiai primena anksčiau šioje pamokoje aptartus objekto–atributo–reikšmės trejetus, tik pavadinimai skiriasi. RDF subjektas atlieka anksčiau aptarto objekto vaidmenį, predikatas – atributo, o RDF objektas – reikšmės.
 
-<img src="../../../../translated_images/lt/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+Sudėtingesniu atveju, jei norime apibrėžti kūrėjų sąrašą, galime naudoti RDF apibrėžtas duomenų struktūras.
 
-> Aukščiau pateikti diagramos – [Dmitry Soshnikov](http://soshnikov.com)
+<img src="../../../../translated_images/lt/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-Semantinio tinklo kūrimas kažkiek buvo sulėtėjęs dėl paieškos variklių ir natūralios kalbos apdorojimo technologijų sėkmės, leidžiančios iš tekstų išgauti struktūruotus duomenis. Tačiau kai kuriose srityse vis dar dedamos didelės pastangos palaikyti ontologijas ir žinių bazes. Keletas dėmesio vertų projektų:
+> Aukščiau pateiktas diagramas sukūrė [Dmitry Soshnikov](http://soshnikov.com)
 
-* [WikiData](https://wikidata.org/) – tai mašinomis skaitomos žinių bazės rinkinys, susijęs su Wikipedia. Didžioji dalis duomenų gaunama iš Wikipedia *InfoBox'ų*, struktūruoto turinio dalių Wikipedia puslapiuose. Galite [užklausti](https://query.wikidata.org/) wikidata naudojant SPARQL – specialią užklausų kalbą Semantiniam tinklui. Štai pavyzdinė užklausa, rodanti populiariausias akių spalvas tarp žmonių:
+Semantinio žiniatinklio kūrimo pažangą tam tikra prasme pristabdė paieškos sistemų ir natūraliosios kalbos apdorojimo metodų sėkmė – jie leidžia iš teksto išgauti struktūrizuotus duomenis. Tačiau kai kuriose srityse vis dar dedama daug pastangų ontologijoms ir žinių bazėms palaikyti. Štai keli verti dėmesio projektai:
+
+* [WikiData](https://wikidata.org/) yra su Vikipedija susietų kompiuteriu nuskaitomų žinių bazių rinkinys. Dauguma duomenų išgaunami iš Vikipedijos *informacinių langelių*, – struktūrizuoto turinio dalių Vikipedijos puslapiuose. Galite [teikti užklausas](https://query.wikidata.org/) Wikidata duomenims SPARQL kalba – specialia semantinio žiniatinklio užklausų kalba. Štai pavyzdinė užklausa, kurioje pateikiamos populiariausios žmonių akių spalvos:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,51 +199,52 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) – dar viena pastanga, panaši į WikiData.
+* [DBpedia](https://www.dbpedia.org/) yra dar viena panaši iniciatyva kaip WikiData.
 
-> ✅ Jei norite eksperimentuoti kuriant savo ontologijas arba atidarant esamas, yra puikus vizualinis ontologijų redaktorius pavadintas [Protégé](https://protege.stanford.edu/). Atsisiųskite jį arba naudokite internetu.
+> ✅ Jei norite išbandyti savo ontologijų kūrimą arba atverti jau sukurtas, puikus vizualus ontologijų redaktorius yra [Protégé](https://protege.stanford.edu/). Atsisiųskite jį arba naudokitės internetu.
 
-<img src="../../../../translated_images/lt/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/lt/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Web Protégé redaktorius atidarytas su Romanovų šeimos ontologija. Nekšto Dmitry Soshnikov*
+*Web Protégé redaktorius su atverta Romanovų šeimos ontologija. Ekrano kopiją padarė Dmitry Soshnikov*
 
-## ✍️ Užduotis: Šeimos Ontologija
+## ✍️ Praktinė užduotis: šeimos ontologija
 
-Peržiūrėkite [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb), kuriame pateiktas pavyzdys, kaip naudojamos Semantinio tinklo technikos, siekiant spręsti šeimos santykių problemas. Naudosime šeimos medį, pateiktą įprasta GEDCOM formatu, ir šeimos santykių ontologiją, kad sudarytume visų šeimos ryšių grafą pasirinktai asmenų grupei.
 
-## Microsoft Sąvokų Grafas
+Žr. [šeimos ontologijos užrašinę](FamilyOntology.ipynb) – joje pateiktas pavyzdys, kaip semantinio žiniatinklio metodais galima daryti išvadas apie šeimos ryšius. Paimsime įprastu GEDCOM formatu pateiktą šeimos medį ir šeimos ryšių ontologiją bei sudarysime visų nurodytų asmenų šeimos ryšių grafą.
 
-Daugeliu atvejų ontologijos yra kruopščiai kuriamos ranka. Tačiau taip pat galima **iškasti** ontologijas iš nestruktūruotų duomenų, pavyzdžiui, natūralios kalbos tekstų.
+## „Microsoft Concept Graph“
 
-Vienas toks bandymas buvo atliktas Microsoft Research ir iš rezultatų gimė [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+Dažniausiai ontologijos kruopščiai kuriamos rankomis. Tačiau jas taip pat galima **išgauti** iš nestruktūrizuotų duomenų, pavyzdžiui, natūraliosios kalbos tekstų.
 
-Tai didelė subjektų grupė, apjungta naudojant `is-a` paveldėjimo santykį. Jis leidžia atsakyti į klausimus, kaip „Kas yra Microsoft?" – kurių atsakymas būtų panašus į „įmonė su tikimybe 0.87, ir prekės ženklas su tikimybe 0.75“.
+„Microsoft Research“ ėmėsi vieno tokio bandymo, kurio rezultatas – [„Microsoft Concept Graph“](https://www.microsoft.com/en-us/research/project/probase/) („Probase“ tyrimų projektas).
 
-Šis grafas prieinamas per REST API arba kaip didelis atsisiunčiamas tekstinis failas, kuriame išvardyti visi subjektų poros.
+Tai didelis objektų rinkinys, kuriame objektai sugrupuoti pagal `is-a` paveldėjimo ryšį. Jis leidžia atsakyti į tokius klausimus kaip „Kas yra Microsoft?“ – pavyzdžiui, atsakant, kad tai „įmonė, kurios tikimybė yra 0,87, ir prekės ženklas, kurio tikimybė yra 0,75“.
 
-## ✍️ Užduotis: Sąvokų Grafas
+Pradiniame projekte taip pat buvo paskelbtas atsisiunčiamas objektų porų tekstinis failas. Toliau pateiktoje praktinėje užduotyje naudojamas ConceptNet, o ne pradinė Microsoft Concept Graph API.
 
-Išbandykite [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) užrašų knygelę, kad sužinotumėte, kaip Microsoft Sąvokų Grafas gali būti panaudotas naujienų straipsniams suskirstyti į kelias kategorijas.
+## ✍️ Praktinė užduotis: sąvokų grafas
 
-## Išvados
+Išbandykite [sąvokų grafo užrašinę](MSConceptGraph.ipynb) ir sužinokite, kaip ConceptNet ryšiai gali padėti suskirstyti naujienų straipsnius į kelias kategorijas.
 
-Šiandien DI dažnai laikomas sinonimu *Mašininiam mokymuisi* ar *Neuroniniams tinklams*. Tačiau žmogus taip pat demonstruoja aiškų samprotavimą, kurio šiuo metu neuroniniai tinklai negali atlikti. Realiose sistemose aiškus samprotavimas vis dar naudojamas atliekant užduotis, kurioms reikalingi paaiškinimai arba galimybė kontroliuojamai keisti sistemos elgseną.
+## Išvada
+
+Šiais laikais DI dažnai laikomas sinonimu sąvokos *mašininis mokymasis* arba *neuroniniai tinklai*. Tačiau žmonės taip pat geba aiškiai samprotauti – to neuroniniai tinklai šiuo metu dar neatlieka. Realiojo pasaulio projektuose aiškus samprotavimas vis dar naudojamas užduotims, kurioms reikia paaiškinimų arba galimybės kontroliuojamai keisti sistemos elgesį, atlikti.
 
 ## 🚀 Iššūkis
 
-Šeimos ontologijos užrašų knygelėje, susijusioje su pamoka, yra galimybė eksperimentuoti su kitais šeimos ryšiais. Pabandykite atrasti naujų ryšių tarp žmonių šeimos medyje.
+Su šia pamoka susietoje šeimos ontologijos užrašinėje galite išbandyti kitus šeimos ryšius. Pabandykite atrasti naujų sąsajų tarp šeimos medžio žmonių.
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ai/quiz/4)
+## [Paskaitos pabaigos testas](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Peržiūra ir savarankiškas mokymasis
+## Kartojimas ir savarankiškas mokymasis
 
-Atlikite tyrimą internete, kad atrastumėte sritis, kuriose žmonės bandė kiekybiškai apibrėžti ir kodifikuoti žinias. Pažvelkite į Bloom taksonomiją ir grįžkite istorijoje, kaip žmonės stengėsi suprasti savo pasaulį. Tyrinėkite Linnaeus darbą organizmų taksonomijai kurti, ir stebėkite, kaip Dmitrijus Mendelejevas sukūrė cheminio elementų aprašymo ir grupavimo būdą. Kokius kitus įdomius pavyzdžius galite rasti?
+Pasidomėkite internete, kuriose srityse žmonės bandė kiekybiškai įvertinti ir susisteminti žinias. Peržvelkite Bloomo taksonomiją ir grįžkite į istoriją, kad sužinotumėte, kaip žmonės bandė suprasti pasaulį. Susipažinkite su Linėjaus darbais kuriant organizmų taksonomiją ir pažiūrėkite, kaip Dmitrijus Mendelejevas sukūrė cheminių elementų aprašymo bei grupavimo sistemą. Kokių dar įdomių pavyzdžių galite rasti?
 
-**Namų darbas**: [Sukurkite Ontologiją](assignment.md)
+**Užduotis**: [Sukurkite ontologiją](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Atsakomybės apribojimas**:
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas gimtąja kalba turi būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojame naudoti profesionalų žmogaus vertimą. Mes neatsakome už bet kokius nesusipratimus ar neteisingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
