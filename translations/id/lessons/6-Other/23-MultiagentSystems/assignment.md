@@ -1,10 +1,12 @@
 # Tugas NetLogo
 
-Ambil salah satu model dari perpustakaan NetLogo dan gunakan untuk mensimulasikan situasi kehidupan nyata sedekat mungkin. Contoh yang baik adalah mengubah model Virus di folder Alternative Visualizations untuk menunjukkan bagaimana model tersebut dapat digunakan untuk memodelkan penyebaran COVID-19. Bisakah Anda membuat model yang meniru penyebaran virus di kehidupan nyata?
+Ambil salah satu model dari pustaka NetLogo dan gunakan untuk mengeksplorasi situasi nyata. Misalnya, buka **Virus** model (di Pustaka Model, di bawah *Biology*) dan sesuaikan untuk mengeksplorasi bagaimana perubahan tingkat kontak memengaruhi wabah yang disimulasikan. Jelaskan asumsi model Anda dan hal-hal yang tidak dicakupnya. Simulasi sederhana bukanlah prediksi wabah nyata yang dapat diandalkan.
 
-Tunjukkan hasil kerja Anda dengan menyimpan salinan dan membuat video demo yang menjelaskan bagaimana model tersebut terhubung dengan situasi dunia nyata.
+Simpan salinannya dan jelaskan hubungan model tersebut dengan situasi di dunia nyata. Anda dapat membuat demo video dengan teks keterangan atau menyediakan panduan tertulis yang mudah diakses, disertai tangkapan layar dan deskripsi.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

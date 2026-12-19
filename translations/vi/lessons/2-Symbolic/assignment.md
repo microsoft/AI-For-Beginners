@@ -1,8 +1,10 @@
-# Xây dựng một Ontology
+# Xây dựng một bản thể luận
 
-Xây dựng một cơ sở tri thức là việc phân loại một mô hình đại diện cho các sự thật về một chủ đề. Hãy chọn một chủ đề - như một người, một địa điểm, hoặc một vật - và sau đó xây dựng một mô hình về chủ đề đó. Sử dụng một số kỹ thuật và chiến lược xây dựng mô hình được mô tả trong bài học này. Một ví dụ có thể là tạo một ontology về phòng khách với đồ nội thất, đèn, v.v. Phòng khách khác với nhà bếp như thế nào? Phòng tắm thì sao? Làm thế nào để bạn biết đó là phòng khách chứ không phải phòng ăn? Sử dụng [Protégé](https://protege.stanford.edu/) để xây dựng ontology của bạn.
+Xây dựng cơ sở tri thức là việc phân loại một mô hình biểu diễn các sự kiện về một chủ đề. Hãy chọn một chủ đề — chẳng hạn như một người, một địa điểm hoặc một sự vật — rồi xây dựng mô hình về chủ đề đó. Hãy áp dụng một số kỹ thuật và chiến lược xây dựng mô hình được mô tả trong bài học này. Ví dụ, bạn có thể tạo một bản thể luận về phòng khách với đồ nội thất, đèn và những thứ tương tự. Phòng khách khác nhà bếp như thế nào? Còn phòng tắm thì sao? Làm sao bạn biết đó là phòng khách chứ không phải phòng ăn? Hãy sử dụng [Protégé](https://protege.stanford.edu/) để xây dựng bản thể luận của bạn.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

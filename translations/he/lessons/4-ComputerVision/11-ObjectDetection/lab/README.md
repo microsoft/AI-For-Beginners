@@ -1,14 +1,14 @@
-# זיהוי ראשים באמצעות Hollywood Heads Dataset
+# זיהוי ראשים באמצעות מערך הנתונים Hollywood Heads Dataset
 
-מטלת מעבדה מתוך [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+מטלת מעבדה מתוך [תוכנית הלימודים AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
-## משימה
+## המשימה
 
-ספירת מספר האנשים בזרם מצלמות אבטחה היא משימה חשובה שתאפשר לנו להעריך את מספר המבקרים בחנויות, שעות העומס במסעדות, ועוד. כדי לפתור משימה זו, עלינו להיות מסוגלים לזהות ראשים של בני אדם מזוויות שונות. כדי לאמן מודל לזיהוי אובייקטים שיזהה ראשים של בני אדם, ניתן להשתמש ב-[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
+ספירת האנשים בזרם הווידאו ממצלמת מעקב היא משימה חשובה, המאפשרת לנו להעריך את מספר המבקרים בחנויות, את שעות העומס במסעדה וכדומה. כדי לפתור את המשימה הזאת, עלינו להיות מסוגלים לזהות ראשים של בני אדם מזוויות שונות. כדי לאמן מודל לזיהוי אובייקטים שיזהה ראשים של בני אדם, נוכל להשתמש ב [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## מערך הנתונים
 
-[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) מכיל 369,846 ראשים של בני אדם שסומנו ב-224,740 פריימים מסרטי הוליווד. הוא מסופק בפורמט [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC), שבו לכל תמונה יש גם קובץ תיאור XML שנראה כך:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) מכיל 369,846 ראשים של בני אדם שסומנו ב-224,740 פריימים מסרטים הוליוודיים. הוא מסופק בפורמט [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) , שבו לכל תמונה יש גם קובץ תיאור XML שנראה כך:
 
 ```xml
 <annotation>
@@ -48,21 +48,25 @@
 </annotation>
 ```
 
-במערך נתונים זה יש רק מחלקה אחת של אובייקטים `head`, ולכל ראש מתקבלים הקואורדינטות של תיבת הגבול. ניתן לנתח את קבצי ה-XML באמצעות ספריות Python, או להשתמש ב-[ספרייה זו](https://pypi.org/project/pascal-voc/) כדי לעבוד ישירות עם פורמט PASCAL VOC.
+במערך הנתונים הזה יש רק מחלקה אחת של אובייקטים `head`, ולכל ראש מתקבלות הקואורדינטות של תיבת התחימה. אפשר לנתח את קובצי ה-XML באמצעות ספריות Python, או להשתמש ב [בספרייה הזאת](https://pypi.org/project/pascal-voc/) כדי לעבוד ישירות עם פורמט PASCAL VOC.
 
-## אימון זיהוי אובייקטים
+## אימון מודל לזיהוי אובייקטים 
 
-ניתן לאמן מודל לזיהוי אובייקטים באחת מהדרכים הבאות:
+אפשר לאמן מודל לזיהוי אובייקטים באחת מהדרכים הבאות:
 
-* שימוש ב-[Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) וב-API של Python כדי לאמן את המודל בענן באופן תכנותי. Custom Vision לא יוכל להשתמש ביותר מכמה מאות תמונות לאימון המודל, ולכן ייתכן שתצטרכו להגביל את מערך הנתונים.
-* שימוש בדוגמה מתוך [המדריך של Keras](https://keras.io/examples/vision/retinanet/) לאימון מודל RetunaNet.
-* שימוש במודול המובנה [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) ב-torchvision.
+* שימוש בדוגמה מתוך [המדריך של Keras](https://keras.io/examples/vision/retinanet/) כדי לאמן מודל RetinaNet.
+* שימוש במודל RetinaNet של [torchvision](https://pytorch.org/vision/stable/models/retinanet.html).
+* כוונון עדין של גלאי שאומן מראש מתוך torchvision, כפי שמתואר במדריך [לכוונון עדין של זיהוי אובייקטים ב-TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). המחברת [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) מדגימה כיצד לטעון גלאי שאומן מראש ולהפעיל אותו.
+
+Azure Custom Vision הייתה אפשרות עננית נוספת, אך Microsoft תפרוש אותה ב-25 בספטמבר 2028. ראו את [הנחיות ההעברה](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) אם אתם כבר משתמשים בה. הגישות המקומיות שלעיל אינן דורשות מנוי לשירות ענן.
 
 ## מסקנות
 
-זיהוי אובייקטים הוא משימה שנדרשת לעיתים קרובות בתעשייה. למרות שישנם שירותים שיכולים לבצע זיהוי אובייקטים (כגון [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), חשוב להבין כיצד זיהוי אובייקטים פועל ולהיות מסוגלים לאמן מודלים בעצמכם.
+לעיתים קרובות נדרש זיהוי אובייקטים בתעשייה. הבנת אופן פעולתו עוזרת לכם להעריך ולאמן מודלים עבור הנתונים שלכם.
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

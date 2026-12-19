@@ -1,317 +1,245 @@
 # AGENTS.md
 
+הנחיות לסוכני קידוד מבוססי בינה מלאכותית ולאנשים שעובדים איתם, בנושא **AI for Beginners**. קראו את הקובץ הזה לפני שתשנו דבר. מי שתורמים באופן ידני צריכים לקרוא גם את [CONTRIBUTING.md](./CONTRIBUTING.md) גם כן.
+
+נבדק לאחרונה: 2026-12-12. אם מקור מתוארך מאוחר יותר (דף מחזור החיים של ספק, הערות גרסה של ספרייה) סותרים את הקובץ הזה, יש לפעול לפי המקור המאוחר יותר. לאחר מכן יש לעדכן את הקובץ הזה.
+
+## כללים שחלים תמיד
+
+1. **אנגלית בלבד. לעולם אין לערוך תרגומים.** כל התרגומים נוצרים באופן אוטומטי באמצעות [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). אין ליצור, לערוך, לשנות שם, להעביר או למחוק קובץ מתורגם. יש לשלוח משוב על שפה לפרויקט Co-op Translator, ולא למאגר הזה. ראו [התרגומים נוצרים באופן אוטומטי](#translations-are-generated-automatically).
+2. **אין להשתמש במודלים שהוצאו משימוש.** אין להשתמש במודל שהוצא משימוש, שהופסק, מדור קודם או בתצוגה מקדימה בדוגמה, בתרגיל, במעבדה או בהוראה כלשהם. רצוי שנותרו לכל מודל לפחות שישה חודשי זמינות שפורסמה. כשמוצאים מודל שהוצא משימוש, יש להחליף אותו, ואז להריץ מחדש ולתקן כל דוגמת קוד ותרגיל שהשתמשו בו עד שכולם יפעלו. ראו [המודלים חייבים להיות עדכניים ונתמכים](#models-must-be-current-and-supported).
+3. **ציינו מה הרצתם.** הריצו את מה ששיניתם. תייגו כל בדיקה כ `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` או `NOT RUN`, ולעולם אל תציגו אחת כאחרת. ראו [ראיות](#evidence-what-ran-and-what-did-not).
+4. **כתבו למתחילים.** השתמשו במילים פשוטות ובצעדים קטנים, והסבירו כל מונח כשהוא מופיע לראשונה.
+5. **השאירו סודות ומקורות פרטיים מחוץ למאגר.** אין לכלול מפתחות, אסימונים, נקודות קצה, נתונים אישיים או כתובות URL של מקורות חבילות פרטיים בקוד, במחברות, בפלטים שמורים או במסמכים.
+6. **בקשו אישור מראש** לפני הוספת תלות, מחיקת שיעור או מחברת, שינוי מבנה הקורס או עריכת דבר כלשהו תחת `.github/`.
+7. **אין לדחוף, למזג, לסגור או להגיב ב-GitHub** אלא אם האדם שאתם עובדים עבורו מבקש זאת.
+
 ## סקירת הפרויקט
 
-AI for Beginners הוא תוכנית לימודים מקיפה בת 12 שבועות ו-24 שיעורים המכסה את יסודות הבינה המלאכותית. מאגר חינוכי זה כולל שיעורים מעשיים באמצעות Jupyter Notebooks, חידונים ומעבדות מעשיות. התוכנית כוללת:
+AI for Beginners הוא תוכנית לימודים חינמית בת 12 שבועות הכוללת 24 שיעורים. כל שיעור משלב חומר קריאה, מחברות Jupyter (רבות מהן גם ב-PyTorch וגם ב-TensorFlow/Keras), מעבדות בחלק מהנושאים וחידון. הלומדים הם מתחילים, ורבים מהם סטודנטים שעובדים על הפרויקט הראשון שלהם.
 
-- בינה מלאכותית סימבולית עם ייצוג ידע ומערכות מומחה
-- רשתות נוירונים ולמידה עמוקה עם TensorFlow ו-PyTorch
-- טכניקות וארכיטקטורות של ראייה ממוחשבת
-- עיבוד שפה טבעית (NLP) כולל transformers ו-BERT
-- נושאים מתקדמים: אלגוריתמים גנטיים, למידה מחזקת, מערכות מרובות סוכנים
-- אתיקה בבינה מלאכותית ועקרונות AI אחראי
+נושאים: בינה מלאכותית סימבולית ומערכות מומחה, רשתות עצביות, ראייה ממוחשבת, עיבוד שפה טבעית, אלגוריתמים גנטיים, למידת חיזוק, מערכות מרובות סוכנים ואתיקה של בינה מלאכותית. תוספות רשות שמשתמשות במודלים מתארחים מציינות זאת בראש השיעור, כי הן עשויות לעלות כסף.
 
-**טכנולוגיות מרכזיות:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (לאפליקציית החידונים)
+טכנולוגיות עיקריות: Python, Jupyter, PyTorch, TensorFlow ו-Keras, OpenCV, scikit-learn, Gensim ו-Hugging Face Transformers. אפליקציית החידונים משתמשת ב-Vue 3, ב-Vite וב-Playwright. אתר התיעוד נבנה באמצעות Docsify מתוך `index.html` ומתפרסם בכתובת <https://microsoft.github.io/AI-For-Beginners/>.
 
-**ארכיטקטורה:** מאגר תוכן חינוכי עם Jupyter Notebooks מאורגנים לפי תחומי נושא, בתוספת אפליקציית חידונים מבוססת Vue.js ותמיכה רחבה בריבוי שפות.
+## מפת המאגר
 
-## פקודות התקנה
-
-### סביבת פיתוח ראשית (Python/Jupyter)
-
-התוכנית מיועדת להרצה עם Python ו-Jupyter Notebooks. הגישה המומלצת היא שימוש ב-miniconda:
-
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
-
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### חלופה: שימוש ב-devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### התקנת אפליקציית החידונים
-
-אפליקציית החידונים היא אפליקציית Vue.js נפרדת הממוקמת ב-`etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## זרימת עבודה בפיתוח
-
-### עבודה עם Jupyter Notebooks
-
-1. **פיתוח מקומי:**
-   - הפעלת סביבת conda: `conda activate ai4beg`
-   - הפעלת Jupyter: `jupyter notebook` או `jupyter lab`
-   - ניווט לתיקיות השיעורים ופתיחת קבצי `.ipynb`
-   - הרצת תאים באופן אינטראקטיבי כדי לעקוב אחר השיעורים
-
-2. **VS Code עם הרחבת Python:**
-   - פתיחת המאגר ב-VS Code
-   - התקנת הרחבת Python
-   - VS Code מזהה ומשתמש אוטומטית בסביבת conda
-   - פתיחת קבצי `.ipynb` ישירות ב-VS Code
-
-3. **פיתוח בענן:**
-   - **GitHub Codespaces:** לחיצה על "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** שימוש בתג Binder ב-README כדי להפעיל בדפדפן
-   - הערה: ל-Binder יש משאבים מוגבלים ומגבלות גישה מסוימות לאינטרנט
-
-### תמיכה ב-GPU לשיעורים מתקדמים
-
-שיעורים מאוחרים יותר נהנים משמעותית מהאצת GPU:
-
-- **Azure Data Science VM:** שימוש ב-NC-series VMs עם תמיכה ב-GPU
-- **Azure Machine Learning:** שימוש בתכונות מחברת עם חישוב GPU
-- **Google Colab:** העלאת מחברות בנפרד (תמיכה חינמית ב-GPU)
-
-### פיתוח אפליקציית החידונים
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## הוראות בדיקה
-
-זהו מאגר חינוכי המתמקד בתוכן לימודי ולא בבדיקת תוכנה. אין מערך בדיקות מסורתי.
-
-### גישות אימות:
-
-1. **Jupyter Notebooks:** הרצת תאים ברצף כדי לוודא שדוגמאות הקוד פועלות
-2. **בדיקת אפליקציית החידונים:** בדיקה ידנית דרך שרת הפיתוח
-3. **אימות תרגומים:** בדיקת תוכן מתורגם בתיקיית `translations/`
-4. **Linting לאפליקציית החידונים:** `npm run lint` ב-`etc/quiz-app/`
-
-### הרצת דוגמאות קוד:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## סגנון קוד
-
-### סגנון קוד Python
-
-- מוסכמות Python סטנדרטיות לקוד חינוכי
-- קוד ברור וקריא המעדיף למידה על פני אופטימיזציה
-- הערות המסבירות מושגים מרכזיים
-- ידידותי ל-Jupyter Notebook: תאים צריכים להיות עצמאיים ככל האפשר
-- אין דרישות linting מחמירות לתוכן השיעורים
-
-### JavaScript/Vue.js (אפליקציית החידונים)
-
-- תצורת ESLint ב-`etc/quiz-app/package.json`
-- הרצת `npm run lint` לבדיקה ותיקון אוטומטי של בעיות
-- מוסכמות Vue 2.x
-- ארכיטקטורה מבוססת רכיבים
-
-### ארגון קבצים
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## בנייה ופריסה
+| חלק | תיקייה | שיעורים |
+|---|---|---|
+| הגדרה | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. מבוא | `lessons/1-Intro/` | 01 מבוא והיסטוריה של הבינה המלאכותית |
+| II. בינה מלאכותית סימבולית | `lessons/2-Symbolic/` | 02 ייצוג ידע ומערכות מומחה |
+| III. רשתות עצביות | `lessons/3-NeuralNetworks/` | 03 פרספטרון, 04 המסגרת שלכם, 05 PyTorch, Keras והתאמת יתר |
+| IV. ראייה ממוחשבת | `lessons/4-ComputerVision/` | 06 OpenCV, 07 רשתות CNN, 08 למידת העברה, 09 מקודדים אוטומטיים ו-VAEs, 10 GANs והעברת סגנון, 11 זיהוי אובייקטים, 12 סגמנטציה, 12a מעבדת תמונות MAI (רשות) (`X1-MAIVision`, מתארח, עולה כסף) |
+| V. עיבוד שפה טבעית | `lessons/5-NLP/` | 13 ייצוג טקסט, 14 הטמעות, 15 מידול שפה, 16 רשתות RNN, 17 רשתות גנרטיביות, 18 Transformers ו-BERT, 19 זיהוי ישויות בעלות שם, 20 מודלי שפה גדולים |
+| VI. טכניקות נוספות | `lessons/6-Other/` | 21 אלגוריתמים גנטיים, 22 למידת חיזוק עמוקה, 23 מערכות מרובות סוכנים |
+| VII. אתיקה | `lessons/7-Ethics/` | 24 אתיקה של בינה מלאכותית ובינה מלאכותית אחראית |
+| VIII. תוספות | `lessons/X-Extras/` | 25 רשתות רב-מודליות, CLIP ו-VQGAN (`X1-MultiModal`). מעבדות רשות: Foundry Local (`X2-FoundryLocal`, פועל במחשב שלכם), Microsoft Foundry (`X3-Foundry`, מתארח, עולה כסף) והטמעות באמצעות מודל מקומי (`X4-Embeddings`) |
 
-### תוכן Jupyter
+תיקיית שיעור מכילה בדרך כלל `README.md`, מחברת אחת או יותר (`*.ipynb`), ולפעמים גם `lab/` תיקייה עם קובץ משלה `README.md`. קובץ ה- [README.md](./README.md) מכיל את טבלת השיעורים המוסמכת עם קישורים.
 
-אין צורך בתהליך בנייה - Jupyter Notebooks מבוצעים ישירות.
+## התרגומים נוצרים באופן אוטומטי
 
-### אפליקציית החידונים
+כל התרגומים של הקורס הזה מבוצעים באופן אוטומטי באמצעות [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) מתוך המקור באנגלית. יש להתייחס לכל קובץ מתורגם כפלט שנוצר אוטומטית.
+
+**אין לבצע שינויים ידניים בתרגומים.** לעולם אין ליצור, לערוך, לשנות שם, להעביר, לעצב מחדש או למחוק:
+
+- `translations/` וגם `translated_images/` בשורש המאגר.
+- כל תיקייה אחרת ששמה `translations`, לדוגמה `lessons/1-Intro/translations/` וגם `etc/quiz-app/src/assets/translations/`. האחרונה מכילה גם את נתוני החידונים שנוצרו באנגלית בתיקיית `en/` שלה.
+- כל קובץ ששמו כולל קוד שפה, לדוגמה `README.ja.md`.
+
+שינויים ידניים יוחלפו בפעם הבאה שהמתרגם יפעל, ויגרמו לפערים בין השפות.
+
+| מצאתם | מה לעשות |
+|---|---|
+| טעות בשיעור, במחברת או בשאלת חידון באנגלית | תקנו את המקור באנגלית בבקשת משיכה כאן. התרגומים יתעדכנו אוטומטית. |
+| ניסוח שגוי או לא טבעי, עיצוב שבור או טקסט שלא תורגם לשפה מסוימת | אל תתקנו את הקובץ המתורגם. פתחו דיווח בעיה ב- [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). השתמשו בטופס **משוב על תרגום** . |
+| בקשה להוספת שפה חדשה | פתחו דיווח בעיה ב-Azure/co-op-translator באמצעות הטופס **בקשת תמיכה בשפה** . רשימת [השפות הנתמכות](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) מופיעה שם. |
+| קובץ ה-JSON של החידון שנוצר נראה שגוי או לא עדכני | ערכו את המקור באנגלית `etc/quiz-src/questions-en.txt`. ציינו בבקשת המשיכה שעל מתחזק ליצור מחדש את קובץ ה-JSON באמצעות `etc/quiz-src/qzmkjson.py`. אל תערכו את קובץ ה-JSON. |
+
+כללים לסוכנים:
+
+- השמיטו את התיקיות האלה מכל חיפוש, החלפה, מעצב קוד, בדיקת קישורים, הרצת מחברות ויצירת תמונת מצב. יחד הן מכילות יותר מ-90% מהקבצים שבמעקב, ולכן חיפוש לא מסונן בכל המאגר איטי ומלא ברעש.
+- אם מישהו מבקש מכם לערוך קובץ מתורגם, הסבירו את המדיניות והפנו אותו במקום זאת לדיווחי הבעיות של Co-op Translator.
+- לפני שתסיימו, הריצו `git diff --name-only origin/main...HEAD` ואשרו שאף נתיב אינו מכיל `translations` או `translated_images`.
+- כדי לשכפל את המאגר ללא התרגומים, השתמשו ב-sparse checkout שמוצג ב-README שבשורש המאגר.
+
+## המודלים חייבים להיות עדכניים ונתמכים
+
+הקורס הזה מלמד באמצעות מודלים אמיתיים, לכן שיעור שמזכיר מודל שהופסק הוא שיעור פגום. הכללים האלה חלים על כל מודל ש- **דוגמת קוד, תרגיל, מעבדה, מטלה או הוראה מסוג "נסו זאת"** מבקשים מהלומד להשתמש בו, בין אם הוא מתארח ובין אם הוא פועל מקומית.
+
+### דרישות
+
+1. **לא הוצא משימוש.** לפי תיעוד מחזור החיים של הספק עצמו, אסור שהמודל יהיה בתהליך הוצאה משימוש, שהוצא משימוש, מדור קודם או בתצוגה מקדימה. רק מודלים שזמינים באופן כללי עומדים בדרישה.
+2. **רצוי שתישאר לפחות חצי שנה של זמינות.** על הספק לפרסם שהמודל יישאר זמין לפחות שישה חודשים לאחר התאריך שבו בדקתם זאת. תאריך הבדיקה שלכם ועוד שישה חודשים קלנדריים הם המועד האחרון, ותאריכי הוצאת המודל משימוש והפסקת זמינותו צריכים לחול לאחריו. בבדיקה שנערכת ב-2026-12-11, המועד האחרון הוא 2027-06-11. אם נותר פחות זמן, בחרו מודל אחר. השאירו אותו רק אם מתחזק מאשר זאת בבקשת המשיכה והשיעור מציין מתי הוא יוצא משימוש.
+3. **ראיות, לא זיכרון.** הידע שלכם על שמות מודלים, גרסאות ותאריכי הפסקת זמינות אינו עדכני. קראו את דף מחזור החיים העדכני של הספק ותעדו את שם המודל והגרסה המדויקים, את האזור ואת סוג הפריסה כשהדבר רלוונטי, את קישור המקור, את תאריך הבדיקה, את השלב ואת תאריכי ההוצאה משימוש והפסקת הזמינות. אם הספק אינו מפרסם תאריכים, סמנו את המודל כ- `UNVERIFIED` והעדיפו מודל שכן מפרסם אותם.
+4. **מזהים מדויקים.** ציינו את המודל ואת הגרסה המדויקים. אל תסתמכו על `latest`, `default` או על `auto` כינויים, או על שם פריסה שעלול להפנות בשקט למודל אחר.
+5. **מודלים בקוד, יכולות בפרוזה.** בטקסט הסברי, תארו מה סוג מסוים של מודל עושה והוסיפו קישור לקטלוג המודלים של הספק. כששיעור חייב לציין מודל, הוסיפו לצדו "נבדק בתאריך <date>".
+6. **גם מודלים בעלי משקולות פתוחות וספריות נחשבים.** נקודת ביקורת זמינה רק אם עדיין אפשר להוריד את הגרסה שנקבעה ולטעון אותה באמצעות גרסת הספרייה שנקבעה. ספרייה שהפסיקה לתמוך בה, קישור הורדה שהוסר או חבילה שאינה מתוחזקת הם תלות שהוצאה משימוש. השתמשו ב-API העדכני של הספרייה לטעינת משקולות.
+
+### אזכורים היסטוריים אינם דוגמאות
+
+אם משפט מתאר היסטוריה ("GPT-3 הופיע בשנת 2020"), השאירו את השם המקורי. אם קוראים עלולים לטעות ולחשוב שמדובר במשהו שאפשר להשתמש בו כיום, ציינו שהוא היסטורי או שהוצא משימוש. אם שיעור מציין מודל כדוגמה שהלומד יכול להריץ או להעתיק, עדכנו אותו ואמתו שהדוגמה פועלת.
+
+### כשאתם מוצאים מודל שהוצא משימוש
+
+1. **מצאו כל שימוש** בתוכן באנגלית: קוד של מחברות ופלטים שמורים, סקריפטים, טקסט של שיעורים, מעבדות ומטלות, שאלות חידון ב- `etc/quiz-src/questions-en.txt`, תרשימים והתיאורים שלהם, קובצי דרישות, תצורה וברירות מחדל שמוסתרות בתוך קריאה לספרייה. דלגו על תיקיות התרגומים.
+2. **בחרו תחליף** מתוך התיעוד של הספק עצמו: זמין באופן כללי, רצוי שנותרו לו שישה חודשי זמינות או יותר, ועם מסלול גישה ועלות דומים ככל האפשר. אם מסלול הגישה או העלות משתנים, ציינו זאת בשיעור.
+3. **עדכנו כל דבר שמזכיר את המודל:** קוד, פרוזה, פלטים צפויים, צילומי מסך, תרשימים והטקסט החלופי שלהם, שאלות ותשובות לחידון, שמות שקובעו בקוד, מגבלות ומחירים.
+4. **אמתו שוב ושוב עד שהכול פועל.** הריצו מההתחלה ועד הסוף בסביבה חדשה כל דוגמת קוד, מחברת, תרגיל ומעבדה שמשתמשים בתחליף. אל תדלגו על תאים ואל תשאירו פלטים שמורים שאינם עדכניים. בדקו שהפלטים תואמים למה שמתואר בטקסט, שקוד הפתיחה של התרגיל והפתרונות פועלים שניהם, ושעדיין אפשר להשיג את מטרת המעבדה. דוגמה אינה מוכנה עד שהיא פועלת במלואה. אם אינכם יכולים להריץ משהו כי (הוא דורש גישה בתשלום או גישה מוגבלת), סמנו אותו כ- `NOT RUN`, הסבירו מדוע ובקשו ממתחזק להריץ אותו לפני המיזוג. לעולם אל תכתבו "אמור לעבוד".
+5. **הריצו את הבדיקה המקדימה של מחזור החיים** והדביקו את רשומת הבדיקה בבקשת המשיכה.
+6. **תעדו את השינוי** ב- [changelog.md](./changelog.md) ועדכנו את תאריכי "נבדק בתאריך".
+
+### כלי בדיקה מקדימה
+
+הכלים שב- [וכדומה/model-preflight](./etc/model-preflight/README.md) משתמשים רק בספרייה הסטנדרטית של Python ואינם מבצעים קריאות רשת. יש לספק לבדיקה המקדימה של מחזור החיים שני קובצי JSON: מצאי של הדוגמאות ורשומות מחזור החיים שהעתקתם מתיעוד הספק:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### אתר תיעוד
+תאריך הייחוס הוא היום (UTC). הוסיפו `--reference-date YYYY-MM-DD` כדי לחזור על בדיקה קודמת. קוד יציאה 0 פירושו ACCEPTED, קוד 1 פירושו REJECTED וקוד 2 פירושו NOT EXECUTED (לא הוכח דבר; אין זו אישור). הכלי דוחה מודל שתאריך הוצאתו משימוש או הפסקת זמינותו חל במועד האחרון או לפניו, ומקבל רק מודלים שזמינים באופן כללי. `etc/model-preflight/foundry_local_preflight.py` בודק אם אפשר להשתמש בכינוי של Foundry Local בשיעור. תוצאה שהתקבלה היא רשומה מתוארכת, לא ערובה: הריצו את הבדיקה שוב לפני המיזוג, מדי חודש ומיד לאחר כל הודעה מהספק. בכוונה אין רשימה של מודלים מאושרים.
 
-המאגר משתמש ב-Docsify לתיעוד:
-- `index.html` משמש כנקודת כניסה
-- אין צורך בבנייה - מוגש ישירות דרך GitHub Pages
-- גישה בכתובת: https://microsoft.github.io/AI-For-Beginners/
+## הגדרה והרצה
 
-## הנחיות לתרומה
+- השתמשו ב־Python 3.11 או 3.12. הגרסאות המקובעות של TensorFlow, Keras ו־Gensim אינן מותקנות בגרסאות אחרות (עיינו ב־ [troubleshoot.md](./troubleshoot.md)). פעלו לפי ההוראות שב־ [how-to-run.md](./lessons/0-course-setup/how-to-run.md) כדי ליצור את סביבת הקורס מתוך `environment.yml` וגם מתוך `requirements.txt`. השתמשו ב־ `.devcontainer/` עבור Codespaces וב־ `binder/` עבור Binder, שמשאביו מוגבלים.
+- השתמשו בסביבה נפרדת לכל מחסנית תלויות שאינה תואמת, למשל לשיעורי TensorFlow ו־Keras ולשיעורי NLP ב־PyTorch. אל תערבבו ביניהן כדי להריץ הכול בפקודה אחת.
+- לשיעורים עשויות להיות תלויות משלהם `requirements.txt`. התקינו אותן לפני הרצת השיעור.
+- מחברות מורידות נתונים ומודלים בהרצה הראשונה, עשויות לכתוב קבצים לתיקיית השיעור ועלולות להימשך זמן רב במעבד. קראו תחילה את הקוד, הריצו מחברת כבדה אחת בכל פעם והגדירו מגבלת זמן לכל תא. אל תבצעו commit לנתונים שהורדו.
+- עזרה בנושא GPU: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` וגם `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow אינו משתמש ב־GPU ב־Windows מקורי. לעבודת GPU השתמשו ב־WSL2, ב־Azure Machine Learning או ב־Google Colab.
+- תיקונים נוספים מופיעים ב־ [troubleshoot.md](./troubleshoot.md).
 
-### תהליך Pull Request
+## בדיקות ו־CI
 
-1. **פורמט כותרת:** כותרות ברורות ותיאוריות המתארות את השינוי
-2. **דרישת CLA:** יש לחתום על Microsoft CLA (בדיקה אוטומטית)
-3. **הנחיות תוכן:**
-   - שמירה על מיקוד חינוכי וגישה ידידותית למתחילים
-   - בדיקת כל דוגמאות הקוד במחברות
-   - הבטחת הרצת מחברות מקצה לקצה
-   - עדכון תרגומים אם משנים תוכן באנגלית
-4. **שינויים באפליקציית החידונים:** הרצת `npm run lint` לפני התחייבות
+הריצו פקודות מתיקיית השורש של המאגר.
 
-### תרומות תרגום
+| מה | פקודה | נדרש |
+|---|---|---|
+| בדיקות תשתית למחברות | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| בדיקות מקדימות למודלים | `python -m unittest discover -s etc/model-preflight/tests -v` | ספריית התקן בלבד. עובר ב־Python מגרסה 3.10 עד 3.15. |
+| בדיקות עזר ל־NLP | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. בדיקת תאימות אופציונלית אחת מדלגת עליהן אלא אם torchtext מותקן. |
+| בדיקות בודק התאימות | `python -m unittest discover -s etc/compat-check/tests -v` | ספריית התקן בלבד. הבודק עצמו זקוק לגישה לרשת אל אינדקס החבילות. ראו [וכדומה/compat-check/README.md](./etc/compat-check/README.md). |
+| בדיקות מעבדת התמונות של MAI | `cd lessons/4-ComputerVision/X1-MAIVision`, ואז `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` בתיקייה הזאת. הבדיקות אינן מקוונות ומשתמשות בשרת דמה. |
+| בדיקות מעבדת Foundry Local | `cd lessons/X-Extras/X2-FoundryLocal`, ואז `python -W error -m unittest discover -s tests -v` | ספריית התקן בלבד. הבדיקות אינן מקוונות ומשתמשות במודל דמה. |
+| בדיקות מעבדת Microsoft Foundry | `cd lessons/X-Extras/X3-Foundry`, ואז `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` בתיקייה הזאת, ב־Python מגרסה 3.11 עד 3.14. הבדיקות אינן מקוונות: אין צורך בחשבון Azure, בהתחברות או ברשת. |
+| בדיקות מעבדת ההטמעות | `cd lessons/X-Extras/X4-Embeddings`, ואז `python -W error -m unittest discover -s tests -v` | ספריית התקן בלבד. הבדיקות אינן מקוונות ומשתמשות ב־SDK דמה. |
+| אפליקציית החידון | `cd etc/quiz-app`, ואז `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- תרגומים מתבצעים אוטומטית דרך GitHub Actions באמצעות co-op-translator
-- תרגומים ידניים נכנסים ל-`translations/<language-code>/`
-- תרגומי חידונים ב-`etc/quiz-app/src/assets/translations/`
-- שפות נתמכות: יותר מ-40 שפות (ראו README לרשימה מלאה)
-
-### תחומי תרומה פעילים
-
-ראו `etc/CONTRIBUTING.md` לצרכים הנוכחיים:
-- חלקי למידה מחזקת עמוקה
-- שיפורים בזיהוי אובייקטים
-- דוגמאות לזיהוי ישויות בשם
-- דוגמאות אימון מותאמות להטמעה
-
-## תצורת סביבה
-
-### תלות נדרשת
+הריצו מחברת ושמרו ראיות בעזרת התשתית. היא משתמשת ב־Python שמפעיל אותה, שומרת עותקים לאחר הרצה ודוח JSON, ואינה סביבת ארגז חול, לכן קראו תחילה את המחברת. בחרו `--output` תיקייה מחוץ לעותק העבודה:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### משתני סביבה
+הוסיפו `--mode smoke --max-cells 2` לבדיקת ייבוא מהירה ואת `--timeout <seconds>` כדי להגביל את משך הריצה של כל תא. ראו [וכדומה/notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-אין צורך במשתני סביבה מיוחדים לשימוש בסיסי.
+GitHub Actions ב־ `.github/workflows/`: `codeql.yml` (CodeQL for Actions, JavaScript/TypeScript ו־Python), `notebook-security.yml` (סריקת אבטחה של המחברות באמצעות Ruff), `quiz-security.yml` (התקנה, ביקורת ובדיקות Playwright לאפליקציית החידון) וגם `scorecard.yml` (OpenSSF Scorecard). Dependabot מציע עדכונים ל־GitHub Actions, ל־npm ול־pip. אל תמזגו עדכון תלות לפני שהבדיקות שלו עוברות, ובמקרה של גרסה ראשית התייעצו עם מתחזק.
 
-לפריסות Azure (אפליקציית החידונים):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (מוגדר אוטומטית על ידי Azure)
+## ראיות: מה הורץ ומה לא
 
-## איתור באגים ופתרון בעיות
+תייגו כל בדיקה שאתם מדווחים עליה בתווית אחת בדיוק מבין הבאות:
 
-### בעיות נפוצות
+| תווית | משמעות |
+|---|---|
+| `EXECUTED-FULL` | כל תא קוד או סקריפט הורץ מתחילתו ועד סופו בסביבה שציינתם, בלי לדלג על אף תא, וקראתם את התוצאות. |
+| `EXECUTED-SMOKE` | רק התאים הראשונים הורצו, או שהריצה השתמשה במערך נתונים מצומצם או במספר קטן יותר של תקופות אימון. הדבר מראה שהייבוא וההגדרה פועלים. הוא אינו מראה שהאימון או ההערכה פועלים. |
+| `STATIC-ONLY` | קראתם את הקוד, בדקתם אותו באמצעות linter או חיפשתם בו, אך לא הרצתם אותו. |
+| `NOT RUN` | לא הורץ. ציינו מדוע. |
 
-**בעיה:** יצירת סביבת conda נכשלת
-- **פתרון:** עדכון conda תחילה: `conda update conda -y`
-- הבטחת שטח דיסק מספיק (מומלץ 50GB)
+כללים:
 
-**בעיה:** Kernel של Jupyter לא נמצא
-- **פתרון:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- ציינו את הפקודה, מערכת ההפעלה, גרסת Python וגרסאות החבילות המרכזיות. מעבר בסביבה אחת אינו מוכיח מעבר בסביבה אחרת.
+- מחברת שרצה אינה הוכחה שהמודל טוב. קראו את המדדים ואת התרשימים.
+- הגדירו seed למספרים אקראיים כדי שהרצה נוספת תניב אותה תוצאה, או ציינו שהיא לא תניב אותה.
+- הפלטים השמורים במחברת חייבים להגיע מהרצה אמיתית של הקוד הנוכחי. אל תערכו פלטים ידנית. אם אינכם יכולים להריץ מחברת מחדש, השאירו את הפלטים שלה כפי שהם וציינו זאת.
+- כשיש סתירה בין שני מקורות, המקור החדש יותר לפי תאריך הוא הקובע. צטטו את התאריך שלו.
 
-**בעיה:** GPU לא מזוהה במחברות
-- **פתרון:** 
-  - אימות התקנת CUDA: `nvidia-smi`
-  - בדיקת GPU ב-PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
-  - בדיקת GPU ב-TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## סגנון ומוסכמות
 
-**בעיה:** אפליקציית החידונים לא מתחילה
-- **פתרון:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **סגנון כתיבה.** ידידותי וישיר. משפטים קצרים. הגדירו כל מונח בפעם הראשונה שהוא מופיע. העדיפו דוגמה מוחשית לפני ההפשטה.
+- **קוד.** קוד ברור וקריא עדיף על קוד מתוחכם או מהיר. הוסיפו הערות שמסבירות את הרעיון, לא את התחביר. ככל האפשר, שמרו על תאים במחברת עצמאיים. אל תשתמשו בנתיבים מוחלטים. ודאו שהקוד פועל ב־Windows, ב־macOS וב־Linux: העדיפו את Python (`urllib`, `zipfile`) על פני פקודות מעטפת כגון `!wget`.
+- **מחברות.** שמרו על ה־ `nbformat` הקיים ועל סדר התאים. שמרו על שינויים קטנים ואל תשמרו מחדש מחברת שלמה רק כדי לשנות תא אחד. אחרי עריכת מחברת מחוץ ל־Jupyter, בדקו שהיא עדיין תקינה באמצעות `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** השתמשו בקישורים יחסיים בתוך המאגר ובטקסט קישור תיאורי, ולעולם לא ב״לחצו כאן״. לכל תמונה דרוש טקסט חלופי שמתאר את המוצג בה. שמרו על סדר הכותרות. השתמשו בסיומות שורה מסוג LF.
+- **אפליקציית החידון.** ESLint מוגדר ב־ `etc/quiz-app`. הריצו `npm run lint` לפני ביצוע commit.
+- **קישורים.** בדקו שקישור עדיין מוביל ליעד לפני הוספתו או השארתו. החליפו קישורים מתים במקור פעיל, או הסירו אותם והסבירו מדוע.
 
-**בעיה:** Binder מתנתק או חוסם הורדות
-- **פתרון:** שימוש ב-GitHub Codespaces או התקנה מקומית לגישה טובה יותר למשאבים
+## מלכודות נפוצות בעדכון מחברת ישנה
 
-### בעיות זיכרון
+- **פקודות מעטפת.** `!wget`, `!tar` וגם `!ls` אינן פועלות ב־Windows.
+- **מארחי נתונים שאינם פעילים.** מערכי נתונים ומשקולות רבים הועברו. בדקו את ההורדה מתיקייה נקייה.
+- **תוצאות ללא seed.** דיוק שמשתנה בכל הרצה מבלבל מתחילים והופך את הבדיקה לבלתי אפשרית.
+- **Keras 3.** המודול `keras.layers.experimental.preprocessing` כבר אינו קיים. השתמשו ב־ `keras.layers.TextVectorization` ובשכבות העדכניות האחרות.
+- **מ־Gym ל־Gymnasium.** `reset()` מחזירה `(observation, info)` ו־ `step()` מחזירה חמישה ערכים, `terminated` ו־ `truncated` במקום `done`.
+- **NumPy.** `np.int`, `np.float` ו־ `np.bool` הוסרו. השתמשו ב־ `int`, `float` וב־ `bool`.
+- **TorchVision.** השתמשו ב־ `weights=...` במקום ה־ `pretrained=True`.
+- **Gensim 4.** `size` הפך ל־ `vector_size`, `iter` הפך ל־ `epochs` והפך ל־ `wv.vocab` הפך ל־ `wv.key_to_index`.
+- **torchtext.** הוא כבר אינו מתוחזק ואין לו גרסאות שנבנו עבור PyTorch הנוכחי. שיעור 13 משתמש בעזר של ספריית התקן `lessons/5-NLP/13-TextRep/nlpdata.py` במקום זאת.
+- **פלטים מיושנים.** טקסט שמתאר תוצאה ישנה, או תרשים מהרצה קודמת, הוא באג.
 
-חלק מהשיעורים דורשים זיכרון RAM משמעותי (מומלץ 8GB+):
-- שימוש ב-VMs בענן לשיעורים עתירי משאבים
-- סגירת יישומים אחרים בעת אימון מודלים
-- הקטנת גודל קבוצות במחברות אם נגמר הזיכרון
+## בקשות משיכה
 
-## הערות נוספות
+- פתחו בקשות משיכה אל `main`. הגבילו כל אחת לשינוי לוגי יחיד והסבירו מדוע ביצעתם אותו. קשרו לבעיה שאליה הוא קשור. כתבו ״Relates to #123״ אלא אם השינוי פותר את הבעיה במלואה.
+- ציינו בתיאור אילו מודלים בדקתם, בצירוף רשומת הבדיקה המקדימה, ואילו בדיקות הרצתם, בצירוף תוויות הראיות שלהן.
+- קבצים באנגלית בלבד. בקשת משיכה שמשנה קבצים מתורגמים תיסגר בצירוף הפניה למדיניות התרגום.
+- קבעו תלויות לגרסאות מדויקות. שמרו על `requirements.txt` ועל `.devcontainer/requirements.txt` זהים. ל־Binder יש `binder/requirements.txt`משלו. השתמשו במאגרים הציבוריים (של PyPI ושל npm) בקובצי requirements ובקובצי נעילה. לעולם אל תבצעו commit של פרטי גישה או כתובות URL למקורות חבילות פרטיים.
+- אל תערכו את קובץ ה־JSON שנוצר עבור החידון. ערכו את `etc/quiz-src/questions-en.txt` וציינו זאת בבקשת המשיכה.
+- כל מה שנמצא תחת `.github/`וגם `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` וגם `CODE_OF_CONDUCT.md`דורש בדיקה של מתחזק. לעולם אל תמזגו שינוי כזה בעצמכם.
+- הוסיפו שורה אל [changelog.md](./changelog.md) כאשר הלומדים יבחינו בשינוי.
+- שינויים גדולים דורשים תחילה פתיחת issue: שיעור או פרויקט חדש, תלות או כלי חדשים, שינויים באתר או בתהליך הבנייה, ושכתוב שמשתרע על פני כמה שיעורים.
 
-### למדריכי הקורס
+## מסמכי תחזוקה
 
-- ראו `lessons/0-course-setup/for-teachers.md` להנחיות הוראה
-- השיעורים עצמאיים וניתן ללמד אותם ברצף או לבחור בנפרד
-- זמן משוער: 12 שבועות עם 2 שיעורים בשבוע
+| קובץ | מטרה |
+|---|---|
+| [changelog.md](./changelog.md) | מה השתנה, מהחדש ביותר ואילך, עם קישורים לשיעורים. |
+| [study_guide.md](./study_guide.md) | מדריך ללומדים עם נתיבים, זמני תכנון ובעיות נפוצות. עדכנו אותו כשיש שינוי בשיעורים, בחומרי ההעשרה או בשלבי ההגדרה. |
+| [troubleshoot.md](./troubleshoot.md) | תיקוני הגדרה וזמן ריצה ללומדים. |
+| [וכדומה/CONTRIBUTING.md](./etc/CONTRIBUTING.md) | נושאים שבהם תרומות מתקבלות במיוחד בברכה. |
+| [וכדומה/TRANSLATIONS.md](./etc/TRANSLATIONS.md) | מדיניות התרגום. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | היכן לקבל עזרה, כיצד לדווח על חולשת אבטחה ומהן ציפיות הקהילה. |
 
-### משאבי ענן
+## לפני שמסיימים
 
-- **Azure for Students:** קרדיטים חינמיים זמינים לסטודנטים
-- **Microsoft Learn:** מסלולי לימוד משלימים מקושרים לאורך הקורס
-- **Binder:** חינמי אך עם משאבים מוגבלים ומגבלות רשת מסוימות
+- [ ] שונו רק קבצים באנגלית, ואין נתיב שמכיל `translations` או `translated_images`.
+- [ ] כל מודל בדוגמה ששונתה עדכני, ויש ראיות לכך. מודל שהוחלף נבדק מחדש, וכל דוגמה ותרגיל שהשתמשו בו הורצו.
+- [ ] כל בדיקה מדווחת עם תווית הראיות שלה.
+- [ ] `git diff --check` נקי וכל קישור חדש מוביל ליעד.
+- [ ] אין סודות, נקודות קצה או נתונים אישיים בקוד, במחברות או בפלטים השמורים.
+- [ ] יומן השינויים עודכן אם הלומדים יבחינו בשינוי.
 
-### אפשרויות הרצת קוד
+## עזרה וממשל
 
-1. **מקומי (מומלץ):** שליטה מלאה, ביצועים מיטביים, תמיכה ב-GPU
-2. **GitHub Codespaces:** VS Code מבוסס ענן, טוב לגישה מהירה
-3. **Binder:** Jupyter מבוסס דפדפן, חינמי אך מוגבל
-4. **Azure ML Notebooks:** אפשרות ארגונית עם תמיכה ב-GPU
-5. **Google Colab:** העלאת מחברות בנפרד, שכבת GPU חינמית זמינה
-
-### עבודה עם מחברות
-
-- המחברות מיועדות להרצה תא-אחר-תא ללמידה
-- רבות מהמחברות מורידות מערכי נתונים בהרצה הראשונה (עשוי לקחת זמן)
-- חלק מהמודלים דורשים GPU לזמני אימון סבירים
-- נעשה שימוש במודלים מאומנים מראש ככל האפשר כדי להפחית דרישות חישוב
-
-### שיקולי ביצועים
-
-- שיעורי ראייה ממוחשבת מאוחרים יותר (CNNs, GANs) נהנים מתמיכה ב-GPU
-- שיעורי NLP עם transformers עשויים לדרוש זיכרון RAM משמעותי
-- אימון מאפס הוא חינוכי אך גוזל זמן רב
-- דוגמאות ללמידת העברה ממזערות את זמן האימון
+השתמשו ב־GitHub Issues לדיווח על טעויות ולבקשות, ב־ [ב־GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) וב־ [ב־Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) לשאלות, וב־ [ב־SECURITY.md](./SECURITY.md) לדיווח פרטי על חולשת אבטחה. הפרויקט פועל לפי [קוד ההתנהגות של Microsoft Open Source](./CODE_OF_CONDUCT.md). תרומות מחייבות חתימה על הסכם הרישיון לתורמי Microsoft.
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. למידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

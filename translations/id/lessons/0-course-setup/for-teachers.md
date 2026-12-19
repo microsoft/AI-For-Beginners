@@ -1,28 +1,30 @@
-# Untuk Pendidik
+# Untuk Pengajar
 
-Apakah Anda ingin menggunakan kurikulum ini di kelas Anda? Silakan saja!
+Ingin menggunakan kurikulum ini di kelas Anda? Silakan!
 
-Faktanya, Anda dapat menggunakannya langsung di GitHub dengan memanfaatkan GitHub Classroom.
+Bahkan, Anda bisa menggunakannya langsung di GitHub dengan GitHub Classroom.
 
-Untuk melakukannya, fork repo ini. Anda perlu membuat repo untuk setiap pelajaran, jadi Anda harus memisahkan setiap folder ke dalam repo yang terpisah. Dengan cara ini, [GitHub Classroom](https://classroom.github.com/classrooms) dapat mengambil setiap pelajaran secara terpisah.
+Untuk melakukannya, fork repo ini. Anda perlu membuat repo untuk setiap pelajaran, jadi Anda perlu mengekstrak setiap folder ke repo terpisah. Dengan begitu, [GitHub Classroom](https://classroom.github.com/classrooms) dapat mengambil setiap pelajaran secara terpisah. 
 
-Panduan lengkap ini [petunjuk lengkap](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) akan memberikan gambaran tentang cara mengatur kelas Anda.
+Petunjuk lengkap [ini](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) akan memberi Anda gambaran tentang cara menyiapkan kelas.
 
-## Menggunakan repo seperti apa adanya
+## Menggunakan repo sebagaimana adanya
 
-Jika Anda ingin menggunakan repo ini sebagaimana adanya, tanpa menggunakan GitHub Classroom, itu juga bisa dilakukan. Anda hanya perlu mengomunikasikan kepada siswa pelajaran mana yang akan dipelajari bersama.
+Jika Anda ingin menggunakan repo ini dalam kondisinya saat ini, tanpa GitHub Classroom, itu juga bisa dilakukan. Anda perlu memberi tahu siswa pelajaran mana yang perlu dikerjakan bersama.
 
-Dalam format online (Zoom, Teams, atau lainnya), Anda dapat membentuk breakout room untuk kuis, dan membimbing siswa agar siap belajar. Kemudian undang siswa untuk mengikuti kuis dan mengirimkan jawaban mereka sebagai 'issues' pada waktu tertentu. Anda juga dapat melakukan hal yang sama dengan tugas, jika Anda ingin siswa bekerja secara kolaboratif secara terbuka.
+Dalam format daring (Zoom, Teams, atau lainnya) Anda bisa membagi siswa ke dalam ruang diskusi kelompok untuk kuis, dan membimbing mereka agar siap belajar. Kemudian, undang siswa untuk mengerjakan kuis dan mengirimkan jawaban mereka sebagai 'issue' pada waktu tertentu. Anda bisa melakukan hal yang sama untuk tugas, jika ingin siswa bekerja sama secara terbuka.
 
-Jika Anda lebih suka format yang lebih privat, mintalah siswa Anda untuk melakukan fork kurikulum ini, pelajaran demi pelajaran, ke repo GitHub mereka sendiri sebagai repo privat, dan berikan akses kepada Anda. Dengan begitu, mereka dapat menyelesaikan kuis dan tugas secara privat dan mengirimkannya kepada Anda melalui issues di repo kelas Anda.
+Jika Anda lebih menyukai format yang lebih privat, minta siswa untuk melakukan fork kurikulum ini, pelajaran demi pelajaran, ke repo GitHub mereka sendiri sebagai repo privat, lalu berikan akses kepada Anda. Setelah itu, mereka dapat mengerjakan kuis dan tugas secara privat, lalu mengirimkannya kepada Anda melalui issue di repo kelas Anda.
 
-Ada banyak cara untuk membuat ini berhasil dalam format kelas online. Beri tahu kami cara apa yang paling cocok untuk Anda!
+Ada banyak cara untuk menerapkannya dalam format kelas daring. Beri tahu kami cara yang paling sesuai bagi Anda!
 
-## Mohon berikan pendapat Anda
+## Sampaikan pendapat Anda kepada kami
 
-Kami ingin membuat kurikulum ini bermanfaat bagi Anda dan siswa Anda. Mohon berikan masukan Anda di papan diskusi!
+Kami ingin kurikulum ini bermanfaat bagi Anda dan siswa Anda. Silakan kirimkan masukan di forum diskusi!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa terjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

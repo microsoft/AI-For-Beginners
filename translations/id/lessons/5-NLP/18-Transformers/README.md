@@ -1,112 +1,116 @@
-# Mekanisme Perhatian dan Transformer
+# Mekanisme Attention dan Transformer
 
-## [Kuis sebelum pelajaran](https://ff-quizzes.netlify.app/en/ai/quiz/35)
+## [Kuis sebelum kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-Salah satu masalah paling penting dalam domain NLP adalah **penerjemahan mesin**, sebuah tugas esensial yang mendasari alat seperti Google Translate. Dalam bagian ini, kita akan fokus pada penerjemahan mesin, atau lebih umum lagi, pada tugas *sequence-to-sequence* (yang juga disebut **transduksi kalimat**).
+Salah satu masalah terpenting dalam ranah NLP adalah **penerjemahan mesin**, tugas penting yang mendasari alat seperti Google Translate. Pada bagian ini, kita akan berfokus pada penerjemahan mesin atau, secara lebih umum, pada tugas *sequence-to-sequence* apa pun (yang juga disebut **transduksi kalimat**).
 
-Dengan RNN, sequence-to-sequence diimplementasikan oleh dua jaringan berulang, di mana satu jaringan, yaitu **encoder**, merangkum urutan input ke dalam keadaan tersembunyi, sementara jaringan lainnya, yaitu **decoder**, menguraikan keadaan tersembunyi ini menjadi hasil terjemahan. Ada beberapa masalah dengan pendekatan ini:
+Dengan RNN, sequence-to-sequence diimplementasikan menggunakan dua jaringan rekuren. Salah satunya, **encoder**, meringkas urutan masukan menjadi sebuah keadaan tersembunyi, sedangkan yang lain, **decoder**, menguraikan keadaan tersembunyi ini menjadi hasil terjemahan. Pendekatan ini memiliki beberapa masalah:
 
-* Keadaan akhir dari jaringan encoder sulit mengingat awal kalimat, sehingga menyebabkan kualitas model yang buruk untuk kalimat panjang.
-* Semua kata dalam urutan memiliki dampak yang sama pada hasil. Namun, dalam kenyataannya, kata-kata tertentu dalam urutan input sering kali memiliki dampak lebih besar pada output berurutan dibandingkan yang lain.
+* Keadaan akhir jaringan encoder sulit mengingat bagian awal kalimat, sehingga kualitas model buruk untuk kalimat panjang
+* Semua kata dalam suatu urutan memiliki dampak yang sama terhadap hasil. Namun, kenyataannya, kata-kata tertentu dalam urutan masukan sering kali lebih berdampak pada keluaran berurutan daripada kata-kata lainnya.
 
-**Mekanisme Perhatian** memberikan cara untuk memberi bobot pada dampak kontekstual dari setiap vektor input terhadap setiap prediksi output dari RNN. Cara ini diimplementasikan dengan membuat jalur pintas antara keadaan menengah dari RNN input dan RNN output. Dengan cara ini, saat menghasilkan simbol output y<sub>t</sub>, kita akan mempertimbangkan semua keadaan tersembunyi input h<sub>i</sub>, dengan koefisien bobot yang berbeda &alpha;<sub>t,i</sub>.
+**Mekanisme attention** memberikan cara untuk memberi bobot pada dampak kontekstual setiap vektor masukan terhadap setiap prediksi keluaran RNN. Cara penerapannya adalah dengan membuat jalur pintas antara keadaan-keadaan perantara RNN masukan dan RNN keluaran. Dengan demikian, saat menghasilkan simbol keluaran y<sub>t</sub>, kita akan memperhitungkan semua keadaan tersembunyi masukan h<sub>i</sub>, dengan koefisien bobot yang berbeda &alpha;<sub>t,i</sub>.
 
-![Gambar menunjukkan model encoder/decoder dengan lapisan perhatian aditif](../../../../../translated_images/id/encoder-decoder-attention.7a726296894fb567.webp)
+![Gambar yang menunjukkan encoder/model decoder dengan lapisan additive attention](../../../../../translated_images/id/encoder-decoder-attention.7a726296894fb567.webp)
 
-> Model encoder-decoder dengan mekanisme perhatian aditif dalam [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), dikutip dari [blog ini](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> Model encoder-decoder dengan mekanisme additive attention dalam [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), dikutip dari [artikel blog ini](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-Matriks perhatian {&alpha;<sub>i,j</sub>} akan mewakili tingkat di mana kata-kata tertentu dalam input berperan dalam menghasilkan kata tertentu dalam urutan output. Di bawah ini adalah contoh matriks semacam itu:
+Matriks attention {&alpha;<sub>i,j</sub>} akan menunjukkan tingkat pengaruh kata masukan tertentu terhadap pembentukan kata tertentu dalam urutan keluaran. Berikut contoh matriks seperti itu:
 
-![Gambar menunjukkan contoh alignment yang ditemukan oleh RNNsearch-50, diambil dari Bahdanau - arviz.org](../../../../../translated_images/id/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Gambar yang menunjukkan contoh alignment yang ditemukan oleh RNNsearch-50, diambil dari Bahdanau - arviz.org](../../../../../translated_images/id/bahdanau-fig3.09ba2d37f202a6af.webp)
 
-> Gambar dari [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Fig.3)
+> Gambar dari [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Gbr. 3)
 
-Mekanisme perhatian bertanggung jawab atas sebagian besar pencapaian terkini atau mendekati terkini dalam NLP. Namun, menambahkan perhatian secara signifikan meningkatkan jumlah parameter model yang menyebabkan masalah skalabilitas dengan RNN. Kendala utama dalam penskalaan RNN adalah sifat berulang dari model yang membuatnya sulit untuk melakukan pelatihan secara batch dan paralel. Dalam RNN, setiap elemen dari urutan harus diproses secara berurutan, yang berarti tidak dapat dengan mudah diparalelkan.
+Mekanisme attention bertanggung jawab atas sebagian besar pencapaian mutakhir NLP saat ini. Namun, penambahan attention sangat meningkatkan jumlah parameter model, sehingga menimbulkan masalah penskalaan pada RNN. Salah satu kendala utama dalam menskalakan RNN adalah sifat rekuren model yang menyulitkan pelatihan secara batch dan paralel. Dalam RNN, setiap elemen urutan harus diproses secara berurutan, sehingga tidak mudah diparalelkan.
 
-![Encoder Decoder dengan Perhatian](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Encoder membaca karakter bahasa Mandarin sementara decoder menghasilkan frasa bahasa Inggris "Knowledge is power".](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
 > Gambar dari [Blog Google](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-Adopsi mekanisme perhatian yang dikombinasikan dengan kendala ini menghasilkan penciptaan Model Transformer yang kini menjadi State of the Art, seperti BERT hingga Open-GPT3.
+Penerapan mekanisme attention, bersama dengan kendala ini, mendorong terciptanya model Transformer yang kita kenal dan gunakan saat ini, mulai dari BERT (2018) hingga keluarga model bahasa besar GPT.
 
 ## Model Transformer
 
-Salah satu ide utama di balik transformer adalah menghindari sifat berurutan dari RNN dan menciptakan model yang dapat diparalelkan selama pelatihan. Hal ini dicapai dengan menerapkan dua ide:
+Salah satu gagasan utama di balik Transformer adalah menghindari sifat berurutan RNN dan membuat model yang dapat diparalelkan selama pelatihan. Hal ini dicapai dengan menerapkan dua gagasan:
 
-* encoding posisi
-* menggunakan mekanisme perhatian diri untuk menangkap pola alih-alih RNN (atau CNN) (itulah sebabnya makalah yang memperkenalkan transformer berjudul *[Attention is all you need](https://arxiv.org/abs/1706.03762)*)
+* pengodean posisi
+* menggunakan mekanisme self-attention untuk menangkap pola, bukan RNN (atau CNN) (itulah sebabnya makalah yang memperkenalkan Transformer berjudul *[Attention is all you need](https://arxiv.org/abs/1706.03762)*
 
-### Encoding/Embedding Posisi
+### Pengodean Posisi/Embedding
 
-Ide dari encoding posisi adalah sebagai berikut. 
+Gagasan pengodean posisi adalah sebagai berikut. 
 1. Saat menggunakan RNN, posisi relatif token direpresentasikan oleh jumlah langkah, sehingga tidak perlu direpresentasikan secara eksplisit. 
-2. Namun, setelah kita beralih ke perhatian, kita perlu mengetahui posisi relatif token dalam urutan. 
-3. Untuk mendapatkan encoding posisi, kita menambahkan urutan token dengan urutan posisi token dalam urutan (misalnya, urutan angka 0,1, ...).
-4. Kemudian kita mencampurkan posisi token dengan vektor embedding token. Untuk mengubah posisi (integer) menjadi vektor, kita dapat menggunakan pendekatan yang berbeda:
+2. Namun, saat kita beralih ke attention, kita perlu mengetahui posisi relatif token dalam suatu urutan. 
+3. Untuk mendapatkan pengodean posisi, kita menambahkan urutan posisi token dalam urutan tersebut ke urutan token kita (yaitu, urutan angka 0, 1, 2, ...; gambar di bawah mulai menghitung dari 1, tetapi cara kerjanya sama).
+4. Kemudian, kita menggabungkan posisi token dengan vektor embedding token. Untuk mengubah posisi (bilangan bulat) menjadi vektor, kita dapat menggunakan berbagai pendekatan:
 
-* Embedding yang dapat dilatih, mirip dengan embedding token. Ini adalah pendekatan yang kita pertimbangkan di sini. Kita menerapkan lapisan embedding di atas token dan posisinya, menghasilkan vektor embedding dengan dimensi yang sama, yang kemudian kita tambahkan bersama.
-* Fungsi encoding posisi tetap, seperti yang diusulkan dalam makalah asli.
+* Embedding yang dapat dilatih, serupa dengan embedding token. Inilah pendekatan yang kita gunakan di sini. Kita menerapkan lapisan embedding pada token dan posisinya, sehingga menghasilkan vektor embedding dengan dimensi yang sama, lalu menjumlahkannya.
+* Fungsi pengodean posisi tetap, seperti yang diusulkan dalam makalah aslinya.
 
-<img src="../../../../../translated_images/id/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/id/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
 > Gambar oleh penulis
 
-Hasil yang kita dapatkan dengan embedding posisi menggabungkan token asli dan posisinya dalam urutan.
+Hasil embedding posisi merepresentasikan token asli sekaligus posisinya dalam suatu urutan.
 
-### Perhatian Diri Multi-Kepala
+### Self-Attention Multi-Head
 
-Selanjutnya, kita perlu menangkap beberapa pola dalam urutan kita. Untuk melakukan ini, transformer menggunakan mekanisme **perhatian diri**, yang pada dasarnya adalah perhatian yang diterapkan pada urutan yang sama sebagai input dan output. Menerapkan perhatian diri memungkinkan kita mempertimbangkan **konteks** dalam kalimat, dan melihat kata-kata mana yang saling terkait. Misalnya, ini memungkinkan kita melihat kata-kata yang dirujuk oleh coreferensi, seperti *itu*, dan juga mempertimbangkan konteks:
+Selanjutnya, kita perlu menangkap beberapa pola dalam urutan kita. Untuk melakukannya, Transformer menggunakan mekanisme **self-attention** , yang pada dasarnya adalah attention yang diterapkan pada urutan yang sama sebagai masukan dan keluaran. Penerapan self-attention memungkinkan kita memperhitungkan **konteks** dalam kalimat dan melihat kata-kata mana yang saling berkaitan. Misalnya, mekanisme ini memungkinkan kita melihat kata-kata yang dirujuk oleh koreferensi, seperti *it*, serta memperhitungkan konteks:
 
-![](../../../../../translated_images/id/CoreferenceResolution.861924d6d384a7d6.webp)
+![Dalam "The animal didn't cross the street because it was too tired", attention dari "it" paling kuat tertuju pada "animal". Ketika "tired" diubah menjadi "wide", attention paling kuat tertuju pada "street".](../../../../../translated_images/id/CoreferenceResolution.861924d6d384a7d6.webp)
 
 > Gambar dari [Blog Google](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-Dalam transformer, kita menggunakan **Perhatian Multi-Kepala** untuk memberikan kekuatan pada jaringan dalam menangkap beberapa jenis ketergantungan yang berbeda, misalnya hubungan kata jangka panjang vs. jangka pendek, coreferensi vs. hal lain, dll.
+Dalam Transformer, kita menggunakan **Multi-Head Attention** agar jaringan dapat menangkap beberapa jenis dependensi yang berbeda, misalnya hubungan kata jangka panjang dibandingkan jangka pendek, koreferensi dibandingkan jenis hubungan lainnya, dan sebagainya.
 
-[Notebook TensorFlow](TransformersTF.ipynb) berisi lebih banyak detail tentang implementasi lapisan transformer.
+[Notebook TensorFlow](TransformersTF.ipynb) memuat detail lebih lanjut tentang implementasi lapisan Transformer.
 
-### Perhatian Encoder-Decoder
+### Attention Encoder-Decoder
 
-Dalam transformer, perhatian digunakan di dua tempat:
+Dalam Transformer, attention digunakan di dua tempat:
 
-* Untuk menangkap pola dalam teks input menggunakan perhatian diri
-* Untuk melakukan penerjemahan urutan - ini adalah lapisan perhatian antara encoder dan decoder.
+* Untuk menangkap pola dalam teks masukan menggunakan self-attention
+* Untuk melakukan penerjemahan urutan — yaitu, lapisan attention di antara encoder dan decoder.
 
-Perhatian encoder-decoder sangat mirip dengan mekanisme perhatian yang digunakan dalam RNN, seperti yang dijelaskan di awal bagian ini. Diagram animasi ini menjelaskan peran perhatian encoder-decoder.
+Attention encoder-decoder sangat mirip dengan mekanisme attention yang digunakan dalam RNN, seperti dijelaskan di awal bagian ini. Diagram animasi ini menjelaskan peran attention encoder-decoder.
 
-![GIF animasi menunjukkan bagaimana evaluasi dilakukan dalam model transformer.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![GIF animasi yang menunjukkan cara evaluasi dilakukan dalam model Transformer.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Karena setiap posisi input dipetakan secara independen ke setiap posisi output, transformer dapat diparalelkan lebih baik daripada RNN, yang memungkinkan model bahasa yang jauh lebih besar dan lebih ekspresif. Setiap kepala perhatian dapat digunakan untuk mempelajari hubungan yang berbeda antara kata-kata yang meningkatkan tugas Pemrosesan Bahasa Alami di hilir.
+Karena setiap posisi masukan dipetakan secara independen ke setiap posisi keluaran, Transformer dapat diparalelkan dengan lebih baik daripada RNN, sehingga memungkinkan model bahasa yang jauh lebih besar dan ekspresif. Setiap attention head dapat digunakan untuk mempelajari berbagai hubungan antar kata yang meningkatkan kinerja tugas-tugas Natural Language Processing di tahap selanjutnya.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) adalah jaringan transformer multi-layer yang sangat besar dengan 12 lapisan untuk *BERT-base*, dan 24 untuk *BERT-large*. Model ini pertama kali dilatih pada korpus teks besar (WikiPedia + buku) menggunakan pelatihan tanpa pengawasan (memprediksi kata yang disembunyikan dalam sebuah kalimat). Selama pelatihan awal, model menyerap tingkat pemahaman bahasa yang signifikan yang kemudian dapat dimanfaatkan dengan dataset lain menggunakan fine tuning. Proses ini disebut **transfer learning**.
+**BERT** (Bidirectional Encoder Representations from Transformers) adalah jaringan Transformer multilapis yang sangat besar, dengan 12 lapisan untuk *BERT-base*, dan 24 lapisan untuk *BERT-large*. Model ini pertama-tama dipra-latih menggunakan korpus data teks yang besar (WikiPedia + buku) dengan pelatihan tanpa pengawasan (memprediksi kata yang disamarkan dalam kalimat). Selama prapelatihan, model menyerap pemahaman bahasa yang mendalam, yang kemudian dapat dimanfaatkan dengan kumpulan data lain melalui fine-tuning. Proses ini disebut **transfer learning**.
 
-![gambar dari http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/id/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![BERT menerima kalimat dengan satu kata yang disamarkan dan memprediksi kata tersebut dari keluaran pada posisi yang disamarkan.](../../../../../translated_images/id/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
 > Gambar [sumber](http://jalammar.github.io/illustrated-bert/)
 
 ## ✍️ Latihan: Transformer
 
-Lanjutkan pembelajaran Anda dalam notebook berikut:
+Lanjutkan pembelajaran Anda melalui notebook berikut:
 
-* [Transformer dalam PyTorch](TransformersPyTorch.ipynb)
-* [Transformer dalam TensorFlow](TransformersTF.ipynb)
+* [Transformer di PyTorch](TransformersPyTorch.ipynb)
+* [Transformer di TensorFlow](TransformersTF.ipynb)
 
 ## Kesimpulan
 
-Dalam pelajaran ini Anda telah mempelajari tentang Transformer dan Mekanisme Perhatian, semua alat penting dalam kotak alat NLP. Ada banyak variasi arsitektur Transformer termasuk BERT, DistilBERT, BigBird, OpenGPT3, dan lainnya yang dapat disesuaikan. Paket [HuggingFace](https://github.com/huggingface/) menyediakan repositori untuk melatih banyak arsitektur ini dengan PyTorch dan TensorFlow.
+Dalam pelajaran ini, Anda telah mempelajari Transformer dan mekanisme attention, yang semuanya merupakan alat penting dalam perangkat NLP. Ada banyak variasi arsitektur Transformer, termasuk BERT, DistilBERT, BigBird, GPT, dan lainnya, yang dapat disesuaikan melalui fine-tuning. Paket [HuggingFace](https://github.com/huggingface/) menyediakan repositori untuk melatih banyak arsitektur ini dengan PyTorch. Transformers v5 tidak lagi mendukung TensorFlow, sehingga [notebook TensorFlow](TransformersTF.ipynb) mengimplementasikan blok Transformer dengan Keras dan tidak menggunakan model Hugging Face.
 
 ## 🚀 Tantangan
 
-## [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/ai/quiz/36)
+## [Kuis setelah kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-* [Blog post](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), menjelaskan makalah klasik [Attention is all you need](https://arxiv.org/abs/1706.03762) tentang transformer.
-* [Seri blog post](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) tentang transformer, menjelaskan arsitektur secara detail.
+* [Artikel blog](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), yang menjelaskan makalah klasik [Attention is all you need](https://arxiv.org/abs/1706.03762) tentang Transformer.
+* [Serangkaian artikel blog](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) tentang Transformer, yang menjelaskan arsitekturnya secara terperinci.
 
 ## [Tugas](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

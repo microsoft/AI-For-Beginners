@@ -1,29 +1,29 @@
-# Memulai dengan Kurikulum Ini
+# Memulai Kurikulum Ini
 
-## Apakah Anda seorang pelajar?
+## Apakah Anda seorang siswa?
 
 Mulailah dengan sumber daya berikut:
 
-* [Halaman Student Hub](https://docs.microsoft.com/learn/student-hub?WT.mc_id=academic-77998-cacaste) Di halaman ini, Anda akan menemukan sumber daya untuk pemula, paket pelajar, dan bahkan cara mendapatkan voucher sertifikasi gratis. Ini adalah halaman yang perlu Anda tandai dan periksa dari waktu ke waktu karena kami mengganti kontennya setidaknya setiap bulan.
-* [Microsoft Student Learn Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Bergabunglah dengan komunitas global duta pelajar, ini bisa menjadi jalan Anda menuju Microsoft.
+* [Halaman Student Hub](https://learn.microsoft.com/training/student-hub/?WT.mc_id=academic-77998-cacaste) Jelajahi sumber belajar dan peluang bagi siswa. Penawaran dan persyaratan kelayakan dapat berubah, jadi periksa detailnya di situs tersebut.
+* [Microsoft Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Pelajari komunitas siswa yang berbagi pengetahuan teknis dan membantu orang lain belajar.
 
-**Pelajar**, ada beberapa cara untuk menggunakan kurikulum ini. Pertama-tama, Anda bisa membaca teks dan melihat kode langsung di GitHub. Jika Anda ingin menjalankan kode di salah satu notebook - [baca petunjuk kami](./how-to-run.md), dan temukan lebih banyak saran tentang cara melakukannya [di posting blog ini](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+**Siswa**, ada beberapa cara untuk menggunakan kurikulum ini. Pertama, Anda dapat membaca teks dan melihat kode langsung di GitHub. Jika ingin menjalankan kode di salah satu notebook - [baca petunjuk kami](./how-to-run.md), dan temukan saran lainnya tentang cara melakukannya [di postingan blog ini](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-> **Note**: [Petunjuk tentang cara menjalankan kode dalam kurikulum ini](./how-to-run.md)
+> **Catatan**: [Petunjuk tentang cara menjalankan kode dalam kurikulum ini](./how-to-run.md)
 
 ## Belajar Mandiri
 
-Namun, jika Anda ingin mengambil kursus ini sebagai proyek belajar mandiri, kami sarankan Anda melakukan fork seluruh repositori ke akun GitHub Anda sendiri dan menyelesaikan latihan secara mandiri atau bersama kelompok:
+Namun, jika Anda ingin mengikuti kursus ini sebagai proyek belajar mandiri, kami menyarankan agar Anda melakukan fork seluruh repo ke akun GitHub Anda sendiri dan mengerjakan latihan secara mandiri atau bersama kelompok:
 
-* Mulailah dengan kuis pra-kuliah.
-* Bacalah teks pengantar untuk kuliah.
-* Jika kuliah memiliki notebook tambahan, pelajari, baca, dan jalankan kodenya. Jika notebook TensorFlow dan PyTorch disediakan, Anda bisa fokus pada salah satunya - pilih framework favorit Anda.
-* Notebook sering kali berisi beberapa tantangan yang mengharuskan Anda mengubah kode sedikit untuk bereksperimen.
-* Ikuti kuis pasca-kuliah.
-* Jika ada lab yang terlampir pada modul - selesaikan tugasnya.
-* Kunjungi [Papan Diskusi](https://github.com/microsoft/AI-For-Beginners/discussions) untuk "belajar secara terbuka".
+* Mulailah dengan kuis sebelum pelajaran.
+* Baca teks pengantar untuk pelajaran tersebut.
+* Jika pelajaran memiliki notebook tambahan, pelajari notebook tersebut dengan membaca dan menjalankan kodenya. Jika tersedia notebook TensorFlow dan PyTorch, Anda dapat berfokus pada salah satunya—pilih kerangka kerja favorit Anda.
+* Notebook sering kali berisi tantangan yang mengharuskan Anda sedikit mengubah kode untuk bereksperimen.
+* Kerjakan kuis setelah pelajaran.
+* Jika ada praktikum yang menyertai modul, selesaikan tugasnya.
+* Kunjungi [Forum diskusi](https://github.com/microsoft/AI-For-Beginners/discussions) untuk “belajar sambil berbagi”.
 
-> Untuk studi lebih lanjut, kami merekomendasikan mengikuti modul dan jalur pembelajaran [Microsoft Learn](https://docs.microsoft.com/en-us/users/dmitrysoshnikov-9132/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste).
+> Untuk pembelajaran lebih lanjut, kami menyarankan Anda mengikuti [Microsoft Learn](https://learn.microsoft.com/en-us/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste) modul dan jalur pembelajaran ini.
 
 **Guru**, kami telah [menyertakan beberapa saran](./for-teachers.md) tentang cara menggunakan kurikulum ini.
 
@@ -31,19 +31,19 @@ Namun, jika Anda ingin mengambil kursus ini sebagai proyek belajar mandiri, kami
 
 ## Pedagogi
 
-Kami telah memilih dua prinsip pedagogi saat membangun kurikulum ini: memastikan bahwa kurikulum ini berbasis **proyek langsung** dan mencakup **kuis yang sering**.
+Dalam menyusun kurikulum ini, kami memilih dua prinsip pedagogis: memastikan pembelajaran bersifat langsung melalui praktik **berbasis proyek** dan mencakup **kuis yang sering**.
 
-Dengan memastikan bahwa konten selaras dengan proyek, proses pembelajaran menjadi lebih menarik bagi pelajar dan pemahaman konsep akan meningkat. Selain itu, kuis dengan risiko rendah sebelum kelas menetapkan niat pelajar untuk mempelajari topik tertentu, sementara kuis kedua setelah kelas memastikan pemahaman lebih lanjut. Kurikulum ini dirancang agar fleksibel dan menyenangkan serta dapat diambil secara keseluruhan atau sebagian. Proyek dimulai dari yang kecil dan menjadi semakin kompleks pada akhir siklus 12 minggu.
+Dengan memastikan bahwa materi selaras dengan proyek, proses pembelajaran menjadi lebih menarik bagi siswa dan retensi konsep akan meningkat. Selain itu, kuis berisiko rendah sebelum kelas membantu mengarahkan siswa untuk mempelajari suatu topik, sementara kuis kedua setelah kelas membantu memperkuat retensi. Kurikulum ini dirancang agar fleksibel dan menyenangkan, serta dapat diikuti seluruhnya atau sebagian. Proyek-proyeknya dimulai dari yang sederhana dan menjadi semakin kompleks menjelang akhir siklus 12 minggu.
 
-> **Catatan tentang kuis**: Semua kuis terdapat [dalam aplikasi ini](https://red-field-0a6ddfd03.1.azurestaticapps.net/), dengan total 50 kuis yang masing-masing terdiri dari tiga pertanyaan. Kuis-kuis ini terhubung dari dalam pelajaran, tetapi aplikasi kuis dapat dijalankan secara lokal; ikuti petunjuk di folder `etc/quiz-app`.
+> **Catatan tentang kuis**: Semua kuis tersedia di [aplikasi kuis](https://ff-quizzes.netlify.app/en/ai/), dua kuis untuk masing-masing dari 24 pelajaran. Kuis-kuis tersebut ditautkan dari dalam pelajaran, tetapi Anda juga dapat menjalankan aplikasi kuis secara lokal; ikuti petunjuk di `etc/quiz-app` folder tersebut.
 
-## Akses Offline
+## Akses luring
 
-Anda dapat menjalankan dokumentasi ini secara offline dengan menggunakan [Docsify](https://docsify.js.org/#/). Fork repositori ini, [instal Docsify](https://docsify.js.org/#/quickstart) di mesin lokal Anda, lalu di folder root repositori ini, ketik `docsify serve`. Situs web akan disajikan di port 3000 di localhost Anda: `localhost:3000`. PDF dari kurikulum ini tersedia [di tautan ini](../../../../../../../../../etc/pdf/readme.pdf).
+Anda dapat menjalankan dokumentasi ini secara luring dengan menggunakan [Docsify](https://docsify.js.org/#/). Lakukan fork repo ini, [instal Docsify](https://docsify.js.org/#/quickstart) di komputer lokal Anda, lalu di folder root repo ini, ketik `docsify serve`. Situs web akan disajikan di port 3000 pada localhost Anda: `localhost:3000`. PDF kurikulum yang diekspor pada Mei 2022 dan belum diperbarui sejak saat itu tersedia [di tautan ini](../../../../etc/pdf/readme.pdf). Halaman pelajaran di repo ini adalah versi terkini.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang penting, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

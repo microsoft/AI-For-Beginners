@@ -1,38 +1,35 @@
-# Berkontribusi dengan menerjemahkan pelajaran
+# Terjemahan
 
-Kami menyambut terjemahan untuk pelajaran dalam kurikulum ini!
+Semua terjemahan AI for Beginners dibuat secara otomatis oleh [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) berdasarkan sumber berbahasa Inggris. Tidak ada orang yang menerjemahkan pelajaran secara manual di repositori ini.
 
-## Panduan
+## Mohon jangan membuat perubahan manual
 
-Ada folder di setiap folder pelajaran dan folder pengantar pelajaran yang berisi file markdown yang telah diterjemahkan.
+Jangan membuat, mengedit, mengganti nama, memindahkan, atau menghapus file di lokasi berikut:
 
-> Catatan, mohon jangan menerjemahkan kode dalam file contoh kode; yang perlu diterjemahkan hanyalah README, tugas, dan kuis. Terima kasih!
+- `translations/` dan `translated_images/` di direktori root repositori.
+- Folder lain bernama `translations`, termasuk `etc/quiz-app/src/assets/translations/`. Folder itu juga menyimpan data kuis yang dihasilkan untuk bahasa Inggris.
+- File apa pun yang namanya memuat kode bahasa, seperti `README.ja.md`.
 
-File yang diterjemahkan harus mengikuti konvensi penamaan berikut:
+Penerjemah membuat ulang file-file ini dari sumber berbahasa Inggris, sehingga perubahan manual akan ditimpa dan bahasa-bahasa tersebut akan semakin berbeda. Pull request yang mengubahnya akan ditutup dengan rujukan ke halaman ini.
 
-**README._[language]_.md**
+## Yang sebaiknya dilakukan
 
-di mana _[language]_ adalah singkatan dua huruf untuk bahasa sesuai dengan standar ISO 639-1 (misalnya `README.es.md` untuk bahasa Spanyol dan `README.nl.md` untuk bahasa Belanda).
+| Anda menemukan | Tindakan |
+|---|---|
+| Kesalahan dalam pelajaran, notebook, tugas, atau pertanyaan kuis berbahasa Inggris | Perbaiki sumber berbahasa Inggris dalam pull request di sini. Terjemahan akan mengikuti secara otomatis. Lihat [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Redaksi yang salah atau tidak alami, pemformatan rusak, atau teks yang belum diterjemahkan dalam satu bahasa | Buka issue di [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) dan gunakan **formulir Masukan terjemahan** tersebut. |
+| Permintaan untuk bahasa baru | Buka issue di Azure/co-op-translator dan gunakan **formulir Permintaan dukungan bahasa** tersebut. Daftar [bahasa yang didukung](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) tercantum di sana. |
+| Kuis di aplikasi kuis tampak salah atau sudah tidak mutakhir | Edit sumber berbahasa Inggris `etc/quiz-src/questions-en.txt` dan sebutkan hal itu dalam pull request, agar pengelola dapat membuat ulang data kuis. |
 
-**assignment._[language]_.md**
+## Unduh kursus tanpa terjemahan
 
-Serupa dengan README, mohon terjemahkan juga tugas-tugasnya.
+Sebagian besar file dalam repositori ini adalah terjemahan. Untuk mengkloning tanpa terjemahan tersebut, gunakan sparse checkout di bagian "Dukungan Multibahasa" pada [README](../README.md).
 
-**Kuis**
-
-1. Tambahkan terjemahan Anda ke aplikasi kuis dengan menambahkan file di sini: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, dengan konvensi penamaan yang sesuai (en.json, fr.json). **Mohon jangan menerjemahkan kata 'true' atau 'false'. Terima kasih!**
-
-2. Tambahkan kode bahasa Anda ke dropdown di file App.vue aplikasi kuis.
-
-3. Edit [file index.js terjemahan aplikasi kuis](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) untuk menambahkan bahasa Anda.
-
-4. Terakhir, edit SEMUA tautan kuis di file README.md yang telah diterjemahkan agar langsung mengarah ke kuis yang telah diterjemahkan: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 menjadi https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**TERIMA KASIH**
-
-Kami sangat menghargai usaha Anda!
+Terima kasih telah membantu semua pelajar, dalam bahasa apa pun.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
