@@ -1,107 +1,107 @@
-# Reprezentarea Cunoașterii și Sistemele Expert
+# Reprezentarea cunoștințelor și sisteme expert
 
-![Rezumat al conținutului AI simbolic](../../../../translated_images/ro/ai-symbolic.715a30cb610411a6.webp)
+![Rezumat al conținutului despre IA simbolică](../../../../translated_images/ro/ai-symbolic.715a30cb610411a6.webp)
 
 > Schiță realizată de [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Căutarea inteligenței artificiale se bazează pe o căutare a cunoașterii, pentru a înțelege lumea în mod similar cu modul în care o fac oamenii. Dar cum poți face acest lucru?
+Căutarea inteligenței artificiale se bazează pe căutarea cunoștințelor, pentru a înțelege lumea într-un mod asemănător oamenilor. Dar cum putem face acest lucru?
 
-## [Chestionar înaintea prelegerii](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-În primele zile ale IA, abordarea top-down pentru crearea sistemelor inteligente (discutată în lecția anterioară) era populară. Ideea era de a extrage cunoașterea de la oameni într-o formă lizibilă de către mașini, apoi de a o folosi pentru a rezolva automat probleme. Această abordare se baza pe două idei principale:
+În primele zile ale IA, abordarea de sus în jos pentru crearea sistemelor inteligente (discutată în lecția anterioară) era populară. Ideea era să extragem cunoștințele oamenilor într-o formă care să poată fi citită de mașini, apoi să le folosim pentru a rezolva automat probleme. Această abordare se baza pe două idei importante:
 
-* Reprezentarea Cunoașterii
-* Raționamentul
+* Reprezentarea cunoștințelor
+* Raționament
 
-## Reprezentarea Cunoașterii
+## Reprezentarea cunoștințelor
 
-Unul dintre conceptele importante din AI simbolic este **cunoașterea**. Este important să diferențiem cunoașterea de *informație* sau *date*. De exemplu, se poate spune că cărțile conțin cunoaștere, pentru că le poți studia și deveni expert. Totuși, ceea ce conțin cărțile se numește de fapt *date*, iar prin citirea cărților și integrarea acestor date în modelul nostru al lumii, le transformăm în cunoaștere.
+Unul dintre conceptele importante din IA simbolică este **cunoașterea**. Este important să diferențiem cunoașterea de *informație* sau *date*. De exemplu, putem spune cărțile conțin cunoștințe, deoarece putem studia cărțile și deveni experți. Totuși, ceea ce conțin cărțile se numește de fapt *date*, iar citind cărți și integrând aceste date în modelul nostru asupra lumii, transformăm datele în cunoștințe.
 
-> ✅ **Cunoașterea** este ceva ce este conținut în mintea noastră și reprezintă înțelegerea noastră asupra lumii. Este obținută printr-un proces activ de **învățare**, care integrează bucăți de informație primite în modelul nostru activ al lumii.
+> ✅ **Cunoașterea** este ceva ce se află în mintea noastră și reprezintă înțelegerea lumii. Se obține printr-un proces activ de **învățare** , care integrează informațiile pe care le primim în modelul nostru activ asupra lumii.
 
-De cele mai multe ori, nu definim strict cunoașterea, ci o aliniem cu alte concepte înrudite folosind [Pirâmida DIKW](https://en.wikipedia.org/wiki/DIKW_pyramid). Aceasta conține următoarele concepte:
+Cel mai adesea, nu definim cunoașterea cu strictețe, ci o punem în legătură cu alte concepte înrudite folosind [Piramida DIKW](https://en.wikipedia.org/wiki/DIKW_pyramid). Aceasta include următoarele concepte:
 
-* **Date** sunt ceva reprezentat în medii fizice, cum ar fi text scris sau cuvinte vorbite. Datele există independent de ființele umane și pot fi transmise între oameni.
-* **Informație** este modul în care interpretăm datele în mintea noastră. De exemplu, când auzim cuvântul *computer*, avem o oarecare înțelegere despre ce este.
-* **Cunoaștere** este informația integrată în modelul nostru al lumii. De exemplu, odată ce învățăm ce este un computer, începem să avem unele idei despre cum funcționează, cât costă și la ce poate fi folosit. Această rețea de concepte interconectate formează cunoașterea noastră.
-* **Înțelepciune** este un nivel suplimentar al înțelegerii noastre asupra lumii, și reprezintă *meta-cunoaștere*, adică o noțiune despre cum și când trebuie folosită cunoașterea.
+* **Datele** sunt reprezentate pe suporturi fizice, cum ar fi textul scris sau cuvintele rostite. Datele există independent de oameni și pot fi transmise între persoane.
+* **Informația** este modul în care interpretăm datele în mintea noastră. De exemplu, când auzim cuvântul *computer*, înțelegem într-o anumită măsură ce este acesta.
+* **Cunoașterea** reprezintă informațiile integrate în modelul nostru asupra lumii. De exemplu, odată ce aflăm ce este un computer, începem să ne formăm idei despre cum funcționează, cât costă și la ce poate fi folosit. Această rețea de concepte interconectate formează cunoașterea noastră.
+* **Înțelepciunea** reprezintă un nivel suplimentar al înțelegerii noastre asupra lumii și exprimă *metacunoaștere*, de exemplu, o anumită idee despre cum și când ar trebui folosite cunoștințele.
 
-<img src="../../../../translated_images/ro/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/ro/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
-*Imagine [de pe Wikipedia](https://commons.wikimedia.org/w/index.php?curid=37705247), De Longlivetheux - Lucrare proprie, CC BY-SA 4.0*
+*Imagine [de pe Wikipedia](https://commons.wikimedia.org/w/index.php?curid=37705247), de Longlivetheux - Lucrare proprie, CC BY-SA 4.0*
 
-Astfel, problema **reprezentării cunoașterii** este să găsim o modalitate eficace de a reprezenta cunoașterea în interiorul unui calculator sub formă de date, pentru a o face utilizabilă automat. Aceasta poate fi văzută ca un spectru:
+Astfel, problema **reprezentării cunoștințelor** constă în găsirea unei modalități eficiente de a reprezenta cunoștințele într-un computer sub formă de date, astfel încât să poată fi folosite automat. Putem vedea acest lucru ca pe un spectru:
 
-![Spectru al reprezentării cunoașterii](../../../../translated_images/ro/knowledge-spectrum.b60df631852c0217.webp)
+![Spectrul reprezentării cunoștințelor](../../../../translated_images/ro/knowledge-spectrum.b60df631852c0217.webp)
 
-> Imagine de [Dmitry Soshnikov](http://soshnikov.com)
+> Imagine realizată de [Dmitry Soshnikov](http://soshnikov.com)
 
-* În stânga se află tipuri foarte simple de reprezentări ale cunoașterii care pot fi folosite eficient de computere. Cea mai simplă este cea algoritmică, când cunoașterea este reprezentată printr-un program de calculator. Totuși, aceasta nu este cea mai bună metodă pentru reprezentarea cunoașterii, deoarece nu este flexibilă. Cunoașterea din mintea noastră este adesea non-algoritmică.
-* În dreapta sunt reprezentări precum textul natural. Este cea mai puternică, dar nu poate fi folosită pentru raționament automat.
+* În stânga se află tipuri foarte simple de reprezentări ale cunoștințelor, care pot fi folosite eficient de computere. Cea mai simplă este reprezentarea algoritmică, în care cunoștințele sunt reprezentate printr-un program de computer. Totuși, aceasta nu este cea mai bună modalitate de a reprezenta cunoștințele, deoarece nu este flexibilă. Cunoștințele din mintea noastră sunt adesea non-algoritmice.
+* În dreapta se află reprezentări precum textul în limbaj natural. Aceasta este cea mai puternică reprezentare, dar nu poate fi folosită pentru raționament automat.
 
-> ✅ Gândește-te un moment cum reprezinți cunoașterea în mintea ta și o convertești în notițe. Există un format anume care funcționează bine pentru tine pentru a ajuta la reținere?
+> ✅ Gândește-te un minut la felul în care îți reprezinți cunoștințele în minte și le transformi în notițe. Există un anumit format care te ajută să le reții?
 
-## Clasificarea Reprezentărilor Cunoașterii în Calculatoare
+## Clasificarea reprezentărilor cunoștințelor în computer
 
-Putem clasifica diferitele metode de reprezentare a cunoașterii în calculator în următoarele categorii:
+Putem clasifica diferitele metode de reprezentare a cunoștințelor în computer în următoarele categorii:
 
-* **Reprezentări în rețea** se bazează pe faptul că avem o rețea de concepte interconectate în minte. Putem încerca să reproducem aceleași rețele ca un graf în interiorul unui calculator - un așa-numit **network semantic**.
+* **Reprezentările de tip rețea** se bazează pe faptul că în mintea noastră există o rețea de concepte interconectate. Putem încerca să reproducem aceleași rețele sub forma unui graf în computer — așa-numita **rețea semantică**.
 
-1. **Triplete Obiect-Atribut-Valoare** sau **perechi atribut-valoare**. Deoarece un graf poate fi reprezentat în interiorul unui calculator ca o listă de noduri și muchii, putem reprezenta o rețea semantică printr-o listă de triplete, care conțin obiecte, atribute și valori. De exemplu, construim următoarele triplete despre limbaje de programare:
+1. **Triplete obiect-atribut-valoare** sau **perechi atribut-valoare**. Deoarece un graf poate fi reprezentat în computer ca o listă de noduri și muchii, putem reprezenta o rețea semantică printr-o listă de triplete, care conțin obiecte, atribute și valori. De exemplu, construim următoarele triplete despre limbajele de programare:
 
 Obiect | Atribut | Valoare
 -------|-----------|------
-Python | este | Limbaj-Nespecificat
-Python | inventat-de | Guido van Rossum
-Python | sintaxă-bloc | indentare
-Limbaj-Nespecificat | nu are | definiții de tip
+Python | este | Limbaj cu tipizare dinamică
+Python | inventat de | Guido van Rossum
+Python | sintaxă de bloc | indentare
+Limbaj cu tipizare dinamică | asociază | tipurile cu valorile în timpul execuției
 
-> ✅ Gândește-te cum pot fi folosite tripletele pentru a reprezenta alte tipuri de cunoaștere.
+> ✅ Gândește-te cum pot fi folosite tripletele pentru a reprezenta alte tipuri de cunoștințe.
 
-2. **Reprezentări ierarhice** evidențiază faptul că deseori creăm o ierarhie de obiecte în mintea noastră. De exemplu, știm că canarul este o pasăre, iar toate păsările au aripi. Avem și o idee despre ce culoare are de obicei un canar și care este viteza sa de zbor.
+2. **Reprezentările ierarhice** pun accentul pe faptul că ne construim adesea în minte o ierarhie de obiecte. De exemplu, știm că un canar este o pasăre și că toate păsările au aripi. Avem și o idee despre culoarea obișnuită a unui canar și despre viteza sa de zbor.
 
-   - **Reprezentarea pe cadre** se bazează pe reprezentarea fiecărui obiect sau clasă de obiecte ca un **cadru** care conține **sloturi**. Sloturile au valori implicite posibile, restricții de valori sau proceduri stocate care pot fi apelate pentru a obține valoarea unui slot. Toate cadrele formează o ierarhie similară cu ierarhia de obiecte din limbajele de programare orientate pe obiecte.
-   - **Scenariile** sunt un tip special de cadre care reprezintă situații complexe ce se pot derula în timp.
+   - **Reprezentarea prin cadre** se bazează pe reprezentarea fiecărui obiect sau a fiecărei clase de obiecte ca un **cadru** care conține **sloturi**. Sloturile pot avea valori implicite posibile, restricții asupra valorilor sau proceduri stocate care pot fi apelate pentru a obține valoarea unui slot. Toate cadrele formează o ierarhie asemănătoare ierarhiei de obiecte din limbajele de programare orientate pe obiecte.
+   - **Scenariile** sunt un tip special de cadre care reprezintă situații complexe ce se pot desfășura în timp.
 
 **Python**
 
 Slot | Valoare | Valoare implicită | Interval |
------|---------|-------------------|----------|
+-----|-------|---------------|----------|
 Nume | Python | | |
-Este-un | Limbaj-Nespecificat | | |
-Caz Variabilă | | CamelCase | |
-Lungime Program | | | 5-5000 linii |
-Sintaxă-Bloc | Indentare | | |
+Este un | Limbaj cu tipizare dinamică | | |
+Stilul numelor variabilelor | | CamelCase | |
+Lungimea programului | | | 5-5000 de linii |
+Sintaxa blocurilor | Indentare | | |
 
-3. **Reprezentări procedurale** se bazează pe reprezentarea cunoașterii printr-o listă de acțiuni ce pot fi executate când apare o anumită condiție.
-   - Regulile de producție sunt afirmații dacă-atunci care ne permit să tragem concluzii. De exemplu, un doctor poate avea o regulă care spune că **DACĂ** un pacient are febră mare **SAU** nivel ridicat de proteina C-reactivă în testul de sânge **ATUNCI** are o inflamație. Odată ce întâlnim una dintre condiții, putem trage o concluzie despre inflamație și apoi o putem folosi în raționament ulterior.
-   - Algoritmii pot fi considerați o altă formă de reprezentare procedurală, deși aproape niciodată nu sunt folosiți direct în sistemele bazate pe cunoaștere.
+3. **Reprezentările procedurale** se bazează pe reprezentarea cunoștințelor printr-o listă de acțiuni care pot fi executate atunci când apare o anumită condiție.
+   - Regulile de producție sunt enunțuri de tip dacă-atunci care ne permit să tragem concluzii. De exemplu, o regulă simplă ar putea spune **DACĂ** un animal are pene **ATUNCI** clasifică-l drept pasăre. Regulile din lumea reală au de obicei excepții, așa că experții trebuie să le verifice înainte ca un sistem să se bazeze pe ele.
+   - Algoritmii pot fi considerați o altă formă de reprezentare procedurală, deși aproape niciodată nu sunt folosiți direct în sistemele bazate pe cunoștințe.
 
-4. **Logica** a fost propusă inițial de Aristotel ca o metodă de a reprezenta cunoașterea universală umană.
-   - Logica predicatelor, ca teorie matematică, este prea bogată pentru a fi calculabilă, prin urmare se folosește de obicei un subset al ei, cum ar fi clauzele Horn folosite în Prolog.
-   - Logica descriptivă este o familie de sisteme logice folosite pentru a reprezenta și raționa despre ierarhii de obiecte și reprezentări distribuite ale cunoașterii cum ar fi *web-ul semantic*.
+4. **Logica** a fost propusă inițial de Aristotel ca modalitate de reprezentare a cunoștințelor universale ale omenirii.
+   - Logica predicatelor, ca teorie matematică, este prea bogată pentru a putea fi calculată, de aceea se folosește de obicei doar un subset al acesteia, cum ar fi clauzele Horn folosite în Prolog.
+   - Logica descriptivă este o familie de sisteme logice folosite pentru a reprezenta și a raționa despre ierarhii de obiecte și reprezentări distribuite ale cunoștințelor, precum *webul semantic*.
 
-## Sisteme Expert
+## Sisteme expert
 
-Unul dintre succesele timpurii ale AI simbolic au fost aşa-numitele **sisteme expert** - sisteme de calculator proiectate să acționeze ca experți într-un domeniu de problemă limitat. Acestea se bazau pe o **bază de cunoștințe** extrasă de la unul sau mai mulți experți umani și conțineau un **motor de inferență** care făcea raționamente pe baza acesteia.
+Unul dintre primele succese ale IA simbolice l-au constituit așa-numitele **sisteme expert** — sisteme informatice concepute să acționeze ca experți într-un domeniu restrâns al unei probleme. Acestea se bazau pe o **bază de cunoștințe** extrasă de la unul sau mai mulți experți umani și conțineau un **motor de inferență** care efectua raționamente pe baza acesteia.
 
-![Arhitectura umană](../../../../translated_images/ro/arch-human.5d4d35f1bba3ab1c.webp) | ![Sistem bazat pe cunoaștere](../../../../translated_images/ro/arch-kbs.3ec5c150b09fa8da.webp)
+![Arhitectura umană](../../../../translated_images/ro/arch-human.5d4d35f1bba3ab1c.webp) | ![Sistem bazat pe cunoștințe](../../../../translated_images/ro/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Structură simplificată a unui sistem neural uman | Arhitectura unui sistem bazat pe cunoaștere
+Structura simplificată a sistemului neuronal uman | Arhitectura unui sistem bazat pe cunoștințe
 
-Sistemele expert sunt construite asemeni sistemului de raționament uman, care conține **memorie pe termen scurt** și **memorie pe termen lung**. În mod similar, în sistemele bazate pe cunoaștere distingem următoarele componente:
+Sistemele expert sunt construite după modelul sistemului de raționament uman, care conține **memorie pe termen scurt** și **memorie pe termen lung**. În mod similar, în sistemele bazate pe cunoștințe distingem următoarele componente:
 
-* **Memoria problemei**: conține cunoașterea legată de problema care este rezolvată în prezent, de exemplu temperatura sau tensiunea arterială a unui pacient, dacă are inflamație sau nu, etc. Această cunoaștere este numită și **cunoaștere statică**, deoarece conține un instantaneu a ceea ce știm momentan despre problemă - așa-numita *stare a problemei*.
-* **Baza de cunoștințe**: reprezintă cunoașterea pe termen lung despre un domeniu de problemă. Este extrasă manual de la experți umani și nu se schimbă de la o consultație la alta. Pentru că ne permite să navigăm de la o stare a problemei la alta, este denumită și **cunoaștere dinamică**.
-* **Motorul de inferență**: orchestrează întreg procesul de căutare în spațiul stărilor problemei, punând întrebări utilizatorului atunci când este necesar. Este responsabil și pentru găsirea regulilor potrivite pentru fiecare stare.
+* **Memoria problemei**: conține cunoștințele despre problema care se rezolvă în prezent, de exemplu temperatura sau tensiunea arterială a unui pacient, dacă acesta are sau nu o inflamație etc. Aceste cunoștințe se numesc și **cunoștințe statice**, deoarece oferă o imagine a ceea ce știm în prezent despre problemă — așa-numita *stare a problemei*.
+* **Baza de cunoștințe**: reprezintă cunoștințele pe termen lung despre un domeniu al problemei. Acestea sunt extrase manual de la experți umani și nu se schimbă de la o consultare la alta. Deoarece ne permite să trecem de la o stare a problemei la alta, se mai numește și **cunoștințe dinamice**.
+* **Motorul de inferență**: coordonează întregul proces de căutare în spațiul stărilor problemei, adresând întrebări utilizatorului atunci când este necesar. De asemenea, este responsabil de găsirea regulilor potrivite pentru fiecare stare.
 
-Ca exemplu, să considerăm următorul sistem expert pentru determinarea unui animal bazat pe caracteristicile sale fizice:
+De exemplu, să luăm în considerare următorul sistem expert, care identifică un animal pe baza caracteristicilor sale fizice:
 
-![Arbore AND-OR](../../../../translated_images/ro/AND-OR-Tree.5592d2c70187f283.webp)
+![Arbore ȘI-SAU](../../../../translated_images/ro/AND-OR-Tree.5592d2c70187f283.webp)
 
-> Imagine de [Dmitry Soshnikov](http://soshnikov.com)
+> Imagine realizată de [Dmitry Soshnikov](http://soshnikov.com)
 
-Acest diagram este numit **arbore AND-OR**, și este o reprezentare grafică a unui set de reguli de producție. Desenarea unui arbore este utilă la începutul extragerii cunoașterii de la expert. Pentru a reprezenta cunoașterea în interiorul calculatorului este mai convenabil să folosim reguli:
+Această diagramă se numește **arbore ȘI-SAU**, și este o reprezentare grafică a unui set de reguli de producție. Desenarea unui arbore este utilă la începutul extragerii cunoștințelor de la expert. Pentru a reprezenta cunoștințele în computer, este mai convenabil să folosim reguli:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-Poți observa că fiecare condiție pe partea stângă a regulii și acțiunea sunt în esență triplete obiect-atribut-valoare (OAV). **Memoria de lucru** conține setul de triplete OAV care corespund problemei ce se rezolvă în prezent. Un **motor de reguli** caută reguli pentru care o condiție este satisfăcută și le aplică, adăugând un alt triplet în memoria de lucru.
+Se poate observa că fiecare condiție din partea stângă a regulii și acțiunea sunt, în esență, triplete obiect-atribut-valoare (OAV) . **Memoria de lucru** conține setul de triplete OAV care corespund problemei rezolvate în prezent. Un **motor de reguli** caută regulile ale căror condiții sunt îndeplinite și le aplică, adăugând un alt triplet în memoria de lucru.
 
-> ✅ Scrie-ți propriul arbore AND-OR pe un subiect care îți place!
+> ✅ Creează propriul arbore ȘI-SAU pe un subiect care îți place!
 
-### Inferență înainte vs. inferență înapoi
+### Inferență înainte și inferență înapoi
 
-Procesul descris mai sus se numește **inferență înainte**. Pornește de la unele date inițiale despre problema disponibile în memoria de lucru, apoi execută următorul ciclu de raționament:
+Procesul descris mai sus se numește **inferență înainte**. Acesta pornește de la date inițiale despre problemă, disponibile în memoria de lucru, apoi execută următoarea buclă de raționament:
 
-1. Dacă atributul țintă este prezent în memoria de lucru - oprește și dă rezultatul
-2. Caută toate regulile a căror condiție este în prezent satisfăcută - obține **setul de conflicte** al regulilor.
-3. Efectuează **rezolvarea conflictelor** - selectează o regulă care va fi executată în acest pas. Există diferite strategii de rezolvare a conflictului:
-   - Selectează prima regulă aplicabilă în baza de cunoștințe
+1. Dacă atributul-țintă este prezent în memoria de lucru, oprește-te și oferă rezultatul
+2. Caută toate regulile ale căror condiții sunt îndeplinite în prezent — obține **mulțimea de conflict** a regulilor.
+3. Efectuează **rezolvarea conflictului** — selectează o regulă care va fi executată la acest pas. Pot exista diferite strategii de rezolvare a conflictelor:
+   - Selectează prima regulă aplicabilă din baza de cunoștințe
    - Selectează o regulă aleatorie
-   - Selectează o regulă *mai specifică*, adică care satisface cele mai multe condiții din partea stângă (LHS)
-4. Aplică regula selectată și inserează o nouă bucată de cunoaștere în starea problemei
-5. Repetă de la pasul 1.
+   - Selectează o regulă *mai specifică* adică regula care îndeplinește cele mai multe condiții din „partea stângă” (LHS)
+4. Aplică regula selectată și inserează o nouă informație în starea problemei
+5. Reia de la pasul 1.
 
-Totuși, în unele cazuri poate dorim să începem cu cunoaștere vidă despre problemă și să punem întrebări care ne vor ajuta să ajungem la concluzie. De exemplu, când facem diagnostic medical, de obicei nu efectuăm toate analizele medicale dinainte înainte de a începe diagnosticarea pacientului. Mai degrabă vrem să efectuăm analizele când trebuie să luăm o decizie.
+Totuși, în unele cazuri, am putea dori să pornim fără nicio informație despre problemă și să adresăm întrebări care să ne ajute să ajungem la o concluzie. De exemplu, când punem un diagnostic medical, de obicei nu efectuăm toate analizele medicale înainte de a începe diagnosticarea pacientului. Preferăm să facem analizele atunci când trebuie luată o decizie.
 
-Acest proces poate fi modelat folosind **inferența înapoi**. Este condus de **obiectiv** - valoarea atributului pe care încercăm să o găsim:
+Acest proces poate fi modelat folosind **inferența înapoi**. Aceasta este ghidată de **obiectivul** — valoarea atributului pe care încercăm să o aflăm:
 
-1. Selectează toate regulile care ne pot oferi valoarea unui obiectiv (adică cu obiectivul pe partea dreaptă (RHS) a regulii) - un set de conflicte
-1. Dacă nu există reguli pentru acest atribut sau există o regulă care spune că trebuie să cerem valoarea de la utilizator - întreabă valoarea, altfel:
-1. Folosește strategia de rezolvare a conflictului pentru a selecta o regulă pe care o vom folosi ca *ipoteză* - o vom încerca să o demonstrăm
-1. Repetă recurent procesul pentru toți atributele din partea stângă a regulii (LHS), încercând să le dovedim ca obiective
-1. Dacă în orice moment procesul eșuează - folosește o altă regulă la pasul 3.
+1. Selectează toate regulile care ne pot furniza valoarea unui obiectiv (adică regulile care au obiectivul în RHS („partea dreaptă”)) — o mulțime de conflict
+1. Dacă nu există reguli pentru acest atribut sau dacă o regulă spune că trebuie să cerem valoarea de la utilizator, solicit-o; în caz contrar:
+1. Folosește o strategie de rezolvare a conflictelor pentru a selecta o regulă pe care o vom folosi ca *ipoteză* — vom încerca să o demonstrăm
+1. Repetă recursiv procesul pentru toate atributele din LHS-ul regulii, încercând să le demonstrăm ca obiective
+1. Dacă procesul eșuează în orice moment, folosește o altă regulă la pasul 3.
 
-> ✅ În ce situații este inferența înainte mai potrivită? Dar inferența înapoi?
+> ✅ În ce situații este mai potrivită inferența înainte? Dar inferența înapoi?
 
-### Implementarea Sistemelor Expert
+### Implementarea sistemelor expert
 
-Sistemele expert pot fi implementate folosind diverse unelte:
+Sistemele expert pot fi implementate folosind diferite instrumente:
 
-* Programarea lor directă într-un limbaj de programare de nivel înalt. Nu este o idee prea bună, deoarece avantajul principal al unui sistem bazat pe cunoaștere este că cunoașterea este separată de inferență, iar potențial un expert în domeniu ar trebui să poată scrie reguli fără a înțelege detaliile procesului de inferență.
-* Folosirea unui **shell pentru sistem expert**, adică un sistem special conceput pentru a fi populat cu cunoaștere folosind un limbaj de reprezentare a cunoașterii.
+* Programarea lor directă într-un limbaj de programare de nivel înalt. Aceasta nu este cea mai bună idee, deoarece principalul avantaj al unui sistem bazat pe cunoștințe este separarea cunoștințelor de inferență, iar un expert în domeniul problemei ar trebui, în principiu, să poată scrie reguli fără să înțeleagă detaliile procesului de inferență
+* Folosind un **shell pentru sisteme expert**, adică un sistem conceput special pentru a fi completat cu cunoștințe, folosind un anumit limbaj de reprezentare a cunoștințelor.
 
-## ✍️ Exercițiu: Inferența animalelor
+## ✍️ Exercițiu: Inferență despre animale
 
 Vezi [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) pentru un exemplu de implementare a unui sistem expert cu inferență înainte și înapoi.
 
-> **Notă**: Acest exemplu este destul de simplu și doar oferă ideea cum arată un sistem expert. Odată ce începi să creezi un astfel de sistem, vei observa *comportament inteligent* doar când ajungi la un anumit număr de reguli, în jur de 200+. La un moment dat, regulile devin prea complexe ca să le ții toate în minte, iar în acel punct te vei întreba de ce un sistem ia anumite decizii. Totuși, caracteristica importantă a sistemelor bazate pe cunoaștere este că poți întotdeauna să *explici* exact cum a fost luată oricare decizie.
+> **Notă**: Acest exemplu este destul de simplu și oferă doar o idee despre cum arată un sistem expert. Când începi să creezi un astfel de sistem, vei observa un comportament oarecum *inteligent* abia după ce ajungi la un anumit număr de reguli, în jur de 200 sau mai multe. La un moment dat, regulile devin prea complexe pentru a le putea ține minte pe toate și s-ar putea să începi să te întrebi de ce sistemul ia anumite decizii. Totuși, caracteristica importantă a sistemelor bazate pe cunoștințe este că poți întotdeauna să *explici* exact cum a fost luată oricare dintre decizii.
 
-## Ontologii și Web-ul Semantic
+## Ontologii și webul semantic
 
-La sfârșitul secolului XX a existat o inițiativă de a folosi reprezentarea cunoașterii pentru a adnota resursele de pe Internet, astfel încât să fie posibilă găsirea de resurse care corespund unor căutări foarte specifice. Această mișcare a fost numită **Web Semantic**, și s-a bazat pe mai multe concepte:
+La sfârșitul secolului al XX-lea a existat o inițiativă de a folosi reprezentarea cunoștințelor pentru a adnota resursele de pe internet, astfel încât să fie posibilă găsirea resurselor care corespund unor interogări foarte specifice. Această inițiativă s-a numit **Webul semantic**, și se baza pe mai multe concepte:
 
-- O reprezentare specială a cunoașterii bazată pe **[logici descriptive](https://en.wikipedia.org/wiki/Description_logic)** (DL). Este similară cu reprezentarea pe cadre, pentru că construiește o ierarhie de obiecte cu proprietăți, dar are semantică formală logică și inferență. Există o familie întreagă de DL-uri care echilibrează între expresivitate și complexitatea algoritmică a inferenței.
-- Reprezentare distribuită a cunoașterii, unde toate conceptele sunt reprezentate printr-un identificator global URI, făcând posibilă crearea de ierarhii de cunoștințe care să acopere Internetul.
-- O familie de limbaje bazate pe XML pentru descrierea cunoștințelor: RDF (Resource Description Framework), RDFS (RDF Schema), OWL (Ontology Web Language).
+- O reprezentare specială a cunoștințelor bazată pe **[logici descriptive](https://en.wikipedia.org/wiki/Description_logic)** (DL). Este asemănătoare reprezentării cunoștințelor prin cadre, deoarece construiește o ierarhie de obiecte cu proprietăți, dar are o semantică logică formală și permite inferențe. Există o întreagă familie de logici descriptive care echilibrează expresivitatea și complexitatea algoritmică a inferenței.
+- Reprezentarea distribuită a cunoștințelor, în care toate conceptele sunt reprezentate printr-un identificator global numit IRI, ceea ce face posibilă crearea unor ierarhii de cunoștințe care se extind pe întregul internet.
+- O familie de standarde pentru descrierea cunoștințelor: RDF (Cadrul pentru descrierea resurselor), RDFS (Schema RDF), și OWL (Limbajul ontologiilor web). RDF poate fi scris în mai multe formate text, precum Turtle și RDF/XML, așadar nu se limitează la XML.
 
-Un concept fundamental în Web-ul Semantic este conceptul de **Ontologie**. Se referă la o specificare explicită a unui domeniu de problemă folosind o reprezentare formală a cunoștințelor. Cea mai simplă ontologie poate fi doar o ierarhie de obiecte în domeniul problemei, dar ontologiile mai complexe vor include reguli care pot fi folosite pentru inferență.
+Un concept fundamental în Webul semantic este conceptul de **ontologie**. Se referă la o specificare explicită a unui domeniu al problemei, folosind o reprezentare formală a cunoștințelor. Cea mai simplă ontologie poate fi doar o ierarhie de obiecte dintr-un domeniu al problemei, însă ontologiile mai complexe includ reguli care pot fi folosite pentru inferențe.
 
-În web-ul semantic, toate reprezentările se bazează pe triplete. Fiecare obiect și fiecare relație sunt identificate în mod unic prin URI. De exemplu, dacă vrem să afirmăm faptul că acest Curriculum AI a fost dezvoltat de Dmitry Soshnikov pe 1 ianuarie 2022 - iată tripletele pe care le putem folosi:
+RDF stochează fiecare fapt ca un **triplet**: subiect, predicat, obiect. Subiectele și predicatele sunt de obicei identificate prin IRI-uri, care arată ca niște adrese web. Obiectul poate fi un IRI sau o valoare simplă, cum ar fi o dată. De exemplu, aceste triplete ilustrative indică o dată a creării și un creator:
 
-<img src="../../../../translated_images/ro/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/ro/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Aici `http://www.example.com/terms/creation-date` și `http://purl.org/dc/elements/1.1/creator` sunt niște URI-uri bine cunoscute și universal acceptate pentru a exprima conceptele de *creator* și *data creației*.
+> ✅ Identificatorul `example.com` pentru data creării este ilustrativ, nu un termen standardizat. Identificatorul creatorului este un termen din vocabularul Dublin Core.
 
-Într-un caz mai complex, dacă dorim să definim o listă de creatori, putem folosi unele structuri de date definite în RDF.
+Tripletele RDF seamănă cu tripletele obiect-atribut-valoare prezentate mai devreme în această lecție, dar folosesc denumiri diferite. Subiectul RDF îndeplinește rolul obiectului anterior, predicatul îl înlocuiește pe atribut, iar obiectul RDF ține locul valorii.
 
-<img src="../../../../translated_images/ro/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+Într-un caz mai complex, dacă vrem să definim o listă de creatori, putem folosi anumite structuri de date definite în RDF.
 
-> Diagramele de mai sus sunt realizate de [Dmitry Soshnikov](http://soshnikov.com)
+<img src="../../../../translated_images/ro/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-Progresul construirii Web-ului Semantic a fost cumva încetinit de succesul motoarelor de căutare și al tehnicilor de procesare a limbajului natural, care permit extragerea datelor structurate din text. Totuși, în unele domenii există încă eforturi semnificative pentru întreținerea ontologiilor și bazelor de cunoștințe. Câteva proiecte demne de menționat:
+> Diagramele de mai sus, realizate de [Dmitry Soshnikov](http://soshnikov.com)
 
-* [WikiData](https://wikidata.org/) este o colecție de baze de cunoștințe machine-readable asociate cu Wikipedia. Majoritatea datelor sunt extrase din *InfoBox-urile* Wikipedia, bucăți de conținut structurat din paginile Wikipedia. Poți [interoga](https://query.wikidata.org/) Wikidata folosind SPARQL, un limbaj special de interogare pentru Web-ul Semantic. Iată o interogare exemplu care afișează cele mai populare culori ale ochilor printre oameni:
+Progresul construirii Webului semantic a fost oarecum încetinit de succesul motoarelor de căutare și al tehnicilor de prelucrare a limbajului natural, care permit extragerea datelor structurate din text. Cu toate acestea, în unele domenii se depun în continuare eforturi semnificative pentru întreținerea ontologiilor și a bazelor de cunoștințe. Iată câteva proiecte demne de menționat:
+
+* [WikiData](https://wikidata.org/) este o colecție de baze de cunoștințe care pot fi citite automat și sunt asociate cu Wikipedia. Majoritatea datelor sunt extrase din *Infocasete*, elemente de conținut structurat din paginile Wikipedia. Puteți [interoga](https://query.wikidata.org/) Wikidata în SPARQL, un limbaj special de interogare pentru Webul semantic. Iată un exemplu de interogare care afișează cele mai populare culori ale ochilor la oameni:
 
 ```sparql
 #defaultView:BubbleChart
@@ -199,49 +201,50 @@ GROUP BY ?eyeColorLabel
 
 * [DBpedia](https://www.dbpedia.org/) este un alt efort similar cu WikiData.
 
-> ✅ Dacă vrei să experimentezi construind propriile ontologii sau să deschizi ontologii existente, există un editor vizual excelent de ontologii numit [Protégé](https://protege.stanford.edu/). Descarcă-l sau folosește-l online.
+> ✅ Dacă vreți să experimentați cu crearea propriilor ontologii sau cu deschiderea celor existente, există un editor vizual excelent de ontologii numit [Protégé](https://protege.stanford.edu/). Descărcați-l sau folosiți-l online.
 
-<img src="../../../../translated_images/ro/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/ro/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Editorul Web Protégé deschis cu ontologia Familiei Romanov. Captură de ecran de Dmitry Soshnikov*
+*Editorul Web Protégé, cu ontologia familiei Romanov deschisă. Captură de ecran realizată de Dmitry Soshnikov*
 
-## ✍️ Exercițiu: O Ontologie de Familie
+## ✍️ Exercițiu: o ontologie a familiei
 
-Vezi [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) pentru un exemplu de utilizare a tehnicilor Web Semantic pentru a raționa despre relațiile de familie. Vom lua un arbore genealogic reprezentat în formatul obișnuit GEDCOM și o ontologie a relațiilor de familie și vom construi un graf al tuturor relațiilor de familie pentru un set dat de indivizi.
+
+Consultați [caietul de lucru despre ontologia familiei](FamilyOntology.ipynb) pentru un exemplu de utilizare a tehnicilor Webului semantic pentru a deduce relații de familie. Vom porni de la un arbore genealogic reprezentat în formatul GEDCOM uzual și de la o ontologie a relațiilor de familie și vom construi un graf cu toate relațiile de familie pentru un set dat de persoane.
 
 ## Microsoft Concept Graph
 
-În cele mai multe cazuri, ontologiile sunt create cu grijă manual. Totuși, este posibil să **extragem** ontologii din date nestructurate, de exemplu, din texte în limbaj natural.
+În majoritatea cazurilor, ontologiile sunt create cu atenție, manual. Totuși, este posibil și să **extragem** ontologii din date nestructurate, de exemplu, din texte în limbaj natural.
 
-Un astfel de demers a fost făcut de Microsoft Research și a dus la [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+O astfel de încercare a fost realizată de Microsoft Research și a dus la [Microsoft Concept Graph](https://www.microsoft.com/en-us/research/project/probase/) (proiectul de cercetare Probase).
 
-Este o colecție vastă de entități grupate folosind relația de moștenire `is-a`. Permite răspunsuri la întrebări de genul "Ce este Microsoft?" - răspunsul fiind ceva de genul "o companie cu o probabilitate de 0.87, și un brand cu o probabilitate de 0.75".
+Este o colecție mare de entități grupate folosind `is-a` relația de moștenire. Aceasta permite să răspundem la întrebări precum „Ce este Microsoft?”, cu răspunsuri de tipul „o companie cu probabilitatea de 0,87 și un brand cu probabilitatea de 0,75”.
 
-Graficul este disponibil fie ca REST API, fie ca un fișier de text mare ce poate fi descărcat și care listează toate perechile de entități.
+Proiectul original a publicat și un fișier text cu perechi de entități, care poate fi descărcat. Exercițiul de mai jos folosește ConceptNet, nu API-ul Microsoft Concept Graph original.
 
-## ✍️ Exercițiu: Un Grafic de Concepte
+## ✍️ Exercițiu: un graf conceptual
 
-Încearcă notebook-ul [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) pentru a vedea cum putem folosi Microsoft Concept Graph pentru a grupa articole de știri în mai multe categorii.
+Încercați [caietul de lucru Concept Graph](MSConceptGraph.ipynb) pentru a explora cum pot relațiile ConceptNet să ajute la gruparea articolelor de știri în mai multe categorii.
 
 ## Concluzie
 
-În zilele noastre, AI este adesea considerată un sinonim pentru *Învățare Automată* sau *Rețele Neuronale*. Cu toate acestea, un om manifestă și raționament explicit, ceea ce în prezent nu este tratat de rețelele neuronale. În proiectele reale, raționamentul explicit este încă folosit pentru a realiza sarcini care necesită explicații sau pentru a putea modifica comportamentul sistemului într-un mod controlat.
+În zilele noastre, IA este adesea considerată sinonimă cu *învățarea automată* sau *rețelele neuronale*. Totuși, ființa umană manifestă și raționament explicit, un aspect de care rețelele neuronale nu se ocupă în prezent. În proiectele din lumea reală, raționamentul explicit este folosit în continuare pentru a îndeplini sarcini care necesită explicații sau posibilitatea de a modifica în mod controlat comportamentul sistemului.
 
 ## 🚀 Provocare
 
-În notebook-ul Ontologia de Familie asociat acestei lecții există oportunitatea de a experimenta cu alte relații de familie. Încearcă să descoperi conexiuni noi între oamenii din arborele genealogic.
+În caietul de lucru despre Ontologia familiei asociat acestei lecții, puteți experimenta cu alte relații de familie. Încercați să descoperiți noi legături între persoanele din arborele genealogic.
 
-## [Quiz post-lectură](https://ff-quizzes.netlify.app/en/ai/quiz/4)
+## [Chestionar de după curs](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Recapitulare și Auto-studiu
+## Recapitulare și studiu individual
 
-Caută pe internet pentru a descoperi domeniile în care oamenii au încercat să cuantifice și să codifice cunoștințele. Aruncă o privire asupra Taxonomiei lui Bloom și întoarce-te în istorie pentru a înțelege cum au încercat oamenii să-și dea seama de lumea lor. Explorează lucrările lui Linnaeus pentru crearea unei taxonomii a organismelor și observă modul în care Dmitri Mendeleev a creat o metodă pentru descrierea și gruparea elementelor chimice. Ce alte exemple interesante poți găsi?
+Cercetați pe internet domeniile în care oamenii au încercat să cuantifice și să codifice cunoștințele. Uitați-vă la Taxonomia lui Bloom și întoarceți-vă în trecut pentru a afla cum au încercat oamenii să înțeleagă lumea. Explorați lucrările lui Linnaeus despre crearea unei taxonomii a organismelor și observați cum a creat Dmitri Mendeleev un sistem de descriere și grupare a elementelor chimice. Ce alte exemple interesante puteți găsi?
 
-**Tema**: [Construiește o Ontologie](assignment.md)
+**Temă**: [Construiți o ontologie](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original, în limba sa nativă, trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de traducători umani. Nu ne asumăm răspunderea pentru orice neînțelegeri sau interpretări greșite rezultate din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

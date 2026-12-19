@@ -1,6 +1,10 @@
-# Tema: Caiete de notițe
+# Temă: Notebookuri
 
-Folosind caietele de notițe asociate acestei lecții (fie versiunea PyTorch, fie versiunea TensorFlow), rulați-le din nou utilizând propriul set de date, poate unul de pe Kaggle, utilizat cu atribuirea corespunzătoare. Rescrieți caietul de notițe pentru a evidenția propriile descoperiri. Încercați un alt tip de set de date și documentați-vă concluziile, folosind text precum [acest set de date din competiția Kaggle despre tweet-uri legate de vreme](https://www.kaggle.com/competitions/crowdflower-weather-twitter/data?select=train.csv).
+Folosind notebookurile asociate acestei lecții (fie versiunea PyTorch, fie cea TensorFlow), rulați-le din nou folosind propriul set de date, poate unul de pe Kaggle, cu menționarea sursei. Rescrieți notebookul pentru a evidenția propriile constatări. Încercați un alt tip de set de date și documentați-vă constatările, folosind un text precum [acest set de date al competiției Kaggle despre tweeturi privind vremea](https://www.kaggle.com/competitions/crowdflower-weather-twitter/data?select=train.csv).
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

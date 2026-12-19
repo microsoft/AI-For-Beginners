@@ -1,49 +1,49 @@
-# Începerea cu acest curriculum
+# Începeți cu acest curriculum
 
-## Ești student?
+## Sunteți student?
 
-Începe cu următoarele resurse:
+Începeți cu următoarele resurse:
 
-* [Pagina Hub pentru Studenți](https://docs.microsoft.com/learn/student-hub?WT.mc_id=academic-77998-cacaste) Pe această pagină vei găsi resurse pentru începători, pachete pentru studenți și chiar modalități de a obține un voucher gratuit pentru certificare. Este o pagină pe care merită să o salvezi și să o verifici periodic, deoarece schimbăm conținutul cel puțin lunar.
-* [Ambasadorii Microsoft Student Learn](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Alătură-te unei comunități globale de ambasadori studenți, aceasta ar putea fi calea ta către Microsoft.
+* [pagina Student Hub](https://learn.microsoft.com/training/student-hub/?WT.mc_id=academic-77998-cacaste) Explorați resursele de învățare și oportunitățile pentru studenți. Ofertele și criteriile de eligibilitate se pot schimba, așa că verificați detaliile pe site.
+* [Microsoft Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Aflați despre o comunitate de studenți care împărtășesc cunoștințe tehnice și îi ajută pe alții să învețe.
 
-**Studenți**, există câteva modalități de a utiliza curriculumul. În primul rând, poți citi textul și analiza codul direct pe GitHub. Dacă dorești să rulezi codul din oricare dintre notebook-uri - [citește instrucțiunile noastre](./how-to-run.md) și găsește mai multe sfaturi despre cum să faci acest lucru [în această postare pe blog](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+**Pentru studenți**, există câteva modalități de a folosi curriculumul. În primul rând, puteți doar să citiți textul și să consultați codul direct pe GitHub. Dacă doriți să rulați codul în oricare dintre notebookuri - [citiți instrucțiunile noastre](./how-to-run.md), apoi găsiți mai multe sfaturi despre cum să faceți acest lucru [în această postare de pe blog](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-> **Note**: [Instrucțiuni despre cum să rulezi codul din acest curriculum](./how-to-run.md)
+> **Notă**: [Instrucțiuni despre cum să rulați codul din acest curriculum](./how-to-run.md)
 
 ## Studiu individual
 
-Totuși, dacă dorești să urmezi cursul ca un proiect de studiu individual, îți sugerăm să faci fork la întregul repo în propriul cont GitHub și să completezi exercițiile pe cont propriu sau împreună cu un grup:
+Totuși, dacă doriți să urmați cursul ca proiect de studiu individual, vă sugerăm să creați un fork al întregului repo în contul propriu de GitHub și să rezolvați exercițiile pe cont propriu sau în grup:
 
-* Începe cu un quiz pre-lectură.
-* Citește textul introductiv al lecției.
-* Dacă lecția are notebook-uri suplimentare, parcurge-le, citind și executând codul. Dacă sunt furnizate notebook-uri atât pentru TensorFlow, cât și pentru PyTorch, te poți concentra pe unul dintre ele - alege cadrul preferat.
-* Notebook-urile conțin adesea provocări care necesită să modifici puțin codul pentru a experimenta.
-* Fă quiz-ul post-lectură.
-* Dacă modulul are un laborator atașat - completează sarcina.
-* Vizitează [Forum de discuții](https://github.com/microsoft/AI-For-Beginners/discussions) pentru a "învăța cu voce tare".
+* Începeți cu un test înainte de lecție.
+* Citiți textul introductiv al lecției.
+* Dacă lecția include notebookuri suplimentare, parcurgeți-le, citind și rulând codul. Dacă sunt furnizate notebookuri atât pentru TensorFlow, cât și pentru PyTorch, vă puteți concentra pe unul singur — alegeți cadrul de lucru preferat.
+* Notebookurile conțin adesea provocări care vă cer să modificați puțin codul pentru a experimenta.
+* Completați testul de după lecție.
+* Dacă modulul include un laborator, rezolvați tema.
+* Accesați [forumului de discuții](https://github.com/microsoft/AI-For-Beginners/discussions) pentru a „învăța cu voce tare”.
 
-> Pentru studiu suplimentar, recomandăm urmarea acestor module și trasee de învățare [Microsoft Learn](https://docs.microsoft.com/en-us/users/dmitrysoshnikov-9132/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste).
+> Pentru a aprofunda, vă recomandăm să parcurgeți aceste [module Microsoft Learn](https://learn.microsoft.com/en-us/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste) și trasee de învățare.
 
-**Profesori**, am [inclus câteva sugestii](./for-teachers.md) despre cum să utilizați acest curriculum.
+**Profesori**, am [inclus câteva sugestii](./for-teachers.md) despre cum să folosiți acest curriculum.
 
 ---
 
 ## Pedagogie
 
-Am ales două principii pedagogice în construirea acestui curriculum: asigurarea că este bazat pe **proiecte practice** și că include **quiz-uri frecvente**.
+În construirea acestui curriculum, am ales două principii pedagogice: să ne asigurăm că învățarea se bazează pe proiecte **bazată pe proiecte** și că include **teste frecvente**.
 
-Prin asigurarea că conținutul se aliniază cu proiectele, procesul devine mai captivant pentru studenți, iar reținerea conceptelor va fi îmbunătățită. În plus, un quiz cu miză redusă înainte de o clasă setează intenția studentului spre învățarea unui subiect, în timp ce un al doilea quiz după clasă asigură o reținere suplimentară. Acest curriculum a fost conceput să fie flexibil și distractiv și poate fi urmat în întregime sau parțial. Proiectele încep mici și devin din ce în ce mai complexe până la sfârșitul ciclului de 12 săptămâni.
+Asigurându-ne că materialul este corelat cu proiectele, procesul devine mai captivant pentru studenți, iar reținerea conceptelor se îmbunătățește. În plus, un test cu miză redusă înainte de curs îi orientează pe studenți spre învățarea unui subiect, în timp ce un al doilea test după curs ajută la consolidarea cunoștințelor. Acest curriculum a fost conceput să fie flexibil și distractiv și poate fi parcurs integral sau parțial. Proiectele încep cu sarcini simple și devin tot mai complexe până la sfârșitul ciclului de 12 săptămâni.
 
-> **O notă despre quiz-uri**: Toate quiz-urile sunt conținute [în această aplicație](https://red-field-0a6ddfd03.1.azurestaticapps.net/), pentru un total de 50 de quiz-uri, fiecare cu trei întrebări. Ele sunt legate din cadrul lecțiilor, dar aplicația de quiz poate fi rulată local; urmează instrucțiunile din folderul `etc/quiz-app`.
+> **O notă despre teste**: Toate testele sunt în [aplicația de teste](https://ff-quizzes.netlify.app/en/ai/), câte două pentru fiecare dintre cele 24 de lecții. Acestea sunt accesibile din lecții, dar puteți rula și aplicația de teste local; urmați instrucțiunile din `etc/quiz-app` dosar.
 
 ## Acces offline
 
-Poți rula această documentație offline folosind [Docsify](https://docsify.js.org/#/). Fă fork la acest repo, [instalează Docsify](https://docsify.js.org/#/quickstart) pe mașina ta locală, apoi în folderul rădăcină al acestui repo, tastează `docsify serve`. Website-ul va fi servit pe portul 3000 pe localhost-ul tău: `localhost:3000`. Un pdf al curriculumului este disponibil [la acest link](../../../../../../../../../etc/pdf/readme.pdf).
+Puteți accesa offline această documentație folosind [Docsify](https://docsify.js.org/#/). Creați un fork al acestui repo, [instalați Docsify](https://docsify.js.org/#/quickstart) pe mașina locală, apoi, în dosarul rădăcină al acestui repo, tastați `docsify serve`. Site-ul va fi disponibil pe portul 3000 de pe localhost: `localhost:3000`. Un PDF al curriculumului, exportat în mai 2022 și nemodificat de atunci, este disponibil [la acest link](../../../../etc/pdf/readme.pdf). Paginile lecțiilor din acest repo sunt versiunea actuală.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de oameni. Nu ne asumăm responsabilitatea pentru neînțelegerile sau interpretările greșite care pot apărea din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

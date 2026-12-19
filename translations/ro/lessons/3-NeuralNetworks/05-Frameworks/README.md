@@ -1,123 +1,129 @@
-# Frameworkuri pentru Rețele Neuronale
+# Frameworkuri pentru rețele neuronale
 
-Așa cum am învățat deja, pentru a putea antrena rețele neuronale eficient, trebuie să facem două lucruri:
+Așa cum am aflat deja, pentru a putea antrena eficient rețele neuronale, trebuie să facem două lucruri:
 
-* Să operăm pe tensori, de exemplu să multiplicăm, să adunăm și să calculăm funcții precum sigmoid sau softmax
-* Să calculăm derivatele tuturor expresiilor, pentru a efectua optimizarea prin gradient descent
+* Să operăm asupra tensorilor, de exemplu să-i înmulțim, să-i adunăm și să calculăm anumite funcții, precum sigmoid sau softmax
+* Să calculăm gradienții tuturor expresiilor, pentru a putea efectua optimizarea prin gradient descent
 
 ## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ai/quiz/9)
 
-Deși biblioteca `numpy` poate realiza prima parte, avem nevoie de un mecanism pentru a calcula derivatele. În [frameworkul nostru](../04-OwnFramework/OwnFramework.ipynb) pe care l-am dezvoltat în secțiunea anterioară, a trebuit să programăm manual toate funcțiile derivate în metoda `backward`, care realizează backpropagation. Ideal, un framework ar trebui să ne ofere posibilitatea de a calcula derivatele pentru *orice expresie* pe care o putem defini.
+Deși biblioteca `numpy` poate face prima parte, avem nevoie de un mecanism pentru a calcula gradienții. În [cadrul nostru](../04-OwnFramework/OwnFramework.ipynb) pe care l-am dezvoltat în secțiunea anterioară, a trebuit să programăm manual toate funcțiile derivate în interiorul `backward` metodei, care execută backpropagation. În mod ideal, un framework ar trebui să ne ofere posibilitatea de a calcula gradienții pentru *orice expresie* pe care o putem defini.
 
-Un alt aspect important este să putem efectua calcule pe GPU sau pe alte unități de calcul specializate, cum ar fi [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Antrenarea rețelelor neuronale profunde necesită *foarte multe* calcule, iar posibilitatea de a paraleliza aceste calcule pe GPU-uri este esențială.
+Un alt aspect important este posibilitatea de a efectua calcule pe GPU sau pe orice altă unitate de calcul specializată, cum ar fi [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Antrenarea rețelelor neuronale profunde necesită *multe* calcule, iar posibilitatea de a le paraleliza pe GPU-uri este foarte importantă.
 
-> ✅ Termenul 'paralelizare' înseamnă distribuirea calculelor pe mai multe dispozitive.
+> ✅ A **paraleliza** o operație înseamnă a executa simultan părți independente, de exemplu pe mai multe unități de procesare dintr-un GPU sau pe mai multe dispozitive.
 
-În prezent, cele mai populare frameworkuri pentru rețele neuronale sunt: [TensorFlow](http://TensorFlow.org) și [PyTorch](https://pytorch.org/). Ambele oferă o API de nivel scăzut pentru a opera cu tensori atât pe CPU, cât și pe GPU. Pe lângă API-ul de nivel scăzut, există și API-uri de nivel înalt, numite [Keras](https://keras.io/) și [PyTorch Lightning](https://pytorchlightning.ai), respectiv.
+Două frameworkuri pentru rețele neuronale utilizate pe scară largă sunt [TensorFlow](https://www.tensorflow.org/) și [PyTorch](https://pytorch.org/). Ambele oferă operații cu tensori și diferențiere automată. [Keras](https://keras.io/keras_3/) oferă API-uri de nivel superior pentru construirea și antrenarea modelelor; Keras 3 poate folosi TensorFlow, PyTorch sau JAX ca backend. [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/) oferă instrumente de antrenare de nivel superior pentru PyTorch.
 
-Low-Level API | [TensorFlow](http://TensorFlow.org) | [PyTorch](https://pytorch.org/)
+API de nivel inferior | [TensorFlow](https://www.tensorflow.org/) | [PyTorch](https://pytorch.org/)
 --------------|-------------------------------------|--------------------------------
-High-level API| [Keras](https://keras.io/) | [PyTorch Lightning](https://pytorchlightning.ai/)
+API de nivel superior| [Keras](https://keras.io/) | [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/)
 
-**API-urile de nivel scăzut** din ambele frameworkuri permit construirea așa-numitelor **grafuri computaționale**. Acest graf definește modul de calcul al rezultatului (de obicei funcția de pierdere) cu parametrii de intrare dați și poate fi trimis pentru calcul pe GPU, dacă este disponibil. Există funcții pentru a diferenția acest graf computațional și a calcula derivatele, care pot fi apoi utilizate pentru optimizarea parametrilor modelului.
+> Keras 3 poate rula și pe PyTorch sau JAX, așadar acest tabel prezintă asocierea obișnuită, nu singura posibilă.
 
-**API-urile de nivel înalt** consideră rețelele neuronale ca o **succesiune de straturi** și facilitează construirea majorității rețelelor neuronale. Antrenarea modelului necesită, de obicei, pregătirea datelor și apoi apelarea unei funcții `fit` pentru a realiza procesul.
+**API-urile de nivel inferior** din ambele frameworkuri vă permit să construiți așa-numitele **grafuri de calcul**. Acest graf definește modul de calculare a rezultatului (de obicei, funcția de pierdere) pentru parametrii de intrare dați și poate fi trimis spre calcul pe GPU, dacă acesta este disponibil. Există funcții care diferențiază acest graf de calcul și calculează gradienții, ce pot fi apoi folosiți pentru optimizarea parametrilor modelului.
 
-API-ul de nivel înalt permite construirea rapidă a rețelelor neuronale tipice fără a fi nevoie să ne preocupăm de multe detalii. În același timp, API-ul de nivel scăzut oferă mult mai mult control asupra procesului de antrenare și, astfel, este utilizat frecvent în cercetare, atunci când se lucrează cu noi arhitecturi de rețele neuronale.
+**API-urile de nivel superior** fac mai ușoară construirea și antrenarea rețelelor neuronale. Un model simplu poate fi o succesiune de straturi, în timp ce modelele mai complexe pot avea ramificații sau straturi partajate. Keras oferă o `fit` metodă; alte biblioteci își pot organiza interfețele de antrenare în mod diferit.
 
-Este important de înțeles că ambele API-uri pot fi utilizate împreună. De exemplu, puteți dezvolta propria arhitectură de strat de rețea folosind API-ul de nivel scăzut și apoi să o utilizați într-o rețea mai mare construită și antrenată cu API-ul de nivel înalt. Sau puteți defini o rețea folosind API-ul de nivel înalt ca o succesiune de straturi și apoi să folosiți propriul ciclu de antrenare de nivel scăzut pentru optimizare. Ambele API-uri folosesc aceleași concepte de bază și sunt concepute să funcționeze bine împreună.
+API-ul de nivel superior vă permite să construiți foarte rapid rețele neuronale obișnuite, fără să vă preocupați de numeroase detalii. În același timp, API-ul de nivel inferior oferă mult mai mult control asupra procesului de antrenare și, prin urmare, este folosit frecvent în cercetare, când lucrați cu arhitecturi noi de rețele neuronale.
+
+Este important să înțelegeți și că puteți folosi ambele API-uri împreună. De exemplu, vă puteți dezvolta propria arhitectură de strat de rețea folosind API-ul de nivel inferior și apoi o puteți utiliza într-o rețea mai amplă, construită și antrenată cu API-ul de nivel superior. Sau puteți defini o rețea cu API-ul de nivel superior ca o succesiune de straturi și apoi puteți folosi propria buclă de antrenare de nivel inferior pentru a efectua optimizarea. Ambele API-uri folosesc aceleași concepte fundamentale și sunt concepute să funcționeze bine împreună.
 
 ## Învățare
 
-În acest curs, oferim majoritatea conținutului atât pentru PyTorch, cât și pentru TensorFlow. Puteți alege frameworkul preferat și să parcurgeți doar notebook-urile corespunzătoare. Dacă nu sunteți sigur ce framework să alegeți, citiți câteva discuții pe internet despre **PyTorch vs. TensorFlow**. De asemenea, puteți arunca o privire asupra ambelor frameworkuri pentru a înțelege mai bine.
+În acest curs, oferim cea mai mare parte a conținutului atât pentru PyTorch, cât și pentru TensorFlow. Puteți alege frameworkul preferat și parcurge doar caietele corespunzătoare. Dacă nu sunteți sigur ce framework să alegeți, citiți câteva discuții de pe internet despre **PyTorch versus TensorFlow**. Puteți, de asemenea, să explorați ambele frameworkuri pentru a le înțelege mai bine.
 
-Acolo unde este posibil, vom folosi API-uri de nivel înalt pentru simplitate. Totuși, considerăm că este important să înțelegem cum funcționează rețelele neuronale de la bază, astfel încât, la început, vom lucra cu API-uri de nivel scăzut și tensori. Cu toate acestea, dacă doriți să începeți rapid și nu vreți să petreceți mult timp învățând aceste detalii, puteți sări direct la notebook-urile cu API-uri de nivel înalt.
+Acolo unde este posibil, vom folosi API-uri de nivel superior pentru simplitate. Totuși, considerăm important să înțelegeți cum funcționează rețelele neuronale de la bază, așa că la început vom lucra cu API-ul de nivel inferior și cu tensorii. Dacă însă vreți să începeți rapid și nu doriți să petreceți mult timp învățând aceste detalii, le puteți omite și puteți trece direct la caietele despre API-ul de nivel superior.
 
-## ✍️ Exerciții: Frameworkuri
+## ✍️ Exerciții: frameworkuri
 
-Continuați învățarea în următoarele notebook-uri:
+Continuați să învățați folosind următoarele caiete:
 
-Low-Level API | [TensorFlow+Keras Notebook](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
+API de nivel inferior | [Caiet TensorFlow+Keras](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
 --------------|-------------------------------------|--------------------------------
-High-level API| [Keras](IntroKeras.ipynb) | *PyTorch Lightning*
+API de nivel superior| [Keras](IntroKeras.ipynb) | [PyTorch Lightning](IntroPyTorchLightning.ipynb)
 
-După ce stăpâniți frameworkurile, să recapitulăm conceptul de overfitting.
+După ce stăpâniți frameworkurile, să recapitulăm conceptul de supraînvățare.
 
-# Overfitting
+# Supraînvățare
 
-Overfitting este un concept extrem de important în învățarea automată și este esențial să îl înțelegem corect!
+Supraînvățarea este un concept extrem de important în învățarea automată și este foarte important să-l înțelegem corect!
 
-Luați în considerare următoarea problemă de aproximare a 5 puncte (reprezentate de `x` pe graficele de mai jos):
+Să analizăm următoarea problemă de aproximare a 5 puncte (reprezentate de `x` în graficele de mai jos):
 
-![linear](../../../../../translated_images/ro/overfit1.f24b71c6f652e59e.webp) | ![overfit](../../../../../translated_images/ro/overfit2.131f5800ae10ca5e.webp)
+![liniar](../../../../../translated_images/ro/overfit1.f24b71c6f652e59e.webp) | ![supraînvățat](../../../../../translated_images/ro/overfit2.131f5800ae10ca5e.webp)
 -------------------------|--------------------------
 **Model liniar, 2 parametri** | **Model neliniar, 7 parametri**
-Eroare de antrenare = 5.3 | Eroare de antrenare = 0
-Eroare de validare = 5.1 | Eroare de validare = 20
+Eroare de antrenare = 5,3 | Eroare de antrenare = 0
+Eroare de validare = 5,1 | Eroare de validare = 20
 
-* În stânga, vedem o aproximare bună cu o linie dreaptă. Deoarece numărul de parametri este adecvat, modelul înțelege corect distribuția punctelor.
-* În dreapta, modelul este prea puternic. Deoarece avem doar 5 puncte și modelul are 7 parametri, acesta se poate ajusta astfel încât să treacă prin toate punctele, făcând eroarea de antrenare să fie 0. Totuși, acest lucru împiedică modelul să înțeleagă corect tiparul datelor, astfel încât eroarea de validare este foarte mare.
+* În stânga, vedem o aproximare bună, printr-o linie dreaptă. Deoarece numărul de parametri este adecvat, modelul surprinde corect distribuția punctelor.
+* În dreapta, modelul este prea puternic. Deoarece avem doar 5 puncte, iar modelul are 7 parametri, acesta se poate ajusta astfel încât să treacă prin toate punctele, reducând eroarea de antrenare la 0. Totuși, acest lucru împiedică modelul să înțeleagă tiparul corect din date, astfel că eroarea de validare este foarte mare.
 
-Este foarte important să găsim un echilibru corect între complexitatea modelului (numărul de parametri) și numărul de exemple de antrenare.
+Este foarte important să găsim echilibrul potrivit între complexitatea modelului (numărul de parametri) și numărul de exemple de antrenare.
 
-## De ce apare overfitting
+## De ce apare supraînvățarea
 
   * Date de antrenare insuficiente
   * Model prea puternic
   * Prea mult zgomot în datele de intrare
 
-## Cum detectăm overfitting
+## Cum să detectăm supraînvățarea
 
-Așa cum se vede din graficul de mai sus, overfitting poate fi detectat printr-o eroare de antrenare foarte mică și o eroare de validare mare. În mod normal, în timpul antrenării, vom vedea atât erorile de antrenare, cât și cele de validare începând să scadă, iar apoi, la un moment dat, eroarea de validare poate înceta să scadă și să înceapă să crească. Acesta va fi un semn de overfitting și un indicator că ar trebui să oprim antrenarea în acel moment (sau cel puțin să facem un snapshot al modelului).
+După cum puteți vedea în graficul de mai sus, supraînvățarea poate fi detectată printr-o eroare de antrenare foarte mică și o eroare de validare mare. În mod normal, în timpul antrenării, vom vedea că atât eroarea de antrenare, cât și cea de validare încep să scadă, iar apoi, la un moment dat, eroarea de validare s-ar putea opri din scădere și ar putea începe să crească. Acesta este un semn de supraînvățare și un indiciu că ar trebui probabil să oprim antrenarea în acel moment (sau cel puțin să salvăm o copie a modelului).
 
-![overfitting](../../../../../translated_images/ro/Overfitting.408ad91cd90b4371.webp)
+![supraînvățare](../../../../../translated_images/ro/Overfitting.408ad91cd90b4371.webp)
 
-## Cum prevenim overfitting
+## Cum să prevenim supraînvățarea
 
-Dacă observați că apare overfitting, puteți face următoarele:
+Dacă observați că apare supraînvățarea, puteți face unul dintre următoarele lucruri:
 
- * Creșteți cantitatea de date de antrenare
+ * Măriți cantitatea de date de antrenare
  * Reduceți complexitatea modelului
- * Utilizați o [tehnică de regularizare](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), cum ar fi [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#Dropout), pe care o vom analiza mai târziu.
+ * Folosiți o [tehnică de regularizare](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), precum [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#dropout), pe care o vom analiza mai târziu.
 
-## Overfitting și Compromisul Bias-Variance
+## Supraînvățarea și compromisul bias-varianță
 
-Overfitting este, de fapt, un caz al unei probleme mai generale în statistică numită [Compromisul Bias-Variance](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Dacă luăm în considerare sursele posibile de eroare în modelul nostru, putem observa două tipuri de erori:
+Supraînvățarea este, de fapt, un caz particular al unei probleme statistice mai generale, numită [compromisul bias-varianță](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Dacă analizăm posibilele surse de eroare ale modelului nostru, putem distinge două tipuri de erori:
 
-* **Erorile de bias** sunt cauzate de faptul că algoritmul nostru nu poate captura corect relația dintre datele de antrenare. Acest lucru poate rezulta din faptul că modelul nostru nu este suficient de puternic (**underfitting**).
-* **Erorile de variație**, care sunt cauzate de modelul care aproximează zgomotul din datele de intrare în loc de relația semnificativă (**overfitting**).
+* **Erorile de bias** sunt cauzate de incapacitatea algoritmului nostru de a surprinde corect relația dintre datele de antrenare. Acestea pot apărea deoarece modelul nostru nu este suficient de puternic (**subînvățare**).
+* **Erorile de varianță**, sunt cauzate de modelul care aproximează zgomotul din datele de intrare în locul unei relații semnificative (**supraînvățare**).
 
-În timpul antrenării, eroarea de bias scade (pe măsură ce modelul nostru învață să aproximeze datele), iar eroarea de variație crește. Este important să oprim antrenarea - fie manual (când detectăm overfitting), fie automat (prin introducerea regularizării) - pentru a preveni overfitting.
+În termenii compromisului bias-varianță, un model cu varianță mare se potrivește zgomotului din datele de antrenare, astfel încât eroarea de antrenare poate continua să scadă, în timp ce eroarea de validare începe să crească. **Oprirea timpurie** înseamnă încheierea antrenării atunci când eroarea de validare nu se mai îmbunătățește. Regularizarea este o altă modalitate de a reduce supraînvățarea. Niciuna dintre aceste metode nu garantează că modelul se va generaliza bine.
 
 ## Concluzie
 
-În această lecție, ați învățat despre diferențele dintre diversele API-uri ale celor mai populare frameworkuri AI, TensorFlow și PyTorch. În plus, ați învățat despre un subiect foarte important, overfitting.
+În această lecție, ați învățat despre diferențele dintre diversele API-uri ale celor mai populare două frameworkuri de inteligență artificială, TensorFlow și PyTorch. În plus, ați învățat despre un subiect foarte important: supraînvățarea.
 
 ## 🚀 Provocare
 
-În notebook-urile însoțitoare, veți găsi 'sarcini' la final; parcurgeți notebook-urile și completați sarcinile.
+În caietele anexate, veți găsi „sarcini” la final; parcurgeți caietele și rezolvați sarcinile.
 
 ## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ai/quiz/10)
 
-## Recapitulare și Studiu Individual
+## Recapitulare și studiu individual
 
-Faceți cercetări pe următoarele subiecte:
+Documentați-vă despre următoarele subiecte:
 
 - TensorFlow
 - PyTorch
-- Overfitting
+- Supraînvățare
 
-Întrebați-vă următoarele:
+Puneți-vă următoarele întrebări:
 
 - Care este diferența dintre TensorFlow și PyTorch?
-- Care este diferența dintre overfitting și underfitting?
+- Care este diferența dintre supraînvățare și subînvățare?
 
 ## [Temă](lab/README.md)
 
-În acest laborator, vi se cere să rezolvați două probleme de clasificare folosind rețele complet conectate cu un singur strat și cu mai multe straturi, utilizând PyTorch sau TensorFlow.
+În această lucrare practică, vi se cere să rezolvați două probleme de clasificare folosind rețele complet conectate cu unul și mai multe straturi, în PyTorch sau TensorFlow.
 
 * [Instrucțiuni](lab/README.md)
-* [Notebook](lab/LabFrameworks.ipynb)
+* [Caiet](lab/LabFrameworks.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

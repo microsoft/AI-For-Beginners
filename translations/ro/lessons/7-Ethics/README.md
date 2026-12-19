@@ -1,43 +1,47 @@
-# Inteligență Artificială Etică și Responsabilă
+# Inteligența artificială etică și responsabilă
 
-Ai aproape terminat acest curs și sper că până acum ai înțeles clar că inteligența artificială (IA) se bazează pe o serie de metode matematice formale care ne permit să găsim relații în date și să antrenăm modele pentru a replica anumite aspecte ale comportamentului uman. În acest moment al istoriei, considerăm IA ca fiind un instrument foarte puternic pentru a extrage tipare din date și pentru a aplica aceste tipare în rezolvarea unor probleme noi.
+Aproape ați terminat acest curs și sper că acum este clar că inteligența artificială se bazează pe o serie de metode matematice formale care ne permit să identificăm relații în date și să antrenăm modele pentru a reproduce unele aspecte ale comportamentului uman. În acest moment al istoriei, considerăm inteligența artificială un instrument foarte puternic pentru extragerea tiparelor din date și aplicarea acestora pentru a rezolva probleme noi.
 
-## [Chestionar înainte de curs](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-Totuși, în science fiction vedem adesea povești în care IA reprezintă un pericol pentru omenire. De obicei, aceste povești se concentrează pe un fel de rebeliune a IA, când aceasta decide să se confrunte cu ființele umane. Acest lucru implică faptul că IA are un fel de emoție sau poate lua decizii neprevăzute de dezvoltatorii săi.
+Cu toate acestea, în science-fiction întâlnim adesea povești în care inteligența artificială reprezintă un pericol pentru omenire. De obicei, aceste povești se concentrează pe un fel de revoltă a inteligenței artificiale, când aceasta decide să îi înfrunte pe oameni. Asta presupune că inteligența artificială are un fel de emoții sau poate lua decizii neprevăzute de dezvoltatorii săi.
 
-Tipul de IA despre care am învățat în acest curs nu este altceva decât aritmetică pe matrice mari. Este un instrument foarte puternic care ne ajută să ne rezolvăm problemele și, ca orice alt instrument puternic, poate fi folosit atât în scopuri bune, cât și rele. Important este că poate fi *folosit greșit*.
+Riscurile reale sunt mai obișnuite. Multe modele din acest curs folosesc calcule numerice pentru a învăța tipare, în timp ce alte sisteme de inteligență artificială folosesc reguli simbolice. Oricare dintre aceste tipuri poate provoca daune prin utilizare abuzivă sau din cauza unor greșeli și alegeri de proiectare, chiar și atunci când nimeni nu intenționează să provoace daune.
 
-## Principiile unei IA Responsabile
+## Principiile inteligenței artificiale responsabile
 
-Pentru a evita utilizarea greșită, accidentală sau intenționată, a IA, Microsoft enunță importantele [Principii ale unei IA Responsabile](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Următoarele concepte stau la baza acestor principii:
+Pentru a evita utilizarea abuzivă, accidentală sau intenționată, a inteligenței artificiale, Microsoft prezintă [principiile inteligenței artificiale responsabile](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Cele șase principii sunt:
 
-* **Echitate** este legată de problema importantă a *prejudecăților modelului*, care pot fi cauzate de utilizarea unor date părtinitoare pentru antrenare. De exemplu, când încercăm să prezicem probabilitatea ca o persoană să obțină un loc de muncă ca dezvoltator software, modelul este probabil să acorde o preferință mai mare bărbaților - doar pentru că setul de date de antrenare a fost probabil părtinitor către un public masculin. Trebuie să echilibrăm cu atenție datele de antrenare și să investigăm modelul pentru a evita prejudecățile și să ne asigurăm că modelul ia în considerare caracteristici mai relevante.
-* **Fiabilitate și Siguranță**. Prin natura lor, modelele IA pot face greșeli. O rețea neuronală returnează probabilități, iar noi trebuie să ținem cont de acest lucru atunci când luăm decizii. Fiecare model are o anumită precizie și un anumit recall, iar noi trebuie să înțelegem acest lucru pentru a preveni daunele pe care le pot provoca sfaturile greșite.
-* **Confidențialitate și Securitate** au implicații specifice pentru IA. De exemplu, atunci când folosim anumite date pentru a antrena un model, aceste date devin cumva "integrate" în model. Pe de o parte, acest lucru crește securitatea și confidențialitatea, pe de altă parte - trebuie să ne amintim ce date au fost utilizate pentru antrenarea modelului.
-* **Incluziune** înseamnă că nu construim IA pentru a înlocui oamenii, ci mai degrabă pentru a-i sprijini și pentru a face munca noastră mai creativă. Este, de asemenea, legată de echitate, deoarece atunci când lucrăm cu comunități subreprezentate, majoritatea seturilor de date pe care le colectăm sunt probabil părtinitoare, iar noi trebuie să ne asigurăm că aceste comunități sunt incluse și tratate corect de IA.
-* **Transparență**. Aceasta include asigurarea faptului că suntem întotdeauna clari cu privire la utilizarea IA. De asemenea, acolo unde este posibil, dorim să folosim sisteme IA care sunt *interpretabile*.
-* **Responsabilitate**. Când modelele IA iau anumite decizii, nu este întotdeauna clar cine este responsabil pentru acele decizii. Trebuie să ne asigurăm că înțelegem unde se află responsabilitatea pentru deciziile IA. În majoritatea cazurilor, ne-am dori să includem ființe umane în procesul de luare a deciziilor importante, astfel încât oamenii să fie cei care își asumă responsabilitatea.
+* **Echitate**: Sistemele de inteligență artificială ar trebui să trateze toate persoanele în mod echitabil. Un model de recrutare antrenat pe baza deciziilor de angajare din trecut poate reproduce discriminarea anterioară. Verificați datele de antrenare și rezultatele pentru diferite grupuri de persoane și implicați persoanele afectate. Echilibrarea datelor, de una singură, nu face ca un sistem să fie echitabil.
+* **Fiabilitate și siguranță**: Sistemele de inteligență artificială ar trebui să funcționeze în mod fiabil și sigur. Modelele fac greșeli și se pot comporta diferit atunci când primesc date care nu seamănă cu cele pe care au fost testate. Testați modelul în contextul în care va fi utilizat. Gândiți-vă la modurile în care ar putea eșua și adăugați măsuri de protecție adecvate daunelor posibile. Scorul unui model nu reprezintă întotdeauna o probabilitate reală: un model care spune „90% sigur” poate avea dreptate în mai puțin de 90% dintre cazuri.
+* **Confidențialitate și securitate**: Sistemele de inteligență artificială ar trebui să fie securizate și să respecte confidențialitatea. Un model poate memora fragmente din datele de antrenare și le poate dezvălui ulterior. Colectați doar datele sensibile de care aveți nevoie, controlați cine le poate accesa și evaluați riscurile pe întreaga durată de viață a sistemului. Antrenarea unui model pe baza unor date nu face ca acele date să devină private.
+* **Incluziune**: Sistemele de inteligență artificială ar trebui să le ofere tuturor posibilitatea de a acționa și să implice toate persoanele, indiferent de mediul din care provin. Implicați persoane cu nevoi și medii diferite, inclusiv persoane cu dizabilități, atunci când proiectați și testați un sistem. Verificați dacă acesta este accesibil și funcționează bine pentru grupurile care apar rareori în date.
+* **Transparență**: Sistemele de inteligență artificială ar trebui să fie ușor de înțeles. Informați oamenii când se folosește inteligența artificială, în ce scop și care sunt limitele acesteia. Un model interpretabil este un model ale cărui decizii pot fi explicate de oameni. Acest lucru este util, dar nu demonstrează, prin el însuși, că un sistem este sigur sau echitabil.
+* **Responsabilitate**: Oamenii ar trebui să răspundă pentru sistemele de inteligență artificială. Stabiliți care persoane și organizații sunt responsabile de decizii, monitorizare și remedierea problemelor. Supravegherea umană funcționează doar atunci când persoanele respective au autoritatea de a contesta sau corecta un rezultat. Nu este suficient să adăugați o persoană într-un flux de lucru.
 
-## Instrumente pentru o IA Responsabilă
+## Instrumente pentru inteligență artificială responsabilă
 
-Microsoft a dezvoltat [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox), care conține un set de instrumente:
+Microsoft a dezvoltat [setul de instrumente pentru inteligență artificială responsabilă](https://github.com/microsoft/responsible-ai-toolbox) care conține un set de instrumente:
 
-* Interpretability Dashboard (InterpretML)
-* Fairness Dashboard (FairLearn)
-* Error Analysis Dashboard
-* Responsible AI Dashboard care include:
+* Tablou de bord pentru interpretabilitate (InterpretML)
+* Tablou de bord pentru echitate (FairLearn)
+* Tablou de bord pentru analiza erorilor
+* Tablou de bord pentru inteligență artificială responsabilă, care include
 
-   - EconML - un instrument pentru Analiza Cauzală, care se concentrează pe întrebări de tip "ce-ar fi dacă"
-   - DiCE - un instrument pentru Analiza Contrafactuală care îți permite să vezi ce caracteristici trebuie schimbate pentru a influența decizia modelului
+   - EconML - instrument pentru analiza cauzală, axat pe întrebări de tipul „ce s-ar întâmpla dacă”
+   - DiCE - instrument pentru analiza contrafactuală, care vă permite să vedeți ce caracteristici trebuie modificate pentru a influența decizia modelului
 
-Pentru mai multe informații despre Etica în IA, te rugăm să vizitezi [această lecție](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) din Curriculum-ul de Învățare Automată, care include teme.
+Pentru mai multe informații despre etica inteligenței artificiale, accesați [această lecție](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) din programa de învățare automată, care include exerciții.
 
-## Recapitulare și Studiu Individual
+## Recapitulare și studiu individual
 
-Parcurge acest [Learn Path](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste) pentru a afla mai multe despre IA responsabilă.
+Parcurgeți acest [modul de învățare](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) pentru a afla mai multe despre inteligența artificială responsabilă.
 
-## [Chestionar după curs](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

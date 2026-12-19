@@ -1,36 +1,38 @@
-[![GitHub license](https://img.shields.io/github/license/microsoft/AI-For-Beginners.svg)](https://github.com/microsoft/AI-For-Beginners/blob/main/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/graphs/contributors/)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/issues/)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/pulls/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![Лиценца на GitHub-у](https://img.shields.io/github/license/microsoft/AI-For-Beginners.svg)](https://github.com/microsoft/AI-For-Beginners/blob/main/LICENSE)
+[![Сарадници на GitHub-у](https://img.shields.io/github/contributors/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/graphs/contributors/)
+[![Проблеми на GitHub-у](https://img.shields.io/github/issues/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/issues/)
+[![Захтеви за преузимање на GitHub-у](https://img.shields.io/github/issues-pr/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/pulls/)
+[![Добродошли су захтеви за измене](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/AI-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/AI-For-Beginners/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/AI-For-Beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/AI-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/AI-For-Beginners/stargazers/)
+[![Посматрачи на GitHub-у](https://img.shields.io/github/watchers/microsoft/AI-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/AI-For-Beginners/watchers/)
+[![Форкови на GitHub-у](https://img.shields.io/github/forks/microsoft/AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/AI-For-Beginners/network/)
+[![Звездице на GitHub-у](https://img.shields.io/github/stars/microsoft/AI-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/AI-For-Beginners/stargazers/)
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)
 [![Gitter](https://badges.gitter.im/Microsoft/ai-for-beginners.svg)](https://gitter.im/Microsoft/ai-for-beginners?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-# Вештачка интелигенција за почетнике - Наставни план
+# Вештачка интелигенција за почетнике — наставни план
 
-|![Скетчнот од @girlie_mac https://twitter.com/girlie_mac](https://github.com/microsoft/AI-For-Beginners/raw/main/lessons/sketchnotes/ai-overview.png)|
+|![Скетчнота аутора @girlie_mac https://twitter.com/girlie_mac](https://github.com/microsoft/AI-For-Beginners/raw/main/lessons/sketchnotes/ai-overview.png)|
 |:---:|
-| Вештачка интелигенција за почетнике - _Скетчнот од [@girlie_mac](https://twitter.com/girlie_mac)_ |
+| Вештачка интелигенција за почетнике — _Скетчнота аутора [@girlie_mac](https://twitter.com/girlie_mac)_ |
 
-Истражите свет **вештачке интелигенције** (AI) уз наш план наставе од 12 недеља и 24 часа! Укључује практичне лекције, квизове и лабораторијске вежбе. Наставни план је прилагођен почетницима и обухвата алате као што су TensorFlow и PyTorch, као и етику у AI.
+Истражите свет **вештачке интелигенције** (ВИ) уз наш наставни план од 12 недеља и 24 лекције!  Садржи практичне лекције, квизове и лабораторијске вежбе. Наставни план је намењен почетницима и обухвата алате као што су TensorFlow и PyTorch, као и етику вештачке интелигенције
+
+Нисте сигурни одакле да почнете? Наш [водич за учење](./study_guide.md) помаже вам да изаберете пут (почетак учења ВИ, убрзани темпо, без GPU-а, TensorFlow или PyTorch), приказује планирано време за сваку фазу и наводи честе проблеме.
 
 
 ### 🌐 Подршка за више језика
 
-#### Преводи одржавани уз помоћ [Co-op Translator](https://github.com/Azure/co-op-translator)
+#### Преводи које одржава [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Manipuri (Meitei Mayek)](../mni/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](./README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Арапски](../ar/README.md) | [Бенгалски](../bn/README.md) | [Бугарски](../bg/README.md) | [Бурмански (Мјанмарски)](../my/README.md) | [Кинески (Поједностављени)](../zh-CN/README.md) | [Кинески (Традиционални, Хонгконг)](../zh-HK/README.md) | [Кинески (Традиционални, Макао)](../zh-MO/README.md) | [Кинески (Традиционални, Тајван)](../zh-TW/README.md) | [Хрватски](../hr/README.md) | [Чешки](../cs/README.md) | [Дански](../da/README.md) | [Холандски](../nl/README.md) | [Естонски](../et/README.md) | [Фински](../fi/README.md) | [Француски](../fr/README.md) | [Немачки](../de/README.md) | [Грчки](../el/README.md) | [Хебрејски](../he/README.md) | [Хинди](../hi/README.md) | [Мађарски](../hu/README.md) | [Индонежански](../id/README.md) | [Италијански](../it/README.md) | [Јапански](../ja/README.md) | [Канада](../kn/README.md) | [Кмерски](../km/README.md) | [Корејски](../ko/README.md) | [Литвански](../lt/README.md) | [Малајски](../ms/README.md) | [Малајалам](../ml/README.md) | [Марати](../mr/README.md) | [Непалски](../ne/README.md) | [Нигеријски пиџин](../pcm/README.md) | [Норвешки](../no/README.md) | [Персијски (Фарси)](../fa/README.md) | [Пољски](../pl/README.md) | [Португалски (Бразил)](../pt-BR/README.md) | [Португалски (Португал)](../pt-PT/README.md) | [Панџаби (Гурмуки)](../pa/README.md) | [Румунски](../ro/README.md) | [Руски](../ru/README.md) | [Српски (Ћирилица)](./README.md) | [Словачки](../sk/README.md) | [Словеначки](../sl/README.md) | [Шпански](../es/README.md) | [Свахили](../sw/README.md) | [Шведски](../sv/README.md) | [Тагалошки (Филипински)](../tl/README.md) | [Тамилски](../ta/README.md) | [Телугу](../te/README.md) | [Тајландски](../th/README.md) | [Турски](../tr/README.md) | [Украјински](../uk/README.md) | [Урду](../ur/README.md) | [Вијетнамски](../vi/README.md)
 
-> **Волите да клонирате локално?**
+> **Радије клонирајте локално?**
 >
-> Овај репозиторијум укључује преводе на преко 50 језика, што значајно повећава величину преузимања. Да бисте клонирали без превода, користите рудиментарни (sparse) checkout:
+> Ово спремиште садржи преводе на више од 50 језика, што значајно повећава величину преузимања. Да бисте клонирали спремиште без превода, користите sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -46,139 +48,155 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Ово вам даје све што вам је потребно да завршите курс са много бржим преузимањем.
+> Овим добијате све што вам је потребно да завршите курс, уз знатно брже преузимање.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Ако желите да додате подршку за још језика, доступне су на овом месту [овде](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
+**Ако желите да буду подржани додатни језици, наведени су [овде](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
 
-## Придружите се Заједници
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+Преводе аутоматски обавља Microsoft Co-op Translator, зато вас молимо да их не мењате ручно. Ако приметите проблем у неком језику, [отворите проблем у Azure-у/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Ако је грешка у тексту на енглеском, исправите је овде и преводи ће бити ажурирани.
 
-## 🤝 Допринос
+## Придружите се заједници
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Позивамо доприносе од заједнице! Без обзира да ли исправљате правописне грешке, побољшавате документацију или додате нове примере, ваша помоћ чини овај наставни план бољим за све. Погледајте наш водич [CONTRIBUTING.md](CONTRIBUTING.md) да започнете.
+## 🤝 Допринос пројекту
+
+Поздрављамо доприносе заједнице! Било да исправљате словне грешке, побољшавате документацију или додајете нове примере, ваша помоћ чини овај наставни план бољим за све. Погледајте наш [CONTRIBUTING.md](CONTRIBUTING.md) водич за почетак.
 
 ## Шта ћете научити
 
 **[Мапа ума курса](http://soshnikov.com/courses/ai-for-beginners/mindmap.html)**
 
-У овом наставном плану ћете научити:
+У оквиру овог наставног плана научићете:
 
-* Различите приступе Вештачкој интелигенцији, укључујући "добри стари" симболички приступ са **репрезентацијом знања** и размишљањем ([GOFAI](https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence)).
-* **Невронске мреже** и **Дубоко учење**, које су основа модерног AI. Илуструјемо концепте иза ових важних тема користећи код у два најпопуларнија фрејмворка - [TensorFlow](http://Tensorflow.org) и [PyTorch](http://pytorch.org).
-* **Невронске архитектуре** за рад са сликама и текстом. Покрићемо недавне моделе али можда ће бити мало иза стања најновијег достигнућа.
-* Мање популарне AI методе, као што су **генетски алгоритми** и **мултиагентски системи**.
+* Различите приступе вештачкој интелигенцији, укључујући „добри стари“ симболички приступ са **представљањем знања** и закључивањем ([GOFAI](https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence)).
+* **Неуронске мреже** и **дубоко учење**, који су у основи савремене вештачке интелигенције. Концепте иза ових важних тема илустроваћемо кодом у два најпопуларнија оквира — [TensorFlow](http://Tensorflow.org) и [PyTorch](http://pytorch.org).
+* **Неуронске архитектуре** за рад са сликама и текстом. Обрадићемо новије моделе, али можда нећемо детаљно обухватити најсавременије моделе.
+* Мање популарне приступе вештачкој интелигенцији, као што су **генетички алгоритми** и **системи са више агената**.
 
-Шта нећемо покривати у овом наставном плану:
+Шта нећемо обрађивати у овом наставном плану:
 
-> [Пронађите све додатне ресурсе за овај курс у нашој Microsoft Learn колекцији](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)
+> [Све додатне ресурсе за овај курс пронађите у нашој колекцији Microsoft Learn](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)
 
-* Пословни случајеви коришћења **AI у пословању**. Размотрите да прођете [Увод у AI за пословне кориснике](https://docs.microsoft.com/learn/paths/introduction-ai-for-business-users/?WT.mc_id=academic-77998-bethanycheum) на Microsoft Learn, или [AI пословна школа](https://www.microsoft.com/ai/ai-business-school/?WT.mc_id=academic-77998-bethanycheum), развијен у сарадњи са [INSEAD](https://www.insead.edu/).
-* **Класично машинско учење**, које је добро описано у нашем [Наставном плану за Машинско учење за почетнике](http://github.com/Microsoft/ML-for-Beginners).
-* Практичне AI апликације изграђене уз помоћ **[Cognitive Services](https://azure.microsoft.com/services/cognitive-services/?WT.mc_id=academic-77998-bethanycheum)**. За ово препоручујемо да започнете са модулима Microsoft Learn за [вид](https://docs.microsoft.com/learn/paths/create-computer-vision-solutions-azure-cognitive-services/?WT.mc_id=academic-77998-bethanycheum), [обраду природног језика](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77998-bethanycheum), **[генеративни AI са Azure OpenAI сервисом](https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-openai/?WT.mc_id=academic-77998-bethanycheum)** и друге.
-* Специфични ML **Cloud фрејмворци**, као што су [Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-bethanycheum), [Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/get-started-fabric/?WT.mc_id=academic-77998-bethanycheum), или [Azure Databricks](https://docs.microsoft.com/learn/paths/data-engineer-azure-databricks?WT.mc_id=academic-77998-bethanycheum). Размотрите употребу учења [Build and operate machine learning solutions with Azure Machine Learning](https://docs.microsoft.com/learn/paths/build-ai-solutions-with-azure-ml-service/?WT.mc_id=academic-77998-bethanycheum) и [Build and Operate Machine Learning Solutions with Azure Databricks](https://docs.microsoft.com/learn/paths/build-operate-machine-learning-solutions-azure-databricks/?WT.mc_id=academic-77998-bethanycheum).
-* **Конверзациони AI** и **чет-ботови**. Постоји посебан пут учења [Create conversational AI solutions](https://docs.microsoft.com/learn/paths/create-conversational-ai-solutions/?WT.mc_id=academic-77998-bethanycheum), а такође можете и погледати [ову блог објаву](https://soshnikov.com/azure/hello-bot-conversational-ai-on-microsoft-platform/) за више детаља.
-* **Дубока математика** иза дубоког учења. За ово препоручујемо [Deep Learning](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618) од Иана Гоофела, Јошуе Бенгиа и Аарона Куевила, која је такође доступна онлајн на [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/).
+* Пословне примене **вештачке интелигенције у пословању**. Размислите о томе да прођете курс [Увод у ВИ за пословне кориснике](https://docs.microsoft.com/learn/paths/introduction-ai-for-business-users/?WT.mc_id=academic-77998-bethanycheum) на Microsoft Learn-у или [Пословну школу за ВИ](https://www.microsoft.com/en-us/ai/ai-business-school/?WT.mc_id=academic-77998-bethanycheum), развијену у сарадњи са организацијом [INSEAD](https://www.insead.edu/).
+* **Класично машинско учење**, које је детаљно описано у нашем наставном плану [Машинско учење за почетнике](http://github.com/Microsoft/ML-for-Beginners).
+* Практичне примене ВИ изграђене помоћу алата **[Foundry Tools](https://azure.microsoft.com/en-us/products/ai-foundry/tools?WT.mc_id=academic-77998-bethanycheum)** (раније познатих као Azure Cognitive Services). За ово препоручујемо да почнете са модулима на Microsoft Learn-у о темама [компјутерског вида](https://learn.microsoft.com/en-us/training/paths/insight-visual-data/?WT.mc_id=academic-77998-bethanycheum), [обраде природног језика](https://learn.microsoft.com/en-us/training/paths/develop-language-solutions-azure-ai/?WT.mc_id=academic-77998-bethanycheum), **[апликација генеративне ВИ у Microsoft Foundry-у](https://learn.microsoft.com/en-us/training/paths/develop-generative-ai-apps/?WT.mc_id=academic-77998-bethanycheum)** и другим темама.
+* Посебним оквирима за машинско учење **у облаку**, као што су [Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-bethanycheum), [Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/get-started-fabric/?WT.mc_id=academic-77998-bethanycheum)или [Azure Databricks](https://docs.microsoft.com/learn/paths/data-engineer-azure-databricks?WT.mc_id=academic-77998-bethanycheum). Размислите о томе да прођете курсеве [Изградња и управљање решењима за машинско учење уз Azure Machine Learning](https://docs.microsoft.com/learn/paths/build-ai-solutions-with-azure-ml-service/?WT.mc_id=academic-77998-bethanycheum) и [Изградња и управљање решењима за машинско учење уз Azure Databricks](https://docs.microsoft.com/learn/paths/build-operate-machine-learning-solutions-azure-databricks/?WT.mc_id=academic-77998-bethanycheum) у оквиру путања учења.
+* **Разговорну ВИ** и **четботове**. Постоји засебна путања учења [Изградња решења разговорне ВИ](https://docs.microsoft.com/learn/paths/create-conversational-ai-solutions/?WT.mc_id=academic-77998-bethanycheum) коју можете да прођете, а можете погледати и [овај блог пост](https://soshnikov.com/azure/hello-bot-conversational-ai-on-microsoft-platform/) за више детаља.
+* **Напредну математику** која стоји у основи дубоког учења. За то препоручујемо књигу [Дубоко учење](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618) аутора Ијана Гудфелоуа, Јошуе Бенђија и Арона Курвила, која је доступна и на мрежи на адреси [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/).
 
-За блажи увод у теме _AI у облаку_ можете размотрити да прођете [Get started with artificial intelligence on Azure](https://docs.microsoft.com/learn/paths/get-started-with-artificial-intelligence-on-azure/?WT.mc_id=academic-77998-bethanycheum) пут учења.
+За блажи увод у теме _ВИ у облаку_ размислите о томе да прођете путању учења [Почетак рада са апликацијама и агентима ВИ на Azure-у](https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/?WT.mc_id=academic-77998-bethanycheum) .
+
+### Изаберите начин рада: локални или хостовани модели ВИ
+
+Лекције су осмишљене тако да их покрећете на свом рачунару помоћу бесплатних алата из одељка [Како покренути код](./lessons/0-course-setup/how-to-run.md). **За овај приступ нису потребни Azure налог, претплата нити кључ API-ја за модел.** Ако желите да испробате и језички модел уз лекције, на располагању су два опциона начина:
+
+| Разлике | Локални начин (почните овде) | Хостовани начин (опционо) |
+| -- | -- | -- |
+| Где се модел покреће | На вашем рачунару | У вашем Microsoft Foundry пројекту, као *распоређивање* (именована крајња тачка модела коју креирате и позивате по имену) |
+| Шта вам је потребно | Нису потребни Azure налог, претплата нити кључ API-ја | Azure претплата и пријављивање помоћу Microsoft Entra ID-а (Azure-ова услуга за управљање идентитетима); коришћење може да се наплаћује |
+| Ко управља моделом | Ви | То ради услуга, а модели се повлаче према [објављеном распореду повлачења](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) |
+| Одакле почети | [Додатни садржај о Foundry Local-у](./lessons/X-Extras/X2-FoundryLocal/README.md) | [Додатни садржај о Microsoft Foundry-у](./lessons/X-Extras/X3-Foundry/README.md) |
+
+Разлика у једној реченици: локални модел ради на хардверу који контролишете, док хостовани модел ради на услузи у облаку која управља хардвером и животним циклусом модела и може да наплаћује трошкове вашој претплати. Лекције не зависе ни од једног од ових додатака. Старији модели поменути у лекцијама представљају историјске примере развоја ове области, а не препоруке за моделе које данас треба користити.
 
 # Садржај
 
-|     |                                                                 Линк ка лекцији                                                                  |                                           PyTorch/Keras/TensorFlow                                          | Лабораторија                                                            |
+|     |                                                                 Линк до лекције                                                                  |                                           PyTorch/Keras/TensorFlow                                          | Лабораторијска вежба                                                            |
 | :-: | :------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------ |
-| 0  |                                 [Постављање курса](./lessons/0-course-setup/setup.md)                                 |                      [Поставите своје развојно окружење](./lessons/0-course-setup/how-to-run.md)                       |   |
-| I  |               [**Увод у AI**](./lessons/1-Intro/README.md)      | | |
-| 01  |       [Увод и историја AI](./lessons/1-Intro/README.md)       |           -                            | -  |
-| II |              **Симболичка AI**              |
-| 02  |       [Репрезентација знања и експертски системи](./lessons/2-Symbolic/README.md)       |            [Експертски системи](./lessons/2-Symbolic/Animals.ipynb) /  [Онтологија](./lessons/2-Symbolic/FamilyOntology.ipynb) /[Граф концепата](./lessons/2-Symbolic/MSConceptGraph.ipynb)                             |  |
+| 0  |                                 [Подешавање курса](./lessons/0-course-setup/setup.md)                                 |                      [Подешавање развојног окружења](./lessons/0-course-setup/how-to-run.md)                       |   |
+| I  |               [**Увод у ВИ**](./lessons/1-Intro/README.md)      | | |
+| 01  |       [Увод и историја ВИ](./lessons/1-Intro/README.md)       |           -                            | -  |
+| II |              **Симболичка ВИ**              | | |
+| 02  |       [Представљање знања и експертни системи](./lessons/2-Symbolic/README.md)       |            [Експертни системи](./lessons/2-Symbolic/Animals.ipynb) /  [Онтологија](./lessons/2-Symbolic/FamilyOntology.ipynb) /[Граф концепата](./lessons/2-Symbolic/MSConceptGraph.ipynb)                             |  |
 | III |                        [**Увод у неуронске мреже**](./lessons/3-NeuralNetworks/README.md) |||
-| 03  |                [Перцептрон](./lessons/3-NeuralNetworks/03-Perceptron/README.md)                 |                       [Бележница](./lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb)                      | [Лабораторија](./lessons/3-NeuralNetworks/03-Perceptron/lab/README.md) |
-| 04  |                   [Мулти-слојни перцептрон и прављење сопственог фрејмворка](./lessons/3-NeuralNetworks/04-OwnFramework/README.md)                   |        [Бележница](./lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb)        | [Лабораторија](./lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md) |
-| 05  |            [Увод у фрејмворке (PyTorch/TensorFlow) и превише учења](./lessons/3-NeuralNetworks/05-Frameworks/README.md)             |           [PyTorch](./lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb) / [Keras](./lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Лабораторија](./lessons/3-NeuralNetworks/05-Frameworks/lab/README.md) |
-| IV  |            [**Рачунарски вид**](./lessons/4-ComputerVision/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-computer-vision-pytorch/?WT.mc_id=academic-77998-cacaste) / [TensorFlow](https://docs.microsoft.com/learn/modules/intro-computer-vision-TensorFlow/?WT.mc_id=academic-77998-cacaste)| [Истражите рачунарски вид на Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) |
-| 06  |            [Увод у рачунарски вид. OpenCV](./lessons/4-ComputerVision/06-IntroCV/README.md)             |           [Бележница](./lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb)         | [Лабораторија](./lessons/4-ComputerVision/06-IntroCV/lab/README.md) |
-| 07  |            [Конволуцијске неуронске мреже](./lessons/4-ComputerVision/07-ConvNets/README.md) &  [CNN архитектуре](./lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md)             |           [PyTorch](./lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb) /[TensorFlow](./lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb)             | [Лабораторија](./lessons/4-ComputerVision/07-ConvNets/lab/README.md) |
-| 08  |            [Унапред трениране мреже и пренос учења](./lessons/4-ComputerVision/08-TransferLearning/README.md) и [Тренирање трикова](./lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)             |           [PyTorch](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Лабораторија](./lessons/4-ComputerVision/08-TransferLearning/lab/README.md) |
-| 09  |            [Аутoенкодери и VAE](./lessons/4-ComputerVision/09-Autoencoders/README.md)             |           [PyTorch](./lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb)             |  |
-| 10  |            [Генеративне антагонистичке мреже и пренос уметничког стила](./lessons/4-ComputerVision/10-GANs/README.md)             |           [PyTorch](./lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/10-GANs/GANTF.ipynb)             |  |
-| 11  |            [Детекција објеката](./lessons/4-ComputerVision/11-ObjectDetection/README.md)             |         [TensorFlow](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb)             | [Лабораторија](./lessons/4-ComputerVision/11-ObjectDetection/lab/README.md) |
-| 12  |            [Семантичка сегментација. U-Net](./lessons/4-ComputerVision/12-Segmentation/README.md)             |           [PyTorch](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb)             |  |
-| V  |            [**Обрада природног језика**](./lessons/5-NLP/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste) /[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-TensorFlow/?WT.mc_id=academic-77998-cacaste) | [Истражите обраду природног језика на Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)|
-| 13  |            [Презентација текста. Bow/TF-IDF](./lessons/5-NLP/13-TextRep/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb)             | |
-| 14  |            [Семантичке речне уграђености. Word2Vec и GloVe](./lessons/5-NLP/14-Embeddings/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb)             |  |
-| 15  |            [Језичко моделирање. Обука сопствених уграђености](./lessons/5-NLP/15-LanguageModeling/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb)             | [Лабораторија](./lessons/5-NLP/15-LanguageModeling/lab/README.md) |
+| 03  |                [Перцептрон](./lessons/3-NeuralNetworks/03-Perceptron/README.md)                 |                       [Бележница](./lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb)                      | [Лабораторијска вежба](./lessons/3-NeuralNetworks/03-Perceptron/lab/README.md) |
+| 04  |                   [Вишеслојни перцептрон и израда сопственог оквира](./lessons/3-NeuralNetworks/04-OwnFramework/README.md)                   |        [Свеска](./lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb)        | [Практична вежба](./lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md) |
+| 05  |            [Увод у оквире (PyTorch/TensorFlow) и прекомерно прилагођавање](./lessons/3-NeuralNetworks/05-Frameworks/README.md)             |           [PyTorch](./lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb) / [Keras](./lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Практична вежба](./lessons/3-NeuralNetworks/05-Frameworks/lab/README.md) |
+| IV  |            [**Рачунарски вид**](./lessons/4-ComputerVision/README.md)             | [TensorFlow](https://learn.microsoft.com/training/modules/intro-computer-vision-tensorflow/?WT.mc_id=academic-77998-cacaste) | [Истражите рачунарски вид у услузи Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) |
+| 06  |            [Увод у рачунарски вид. OpenCV](./lessons/4-ComputerVision/06-IntroCV/README.md)             |           [Свеска](./lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb)         | [Практична вежба](./lessons/4-ComputerVision/06-IntroCV/lab/README.md) |
+| 07  |            [Конволуционе неуронске мреже](./lessons/4-ComputerVision/07-ConvNets/README.md) &  [Архитектуре CNN мрежа](./lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md)             |           [PyTorch](./lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb) /[TensorFlow](./lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb)             | [Практична вежба](./lessons/4-ComputerVision/07-ConvNets/lab/README.md) |
+| 08  |            [Претходно обучене мреже и трансферно учење](./lessons/4-ComputerVision/08-TransferLearning/README.md) и [трикови за обучавање](./lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)             |           [PyTorch](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningTF.ipynb)             | [Практична вежба](./lessons/4-ComputerVision/08-TransferLearning/lab/README.md) |
+| 09  |            [Аутоенкодери и VAE мреже](./lessons/4-ComputerVision/09-Autoencoders/README.md)             |           [PyTorch](./lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb)             |  |
+| 10  |            [Генеративне супарничке мреже и пренос уметничког стила](./lessons/4-ComputerVision/10-GANs/README.md)             |           [PyTorch](./lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/10-GANs/GANTF.ipynb)             |  |
+| 11  |            [Детекција објеката](./lessons/4-ComputerVision/11-ObjectDetection/README.md)             |         [PyTorch](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetectionPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb)             | [Практична вежба](./lessons/4-ComputerVision/11-ObjectDetection/lab/README.md) |
+| 12  |            [Семантичка сегментација. U-Net](./lessons/4-ComputerVision/12-Segmentation/README.md)             |           [PyTorch](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb)             | [Практична вежба](./lessons/4-ComputerVision/12-Segmentation/lab/README.md) |
+| 12a |            [Опционо: генеришите и уређујте слике помоћу модела слика MAI (хостује се, уз накнаду)](./lessons/4-ComputerVision/X1-MAIVision/README.md)             |           [Свеска](./lessons/4-ComputerVision/X1-MAIVision/MAIImageFoundry.ipynb)    | |
+| V  |            [**Обрада природног језика**](./lessons/5-NLP/README.md)             | [TensorFlow](https://learn.microsoft.com/training/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste) | [Истражите обраду природног језика у услузи Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)|
+| 13  |            [Представљање текста. Врећа речи/TF-IDF](./lessons/5-NLP/13-TextRep/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb)             | |
+| 14  |            [Семантички векторски уграђени прикази речи. Word2Vec и GloVe](./lessons/5-NLP/14-Embeddings/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb)             |  |
+| 15  |            [Језичко моделирање. Обучавање сопствених уграђених приказа](./lessons/5-NLP/15-LanguageModeling/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb)             | [Практична вежба](./lessons/5-NLP/15-LanguageModeling/lab/README.md) |
 | 16  |            [Рекурентне неуронске мреже](./lessons/5-NLP/16-RNN/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNTF.ipynb)             |  |
-| 17  |            [Генеративне рекурентне мреже](./lessons/5-NLP/17-GenerativeNetworks/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativePyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativeTF.ipynb)             | [Лабораторија](./lessons/5-NLP/17-GenerativeNetworks/lab/README.md) |
+| 17  |            [Генеративне рекурентне мреже](./lessons/5-NLP/17-GenerativeNetworks/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativePyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativeTF.ipynb)             | [Практична вежба](./lessons/5-NLP/17-GenerativeNetworks/lab/README.md) |
 | 18  |            [Трансформери. BERT.](./lessons/5-NLP/18-Transformers/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersPyTorch.ipynb) /[TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersTF.ipynb)             |  |
-| 19  |            [Препознавање именованих ентитета](./lessons/5-NLP/19-NER/README.md)             |           [TensorFlow](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/19-NER/NER-TF.ipynb)             | [Лабораторија](./lessons/5-NLP/19-NER/lab/README.md) |
-| 20  |            [Велики језички модели, програмирање упита и задаци са мало примера](./lessons/5-NLP/20-LangModels/README.md)             |           [PyTorch](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb) | |
-| VI |            **Остале АИ технике** || |
-| 21  |            [Генетски алгоритми](./lessons/6-Other/21-GeneticAlgorithms/README.md)             |           [Бележница](./lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb) | |
-| 22  |            [Дубоко учење уз појачање](./lessons/6-Other/22-DeepRL/README.md)             |           [PyTorch](./lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb) /[TensorFlow](./lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb)             | [Лабораторија](./lessons/6-Other/22-DeepRL/lab/README.md) |
+| 19  |            [Препознавање именованих ентитета](./lessons/5-NLP/19-NER/README.md)             |           [TensorFlow](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/19-NER/NER-TF.ipynb)             | [Практична вежба](./lessons/5-NLP/19-NER/lab/README.md) |
+| 20  |            [Велики језички модели, програмирање упита и задаци са малим бројем примера](./lessons/5-NLP/20-LangModels/README.md)             |           [PyTorch](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb) | |
+| VI |            **Друге технике вештачке интелигенције** || |
+| 21  |            [Генетички алгоритми](./lessons/6-Other/21-GeneticAlgorithms/README.md)             |           [Свеска](./lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb) | |
+| 22  |            [Дубоко учење поткрепљењем](./lessons/6-Other/22-DeepRL/README.md)             |           [PyTorch](./lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb) /[TensorFlow](./lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb)             | [Практична вежба](./lessons/6-Other/22-DeepRL/lab/README.md) |
 | 23  |            [Системи са више агената](./lessons/6-Other/23-MultiagentSystems/README.md)             |  | |
-| VII |            **Етика АИ** | | |
-| 24  |            [Етика вештачке интелигенције и одговорни АИ](./lessons/7-Ethics/README.md)             |           [Microsoft Learn: Одговорни принципи АИ](https://docs.microsoft.com/learn/paths/responsible-ai-business-principles/?WT.mc_id=academic-77998-cacaste) | |
-| IX  |            **Додатно** | | |
-| 25  |            [Мултимодалне мреже, CLIP и VQGAN](./lessons/X-Extras/X1-MultiModal/README.md)             |           [Бележница](./lessons/X-Extras/X1-MultiModal/Clip.ipynb)    | |
+| VII |            **Етика вештачке интелигенције** | | |
+| 24  |            [Етика вештачке интелигенције и одговорна вештачка интелигенција](./lessons/7-Ethics/README.md)             |           [Microsoft Learn: Прихватите принципе и праксе одговорне вештачке интелигенције](https://learn.microsoft.com/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) | |
+| VIII |            **Додатни садржаји** | | |
+| 25  |            [Мултимодалне мреже, CLIP и VQGAN](./lessons/X-Extras/X1-MultiModal/README.md)             |           [Свеска](./lessons/X-Extras/X1-MultiModal/Clip.ipynb)    | |
 
-## Свa лeкцијa сaдржи
+## Свака лекција садржи
 
-* Материјал за претходно читање
-* Извршне Јупитер бележнице, често специфичне за оквир (**PyTorch** или **TensorFlow**). Извршна бележница такође садржи много теоријског материјала, па да бисте разумели тему морате проћи кроз бар једну верзију бележнице (било PyTorch или TensorFlow).
-* **Лабораторије** доступне за неке теме, које вам пружају прилику да примените научени материјал на конкретан проблем.
-* Неки одељци садрже линкове ка модулима [**MS Learn**](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) који покривају сродне теме.
+* Материјал за читање пре лекције
+* Извршиве Jupyter свеске, које су често специфичне за оквир (**PyTorch** или **TensorFlow**). Извршива свеска садржи и много теоријског материјала, па је за разумевање теме потребно да прођете барем једну верзију свеске (било за PyTorch или за TensorFlow).
+* **Практичне вежбе** доступне за неке теме, пружају вам прилику да испробате примену наученог на конкретном проблему.
+* Неке целине садрже везе ка [**MS Learn**](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) модулима који обрађују сродне теме.
 
 ## Почетак рада
 
-### 🎯 Нови сте у АИ? Почните овде!
+### 🎯 Нови сте у области вештачке интелигенције? Почните овде!
 
-Ако сте потпуно нови у АИ и желите брзе, практичне примере, погледајте наше [**Примере прилагођене почетницима**](./examples/README.md)! Ови примери обухватају:
+Ако сте потпуно нови у области вештачке интелигенције и желите брзе практичне примере, погледајте наше [**Примере прилагођене почетницима**](./examples/README.md)! Они обухватају:
 
-- 🌟 **Здраво АИ Свете** - Ваш први АИ програм (препознавање образаца)
-- 🧠 **Једноставна неуронска мрежа** - Направите неуронску мрежу од нуле  
-- 🖼️ **Класификатор слика** - Класификујте слике са детаљним коментарима
-- 💬 **Текстуална сентимент анализа** - Анализирајте позитиван/негативан текст
+- 🌟 **Здраво, AI свету** – ваш први програм вештачке интелигенције (препознавање образаца)
+- 🧠 **Једноставна неуронска мрежа** – направите неуронску мрежу од почетка  
+- 🖼️ **Класификатор слика** – класификујте слике уз детаљне коментаре
+- 💬 **Сентимент текста** – анализирајте позитиван/и негативан текст
 
-Ови примери су дизајнирани да вам помогну да разумете концепте АИ пре него што се упустите у цео курикулум.
+Ови примери су осмишљени да вам помогну да разумете концепте вештачке интелигенције пре него што се упустите у цео наставни програм.
 
-### 📚 Постављање целог курикулума
+### 📚 Подешавање целог наставног програма
 
-- Креирали смо [лекцију за постављање](./lessons/0-course-setup/setup.md) која ће вам помоћи у подешавању развојног окружења. - За едукаторе смо такође креирали [лекцију за подешавање курикулума](./lessons/0-course-setup/for-teachers.md)!
-- Како да [покренете код у VSCode или Codespace](./lessons/0-course-setup/how-to-run.md)
+- Направили смо [лекцију о подешавању](./lessons/0-course-setup/setup.md) која ће вам помоћи да подесите развојно окружење. – За наставнике смо направили и [лекцију о подешавању наставног програма](./lessons/0-course-setup/for-teachers.md) и за вас!
+- Како [покренути код у VSCode-у или Codespace-у](./lessons/0-course-setup/how-to-run.md)
 
 Пратите ове кораке:
 
-Форкујте репозиторијум: Кликните на дугме "Fork" у горњем десном углу ове странице.
+Направите форк репозиторијума: кликните на дугме „Fork“ у горњем десном углу ове странице.
 
 Клонирајте репозиторијум: `git clone https://github.com/microsoft/AI-For-Beginners.git`
 
-Не заборавите да означите (🌟) овај репо да бисте га касније лакше пронашли.
+Не заборавите да означите звездицом (🌟) овај репозиторијум да бисте га касније лакше пронашли.
 
 ## Упознајте друге полазнике
 
-Придружите се нашем [званичном AI Discord серверу](https://aka.ms/genai-discord?WT.mc_id=academic-105485-bethanycheum) да упознате и умрежите се с другим полазницима овог курса и добијете подршку.
+Придружите се нашем [званичном Discord серверу Microsoft Foundry](https://discord.gg/nTYy5BXMWG) да бисте упознали друге полазнике овог курса, повезали се с њима и добили подршку.
 
-Ако имате повратне информације или питања током израде, посетите наш [Azure AI Foundry Developer Forum](https://aka.ms/foundry/forum)
+Ако имате повратне информације о производу или питања током израде, посетите наш [форум за програмере Microsoft Foundry](https://aka.ms/foundry/forum)
 
-## Тестови
+## Квизови 
 
-> **Напомена о тестовима**: Сви тестови се налазе у фасцикли Quiz-app у etc\quiz-app, или [Онлајн овде](https://ff-quizzes.netlify.app/). Они су повезани из наставних лекција, апликација за тестирање може се покретати локално или распоредити на Azure; пратите упутства у `quiz-app` фасцикли. Постепено се преводе.
+> **Напомена о квизовима**: Сви квизови се налазе у фасцикли Quiz-app у директоријуму `etc/quiz-app`, или [су доступни на мрежи овде](https://ff-quizzes.netlify.app/). До њих воде везе из лекција. Апликацију за квизове можете покренути локално или применити у услузи Azure; пратите упутства у `quiz-app` фасцикли. Постепено се локализују.
 
-## Тражи се помоћ
+## Потребна нам је помоћ
 
-Имате предлоге или сте пронашли правописне или кодне грешке? Отворите issue или направите pull request.
+Имате предлоге или сте пронашли правописне или програмске грешке? Пријавите проблем или направите захтев за повлачење измена.
 
-## Посебне захвалности
+## Посебна захвалност
 
 * **✍️ Главни аутор:** [Dmitry Soshnikov](http://soshnikov.com), доктор наука
-* **🔥 Уредник:** [Jen Looper](https://twitter.com/jenlooper), доктор наука
-* **🎨 Илустратор скич белешки:** [Tomomi Imura](https://twitter.com/girlie_mac)
-* **✅ Креатор квизова:** [Lateefah Bello](https://github.com/CinnamonXI), [MLSA](https://studentambassadors.microsoft.com/)
-* **🙏 Главни сарадници:** [Evgenii Pishchik](https://github.com/Pe4enIks)
+* **🔥 Уредница:** [Jen Looper](https://twitter.com/jenlooper), доктор наука
+* **🎨 Илустраторка скица:** [Tomomi Imura](https://twitter.com/girlie_mac)
+* **✅ Аутор квизова:** [Lateefah Bello](https://github.com/CinnamonXI), [MLSA](https://studentambassadors.microsoft.com/)
+* **🙏 Главни сарадници:** [Evgenii Pishchik](https://github.com/epishchik)
 
-## Остали курикулуми
+## Остали наставни програми
 
-Наш тим производи и друге курикулуме! Погледајте:
+Наш тим израђује и друге наставне програме! Погледајте:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -195,40 +213,40 @@
 
 ---
  
-### Серии генеративне вештачке интелигенције
-[![Генеративна АИ за почетнике](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Генеративна АИ (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Генеративна АИ (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Генеративна АИ (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Серијал о генеративној вештачкој интелигенцији
+[![Генеративна вештачка интелигенција за почетнике](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Генеративна вештачка интелигенција (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![Генеративна вештачка интелигенција (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![Генеративна вештачка интелигенција (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Основно учење
+### Основе учења
 [![Машинско учење за почетнике](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Наука о подацима за почетнике](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![АИ за почетнике](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![Вештачка интелигенција за почетнике](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Кибербезбедност за почетнике](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Веб развој за почетнике](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![Веб-развој за почетнике](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
 [![Интернет ствари за почетнике](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR развој за почетнике](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Развој XR апликација за почетнике](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Серии Цопилот
-[![Цопилот за парно програмирање са АИ](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Цопилот за C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Цопилот авантура](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+### Copilot серијал
+[![Copilot за програмирање уз помоћ вештачке интелигенције](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot за C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot авантура](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## Добијање помоћи
+## Потражите помоћ
 
-Ако запнете или имате питања о изради АИ апликација. Придружите се другим полазницима и искусним програмерима у дискусијама о MCP. То је подржавајућа заједница где су питања добродошла и знање слободно дели.
+Ако запнете или имате питања о прављењу апликација са вештачком интелигенцијом, придружите се другим ученицима и искусним програмерима у разговорима о MCP-у. То је подржавајућа заједница у којој су питања добродошла и знање се слободно дели.
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Ако имате повратне информације о производу или грешке током израде, посетите:
+Ако имате повратне информације о производу или наиђете на грешке током израде, посетите:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Форум за програмере Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 

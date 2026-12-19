@@ -1,14 +1,14 @@
-# Откриване на глави с помощта на Hollywood Heads Dataset
+# Откриване на глави с помощта на набора от данни Hollywood Heads
 
-Лабораторно упражнение от [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Лабораторно задание от [учебната програма „AI for Beginners“](https://github.com/microsoft/ai-for-beginners).
 
 ## Задача
 
-Броенето на хора в потока от видеонаблюдение е важна задача, която ни позволява да оценим броя на посетителите в магазини, натоварените часове в ресторанти и др. За да решим тази задача, трябва да можем да откриваме човешки глави от различни ъгли. За да обучим модел за откриване на обекти, който да разпознава човешки глави, можем да използваме [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
+Преброяването на хората във видеопоток от камера за видеонаблюдение е важна задача, която ни позволява да оценим броя на посетителите в магазини, натоварените часове в ресторант и т.н. За да решим тази задача, трябва да можем да откриваме човешки глави от различни ъгли. За да обучим модел за откриване на обекти, който открива човешки глави, можем да използваме [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
-## Данните
+## Наборът от данни
 
-[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) съдържа 369,846 човешки глави, анотирани в 224,740 кадъра от холивудски филми. Данните са предоставени във формат [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC), където за всяко изображение има XML файл с описание, който изглежда така:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) съдържа 369 846 човешки глави, анотирани в 224 740 кадъра от холивудски филми. Предоставя се във формат [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) формат, в който за всяко изображение има и XML файл с описание, който изглежда така:
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@
 </annotation>
 ```
 
-В този набор от данни има само един клас обекти `head`, и за всяка глава се предоставят координатите на ограничителната кутия. Можете да парсирате XML с помощта на Python библиотеки или да използвате [тази библиотека](https://pypi.org/project/pascal-voc/), за да работите директно с формата PASCAL VOC.
+В този набор от данни има само един клас обекти `head`, а за всяка глава получавате координатите на ограждащата кутия. Можете да анализирате XML с помощта на библиотеки за Python или да използвате [тази библиотека](https://pypi.org/project/pascal-voc/) за директна работа с формата PASCAL VOC.
 
-## Обучение на модел за откриване на обекти
+## Обучение на модел за откриване на обекти 
 
 Можете да обучите модел за откриване на обекти по един от следните начини:
 
-* С помощта на [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) и неговия Python API, за да обучите модела програмно в облака. Custom Vision няма да може да използва повече от няколкостотин изображения за обучение на модела, така че може да се наложи да ограничите набора от данни.
-* С помощта на примера от [Keras tutorial](https://keras.io/examples/vision/retinanet/), за да обучите модел RetunaNet.
-* С помощта на вградения модул [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) в torchvision.
+* Използвайте примера от [урока за Keras](https://keras.io/examples/vision/retinanet/) за обучение на модела RetinaNet.
+* Използвайте [модела RetinaNet на torchvision](https://pytorch.org/vision/stable/models/retinanet.html).
+* Дообучете предварително обучен детектор от torchvision, както е описано в [урока за дообучаване на модели за откриване на обекти в TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Бележникът [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) показва как да заредите и стартирате предварително обучен детектор.
 
-## Изводи
+Azure Custom Vision беше друга облачна опция, но Microsoft ще я закрие на 25 септември 2028 г. Вижте [указанията за миграция](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) ако вече я използвате. Горните локални подходи не изискват абонамент за облачна услуга.
 
-Откриването на обекти е задача, която често се изисква в индустрията. Въпреки че съществуват услуги, които могат да се използват за откриване на обекти (като [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), е важно да разберем как работи откриването на обекти и да можем да обучаваме собствени модели.
+## Основни изводи
 
-**Отказ от отговорност**:  
-Този документ е преведен с помощта на AI услуга за превод [Co-op Translator](https://github.com/Azure/co-op-translator). Въпреки че се стремим към точност, моля, имайте предвид, че автоматизираните преводи може да съдържат грешки или неточности. Оригиналният документ на неговия роден език трябва да се счита за авторитетен източник. За критична информация се препоръчва професионален човешки превод. Ние не носим отговорност за недоразумения или погрешни интерпретации, произтичащи от използването на този превод.
+Откриването на обекти често е необходимо в индустрията. Разбирането на принципа му на работа ви помага да оценявате и обучавате модели за собствените си данни.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Отказ от отговорност**:
+Този документ е преведен с помощта на AI преводачески услуга [Co-op Translator](https://github.com/Azure/co-op-translator). Въпреки че се стремим към точност, моля имайте предвид, че автоматизираните преводи могат да съдържат грешки или неточности. Оригиналният документ на неговия роден език трябва да се счита за авторитетен източник. За критична информация се препоръчва професионален човешки превод. Ние не носим отговорност за каквито и да е недоразумения или неправилни тълкувания, произтичащи от използването на този превод.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# Clasificarea animalelor de companie Oxford folosind Transfer Learning
+# Clasificarea animalelor de companie Oxford folosind transferul învățării
 
-Temă de laborator din [Curriculumul AI pentru Începători](https://github.com/microsoft/ai-for-beginners).
+Temă de laborator din [Curriculumul AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
-## Sarcina
+## Sarcină
 
-Imaginează-ți că trebuie să dezvolți o aplicație pentru o grădiniță de animale de companie pentru a cataloga toate animalele. Una dintre funcțiile grozave ale unei astfel de aplicații ar fi identificarea automată a rasei dintr-o fotografie. În această temă, vom folosi transfer learning pentru a clasifica imagini reale de animale de companie din setul de date [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/).
+Imaginează-ți că trebuie să dezvolți o aplicație pentru o creșă de animale de companie, care să catalogheze toate animalele. Una dintre funcțiile excelente ale unei astfel de aplicații ar fi identificarea automată a rasei dintr-o fotografie. În această temă, vom folosi transferul învățării pentru a clasifica imagini cu animale de companie din viața reală, din [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) datasetul cu animale de companie.
 
 ## Setul de date
 
-Vom folosi setul de date original [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/), care conține 35 de rase diferite de câini și pisici.
+Vom folosi setul de date original [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) cu animale de companie, care conține 37 de rase diferite de câini și pisici.
 
 Pentru a descărca setul de date, folosește acest fragment de cod:
 
@@ -18,13 +18,17 @@ Pentru a descărca setul de date, folosește acest fragment de cod:
 !rm images.tar.gz
 ```
 
-## Începerea notebook-ului
+## Notebook de pornire
 
-Începe laboratorul deschizând [OxfordPets.ipynb](../../../../../../lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb)
+Începe laboratorul deschizând [OxfordPets.ipynb](OxfordPets.ipynb)
 
 ## Concluzie
 
-Transfer learning și rețelele pre-antrenate ne permit să rezolvăm relativ ușor probleme reale de clasificare a imaginilor. Totuși, rețelele pre-antrenate funcționează bine pe imagini de tip similar, iar dacă începem să clasificăm imagini foarte diferite (de exemplu, imagini medicale), este probabil să obținem rezultate mult mai slabe.
+Transferul învățării și rețelele preantrenate ne permit să rezolvăm relativ ușor probleme reale de clasificare a imaginilor. Totuși, rețelele preantrenate funcționează bine pe imagini de același tip, iar dacă începem să clasificăm imagini foarte diferite (de ex., imagini medicale), este probabil să obținem rezultate mult mai slabe.
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

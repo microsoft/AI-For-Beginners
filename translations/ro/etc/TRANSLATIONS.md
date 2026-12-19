@@ -1,36 +1,35 @@
-# Contribuie prin traducerea lecțiilor
+# Traduceri
 
-Salutăm traducerile pentru lecțiile din acest curriculum!
+Toate traducerile AI for Beginners sunt realizate automat de [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) din sursa în limba engleză. În acest depozit, oamenii nu traduc manual lecțiile.
 
-## Ghiduri
+## Vă rugăm să nu faceți modificări manuale
 
-Există foldere în fiecare folder de lecție și folder de introducere a lecției care conțin fișierele markdown traduse.
+Nu creați, editați, redenumiți, mutați sau ștergeți fișiere în aceste locuri:
 
-> Notă, vă rugăm să nu traduceți niciun cod din fișierele cu exemple de cod; singurele lucruri care trebuie traduse sunt README, temele și chestionarele. Mulțumim!
+- `translations/` și `translated_images/` în rădăcina depozitului.
+- Orice alt dosar numit `translations`, inclusiv `etc/quiz-app/src/assets/translations/`. Dosarul respectiv conține și datele generate pentru chestionarul în limba engleză.
+- Orice fișier al cărui nume conține un cod de limbă, cum ar fi `README.ja.md`.
 
-Fișierele traduse ar trebui să urmeze această convenție de denumire:
+Traducătorul regenerează aceste fișiere din sursa în engleză, așa că o modificare manuală este suprascrisă, iar limbile ajung să difere. O solicitare de modificare care le schimbă este închisă, cu trimitere la această pagină.
 
-**README._[language]_.md**
+## Ce puteți face în schimb
 
-unde _[language]_ este o abreviere de două litere a limbii, conform standardului ISO 639-1 (de exemplu, `README.es.md` pentru spaniolă și `README.nl.md` pentru olandeză).
+| Ați găsit | Ce puteți face |
+|---|---|
+| O greșeală într-o lecție, într-un notebook, într-o temă sau într-o întrebare de chestionar în limba engleză | Corectați sursa în limba engleză printr-o solicitare de modificare aici. Traducerile se actualizează automat. Consultați [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Formulare greșită sau nefirească, formatare defectuoasă ori text netradus într-o limbă | Deschideți o problemă în [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) și utilizați formularul **Feedback despre traducere** . |
+| O solicitare pentru o limbă nouă | Deschideți o problemă în Azure/co-op-translator și utilizați formularul **Solicitare de asistență pentru o limbă** . Limbile [acceptate](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) sunt enumerate acolo. |
+| Un chestionar din aplicația de chestionare pare incorect sau învechit | Editați sursa în limba engleză `etc/quiz-src/questions-en.txt` și menționați acest lucru în solicitarea de modificare, pentru ca un responsabil să poată regenera datele chestionarului. |
 
-**assignment._[language]_.md**
+## Descărcați cursul fără traduceri
 
-Similar cu fișierele README, vă rugăm să traduceți și temele.
+Traducerile ocupă majoritatea fișierelor din acest depozit. Pentru a-l clona fără ele, folosiți checkout-ul parțial din secțiunea „Asistență pentru mai multe limbi” din [README](../README.md).
 
-**Chestionare**
+Vă mulțumim că îi ajutați pe toți cursanții, indiferent de limba vorbită.
 
-1. Adăugați traducerea dvs. în aplicația de chestionare prin adăugarea unui fișier aici: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, respectând convenția corectă de denumire (en.json, fr.json). **Vă rugăm să nu localizați cuvintele 'true' sau 'false'. Mulțumim!**
+---
 
-2. Adăugați codul limbii dvs. în meniul dropdown din fișierul App.vue al aplicației de chestionare.
-
-3. Editați [fișierul index.js al traducerilor](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) al aplicației de chestionare pentru a adăuga limba dvs.
-
-4. În cele din urmă, editați TOATE linkurile către chestionare din fișierele README.md traduse pentru a indica direct către chestionarul tradus: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 devine https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**VĂ MULȚUMIM**
-
-Apreciem cu adevărat eforturile dvs.!
-
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

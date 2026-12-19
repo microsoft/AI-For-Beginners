@@ -1,68 +1,76 @@
-# Încapsulări
+# Embeddinguri
 
-## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ai/quiz/27)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ai/quiz/27)
 
-Când antrenam clasificatori bazându-ne pe BoW sau TF/IDF, lucram cu vectori bag-of-words de dimensiuni mari, cu lungimea `vocab_size`, și transformam explicit vectorii de reprezentare pozițională de dimensiuni mici în reprezentări sparse one-hot. Totuși, această reprezentare one-hot nu este eficientă din punct de vedere al memoriei. În plus, fiecare cuvânt este tratat independent de celelalte, adică vectorii one-hot codificați nu exprimă nicio similaritate semantică între cuvinte.
+La antrenarea clasificatoarelor bazate pe BoW sau TF/IDF, am lucrat cu vectori bag-of-words de dimensiuni mari, cu lungimea `vocab_size`, și am convertit explicit vectorii de reprezentare pozițională, de dimensiuni mici, în reprezentări one-hot rare. Totuși, această reprezentare one-hot nu este eficientă din punctul de vedere al memoriei. În plus, fiecare cuvânt este tratat independent de celelalte, adică vectorii codificați one-hot nu exprimă nicio asemănare semantică între cuvinte.
 
-Ideea de **încapsulare** este de a reprezenta cuvintele prin vectori densi de dimensiuni mai mici, care reflectă într-un fel semnificația semantică a unui cuvânt. Vom discuta mai târziu cum să construim încapsulări semnificative pentru cuvinte, dar pentru moment să ne gândim la încapsulări ca la o modalitate de a reduce dimensiunea vectorului unui cuvânt.
+Ideea de **embedding** este de a reprezenta cuvintele prin vectori denși de dimensiuni mai mici, care reflectă într-un fel sensul semantic al unui cuvânt. Vom discuta mai târziu cum se construiesc embeddinguri de cuvinte semnificative, dar deocamdată să ne gândim la embeddinguri pur și simplu ca la o modalitate de a reduce dimensionalitatea unui vector de cuvinte.
 
-Astfel, stratul de încapsulare ar lua un cuvânt ca intrare și ar produce un vector de ieșire cu dimensiunea specificată `embedding_size`. Într-un sens, este foarte similar cu un strat `Linear`, dar în loc să ia un vector one-hot codificat, va putea lua un număr de cuvânt ca intrare, permițându-ne să evităm crearea unor vectori one-hot codificați de dimensiuni mari.
+Prin urmare, stratul de embedding primește un cuvânt ca intrare și produce un vector de ieșire cu dimensiunea specificată `embedding_size`. Într-un anumit sens, este foarte asemănător cu un strat `Linear` , dar, în loc să primească un vector codificat one-hot, poate primi ca intrare numărul unui cuvânt, permițându-ne să evităm crearea unor vectori mari codificați one-hot.
 
-Folosind un strat de încapsulare ca prim strat în rețeaua noastră de clasificare, putem trece de la un model bag-of-words la un model **embedding bag**, unde mai întâi convertim fiecare cuvânt din textul nostru în încapsularea corespunzătoare, și apoi calculăm o funcție agregată peste toate aceste încapsulări, cum ar fi `sum`, `average` sau `max`.
+Folosind un strat de embedding ca prim strat în rețeaua clasificatorului nostru, putem trece de la bag-of-words la un model de tip **embedding bag** , în care convertim mai întâi fiecare cuvânt din textul nostru în embeddingul corespunzător, apoi calculăm o funcție agregată pentru toate aceste embeddinguri, cum ar fi `sum`, `average` sau `max`.  
 
-![Imagine care arată un clasificator bazat pe încapsulări pentru cinci cuvinte dintr-o secvență.](../../../../../translated_images/ro/embedding-classifier-example.b77f021a7ee67eee.webp)
+![Imagine cu un clasificator cu embeddinguri pentru cinci cuvinte dintr-o secvență.](../../../../../translated_images/ro/embedding-classifier-example.b77f021a7ee67eee.webp)
 
 > Imagine realizată de autor
 
-## ✍️ Exerciții: Încapsulări
+## ✍️ Exerciții: embeddinguri
 
-Continuă învățarea în următoarele notebook-uri:
-* [Încapsulări cu PyTorch](EmbeddingsPyTorch.ipynb)
-* [Încapsulări TensorFlow](EmbeddingsTF.ipynb)
+Continuă să înveți folosind următoarele notebookuri:
+* [Embeddinguri cu PyTorch](EmbeddingsPyTorch.ipynb)
+* [Embeddinguri cu TensorFlow](EmbeddingsTF.ipynb)
 
-## Încapsulări Semantice: Word2Vec
+## Embeddinguri semantice: Word2Vec
 
-Deși stratul de încapsulare a învățat să mapaze cuvintele în reprezentări vectoriale, această reprezentare nu avea neapărat o semnificație semantică profundă. Ar fi ideal să învățăm o reprezentare vectorială astfel încât cuvintele similare sau sinonime să corespundă unor vectori apropiați între ei în termeni de o anumită distanță vectorială (de exemplu, distanța Euclidiană).
+Deși stratul de embedding a învățat să asocieze cuvintele cu reprezentări vectoriale, această reprezentare nu avea neapărat o semnificație semantică importantă. Ar fi util să învățăm o reprezentare vectorială în care cuvintele similare sau sinonimele să corespundă unor vectori apropiați unul de altul în raport cu o anumită distanță vectorială (de exemplu, distanța euclidiană).
 
-Pentru a face acest lucru, trebuie să pre-antrenăm modelul de încapsulare pe o colecție mare de texte într-un mod specific. O modalitate de a antrena încapsulări semantice se numește [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Se bazează pe două arhitecturi principale utilizate pentru a produce o reprezentare distribuită a cuvintelor:
+Pentru a face acest lucru, trebuie să preantrenăm modelul de embedding pe o colecție mare de texte, într-un mod specific. O modalitate de a antrena embeddinguri semantice se numește [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Se bazează pe două arhitecturi principale folosite pentru a produce o reprezentare distribuită a cuvintelor:
 
- - **Continuous bag-of-words** (CBoW) — în această arhitectură, antrenăm modelul să prezică un cuvânt din contextul înconjurător. Având ngram-ul $(W_{-2},W_{-1},W_0,W_1,W_2)$, scopul modelului este să prezică $W_0$ din $(W_{-2},W_{-1},W_1,W_2)$.
- - **Continuous skip-gram** este opusul CBoW. Modelul folosește fereastra de context a cuvintelor înconjurătoare pentru a prezice cuvântul curent.
+ - **Bag-of-words continuu** (CBoW) — în această arhitectură, antrenăm modelul să prezică un cuvânt pe baza contextului din jur. Pentru n-grama $(W_{-2},W_{-1},W_0,W_1,W_2)$, scopul modelului este să prezică $W_0$ din $(W_{-2},W_{-1},W_1,W_2)$.
+ - **Skip-gram** inversează sarcina CBoW: folosește cuvântul curent pentru a prezice cuvintele din contextul său.
 
-CBoW este mai rapid, în timp ce skip-gram este mai lent, dar face o treabă mai bună în reprezentarea cuvintelor rare.
+CBoW este mai rapid, în timp ce skip-gram este mai lent, dar reprezintă mai bine cuvintele care apar rar.
 
-![Imagine care arată algoritmii CBoW și Skip-Gram pentru conversia cuvintelor în vectori.](../../../../../translated_images/ro/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
+![Imagine care prezintă algoritmii CBoW și Skip-Gram pentru conversia cuvintelor în vectori.](../../../../../translated_images/ro/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
-> Imagine din [acest articol](https://arxiv.org/pdf/1301.3781.pdf)
+> Imagine din [această lucrare](https://arxiv.org/pdf/1301.3781.pdf)
 
-Încapsulările pre-antrenate Word2Vec (precum și alte modele similare, cum ar fi GloVe) pot fi utilizate în locul stratului de încapsulare în rețelele neuronale. Totuși, trebuie să gestionăm vocabularul, deoarece vocabularul utilizat pentru pre-antrenarea Word2Vec/GloVe este probabil diferit de vocabularul din corpusul nostru de texte. Consultă notebook-urile de mai sus pentru a vedea cum poate fi rezolvată această problemă.
+Embeddingurile Word2Vec preantrenate (precum și alte modele similare, cum ar fi GloVe,) pot fi folosite și în locul stratului de embedding din rețelele neuronale. Totuși, trebuie să gestionăm vocabularul, deoarece vocabularul folosit pentru preantrenarea Word2Vec/și GloVe este probabil diferit de vocabularul din corpusul nostru de texte. Consultă notebookurile de mai sus pentru a vedea cum poate fi rezolvată această problemă.
 
-## Încapsulări Contextuale
+## Embeddinguri contextuale
 
-O limitare cheie a reprezentărilor tradiționale pre-antrenate, cum ar fi Word2Vec, este problema dezambiguizării sensului cuvintelor. Deși încapsulările pre-antrenate pot captura o parte din semnificația cuvintelor în context, fiecare posibil sens al unui cuvânt este codificat în aceeași încapsulare. Acest lucru poate cauza probleme în modelele ulterioare, deoarece multe cuvinte, cum ar fi cuvântul „play”, au semnificații diferite în funcție de contextul în care sunt utilizate.
+O limitare importantă a reprezentărilor tradiționale de embedding preantrenate, precum Word2Vec, este dezambiguizarea sensului cuvintelor. Deși embeddingurile preantrenate pot surprinde o parte din sensul cuvintelor în context, fiecare sens posibil al unui cuvânt este codificat în același embedding. Acest lucru poate crea probleme în modelele din etapele ulterioare, deoarece multe cuvinte, precum „play”, au sensuri diferite în funcție de contextul în care sunt folosite.
 
-De exemplu, cuvântul „play” în aceste două propoziții are semnificații destul de diferite:
+De exemplu, cuvântul „play” are sensuri destul de diferite în aceste două propoziții:
 
-- Am fost la o **piesă** de teatru.
-- John vrea să se **joace** cu prietenii săi.
+- Am fost la o **piesă de teatru** la teatru.
+- John vrea să se **joace** cu prietenii lui.
 
-Încapsulările pre-antrenate de mai sus reprezintă ambele sensuri ale cuvântului „play” în aceeași încapsulare. Pentru a depăși această limitare, trebuie să construim încapsulări bazate pe **modelul lingvistic**, care este antrenat pe un corpus mare de texte și *știe* cum pot fi utilizate cuvintele în diferite contexte. Discutarea încapsulărilor contextuale este în afara scopului acestui tutorial, dar vom reveni la ele când vom vorbi despre modelele lingvistice mai târziu în curs.
+Embeddingurile preantrenate de mai sus reprezintă ambele sensuri ale cuvântului „play” prin același embedding. Pentru a depăși această limitare, trebuie să construim embeddinguri pe baza unui **model lingvistic**, care este antrenat pe un corpus mare de texte și *știe* cum pot fi combinate cuvintele în contexte diferite. Discutarea embeddingurilor contextuale nu intră în sfera acestui tutorial, dar vom reveni la ele când vom aborda modelele lingvistice mai târziu în curs.
 
 ## Concluzie
 
-În această lecție, ai descoperit cum să construiești și să utilizezi straturi de încapsulare în TensorFlow și PyTorch pentru a reflecta mai bine semnificațiile semantice ale cuvintelor.
+În această lecție, ai descoperit cum să construiești și să folosești straturi de embedding în TensorFlow și PyTorch pentru a reflecta mai bine semnificațiile semantice ale cuvintelor.
 
 ## 🚀 Provocare
 
-Word2Vec a fost utilizat pentru unele aplicații interesante, inclusiv generarea de versuri și poezii. Aruncă o privire la [acest articol](https://www.politetype.com/blog/word2vec-color-poems) care explică cum autorul a folosit Word2Vec pentru a genera poezie. Urmărește și [acest videoclip de Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) pentru a descoperi o altă explicație a acestei tehnici. Apoi încearcă să aplici aceste tehnici pe propriul tău corpus de texte, poate preluat de pe Kaggle.
+Word2Vec a fost folosit în aplicații interesante, inclusiv pentru generarea versurilor de cântece și a poeziei. Consultă [acest articol](https://www.politetype.com/blog/word2vec-color-poems) care prezintă modul în care autorul a folosit Word2Vec pentru a genera poezie. Urmărește și [acest videoclip de Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) pentru a descoperi o altă explicație a acestei tehnici. Apoi încearcă să aplici aceste tehnici propriului corpus de texte, poate unul preluat de pe Kaggle.
 
-## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ai/quiz/28)
+## Supliment opțional: compară embeddingurile pe propriul computer
 
-## Recapitulare și Studiu Individual
+Dacă vrei să vezi un model modern de embedding alături de un model simplu bag-of-words, încearcă laboratorul opțional [Compară embeddingurile cu un model local](../../X-Extras/X4-Embeddings/README.md) . Acesta rulează un model mic cu Foundry Local pe propriul computer, nu necesită cont sau cheie și descarcă aproximativ 495 MB doar dacă îți dai acordul. Nimic altceva din curs nu depinde de acesta.
 
-Citește acest articol despre Word2Vec: [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/pdf/1301.3781.pdf)
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ai/quiz/28)
 
-## [Temă: Notebook-uri](assignment.md)
+## Recapitulare și studiu individual
+
+Citește această lucrare despre Word2Vec: [Estimarea eficientă a reprezentărilor cuvintelor în spațiul vectorial](https://arxiv.org/pdf/1301.3781.pdf)
+
+## [Temă: notebookuri](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
