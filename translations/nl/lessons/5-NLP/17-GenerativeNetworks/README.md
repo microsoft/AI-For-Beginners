@@ -1,37 +1,37 @@
 # Generatieve netwerken
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/33)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ai/quiz/33)
 
-Recurrent Neural Networks (RNNs) en hun varianten met gated cellen, zoals Long Short Term Memory Cells (LSTMs) en Gated Recurrent Units (GRUs), bieden een mechanisme voor taalmodellering doordat ze woordvolgorde kunnen leren en voorspellingen kunnen doen voor het volgende woord in een reeks. Dit stelt ons in staat om RNNs te gebruiken voor **generatieve taken**, zoals gewone tekstgeneratie, machinevertaling en zelfs beeldbeschrijving.
+Recurrente neurale netwerken (RNN's) en hun gated celvarianten, zoals Long Short-Term Memory-cellen (LSTM's) en Gated Recurrent Units (GRU's) bieden een mechanisme voor taalmodellering, omdat ze de woordvolgorde kunnen leren en voorspellingen kunnen doen voor het volgende woord in een reeks. Hierdoor kunnen we RNN's gebruiken voor **generatieve taken**, zoals gewone tekstgeneratie, machinevertaling en zelfs het beschrijven van afbeeldingen.
 
-> ✅ Denk eens na over alle keren dat je hebt geprofiteerd van generatieve taken, zoals tekstaanvulling tijdens het typen. Doe wat onderzoek naar je favoriete applicaties om te zien of ze gebruik hebben gemaakt van RNNs.
+> ✅ Denk aan alle momenten waarop je baat hebt gehad bij generatieve taken, zoals tekst aanvullen terwijl je typt. Zoek informatie op over je favoriete toepassingen om te zien of ze RNN's gebruiken.
 
-In de RNN-architectuur die we in de vorige eenheid hebben besproken, produceerde elke RNN-eenheid de volgende verborgen toestand als output. We kunnen echter ook een extra output toevoegen aan elke recurrente eenheid, waardoor we een **reeks** kunnen genereren (die even lang is als de oorspronkelijke reeks). Bovendien kunnen we RNN-eenheden gebruiken die bij elke stap geen invoer accepteren, maar alleen een initiële toestandsvector nemen en vervolgens een reeks outputs produceren.
+In de RNN-architectuur die we in de vorige eenheid hebben besproken, produceerde elke RNN-eenheid de volgende verborgen toestand als uitvoer. We kunnen echter ook een extra uitvoer toevoegen aan elke recurrente eenheid, waardoor we een **reeks** (kunnen uitvoeren die even lang is als de oorspronkelijke reeks). Bovendien kunnen we RNN-eenheden gebruiken die niet bij elke stap invoer accepteren, maar alleen een initiële toestandsvector ontvangen en vervolgens een reeks uitvoerwaarden produceren.
 
-Dit maakt verschillende neurale architecturen mogelijk, zoals weergegeven in de onderstaande afbeelding:
+Dit maakt verschillende neurale architecturen mogelijk, zoals hieronder weergegeven:
 
 ![Afbeelding met veelvoorkomende patronen van recurrente neurale netwerken.](../../../../../translated_images/nl/unreasonable-effectiveness-of-rnn.541ead816778f42d.webp)
 
-> Afbeelding uit de blogpost [Unreasonable Effectiveness of Recurrent Neural Networks](http://karpathy.github.io/2015/05/21/rnn-effectiveness/) door [Andrej Karpaty](http://karpathy.github.io/)
+> Afbeelding uit de blogpost [De onredelijke effectiviteit van recurrente neurale netwerken](http://karpathy.github.io/2015/05/21/rnn-effectiveness/) van [Andrej Karpaty](http://karpathy.github.io/)
 
-* **One-to-one** is een traditioneel neuraal netwerk met één invoer en één uitvoer.
-* **One-to-many** is een generatieve architectuur die één invoerwaarde accepteert en een reeks uitvoerwaarden genereert. Bijvoorbeeld, als we een **beeldbeschrijvings**netwerk willen trainen dat een tekstuele beschrijving van een afbeelding genereert, kunnen we een afbeelding als invoer nemen, deze door een CNN halen om de verborgen toestand te verkrijgen, en vervolgens een recurrente keten woord voor woord een beschrijving laten genereren.
-* **Many-to-one** komt overeen met de RNN-architecturen die we in de vorige eenheid hebben beschreven, zoals tekstclassificatie.
-* **Many-to-many**, of **sequence-to-sequence**, komt overeen met taken zoals **machinevertaling**, waarbij we eerst een RNN alle informatie uit de invoerreeks laten verzamelen in de verborgen toestand, en een andere RNN-keten deze toestand uitrolt naar de uitvoerreeks.
+* **Een-op-een** is een traditioneel neuraal netwerk met één invoer en één uitvoer
+* **Een-op-veel** is een generatieve architectuur die één invoerwaarde accepteert en een reeks uitvoerwaarden genereert. Als we bijvoorbeeld een netwerk voor **het beschrijven van afbeeldingen** willen trainen dat een tekstuele beschrijving van een afbeelding maakt, kunnen we een afbeelding als invoer gebruiken, deze door een CNN halen om de verborgen toestand te verkrijgen en vervolgens een recurrente keten woord voor woord een bijschrift laten genereren
+* **Veel-op-een** komt overeen met de RNN-architecturen die we in de vorige eenheid hebben beschreven, zoals tekstclassificatie
+* **Veel-op-veel**, of **sequence-to-sequence** komt overeen met taken zoals **machinevertaling**, waarbij de eerste RNN alle informatie uit de invoerreeks verzamelt in de verborgen toestand, waarna een andere RNN-keten deze toestand uitrolt tot de uitvoerreeks.
 
-In deze eenheid richten we ons op eenvoudige generatieve modellen die ons helpen tekst te genereren. Voor de eenvoud gebruiken we karakter-niveau tokenisatie.
+In deze eenheid richten we ons op eenvoudige generatieve modellen waarmee we tekst kunnen genereren. Voor de eenvoud gebruiken we tokenisatie op tekenniveau.
 
-We trainen deze RNN om tekst stap voor stap te genereren. Bij elke stap nemen we een reeks karakters van lengte `nchars` en vragen we het netwerk om het volgende uitvoerkarakter te genereren voor elk invoerkarakter:
+We trainen deze RNN om stap voor stap tekst te genereren. Bij elke stap nemen we een reeks tekens met een lengte van `nchars`, en vragen we het netwerk om voor elk invoerteken het volgende teken als uitvoer te genereren:
 
 ![Afbeelding met een voorbeeld van RNN-generatie van het woord 'HELLO'.](../../../../../translated_images/nl/rnn-generate.56c54afb52f9781d.webp)
 
-Bij het genereren van tekst (tijdens inferentie) beginnen we met een **prompt**, die door de RNN-cellen wordt doorgegeven om de tussenliggende toestand te genereren. Vanuit deze toestand begint de generatie. We genereren één karakter tegelijk en geven de toestand en het gegenereerde karakter door aan een andere RNN-cel om het volgende te genereren, totdat we genoeg karakters hebben gegenereerd.
+Bij het genereren van tekst (tijdens inferentie), beginnen we met een **prompt**, die door RNN-cellen wordt verwerkt om de tussenliggende toestand te genereren. Vervolgens begint de tekstgeneratie vanuit deze toestand. We genereren telkens één teken en geven de toestand en het gegenereerde teken door aan een andere RNN-cel om het volgende teken te genereren, totdat we genoeg tekens hebben gegenereerd.
 
 <img src="../../../../../translated_images/nl/rnn-generate-inf.5168dc65e0370eea.webp" width="60%"/>
 
-> Afbeelding door de auteur
+> Afbeelding van de auteur
 
-## ✍️ Oefeningen: Generatieve netwerken
+## ✍️ Oefeningen: generatieve netwerken
 
 Ga verder met leren in de volgende notebooks:
 
@@ -40,40 +40,44 @@ Ga verder met leren in de volgende notebooks:
 
 ## Zachte tekstgeneratie en temperatuur
 
-De output van elke RNN-cel is een waarschijnlijkheidsverdeling van karakters. Als we altijd het karakter met de hoogste waarschijnlijkheid nemen als het volgende karakter in de gegenereerde tekst, kan de tekst vaak "cyclisch" worden en steeds dezelfde karakterreeksen herhalen, zoals in dit voorbeeld:
+De uitvoer van elke RNN-cel is een kansverdeling van tekens. Als we steeds het teken met de hoogste kans kiezen als het volgende teken in de gegenereerde tekst, kan de tekst vaak in een herhalende lus terechtkomen, waarbij dezelfde tekenreeksen steeds opnieuw verschijnen, zoals in dit voorbeeld:
 
 ```
 today of the second the company and a second the company ...
 ```
-  
-Als we echter naar de waarschijnlijkheidsverdeling voor het volgende karakter kijken, kan het zijn dat het verschil tussen een paar hoogste waarschijnlijkheden niet groot is, bijvoorbeeld één karakter kan een waarschijnlijkheid van 0,2 hebben, en een ander 0,19, enz. Bijvoorbeeld, bij het zoeken naar het volgende karakter in de reeks '*play*', kan het volgende karakter even goed een spatie zijn, of **e** (zoals in het woord *player*).
 
-Hieruit kunnen we concluderen dat het niet altijd "eerlijk" is om het karakter met de hoogste waarschijnlijkheid te kiezen, omdat het kiezen van het op één na hoogste nog steeds tot betekenisvolle tekst kan leiden. Het is verstandiger om **karakters te bemonsteren** uit de waarschijnlijkheidsverdeling die door de netwerkoutput wordt gegeven. We kunnen ook een parameter, **temperatuur**, gebruiken die de waarschijnlijkheidsverdeling afvlakt als we meer willekeurigheid willen toevoegen, of steiler maakt als we ons meer willen richten op de karakters met de hoogste waarschijnlijkheid.
+Als we echter naar de kansverdeling voor het volgende teken kijken, kan het verschil tussen enkele van de hoogste kansen klein zijn. Het ene teken kan bijvoorbeeld een kans van 0,2 hebben en een ander 0,19, enzovoort. Wanneer we bijvoorbeeld het volgende teken in de reeks zoeken '*play*', kan het volgende teken evengoed een spatie zijn als **e** (zoals in het woord *player*).
 
-Verken hoe deze zachte tekstgeneratie is geïmplementeerd in de hierboven gelinkte notebooks.
+Hieruit kunnen we afleiden dat het niet altijd 'eerlijk' is om het teken met de hoogste kans te kiezen, omdat de keuze voor het teken met de op één na hoogste kans nog steeds tot betekenisvolle tekst kan leiden. Het is verstandiger om **tekens te trekken** uit de kansverdeling die de netwerkuitvoer geeft. We kunnen ook een parameter gebruiken, de **temperatuur**, waarmee de kansverdeling vlakker wordt als we meer willekeur willen toevoegen, of juist steiler als we vaker de tekens met de hoogste kans willen kiezen.
+
+Bekijk hoe deze zachte tekstgeneratie is geïmplementeerd in de notebooks waarnaar hierboven wordt verwezen.
 
 ## Conclusie
 
-Hoewel tekstgeneratie op zichzelf nuttig kan zijn, liggen de belangrijkste voordelen in de mogelijkheid om tekst te genereren met RNNs vanuit een initiële toestandsvector. Bijvoorbeeld, tekstgeneratie wordt gebruikt als onderdeel van machinevertaling (sequence-to-sequence, waarbij de toestandsvector van de *encoder* wordt gebruikt om een vertaalde boodschap te genereren of *decoderen*), of het genereren van een tekstuele beschrijving van een afbeelding (waarbij de toestandsvector afkomstig is van een CNN-extractor).
+Hoewel tekstgeneratie op zichzelf nuttig kan zijn, liggen de belangrijkste voordelen in de mogelijkheid om met RNN's tekst te genereren op basis van een initiële kenmerkvector. Zo wordt tekstgeneratie bijvoorbeeld gebruikt bij machinevertaling (sequence-to-sequence; in dit geval wordt de toestandsvector van de *encoder* gebruikt om het vertaalde bericht te genereren of te *decoderen* vertaalde bericht), of bij het genereren van een tekstuele beschrijving van een afbeelding (waarbij de kenmerkvector afkomstig is van een CNN-extractor).
 
 ## 🚀 Uitdaging
 
-Volg enkele lessen op Microsoft Learn over dit onderwerp:
+Volg enkele lessen over dit onderwerp op Microsoft Learn
 
-* Tekstgeneratie met [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/6-generative-networks/?WT.mc_id=academic-77998-cacaste)/[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/5-generative-networks/?WT.mc_id=academic-77998-cacaste)
+* Tekst genereren met [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/6-generative-networks/?WT.mc_id=academic-77998-cacaste)/[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/5-generative-networks/?WT.mc_id=academic-77998-cacaste)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/34)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ai/quiz/34)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Hier zijn enkele artikelen om je kennis uit te breiden:
+Hier zijn enkele artikelen om je kennis uit te breiden
 
-* Verschillende benaderingen van tekstgeneratie met Markov Chain, LSTM en GPT-2: [blogpost](https://towardsdatascience.com/text-generation-gpt-2-lstm-markov-chain-9ea371820e1e)
+* Verschillende benaderingen voor tekstgeneratie met Markov-ketens, LSTM en GPT-2: [blogpost](https://towardsdatascience.com/text-generation-gpt-2-lstm-markov-chain-9ea371820e1e)
 * Voorbeeld van tekstgeneratie in de [Keras-documentatie](https://keras.io/examples/generative/lstm_character_level_text_generation/)
 
 ## [Opdracht](lab/README.md)
 
-We hebben gezien hoe we tekst karakter voor karakter kunnen genereren. In het lab ga je tekstgeneratie op woordniveau verkennen.
+We hebben gezien hoe je tekst teken voor teken kunt genereren. In het practicum onderzoek je tekstgeneratie op woordniveau.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

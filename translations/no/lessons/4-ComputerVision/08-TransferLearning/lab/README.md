@@ -1,16 +1,16 @@
-# Klassifisering av Oxford Pets ved bruk av Transfer Learning
+# Klassifisering av Oxford Pets med overføringslæring
 
-Laboppgave fra [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorieoppgave fra [AI for Beginners-pensumet](https://github.com/microsoft/ai-for-beginners).
 
 ## Oppgave
 
-Tenk deg at du skal utvikle en applikasjon for et dyrebarnehage for å katalogisere alle kjæledyr. En flott funksjon i en slik applikasjon ville være å automatisk oppdage rasen fra et fotografi. I denne oppgaven skal vi bruke transfer learning for å klassifisere bilder av ekte kjæledyr fra [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) kjæledyrdatasettet.
+Tenk deg at du skal utvikle en app for et dyrepensjonat som katalogiserer alle kjæledyrene. En av de nyttigste funksjonene i en slik app ville være å automatisk finne rasen ut fra et fotografi. I denne oppgaven skal vi bruke overføringslæring til å klassifisere bilder av ekte kjæledyr fra [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) datasettet for kjæledyr.
 
 ## Datasettet
 
-Vi skal bruke det originale [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) kjæledyrdatasettet, som inneholder 35 forskjellige raser av hunder og katter.
+Vi skal bruke det opprinnelige [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) datasettet for kjæledyr, som inneholder 37 forskjellige raser av hunder og katter.
 
-For å laste ned datasettet, bruk denne kodebiten:
+Bruk dette kodeutdraget for å laste ned datasettet:
 
 ```python
 !wget https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
@@ -18,15 +18,17 @@ For å laste ned datasettet, bruk denne kodebiten:
 !rm images.tar.gz
 ```
 
-## Starte Notebook
+## Starte notatboken
 
-Start laben ved å åpne [OxfordPets.ipynb](OxfordPets.ipynb)
+Start laboratorieoppgaven ved å åpne [OxfordPets.ipynb](OxfordPets.ipynb)
 
-## Læringspunkt
+## Oppsummering
 
-Transfer learning og forhåndstrente nettverk gjør det mulig å løse reelle bildeklassifiseringsproblemer relativt enkelt. Likevel fungerer forhåndstrente nettverk best på bilder av lignende type, og hvis vi begynner å klassifisere veldig forskjellige bilder (f.eks. medisinske bilder), er det sannsynlig at vi får mye dårligere resultater.
+Overføringslæring og forhåndstrente nettverk gjør det relativt enkelt å løse problemer med klassifisering av bilder fra den virkelige verden. Forhåndstrente nettverk fungerer imidlertid godt på bilder av lignende typer, og hvis vi begynner å klassifisere svært forskjellige bilder (f.eks. medisinske bilder), er det sannsynlig at vi får mye dårligere resultater.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vennligst vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

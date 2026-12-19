@@ -1,83 +1,83 @@
-# Beginner-Vriendelijke AI Voorbeelden
+# AI-voorbeelden voor beginners
 
-Welkom! Deze map bevat eenvoudige, zelfstandige voorbeelden om je te helpen starten met AI en machine learning. Elk voorbeeld is ontworpen om beginner-vriendelijk te zijn met gedetailleerde opmerkingen en stapsgewijze uitleg.
+Welkom! Deze map bevat eenvoudige, zelfstandige voorbeelden om je op weg te helpen met AI en machine learning. Elk voorbeeld is ontworpen voor beginners, met uitgebreide opmerkingen en stapsgewijze uitleg.
 
-## 📚 Overzicht Voorbeelden
+## 📚 Overzicht van voorbeelden
 
-| Voorbeeld | Beschrijving | Moeilijkheid | Vereisten |
+| Voorbeeld | Beschrijving | Moeilijkheidsgraad | Vereisten |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Je eerste AI-programma - eenvoudige patroonherkenning | ⭐ Beginner | Basis Python |
-| [Simple Neural Network](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Bouw een neuraal netwerk vanaf nul | ⭐⭐ Beginner+ | Python, basis wiskunde |
-| [Image Classifier](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Classificeer afbeeldingen met een vooraf getraind model | ⭐⭐ Beginner+ | Python, numpy |
-| [Text Sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analyseer tekstsentiment (positief/negatief) | ⭐⭐ Beginner+ | Python |
+| [Hallo AI-wereld](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Je eerste AI-programma: eenvoudige patroonherkenning | ⭐ Beginner | Basiskennis van Python |
+| [Eenvoudig neuraal netwerk](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Bouw zelf een neuraal netwerk vanaf nul | ⭐⭐ Beginner+ | Python, basiswiskunde |
+| [Afbeeldingsclassificatie](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Classificeer afbeeldingen met een vooraf getraind model | ⭐⭐ Beginner+ | Python, numpy |
+| [Tekstsentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analyseer het sentiment van tekst (positief/negatief) | ⭐⭐ Beginner+ | Python |
 
-## 🚀 Aan de Slag
+## 🚀 Aan de slag
 
 ### Vereisten
 
-Zorg dat je Python geïnstalleerd hebt (3.8 of hoger aanbevolen). Installeer de benodigde pakketten:
+Zorg ervoor dat Python is geïnstalleerd (3.8 of hoger aanbevolen). Installeer de vereiste pakketten:
 
 ```bash
-# Voor Python-scripts
+# For Python scripts
 pip install numpy
 
-# Voor Jupyter-notebooks (beeldclassifier)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
-Of gebruik de conda-omgeving van het hoofdleertraject:
+Of gebruik de conda-omgeving uit het hoofdcurriculum:
 
 ```bash
 conda env create --name ai4beg --file ../environment.yml
 conda activate ai4beg
 ```
 
-### De Voorbeelden Uitvoeren
+### De voorbeelden uitvoeren
 
-**Voor Python-scripts (.py bestanden):**
+**Voor Python-scripts (.py-bestanden):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**Voor Jupyter notebooks (.ipynb bestanden):**
+**Voor Jupyter-notebooks (.ipynb-bestanden):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
-## 📖 Leerpad
+## 📖 Leertraject
 
-We raden aan de voorbeelden in deze volgorde te volgen:
+We raden aan de voorbeelden in deze volgorde te doorlopen:
 
-1. **Begin met "Hello AI World"** - Leer de basis van patroonherkenning
-2. **Bouw een Eenvoudig Neuraal Netwerk** - Begrijp hoe neurale netwerken werken
-3. **Probeer de Image Classifier** - Zie AI in actie met echte afbeeldingen
-4. **Analyseer Tekstsentiment** - Verken natuurlijke taalverwerking
+1. **Begin met "Hallo AI-wereld"** - Leer de basisprincipes van patroonherkenning
+2. **Bouw een eenvoudig neuraal netwerk** - Begrijp hoe neurale netwerken werken
+3. **Probeer de afbeeldingsclassificatie** - Zie AI in actie met echte afbeeldingen
+4. **Analyseer het tekstsentiment** - Verken natuurlijke taalverwerking
 
-## 💡 Tips voor Beginners
+## 💡 Tips voor beginners
 
-- **Lees de code-opmerkingen aandachtig** - Ze leggen uit wat elke regel doet
+- **Lees de opmerkingen in de code zorgvuldig** - Ze leggen uit wat elke regel doet
 - **Experimenteer!** - Probeer waarden te veranderen en kijk wat er gebeurt
 - **Maak je geen zorgen als je niet alles begrijpt** - Leren kost tijd
 - **Stel vragen** - Gebruik het [Discussieforum](https://github.com/microsoft/AI-For-Beginners/discussions)
 
-## 🔗 Volgende Stappen
+## 🔗 Volgende stappen
 
-Na het voltooien van deze voorbeelden, verken het volledige curriculum:
-- [Introductie tot AI](../lessons/1-Intro/README.md)
-- [Neurale Netwerken](../lessons/3-NeuralNetworks/README.md)
-- [Computer Vision](../lessons/4-ComputerVision/README.md)
-- [Natuurlijke Taalverwerking](../lessons/5-NLP/README.md)
+Verken na het voltooien van deze voorbeelden het volledige curriculum:
+- [Inleiding tot AI](../lessons/1-Intro/README.md)
+- [Neurale netwerken](../lessons/3-NeuralNetworks/README.md)
+- [Computervisie](../lessons/4-ComputerVision/README.md)
+- [Natuurlijke taalverwerking](../lessons/5-NLP/README.md)
 
 ## 🤝 Bijdragen
 
-Vonden je deze voorbeelden nuttig? Help ons ze te verbeteren:
+Vond je deze voorbeelden nuttig? Help ons ze te verbeteren:
 - Meld problemen of stel verbeteringen voor
-- Voeg meer voorbeelden toe voor beginners
-- Verbeter documentatie en opmerkingen
+- Voeg meer voorbeelden voor beginners toe
+- Verbeter de documentatie en opmerkingen
 
 ---
 
-*Onthoud: Elke expert was ooit een beginner. Veel leerplezier! 🎓*
+*Onthoud: elke expert was ooit een beginner. Veel leerplezier! 🎓*
 
 ---
 

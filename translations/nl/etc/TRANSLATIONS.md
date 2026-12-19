@@ -1,38 +1,35 @@
-# Draag bij door lessen te vertalen
+# Vertalingen
 
-We verwelkomen vertalingen van de lessen in dit curriculum!
+Alle vertalingen van AI for Beginners worden automatisch gemaakt door [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) op basis van de Engelse bron. Mensen vertalen de lessen in deze repository niet met de hand.
 
-## Richtlijnen
+## Breng geen handmatige wijzigingen aan
 
-Er zijn mappen in elke lesmap en lesintroductiemap die de vertaalde markdown-bestanden bevatten.
+Maak, bewerk, hernoem, verplaats of verwijder geen bestanden op deze locaties:
 
-> Opmerking: vertaal geen code in de codevoorbeeldbestanden; de enige dingen die vertaald moeten worden, zijn README, opdrachten en de quizzen. Bedankt!
+- `translations/` en `translated_images/` in de hoofdmap van de repository.
+- Elke andere map met de naam `translations`, waaronder `etc/quiz-app/src/assets/translations/`. Die map bevat ook de gegenereerde quizgegevens voor het Engels.
+- Elk bestand waarvan de naam een taalcode bevat, zoals `README.ja.md`.
 
-Vertaalde bestanden moeten deze naamgevingsconventie volgen:
+De vertaler genereert deze bestanden opnieuw op basis van de Engelse bron. Een handmatige wijziging wordt dus overschreven en de talen gaan uit elkaar lopen. Een pull request waarin deze bestanden worden gewijzigd, wordt gesloten met een verwijzing naar deze pagina.
 
-**README._[language]_.md**
+## Wat u in plaats daarvan kunt doen
 
-waarbij _[language]_ een tweeletterige taalafkorting is volgens de ISO 639-1-standaard (bijv. `README.es.md` voor Spaans en `README.nl.md` voor Nederlands).
+| U hebt gevonden | Wat u kunt doen |
+|---|---|
+| Een fout in een Engelse les, notebook, opdracht of quizvraag | Corrigeer de Engelse bron hier in een pull request. De vertalingen worden automatisch bijgewerkt. Zie [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Onjuiste of onnatuurlijke formuleringen, opmaakfouten of onvertaalde tekst in één taal | Open een issue in [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) en gebruik het **vertaalfeedback** formulier. |
+| Een verzoek om een nieuwe taal toe te voegen | Open een issue in Azure/co-op-translator en gebruik het **aanvraag voor taalondersteuning** formulier. De [ondersteunde talen](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) staan daar vermeld. |
+| Een quiz in de quiz-app ziet er verkeerd of verouderd uit | Bewerk de Engelse bron `etc/quiz-src/questions-en.txt` en vermeld dit in de pull request, zodat een beheerder de quizgegevens opnieuw kan genereren. |
 
-**assignment._[language]_.md**
+## De cursus downloaden zonder de vertalingen
 
-Net als bij de README-bestanden, vertaal ook de opdrachten.
+De vertalingen omvatten de meeste bestanden in deze repository. Als u de repository zonder vertalingen wilt klonen, gebruikt u sparse checkout in het gedeelte "Meertalige ondersteuning" van de [README](../README.md).
 
-**Quizzen**
-
-1. Voeg je vertaling toe aan de quiz-app door een bestand toe te voegen hier: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, met de juiste naamgevingsconventie (en.json, fr.json). **Vertaal de woorden 'true' of 'false' echter niet. Bedankt!**
-
-2. Voeg je taalcode toe aan het dropdownmenu in het App.vue-bestand van de quiz-app.
-
-3. Bewerk het [translations index.js-bestand](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) van de quiz-app om je taal toe te voegen.
-
-4. Bewerk ten slotte ALLE quizlinks in je vertaalde README.md-bestanden zodat ze direct naar je vertaalde quiz verwijzen: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 wordt https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**BEDANKT**
-
-We waarderen je inspanningen enorm!
+Bedankt dat u alle cursisten, in elke taal, helpt.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

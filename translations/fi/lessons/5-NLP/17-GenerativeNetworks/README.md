@@ -2,78 +2,82 @@
 
 ## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ai/quiz/33)
 
-Toistuvat neuroverkot (RNN:t) ja niiden portitetut solumuunnelmat, kuten Long Short Term Memory Cells (LSTM:t) ja Gated Recurrent Units (GRU:t), tarjoavat mekanismin kielen mallintamiseen, koska ne voivat oppia sanojen järjestyksen ja ennustaa seuraavan sanan sekvenssissä. Tämä mahdollistaa RNN:ien käytön **generatiivisissa tehtävissä**, kuten tavallisessa tekstin generoinnissa, konekäännöksessä ja jopa kuvatekstien luomisessa.
+Recurrent Neural Networkit (RNN:t) ja niiden portitetut solumuunnelmat, kuten Long Short-Term Memory -solut (LSTM:t) ja Gated Recurrent Unit -yksiköt (GRU:t) tarjosivat mekanismin kielen mallintamiseen, sillä ne voivat oppia sanojen järjestyksen ja ennustaa sekvenssin seuraavan sanan. Näin voimme käyttää RNN:iä **generatiivisiin tehtäviin**, kuten tavallisen tekstin tuottamiseen, konekääntämiseen ja jopa kuvatekstien luomiseen.
 
-> ✅ Mieti kaikkia niitä kertoja, kun olet hyötynyt generatiivisista tehtävistä, kuten tekstin täydennyksestä kirjoittaessasi. Tutki suosikkisovelluksiasi ja selvitä, ovatko ne hyödyntäneet RNN:ejä.
+> ✅ Mieti kaikkia niitä tilanteita, joissa olet hyötynyt generatiivisista tehtävistä, kuten tekstin täydentämisestä kirjoittaessasi. Tutki suosikkisovelluksiasi ja selvitä, hyödyntävätkö ne RNN:iä.
 
-RNN-arkkitehtuurissa, jota käsittelimme edellisessä osiossa, jokainen RNN-yksikkö tuotti seuraavan piilotetun tilan ulostulona. Voimme kuitenkin lisätä jokaiselle toistuvalle yksikölle toisen ulostulon, joka mahdollistaa **sekvenssin** tuottamisen (joka on yhtä pitkä kuin alkuperäinen sekvenssi). Lisäksi voimme käyttää RNN-yksiköitä, jotka eivät ota syötettä jokaisessa vaiheessa, vaan ottavat vain alkuperäisen tilavektorin ja tuottavat sekvenssin ulostuloja.
+Edellisessä osiossa käsittelemässämme RNN-arkkitehtuurissa kukin RNN-yksikkö tuotti seuraavan piilotilan tulosteena. Voimme kuitenkin lisätä kuhunkin rekurrenttiin yksikköön myös toisen tulosteen, jolloin se voi tuottaa **sekvenssin** (jonka pituus vastaa alkuperäisen sekvenssin pituutta). Lisäksi voimme käyttää RNN-yksiköitä, jotka eivät ota syötettä jokaisessa vaiheessa, vaan saavat vain alkuperäisen tilavektorin ja tuottavat sitten tulostesekvenssin.
 
-Tämä mahdollistaa erilaiset neuroarkkitehtuurit, jotka näkyvät alla olevassa kuvassa:
+Tämä mahdollistaa erilaiset neuroverkkoarkkitehtuurit, jotka on esitetty alla olevassa kuvassa:
 
-![Kuva, joka näyttää yleisiä toistuvien neuroverkkojen malleja.](../../../../../translated_images/fi/unreasonable-effectiveness-of-rnn.541ead816778f42d.webp)
+![Kuva, jossa esitetään yleisiä rekurrenttien neuroverkkojen rakenteita.](../../../../../translated_images/fi/unreasonable-effectiveness-of-rnn.541ead816778f42d.webp)
 
-> Kuva blogikirjoituksesta [Unreasonable Effectiveness of Recurrent Neural Networks](http://karpathy.github.io/2015/05/21/rnn-effectiveness/) kirjoittanut [Andrej Karpaty](http://karpathy.github.io/)
+> Kuva blogikirjoituksesta [Recurrent Neural Networksin hämmästyttävä tehokkuus](http://karpathy.github.io/2015/05/21/rnn-effectiveness/) kirjoittanut [Andrej Karpaty](http://karpathy.github.io/)
 
-* **Yksi-yhteen** on perinteinen neuroverkko, jossa on yksi syöte ja yksi ulostulo
-* **Yksi-moneen** on generatiivinen arkkitehtuuri, joka ottaa yhden syötearvon ja tuottaa sekvenssin ulostuloarvoja. Esimerkiksi, jos haluamme kouluttaa **kuvatekstien luontiverkon**, joka tuottaa tekstuaalisen kuvauksen kuvasta, voimme syöttää kuvan, käsitellä sen CNN:n kautta saadaksemme piilotetun tilan ja sitten käyttää toistuvaa ketjua tuottamaan kuvatekstin sana sanalta.
-* **Monta-yhteen** vastaa RNN-arkkitehtuureja, joita kuvailimme edellisessä osiossa, kuten tekstiluokittelua.
-* **Monta-moneen**, tai **sekvenssi-sekvenssi**, vastaa tehtäviä, kuten **konekäännös**, jossa ensimmäinen RNN kerää kaiken tiedon syötesekvenssistä piilotettuun tilaan, ja toinen RNN-ketju purkaa tämän tilan ulostulosekvenssiksi.
+* **Yhdestä yhteen** on perinteinen neuroverkko, jolla on yksi syöte ja yksi tuloste
+* **Yhdestä moneen** on generatiivinen arkkitehtuuri, joka ottaa yhden syötearvon ja tuottaa tulostearvojen sekvenssin. Jos esimerkiksi haluamme kouluttaa **kuvatekstin luontiin tarkoitetun** verkon, joka tuottaa kuvasta tekstimuotoisen kuvauksen, voimme antaa kuvan syötteeksi, käsitellä sen CNN:llä piilotilan saamiseksi ja antaa sitten rekurrentin ketjun tuottaa kuvatekstin sana kerrallaan
+* **Monesta yhteen** vastaa edellisessä osiossa kuvaamiamme RNN-arkkitehtuureja, kuten tekstin luokittelua
+* **Monesta moneen**, tai **sekvenssistä sekvenssiksi** vastaa esimerkiksi tehtäviä, kuten **konekääntäminen**, jossa ensimmäinen RNN kerää kaiken syötesekvenssin tiedon piilotilaan ja toinen RNN-ketju purkaa tämän tilan tulostesekvenssiksi.
 
-Tässä osiossa keskitymme yksinkertaisiin generatiivisiin malleihin, jotka auttavat meitä tuottamaan tekstiä. Yksinkertaisuuden vuoksi käytämme merkkitasoista tokenointia.
+Tässä osiossa keskitymme yksinkertaisiin generatiivisiin malleihin, joiden avulla voimme tuottaa tekstiä. Yksinkertaisuuden vuoksi käytämme merkkitason tokenisointia.
 
-Koulutamme tämän RNN:n tuottamaan tekstiä askel askeleelta. Jokaisessa vaiheessa otamme `nchars`-pituisen merkkisekvenssin ja pyydämme verkkoa tuottamaan seuraavan ulostulomerkin jokaiselle syötemerkille:
+Koulutamme tämän RNN:n tuottamaan tekstiä vaihe vaiheelta. Otamme jokaisessa vaiheessa merkkisekvenssin, jonka pituus on `nchars`, ja pyydämme verkkoa tuottamaan kullekin syötemerkille seuraavan tulostemerkin:
 
-![Kuva, joka näyttää esimerkin RNN:n tuottamasta sanasta 'HELLO'.](../../../../../translated_images/fi/rnn-generate.56c54afb52f9781d.webp)
+![Kuva, jossa esitetään esimerkki RNN:llä tuotetusta sanasta ”HELLO”.](../../../../../translated_images/fi/rnn-generate.56c54afb52f9781d.webp)
 
-Kun tuotamme tekstiä (inferenssin aikana), aloitamme jollain **aloitustekstillä**, joka syötetään RNN-soluihin tuottamaan sen välimuistin, ja sitten tästä tilasta alkaa generointi. Tuotamme yhden merkin kerrallaan ja syötämme tilan ja tuotetun merkin seuraavaan RNN-soluun tuottamaan seuraavan, kunnes olemme tuottaneet tarpeeksi merkkejä.
+Tekstiä tuotettaessa (päättelyvaiheessa), aloitamme jollakin **kehotteella**, joka syötetään RNN-soluille niiden välitilan muodostamiseksi. Tämän jälkeen tekstin tuottaminen alkaa tästä tilasta. Tuotamme yhden merkin kerrallaan ja syötämme tilan sekä tuotetun merkin seuraavalle RNN-solulle, joka tuottaa seuraavan merkin. Tätä jatketaan, kunnes merkkejä on tuotettu riittävästi.
 
 <img src="../../../../../translated_images/fi/rnn-generate-inf.5168dc65e0370eea.webp" width="60%"/>
 
-> Kuva kirjoittajalta
+> Kuva tekijältä
 
-## ✍️ Harjoitukset: Generatiiviset verkot
+## ✍️ Harjoituksia: generatiiviset verkot
 
-Jatka oppimista seuraavissa muistikirjoissa:
+Jatka oppimistasi seuraavissa muistikirjoissa:
 
 * [Generatiiviset verkot PyTorchilla](GenerativePyTorch.ipynb)
-* [Generatiiviset verkot TensorFlow'lla](GenerativeTF.ipynb)
+* [Generatiiviset verkot TensorFlow’lla](GenerativeTF.ipynb)
 
-## Pehmeä tekstin generointi ja lämpötila
+## Pehmeä tekstin tuottaminen ja lämpötila
 
-Jokaisen RNN-solun ulostulo on merkkien todennäköisyysjakauma. Jos valitsemme aina merkin, jolla on korkein todennäköisyys seuraavaksi merkiksi tuotetussa tekstissä, teksti voi usein "kiertää" samoja merkkisekvenssejä uudelleen ja uudelleen, kuten tässä esimerkissä:
+Kunkin RNN-solun tuloste on merkkien todennäköisyysjakauma. Jos valitsemme tuotetun tekstin seuraavaksi merkiksi aina todennäköisimmän merkin, teksti voi usein jäädä kiertämään samoja merkkijonoja yhä uudelleen, kuten tässä esimerkissä:
 
 ```
 today of the second the company and a second the company ...
 ```
 
-Jos kuitenkin tarkastelemme seuraavan merkin todennäköisyysjakaumaa, voi olla, että muutaman korkeimman todennäköisyyden ero ei ole suuri, esimerkiksi yksi merkki voi olla todennäköisyydellä 0.2, toinen 0.19 jne. Esimerkiksi, kun etsimme seuraavaa merkkiä sekvenssissä '*play*', seuraava merkki voi yhtä hyvin olla joko välilyönti tai **e** (kuten sanassa *player*).
+Jos kuitenkin tarkastelemme seuraavan merkin todennäköisyysjakaumaa, muutaman todennäköisimmän vaihtoehdon erot eivät välttämättä ole suuria. Yhden merkin todennäköisyys voi esimerkiksi olla 0,2 ja toisen 0,19. Kun etsitään sekvenssin seuraavaa merkkiä '*play*', seuraava merkki voi yhtä hyvin olla välilyönti tai **e** (kuten sanassa *player*).
 
-Tämä johtaa siihen johtopäätökseen, että ei ole aina "reilua" valita merkkiä, jolla on korkeampi todennäköisyys, koska toisen korkein voi silti johtaa merkitykselliseen tekstiin. On viisaampaa **näytteistää** merkkejä verkon ulostulon antamasta todennäköisyysjakaumasta. Voimme myös käyttää parametria, **lämpötila**, joka tasoittaa todennäköisyysjakaumaa, jos haluamme lisätä satunnaisuutta, tai tehdä siitä jyrkemmän, jos haluamme pysyä enemmän korkeimman todennäköisyyden merkkien parissa.
+Tästä voidaan päätellä, ettei todennäköisimmän merkin valitseminen ole aina ”reilua”, sillä toiseksi todennäköisin vaihtoehto voi silti johtaa mielekkääseen tekstiin. Parempi vaihtoehto on **arpoa** merkkejä verkon tulosteen antamasta todennäköisyysjakaumasta. Voimme käyttää myös parametria, **lämpötila**, joka tasoittaa todennäköisyysjakaumaa, jos haluamme lisätä satunnaisuutta, tai jyrkentää sitä, jos haluamme suosia todennäköisimpiä merkkejä.
 
-Tutki, miten tämä pehmeä tekstin generointi on toteutettu yllä linkitetyissä muistikirjoissa.
+Tutustu siihen, miten tämä pehmeä tekstin tuottaminen toteutetaan yllä linkitetyissä muistikirjoissa.
 
 ## Yhteenveto
 
-Vaikka tekstin generointi voi olla hyödyllistä itsessään, suurimmat hyödyt tulevat kyvystä tuottaa tekstiä RNN:ien avulla jostain alkuperäisestä ominaisvektorista. Esimerkiksi tekstin generointia käytetään osana konekäännöstä (sekvenssi-sekvenssi, tässä tapauksessa *enkooderin* tilavektoria käytetään tuottamaan tai *dekoodaamaan* käännetty viesti) tai kuvan tekstuaalisen kuvauksen tuottamisessa (tässä tapauksessa ominaisvektori tulee CNN-uutosta).
+Vaikka tekstin tuottaminen voi olla hyödyllistä itsessään, sen suurimmat hyödyt liittyvät mahdollisuuteen tuottaa RNN:ien avulla tekstiä alkuperäisestä piirrevektorista. Tekstin tuottamista käytetään esimerkiksi konekääntämisessä (sekvenssistä sekvenssiksi -mallissa, jossa tilavektoria *enkooderista* käytetään tuottamaan eli *dekoodaamaan* käännetty viesti), tai kuvan tekstimuotoisen kuvauksen luomisessa (jolloin piirrevektori saadaan CNN-piirteiden irrottajasta).
 
 ## 🚀 Haaste
 
-Ota oppitunteja Microsoft Learnista tästä aiheesta
+Suorita Microsoft Learnin oppitunteja tästä aiheesta
 
-* Tekstin generointi [PyTorchilla](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/6-generative-networks/?WT.mc_id=academic-77998-cacaste)/[TensorFlow'lla](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/5-generative-networks/?WT.mc_id=academic-77998-cacaste)
+* Tekstin tuottaminen [PyTorchilla](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/6-generative-networks/?WT.mc_id=academic-77998-cacaste)/[TensorFlow’lla](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/5-generative-networks/?WT.mc_id=academic-77998-cacaste)
 
 ## [Jälkikysely](https://ff-quizzes.netlify.app/en/ai/quiz/34)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Tässä joitakin artikkeleita tietämyksen laajentamiseksi
+Tässä on artikkeleita, joiden avulla voit syventää osaamistasi
 
-* Eri lähestymistavat tekstin generointiin Markov-ketjulla, LSTM:llä ja GPT-2:lla: [blogikirjoitus](https://towardsdatascience.com/text-generation-gpt-2-lstm-markov-chain-9ea371820e1e)
-* Tekstin generoinnin esimerkki [Keras-dokumentaatiossa](https://keras.io/examples/generative/lstm_character_level_text_generation/)
+* Tekstin tuottamisen eri menetelmiä Markovin ketjulla, LSTM:llä ja GPT-2:lla: [blogikirjoitus](https://towardsdatascience.com/text-generation-gpt-2-lstm-markov-chain-9ea371820e1e)
+* Esimerkki tekstin tuottamisesta [Keras-dokumentaatiossa](https://keras.io/examples/generative/lstm_character_level_text_generation/)
 
 ## [Tehtävä](lab/README.md)
 
-Olemme nähneet, miten tekstiä voidaan tuottaa merkki kerrallaan. Laboratoriossa tutkit sanatasoista tekstin generointia.
+Olemme nähneet, miten tekstiä tuotetaan merkki kerrallaan. Laboratoriossa tutustut sanatasoiseen tekstin tuottamiseen.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

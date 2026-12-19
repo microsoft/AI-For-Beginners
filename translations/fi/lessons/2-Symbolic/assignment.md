@@ -1,8 +1,10 @@
 # Rakenna ontologia
 
-Tietopohjan rakentaminen tarkoittaa mallin luokittelua, joka edustaa faktoja tietystä aiheesta. Valitse aihe - kuten henkilö, paikka tai asia - ja rakenna sitten malli kyseisestä aiheesta. Käytä joitakin tässä oppitunnissa kuvattuja tekniikoita ja mallinrakennusstrategioita. Esimerkkinä voisi olla olohuoneen ontologian luominen, jossa on huonekaluja, valoja ja niin edelleen. Miten olohuone eroaa keittiöstä? Kylpyhuoneesta? Mistä tiedät, että kyseessä on olohuone eikä ruokasali? Käytä [Protégé](https://protege.stanford.edu/) -ohjelmaa ontologiasi rakentamiseen.
+Tietämyskannan rakentamisessa on kyse tietystä aiheesta kertovia tosiasioita esittävän mallin luokittelusta. Valitse aihe – kuten henkilö, paikka tai esine – ja rakenna sitten aiheesta malli. Hyödynnä tässä oppitunnissa kuvattuja tekniikoita ja mallinrakennusstrategioita. Esimerkkinä voisi olla olohuoneen ontologian luominen huonekaluineen, valoineen ja niin edelleen. Miten olohuone eroaa keittiöstä? Kylpyhuoneesta? Mistä tiedät, että kyseessä on olohuone eikä ruokailuhuone? Käytä [Protégé](https://protege.stanford.edu/) a ontologiasi rakentamiseen.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

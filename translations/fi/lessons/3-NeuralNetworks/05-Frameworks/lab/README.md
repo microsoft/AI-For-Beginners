@@ -1,21 +1,23 @@
 # Luokittelu PyTorchilla/TensorFlow'lla
 
-Labraharjoitus [AI for Beginners -opetussuunnitelmasta](https://github.com/microsoft/ai-for-beginners).
+Laboratoriotehtävä kurssilta [Tekoälyä aloittelijoille -opetussuunnitelma](https://github.com/microsoft/ai-for-beginners).
 
 ## Tehtävä
 
-Ratkaise kaksi luokitteluongelmaa käyttäen yksikerroksisia ja monikerroksisia täysin kytkettyjä verkkoja joko PyTorchilla tai TensorFlow'lla:
+Ratkaise kaksi luokitteluongelmaa käyttämällä yksi- ja monikerroksisia täysin yhdistettyjä verkkoja PyTorchilla tai TensorFlow'lla:
 
-1. **[Iris-luokittelu](https://en.wikipedia.org/wiki/Iris_flower_data_set)** -ongelma: esimerkki ongelmasta, jossa syöte on taulukkomuotoista dataa ja joka voidaan ratkaista perinteisillä koneoppimismenetelmillä. Tavoitteenasi on luokitella iirikset kolmeen luokkaan neljän numeerisen parametrin perusteella.
-2. **MNIST**-käsinkirjoitettujen numeroiden luokitteluongelma, jonka olemme nähneet aiemmin.
+1. **[Iiristen luokittelu](https://en.wikipedia.org/wiki/Iris_flower_data_set)** ongelma – esimerkki taulukkomuotoista syötedataa käyttävästä ongelmasta, joka voidaan ratkaista perinteisellä koneoppimisella. Tavoitteena on luokitella iirikset kolmeen luokkaan neljän numeerisen parametrin perusteella.
+1. **MNIST** käsinkirjoitettujen numeroiden luokitteluongelma, jonka olemme jo nähneet.
 
-Kokeile erilaisia verkkoarkkitehtuureja saavuttaaksesi parhaan mahdollisen tarkkuuden.
+Kokeile erilaisia verkkoarkkitehtuureja ja pyri saavuttamaan mahdollisimman hyvä tarkkuus.
 
-## Aloitusnotebook
+## Aloitusmuistikirja
 
-Aloita labra avaamalla [LabFrameworks.ipynb](LabFrameworks.ipynb)
+Aloita laboratoriotyö avaamalla [LabFrameworks.ipynb](LabFrameworks.ipynb)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

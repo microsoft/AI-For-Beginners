@@ -1,81 +1,84 @@
 # Forhåndstrente nettverk og overføringslæring
 
-Å trene CNN-er kan ta mye tid, og det kreves store mengder data for denne oppgaven. Mye av tiden brukes imidlertid på å lære de beste lavnivåfiltrene som et nettverk kan bruke for å trekke ut mønstre fra bilder. Et naturlig spørsmål oppstår: Kan vi bruke et nevralt nettverk som er trent på ett datasett og tilpasse det til å klassifisere andre bilder uten å måtte gjennomføre en full treningsprosess?
+Det kan ta lang tid å trene CNN-er, og oppgaven krever mye data. Mye av tiden går imidlertid med til å lære de beste lavnivåfiltrene som et nettverk kan bruke til å hente ut mønstre fra bilder. Et naturlig spørsmål melder seg: Kan vi bruke et nevralt nettverk som er trent på ett datasett, og tilpasse det til å klassifisere andre bilder uten å måtte gjennomføre en full treningsprosess?
 
-## [Forhåndsquiz](https://ff-quizzes.netlify.app/en/ai/quiz/15)
+## [Quiz før forelesningen](https://ff-quizzes.netlify.app/en/ai/quiz/15)
 
-Denne tilnærmingen kalles **overføringslæring**, fordi vi overfører noe kunnskap fra én nevralt nettverksmodell til en annen. I overføringslæring starter vi vanligvis med en forhåndstrent modell, som er trent på et stort bildedatasett, som for eksempel **ImageNet**. Disse modellene kan allerede gjøre en god jobb med å trekke ut ulike funksjoner fra generiske bilder, og i mange tilfeller kan det å bygge en klassifiserer på toppen av disse funksjonene gi gode resultater.
+Denne tilnærmingen kalles **overføringslæring**, fordi vi overfører noe kunnskap fra én modell av et nevralt nettverk til en annen. Ved overføringslæring starter vi vanligvis med en forhåndstrent modell, som er trent på et stort bildedatasett, for eksempel **ImageNet**. Disse modellene kan allerede være flinke til å hente ut ulike egenskaper fra generelle bilder, og i mange tilfeller kan det gi et godt resultat å bare bygge en klassifikator oppå egenskapene som er hentet ut.
 
-> ✅ Overføringslæring er et begrep som også finnes i andre akademiske felt, som utdanning. Det refererer til prosessen med å ta kunnskap fra ett område og anvende det på et annet.
+> ✅ Overføringslæring er et begrep du også finner innen andre akademiske fagområder, som pedagogikk. Det viser til prosessen der man tar kunnskap fra ett domene og anvender den på et annet.
 
-## Forhåndstrente modeller som funksjonsekstraktorer
+## Forhåndstrente modeller som egenskapsuttrekkere
 
-De konvolusjonsnettverkene vi har snakket om i forrige seksjon, inneholder flere lag, hvor hvert lag skal trekke ut noen funksjoner fra bildet, fra lavnivå pikselkombinasjoner (som horisontale/vertikale linjer eller strøk) til høyere nivå kombinasjoner av funksjoner, som tilsvarer ting som et øye på en flamme. Hvis vi trener et CNN på et tilstrekkelig stort datasett med generiske og varierte bilder, bør nettverket lære å trekke ut disse vanlige funksjonene.
+De konvolusjonelle nettverkene vi snakket om i forrige del, besto av en rekke lag, som hvert skal hente ut bestemte egenskaper fra bildet, fra lavnivåkombinasjoner av piksler (som horisontale/vertikale linjer eller streker), til kombinasjoner av egenskaper på høyere nivå, som tilsvarer ting som et øye eller en flamme. Hvis vi trener et CNN på et tilstrekkelig stort datasett med generelle og varierte bilder, bør nettverket lære å hente ut disse vanlige egenskapene.
 
-Både Keras og PyTorch inneholder funksjoner for enkelt å laste inn forhåndstrente nevrale nettverksvekter for noen vanlige arkitekturer, hvorav de fleste er trent på ImageNet-bilder. De mest brukte er beskrevet på siden [CNN-arkitekturer](../07-ConvNets/CNN_Architectures.md) fra forrige leksjon. Spesielt kan du vurdere å bruke en av følgende:
+Både Keras og PyTorch har funksjoner som gjør det enkelt å laste inn forhåndstrente vekter for nevrale nettverk med noen vanlige arkitekturer. De fleste av disse er trent på ImageNet-bilder. De mest brukte er beskrevet på siden om [CNN-arkitekturer](../07-ConvNets/CNN_Architectures.md) fra forrige leksjon. Du kan særlig vurdere å bruke en av følgende:
 
-* **VGG-16/VGG-19**, som er relativt enkle modeller som fortsatt gir god nøyaktighet. Ofte er det et godt valg å bruke VGG som et første forsøk for å se hvordan overføringslæring fungerer.
-* **ResNet** er en familie av modeller foreslått av Microsoft Research i 2015. De har flere lag og krever derfor mer ressurser.
+* **VGG-16/VGG-19** er relativt enkle modeller som likevel gir god nøyaktighet, så de er et godt første forsøk for å se hvordan overføringslæring fungerer. De er imidlertid store (vektene til VGG-16 er på omtrent 500 MB), så i reelle prosjekter får du ofte bedre nøyaktighet i forhold til størrelsen med nyere modeller som ResNet.
+* **ResNet** er en familie av modeller foreslått av Microsoft Research i 2015. De har flere lag enn VGG, men er vanligvis mer nøyaktige og krever færre parametere.
 * **MobileNet** er en familie av modeller med redusert størrelse, egnet for mobile enheter. Bruk dem hvis du har begrensede ressurser og kan ofre litt nøyaktighet.
 
-Her er eksempler på funksjoner som er trukket ut fra et bilde av en katt av VGG-16-nettverket:
+Her er eksempler på egenskaper som VGG-16-nettverket har hentet ut fra et bilde av en katt:
 
-![Funksjoner trukket ut av VGG-16](../../../../../translated_images/no/features.6291f9c7ba3a0b95.webp)
+![Egenskaper hentet ut av VGG-16](../../../../../translated_images/no/features.6291f9c7ba3a0b95.webp)
 
-## Datasett: Katter vs. Hunder
+## Datasett med katter og hunder
 
-I dette eksempelet vil vi bruke et datasett med [Katter og Hunder](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), som er svært nært en reell bildeklassifiseringsscenario.
+I dette eksemplet bruker vi et datasett med [katter og hunder](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), som ligger svært nær et realistisk scenario for bildeklassifisering.
 
 ## ✍️ Øvelse: Overføringslæring
 
 La oss se overføringslæring i praksis i de tilhørende notatbøkene:
 
-* [Overføringslæring - PyTorch](TransferLearningPyTorch.ipynb)
-* [Overføringslæring - TensorFlow](TransferLearningTF.ipynb)
+* [Overføringslæring – PyTorch](TransferLearningPyTorch.ipynb)
+* [Overføringslæring – TensorFlow](TransferLearningTF.ipynb)
 
-## Visualisering av en "ideell katt"
+## Visualisering av en adversarial katt
 
-Et forhåndstrent nevralt nettverk inneholder ulike mønstre i sin *hjerne*, inkludert forestillinger om en **ideell katt** (samt ideell hund, ideell sebra, osv.). Det ville vært interessant å på en eller annen måte **visualisere dette bildet**. Men det er ikke enkelt, fordi mønstrene er spredt over nettverksvektene og også organisert i en hierarkisk struktur.
+Et forhåndstrent nevralt nettverk inneholder ulike mønstre i *hjernen*, sin, blant annet forestillinger om en **ideell katt** (så vel som en ideell hund, en ideell sebra osv.). Det ville vært interessant å på en eller annen måte **visualisere dette bildet**. Det er imidlertid ikke enkelt, fordi mønstrene er spredt utover vektene i hele nettverket og dessuten organisert i en hierarkisk struktur.
 
-En tilnærming vi kan bruke, er å starte med et tilfeldig bilde og deretter bruke **gradient descent-optimalisering** for å justere bildet slik at nettverket begynner å tro at det er en katt.
+Én tilnærming er å starte med et tilfeldig bilde og deretter prøve å bruke en teknikk for **gradientnedstigning** til å justere bildet slik at nettverket begynner å tro at det er en katt. 
 
-![Bildeoptimaliseringssløyfe](../../../../../translated_images/no/ideal-cat-loop.999fbb8ff306e044.webp)
+![Løkke for bildeoptimalisering](../../../../../translated_images/no/ideal-cat-loop.999fbb8ff306e044.webp)
 
-Men hvis vi gjør dette, vil vi få noe som ligner veldig på tilfeldig støy. Dette er fordi *det finnes mange måter å få nettverket til å tro at inngangsbilde er en katt*, inkludert noen som ikke gir mening visuelt. Selv om disse bildene inneholder mange mønstre som er typiske for en katt, er det ingenting som begrenser dem til å være visuelt distinkte.
+Hvis vi gjør dette, får vi imidlertid noe som ligner svært mye på tilfeldig støy. Dette skyldes at *det finnes mange måter å få nettverket til å tro at inndataene er et bilde av en katt*, blant annet noen som ikke gir visuell mening. Selv om disse bildene inneholder mange mønstre som er typiske for en katt, er det ingenting som gjør at de må se tydelig ut som noe bestemt.
 
-For å forbedre resultatet kan vi legge til et annet ledd i tapsfunksjonen, som kalles **variasjonstap**. Dette er en metrikk som viser hvor like nabopikslene i bildet er. Ved å minimere variasjonstap blir bildet jevnere og støy fjernes, noe som avslører mer visuelt tiltalende mønstre. Her er et eksempel på slike "ideelle" bilder, som klassifiseres som katt og som sebra med høy sannsynlighet:
+For å forbedre resultatet kan vi legge til et nytt ledd i tapsfunksjonen, som kalles **variasjonstap**. Dette er et mål på hvor like nabopikslene i bildet er. Når variasjonstapet minimeres, blir bildet jevnere og støyen fjernes – og dermed kommer visuelt mer tiltalende mønstre fram. Her er et eksempel på slike «ideelle» bilder, som klassifiseres med høy sannsynlighet som katt og sebra:
 
-![Ideell Katt](../../../../../translated_images/no/ideal-cat.203dd4597643d6b0.webp) | ![Ideell Sebra](../../../../../translated_images/no/ideal-zebra.7f70e8b54ee15a7a.webp)
+![Ideell katt](../../../../../translated_images/no/ideal-cat.203dd4597643d6b0.webp) | ![Ideell sebra](../../../../../translated_images/no/ideal-zebra.7f70e8b54ee15a7a.webp)
 -----|-----
-*Ideell Katt* | *Ideell Sebra*
+ *Ideell katt* | *Ideell sebra*
 
-En lignende tilnærming kan brukes til å utføre såkalte **adversarielle angrep** på et nevralt nettverk. Anta at vi ønsker å lure et nevralt nettverk og få en hund til å se ut som en katt. Hvis vi tar et bilde av en hund, som nettverket gjenkjenner som en hund, kan vi justere det litt ved hjelp av gradient descent-optimalisering, til nettverket begynner å klassifisere det som en katt:
+En lignende tilnærming kan brukes til å utføre såkalte **adversarialangrep** på et nevralt nettverk. La oss si at vi vil lure et nevralt nettverk til å se en hund som en katt. Hvis vi tar et bilde av en hund som nettverket gjenkjenner som en hund, kan vi så justere det litt ved hjelp av gradientnedstigning, helt til nettverket begynner å klassifisere det som en katt:
 
-![Bilde av en Hund](../../../../../translated_images/no/original-dog.8f68a67d2fe0911f.webp) | ![Bilde av en hund klassifisert som en katt](../../../../../translated_images/no/adversarial-dog.d9fc7773b0142b89.webp)
+![Bilde av en hund](../../../../../translated_images/no/original-dog.8f68a67d2fe0911f.webp) | ![Bilde av en hund klassifisert som en katt](../../../../../translated_images/no/adversarial-dog.d9fc7773b0142b89.webp)
 -----|-----
-*Originalbilde av en hund* | *Bilde av en hund klassifisert som en katt*
+*Opprinnelig bilde av en hund* | *Bilde av en hund klassifisert som en katt*
 
-Se koden for å reprodusere resultatene ovenfor i følgende notatbok:
+Se koden for å gjenskape resultatene ovenfor i følgende notatbok:
 
-* [Ideell og Adversariell Katt - TensorFlow](AdversarialCat_TF.ipynb)
-
+* [Ideell og adversarial katt – TensorFlow](AdversarialCat_TF.ipynb)
 ## Konklusjon
 
-Ved å bruke overføringslæring kan du raskt sette sammen en klassifiserer for en tilpasset objektklassifiseringsoppgave og oppnå høy nøyaktighet. Du kan se at mer komplekse oppgaver som vi løser nå, krever høyere beregningskraft og ikke enkelt kan løses på en CPU. I neste enhet vil vi prøve å bruke en mer lettvektsimplementasjon for å trene den samme modellen med lavere beregningsressurser, noe som resulterer i bare litt lavere nøyaktighet.
+Ved hjelp av overføringslæring kan du raskt sette sammen en klassifikator for en tilpasset objektklassifiseringsoppgave og oppnå høy nøyaktighet. Du ser at de mer komplekse oppgavene vi løser nå, krever større beregningskraft og ikke uten videre kan løses på CPU-en. I neste enhet skal vi prøve å bruke en lettere implementasjon for å trene den samme modellen med færre beregningsressurser, noe som bare gir litt lavere nøyaktighet.
 
 ## 🚀 Utfordring
 
-I de medfølgende notatbøkene er det notater nederst om hvordan overføringskunnskap fungerer best med noe lignende treningsdata (for eksempel en ny type dyr). Gjør noen eksperimenter med helt nye typer bilder for å se hvor godt eller dårlig dine overføringskunnskapsmodeller presterer.
+I de tilhørende notatbøkene finner du nederst merknader om hvordan overføring av kunnskap fungerer best med treningsdata som er nokså like (en ny type dyr, kanskje). Eksperimenter med helt nye typer bilder for å se hvor godt eller dårlig modellene dine for kunnskapsoverføring fungerer.
 
-## [Etterforelesningsquiz](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Quiz etter forelesningen](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Gjennomgang og Selvstudium
+## Repetisjon og selvstudium
 
-Les gjennom [TrainingTricks.md](TrainingTricks.md) for å utdype kunnskapen din om andre måter å trene modellene dine på.
+Les gjennom [TrainingTricks.md](TrainingTricks.md) for å lære mer om andre måter å trene modellene dine på.
 
 ## [Oppgave](lab/README.md)
 
-I dette laboratoriet vil vi bruke det virkelige [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) kjæledyrdatasettet med 35 raser av katter og hunder, og vi vil bygge en overføringslæringsklassifiserer.
+I denne øvingen bruker vi det virkelige [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) Pets-datasettet med 37 raser av katter og hunder, og vi skal bygge en klassifikator med overføringslæring.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

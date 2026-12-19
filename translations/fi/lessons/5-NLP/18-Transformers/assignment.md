@@ -1,8 +1,10 @@
-# Tehtävä: Transformers
+# Tehtävä: Transformer-mallit
 
-Kokeile Transformers-kirjastoa HuggingFacessa! Testaa joitakin heidän tarjoamiaan skriptejä, joilla voit työskennellä heidän sivustollaan saatavilla olevien mallien kanssa: https://huggingface.co/docs/transformers/run_scripts. Kokeile jotakin heidän datakokonaisuuksistaan, tuo sitten yksi omista datakokonaisuuksistasi tästä kurssista tai Kagglesta ja katso, voitko luoda mielenkiintoisia tekstejä. Laadi muistikirja havainnoistasi.
+Kokeile HuggingFacen Transformer-malleja! Kokeile joitakin heidän tarjoamiaan skriptejä sivustollaan saatavilla olevien eri mallien käyttämiseen: https://huggingface.co/docs/transformers/run_scripts. Kokeile jotakin heidän tietojoukoistaan, tuo sitten yksi omistasi tästä opetuskokonaisuudesta tai Kagglesta ja katso, saatko luotua kiinnostavia tekstejä. Laadi Jupyter-muistikirja havainnoistasi.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

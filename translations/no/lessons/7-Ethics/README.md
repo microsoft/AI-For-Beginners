@@ -1,45 +1,47 @@
-# Etisk og Ansvarlig AI
+# Etisk og ansvarlig KI
 
-Du er nesten ferdig med dette kurset, og jeg håper at du nå tydelig ser at AI er basert på en rekke formelle matematiske metoder som lar oss finne sammenhenger i data og trene modeller til å etterligne noen aspekter av menneskelig atferd. På dette tidspunktet i historien anser vi AI som et svært kraftig verktøy for å trekke ut mønstre fra data og bruke disse mønstrene til å løse nye problemer.
+Du har nesten fullført dette kurset, og jeg håper at du nå tydelig ser at KI bygger på en rekke formelle matematiske metoder som gjør det mulig for oss å finne sammenhenger i data og trene modeller til å gjenskape enkelte aspekter ved menneskelig atferd. På dette tidspunktet i historien ser vi på KI som et svært kraftig verktøy for å hente ut mønstre fra data og bruke disse mønstrene til å løse nye problemer.
 
-## [Quiz før forelesning](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Quiz før forelesningen](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-I science fiction ser vi imidlertid ofte historier der AI utgjør en fare for menneskeheten. Vanligvis er disse historiene sentrert rundt en slags AI-opprør, der AI bestemmer seg for å konfrontere mennesker. Dette antyder at AI har en form for følelser eller kan ta beslutninger som utviklerne ikke hadde forutsett.
+I science fiction ser vi imidlertid ofte historier der KI utgjør en fare for menneskeheten. Vanligvis dreier disse historiene seg om en eller annen form for KI-opprør, der KI bestemmer seg for å konfrontere mennesker. Dette antyder at KI har en form for følelser eller kan ta beslutninger som utviklerne ikke har forutsett.
 
-Den typen AI vi har lært om i dette kurset er ikke annet enn stor matriseberegning. Det er et svært kraftig verktøy for å hjelpe oss med å løse våre problemer, og som alle andre kraftige verktøy – det kan brukes til gode og dårlige formål. Viktigst av alt, det kan *misbrukes*.
+De reelle risikoene er mer hverdagslige. Mange modeller i dette kurset bruker numeriske beregninger for å lære mønstre, mens andre KI-systemer bruker symbolske regler. Begge typer kan forårsake skade gjennom misbruk eller på grunn av feil og designvalg, selv når ingen har til hensikt å skade noen.
 
-## Prinsipper for Ansvarlig AI
+## Prinsipper for ansvarlig KI
 
-For å unngå utilsiktet eller bevisst misbruk av AI, har Microsoft fastsatt viktige [Prinsipper for Ansvarlig AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Følgende konsepter ligger til grunn for disse prinsippene:
+For å unngå utilsiktet eller bevisst misbruk av KI beskriver Microsoft de viktige [prinsippene for ansvarlig KI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). De seks prinsippene er:
 
-* **Rettferdighet** er knyttet til det viktige problemet med *modellskjevheter*, som kan oppstå ved bruk av skjev data til trening. For eksempel, når vi prøver å forutsi sannsynligheten for at en person får en jobb som programvareutvikler, vil modellen sannsynligvis gi høyere preferanse til menn – bare fordi treningsdatasettet sannsynligvis var skjevt mot en mannlig målgruppe. Vi må nøye balansere treningsdata og undersøke modellen for å unngå skjevheter, og sørge for at modellen tar hensyn til mer relevante egenskaper.
-* **Pålitelighet og Sikkerhet**. Av natur kan AI-modeller gjøre feil. Et nevralt nettverk returnerer sannsynligheter, og vi må ta dette i betraktning når vi tar beslutninger. Hver modell har en viss presisjon og tilbakekalling, og vi må forstå dette for å forhindre skade som feil råd kan forårsake.
-* **Personvern og Sikkerhet** har noen AI-spesifikke implikasjoner. For eksempel, når vi bruker noen data til å trene en modell, blir disse dataene på en eller annen måte "integrert" i modellen. På den ene siden øker det sikkerhet og personvern, på den andre siden må vi huske hvilke data modellen ble trent på.
-* **Inkludering** betyr at vi ikke bygger AI for å erstatte mennesker, men heller for å styrke mennesker og gjøre arbeidet vårt mer kreativt. Det er også knyttet til rettferdighet, fordi når vi arbeider med underrepresenterte samfunn, er de fleste datasett vi samler sannsynligvis skjeve, og vi må sørge for at disse samfunnene er inkludert og håndtert korrekt av AI.
-* **Åpenhet**. Dette inkluderer å sørge for at vi alltid er tydelige på at AI brukes. Også, der det er mulig, ønsker vi å bruke AI-systemer som er *tolkbare*.
-* **Ansvarlighet**. Når AI-modeller kommer med noen beslutninger, er det ikke alltid klart hvem som er ansvarlig for disse beslutningene. Vi må sørge for at vi forstår hvor ansvaret for AI-beslutninger ligger. I de fleste tilfeller vil vi inkludere mennesker i beslutningsprosessen, slik at faktiske personer holdes ansvarlige.
+* **Rettferdighet**: KI-systemer bør behandle alle mennesker rettferdig. En ansettelsesmodell som er trent på tidligere ansettelsesbeslutninger, kan gjenta tidligere diskriminering. Kontroller treningsdataene og resultatene for ulike grupper, og involver menneskene som blir berørt. Det gjør ikke et system rettferdig å balansere dataene alene.
+* **Pålitelighet og sikkerhet**: KI-systemer bør fungere pålitelig og sikkert. Modeller gjør feil, og de kan oppføre seg annerledes med data som skiller seg fra dataene de ble testet på. Test modellen i den sammenhengen den skal brukes i. Tenk over hvordan den kan svikte, og legg til sikkerhetstiltak som står i forhold til den mulige skaden. En modells skår er ikke alltid en reell sannsynlighet: En modell som sier «90 % sikker», kan ha rett sjeldnere enn 90 % av gangene.
+* **Personvern og sikkerhet**: KI-systemer bør være sikre og respektere personvernet. En modell kan memorere deler av treningsdataene og avsløre dem senere. Samle bare inn sensitive data du trenger, kontroller hvem som har tilgang til dem, og vurder risikoen gjennom hele systemets levetid. Det at en modell trenes på data, gjør ikke dataene private.
+* **Inkludering**: KI-systemer bør gjøre alle i stand til å delta og involvere alle mennesker, uavhengig av bakgrunn. Involver mennesker med ulike behov og ulik bakgrunn, inkludert personer med funksjonsnedsettelser, når du utformer og tester et system. Kontroller at det er tilgjengelig, og at det fungerer godt for grupper som sjelden forekommer i dataene.
+* **Åpenhet**: KI-systemer bør være forståelige. Fortell folk når KI brukes, hva den brukes til, og hvilke begrensninger den har. En tolkbar modell er en modell der folk kan forklare beslutningene. Det er nyttig, men viser ikke i seg selv at et system er sikkert eller rettferdig.
+* **Ansvarlighet**: Mennesker bør holdes ansvarlige for KI-systemer. Bestem hvilke personer og organisasjoner som har ansvar for beslutninger, overvåking og retting av problemer. Menneskelig tilsyn fungerer bare når de ansvarlige har myndighet til å utfordre eller korrigere et resultat. Det er ikke nok å legge til en person i arbeidsflyten.
 
-## Verktøy for Ansvarlig AI
+## Verktøy for ansvarlig KI
 
-Microsoft har utviklet [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) som inneholder et sett med verktøy:
+Microsoft har utviklet [verktøykassen for ansvarlig KI](https://github.com/microsoft/responsible-ai-toolbox) som inneholder en rekke verktøy:
 
-* Interpretability Dashboard (InterpretML)
-* Fairness Dashboard (FairLearn)
-* Error Analysis Dashboard
-* Responsible AI Dashboard som inkluderer
+* Instrumentbord for tolkbarhet (InterpretML)
+* Instrumentbord for rettferdighet (FairLearn)
+* Instrumentbord for feilanalyse
+* Instrumentbord for ansvarlig KI, som inkluderer
 
-   - EconML – et verktøy for årsaksanalyse, som fokuserer på "hva hvis"-spørsmål
-   - DiCE – et verktøy for kontrafaktisk analyse som lar deg se hvilke egenskaper som må endres for å påvirke modellens beslutning
+   - EconML – verktøy for kausalanalyse, med fokus på hypotetiske spørsmål
+   - DiCE – verktøy for kontrafaktisk analyse, som lar deg se hvilke funksjoner som må endres for å påvirke modellens beslutning
 
-For mer informasjon om AI-etikk, vennligst besøk [denne leksjonen](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) i Maskinlæringspensumet som inkluderer oppgaver.
+Hvis du vil vite mer om KI-etikk, kan du gå til [denne leksjonen](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) i læreplanen for maskinlæring, som inkluderer oppgaver.
 
-## Gjennomgang og Selvstudium
+## Gjennomgang og selvstudium
 
-Ta denne [Læringsstien](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste) for å lære mer om ansvarlig AI.
+Ta denne [Learn-modulen](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) for å lære mer om ansvarlig KI.
 
-## [Quiz etter forelesning](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Quiz etter forelesningen](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

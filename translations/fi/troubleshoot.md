@@ -1,48 +1,48 @@
-# AI-For-Beginners Vianmääritysopas
+# AI-For-Beginners-vianmääritysopas
 
-Tämä opas auttaa ratkaisemaan yleisiä ongelmia, joita voi kohdata käyttäessäsi tai osallistuessasi [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) -repositoryyn. Jokainen ongelma sisältää taustatietoa, oireet, selitykset ja vaiheittaiset ratkaisut.
+Tämä opas auttaa ratkaisemaan yleisiä ongelmia, joita kohdataan [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) -tietovarastoa käytettäessä tai siihen osallistuttaessa. Jokaisesta ongelmasta kerrotaan sen tausta, oireet ja syyt sekä annetaan vaiheittaiset ratkaisuohjeet.
 
 ---
 
 ## Sisällysluettelo
 
-- [Yleiset ongelmat](../..)
-- [Asennusongelmat](../..)
-- [Konfigurointiongelmat](../..)
-- [Notebookien suorittaminen](../..)
-- [Suorituskykyongelmat](../..)
-- [Oppikirjasivuston ongelmat](../..)
-- [Osallistumisongelmat](../..)
-- [Usein kysytyt kysymykset](../..)
-- [Apua ongelmiin](../..)
+- [Yleiset ongelmat](#general-issues)
+- [Asennusongelmat](#installation-issues)
+- [Määritysongelmat](#configuration-issues)
+- [Muistikirjojen suorittaminen](#running-notebooks)
+- [Suorituskykyongelmat](#performance-problems)
+- [Oppikirjasivuston ongelmat](#textbook-website-problems)
+- [Osallistumiseen liittyvät ongelmat](#contributing-issues)
+- [Usein kysytyt kysymykset](#faq)
+- [Ohjeen saaminen](#getting-help)
 
 ---
 
 ## Yleiset ongelmat
 
-### 1. Repository ei kloonaudu oikein
+### 1. Tietovaraston kloonaus ei onnistu oikein
 
-**Tausta:** Kloonaaminen mahdollistaa repositoryn kopioimisen koneellesi.
+**Tausta:** Kloonaamalla voit kopioida tietovaraston omalle koneellesi.
 
 **Oireet:**
 - Virhe: `fatal: repository not found`
 - Virhe: `Permission denied (publickey)`
 
 **Mahdolliset syyt:**
-- Väärä repositoryn URL
-- Riittämättömät käyttöoikeudet
-- SSH-avaimia ei ole konfiguroitu
+- Tietovaraston URL-osoite on virheellinen
+- Käyttöoikeudet eivät riitä
+- SSH-avaimia ei ole määritetty
 
 **Ratkaisut:**
-1. **Tarkista repositoryn URL.**  
-   Käytä HTTPS-URL:ää:  
+1. **Tarkista tietovaraston URL-osoite.**  
+   Käytä HTTPS-osoitetta:  
    ```
    git clone https://github.com/microsoft/AI-For-Beginners.git
    ```
-2. **Vaihda HTTPS:ään, jos SSH epäonnistuu.**  
+2. **Siirry HTTPS-yhteyteen, jos SSH ei toimi.**  
    Jos näet `Permission denied (publickey)`, käytä yllä olevaa HTTPS-linkkiä SSH:n sijaan.
-3. **Konfiguroi SSH-avaimet (valinnainen).**  
-   Jos haluat käyttää SSH:ta, seuraa [GitHubin SSH-opasta](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
+3. **Määritä SSH-avaimet (valinnainen).**  
+   Jos haluat käyttää SSH:ta, noudata [GitHubin SSH-opasta](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
 
 ---
 
@@ -50,18 +50,18 @@ Tämä opas auttaa ratkaisemaan yleisiä ongelmia, joita voi kohdata käyttäess
 
 ### 2. Python-ympäristöongelmat
 
-**Tausta:** Repository käyttää Pythonia ja erilaisia kirjastoja.
+**Tausta:** Tietovarasto käyttää Pythonia ja useita kirjastoja.
 
 **Oireet:**
 - Virhe: `ModuleNotFoundError: No module named '<package>'`
-- Tuontivirheitä skriptejä tai notebookeja suoritettaessa
+- Tuo-operaatioihin liittyviä virheitä suoritettaessa skriptejä tai muistikirjoja
 
 **Mahdolliset syyt:**
 - Riippuvuuksia ei ole asennettu
 - Väärä Python-versio
 
 **Ratkaisut:**
-1. **Luo virtuaaliympäristö.**  
+1. **Määritä virtuaaliympäristö.**  
    ```bash
    python -m venv venv
    source venv/bin/activate   # On Windows: venv\Scripts\activate
@@ -71,28 +71,28 @@ Tämä opas auttaa ratkaisemaan yleisiä ongelmia, joita voi kohdata käyttäess
    pip install -r requirements.txt
    ```
 3. **Tarkista Python-versio.**  
-   Käytä Python 3.7 tai uudempaa.  
+   Käytä Python-versiota 3.11 tai 3.12. Keras 3.15 ja Transformers 5.27 edellyttävät Python-versiota 3.11 tai uudempaa. Kurssin NumPy 1.26-, SciPy 1.13- ja pandas 2.2.2 -versiorajaukset eivät tarjoa valmiita paketteja Pythonin versiolle 3.13 tai uudemmille, vaikka uudemmat TensorFlow-versiot tukevat niitä.
    ```bash
    python --version
    ```
 
-### 3. Jupyter ei ole asennettu
+### 3. Jupyteria ei ole asennettu
 
-**Tausta:** Notebookit ovat keskeinen oppimisresurssi.
+**Tausta:** Muistikirjat ovat keskeinen oppimisresurssi.
 
 **Oireet:**
 - Virhe: `jupyter: command not found`
-- Notebookit eivät käynnisty
+- Muistikirjat eivät käynnisty
 
 **Mahdolliset syyt:**
-- Jupyter ei ole asennettu
+- Jupyteria ei ole asennettu
 
 **Ratkaisut:**
 1. **Asenna Jupyter Notebook.**  
    ```bash
    pip install notebook
    ```
-   tai, jos käytät Anacondaa:
+   tai jos käytät Anacondaa:
    ```bash
    conda install notebook
    ```
@@ -103,176 +103,209 @@ Tämä opas auttaa ratkaisemaan yleisiä ongelmia, joita voi kohdata käyttäess
 
 ### 4. Riippuvuuksien versioristiriidat
 
-**Tausta:** Projektit voivat rikkoutua, jos pakettiversiot eivät täsmää.
+**Tausta:** Projektit voivat lakata toimimasta, jos pakettien versiot eivät täsmää.
 
 **Oireet:**
 - Virheitä tai varoituksia yhteensopimattomista versioista
 
 **Mahdolliset syyt:**
-- Vanhat tai ristiriitaiset Python-paketit
+- Vanhat tai keskenään ristiriitaiset Python-paketit
 
 **Ratkaisut:**
 1. **Asenna puhtaaseen ympäristöön.**  
-   Poista vanha venv/conda-ympäristö ja luo uusi.
-2. **Käytä tarkkoja versioita.**  
+   Poista vanha venv/- tai conda-ympäristö ja luo uusi.
+2. **Käytä täsmällisiä versioita.**  
    Suorita aina:
    ```bash
    pip install -r requirements.txt
    ```
-   Jos tämä epäonnistuu, asenna puuttuvat paketit manuaalisesti README:n ohjeiden mukaan.
+   Jos tämä ei onnistu, asenna puuttuvat paketit manuaalisesti README-tiedoston ohjeiden mukaan.
+3. **`No module named 'importlib_resources'` kun muistikirja kutsuu `tfds.load`.**
+   `tensorflow-datasets` tämä paketti tuodaan, mutta se määritetään vain Python-versioille, jotka ovat vanhempia kuin 3.9. Sekä päivitetyt kurssivaatimukset että NLP:n TensorFlow-vaatimukset sisältävät sen. Asenna nämä vaatimukset uudelleen tai suorita:
+   ```bash
+   pip install importlib_resources==7.1.0
+   ```
+4. **`cannot import name 'runtime_version' from 'google.protobuf'` kun tuot `tensorflow_datasets`.**
+   Vanhemmissa kurssiympäristöissä käytettiin TensorFlow 2.17:ää, joka piti protobuf-version alle 5:n ja oli ristiriidassa uudempien TensorFlow Datasets -metatietojen kanssa. Luo uusi ympäristö päivitettyjen `requirements.txt`avulla sen sijaan, että päivittäisit vain protobufin. TensorFlow pysyy nyt versiossa 2.21, jotta se vastaa Binderin `tensorflow-text==2.21.1`versiota; myös erilliset NLP-vaatimukset pitävät `tf-keras` versiona 2.21. Älä päivitä näistä toista yksinään versioon 2.22.
+5. **`ValueError: NoneType copy mode not allowed` Keras-mallia tallennettaessa.**
+   Keras 3.16 välittää `copy=None` NumPylle painoja tallennettaessa, mutta kurssin NumPy 1.26 ei tue kyseistä argumentin arvoa. Vaatimuksissa on kiinnitetty Keras versioon 3.15, joka tallentaa ja lataa mallit uudelleen NumPy 1.26:n kanssa. Asenna päivitetyt vaatimukset uudelleen sen sijaan, että muuttaisit NumPy-versiota olemassa olevassa kurssiympäristössä.
 
 ---
 
-## Konfigurointiongelmat
+## Määritysongelmat
 
 ### 5. Ympäristömuuttujia ei ole asetettu
 
-**Tausta:** Jotkut moduulit saattavat vaatia avaimia, tokeneita tai konfigurointiasetuksia.
+**Tausta:** Jotkin moduulit saattavat edellyttää avaimia, tunnuksia tai määritysasetuksia.
 
 **Oireet:**
-- Virhe: `KeyError` tai varoituksia puuttuvista konfiguraatioista
+- Virhe: `KeyError` tai varoituksia puuttuvista määrityksistä
 
 **Mahdolliset syyt:**
-- Tarvittavia ympäristömuuttujia ei ole asetettu
+- Pakollisia ympäristömuuttujia ei ole asetettu
 
 **Ratkaisut:**
-1. **Tarkista `.env.example` tai vastaavat tiedostot.**
-2. **Luo `.env`-tiedosto ja täytä tarvittavat arvot.**
-3. **Lataa terminaali tai IDE uudelleen ympäristömuuttujien asettamisen jälkeen.**
+1. **Tarkista, onko käytettävissä `.env.example` tai vastaavia tiedostoja.**
+2. **Luo `.env` tiedosto ja täytä siihen tarvittavat arvot.**
+3. **Aseta ympäristömuuttujat ja käynnistä sitten pääte tai IDE uudelleen.**
 
 ---
 
-## Notebookien suorittaminen
+## Muistikirjojen suorittaminen
 
-### 6. Notebook ei avaudu tai käynnisty
+### 6. Muistikirja ei avaudu tai suoritu
 
-**Tausta:** Jupyter-notebookit vaativat oikeanlaisen asennuksen.
+**Tausta:** Jupyter-muistikirjat on määritettävä oikein.
 
 **Oireet:**
-- Notebook ei käynnisty
+- Muistikirja ei käynnisty
 - Selain ei avaudu automaattisesti
 
 **Mahdolliset syyt:**
-- Jupyter ei ole asennettu
-- Selaimen konfigurointiongelmat
+- Jupyteria ei ole asennettu
+- Selaimen määritysongelmat
 
 **Ratkaisut:**
-1. **Asenna Jupyter (katso Asennusongelmat yllä).**
-2. **Avaa notebookit manuaalisesti.**
-   - Kopioi URL terminaalista (esim. `http://localhost:8888/?token=...`) ja liitä se selaimeesi.
+1. **Asenna Jupyter (katso yllä oleva Asennusongelmat-osio).**
+2. **Avaa muistikirjat manuaalisesti.**
+   - Kopioi URL-osoite päätteestä (esim. `http://localhost:8888/?token=...`) ja liitä se selaimeen.
 
-### 7. Kernel kaatuu tai jäätyy
+### 7. Ydin kaatuu tai jumiutuu
 
-**Tausta:** Notebookien kernelit voivat kaatua resurssirajoitusten tai koodivirheiden vuoksi.
+**Tausta:** Muistikirjojen ytimet voivat kaatua resurssirajoitusten tai koodivirheiden vuoksi.
 
 **Oireet:**
-- Kernel kuolee tai käynnistyy uudelleen toistuvasti
-- Muistivirheet
+- Ydin pysähtyy tai käynnistyy toistuvasti uudelleen
+- Muisti loppuu -virheitä
 
 **Mahdolliset syyt:**
-- Suuret datasetit
-- Yhteensopimattomat koodit tai paketit
+- Suuret tietojoukot
+- Yhteensopimaton koodi tai paketit
 
 **Ratkaisut:**
-1. **Käynnistä kernel uudelleen.**  
-   Käytä Jupyterin "Restart Kernel" -painiketta.
+1. **Käynnistä ydin uudelleen.**  
+   Käytä Jupyterin ”Käynnistä ydin uudelleen” -painiketta.
 2. **Tarkista muistin käyttö.**  
-   Sulje käyttämättömät sovellukset.
-3. **Suorita notebookit pilvialustoilla.**  
-   Käytä [Google Colabia](https://colab.research.google.com/) tai [Azure Notebooksia](https://notebooks.azure.com/).
+   Sulje tarpeettomat sovellukset.
+3. **Suorita muistikirjoja pilvialustoilla.**  
+   Käytä [Google Colabia](https://colab.research.google.com/) tai [Azure Machine Learningin muistikirjoja](https://learn.microsoft.com/azure/machine-learning/how-to-run-jupyter-notebooks).
 
 ---
 
 ## Suorituskykyongelmat
 
-### 8. Notebookit toimivat hitaasti
+### 8. Muistikirjat toimivat hitaasti
 
-**Tausta:** Jotkut AI-tehtävät vaativat paljon muistia ja prosessoritehoa.
+**Tausta:** Jotkin tekoälytehtävät vaativat paljon muistia ja prosessoritehoa.
 
 **Oireet:**
 - Hidas suoritus
-- Kannettavan tuuletin käy kovaa
+- Kannettavan tietokoneen tuuletin käy kovalla
 
 **Mahdolliset syyt:**
-- Suuret datasetit tai mallit
-- Rajoitetut järjestelmäresurssit
+- Suuret tietojoukot tai mallit
+- Järjestelmäresurssien rajallisuus
 
 **Ratkaisut:**
 1. **Käytä pilvialustaa.**
-   - Lataa notebook Colabiin tai Azure Notebooksille.
-2. **Pienennä datasetin kokoa.**
-   - Käytä harjoitteluun näyteaineistoa.
+   - Lataa muistikirja Colabiin tai suorita se Azure Machine Learningin muistikirjoissa.
+2. **Pienennä tietojoukon kokoa.**
+   - Käytä harjoitteluun näytedata-aineistoa.
 3. **Sulje tarpeettomat ohjelmat.**
    - Vapauta järjestelmän RAM-muistia.
+
+### 9. TensorFlow-muistikirja näyttää juuttuvan konvoluutioon
+
+**Tausta:** TensorFlow voi käyttää Intelin oneDNN-kirjastoa joidenkin suoritinoperaatioiden nopeuttamiseen. Se on oletusarvoisesti käytössä, ja TensorFlow tulostaa käynnistyessään rivin, joka alkaa `oneDNN custom operations are on` -merkkijonolla.
+
+**Oireet:**
+- Solu, joka suorittaa konvoluutioverkkoa suorittimella – esimerkiksi VGG16:n ensimmäinen ennuste `AdversarialCat_TF` siirto-oppimista käsittelevän oppitunnin muistikirjassa – kestää useita minuutteja, vaikka käytössä on vain yksi tai kaksi suoritinydintä
+- Sama solu valmistuu toisella tietokoneella muutamassa sekunnissa
+
+**Mahdolliset syyt:**
+- Yhdellä mittaamallamme Windows-tietokoneella TensorFlow 2.22.0 käytti VGG16:n ensimmäiseen ennusteeseen oletusasetuksella 281 sekuntia ja oneDNN:n ollessa poissa käytöstä 0,5 sekuntia. Emme tiedä, mihin suorittimiin ja TensorFlow-versioihin tämä vaikuttaa, joten kokeile tätä tarvittaessa, mutta älä pidä sitä yleisenä sääntönä.
+- Hidas ensimmäinen tuonti tai yhä latautuva malli. Kyseessä on eri ongelma: odota ensin, että lataus valmistuu.
+
+**Ratkaisut:**
+1. **Pysäytä muistikirja ja käynnistä ydin uudelleen.**
+2. **Poista oneDNN käytöstä ennen TensorFlown tuontia.** Lisää nämä rivit ensimmäiseen soluun ennen ensimmäistä `import tensorflow`:
+   ```python
+   import os
+   os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
+   ```
+   Jos TensorFlow on jo tuotu tähän ytimeen, käynnistä ydin ensin uudelleen, sillä asetus luetaan vain kerran.
+3. **Anna asetuksen olla, jos muistikirjasi toimivat normaalilla nopeudella.** Nämä kaksi asetusta suorittavat laskutoimitukset eri järjestyksessä, joten näkemäsi luvut voivat poiketa hieman.
 
 ---
 
 ## Oppikirjasivuston ongelmat
 
-### 9. Luku ei lataudu
+### 10. Lukua ei ladata
 
-**Tausta:** Verkkokirja näyttää oppitunnit ja luvut.
+**Tausta:** Verkko-oppikirjassa näytetään oppitunteja ja lukuja.
 
 **Oireet:**
 - Luku (esim. Transformers/BERT) puuttuu tai ei avaudu
 
 **Tunnettu ongelma:**  
-- [Issue #303](https://github.com/microsoft/AI-For-Beginners/issues/303): “18 Transformers. BERT. ei avaudu oppikirjasivustolla.” Johtuu tiedostonimen virheestä (`READMEtransformers.md` sijasta `README.md`).
+- [Ongelma #303](https://github.com/microsoft/AI-For-Beginners/issues/303): ”18 Transformers. BERT. can't be opened on the textbook website.” Syynä tiedostonimen virhe (`READMEtransformers.md` eikä `README.md`).
 
 **Ratkaisut:**
-1. **Tarkista tiedostonimen virheet.**  
-   Jos olet kontribuoija, varmista, että luvun tiedostot on nimetty `README.md`.
+1. **Tarkista tiedostojen uudelleennimeämiseen liittyvät virheet.**  
+   Jos osallistut projektiin, varmista, että lukujen tiedostojen nimet ovat `README.md`.
 2. **Ilmoita puuttuvista tiedostoista.**  
-   Avaa GitHub-issue luvun nimen ja virheen yksityiskohtien kanssa.
+   Avaa GitHub-ongelma ja lisää luvun nimi sekä virheen tiedot.
 
 ---
 
-## Osallistumisongelmat
+## Osallistumiseen liittyvät ongelmat
 
-### 10. PR ei hyväksytty tai buildit epäonnistuvat
+### 11. Pull-pyyntöä ei hyväksytä tai koonti epäonnistuu
 
-**Tausta:** Kontribuutiot täytyy läpäistä testit ja noudattaa ohjeita.
+**Tausta:** Osallistumisten on läpäistävä testit ja noudatettava ohjeita.
 
 **Oireet:**
-- Pull request hylätty
-- CI/CD-putkivirheet
+- Pull-pyyntö hylätään
+- CI/CD-putken virheet
 
 **Mahdolliset syyt:**
-- Epäonnistuneet testit
-- Koodistandardien noudattamatta jättäminen
+- Testit epäonnistuvat
+- Koodauskäytäntöjä ei noudateta
 
 **Ratkaisut:**
-1. **Lue kontribuutio-ohjeet.**
-   - Noudata repositoryn [CONTRIBUTING.md](https://github.com/microsoft/AI-For-Beginners/blob/main/CONTRIBUTING.md).
-2. **Suorita testit paikallisesti ennen pushia.**
-3. **Tarkista linting-säännöt tai muotoiluvaatimukset.**
+1. **Lue osallistumisohjeet.**
+   - Noudata tietovaraston [CONTRIBUTING.md-tiedoston](https://github.com/microsoft/AI-For-Beginners/blob/main/CONTRIBUTING.md).
+2. **ohjeita.**
+3. **Suorita testit paikallisesti ennen muutosten lähettämistä.**
 
 ---
 
 ## Usein kysytyt kysymykset
 
 ### Mistä löydän apua tiettyihin moduuleihin?
-- Jokaisella moduulilla on yleensä oma README. Aloita siitä asennus- ja käyttöohjeiden osalta.
+- Jokaisella moduulilla on yleensä oma README-tiedostonsa. Aloita siitä, niin löydät asennus- ja käyttöohjeita.
 
-### Miten raportoin bugin tai pyydän ominaisuutta?
-- [Avaa GitHub-issue](https://github.com/microsoft/AI-For-Beginners/issues/new) selkeällä kuvauksella ja toistovaiheilla.
+### Miten ilmoitan virheestä tai pyydän uutta ominaisuutta?
+- [Avaa GitHub-ongelma](https://github.com/microsoft/AI-For-Beginners/issues/new) ja kuvaile ongelma selkeästi sekä kerro, miten sen voi toistaa.
 
-### Voinko pyytää apua, jos ongelmani ei ole listattu?
-- Kyllä! Etsi ensin olemassa olevia issueita, ja jos et löydä ongelmaasi, luo uusi issue.
-
----
-
-## Apua ongelmiin
-
-- **Tarkista issueita:** [GitHub Issues](https://github.com/microsoft/AI-For-Beginners/issues)
-- **Esitä kysymyksiä:** Käytä GitHubin keskusteluja tai avaa issue.
-- **Yhteisö:** Katso repositoryn linkit chat-/foorumivaihtoehtoihin.
+### Voinko pyytää apua, jos ongelmaani ei ole lueteltu?
+- Kyllä! Etsi ensin olemassa olevista ongelmailmoituksista. Jos et löydä ongelmaasi, luo uusi ilmoitus.
 
 ---
 
-_Viimeksi päivitetty: 2025-09-20_
+## Ohjeen saaminen
+
+- **Tarkista ongelmat:** [GitHub-ongelmat](https://github.com/microsoft/AI-For-Beginners/issues)
+- **Esitä kysymyksiä:** Käytä GitHub Discussions -keskusteluja tai avaa ongelmailmoitus.
+- **Yhteisö:** Katso tietovaraston linkeistä keskustelupalstan/foorumin vaihtoehdot.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+_Päivitetty viimeksi: 2026-12-12_
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

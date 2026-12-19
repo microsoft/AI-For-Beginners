@@ -1,55 +1,68 @@
-# Esikoulutetut Suuret Kielenmallit
+# Esikoulutetut suuret kielimallit
 
-Kaikissa aiemmissa tehtävissämme olemme kouluttaneet neuroverkkoa suorittamaan tietyn tehtävän käyttäen merkittyä aineistoa. Suurten transformer-mallien, kuten BERT:n, kohdalla käytämme kielenmallinnusta itseohjautuvassa muodossa rakentaaksemme kielenmallin, joka sitten erikoistetaan tiettyyn jatkotehtävään lisäkoulutuksella, joka keskittyy tiettyyn alaan. On kuitenkin osoitettu, että suuret kielenmallit voivat ratkaista monia tehtäviä myös ilman mitään alakohtaista koulutusta. Malliperhe, joka pystyy tähän, tunnetaan nimellä **GPT**: Generative Pre-Trained Transformer.
+Kaikissa aiemmissa tehtävissämme koulutimme neuroverkkoa suorittamaan tietyn tehtävän käyttämällä merkittyä aineistoa. Suurten transformer-mallien, kuten BERTin, kanssa käytämme kielimallinnusta itseohjautuvasti kielimallin rakentamiseen, minkä jälkeen malli erikoistetaan tiettyä jatkotehtävää varten kouluttamalla sitä edelleen toimialakohtaisella aineistolla. On kuitenkin osoitettu, että suuret kielimallit pystyvät ratkaisemaan monia tehtäviä myös ilman MITÄÄN toimialakohtaista koulutusta. Tällaisten mallien perhettä kutsutaan nimellä **GPT**: Generative Pre-Trained Transformer.
 
 ## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ai/quiz/39)
 
-## Tekstintuotanto ja Perpleksisyys
+## Tekstin generointi ja perplexity
 
-Ajatus siitä, että neuroverkko pystyy suorittamaan yleisiä tehtäviä ilman jatkokoulutusta, esitetään [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) -julkaisussa. Pääidea on, että monet muut tehtävät voidaan mallintaa **tekstintuotannon** avulla, koska tekstin ymmärtäminen tarkoittaa olennaisesti sen tuottamista. Koska malli on koulutettu valtavalla määrällä tekstiä, joka kattaa ihmisen tietämyksen, siitä tulee myös tietoinen monista eri aiheista.
+Ajatus neuroverkosta, joka pystyy suorittamaan yleisiä tehtäviä ilman jatkokoulutusta, esitellään artikkelissa [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) . Sen keskeinen ajatus on, että monia muita tehtäviä voidaan mallintaa käyttämällä **tekstin generointia**, koska tekstin ymmärtäminen tarkoittaa pohjimmiltaan sitä, että pystyy tuottamaan sitä. Koska malli koulutetaan valtavalla määrällä ihmiskunnan tietämystä sisältävää tekstiä, se oppii myös paljon monista eri aiheista.
 
-> Tekstin ymmärtäminen ja tuottaminen tarkoittaa myös jonkinlaista tietämystä ympäröivästä maailmasta. Ihmiset oppivat myös suurelta osin lukemalla, ja GPT-verkko on tässä suhteessa samanlainen.
+> Tekstin ymmärtäminen ja tuottaminen edellyttävät myös jonkinlaista tietämystä ympäröivästä maailmasta. Ihmisetkin oppivat suurelta osin lukemalla, ja GPT-verkko on tässä suhteessa samanlainen.
 
-Tekstintuotantoverkot toimivat ennustamalla seuraavan sanan todennäköisyyden $$P(w_N)$$. Kuitenkin seuraavan sanan ehdoton todennäköisyys vastaa tämän sanan esiintymistiheyttä tekstikorpuksessa. GPT pystyy antamaan meille **ehdollisen todennäköisyyden** seuraavalle sanalle, kun edelliset sanat ovat tiedossa: $$P(w_N | w_{n-1}, ..., w_0)$$.
+Tekstin generointiverkot toimivat ennustamalla seuraavan sanan todennäköisyyden $$P(w_N)$$ Seuraavan sanan ehdoton todennäköisyys on kuitenkin kyseisen sanan esiintymistiheys tekstikorpuksessa. GPT pystyy antamaan meille **ehdollisen todennäköisyyden** seuraavalle sanalle aiempien sanojen perusteella: $$P(w_N | w_{n-1}, ..., w_0)$$
 
-> Voit lukea lisää todennäköisyyksistä [Data Science for Beginners Curriculum](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/04-stats-and-probability) -materiaalista.
+> Voit lukea lisää todennäköisyyksistä kurssillamme [Data Science for Beginners Curriculum](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/04-stats-and-probability)
 
-Kielen tuottamisen mallin laatua voidaan määritellä **perpleksisyyden** avulla. Se on sisäinen mittari, joka mahdollistaa mallin laadun arvioinnin ilman mitään tehtäväkohtaista aineistoa. Se perustuu *lauseen todennäköisyyden* käsitteeseen - malli antaa korkeaa todennäköisyyttä lauseelle, joka todennäköisesti on oikea (eli malli ei ole **hämmästynyt** siitä), ja matalaa todennäköisyyttä lauseille, jotka ovat vähemmän järkeviä (esim. *Voiko se tehdä mitä?*). Kun annamme mallille lauseita oikeasta tekstikorpuksesta, odotamme niiden olevan korkealla todennäköisyydellä ja matalalla **perpleksisyydellä**. Matemaattisesti se määritellään testijoukon normalisoituna käänteisenä todennäköisyytenä:
+Tekstiä generoivan mallin laatua voidaan mitata käyttämällä mittaria **perplexity**. Se on mallin sisäinen mittari, jonka avulla voimme arvioida mallin laatua ilman tehtäväkohtaista aineistoa. Se perustuu käsitteeseen *lauseen todennäköisyys* — malli antaa todennäköiseltä vaikuttavalle lauseelle suuren todennäköisyyden (eli malli ei ole **hämmentynyt** siitä), ja antaa vähemmän järkeviltä vaikuttaville lauseille pienen todennäköisyyden (esim. *Voiko se tehdä mitä?*). Kun annamme mallille lauseita oikeasta tekstikorpuksesta, odotamme niiden saavan suuren todennäköisyyden ja pienen **perplexity-arvon**. Matemaattisesti se määritellään testijoukon käänteisen todennäköisyyden normalisoituna arvona:
 $$
 \mathrm{Perplexity}(W) = \sqrt[N]{1\over P(W_1,...,W_N)}
 $$ 
 
-**Voit kokeilla tekstintuotantoa [GPT-pohjaisella tekstieditorilla Hugging Facelta](https://transformer.huggingface.co/doc/gpt2-large)**. Tässä editorissa aloitat tekstin kirjoittamisen, ja painamalla **[TAB]** saat useita täydennysvaihtoehtoja. Jos ne ovat liian lyhyitä tai et ole tyytyväinen niihin - paina [TAB] uudelleen, ja saat lisää vaihtoehtoja, mukaan lukien pidempiä tekstikappaleita.
+**Voit kokeilla tekstin generointia käyttämällä työkalua [Write With Transformer, Hugging Facen esittely, jossa käytetään vanhempia GPT-2-malleja](https://transformer.huggingface.co/doc/gpt2-large)**. Kyseessä on vanhempi esittely, joten se voi olla hidas tai ajoittain poissa käytöstä. Tässä editorissa alat kirjoittaa tekstiä, ja painamalla **[TAB]** saat useita vaihtoehtoja tekstin jatkoksi. Jos ne ovat liian lyhyitä tai et ole niihin tyytyväinen, paina [TAB] uudelleen, niin saat lisää vaihtoehtoja, myös pidempiä tekstikatkelmia.
 
-## GPT on Malliperhe
+## GPT on malliperhe
 
-GPT ei ole yksittäinen malli, vaan pikemminkin kokoelma malleja, jotka on kehitetty ja koulutettu [OpenAI:n](https://openai.com) toimesta.
+GPT ei ole yksittäinen malli, vaan kokoelma malleja, jotka on kehittänyt ja kouluttanut [OpenAI](https://openai.com). 
 
-GPT-mallien alla meillä on:
+Tässä on kolme historiallista esimerkkiä. Ne havainnollistavat malliperheen kehitystä, eivätkä ole suosituksia nykyään käytettävästä mallista:
 
-| [GPT-2](https://huggingface.co/docs/transformers/model_doc/gpt2#openai-gpt2) | [GPT-3](https://openai.com/research/language-models-are-few-shot-learners) | [GPT-4](https://openai.com/gpt-4) |
+| [GPT-2](https://openai.com/index/better-language-models/) (julkistettu vuonna 2019) | [GPT-3](https://arxiv.org/abs/2005.14165) (kuvailtu vuonna 2020) | [GPT-4](https://arxiv.org/abs/2303.08774) (raportoitu vuonna 2023) |
 | -- | -- | -- |
-|Kielenmalli, jossa jopa 1,5 miljardia parametria. | Kielenmalli, jossa jopa 175 miljardia parametria. | 100T parametria, ja se hyväksyy sekä kuvia että tekstiä syötteenä ja tuottaa tekstiä. |
+| Suuri transformer-pohjainen kielimalli, jossa on 1,5 miljardia parametria ja joka on koulutettu 8 miljoonasta verkkosivusta koostuvalla aineistolla. | Autoregressiivinen kielimalli (se ennustaa kunkin seuraavan sanan sitä edeltävien sanojen perusteella) ja sisältää 175 miljardia parametria. | Multimodaalinen malli, joka ottaa vastaan kuva- ja tekstisyötteitä ja tuottaa tekstimuotoisia tulosteita. Sen teknisessä raportissa ei ilmoiteta mallin kokoa. |
 
-GPT-3- ja GPT-4-mallit ovat saatavilla [Microsoft Azuren kognitiivisena palveluna](https://azure.microsoft.com/en-us/services/cognitive-services/openai-service/#overview?WT.mc_id=academic-77998-cacaste) ja [OpenAI API:n](https://openai.com/api/) kautta.
+Luvut ovat peräisin linkitetyistä julkistuksesta, artikkelista ja raportista. Koska GPT-4:n raportissa ei ilmoiteta mallin kokoa, suhtaudu kaikkiin näkemiisi GPT-4:n parametrimääriin vahvistamattomina tietoina.
 
-## Prompt-suunnittelu
+## Suorita malli paikallisesti tai käytä isännöityä palvelua
 
-Koska GPT on koulutettu valtavilla datamäärillä ymmärtämään kieltä ja koodia, se tuottaa vastauksia syötteisiin (prompteihin). Promptit ovat GPT:n syötteitä tai kyselyitä, joissa annetaan malleille ohjeita tehtävistä, jotka niiden tulee suorittaa. Halutun lopputuloksen saavuttamiseksi tarvitaan tehokkain prompti, joka sisältää oikeiden sanojen, muotojen, fraasien tai jopa symbolien valinnan. Tätä lähestymistapaa kutsutaan [Prompt-suunnitteluksi](https://learn.microsoft.com/en-us/shows/ai-show/the-basics-of-prompt-engineering-with-azure-openai-service?WT.mc_id=academic-77998-bethanycheum).
+Kielimallin käyttöön on kaksi tapaa:
 
-[Tämä dokumentaatio](https://learn.microsoft.com/en-us/semantic-kernel/prompt-engineering/?WT.mc_id=academic-77998-bethanycheum) tarjoaa lisätietoa prompt-suunnittelusta.
+* **Paikallinen malli**: Malli suoritetaan omalla tietokoneellasi. Tämän oppitunnin [esimerkkimuistikirja](GPT-PyTorch.ipynb) käyttää tätä tapaa: se lataa [`HuggingFaceTB/SmolLM2-360M`](https://huggingface.co/HuggingFaceTB/SmolLM2-360M), pienen avoimen mallin (jossa on 362 miljoonaa parametria ja Apache-2.0-lisenssi) joka on koulutettu ennustamaan tekstin seuraavaa sanaa, ja suorittaa sen Hugging Face - `transformers` kirjastolla. Alkuperäinen OpenAI GPT ("GPT-1", 2018) on historiallinen lähtökohta, mutta se on liian pieni muistikirjan kehotteiden käsittelyyn. Et tarvitse Azure-tiliä, tilausta tai API-avainta.
+* **Isännöity malli**: Pilvipalvelu suorittaa mallin puolestasi. Microsoft Foundryssa luot *käyttöönoton* (nimetyn mallin päätepisteen) omassa Azure-tilauksessasi ja kutsut sitä nimellä. Tämä vaihtoehto on vapaaehtoinen, edellyttää Azure-tilausta ja voi olla maksullinen. Palvelu poistaa malleja käytöstä [julkaistun käytöstäpoistoaikataulun](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)mukaisesti, joten artikkelissa tai vanhemmassa opetusohjelmassa mainittua mallia ei ehkä enää tarjota. Tarkista, mitä mallia ja versiota käyttöönotossasi käytetään ja milloin se poistetaan käytöstä.
 
-## ✍️ Esimerkkivihko: [Leikkiminen OpenAI-GPT:n kanssa](GPT-PyTorch.ipynb)
+Valinnaisia lisäosia: suorita pieni malli tietokoneellasi käyttämällä palvelua [Foundry Local](../../X-Extras/X2-FoundryLocal/README.md)tai kokeile isännöityä käyttöönottoa palvelussa [Microsoft Foundry](../../X-Extras/X3-Foundry/README.md).
 
-Jatka oppimista seuraavissa vihkoissa:
+## Kehotesuunnittelu
 
-* [Tekstin tuottaminen OpenAI-GPT:llä ja Hugging Face Transformersilla](GPT-PyTorch.ipynb)
+Koska GPT on koulutettu valtavilla data-aineistoilla ymmärtämään kieltä ja koodia, se tuottaa tulosteita syötteiden perusteella (kehotteet). Kehotteet ovat GPT:n syötteitä tai kyselyitä, joissa mallille annetaan ohjeita suoritettavista tehtävistä. Halutun tuloksen saamiseksi tarvitaan mahdollisimman tehokas kehote, jonka laatimiseen kuuluu oikeiden sanojen, muotojen, ilmausten tai jopa symbolien valitseminen. Tätä lähestymistapaa kutsutaan nimellä [kehotesuunnittelu](https://learn.microsoft.com/en-us/shows/ai-show/the-basics-of-prompt-engineering-with-azure-openai-service?WT.mc_id=academic-77998-bethanycheum)
+
+[Näistä ohjeista](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering?WT.mc_id=academic-77998-bethanycheum) saat lisätietoja kehotesuunnittelusta.
+
+## ✍️ Esimerkkimuistikirja: [GPT-tyylisen mallin kokeileminen](GPT-PyTorch.ipynb)
+
+Jatka oppimistasi seuraavissa muistikirjoissa:
+
+* [Tekstin generointi pienellä GPT-tyylisellä mallilla ja Hugging Face Transformersilla](GPT-PyTorch.ipynb)
 
 ## Yhteenveto
 
-Uudet yleiset esikoulutetut kielenmallit eivät ainoastaan mallinna kielen rakennetta, vaan sisältävät myös valtavan määrän luonnollista kieltä. Näin ollen niitä voidaan tehokkaasti käyttää joidenkin NLP-tehtävien ratkaisemiseen nolla-shot- tai vähä-shot-asetuksissa.
+Uudet yleiskäyttöiset esikoulutetut kielimallit eivät ainoastaan mallinna kielen rakennetta, vaan sisältävät myös valtavan määrän luonnollista kieltä. Siksi niitä voidaan käyttää tehokkaasti joidenkin NLP-tehtävien ratkaisemiseen nollanäyte- tai harvanäytteen asetelmissa.
 
 ## [Jälkikysely](https://ff-quizzes.netlify.app/en/ai/quiz/40)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

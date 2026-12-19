@@ -1,100 +1,106 @@
-# Autoencoders
+# Auto-encoders
 
-Bij het trainen van CNNs is een van de problemen dat we veel gelabelde data nodig hebben. In het geval van beeldclassificatie moeten we afbeeldingen in verschillende klassen indelen, wat een handmatig proces is.
+Bij het trainen van CNN's is een van de problemen dat we veel gelabelde gegevens nodig hebben. Bij beeldclassificatie moeten we afbeeldingen in verschillende klassen indelen, wat handmatig werk vereist.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/17)
+## [Quiz vóór de les](https://ff-quizzes.netlify.app/en/ai/quiz/17)
 
-We willen echter mogelijk ruwe (ongelabelde) data gebruiken om CNN-feature extractors te trainen, wat **zelf-supervised learning** wordt genoemd. In plaats van labels gebruiken we trainingsafbeeldingen zowel als invoer als uitvoer van het netwerk. Het belangrijkste idee van een **autoencoder** is dat we een **encoder-netwerk** hebben dat de invoerafbeelding omzet in een **latente ruimte** (meestal een vector van kleinere omvang), en vervolgens een **decoder-netwerk**, waarvan het doel is om de originele afbeelding te reconstrueren.
+We kunnen echter ruwe (ongelabelde) gegevens willen gebruiken om CNN-kenmerkextractors te trainen; dit wordt **zelfbegeleerd leren**. genoemd. In plaats van labels gebruiken we trainingsafbeeldingen zowel als netwerkinvoer als -uitvoer. Het belangrijkste idee van een **auto-encoder** is dat we een **encodernetwerk** hebben dat de invoerafbeelding omzet in een bepaalde **latente ruimte** (meestal gewoon een vector met een kleinere omvang), en vervolgens het **decodernetwerk**, als doel heeft de oorspronkelijke afbeelding te reconstrueren.
 
-> ✅ Een [autoencoder](https://wikipedia.org/wiki/Autoencoder) is "een type kunstmatig neuraal netwerk dat wordt gebruikt om efficiënte coderingen van ongelabelde data te leren."
+> ✅ Een [auto-encoder](https://wikipedia.org/wiki/Autoencoder) is "een type kunstmatig neuraal netwerk dat wordt gebruikt om efficiënte coderingen van ongelabelde gegevens te leren".
 
-Omdat we een autoencoder trainen om zoveel mogelijk informatie uit de originele afbeelding vast te leggen voor een nauwkeurige reconstructie, probeert het netwerk de beste **embedding** van invoerafbeeldingen te vinden om de betekenis vast te leggen.
+Omdat we een auto-encoder trainen om zo veel mogelijk informatie uit de oorspronkelijke afbeelding vast te leggen voor een nauwkeurige reconstructie, probeert het netwerk de beste **embedding** van invoerafbeeldingen te vinden om de betekenis vast te leggen.
 
-![AutoEncoder Diagram](../../../../../translated_images/nl/autoencoder_schema.5e6fc9ad98a5eb61.webp)
+![Diagram van een auto-encoder](../../../../../translated_images/nl/autoencoder_schema.5e6fc9ad98a5eb61.webp)
 
-> Afbeelding van [Keras blog](https://blog.keras.io/building-autoencoders-in-keras.html)
+> Afbeelding afkomstig van [de Keras-blog](https://blog.keras.io/building-autoencoders-in-keras.html)
 
-## Scenario's voor het gebruik van Autoencoders
+## Toepassingen van auto-encoders
 
-Hoewel het reconstrueren van originele afbeeldingen op zichzelf niet erg nuttig lijkt, zijn er enkele scenario's waarin autoencoders bijzonder nuttig zijn:
+Hoewel het reconstrueren van oorspronkelijke afbeeldingen op zichzelf niet nuttig lijkt, zijn er enkele toepassingen waarvoor auto-encoders bijzonder geschikt zijn:
 
-* **Dimensieverlaging van afbeeldingen voor visualisatie** of **training van afbeeldings-embeddings**. Autoencoders geven meestal betere resultaten dan PCA, omdat ze rekening houden met de ruimtelijke aard van afbeeldingen en hiërarchische kenmerken.
-* **Ontruisen**, oftewel het verwijderen van ruis uit een afbeelding. Omdat ruis veel nutteloze informatie bevat, kan een autoencoder dit niet allemaal in een relatief kleine latente ruimte passen en legt het alleen het belangrijke deel van de afbeelding vast. Bij het trainen van ontruisers beginnen we met originele afbeeldingen en gebruiken we afbeeldingen met kunstmatig toegevoegde ruis als invoer voor de autoencoder.
-* **Superresolutie**, het verhogen van de resolutie van afbeeldingen. We beginnen met afbeeldingen met hoge resolutie en gebruiken de afbeelding met lagere resolutie als invoer voor de autoencoder.
-* **Generatieve modellen**. Zodra we de autoencoder hebben getraind, kan het decoder-gedeelte worden gebruikt om nieuwe objecten te creëren, beginnend met willekeurige latente vectoren.
+* **De dimensie van afbeeldingen verkleinen voor visualisatie** of voor **het trainen van beeldembeddings**. Auto-encoders geven doorgaans betere resultaten dan PCA, omdat ze rekening houden met het ruimtelijke karakter van afbeeldingen en met hiërarchische kenmerken.
+* **Ruis verwijderen**, oftewel ruis uit de afbeelding verwijderen. Omdat ruis veel nutteloze informatie bevat, kan een auto-encoder die niet volledig in een relatief kleine latente ruimte onderbrengen en legt hij dus alleen de belangrijke delen van de afbeelding vast. Bij het trainen van ruisverwijderaars beginnen we met de oorspronkelijke afbeeldingen en gebruiken we afbeeldingen waaraan kunstmatig ruis is toegevoegd als invoer voor de auto-encoder.
+* **Superresolutie**, de resolutie van afbeeldingen verhogen. We beginnen met afbeeldingen met een hoge resolutie en gebruiken de afbeelding met een lagere resolutie als invoer voor de auto-encoder.
+* **Generatieve modellen**. Zodra we de auto-encoder hebben getraind, kan het decodergedeelte worden gebruikt om nieuwe objecten te maken op basis van willekeurige latente vectoren.
 
-## Variational Autoencoders (VAE)
+## Variational auto-encoders (VAE)
 
-Traditionele autoencoders verminderen op een bepaalde manier de dimensie van de invoerdata en identificeren de belangrijke kenmerken van invoerafbeeldingen. Latente vectoren hebben echter vaak weinig betekenis. Met andere woorden, als we bijvoorbeeld de MNIST-dataset nemen, is het niet eenvoudig om te bepalen welke cijfers overeenkomen met verschillende latente vectoren, omdat nabije latente vectoren niet noodzakelijkerwijs overeenkomen met dezelfde cijfers.
+Traditionele auto-encoders verkleinen op de een of andere manier de dimensie van de invoergegevens en bepalen daarbij de belangrijke kenmerken van de invoerafbeeldingen. Latente vectoren hebben echter vaak weinig betekenis. Neem bijvoorbeeld de MNIST-dataset: het is niet eenvoudig om te bepalen welke cijfers bij verschillende latente vectoren horen, omdat dicht bij elkaar liggende latente vectoren niet noodzakelijk met dezelfde cijfers overeenkomen.
 
-Aan de andere kant is het bij het trainen van *generatieve* modellen beter om enige begrip van de latente ruimte te hebben. Dit idee leidt ons naar de **variational autoencoder** (VAE).
+Aan de andere kant is het voor het trainen van *generatieve* modellen beter om enige kennis van de latente ruimte te hebben. Dit idee leidt ons tot de **variational auto-encoder** (VAE).
 
-Een VAE is een autoencoder die leert om de *statistische verdeling* van de latente parameters te voorspellen, de zogenaamde **latente verdeling**. Bijvoorbeeld, we willen misschien dat latente vectoren normaal verdeeld zijn met een bepaalde gemiddelde z<sub>mean</sub> en standaarddeviatie z<sub>sigma</sub> (zowel de gemiddelde als de standaarddeviatie zijn vectoren van een bepaalde dimensie d). De encoder in de VAE leert deze parameters te voorspellen, en vervolgens neemt de decoder een willekeurige vector uit deze verdeling om het object te reconstrueren.
+Een VAE is een auto-encoder die leert de *statistische verdeling* van de latente parameters te voorspellen, de zogenaamde **latente verdeling**. We willen bijvoorbeeld misschien dat latente vectoren normaal verdeeld zijn, met een bepaald gemiddelde z<sub>gemiddelde</sub> en een standaardafwijking z<sub>sigma</sub> (waarbij zowel het gemiddelde als de standaardafwijking vectoren zijn met een bepaalde dimensionaliteit d). De encoder in een VAE leert deze parameters te voorspellen, waarna de decoder een willekeurige vector uit deze verdeling neemt om het object te reconstrueren.
 
-Samenvattend:
+Samengevat:
 
- * Van de invoervector voorspellen we `z_mean` en `z_log_sigma` (in plaats van de standaarddeviatie zelf voorspellen we de logaritme ervan)
- * We nemen een steekproefvector `sample` uit de verdeling N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
- * De decoder probeert de originele afbeelding te decoderen met `sample` als invoervector
+ * We voorspellen op basis van de invoervector `z_mean` en `z_log_sigma` (in plaats van de standaardafwijking zelf te voorspellen, voorspellen we de logaritme ervan)
+ * We nemen een vector `sample` uit de verdeling N(z<sub>gemiddelde</sub>,exp(z<sub>log\_sigma</sub>))
+ * De decoder probeert de oorspronkelijke afbeelding te decoderen met `sample` als invoervector
 
- <img src="../../../../../translated_images/nl/vae.464c465a5b6a9e25.webp" width="50%">
+ <img src="../../../../../translated_images/nl/vae.464c465a5b6a9e25.webp" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
-> Afbeelding van [deze blogpost](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) door Isaak Dykeman
+> Afbeelding afkomstig uit [dit blogbericht](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) van Isaak Dykeman
 
-Variational autoencoders gebruiken een complexe verliesfunctie die uit twee delen bestaat:
+Variational auto-encoders gebruiken een complexe verliesfunctie die uit twee delen bestaat:
 
-* **Reconstructieverlies** is de verliesfunctie die aangeeft hoe dicht een gereconstrueerde afbeelding bij het doel ligt (dit kan Mean Squared Error, of MSE, zijn). Dit is dezelfde verliesfunctie als bij normale autoencoders.
-* **KL-verlies**, dat ervoor zorgt dat de verdeling van de latente variabelen dicht bij een normale verdeling blijft. Het is gebaseerd op het concept van [Kullback-Leibler-divergentie](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) - een maatstaf om te schatten hoe vergelijkbaar twee statistische verdelingen zijn.
+* **Reconstructieverlies** is de verliesfunctie die aangeeft hoe dicht een gereconstrueerde afbeelding bij de doelafbeelding ligt (dit kan Mean Squared Error (MSE) zijn). Dit is dezelfde verliesfunctie als bij gewone auto-encoders.
+* **KL-verlies**, dat ervoor zorgt dat de verdelingen van latente variabelen dicht bij een normale verdeling blijven. Het is gebaseerd op het begrip [Kullback-Leibler-divergentie](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) — een maat om in te schatten hoe vergelijkbaar twee statistische verdelingen zijn.
 
-Een belangrijk voordeel van VAEs is dat ze ons in staat stellen relatief eenvoudig nieuwe afbeeldingen te genereren, omdat we weten uit welke verdeling we latente vectoren moeten nemen. Bijvoorbeeld, als we een VAE trainen met een 2D latente vector op MNIST, kunnen we vervolgens de componenten van de latente vector variëren om verschillende cijfers te krijgen:
+Een belangrijk voordeel van VAE's is dat we er relatief eenvoudig nieuwe afbeeldingen mee kunnen genereren, omdat we weten uit welke verdeling we latente vectoren moeten trekken. Als we bijvoorbeeld een VAE met een 2D-latente vector trainen op MNIST, kunnen we vervolgens de componenten van de latente vector variëren om verschillende cijfers te krijgen:
 
 <img alt="vaemnist" src="../../../../../translated_images/nl/vaemnist.cab9e602dc08dc50.webp" width="50%"/>
 
-> Afbeelding door [Dmitry Soshnikov](http://soshnikov.com)
+> Afbeelding van [Dmitry Soshnikov](http://soshnikov.com)
 
-Let op hoe afbeeldingen in elkaar overlopen, terwijl we latente vectoren uit verschillende delen van de latente parametersruimte halen. We kunnen deze ruimte ook in 2D visualiseren:
+Let op hoe afbeeldingen in elkaar overvloeien wanneer we latente vectoren uit verschillende delen van de latente parameterruimte nemen. We kunnen deze ruimte ook in 2D visualiseren:
 
 <img alt="vaemnist cluster" src="../../../../../translated_images/nl/vaemnist-diag.694315f775d5d666.webp" width="50%"/> 
 
-> Afbeelding door [Dmitry Soshnikov](http://soshnikov.com)
+> Afbeelding van [Dmitry Soshnikov](http://soshnikov.com)
 
-## ✍️ Oefeningen: Autoencoders
+## ✍️ Oefeningen: auto-encoders
 
-Leer meer over autoencoders in de bijbehorende notebooks:
+Leer meer over auto-encoders in deze bijbehorende notebooks:
 
-* [Autoencoders in TensorFlow](AutoencodersTF.ipynb)
-* [Autoencoders in PyTorch](AutoEncodersPyTorch.ipynb)
+* [Auto-encoders in TensorFlow](AutoencodersTF.ipynb)
+* [Auto-encoders in PyTorch](AutoEncodersPyTorch.ipynb)
 
-## Eigenschappen van Autoencoders
+De VAE-sectie in de TensorFlow-notebook gebruikt verouderde API's voor de grafiekmodus en is niet compatibel met Keras 3. Gebruik voor een actuele implementatie het [Keras VAE-voorbeeld](https://keras.io/examples/generative/vae/).
 
-* **Dataspecifiek** - ze werken alleen goed met het type afbeeldingen waarop ze zijn getraind. Bijvoorbeeld, als we een superresolutienetwerk trainen op bloemen, zal het niet goed werken op portretten. Dit komt omdat het netwerk een afbeelding met hogere resolutie kan produceren door fijne details te halen uit kenmerken die zijn geleerd uit de trainingsdataset.
-* **Verlieslatend** - de gereconstrueerde afbeelding is niet hetzelfde als de originele afbeelding. De aard van het verlies wordt bepaald door de *verliesfunctie* die tijdens het trainen wordt gebruikt.
-* Werkt op **ongelabelde data**
+## Eigenschappen van auto-encoders
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/18)
+* **Datasetspecifiek** — ze werken alleen goed met het soort afbeeldingen waarop ze zijn getraind. Als we bijvoorbeeld een superresolutienetwerk trainen op bloemen, werkt het niet goed op portretten. Dit komt doordat het netwerk afbeeldingen met een hogere resolutie kan maken door fijne details te halen uit kenmerken die het uit de trainingsdataset heeft geleerd.
+* **Met verlies** — de gereconstrueerde afbeelding is niet hetzelfde als de oorspronkelijke afbeelding. De aard van het verlies wordt bepaald door de *verliesfunctie* die tijdens het trainen wordt gebruikt
+* Werkt met **ongelabelde gegevens**
+
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ai/quiz/18)
 
 ## Conclusie
 
-In deze les heb je geleerd over de verschillende soorten autoencoders die beschikbaar zijn voor de AI-wetenschapper. Je hebt geleerd hoe je ze kunt bouwen en hoe je ze kunt gebruiken om afbeeldingen te reconstrueren. Je hebt ook geleerd over de VAE en hoe je deze kunt gebruiken om nieuwe afbeeldingen te genereren.
+In deze les heb je kennisgemaakt met de verschillende soorten auto-encoders die beschikbaar zijn voor AI-wetenschappers. Je hebt geleerd hoe je ze bouwt en gebruikt om afbeeldingen te reconstrueren. Ook heb je geleerd over de VAE en hoe je die gebruikt om nieuwe afbeeldingen te genereren.
 
 ## 🚀 Uitdaging
 
-In deze les heb je geleerd over het gebruik van autoencoders voor afbeeldingen. Maar ze kunnen ook worden gebruikt voor muziek! Bekijk het Magenta-project [MusicVAE](https://magenta.tensorflow.org/music-vae), dat autoencoders gebruikt om muziek te leren reconstrueren. Doe enkele [experimenten](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) met deze bibliotheek om te zien wat je kunt creëren.
+In deze les heb je geleerd hoe je auto-encoders voor afbeeldingen gebruikt. Ze kunnen echter ook voor muziek worden gebruikt! Bekijk het project van Magenta: [MusicVAE](https://magenta.tensorflow.org/music-vae) ; dit project gebruikt auto-encoders om muziek te leren reconstrueren. Voer enkele [experimenten](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) uit met deze bibliotheek en ontdek wat je kunt maken.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Lees meer over autoencoders in deze bronnen:
+Lees ter naslag meer over auto-encoders in deze bronnen:
 
-* [Building Autoencoders in Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
-* [Blogpost op NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
-* [Variational Autoencoders Explained](https://kvfrans.com/variational-autoencoders-explained/)
-* [Conditional Variational Autoencoders](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
+* [Auto-encoders bouwen in Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
+* [Blogbericht op NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
+* [Variational auto-encoders uitgelegd](https://kvfrans.com/variational-autoencoders-explained/)
+* [Conditionele variational auto-encoders](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
 
 ## Opdracht
 
-Aan het einde van [deze notebook met TensorFlow](AutoencodersTF.ipynb) vind je een 'taak' - gebruik deze als je opdracht.
+Aan het einde van [deze notebook met TensorFlow](AutoencodersTF.ipynb)vind je een 'task' — gebruik die als opdracht.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

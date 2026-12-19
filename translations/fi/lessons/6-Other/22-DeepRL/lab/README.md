@@ -1,16 +1,34 @@
+# Mountain Carin kouluttaminen pakoon
+
+Harjoitustehtävä [Tekoälyn perusteet -opetussuunnitelmasta](https://github.com/microsoft/ai-for-beginners).
+
+## Tehtävä
+
+Tavoitteesi on kouluttaa RL-agentti ohjaamaan [Mountain Caria](https://gymnasium.farama.org/environments/classic_control/mountain_car/) Gymnasiumissa.
+
+<img alt="Mountain Car" src="../../../../../../translated_images/fi/mountaincar.f7b7a7f6d4f9933b.webp" width="300"/>
+
 ## Ympäristö
 
-Mountain Car -ympäristö koostuu autosta, joka on jumissa laaksossa. Tavoitteesi on hypätä ulos laaksosta ja saavuttaa lippu. Voit suorittaa seuraavat toiminnot: kiihdyttää vasemmalle, kiihdyttää oikealle tai olla tekemättä mitään. Voit havainnoida auton sijaintia x-akselilla ja sen nopeutta.
+Mountain Carissa auto on loukussa laakson pohjalla. Tavoitteena on päästä oikealla olevalle rinteelle lipun luo. Toiminnot ovat kiihdyttäminen vasemmalle, kiihdyttäminen oikealle ja kiihdyttämättä jättäminen. Havaintoina ovat sijainti ja nopeus. Jokaisesta askeleesta saa palkkion -1; jakso päättyy, kun tavoite saavutetaan, tai katkaistaan aikarajan täyttyessä.
 
-## Aloitus Notebook
+## Aloitusmuistikirja
 
-Aloita harjoitus avaamalla [MountainCar.ipynb](MountainCar.ipynb)
+Aloita harjoitus avaamalla tiedosto [MountainCar.ipynb](MountainCar.ipynb)
 
-## Oppimispisteet
+## Tehtävä
 
-Tämän harjoituksen aikana sinun pitäisi oppia, että RL-algoritmien soveltaminen uuteen ympäristöön on usein melko suoraviivaista, koska OpenAI Gymillä on sama käyttöliittymä kaikille ympäristöille, eikä algoritmit suurelta osin riipu ympäristön luonteesta. Voit jopa jäsentää Python-koodin siten, että mikä tahansa ympäristö voidaan välittää RL-algoritmille parametrina.
+Muokkaa oppitunnin CartPole-koodia Mountain Caria varten. Gymnasium tarjoaa kaikille ympäristöille saman käyttöliittymän, mutta algoritmisi on silti sovitettava kunkin ympäristön havaintoihin, toimintoihin, palkkioihin ja päättymisehtoihin. Mountain Carissa on kaksi havaintoa (sijainti ja nopeus) ja kolme toimintoa, ja sen palkkiot eroavat CartPolen palkkioista.
+
+Kun olet valmis, testaa koulutettua toimintapolitiikkaasi useissa erillisissä jaksoissa ja vertaa sitä muistikirjan satunnaiseen vertailutasoon. Merkitse muistiin satunnaissiemenet ja asetukset, jotta muut voivat toistaa ajon.
+
+## Yhteenveto
+
+Gymnasium tarjoaa kaikille ympäristöille saman käyttöliittymän, joten RL-algoritmin kokeileminen uudessa ympäristössä on usein suoraviivaista. Sinun on silti tarkistettava, että algoritmi sopii ympäristön havaintoihin, toimintoihin ja palkkioihin.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

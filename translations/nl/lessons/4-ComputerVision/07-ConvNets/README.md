@@ -1,60 +1,65 @@
-# Convolutionele Neurale Netwerken
+# Convolutionele neurale netwerken
 
-We hebben eerder gezien dat neurale netwerken behoorlijk goed zijn in het verwerken van afbeeldingen, en zelfs een perceptron met één laag kan handgeschreven cijfers uit de MNIST-dataset met redelijke nauwkeurigheid herkennen. De MNIST-dataset is echter heel bijzonder, omdat alle cijfers gecentreerd zijn in de afbeelding, wat de taak eenvoudiger maakt.
+We hebben eerder gezien dat neurale netwerken goed met afbeeldingen overweg kunnen en dat zelfs een perceptron met één laag handgeschreven cijfers uit de MNIST-dataset met een redelijke nauwkeurigheid kan herkennen. De MNIST-dataset is echter heel bijzonder: alle cijfers staan midden in de afbeelding, waardoor de taak eenvoudiger wordt.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/13)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ai/quiz/13)
 
-In het echte leven willen we objecten op een afbeelding kunnen herkennen, ongeacht hun exacte locatie in de afbeelding. Computer vision verschilt van generieke classificatie, omdat we bij het zoeken naar een bepaald object in een afbeelding de afbeelding scannen op zoek naar specifieke **patronen** en hun combinaties. Bijvoorbeeld, bij het zoeken naar een kat kijken we eerst naar horizontale lijnen, die snorharen kunnen vormen, en vervolgens kan een bepaalde combinatie van snorharen ons vertellen dat het daadwerkelijk een afbeelding van een kat is. De relatieve positie en aanwezigheid van bepaalde patronen is belangrijk, niet hun exacte positie in de afbeelding.
+In de praktijk willen we objecten op een afbeelding kunnen herkennen, ongeacht hun precieze locatie. Computer vision verschilt van algemene classificatie, omdat we, wanneer we een bepaald object op de afbeelding proberen te vinden, de afbeelding scannen op zoek naar specifieke **patronen** en hun combinaties. Wanneer we bijvoorbeeld een kat zoeken, kijken we eerst naar horizontale lijnen die snorharen kunnen vormen. Een bepaalde combinatie van snorharen kan ons vervolgens vertellen dat het daadwerkelijk om een afbeelding van een kat gaat. De relatieve positie en aanwezigheid van bepaalde patronen zijn belangrijk, niet hun precieze positie op de afbeelding.
 
-Om patronen te extraheren, maken we gebruik van het concept van **convolutionele filters**. Zoals je weet, wordt een afbeelding weergegeven door een 2D-matrix, of een 3D-tensor met kleurendiepte. Het toepassen van een filter betekent dat we een relatief kleine **filterkernel**-matrix nemen, en voor elke pixel in de originele afbeelding het gewogen gemiddelde berekenen met naburige punten. Dit kun je zien als een klein venster dat over de hele afbeelding schuift en alle pixels gemiddeld volgens de gewichten in de filterkernel-matrix.
+Om patronen te extraheren, gebruiken we het begrip **convolutionele filters**. Zoals je weet, wordt een afbeelding weergegeven door een 2D-matrix of een 3D-tensor met kleurdiepte. Een filter toepassen betekent dat we een relatief kleine **filterkern** matrix nemen en voor elke pixel in de oorspronkelijke afbeelding het gewogen gemiddelde met aangrenzende punten berekenen. We kunnen dit zien als een klein venster dat over de hele afbeelding schuift en alle pixels middelt volgens de gewichten in de filterkernmatrix.
 
-![Verticaal Randfilter](../../../../../translated_images/nl/filter-vert.b7148390ca0bc356.webp) | ![Horizontaal Randfilter](../../../../../translated_images/nl/filter-horiz.59b80ed4feb946ef.webp)
+![Filter voor verticale randen](../../../../../translated_images/nl/filter-vert.b7148390ca0bc356.webp) | ![Filter voor horizontale randen](../../../../../translated_images/nl/filter-horiz.59b80ed4feb946ef.webp)
 ----|----
 
-> Afbeelding door Dmitry Soshnikov
+> Afbeelding van Dmitry Soshnikov
 
-Als we bijvoorbeeld 3x3 verticale en horizontale randfilters toepassen op de MNIST-cijfers, kunnen we highlights (bijvoorbeeld hoge waarden) krijgen waar verticale en horizontale randen in onze originele afbeelding zijn. Deze twee filters kunnen dus worden gebruikt om "te zoeken naar" randen. Op dezelfde manier kunnen we verschillende filters ontwerpen om andere laag-niveau patronen te zoeken:
+Als we bijvoorbeeld filters van 3x3 toepassen voor verticale en horizontale randen op de MNIST-cijfers, krijgen we highlights ((bijv. hoge waarden)) op de plaatsen waar zich verticale en horizontale randen in de oorspronkelijke afbeelding bevinden. Deze twee filters kunnen dus worden gebruikt om naar randen te 'zoeken'. Op vergelijkbare wijze kunnen we verschillende filters ontwerpen om naar andere patronen op laag niveau te zoeken:
 
 <img src="../../../../../translated_images/nl/lmfilters.ea9e4868a82cf74c.webp" width="500" align="center"/>
 
-> Afbeelding van [Leung-Malik Filter Bank](https://www.robots.ox.ac.uk/~vgg/research/texclass/filters.html)
 
-Hoewel we de filters handmatig kunnen ontwerpen om bepaalde patronen te extraheren, kunnen we het netwerk ook zo ontwerpen dat het de patronen automatisch leert. Dit is een van de belangrijkste ideeën achter CNN.
+> Afbeelding van [Leung-Malik-filterbank](https://www.robots.ox.ac.uk/~vgg/research/texclass/filters.html)
 
-## Belangrijkste ideeën achter CNN
+Hoewel we de filters handmatig kunnen ontwerpen om bepaalde patronen te extraheren, kunnen we het netwerk ook zo ontwerpen dat het de patronen automatisch leert. Dit is een van de belangrijkste ideeën achter CNN's.
+
+## Belangrijkste ideeën achter CNN's
 
 De werking van CNN's is gebaseerd op de volgende belangrijke ideeën:
 
-* Convolutionele filters kunnen patronen extraheren.
-* We kunnen het netwerk zo ontwerpen dat de filters automatisch worden getraind.
-* We kunnen dezelfde aanpak gebruiken om patronen te vinden in hoog-niveau kenmerken, niet alleen in de originele afbeelding. Hierdoor werkt de CNN-functie-extractie op een hiërarchie van kenmerken, beginnend bij laag-niveau pixelcombinaties tot hoog-niveau combinaties van afbeeldingsonderdelen.
+* Convolutionele filters kunnen patronen extraheren
+* We kunnen het netwerk zo ontwerpen dat de filters automatisch worden getraind
+* We kunnen dezelfde aanpak gebruiken om patronen in kenmerken op hoog niveau te vinden, niet alleen in de oorspronkelijke afbeelding. Zo werkt kenmerkextractie in CNN's op basis van een hiërarchie van kenmerken, beginnend met combinaties van pixels op laag niveau en oplopend tot combinaties op hoger niveau van afbeeldingsonderdelen.
 
-![Hiërarchische Functie-extractie](../../../../../translated_images/nl/FeatureExtractionCNN.d9b456cbdae7cb64.webp)
+![Hiërarchische kenmerkextractie](../../../../../translated_images/nl/FeatureExtractionCNN.d9b456cbdae7cb64.webp)
 
-> Afbeelding uit [een paper van Hislop-Lynch](https://www.semanticscholar.org/paper/Computer-vision-based-pedestrian-trajectory-Hislop-Lynch/26e6f74853fc9bbb7487b06dc2cf095d36c9021d), gebaseerd op [hun onderzoek](https://dl.acm.org/doi/abs/10.1145/1553374.1553453)
+> Afbeelding uit [een artikel van Hislop-Lynch](https://www.semanticscholar.org/paper/Computer-vision-based-pedestrian-trajectory-Hislop-Lynch/26e6f74853fc9bbb7487b06dc2cf095d36c9021d), gebaseerd op [hun onderzoek](https://dl.acm.org/doi/abs/10.1145/1553374.1553453)
 
-## ✍️ Oefeningen: Convolutionele Neurale Netwerken
+## ✍️ Oefeningen: convolutionele neurale netwerken
 
-Laten we verder onderzoeken hoe convolutionele neurale netwerken werken en hoe we trainbare filters kunnen bereiken door de bijbehorende notebooks door te werken:
+Laten we verder onderzoeken hoe convolutionele neurale netwerken werken en hoe we trainbare filters kunnen realiseren door de bijbehorende notebooks te doorlopen:
 
-* [Convolutionele Neurale Netwerken - PyTorch](ConvNetsPyTorch.ipynb)
-* [Convolutionele Neurale Netwerken - TensorFlow](ConvNetsTF.ipynb)
+* [Convolutionele neurale netwerken - PyTorch](ConvNetsPyTorch.ipynb)
+* [Convolutionele neurale netwerken - TensorFlow](ConvNetsTF.ipynb)
 
-## Piramide-architectuur
+## Piramidearchitectuur
 
-De meeste CNN's die worden gebruikt voor beeldverwerking volgen een zogenaamde piramide-architectuur. De eerste convolutionele laag die wordt toegepast op de originele afbeeldingen heeft meestal een relatief klein aantal filters (8-16), die overeenkomen met verschillende pixelcombinaties, zoals horizontale/verticale lijnen of strepen. Op het volgende niveau verkleinen we de ruimtelijke dimensie van het netwerk en vergroten we het aantal filters, wat overeenkomt met meer mogelijke combinaties van eenvoudige kenmerken. Met elke laag, naarmate we dichter bij de uiteindelijke classifier komen, nemen de ruimtelijke dimensies van de afbeelding af en groeit het aantal filters.
+De meeste CNN's die voor beeldverwerking worden gebruikt, volgen een zogenoemde piramidearchitectuur. De eerste convolutionele laag die op de oorspronkelijke afbeeldingen wordt toegepast, heeft doorgaans een relatief klein aantal filters (8-16) (8-16), die overeenkomen met verschillende pixelcombinaties, zoals horizontale/en verticale lijnsegmenten. Op het volgende niveau verkleinen we de ruimtelijke dimensie van het netwerk en vergroten we het aantal filters, wat overeenkomt met meer mogelijke combinaties van eenvoudige kenmerken. Bij elke laag nemen de ruimtelijke dimensies van de afbeelding af en groeit het aantal filters naarmate we de uiteindelijke classifier naderen.
 
-Als voorbeeld bekijken we de architectuur van VGG-16, een netwerk dat in 2014 een nauwkeurigheid van 92,7% behaalde in de top-5 classificatie van ImageNet:
+Laten we als voorbeeld eens kijken naar de architectuur van VGG-16, een netwerk dat in 2014 een top-5-classificatienauwkeurigheid van 92,7% behaalde op ImageNet:
 
-![ImageNet Lagen](../../../../../translated_images/nl/vgg-16-arch1.d901a5583b3a51ba.webp)
+![ImageNet-lagen](../../../../../translated_images/nl/vgg-16-arch1.d901a5583b3a51ba.webp)
 
-![ImageNet Piramide](../../../../../translated_images/nl/vgg-16-arch.64ff2137f50dd49f.webp)
+![ImageNet-piramide](../../../../../translated_images/nl/vgg-16-arch.64ff2137f50dd49f.webp)
 
 > Afbeelding van [Researchgate](https://www.researchgate.net/figure/Vgg16-model-structure-To-get-the-VGG-NIN-model-we-replace-the-2-nd-4-th-6-th-7-th_fig2_335194493)
 
-## Best Bekende CNN-Architecturen
+## Bekendste CNN-architecturen
 
-[Ga verder met je studie over de best bekende CNN-architecturen](CNN_Architectures.md)
+[Ga verder met je studie van de bekendste CNN-architecturen](CNN_Architectures.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,28 @@
-# Liikkeiden havaitseminen optisella virtausmenetelmällä
+# Liikkeiden tunnistaminen optisen virtauksen avulla
 
-Lab-tehtävä [AI for Beginners Curriculum](https://aka.ms/ai-beginners) -materiaalista.
+Laboratoriotehtävä kurssilta [AI for Beginners -opetussuunnitelmasta](https://aka.ms/ai-beginners).
 
 ## Tehtävä
 
-Katso [tämä video](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/palm-movement.mp4), jossa henkilön kämmen liikkuu vasemmalle/oikealle/ylös/alas vakaalla taustalla.
+Tarkastele [tätä videota](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/palm-movement.mp4), jossa henkilön kämmen liikkuu vasemmalle/oikealle/ylös/alas vakaata taustaa vasten.
 
-**Tavoitteesi** on käyttää optista virtausta määrittämään, mitkä videon osat sisältävät ylös/alas/vasen/oikea liikkeitä.
+<img src="../../../../../../translated_images/fi/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Palm Movement Frame"/>
 
-**Lisätavoite** olisi seurata kämmenen/sormen liikettä ihonvärin perusteella, kuten kuvattu [tässä blogikirjoituksessa](https://dev.to/amarlearning/finger-detection-and-tracking-using-opencv-and-python-586m) tai [tässä](http://www.benmeline.com/finger-tracking-with-opencv-and-python/).
+**Tavoitteenasi** olisi pystyä käyttämään optista virtausta sen määrittämiseen, mitkä videon osat sisältävät liikkeitä suuntiin ylös/alas/vasemmalle/oikealle.
 
-## Aloitusnotebook
+**Jatkotavoitteena** olisi seurata kämmenen/ja sormien liikettä ihonsävyn avulla, kuten kuvataan [tässä blogikirjoituksessa](https://dev.to/amarlearning/finger-detection-and-tracking-using-opencv-and-python-586m) tai [täällä.](http://www.benmeline.com/finger-tracking-with-opencv-and-python/).
 
-Aloita lab-tehtävä avaamalla [MovementDetection.ipynb](MovementDetection.ipynb)
+## Aloitusmuistikirja
 
-## Oppimispiste
+Aloita laboratorio avaamalla [MovementDetection.ipynb](MovementDetection.ipynb)
 
-Joskus suhteellisen monimutkaiset tehtävät, kuten liikkeen havaitseminen tai sormenpään tunnistaminen, voidaan ratkaista pelkästään tietokonenäön avulla. Siksi on erittäin hyödyllistä tietää, mitä kirjastot, kuten OpenCV, voivat tehdä.
+## Yhteenveto
+
+Joskus suhteellisen monimutkaiset tehtävät, kuten liikkeiden tai sormenpäiden tunnistaminen, voidaan ratkaista pelkän konenäön avulla. Siksi on erittäin hyödyllistä tietää, mitä OpenCV:n kaltaiset kirjastot osaavat tehdä.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

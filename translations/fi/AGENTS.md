@@ -1,317 +1,245 @@
 # AGENTS.md
 
+Ohjeet tekoälykoodausagenteille ja niiden kanssa työskenteleville henkilöille **AI for Beginners**. Lue tämä tiedosto ennen muutosten tekemistä. Käsin osallistuvien kannattaa lukea myös [CONTRIBUTING.md](./CONTRIBUTING.md) samoin.
+
+Viimeksi tarkistettu: 2026-12-12. Jos uudempi päivätty lähde (palveluntarjoajan elinkaarisivu tai kirjaston julkaisutiedot) on ristiriidassa tämän tiedoston kanssa, uudempi lähde on oikeassa. Päivitä sitten tämä tiedosto.
+
+## Aina voimassa olevat säännöt
+
+1. **Vain englanniksi. Älä koskaan muokkaa käännöksiä.** Kaikki käännökset tuotetaan automaattisesti palvelulla [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Älä luo, muokkaa, nimeä uudelleen, siirrä tai poista käännettyä tiedostoa. Lähetä kieltä koskeva palaute Co-op Translator -projektiin, älä tähän tietovarastoon. Katso [Käännökset luodaan automaattisesti](#translations-are-generated-automatically).
+2. **Ei vanhentuneita malleja.** Mikään esimerkissä, harjoituksessa, laboratoriossa tai ohjeessa käytetty malli ei saa olla vanhentunut, käytöstä poistettu, vanha tai esikatseluvaiheessa. Jokaisen mallin julkaistun saatavuuden olisi hyvä jatkua vähintään kuusi kuukautta. Kun löydät vanhentuneen mallin, korvaa se, suorita sitten uudelleen kaikki sitä käyttävät koodiesimerkit ja harjoitukset ja korjaa ne, kunnes ne kaikki toimivat. Katso [Mallien on oltava ajantasaisia ja tuettuja](#models-must-be-current-and-supported).
+3. **Kerro, mitä suoritit.** Suorita tekemäsi muutokset. Merkitse jokainen tarkistus `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` tai `NOT RUN`, äläkä koskaan esitä toista toisena. Katso [Näyttö](#evidence-what-ran-and-what-did-not).
+4. **Kirjoita aloittelijoille.** Käytä selkeitä sanoja ja lyhyitä vaiheita ja selitä jokainen termi, kun se esiintyy ensimmäisen kerran.
+5. **Pidä salaisuudet ja yksityiset lähteet poissa tietovarastosta.** Älä sisällytä koodiin, muistikirjoihin, tallennettuihin tuloksiin tai dokumentteihin avaimia, tokeneita, päätepisteitä, henkilötietoja tai yksityisten pakettivarastojen URL-osoitteita.
+6. **Kysy ensin** ennen riippuvuuden lisäämistä, oppitunnin tai muistikirjan poistamista, kurssin rakenteen muuttamista tai minkään kohteessa `.github/`.
+7. **Älä työnnä muutoksia, yhdistä, sulje tai kommentoi GitHubissa** ellei toimeksiantajasi pyydä sitä.
+
 ## Projektin yleiskatsaus
 
-AI for Beginners on kattava 12 viikon, 24 oppitunnin kurssi, joka käsittelee tekoälyn perusteita. Tämä opetusmateriaali sisältää käytännön oppitunteja Jupyter Notebooks -ympäristössä, kyselyitä ja käytännön harjoituksia. Kurssi kattaa:
+AI for Beginners on maksuton 12 viikon ja 24 oppitunnin opetussuunnitelma. Jokaisella oppitunnilla on lukumateriaalia ja Jupyter-muistikirjoja (monet sekä PyTorchilla että TensorFlow’lla/Keras), joidenkin aiheiden laboratoriotehtäviä ja tietovisa. Oppijat ovat aloittelijoita, ja monet ovat opiskelijoita, jotka työskentelevät ensimmäisen projektinsa parissa.
 
-- Symbolinen tekoäly: Tiedon esitys ja asiantuntijajärjestelmät
-- Neuroverkot ja syväoppiminen TensorFlow- ja PyTorch-työkaluilla
-- Tietokonenäön tekniikat ja arkkitehtuurit
-- Luonnollisen kielen käsittely (NLP), mukaan lukien transformerit ja BERT
-- Erikoisaiheet: geneettiset algoritmit, vahvistusoppiminen, monen agentin järjestelmät
-- Tekoälyn etiikka ja vastuullisen tekoälyn periaatteet
+Aiheet: symbolinen tekoäly ja asiantuntijajärjestelmät, neuroverkot, tietokonenäkö, luonnollisen kielen käsittely, geneettiset algoritmit, vahvistusoppiminen, moniagenttijärjestelmät ja tekoälyn etiikka. Valinnaiset lisämateriaalit, joissa käytetään isännöityjä malleja, ilmoittavat siitä oppitunnin alussa, sillä ne voivat maksaa.
 
-**Keskeiset teknologiat:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (kyselysovellusta varten)
+Keskeiset teknologiat: Python, Jupyter, PyTorch, TensorFlow ja Keras, OpenCV, scikit-learn, Gensim ja Hugging Face Transformers. Tietovisassa käytetään Vue 3:a, Viteä ja Playwrightia. Dokumentaatiosivusto on rakennettu Docsifylla lähteestä `index.html` ja julkaistu osoitteessa <https://microsoft.github.io/AI-For-Beginners/>.
 
-**Arkkitehtuuri:** Opetusmateriaalin arkisto, jossa Jupyter Notebooks -tiedostot on järjestetty aihealueittain, täydennetty Vue.js-pohjaisella kyselysovelluksella ja laajalla monikielisellä tuella.
+## Tietovaraston rakenne
 
-## Asennuskomennot
-
-### Ensisijainen kehitysympäristö (Python/Jupyter)
-
-Kurssi on suunniteltu toimimaan Pythonin ja Jupyter Notebooks -ympäristön kanssa. Suositeltu tapa on käyttää minicondaa:
-
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
-
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Vaihtoehto: devcontainerin käyttö
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Kyselysovelluksen asennus
-
-Kyselysovellus on erillinen Vue.js-sovellus, joka sijaitsee hakemistossa `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Kehitystyön kulku
-
-### Työskentely Jupyter Notebooks -ympäristössä
-
-1. **Paikallinen kehitys:**
-   - Aktivoi conda-ympäristö: `conda activate ai4beg`
-   - Käynnistä Jupyter: `jupyter notebook` tai `jupyter lab`
-   - Siirry oppituntikansioihin ja avaa `.ipynb`-tiedostot
-   - Suorita solut vuorovaikutteisesti oppituntien seuraamiseksi
-
-2. **VS Code Python-laajennuksella:**
-   - Avaa arkisto VS Codessa
-   - Asenna Python-laajennus
-   - VS Code tunnistaa ja käyttää automaattisesti conda-ympäristöä
-   - Avaa `.ipynb`-tiedostot suoraan VS Codessa
-
-3. **Pilvikehitys:**
-   - **GitHub Codespaces:** Klikkaa "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Käytä README-tiedoston Binder-painiketta käynnistääksesi selaimessa
-   - Huomio: Binderilla on rajalliset resurssit ja joitakin verkkopääsyrajoituksia
-
-### GPU-tuki edistyneille oppitunneille
-
-Myöhemmät oppitunnit hyötyvät merkittävästi GPU-kiihdytyksestä:
-
-- **Azure Data Science VM:** Käytä NC-sarjan virtuaalikoneita, joissa on GPU-tuki
-- **Azure Machine Learning:** Käytä muistikirjaominaisuuksia GPU-laskennan kanssa
-- **Google Colab:** Lataa muistikirjat yksitellen (ilmainen GPU-tuki saatavilla)
-
-### Kyselysovelluksen kehitys
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Testausohjeet
-
-Tämä on opetusmateriaali, joka keskittyy oppimissisältöön eikä ohjelmistotestaukseen. Perinteistä testipakettia ei ole.
-
-### Vahvistusmenetelmät:
-
-1. **Jupyter Notebooks:** Suorita solut järjestyksessä varmistaaksesi, että koodiesimerkit toimivat
-2. **Kyselysovelluksen testaus:** Manuaalinen testaus kehityspalvelimen kautta
-3. **Käännösten tarkistus:** Tarkista käännetty sisältö `translations/`-kansiossa
-4. **Kyselysovelluksen linttaus:** `npm run lint` hakemistossa `etc/quiz-app/`
-
-### Koodiesimerkkien suorittaminen:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Koodityyli
-
-### Python-koodityyli
-
-- Standardit Python-käytännöt opetusmateriaalille
-- Selkeä, helposti luettava koodi, joka painottaa oppimista optimoinnin sijaan
-- Kommentit, jotka selittävät keskeiset käsitteet
-- Jupyter Notebook -ystävällinen: solujen tulisi olla mahdollisimman itsenäisiä
-- Ei tiukkoja linttausvaatimuksia oppituntisisällölle
-
-### JavaScript/Vue.js (kyselysovellus)
-
-- ESLint-konfiguraatio tiedostossa `etc/quiz-app/package.json`
-- Suorita `npm run lint` tarkistaaksesi ja korjataksesi ongelmat automaattisesti
-- Vue 2.x -käytännöt
-- Komponenttipohjainen arkkitehtuuri
-
-### Tiedostojen järjestely
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Rakennus ja käyttöönotto
+| Osa | Kansio | Oppitunnit |
+|---|---|---|
+| Käyttöönotto | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Johdanto | `lessons/1-Intro/` | 01 Tekoälyn johdanto ja historia |
+| II. Symbolinen tekoäly | `lessons/2-Symbolic/` | 02 Tiedon esittäminen ja asiantuntijajärjestelmät |
+| III. Neuroverkot | `lessons/3-NeuralNetworks/` | 03 Perceptron, 04 Oma kehys, 05 PyTorch, Keras ja ylisovittaminen |
+| IV. Tietokonenäkö | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN:t, 08 Siirto-oppiminen, 09 Autoenkooderit ja VAE:t, 10 GANit ja tyylinsiirto, 11 Kohteiden tunnistus, 12 Segmentointi, 12a valinnainen MAI-kuvalaboratorio (`X1-MAIVision`, isännöity, maksullinen) |
+| V. Luonnollisen kielen käsittely | `lessons/5-NLP/` | 13 Tekstin esittäminen, 14 Upotukset, 15 Kielen mallintaminen, 16 RNN:t, 17 Generatiiviset verkot, 18 Transformers ja BERT, 19 Nimettyjen entiteettien tunnistus, 20 Suuret kielimallit |
+| VI. Muut tekniikat | `lessons/6-Other/` | 21 Geneettiset algoritmit, 22 Syvä vahvistusoppiminen, 23 Moniagenttijärjestelmät |
+| VII. Etiikka | `lessons/7-Ethics/` | 24 Tekoälyn etiikka ja vastuullinen tekoäly |
+| VIII. Lisämateriaalit | `lessons/X-Extras/` | 25 Multimodaaliset verkot, CLIP ja VQGAN (`X1-MultiModal`). Valinnaiset laboratoriot: Foundry Local (`X2-FoundryLocal`, toimii omalla tietokoneellasi), Microsoft Foundry (`X3-Foundry`, isännöity, maksullinen) ja upotukset paikallisella mallilla (`X4-Embeddings`) |
 
-### Jupyter-sisältö
+Oppitunnin kansiossa on tavallisesti `README.md`, yksi tai useampi muistikirja (`*.ipynb`), ja joskus `lab/` kansio, jossa on oma `README.md`. Juurihakemiston [README.md](./README.md) sisältää auktoritatiivisen oppituntitaulukon linkkeineen.
 
-Rakennusprosessia ei tarvita - Jupyter Notebooks -tiedostot suoritetaan suoraan.
+## Käännökset luodaan automaattisesti
 
-### Kyselysovellus
+Kaikki tämän kurssin käännökset tekee automaattisesti [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) englanninkielisestä lähteestä. Käsittele jokaista käännettyä tiedostoa luotuna tulosteena.
+
+**Älä tee käännöksiin manuaalisia muutoksia.** Älä koskaan luo, muokkaa, nimeä uudelleen, siirrä, muotoile uudelleen tai poista seuraavia:
+
+- `translations/` ja `translated_images/` tietovaraston juurihakemistossa.
+- Kaikki muut kansiot, joiden nimi on `translations`, esimerkiksi `lessons/1-Intro/translations/` ja `etc/quiz-app/src/assets/translations/`. Viimeksi mainitussa on myös luodut englanninkieliset tietovisan tiedot sen `en/` kansiossa.
+- Kaikki tiedostot, joiden nimessä on kielikoodi, esimerkiksi `README.ja.md`.
+
+Manuaaliset muokkaukset korvautuvat seuraavalla käännösajolla, ja ne aiheuttavat eroja kieliversioiden välille.
+
+| Löysit | Toimi näin |
+|---|---|
+| Virheen englanninkielisessä oppitunnissa, muistikirjassa tai tietovisakysymyksessä | Korjaa englanninkielinen lähde täällä tehtävällä pull requestilla. Käännökset seuraavat automaattisesti. |
+| Virheellinen tai luonnoton sanamuoto, rikkoutunut muotoilu tai kääntämätöntä tekstiä jollakin kielellä | Älä korjaa käännettyä tiedostoa. Avaa issue projektissa [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Käytä **Käännöspalaute** -lomaketta. |
+| Pyyntö lisätä uusi kieli | Avaa issue Azure/co-op-translatorissa käyttäen **Kielituen pyyntö** -lomaketta. Tuetut [kielet](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) on lueteltu siellä. |
+| Luodun tietovisan JSON-tiedosto näyttää virheelliseltä tai vanhentuneelta | Muokkaa englanninkielistä lähdettä `etc/quiz-src/questions-en.txt`. Mainitse pull requestissa, että ylläpitäjän on luotava JSON uudelleen komennolla `etc/quiz-src/qzmkjson.py`. Älä muokkaa JSON-tiedostoa. |
+
+Agenttien säännöt:
+
+- Jätä nämä kansiot kaikkien haku-, korvaus-, muotoilu-, linkintarkistus-, muistikirjan suoritus- ja tilannevedostoimintojen ulkopuolelle. Yhdessä niissä on yli 90 % seuratuista tiedostoista, joten koko tietovaraston suodattamaton haku on hidas ja täynnä kohinaa.
+- Jos joku pyytää sinua muokkaamaan käännettyä tiedostoa, selitä tämä käytäntö ja ohjaa hänet sen sijaan tekemään issue Co-op Translator -projektiin.
+- Ennen kuin lopetat, suorita `git diff --name-only origin/main...HEAD` ja varmista, ettei mikään polku sisällä kohdetta `translations` tai `translated_images`.
+- Voit kloonata tietovaraston ilman käännöksiä käyttämällä juuren README-tiedostossa kuvattua harvaa uloskuittausta.
+
+## Mallien on oltava ajantasaisia ja tuettuja
+
+Tällä kurssilla opetetaan oikeilla malleilla, joten oppitunti, jossa mainitaan käytöstä poistettu malli, on virheellinen oppitunti. Näitä sääntöjä sovelletaan kaikkiin malleihin, joita **koodiesimerkki, harjoitus, laboratorio, tehtävä tai ”kokeile itse” -ohje** pyytää oppijaa käyttämään riippumatta siitä, onko malli isännöity vai toimiiko se paikallisesti.
+
+### Vaatimukset
+
+1. **Ei vanhentunut.** Malli ei saa palveluntarjoajansa oman elinkaaridokumentaation mukaan olla vanhentunut, vanhentumassa, käytöstä poistettu, vanha tai esikatseluvaiheessa. Vain yleisesti saatavilla olevat mallit hyväksytään.
+2. **Saatavuutta mieluiten vähintään kuusi kuukautta jäljellä.** Palveluntarjoajan tulee ilmoittaa, että malli pysyy saatavilla vähintään kuusi kuukautta tarkistuspäivästä. Tarkistuspäivä plus kuusi kalenterikuukautta on määräpäivä, ja sekä mallin vanhentumis- että käytöstäpoistopäivän on oltava sen jälkeen. Jos tarkistus tehdään 2026-12-11, määräpäivä on 2027-06-11. Jos mallin saatavuutta on jäljellä vähemmän aikaa, valitse toinen malli. Säilytä se vain, jos ylläpitäjä suostuu pull requestissa ja oppitunnilla kerrotaan, milloin sen tuki päättyy.
+3. **Näyttöä, ei muistinvaraisia tietoja.** Omat tietosi mallien nimistä, versioista ja käytöstäpoistopäivistä ovat vanhentuneita. Lue palveluntarjoajan ajantasainen elinkaarisivu ja kirjaa tarkka mallin nimi ja versio, alue ja käyttöönottotyyppi silloin kun niillä on merkitystä, lähdelinkki, tarkistuspäivä, tila sekä vanhentumis- ja käytöstäpoistopäivät. Jos palveluntarjoaja ei julkaise päivämääriä, merkitse malli `UNVERIFIED` ja suosi mallia, jonka päivämäärät ovat tiedossa.
+4. **Tarkat tunnisteet.** Ilmoita tarkka mallin nimi ja versio. Älä nojaa `latest`, `default` - tai `auto` -aliaksiin tai käyttöönottotunnukseen, joka voi huomaamatta viitata toiseen malliin.
+5. **Mallit koodissa, ominaisuudet tekstissä.** Kuvaile selittävässä tekstissä, mitä tietyntyyppinen malli tekee, ja linkitä palveluntarjoajan malliluetteloon. Kun oppitunnilla on mainittava malli, lisää sen viereen ”tarkistettu <date>”.
+6. **Avoimien painojen mallit ja kirjastot lasketaan myös mukaan.** Tarkistuspiste on saatavilla vain, jos voit yhä ladata kiinnitetyn version ja ladata sen kiinnitetyllä kirjastoversiolla. Kirjasto, jonka tuki on päättynyt, poistettu latauslinkki tai ylläpitämätön paketti ovat vanhentuneita riippuvuuksia. Käytä painojen lataamiseen kirjaston nykyistä APIa.
+
+### Historialliset maininnat eivät ole esimerkkejä
+
+Jos virke kertoo historiaa (”GPT-3 ilmestyi vuonna 2020”), säilytä alkuperäinen nimi. Jos lukija voisi luulla sitä nykyään käytettäväksi, kerro, että se on historiallinen tai poistettu käytöstä. Jos oppitunnilla mainitaan malli esimerkkinä, jonka oppija voi suorittaa tai kopioida, päivitä se ja varmista esimerkin toimivuus.
+
+### Kun löydät vanhentuneen mallin
+
+1. **Etsi kaikki käyttökohdat** englanninkielisestä sisällöstä: muistikirjojen koodi ja tallennetut tulokset, komentosarjat, oppituntitekstit, laboratoriot ja tehtävät, tietovisakysymykset kohteessa `etc/quiz-src/questions-en.txt`, kaaviot ja niiden kuvaukset, vaatimustiedostot, määritykset ja kirjastokutsun sisään piilotetut oletusarvot. Ohita käännetyt kansiot.
+2. **Valitse korvaava malli** palveluntarjoajan omasta dokumentaatiosta: yleisesti saatavilla, mieluiten vähintään kuusi kuukautta saatavuutta jäljellä sekä mahdollisuuksien mukaan sama käyttöreitti ja kustannusprofiili. Jos käyttöreitti tai kustannus muuttuu, kerro siitä oppitunnilla.
+3. **Päivitä kaikki kohdat, joissa malli mainitaan:** koodi, proosa, odotetut tulokset, näyttökuvat, kaaviot ja niiden vaihtoehtoiset tekstit, tietovisakysymykset ja vastaukset, kovakoodatut nimet, rajoitukset ja hinnat.
+4. **Tarkista uudelleen, kunnes kaikki toimii.** Suorita jokainen korvaavaa mallia käyttävä koodiesimerkki, muistikirja, harjoitus ja laboratorio alusta loppuun uudessa ympäristössä. Älä ohita soluja äläkä jätä vanhentuneita tallennettuja tuloksia. Tarkista, että tulokset vastaavat tekstin kuvausta, että sekä harjoituksen aloituskoodi että ratkaisut toimivat ja että laboratorion tavoite voidaan yhä saavuttaa. Esimerkki ei ole valmis, ennen kuin se toimii kokonaan. Jos et voi suorittaa sitä (se vaatii maksullisen tai rajoitetun käyttöoikeuden), merkitse se `NOT RUN`, kerro syy ja pyydä ylläpitäjää suorittamaan se ennen yhdistämistä. Älä koskaan kirjoita ”pitäisi toimia”.
+5. **Suorita elinkaaren esikarsinta** ja liitä tarkistustietue pull requestiin.
+6. **Kirjaa muutos** tiedostoon [changelog.md](./changelog.md) ja päivitä ”tarkistettu”-päivämäärät.
+
+### Esikarsintatyökalut
+
+Kohteessa [jne./model-preflight](./etc/model-preflight/README.md) olevat työkalut käyttävät vain Pythonin vakiokirjastoa eivätkä tee verkkokutsuja. Anna elinkaaren esikarsinnalle kaksi JSON-tiedostoa: esimerkkien luettelo sekä palveluntarjoajan dokumentaatiosta kopioidut elinkaaritiedot:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Dokumentaatiosivusto
+Viitepäivämäärä on kuluva päivä (UTC-aikaa). Lisää `--reference-date YYYY-MM-DD` toistaaksesi aiemman tarkistuksen. Palautuskoodi 0 tarkoittaa HYVÄKSYTTY, 1 HYLÄTTY ja 2 EI SUORITETTU (mitään ei todistettu; tämä ei ole hyväksyntä). Työkalu hylkää mallin, jonka vanhentumis- tai käytöstäpoistopäivä on määräpäivänä tai sitä ennen, ja hyväksyy vain yleisesti saatavilla olevat mallit. `etc/model-preflight/foundry_local_preflight.py` tarkistaa, voiko Foundry Local -aliasta käyttää oppitunnilla. Hyväksytty tulos on päivätty tietue, ei takuu: suorita tarkistus uudelleen ennen yhdistämistä, kuukausittain ja heti palveluntarjoajan ilmoituksen jälkeen. Hyväksyttyjen mallien luetteloa ei tarkoituksella ole.
 
-Arkisto käyttää Docsifyä dokumentaatiota varten:
-- `index.html` toimii aloituspisteenä
-- Rakennusta ei tarvita - palvelu suoraan GitHub Pagesin kautta
-- Pääsy osoitteessa: https://microsoft.github.io/AI-For-Beginners/
+## Käyttöönotto ja suoritus
 
-## Osallistumisohjeet
+- Käytä Python 3.11:tä tai 3.12:ta. Kiinnitetyt TensorFlow-, Keras- ja Gensim-versiot eivät asennu muissa versioissa (katso [troubleshoot.md](./troubleshoot.md)). Noudata [how-to-run.md](./lessons/0-course-setup/how-to-run.md) kurssiympäristön luomiseen tiedostosta `environment.yml` ja `requirements.txt`. Käytä `.devcontainer/` Codespacesia varten ja `binder/` Binderia varten, jonka resurssit ovat rajalliset.
+- Käytä erillistä ympäristöä jokaiselle yhteensopimattomalle riippuvuuskokonaisuudelle, esimerkiksi TensorFlow- ja Keras-oppitunneille sekä PyTorch NLP -oppitunneille. Älä yhdistä niitä kaikkien suorittamiseksi yhdellä komennolla.
+- Oppitunneilla voi olla omat `requirements.txt`. Asenna se ennen kyseisen oppitunnin suorittamista.
+- Muistikirjat lataavat dataa ja malleja ensimmäisellä suorituskerralla, voivat kirjoittaa tiedostoja oppitunnin kansioon ja niiden suoritus voi kestää kauan suorittimella. Lue koodi ensin, suorita vain yksi raskas muistikirja kerrallaan ja aseta aikaraja kullekin solulle. Älä lisää ladattua dataa versionhallintaan.
+- GPU-ohjeita: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` ja `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow ei käytä GPU:ta Windowsissa natiivisti. Käytä GPU-laskentaan WSL2:ta, Azure Machine Learningia tai Google Colabia.
+- Lisää ratkaisuja löytyy tiedostosta [troubleshoot.md](./troubleshoot.md).
 
-### Pull Request -prosessi
+## Testaus ja CI
 
-1. **Otsikon muoto:** Selkeät, kuvaavat otsikot, jotka kertovat muutoksesta
-2. **CLA-vaatimus:** Microsoft CLA on allekirjoitettava (automaattinen tarkistus)
-3. **Sisältöohjeet:**
-   - Säilytä opetuslähtöisyys ja aloittelijaystävällinen lähestymistapa
-   - Testaa kaikki koodiesimerkit muistikirjoissa
-   - Varmista, että muistikirjat toimivat alusta loppuun
-   - Päivitä käännökset, jos muutat englanninkielistä sisältöä
-4. **Kyselysovelluksen muutokset:** Suorita `npm run lint` ennen sitoutumista
+Suorita komennot repositorion juuresta.
 
-### Käännöspanokset
+| Testi | Komento | Vaatimukset |
+|---|---|---|
+| Muistikirjojen testikehikon testit | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Mallien ennakkotarkistuksen testit | `python -m unittest discover -s etc/model-preflight/tests -v` | Vain vakiokirjasto. Läpäisee testit Python-versioilla 3.10–3.15. |
+| NLP-apufunktioiden testit | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Yksi valinnainen vastaavuustesti ohitetaan, ellei torchtext ole asennettuna. |
+| Yhteensopivuustarkistimen testit | `python -m unittest discover -s etc/compat-check/tests -v` | Vain vakiokirjasto. Itse tarkistin tarvitsee verkkoyhteyden pakettihakemistoon. Katso [jne./compat-check/README.md](./etc/compat-check/README.md). |
+| MAI-kuvalaboratorion testit | `cd lessons/4-ComputerVision/X1-MAIVision`, sitten `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` kyseisessä kansiossa. Testit toimivat ilman verkkoyhteyttä ja käyttävät valepalvelinta. |
+| Foundry Local -laboratorion testit | `cd lessons/X-Extras/X2-FoundryLocal`, sitten `python -W error -m unittest discover -s tests -v` | Vain vakiokirjasto. Testit toimivat ilman verkkoyhteyttä ja käyttävät valemallia. |
+| Microsoft Foundry -laboratorion testit | `cd lessons/X-Extras/X3-Foundry`, sitten `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` kyseisessä kansiossa Python-versioilla 3.11–3.14. Testit toimivat ilman verkkoyhteyttä: Azure-tiliä, kirjautumista tai verkkoyhteyttä ei tarvita. |
+| Upotuslaboratorion testit | `cd lessons/X-Extras/X4-Embeddings`, sitten `python -W error -m unittest discover -s tests -v` | Vain vakiokirjasto. Testit toimivat ilman verkkoyhteyttä ja käyttävät vale-SDK:ta. |
+| Visailusovellus | `cd etc/quiz-app`, sitten `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Käännökset automatisoidaan GitHub Actionsin kautta co-op-translatorilla
-- Manuaaliset käännökset sijoitetaan hakemistoon `translations/<language-code>/`
-- Kyselykäännökset hakemistoon `etc/quiz-app/src/assets/translations/`
-- Tuetut kielet: yli 40 kieltä (katso README täydellinen lista)
-
-### Aktiiviset osallistumisalueet
-
-Katso `etc/CONTRIBUTING.md` nykyiset tarpeet:
-- Syvävahvistusoppimisen osiot
-- Objektin tunnistuksen parannukset
-- Esimerkkejä nimettyjen entiteettien tunnistuksesta
-- Näytteitä mukautetusta upotuskoulutuksesta
-
-## Ympäristön konfigurointi
-
-### Vaaditut riippuvuudet
+Suorita muistikirja ja tallenna todisteet testikehikon avulla. Se käyttää käynnistävää Python-tulkkia, tallentaa suoritetut kopiot ja JSON-raportin, eikä se ole hiekkalaatikko, joten lue muistikirja ensin. Valitse `--output` kansio checkout-hakemiston ulkopuolelta:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Ympäristömuuttujat
+Lisää `--mode smoke --max-cells 2` nopeaa tuontitarkistusta varten ja `--timeout <seconds>` kunkin solun aikarajan rajoittamiseksi. Katso [jne./notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Peruskäyttöön ei tarvita erityisiä ympäristömuuttujia.
+GitHub Actions -työnkulkuja tiedostossa `.github/workflows/`: `codeql.yml` (CodeQL for Actions, JavaScript/TypeScript ja Python), `notebook-security.yml` (muistikirjojen Ruff-tietoturvatarkistus), `quiz-security.yml` (visailusovelluksen asennus-, auditointi- ja Playwright-testit) sekä `scorecard.yml` (OpenSSF Scorecard). Dependabot ehdottaa päivityksiä GitHub Actionsiin, npm:ään ja pipiin. Älä yhdistä riippuvuuspäivitystä, elleivät sen tarkistukset läpäise, ja kysy ylläpitäjältä ennen pääversion päivittämistä.
 
-Azure-käyttöönottoa varten (kyselysovellus):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (Azure asettaa automaattisesti)
+## Todisteet: mitä suoritettiin ja mitä ei
 
-## Vianmääritys ja ongelmien ratkaisu
+Merkitse jokainen raportoimasi tarkistus täsmälleen yhdellä näistä tunnisteista:
 
-### Yleiset ongelmat
+| Tunniste | Merkitys |
+|---|---|
+| `EXECUTED-FULL` | Jokainen koodisolu tai skripti suoritettiin alusta loppuun nimeämässäsi ympäristössä, yhtäkään solua ohittamatta, ja luit tulokset. |
+| `EXECUTED-SMOKE` | Vain ensimmäiset solut tai pienempi tietojoukko tai epookkien määrä suoritettiin. Tämä osoittaa, että tuonnit ja määritykset toimivat. Se ei osoita, että koulutus tai arviointi toimii. |
+| `STATIC-ONLY` | Luit, linttasit tai hait koodista tietoa, mutta et suorittanut sitä. |
+| `NOT RUN` | Ei suoritettu. Kerro miksi. |
 
-**Ongelma:** Conda-ympäristön luominen epäonnistuu
-- **Ratkaisu:** Päivitä ensin conda: `conda update conda -y`
-- Varmista riittävä levytila (suositus 50GB)
+Säännöt:
 
-**Ongelma:** Jupyter-ydintä ei löydy
-- **Ratkaisu:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Ilmoita komento, käyttöjärjestelmä, Python-versio ja tärkeimpien pakettien versiot. Yhdessä ympäristössä läpäisty testi ei todista, että toinen ympäristö toimii.
+- Toimiva muistikirja ei todista, että malli olisi hyvä. Lue mittarit ja kaaviot.
+- Aseta satunnaisluvuille siemen, jotta suoritus tuottaa saman tuloksen, tai kerro, ettei se tuota.
+- Tallennettujen muistikirjatulosten on oltava peräisin nykyisen koodin aidosta suorituksesta. Älä muokkaa tuloksia käsin. Jos et voi suorittaa muistikirjaa uudelleen, jätä sen tulokset ennalleen ja kerro siitä.
+- Jos kaksi lähdettä on ristiriidassa, uudempi päivätty lähde on ensisijainen. Mainitse sen päivämäärä.
 
-**Ongelma:** GPU ei tunnistu muistikirjoissa
-- **Ratkaisu:** 
-  - Varmista CUDA-asennus: `nvidia-smi`
-  - Tarkista PyTorch GPU: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Tarkista TensorFlow GPU: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Tyyli ja käytännöt
 
-**Ongelma:** Kyselysovellus ei käynnisty
-- **Ratkaisu:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Äänensävy.** Ystävällinen ja suora. Lyhyitä virkkeitä. Määrittele jokainen termi sen ensimmäisellä käyttökerralla. Esitä konkreettinen esimerkki ennen abstraktia selitystä.
+- **Koodi.** Selkeä ja luettava koodi on parempi kuin nokkela tai nopea. Lisää kommentteja, jotka selittävät idean, eivät syntaksia. Pidä muistikirjan solut mahdollisuuksien mukaan itsenäisinä. Älä käytä absoluuttisia polkuja. Varmista, että koodi toimii Windowsissa, macOS:ssä ja Linuxissa: suosi Pythonia (`urllib`, `zipfile`) shell-komentojen, kuten `!wget`.
+- **Muistikirjat.** Säilytä nykyinen `nbformat` ja solujen järjestys. Pidä muutokset pieninä äläkä tallenna koko muistikirjaa uudelleen yhden solun muuttamiseksi. Kun olet muokannut muistikirjaa Jupyterin ulkopuolella, tarkista komennolla, että se on yhä kelvollinen `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Käytä repositorion sisäisissä linkeissä suhteellisia polkuja ja kuvailevaa linkkitekstiä, älä koskaan tekstiä ”napsauta tästä”. Lisää jokaiseen kuvaan vaihtoehtoinen teksti, joka kertoo, mitä kuvassa näkyy. Pidä otsikot oikeassa järjestyksessä. Käytä LF-rivinvaihtoja.
+- **Visailusovellus.** ESLint on määritetty tiedostossa `etc/quiz-app`. Suorita `npm run lint` ennen yhdistämistä.
+- **Linkit.** Tarkista, että linkki toimii, ennen kuin lisäät sen tai jätät sen paikalleen. Korvaa toimimattomat linkit toimivalla lähteellä tai poista ne ja kerro miksi.
 
-**Ongelma:** Binder aikakatkaisee tai estää lataukset
-- **Ratkaisu:** Käytä GitHub Codespacesia tai paikallista asennusta parempien resurssien saamiseksi
+## Yleisiä sudenkuoppia vanhaa muistikirjaa päivitettäessä
 
-### Muistiongelmat
+- **Shell-komennot.** `!wget`, `!tar` ja `!ls` eivät toimi Windowsissa.
+- **Toimimattomat datapalvelimet.** Monet aineistot ja painotiedostot on siirretty. Testaa lataus tyhjästä kansiosta.
+- **Satunnaislukujen siementämättä jättäminen.** Joka suorituskerralla muuttuva tarkkuus hämmentää aloittelijoita ja tekee arvioinnista mahdotonta.
+- **Keras 3.** Moduulia `keras.layers.experimental.preprocessing` ei enää ole. Käytä `keras.layers.TextVectorization` ja muita nykyisiä tasoja.
+- **Gymistä Gymnasiumiin.** `reset()` palauttaa `(observation, info)` ja `step()` palauttaa viisi arvoa, `terminated` ja `truncated` sen sijaan `done`.
+- **NumPy.** `np.int`, `np.float` ja `np.bool` on poistettu. Käytä `int`, `float` ja `bool`.
+- **TorchVision.** Käytä `weights=...` vanhentuneen sijaan `pretrained=True`.
+- **Gensim 4.** `size` muuttui `vector_size`, `iter` muuttui `epochs` ja `wv.vocab` muuttui `wv.key_to_index`.
+- **torchtext.** Sitä ei enää ylläpidetä, eikä siitä ole koontiversioita nykyiselle PyTorchille. Oppitunti 13 käyttää vakiokirjaston apufunktiota `lessons/5-NLP/13-TextRep/nlpdata.py` sen sijaan.
+- **Vanhentuneet tulokset.** Vanhaa tulosta kuvaava teksti tai aiemmasta suorituksesta peräisin oleva kaavio on virhe.
 
-Jotkut oppitunnit vaativat merkittävää RAM-muistia (suositus 8GB+):
-- Käytä pilvipalvelun virtuaalikoneita resurssiintensiivisille oppitunneille
-- Sulje muut sovellukset mallien koulutuksen aikana
-- Pienennä eräkokoja muistikirjoissa, jos muisti loppuu
+## Pull requestit
 
-## Lisähuomioita
+- Avaa pull requestit haaraan `main`. Rajaa jokainen yhteen loogiseen muutokseen ja selitä, miksi teit sen. Linkitä siihen liittyvä issue. Kirjoita ”Liittyy issueen #123”, ellei muutos ratkaise issuea kokonaan.
+- Kerro kuvauksessa, mitkä mallit tarkistit ja niiden ennakkotarkistuksen tulokset sekä mitkä tarkistukset suoritit ja niiden näyttötunnisteet.
+- Vain englanninkielisiä tiedostoja. Käännettyjä tiedostoja muuttava pull request suljetaan, ja sen yhteydessä annetaan linkki käännöskäytäntöön.
+- Kiinnitä riippuvuudet täsmällisiin versioihin. Pidä `requirements.txt` ja `.devcontainer/requirements.txt` identtisinä. Binderilla on oma `binder/requirements.txt`. Käytä julkisia rekistereitä (PyPI ja npm) requirements- ja lukitustiedostoissa. Älä koskaan lisää tunnistetietoja tai yksityisten pakettivarastojen URL-osoitteita versionhallintaan.
+- Älä muokkaa luotua visailun JSON-tiedostoa. Muokkaa tiedostoa `etc/quiz-src/questions-en.txt` ja kerro siitä pull requestissa.
+- Kaikki polun `.github/`alla sekä `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` ja `CODE_OF_CONDUCT.md`alla vaatii ylläpitäjän tarkistuksen. Älä koskaan yhdistä tällaista muutosta itse.
+- Lisää rivi tiedostoon [changelog.md](./changelog.md) jos oppijat huomaavat muutoksen.
+- Suuret muutokset vaativat ensin issuen: uusi oppitunti tai projekti, uusi riippuvuus tai työkalu, muutokset sivustoon tai koontiin sekä useita oppitunteja koskevat uudelleenkirjoitukset.
 
-### Kurssin opettajille
+## Ylläpitodokumentit
 
-- Katso `lessons/0-course-setup/for-teachers.md` opetusohjeita varten
-- Oppitunnit ovat itsenäisiä ja niitä voidaan opettaa järjestyksessä tai valikoiden
-- Arvioitu kesto: 12 viikkoa, 2 oppituntia viikossa
+| Tiedosto | Käyttötarkoitus |
+|---|---|
+| [changelog.md](./changelog.md) | Mitä muuttui, uusimmasta alkaen, sekä linkit oppitunteihin. |
+| [study_guide.md](./study_guide.md) | Oppijan opas, jossa on polut, aikatauluarviot ja yleisiä ongelmia. Päivitä se, kun oppitunnit, lisämateriaalit tai asennusohjeet muuttuvat. |
+| [troubleshoot.md](./troubleshoot.md) | Oppijoiden asennus- ja suorituksenaikaiset ongelmanratkaisuohjeet. |
+| [jne./CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Aiheita, joiden parissa osallistuminen on erityisen tervetullutta. |
+| [jne./TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Käännöskäytäntö. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Mistä saat apua, miten ilmoitat haavoittuvuudesta ja mitä yhteisöltä odotetaan. |
 
-### Pilviresurssit
+## Ennen kuin lopetat
 
-- **Azure for Students:** Ilmaisia krediittejä opiskelijoille
-- **Microsoft Learn:** Täydentävät oppimispolut linkitetty oppituntien yhteydessä
-- **Binder:** Ilmainen mutta rajalliset resurssit ja joitakin verkkorajoituksia
+- [ ] Vain englanninkielisiä tiedostoja on muutettu, eikä missään polussa ole merkkijonoa `translations` tai `translated_images`.
+- [ ] Jokainen muutetussa esimerkissä käytetty malli on ajantasainen ja sen ajantasaisuus on todennettu. Korvattu malli on validoitu uudelleen, ja jokainen sitä käyttänyt esimerkki ja harjoitus toimii.
+- [ ] Jokainen tarkistus on raportoitu näyttötunnisteineen.
+- [ ] `git diff --check` on puhdas ja jokainen uusi linkki toimii.
+- [ ] Koodissa, muistikirjoissa tai tallennetuissa tuloksissa ei ole salaisuuksia, päätepisteitä tai henkilötietoja.
+- [ ] Muutosloki on päivitetty, jos oppijat huomaavat muutoksen.
 
-### Koodin suoritusvaihtoehdot
+## Ohjeet ja hallintokäytännöt
 
-1. **Paikallinen (suositeltu):** Täysi hallinta, paras suorituskyky, GPU-tuki
-2. **GitHub Codespaces:** Pilvipohjainen VS Code, hyvä nopeaan käyttöön
-3. **Binder:** Selaimessa toimiva Jupyter, ilmainen mutta rajallinen
-4. **Azure ML Notebooks:** Yrityskäyttö GPU-tuella
-5. **Google Colab:** Lataa muistikirjat yksitellen, ilmainen GPU-taso saatavilla
-
-### Työskentely muistikirjojen kanssa
-
-- Muistikirjat on suunniteltu suoritettavaksi solu kerrallaan oppimista varten
-- Monet muistikirjat lataavat datat ensimmäisellä suorituskerralla (voi kestää aikaa)
-- Jotkut mallit vaativat GPU:n kohtuullisiin koulutusaikoihin
-- Esikoulutetut mallit käytössä, missä mahdollista, laskentavaatimusten vähentämiseksi
-
-### Suorituskykyhuomiot
-
-- Myöhemmät tietokonenäköoppitunnit (CNN:t, GAN:t) hyötyvät GPU:sta
-- NLP-transformer-oppitunnit voivat vaatia merkittävää RAM-muistia
-- Koulutus alusta asti on opettavaista mutta aikaa vievää
-- Siirto-oppimisen esimerkit minimoivat koulutusaikaa
+Ilmoita virheistä ja tee ehdotuksia GitHub Issuessa, [GitHub Discussionsissa](https://github.com/microsoft/AI-For-Beginners/discussions) ja [Microsoft Foundry Discordissa](https://discord.gg/nTYy5BXMWG) esitä kysymyksiä ja ilmoita haavoittuvuuksista yksityisesti tiedostossa [SECURITY.md](./SECURITY.md) . Tämä projekti noudattaa käytäntöä [Microsoftin avoimen lähdekoodin käytännesäännöt](./CODE_OF_CONDUCT.md). Osallistuminen edellyttää Microsoft Contributor License Agreement -sopimusta.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
