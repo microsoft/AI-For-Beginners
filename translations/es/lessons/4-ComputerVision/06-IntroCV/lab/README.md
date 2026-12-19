@@ -1,22 +1,28 @@
-# Detectando Movimientos usando Flujo Óptico
+# Detección de movimientos mediante flujo óptico
 
-Asignación de laboratorio del [Currículo de AI para Principiantes](https://aka.ms/ai-beginners).
+Práctica de laboratorio del [Plan de estudios de IA para principiantes](https://aka.ms/ai-beginners).
 
 ## Tarea
 
-Considera [este video](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/palm-movement.mp4), en el cual la palma de una persona se mueve hacia la izquierda/derecha/arriba/abajo sobre un fondo estable.
+Considera [este video](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/palm-movement.mp4), en el que la palma de una persona se mueve hacia la izquierda/hacia la derecha/hacia arriba/hacia abajo sobre un fondo estable.
 
-**Tu objetivo** sería usar Flujo Óptico para determinar qué partes del video contienen movimientos hacia arriba/abajo/izquierda/derecha.
+<img src="../../../../../../translated_images/es/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Palm Movement Frame"/>
 
-**Objetivo adicional** sería rastrear el movimiento de la palma/dedo utilizando el tono de piel, como se describe [en este artículo](https://dev.to/amarlearning/finger-detection-and-tracking-using-opencv-and-python-586m) o [aquí](http://www.benmeline.com/finger-tracking-with-opencv-and-python/).
+**Tu objetivo** sería poder usar el flujo óptico para determinar qué partes del video contienen movimientos hacia arriba/hacia abajo/hacia la izquierda/hacia la derecha.
 
-## Notebook Inicial
+**Objetivo ambicioso** sería rastrear realmente la palma/y el movimiento de los dedos mediante el tono de piel, como se describe [en esta publicación del blog](https://dev.to/amarlearning/finger-detection-and-tracking-using-opencv-and-python-586m) o [aquí](http://www.benmeline.com/finger-tracking-with-opencv-and-python/).
 
-Comienza el laboratorio abriendo [MovementDetection.ipynb](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/MovementDetection.ipynb)
+## Cuaderno de inicio
+
+Inicia el laboratorio abriendo [MovementDetection.ipynb](MovementDetection.ipynb)
 
 ## Conclusión
 
-A veces, tareas relativamente complejas como la detección de movimiento o la detección de la punta de los dedos pueden resolverse únicamente mediante visión por computadora. Por lo tanto, es muy útil saber lo que bibliotecas como OpenCV pueden hacer.
+A veces, tareas relativamente complejas, como la detección de movimientos o de las puntas de los dedos, pueden resolverse únicamente mediante visión artificial. Por eso, es muy útil saber qué pueden hacer bibliotecas como OpenCV.
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

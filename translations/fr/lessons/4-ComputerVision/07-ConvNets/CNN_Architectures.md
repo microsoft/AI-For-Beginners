@@ -1,12 +1,12 @@
-# Architectures CNN Bien Connues
+# Architectures CNN bien connues
 
 ### VGG-16
 
-VGG-16 est un réseau qui a atteint une précision de 92,7 % dans la classification top-5 d'ImageNet en 2014. Il possède la structure de couches suivante :
+VGG-16 est un réseau qui a atteint une précision de 92,7 % dans la classification ImageNet top-5 en 2014. Il possède la structure de couches suivante :
 
 ![Couches ImageNet](../../../../../translated_images/fr/vgg-16-arch1.d901a5583b3a51ba.webp)
 
-Comme vous pouvez le voir, VGG suit une architecture pyramidale traditionnelle, qui est une séquence de couches de convolution et de pooling.
+Comme vous pouvez le constater, VGG suit une architecture pyramidale traditionnelle, composée d’une séquence de couches convolution-pooling.
 
 ![Pyramide ImageNet](../../../../../translated_images/fr/vgg-16-arch.64ff2137f50dd49f.webp)
 
@@ -14,51 +14,55 @@ Comme vous pouvez le voir, VGG suit une architecture pyramidale traditionnelle, 
 
 ### ResNet
 
-ResNet est une famille de modèles proposée par Microsoft Research en 2015. L'idée principale de ResNet est d'utiliser des **blocs résiduels** :
+ResNet est une famille de modèles proposée par Microsoft Research en 2015. L’idée principale de ResNet est d’utiliser **des blocs résiduels**:
 
-<img src="../../../../../translated_images/fr/resnet-block.aba4ccbcc0944434.webp" width="300"/>
+<img src="../../../../../translated_images/fr/resnet-block.aba4ccbcc0944434.webp" width="300" alt="Residual block: the input x goes through two weight layers with a ReLU between them to give F(x), while an identity shortcut carries x around them; the two are added to give F(x) + x, followed by a ReLU."/>
 
 > Image tirée de [cet article](https://arxiv.org/pdf/1512.03385.pdf)
 
-La raison d'utiliser un passage identitaire est de permettre à notre couche de prédire **la différence** entre le résultat d'une couche précédente et la sortie du bloc résiduel - d'où le nom *résiduel*. Ces blocs sont beaucoup plus faciles à entraîner, et il est possible de construire des réseaux avec plusieurs centaines de ces blocs (les variantes les plus courantes sont ResNet-52, ResNet-101 et ResNet-152).
+Le passage direct par identité permet à notre couche de prédire **la différence** entre le résultat d’une couche précédente et la sortie du bloc résiduel — d’où son nom *résiduel*. Ces blocs sont beaucoup plus faciles à entraîner, et l’on peut construire des réseaux très profonds en empilant un grand nombre de ces blocs (les variantes les plus courantes sont ResNet-50, ResNet-101 et ResNet-152, où le nombre indique le nombre de couches).
 
-Vous pouvez également considérer ce réseau comme capable d'ajuster sa complexité au jeu de données. Au début de l'entraînement, les valeurs des poids sont faibles, et la plupart du signal passe par les couches identitaires. Au fur et à mesure que l'entraînement progresse et que les poids deviennent plus importants, la signification des paramètres du réseau augmente, et le réseau s'adapte pour fournir la puissance expressive nécessaire à la classification correcte des images d'entraînement.
+On peut également considérer que ce réseau est capable d’adapter sa complexité au jeu de données. Au début de l’entraînement du réseau, les valeurs des poids sont faibles et la majeure partie du signal passe par les couches d’identité à propagation directe. Au fil de l’entraînement, les poids augmentent et l’importance des paramètres du réseau grandit ; le réseau s’adapte alors pour atteindre la capacité d’expression nécessaire à la classification correcte des images d’entraînement.
 
 ### Google Inception
 
-L'architecture Google Inception pousse cette idée un peu plus loin et construit chaque couche du réseau comme une combinaison de plusieurs chemins différents :
+L’architecture Google Inception pousse cette idée plus loin et construit chaque couche du réseau comme une combinaison de plusieurs chemins différents :
 
-<img src="../../../../../translated_images/fr/inception.a6605b85bcbc6f52.webp" width="400"/>
+<img src="../../../../../translated_images/fr/inception.a6605b85bcbc6f52.webp" width="400" alt="Inception module: the previous layer feeds four parallel paths (a 1x1 convolution; a 1x1 then a 3x3 convolution; a 1x1 then a 5x5 convolution; 3x3 max pooling then a 1x1 convolution) whose outputs are joined by filter concatenation."/>
 
 > Image tirée de [Researchgate](https://www.researchgate.net/figure/Inception-module-with-dimension-reductions-left-and-schema-for-Inception-ResNet-v1_fig2_355547454)
 
-Ici, il est important de souligner le rôle des convolutions 1x1, car au premier abord, elles peuvent sembler inutiles. Pourquoi utiliser un filtre 1x1 sur une image ? Cependant, il faut se rappeler que les filtres de convolution fonctionnent également avec plusieurs canaux de profondeur (initialement - les couleurs RGB, dans les couches suivantes - les canaux pour différents filtres), et la convolution 1x1 est utilisée pour mélanger ces canaux d'entrée en utilisant différents poids entraînables. Elle peut également être vue comme un sous-échantillonnage (pooling) sur la dimension des canaux.
+Ici, il faut souligner le rôle des convolutions 1x1, car elles semblent à première vue dépourvues de sens. Pourquoi appliquer à l’image un filtre 1x1 ? Il faut toutefois se rappeler que les filtres de convolution fonctionnent également sur plusieurs canaux de profondeur (à l’origine, les couleurs RVB ; dans les couches suivantes, les canaux correspondant à différents filtres), et la convolution 1x1 sert à mélanger ces canaux d’entrée à l’aide de différents poids entraînables. On peut également la considérer comme un sous-échantillonnage (mise en commun) sur la dimension des canaux.
 
-Voici [un excellent article de blog](https://medium.com/analytics-vidhya/talented-mr-1x1-comprehensive-look-at-1x1-convolution-in-deep-learning-f6b355825578) sur le sujet, ainsi que [l'article original](https://arxiv.org/pdf/1312.4400.pdf).
+Voici [un article de blog intéressant](https://medium.com/analytics-vidhya/talented-mr-1x1-comprehensive-look-at-1x1-convolution-in-deep-learning-f6b355825578) sur le sujet, ainsi que [l’article original](https://arxiv.org/pdf/1312.4400.pdf).
 
 ### MobileNet
 
-MobileNet est une famille de modèles de taille réduite, adaptée aux appareils mobiles. Utilisez-les si vous disposez de ressources limitées et pouvez sacrifier un peu de précision. L'idée principale derrière ces modèles est la **convolution séparée par profondeur**, qui permet de représenter les filtres de convolution par une composition de convolutions spatiales et de convolutions 1x1 sur les canaux de profondeur. Cela réduit considérablement le nombre de paramètres, rendant le réseau plus compact et également plus facile à entraîner avec moins de données.
+MobileNet est une famille de modèles de taille réduite, adaptée aux appareils mobiles. Utilisez-les si vos ressources sont limitées et que vous pouvez sacrifier un peu de précision. L’idée principale qui les sous-tend est la convolution dite **séparable en profondeur**, qui permet de représenter les filtres de convolution comme une combinaison de convolutions spatiales et d’une convolution 1x1 sur les canaux de profondeur. Cela réduit considérablement le nombre de paramètres, ce qui rend le réseau plus petit et facilite également son entraînement avec moins de données.
 
-Voici [un excellent article de blog sur MobileNet](https://medium.com/analytics-vidhya/image-classification-with-mobilenet-cc6fbb2cd470).
+Voici [un article de blog intéressant sur MobileNet](https://medium.com/analytics-vidhya/image-classification-with-mobilenet-cc6fbb2cd470).
 
 ## Conclusion
 
-Dans cette unité, vous avez appris le concept principal derrière les réseaux neuronaux de vision par ordinateur - les réseaux convolutionnels. Les architectures réelles qui alimentent la classification d'images, la détection d'objets et même les réseaux de génération d'images sont toutes basées sur les CNN, simplement avec plus de couches et quelques astuces d'entraînement supplémentaires.
+Dans cette unité, vous avez découvert le concept principal des réseaux neuronaux de vision par ordinateur : les réseaux convolutifs. Les architectures utilisées dans le monde réel pour la classification d’images, la détection d’objets et même la génération d’images reposent toutes sur les CNN, avec simplement davantage de couches et quelques astuces d’entraînement supplémentaires.
 
 ## 🚀 Défi
 
-Dans les notebooks associés, il y a des notes en bas sur la façon d'obtenir une meilleure précision. Faites des expériences pour voir si vous pouvez atteindre une précision plus élevée.
+Les notebooks associés contiennent, à la fin, des notes sur la manière d’obtenir une meilleure précision. Faites quelques expériences pour voir si vous pouvez obtenir une précision supérieure.
 
-## [Quiz post-cours](https://ff-quizzes.netlify.app/en/ai/quiz/14)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ai/quiz/14)
 
-## Révision & Auto-apprentissage
+## Révision et étude autonome
 
-Bien que les CNN soient le plus souvent utilisés pour les tâches de vision par ordinateur, ils sont généralement efficaces pour extraire des motifs de taille fixe. Par exemple, si nous travaillons avec des sons, nous pouvons également utiliser des CNN pour rechercher certains motifs spécifiques dans le signal audio - dans ce cas, les filtres seraient unidimensionnels (et ce CNN serait appelé 1D-CNN). Parfois, un CNN 3D est également utilisé pour extraire des caractéristiques dans un espace multidimensionnel, comme certains événements se produisant dans une vidéo - le CNN peut capturer certains motifs de changement de caractéristiques au fil du temps. Faites des recherches et de l'auto-apprentissage sur d'autres tâches réalisables avec les CNN.
+Bien que les CNN soient le plus souvent utilisés pour des tâches de vision par ordinateur, ils sont généralement efficaces pour extraire des motifs de taille fixe. Par exemple, si nous traitons des sons, nous pouvons également vouloir utiliser des CNN pour rechercher certains motifs dans un signal audio — dans ce cas, les filtres seraient unidimensionnels (et ce CNN serait appelé CNN 1D). De plus, on utilise parfois des CNN 3D pour extraire des caractéristiques dans un espace multidimensionnel, par exemple certains événements survenant dans une vidéo : un CNN peut détecter certains motifs de variation des caractéristiques au fil du temps. Faites quelques recherches et révisez les autres tâches auxquelles les CNN peuvent être appliqués.
 
 ## [Devoir](lab/README.md)
 
-Dans ce laboratoire, vous devez classifier différentes races de chats et de chiens. Ces images sont plus complexes que le jeu de données MNIST, ont des dimensions plus élevées, et il y a plus de 10 classes.
+Dans ce laboratoire, vous devez classer différentes races de chats et de chiens. Ces images sont plus complexes que celles du jeu de données MNIST et possèdent des dimensions plus élevées ; il y a également plus de 10 classes.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,68 +1,76 @@
-# Embeddings
+# Incrustaciones
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/27)
+## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ai/quiz/27)
 
-Al entrenar clasificadores basados en BoW o TF/IDF, trabajábamos con vectores de bolsa de palabras de alta dimensión con longitud `vocab_size`, y convertíamos explícitamente de vectores de representación posicional de baja dimensión a representaciones dispersas de una sola posición activa (one-hot). Sin embargo, esta representación one-hot no es eficiente en términos de memoria. Además, cada palabra se trata de manera independiente, es decir, los vectores codificados en one-hot no expresan ninguna similitud semántica entre palabras.
+Al entrenar clasificadores basados en BoW o TF/IDF, trabajábamos con vectores de bolsa de palabras de alta dimensionalidad y longitud `vocab_size`, y convertíamos explícitamente vectores de representación posicional de baja dimensionalidad en representaciones dispersas one-hot. Sin embargo, esta representación one-hot no es eficiente en cuanto al uso de memoria. Además, cada palabra se trata de forma independiente, es decir, los vectores codificados one-hot no expresan ninguna similitud semántica entre palabras.
 
-La idea de **embedding** es representar las palabras mediante vectores densos de menor dimensión, que de alguna manera reflejen el significado semántico de una palabra. Más adelante discutiremos cómo construir embeddings de palabras significativos, pero por ahora pensemos en los embeddings como una forma de reducir la dimensionalidad de un vector de palabras.
+La idea de **la incrustación** es representar las palabras mediante vectores densos de menor dimensionalidad que, de algún modo, reflejen el significado semántico de una palabra. Más adelante veremos cómo crear incrustaciones de palabras con significado, pero por ahora pensemos en las incrustaciones simplemente como una forma de reducir la dimensionalidad de un vector de palabras.
 
-Entonces, la capa de embedding tomaría una palabra como entrada y produciría un vector de salida con un tamaño especificado `embedding_size`. En cierto sentido, es muy similar a una capa `Linear`, pero en lugar de tomar un vector codificado en one-hot, podrá tomar un número de palabra como entrada, permitiéndonos evitar la creación de grandes vectores codificados en one-hot.
+Así pues, la capa de incrustación tomaría una palabra como entrada y produciría un vector de salida de `embedding_size`. En cierto sentido, es muy similar a una `Linear` capa, pero en lugar de tomar un vector codificado one-hot, podrá tomar un número de palabra como entrada, lo que nos permitirá evitar crear grandes vectores codificados one-hot.
 
-Al usar una capa de embedding como la primera capa en nuestra red clasificadora, podemos cambiar de un modelo de bolsa de palabras a un modelo de **embedding bag**, donde primero convertimos cada palabra en nuestro texto en su correspondiente embedding, y luego calculamos alguna función de agregación sobre todos esos embeddings, como `sum`, `average` o `max`.  
+Al usar una capa de incrustación como primera capa de nuestra red clasificadora, podemos pasar de una bolsa de palabras a un modelo de **bolsa de incrustaciones** , en el que primero convertimos cada palabra del texto en su incrustación correspondiente y luego calculamos alguna función agregada sobre todas esas incrustaciones, como `sum`, `average` o `max`.  
 
-![Imagen que muestra un clasificador con embeddings para cinco palabras de una secuencia.](../../../../../translated_images/es/embedding-classifier-example.b77f021a7ee67eee.webp)
+![Imagen de un clasificador con incrustaciones para cinco palabras de una secuencia.](../../../../../translated_images/es/embedding-classifier-example.b77f021a7ee67eee.webp)
 
-> Imagen por el autor
+> Imagen del autor
 
-## ✍️ Ejercicios: Embeddings
+## ✍️ Ejercicios: incrustaciones
 
-Continúa tu aprendizaje en los siguientes notebooks:
-* [Embeddings con PyTorch](EmbeddingsPyTorch.ipynb)
-* [Embeddings con TensorFlow](EmbeddingsTF.ipynb)
+Continúa aprendiendo con los siguientes cuadernos:
+* [Incrustaciones con PyTorch](EmbeddingsPyTorch.ipynb)
+* [Incrustaciones con TensorFlow](EmbeddingsTF.ipynb)
 
-## Embeddings Semánticos: Word2Vec
+## Incrustaciones semánticas: Word2Vec
 
-Aunque la capa de embedding aprendió a mapear palabras a representaciones vectoriales, esta representación no necesariamente tiene mucho significado semántico. Sería ideal aprender una representación vectorial tal que palabras similares o sinónimos correspondan a vectores cercanos entre sí en términos de alguna distancia vectorial (por ejemplo, distancia euclidiana).
+Sin embargo, aunque la capa de incrustación aprendía a asignar palabras a representaciones vectoriales, esta representación no necesariamente tenía mucho significado semántico. Sería conveniente aprender una representación vectorial en la que las palabras similares o los sinónimos correspondieran a vectores cercanos entre sí según alguna distancia vectorial ((por ejemplo, la distancia euclidiana)).
 
-Para lograr esto, necesitamos preentrenar nuestro modelo de embedding en una gran colección de texto de una manera específica. Una forma de entrenar embeddings semánticos se llama [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Se basa en dos arquitecturas principales que se utilizan para producir una representación distribuida de palabras:
+Para hacerlo, tenemos que preentrenar nuestro modelo de incrustaciones con una gran colección de textos de una forma específica. Una manera de entrenar incrustaciones semánticas se llama [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Se basa en dos arquitecturas principales que se utilizan para producir una representación distribuida de las palabras:
 
- - **Continuous bag-of-words** (CBoW) — en esta arquitectura, entrenamos el modelo para predecir una palabra a partir del contexto circundante. Dado el ngram $(W_{-2},W_{-1},W_0,W_1,W_2)$, el objetivo del modelo es predecir $W_0$ a partir de $(W_{-2},W_{-1},W_1,W_2)$.
- - **Continuous skip-gram** es opuesto a CBoW. El modelo utiliza una ventana de palabras de contexto circundante para predecir la palabra actual.
+ - **Bolsa continua de palabras** (CBoW) — en esta arquitectura, entrenamos el modelo para predecir una palabra a partir del contexto que la rodea. Dado el n-grama $(W_{-2},W_{-1},W_0,W_1,W_2)$, el objetivo del modelo es predecir $W_0$ a partir de $(W_{-2},W_{-1},W_1,W_2)$.
+ - **Skip-gram** invierte la tarea de CBoW: usa la palabra actual para predecir las palabras del contexto que la rodea.
 
-CBoW es más rápido, mientras que skip-gram es más lento, pero hace un mejor trabajo representando palabras poco frecuentes.
+CBoW es más rápido, mientras que skip-gram es más lento, pero representa mejor las palabras poco frecuentes.
 
 ![Imagen que muestra los algoritmos CBoW y Skip-Gram para convertir palabras en vectores.](../../../../../translated_images/es/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
 > Imagen tomada de [este artículo](https://arxiv.org/pdf/1301.3781.pdf)
 
-Los embeddings preentrenados de Word2Vec (así como otros modelos similares, como GloVe) también pueden usarse en lugar de la capa de embedding en redes neuronales. Sin embargo, debemos lidiar con los vocabularios, porque el vocabulario utilizado para preentrenar Word2Vec/GloVe probablemente será diferente del vocabulario en nuestro corpus de texto. Revisa los notebooks mencionados anteriormente para ver cómo se puede resolver este problema.
+Las incrustaciones preentrenadas de Word2Vec (así como otros modelos similares, como GloVe,) también pueden usarse en lugar de una capa de incrustación en redes neuronales. Sin embargo, debemos tener en cuenta los vocabularios, porque es probable que el vocabulario utilizado para preentrenar Word2Vec/GloVe sea distinto del vocabulario de nuestro corpus de texto. Consulta los cuadernos anteriores para ver cómo resolver este problema.
 
-## Embeddings Contextuales
+## Incrustaciones contextuales
 
-Una limitación clave de las representaciones tradicionales de embeddings preentrenados como Word2Vec es el problema de la desambiguación del sentido de las palabras. Aunque los embeddings preentrenados pueden capturar parte del significado de las palabras en contexto, todos los posibles significados de una palabra se codifican en el mismo embedding. Esto puede causar problemas en los modelos posteriores, ya que muchas palabras, como la palabra 'play', tienen diferentes significados dependiendo del contexto en el que se usan.
+Una limitación importante de las representaciones tradicionales de incrustaciones preentrenadas, como Word2Vec, es el problema de la desambiguación del sentido de las palabras. Aunque las incrustaciones preentrenadas pueden captar parte del significado de las palabras en contexto, cada posible significado de una palabra se codifica en la misma incrustación. Esto puede causar problemas en los modelos posteriores, ya que muchas palabras, como «play», tienen significados distintos según el contexto en el que se usan.
 
-Por ejemplo, la palabra 'play' en estas dos oraciones tiene significados bastante diferentes:
+Por ejemplo, la palabra «play» tiene significados bastante distintos en estas dos oraciones:
 
-- Fui a una **obra** en el teatro.
+- Fui a ver una **obra** en el teatro.
 - John quiere **jugar** con sus amigos.
 
-Los embeddings preentrenados mencionados anteriormente representan ambos significados de la palabra 'play' en el mismo embedding. Para superar esta limitación, necesitamos construir embeddings basados en el **modelo de lenguaje**, que se entrena en un gran corpus de texto y *sabe* cómo las palabras pueden combinarse en diferentes contextos. Discutir embeddings contextuales está fuera del alcance de este tutorial, pero volveremos a ellos cuando hablemos de modelos de lenguaje más adelante en el curso.
+Las incrustaciones preentrenadas anteriores representan ambos significados de la palabra «play» con la misma incrustación. Para superar esta limitación, necesitamos crear incrustaciones basadas en el **modelo de lenguaje**, que se entrena con un gran corpus de texto y *sabe* cómo se pueden combinar las palabras en distintos contextos. Las incrustaciones contextuales quedan fuera del alcance de este tutorial, pero volveremos a hablar de ellas cuando tratemos los modelos de lenguaje más adelante en el curso.
 
 ## Conclusión
 
-En esta lección, descubriste cómo construir y usar capas de embedding en TensorFlow y PyTorch para reflejar mejor los significados semánticos de las palabras.
+En esta lección, descubriste cómo crear y usar capas de incrustación en TensorFlow y PyTorch para reflejar mejor el significado semántico de las palabras.
 
 ## 🚀 Desafío
 
-Word2Vec se ha utilizado para algunas aplicaciones interesantes, incluyendo la generación de letras de canciones y poesía. Echa un vistazo a [este artículo](https://www.politetype.com/blog/word2vec-color-poems) que explica cómo el autor utilizó Word2Vec para generar poesía. Mira también [este video de Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) para descubrir una explicación diferente de esta técnica. Luego intenta aplicar estas técnicas a tu propio corpus de texto, quizás obtenido de Kaggle.
+Word2Vec se ha utilizado en algunas aplicaciones interesantes, como la generación de letras de canciones y poesía. Echa un vistazo a [este artículo](https://www.politetype.com/blog/word2vec-color-poems) en el que se explica cómo el autor utilizó Word2Vec para generar poesía. Mira también [este video de Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) para descubrir otra explicación de esta técnica. Después, prueba a aplicar estas técnicas a tu propio corpus de texto, quizá obtenido de Kaggle.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/28)
+## Extra opcional: compara incrustaciones en tu propio equipo
 
-## Revisión y Autoestudio
+Si quieres comparar un modelo moderno de incrustaciones con una simple bolsa de palabras, prueba el laboratorio opcional [Comparar incrustaciones con un modelo local](../../X-Extras/X4-Embeddings/README.md) . Ejecuta un modelo pequeño con Foundry Local en tu propio equipo, no requiere cuenta ni clave y solo descarga unos 495 MB si das tu consentimiento. Ningún otro contenido del curso depende de él.
 
-Lee este artículo sobre Word2Vec: [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/pdf/1301.3781.pdf)
+## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ai/quiz/28)
 
-## [Asignación: Notebooks](assignment.md)
+## Repaso y estudio autónomo
+
+Lee este artículo sobre Word2Vec: [Estimación eficiente de representaciones de palabras en el espacio vectorial](https://arxiv.org/pdf/1301.3781.pdf)
+
+## [Tarea: cuadernos](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

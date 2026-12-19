@@ -1,24 +1,26 @@
-# Mehrklassenklassifikation mit Perzeptron
+# Mehrklassenklassifizierung mit Perzeptrons
 
-Laboraufgabe aus dem [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboraufgabe aus dem [Curriculum „KI für Anfänger“](https://github.com/microsoft/ai-for-beginners).
 
 ## Aufgabe
 
-Verwenden Sie den Code, den wir in dieser Lektion für die binäre Klassifikation von handgeschriebenen MNIST-Ziffern entwickelt haben, um einen Mehrklassenklassifikator zu erstellen, der jede Ziffer erkennen kann. Berechnen Sie die Klassifikationsgenauigkeit für den Trainings- und Testdatensatz und geben Sie die Konfusionsmatrix aus.
+Verwende den in dieser Lektion entwickelten Code zur binären Klassifizierung handgeschriebener MNIST-Ziffern, um einen Mehrklassenklassifikator zu erstellen, der jede Ziffer erkennen kann. Berechne die Klassifizierungsgenauigkeit auf dem Trainings- und Testdatensatz und gib die Konfusionsmatrix aus.
 
 ## Hinweise
 
-1. Erstellen Sie für jede Ziffer einen Datensatz für einen binären Klassifikator, der "diese Ziffer vs. alle anderen Ziffern" unterscheidet.
-1. Trainieren Sie 10 verschiedene Perzeptrons für die binäre Klassifikation (jeweils eines für jede Ziffer).
-1. Definieren Sie eine Funktion, die eine Eingabeziffer klassifiziert.
+1. Erstelle für jede Ziffer einen Datensatz für einen binären Klassifikator: „diese Ziffer gegenüber allen anderen Ziffern“
+1. Trainiere 10 verschiedene Perzeptrons für die binäre Klassifizierung (eines für jede Ziffer)
+1. Definiere eine Funktion, die eine Eingabeziffer klassifiziert
 
-> **Tipp**: Wenn wir die Gewichte aller 10 Perzeptrons in einer Matrix kombinieren, sollten wir in der Lage sein, alle 10 Perzeptrons durch eine einzige Matrixmultiplikation auf die Eingabeziffern anzuwenden. Die wahrscheinlichste Ziffer kann dann einfach durch die Anwendung der `argmax`-Operation auf die Ausgabe gefunden werden.
+> **Hinweis**: Wenn wir die Gewichte aller 10 Perzeptrons zu einer Matrix zusammenfassen, sollten wir alle 10 Perzeptrons mit einer einzigen Matrixmultiplikation auf die Eingabeziffern anwenden können. Die wahrscheinlichste Ziffer lässt sich dann finden, indem man einfach die `argmax` Operation auf die Ausgabe anwendet.
 
-## Start-Notebook
+## Notebook starten
 
-Beginnen Sie das Labor, indem Sie [PerceptronMultiClass.ipynb](PerceptronMultiClass.ipynb) öffnen.
+Beginne das Labor, indem du [PerceptronMultiClass.ipynb](PerceptronMultiClass.ipynb)
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

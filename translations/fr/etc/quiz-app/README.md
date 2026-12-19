@@ -1,97 +1,113 @@
-# Quiz
+# Questionnaires
 
-Ces quiz sont les quiz pré- et post-cours pour le programme d'IA disponible sur https://aka.ms/ai-beginners
+Ces questionnaires sont les questionnaires avant et après le cours du programme pédagogique sur l’IA disponible à https://aka.ms/ai-beginners
 
-## Ajouter un ensemble de quiz traduit
+## Ajouter un ensemble de questionnaires traduits
 
-Ajoutez une traduction de quiz en créant des structures de quiz correspondantes dans les dossiers `assets/translations`. Les quiz de référence se trouvent dans `assets/translations/en`. Les quiz sont divisés en plusieurs groupes par leçon. Assurez-vous d'aligner la numérotation avec la section de quiz appropriée. Il y a un total de 40 quiz dans ce programme, avec une numérotation commençant à 0.
+Ajoutez une traduction des questionnaires en créant des structures de questionnaires correspondantes dans les `assets/translations` dossiers. Les questionnaires de référence se trouvent dans `assets/translations/en`. Les questionnaires sont répartis en plusieurs groupes selon les leçons. Veillez à faire correspondre la numérotation à la bonne section de questionnaires. Ce programme comprend 48 questionnaires : un questionnaire avant et un questionnaire après chacune des 24 leçons.
 
-Après avoir modifié les traductions, éditez le fichier index.js dans le dossier de traduction pour importer tous les fichiers en suivant les conventions de `en`.
+Après avoir modifié les traductions, modifiez le fichier index.js dans le dossier de traduction pour importer tous les fichiers en suivant les conventions de `en`.
 
 Modifiez le fichier `index.js` dans `assets/translations` pour importer les nouveaux fichiers traduits.
 
-Ensuite, modifiez le menu déroulant dans `App.vue` de cette application pour ajouter votre langue. Faites correspondre l'abréviation localisée au nom du dossier de votre langue.
+Ensuite, modifiez la liste déroulante dans `App.vue` de cette application pour ajouter votre langue. Faites correspondre l’abréviation localisée au nom du dossier de votre langue.
 
-Enfin, modifiez tous les liens des quiz dans les leçons traduites, si elles existent, pour inclure cette localisation comme paramètre de requête : `?loc=fr` par exemple.
+Enfin, modifiez tous les liens vers les questionnaires dans les leçons traduites, s’il y en a, afin d’inclure cette localisation comme paramètre de requête : `?loc=fr` par exemple.
 
 ## Configuration du projet
 
+Utilisez Node.js 24 LTS. L’application utilise Vue 3 et Vite. Le texte des questionnaires reste dans les
+fichiers de traduction existants ; Vue I18n n’est pas nécessaire pour sélectionner ces fichiers.
+
 ```
-npm install
+npm ci
 ```
 
-### Compilation et rechargement à chaud pour le développement
+### Compile et recharge à chaud pour le développement
 
 ```
 npm run serve
 ```
 
-### Compilation et minification pour la production
+### Compile et réduit la taille pour la production
 
 ```
 npm run build
 ```
 
-### Analyse et correction des fichiers
+### Vérifie le code
 
 ```
 npm run lint
 ```
 
+Pour appliquer les correctifs disponibles, exécutez `npm run lint -- --fix`.
+
+### Teste l’application de production
+
+```
+npx playwright install chromium
+npm run build
+npm test
+```
+
+Les tests du navigateur couvrent la navigation dans les questionnaires, la notation, la sélection de la langue et les paramètres de langue
+non pris en charge. Exécutez `npm audit --audit-level=low` pour vérifier
+les dépendances d’exécution et de développement afin de détecter les vulnérabilités connues.
+
 ### Personnaliser la configuration
 
-Voir [Référence de configuration](https://cli.vuejs.org/config/).
+Consultez la [référence de configuration de Vite](https://vite.dev/config/).
 
-Crédits : Merci à la version originale de cette application de quiz : https://github.com/arpan45/simple-quiz-vue
+Remerciements : merci aux auteurs de la version originale de cette application de questionnaires : https://github.com/arpan45/simple-quiz-vue
 
-## Déploiement sur Azure
+## Déployer sur Azure
 
 Voici un guide étape par étape pour vous aider à démarrer :
 
-1. Forker un dépôt GitHub  
-Assurez-vous que le code de votre application web statique se trouve dans votre dépôt GitHub. Forkez ce dépôt.
+1. Créer une copie dérivée d’un dépôt GitHub
+Assurez-vous que le code de votre application web statique se trouve dans votre dépôt GitHub. Créez une copie dérivée de ce dépôt.
 
-2. Créer une application web statique Azure  
-- Créez un [compte Azure](http://azure.microsoft.com)  
-- Accédez au [portail Azure](https://portal.azure.com)  
-- Cliquez sur "Créer une ressource" et recherchez "Application Web Statique".  
-- Cliquez sur "Créer".  
+2. Créer une application web statique Azure
+- Créez un [compte Azure](http://azure.microsoft.com)
+- Accédez au [portail Azure](https://portal.azure.com) 
+- Cliquez sur « Créer une ressource » et recherchez « Static Web App ».
+- Cliquez sur « Créer ».
 
-3. Configurer l'application web statique  
-- **Informations de base** :  
-  - Abonnement : Sélectionnez votre abonnement Azure.  
-  - Groupe de ressources : Créez un nouveau groupe de ressources ou utilisez-en un existant.  
-  - Nom : Donnez un nom à votre application web statique.  
-  - Région : Choisissez la région la plus proche de vos utilisateurs.  
+3. Configurer l’application web statique
+- Notions de base : Abonnement : sélectionnez votre abonnement Azure.
+- Groupe de ressources : créez un nouveau groupe de ressources ou utilisez-en un existant.
+- Nom : indiquez un nom pour votre application web statique.
+- Région : choisissez la région la plus proche de vos utilisateurs.
 
-- **Détails du déploiement** :  
-  - Source : Sélectionnez "GitHub".  
-  - Compte GitHub : Autorisez Azure à accéder à votre compte GitHub.  
-  - Organisation : Sélectionnez votre organisation GitHub.  
-  - Dépôt : Choisissez le dépôt contenant votre application web statique.  
-  - Branche : Sélectionnez la branche à partir de laquelle vous souhaitez déployer.  
+- #### Détails du déploiement :
+- Source : sélectionnez « GitHub ».
+- Compte GitHub : autorisez Azure à accéder à votre compte GitHub.
+- Organisation : sélectionnez votre organisation GitHub.
+- Dépôt : choisissez le dépôt contenant votre application web statique.
+- Branche : sélectionnez la branche à partir de laquelle effectuer le déploiement.
 
-- **Détails de la construction** :  
-  - Préréglages de construction : Choisissez le framework avec lequel votre application est construite (par ex., React, Angular, Vue, etc.).  
-  - Emplacement de l'application : Spécifiez le dossier contenant le code de votre application (par ex., / si c'est à la racine).  
-  - Emplacement de l'API : Si vous avez une API, spécifiez son emplacement (optionnel).  
-  - Emplacement de sortie : Spécifiez le dossier où la sortie de la construction est générée (par ex., build ou dist).  
+- #### Détails de la compilation :
+- Préréglages de compilation : choisissez le framework utilisé pour créer votre application (par exemple, React, Angular, Vue, etc.).
+- Emplacement de l’application : indiquez le dossier contenant le code de votre application (par exemple, / s’il se trouve à la racine).
+- Emplacement de l’API : si vous disposez d’une API, indiquez son emplacement (facultatif).
+- Emplacement de sortie : indiquez le dossier dans lequel la sortie de compilation est générée (par exemple, build ou dist).
 
-4. Examiner et créer  
-Examinez vos paramètres et cliquez sur "Créer". Azure configurera les ressources nécessaires et créera un workflow GitHub Actions dans votre dépôt.
+4. Vérifier et créer
+Vérifiez vos paramètres et cliquez sur « Créer ». Azure configurera les ressources nécessaires et créera un workflow GitHub Actions dans votre dépôt.
 
-5. Workflow GitHub Actions  
-Azure créera automatiquement un fichier de workflow GitHub Actions dans votre dépôt (.github/workflows/azure-static-web-apps-<nom>.yml). Ce workflow gérera le processus de construction et de déploiement.
+5. Workflow GitHub Actions
+Azure créera automatiquement un fichier de workflow GitHub Actions dans votre dépôt (.github/workflows/azure-static-web-apps-<name>.yml). Ce workflow prendra en charge le processus de compilation et de déploiement.
 
-6. Surveiller le déploiement  
-Accédez à l'onglet "Actions" dans votre dépôt GitHub.  
-Vous devriez voir un workflow en cours d'exécution. Ce workflow construira et déploiera votre application web statique sur Azure.  
-Une fois le workflow terminé, votre application sera en ligne à l'URL fournie par Azure.
+6. Surveiller le déploiement
+Accédez à l’onglet « Actions » de votre dépôt GitHub.
+Vous devriez voir un workflow en cours d’exécution. Celui-ci compilera et déploiera votre application web statique sur Azure.
+Une fois le workflow terminé, votre application sera accessible à l’URL Azure fournie.
 
 ### Exemple de fichier de workflow
 
-Voici un exemple de ce à quoi pourrait ressembler le fichier de workflow GitHub Actions :  
-name: Azure Static Web Apps CI/CD  
+Voici à quoi pourrait ressembler le fichier de workflow GitHub Actions :
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -120,9 +136,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Ressources supplémentaires  
-- [Documentation des applications web statiques Azure](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Documentation GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Ressources supplémentaires
+- [Documentation Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Documentation GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

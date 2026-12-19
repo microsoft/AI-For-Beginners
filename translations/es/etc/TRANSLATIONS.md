@@ -1,36 +1,35 @@
-# Contribuye traduciendo lecciones
+# Traducciones
 
-¡Damos la bienvenida a las traducciones de las lecciones en este plan de estudios!
+Todas las traducciones de AI for Beginners se completan automáticamente mediante [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) a partir del original en inglés. En este repositorio, las personas no traducen las lecciones manualmente.
 
-## Directrices
+## No hagas cambios manuales
 
-Hay carpetas en cada carpeta de lección y en la carpeta de introducción de lección que contienen los archivos markdown traducidos.
+No crees, edites, cambies de nombre, muevas ni elimines archivos en estos lugares:
 
-> Nota: por favor, no traduzcas ningún código en los archivos de ejemplo de código; lo único que se debe traducir son los README, las tareas y los cuestionarios. ¡Gracias!
+- `translations/` y `translated_images/` en la raíz del repositorio.
+- Cualquier otra carpeta llamada `translations`, incluida `etc/quiz-app/src/assets/translations/`. Esa carpeta también contiene los datos generados de los cuestionarios en inglés.
+- Cualquier archivo cuyo nombre incluya un código de idioma, como `README.ja.md`.
 
-Los archivos traducidos deben seguir esta convención de nombres:
+El traductor vuelve a generar estos archivos a partir del original en inglés, por lo que cualquier edición manual se sobrescribe y las traducciones dejan de estar sincronizadas. Las solicitudes de incorporación de cambios que los modifiquen se cierran con un enlace a esta página.
 
-**README._[language]_.md**
+## Qué hacer en su lugar
 
-donde _[language]_ es una abreviatura de dos letras del idioma siguiendo el estándar ISO 639-1 (por ejemplo, `README.es.md` para español y `README.nl.md` para neerlandés).
+| Encontraste | Qué hacer |
+|---|---|
+| Un error en una lección, cuaderno, tarea o pregunta de cuestionario en inglés | Corrige el original en inglés aquí mediante una solicitud de incorporación de cambios. Las traducciones se actualizan automáticamente. Consulta [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Redacción incorrecta o poco natural, formato dañado o texto sin traducir en un idioma | Abre una incidencia en [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) y usa el formulario de **comentarios sobre traducciones** . |
+| Una solicitud para añadir un idioma | Abre una incidencia en Azure/co-op-translator y usa el formulario de **solicitud de compatibilidad con un idioma** . Los [idiomas admitidos](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) se enumeran allí. |
+| Un cuestionario de la aplicación de cuestionarios parece incorrecto o desactualizado | Edita el original en inglés `etc/quiz-src/questions-en.txt` y menciónalo en la solicitud de incorporación de cambios para que una persona responsable pueda volver a generar los datos del cuestionario. |
 
-**assignment._[language]_.md**
+## Descargar el curso sin las traducciones
 
-De manera similar a los README, por favor traduce también las tareas.
+Las traducciones ocupan la mayoría de los archivos de este repositorio. Para clonarlo sin ellas, usa la extracción dispersa de la sección «Compatibilidad con varios idiomas» del [README](../README.md).
 
-**Cuestionarios**
+Gracias por ayudar a estudiantes de todos los idiomas.
 
-1. Agrega tu traducción a la aplicación de cuestionarios añadiendo un archivo aquí: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, con la convención de nombres adecuada (en.json, fr.json). **Por favor, no localices las palabras 'true' o 'false'. ¡Gracias!**
+---
 
-2. Agrega tu código de idioma al menú desplegable en el archivo App.vue de la aplicación de cuestionarios.
-
-3. Edita el [archivo index.js de traducciones](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) de la aplicación de cuestionarios para añadir tu idioma.
-
-4. Finalmente, edita TODOS los enlaces de los cuestionarios en tus archivos README.md traducidos para que apunten directamente a tu cuestionario traducido: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 se convierte en https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**¡GRACIAS!**
-
-¡Realmente apreciamos tus esfuerzos!
-
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

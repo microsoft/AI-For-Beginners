@@ -1,22 +1,26 @@
-# Segmentation du Corps Humain
+# Segmentation du corps humain
 
-Devoir de laboratoire tiré du [Curriculum AI pour Débutants](https://github.com/microsoft/ai-for-beginners).
+Travail pratique du programme [AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Tâche
 
-Dans la production vidéo, par exemple lors des bulletins météo, il est souvent nécessaire de découper l'image d'une personne filmée par une caméra et de la placer sur une autre séquence. Cela se fait généralement à l'aide de techniques de **chroma key**, où une personne est filmée devant un fond de couleur uniforme, qui est ensuite supprimé. Dans ce laboratoire, nous allons entraîner un modèle de réseau neuronal pour découper la silhouette humaine.
+Cela se fait généralement à l’aide de techniques d’ **incrustation chromatique** , où une personne est filmée devant un fond de couleur uniforme, qui est ensuite supprimé. Dans ce TP, nous entraînerons un modèle de réseau neuronal à détourer la silhouette humaine.
 
-## Le Jeu de Données
+## Le jeu de données
 
-Nous utiliserons le [jeu de données Segmentation Full Body MADS](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) disponible sur Kaggle. Téléchargez le jeu de données manuellement depuis Kaggle.
+Nous utiliserons le jeu de données [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) de Kaggle. Téléchargez manuellement le jeu de données depuis Kaggle.
 
-## Notebook de Départ
+## Notebook de démarrage
 
-Commencez le laboratoire en ouvrant [BodySegmentation.ipynb](../../../../../../lessons/4-ComputerVision/12-Segmentation/lab/BodySegmentation.ipynb)
+Commencez le TP en ouvrant [BodySegmentation.ipynb](BodySegmentation.ipynb)
 
-## Points à Retenir
+## À retenir
 
-La segmentation du corps n'est qu'une des nombreuses tâches courantes que l'on peut réaliser avec des images de personnes. Parmi les autres tâches importantes, on trouve la **détection de squelette** et la **détection de pose**. Consultez la bibliothèque [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) pour voir comment ces tâches peuvent être mises en œuvre.
+La segmentation corporelle n’est qu’une des tâches courantes que nous pouvons effectuer à partir d’images de personnes. Parmi les autres tâches importantes, citons la **détection du squelette** et la **détection de pose**. Consultez la bibliothèque [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) pour voir comment ces tâches peuvent être implémentées.
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

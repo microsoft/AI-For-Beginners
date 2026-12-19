@@ -1,36 +1,35 @@
-# Contribuer en traduisant les leçons
+# Traductions
 
-Nous accueillons avec plaisir les traductions des leçons de ce programme !
+Toutes les traductions de AI for Beginners sont générées automatiquement par [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) à partir de la source anglaise. Personne ne traduit manuellement les leçons dans ce dépôt.
 
-## Directives
+## N’effectuez pas de modifications manuelles
 
-Il y a des dossiers dans chaque dossier de leçon et dossier d'introduction de leçon qui contiennent les fichiers markdown traduits.
+Ne créez, ne modifiez, ne renommez, ne déplacez et ne supprimez aucun fichier dans les emplacements suivants :
 
-> Note, veuillez ne pas traduire le code dans les fichiers d'exemples de code ; les seuls éléments à traduire sont README, les devoirs et les quiz. Merci !
+- `translations/` et `translated_images/` à la racine du dépôt.
+- Tout autre dossier nommé `translations`, y compris `etc/quiz-app/src/assets/translations/`. Ce dossier contient également les données générées des quiz en anglais.
+- Tout fichier dont le nom comporte un code de langue, comme `README.ja.md`.
 
-Les fichiers traduits doivent suivre cette convention de nommage :
+Le traducteur régénère ces fichiers à partir de la source anglaise. Toute modification manuelle est donc écrasée et les langues divergent. Une pull request qui les modifie est fermée avec un lien vers cette page.
 
-**README._[language]_.md**
+## Que faire à la place
 
-où _[language]_ est une abréviation de langue à deux lettres suivant la norme ISO 639-1 (par exemple, `README.es.md` pour l'espagnol et `README.nl.md` pour le néerlandais).
+| Vous avez trouvé | Que faire |
+|---|---|
+| Une erreur dans une leçon, un notebook, un devoir ou une question de quiz en anglais | Corrigez la source anglaise dans une pull request ici. Les traductions seront mises à jour automatiquement. Consultez [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Une formulation incorrecte ou peu naturelle, une mise en forme défectueuse ou du texte non traduit dans une langue | Ouvrez un ticket dans [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) et utilisez le **formulaire de commentaires sur la traduction** . |
+| Une demande pour une nouvelle langue | Ouvrez un ticket dans Azure/co-op-translator et utilisez le **formulaire de demande de prise en charge d’une langue** formulaire. Les [langues prises en charge](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) y sont répertoriées. |
+| Un quiz dans l’application de quiz semble erroné ou obsolète | Modifiez la source anglaise `etc/quiz-src/questions-en.txt` et indiquez-le dans la pull request afin qu’un responsable puisse régénérer les données du quiz. |
 
-**assignment._[language]_.md**
+## Télécharger le cours sans les traductions
 
-Comme pour les README, veuillez également traduire les devoirs.
+Les traductions constituent la majeure partie des fichiers de ce dépôt. Pour le cloner sans celles-ci, utilisez le sparse checkout dans la section « Prise en charge multilingue » du [README](../README.md).
 
-**Quiz**
+Merci d’aider tous les apprenants, quelle que soit leur langue.
 
-1. Ajoutez votre traduction à l'application de quiz en ajoutant un fichier ici : https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, en respectant la convention de nommage (en.json, fr.json). **Veuillez ne pas localiser les mots 'true' ou 'false'. Merci !**
+---
 
-2. Ajoutez votre code de langue au menu déroulant dans le fichier App.vue de l'application de quiz.
-
-3. Modifiez le [fichier index.js des traductions](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) de l'application de quiz pour ajouter votre langue.
-
-4. Enfin, modifiez TOUS les liens des quiz dans vos fichiers README.md traduits pour qu'ils pointent directement vers votre quiz traduit : https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 devient https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**MERCI**
-
-Nous apprécions sincèrement vos efforts !
-
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

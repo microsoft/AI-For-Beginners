@@ -1,60 +1,65 @@
-# Convolutional Neural Networks
+# Faltungsneuronale Netze
 
-Wir haben bereits gesehen, dass neuronale Netze recht gut mit Bildern umgehen können, und selbst ein Ein-Schicht-Perzeptron ist in der Lage, handgeschriebene Ziffern aus dem MNIST-Datensatz mit einer akzeptablen Genauigkeit zu erkennen. Der MNIST-Datensatz ist jedoch etwas Besonderes, da alle Ziffern zentriert im Bild dargestellt sind, was die Aufgabe vereinfacht.
+Wie wir bereits gesehen haben, eignen sich neuronale Netze sehr gut für die Verarbeitung von Bildern. Selbst ein einschichtiges Perzeptron kann handgeschriebene Ziffern aus dem MNIST-Datensatz mit angemessener Genauigkeit erkennen. Der MNIST-Datensatz ist jedoch etwas ganz Besonderes: Alle Ziffern befinden sich mittig im Bild, was die Aufgabe vereinfacht.
 
 ## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ai/quiz/13)
 
-Im echten Leben möchten wir Objekte auf einem Bild unabhängig von ihrer genauen Position im Bild erkennen können. Computer Vision unterscheidet sich von allgemeiner Klassifikation, da wir beim Versuch, ein bestimmtes Objekt im Bild zu finden, das Bild nach spezifischen **Mustern** und deren Kombinationen durchsuchen. Zum Beispiel, wenn wir nach einer Katze suchen, könnten wir zunächst nach horizontalen Linien suchen, die Schnurrhaare bilden können, und dann kann eine bestimmte Kombination von Schnurrhaaren uns sagen, dass es sich tatsächlich um ein Bild einer Katze handelt. Die relative Position und das Vorhandensein bestimmter Muster sind wichtig, nicht jedoch deren exakte Position im Bild.
+Im wirklichen Leben möchten wir Objekte auf einem Bild unabhängig von ihrer genauen Position im Bild erkennen können. Computer Vision unterscheidet sich von einer allgemeinen Klassifizierung, denn wenn wir ein bestimmtes Objekt im Bild finden möchten, durchsuchen wir das Bild nach bestimmten **Mustern** und ihren Kombinationen. Wenn wir beispielsweise nach einer Katze suchen, achten wir zunächst vielleicht auf horizontale Linien, die Schnurrhaare bilden können. Eine bestimmte Kombination von Schnurrhaaren kann uns dann verraten, dass es sich tatsächlich um das Bild einer Katze handelt. Die relative Position und das Vorhandensein bestimmter Muster sind wichtig, nicht ihre genaue Position im Bild.
 
-Um Muster zu extrahieren, verwenden wir den Begriff der **Faltung (Convolutional Filters)**. Wie du weißt, wird ein Bild durch eine 2D-Matrix oder einen 3D-Tensor mit Farbtiefe dargestellt. Das Anwenden eines Filters bedeutet, dass wir eine relativ kleine **Filterkern**-Matrix nehmen und für jedes Pixel im Originalbild den gewichteten Durchschnitt mit benachbarten Punkten berechnen. Man kann sich das wie ein kleines Fenster vorstellen, das über das gesamte Bild gleitet und alle Pixel gemäß den Gewichten in der Filterkern-Matrix mittelt.
+Um Muster zu extrahieren, verwenden wir den Begriff **Faltungsfilter**. Wie Sie wissen, wird ein Bild durch eine 2D-Matrix oder einen 3D-Tensor mit Farbtiefe dargestellt. Einen Filter anzuwenden bedeutet, dass wir eine relativ kleine **Filterkern-** Matrix verwenden und für jedes Pixel im Originalbild den gewichteten Mittelwert mit benachbarten Punkten berechnen. Man kann sich das wie ein kleines Fenster vorstellen, das über das ganze Bild gleitet und alle Pixel entsprechend den Gewichtungen in der Filterkernmatrix mittelt.
 
-![Vertikaler Kantenfilter](../../../../../translated_images/de/filter-vert.b7148390ca0bc356.webp) | ![Horizontaler Kantenfilter](../../../../../translated_images/de/filter-horiz.59b80ed4feb946ef.webp)
+![Filter für vertikale Kanten](../../../../../translated_images/de/filter-vert.b7148390ca0bc356.webp) | ![Filter für horizontale Kanten](../../../../../translated_images/de/filter-horiz.59b80ed4feb946ef.webp)
 ----|----
 
 > Bild von Dmitry Soshnikov
 
-Wenn wir beispielsweise 3x3-Filter für vertikale und horizontale Kanten auf die MNIST-Ziffern anwenden, können wir Bereiche hervorheben (z. B. hohe Werte), in denen es vertikale und horizontale Kanten im Originalbild gibt. Diese beiden Filter können also verwendet werden, um "nach" Kanten zu suchen. Ebenso können wir verschiedene Filter entwerfen, um nach anderen grundlegenden Mustern zu suchen:
+Wenn wir beispielsweise 3×3-Filter für vertikale und horizontale Kanten auf die MNIST-Ziffern anwenden, erhalten wir Hervorhebungen (z. B. hohe Werte) an den Stellen, an denen sich in unserem Originalbild vertikale und horizontale Kanten befinden. Diese beiden Filter können also verwendet werden, um nach Kanten zu „suchen“. Ebenso können wir verschiedene Filter entwerfen, um nach anderen einfachen Mustern zu suchen:
 
 <img src="../../../../../translated_images/de/lmfilters.ea9e4868a82cf74c.webp" width="500" align="center"/>
 
-> Bild des [Leung-Malik Filter Bank](https://www.robots.ox.ac.uk/~vgg/research/texclass/filters.html)
 
-Während wir die Filter manuell entwerfen können, um bestimmte Muster zu extrahieren, können wir das Netzwerk auch so gestalten, dass es die Muster automatisch lernt. Dies ist eine der Hauptideen hinter CNNs.
+> Bild aus [Leung-Malik-Filterbank](https://www.robots.ox.ac.uk/~vgg/research/texclass/filters.html)
 
-## Hauptideen hinter CNNs
+Wir können die Filter jedoch nicht nur manuell so entwerfen, dass sie bestimmte Muster extrahieren, sondern auch das Netzwerk so gestalten, dass es die Muster automatisch lernt. Das ist eine der wichtigsten Ideen hinter CNNs.
 
-Die Funktionsweise von CNNs basiert auf den folgenden wichtigen Konzepten:
+## Grundlegende Ideen hinter CNNs
 
-* Faltungsfilter können Muster extrahieren.
-* Wir können das Netzwerk so gestalten, dass die Filter automatisch trainiert werden.
-* Wir können denselben Ansatz verwenden, um Muster in hochrangigen Merkmalen zu finden, nicht nur im Originalbild. Die Merkmalsextraktion in CNNs arbeitet also mit einer Hierarchie von Merkmalen, beginnend mit einfachen Pixelkombinationen bis hin zu komplexeren Kombinationen von Bildteilen.
+Die Funktionsweise von CNNs beruht auf den folgenden wichtigen Ideen:
+
+* Faltungsfilter können Muster extrahieren
+* Wir können das Netzwerk so gestalten, dass die Filter automatisch trainiert werden
+* Mit demselben Ansatz können wir Muster in höherstufigen Merkmalen finden, nicht nur im Originalbild. Die Merkmalsextraktion von CNNs basiert somit auf einer Hierarchie von Merkmalen: Sie reicht von einfachen Pixelkombinationen bis hin zu höherstufigen Kombinationen von Bildteilen.
 
 ![Hierarchische Merkmalsextraktion](../../../../../translated_images/de/FeatureExtractionCNN.d9b456cbdae7cb64.webp)
 
-> Bild aus [einem Paper von Hislop-Lynch](https://www.semanticscholar.org/paper/Computer-vision-based-pedestrian-trajectory-Hislop-Lynch/26e6f74853fc9bbb7487b06dc2cf095d36c9021d), basierend auf [ihrer Forschung](https://dl.acm.org/doi/abs/10.1145/1553374.1553453)
+> Bild aus [einer Arbeit von Hislop-Lynch](https://www.semanticscholar.org/paper/Computer-vision-based-pedestrian-trajectory-Hislop-Lynch/26e6f74853fc9bbb7487b06dc2cf095d36c9021d), basierend auf [ihrer Forschung](https://dl.acm.org/doi/abs/10.1145/1553374.1553453)
 
-## ✍️ Übungen: Convolutional Neural Networks
+## ✍️ Übungen: Faltungsneuronale Netze
 
-Lass uns weiter erkunden, wie Convolutional Neural Networks funktionieren und wie wir trainierbare Filter erreichen können, indem wir die entsprechenden Notebooks durcharbeiten:
+Sehen wir uns weiter an, wie Faltungsneuronale Netze funktionieren und wie wir Filter trainierbar machen können, indem wir die entsprechenden Notebooks durcharbeiten:
 
-* [Convolutional Neural Networks - PyTorch](ConvNetsPyTorch.ipynb)
-* [Convolutional Neural Networks - TensorFlow](ConvNetsTF.ipynb)
+* [Faltungsneuronale Netze – PyTorch](ConvNetsPyTorch.ipynb)
+* [Faltungsneuronale Netze – TensorFlow](ConvNetsTF.ipynb)
 
 ## Pyramidenarchitektur
 
-Die meisten CNNs, die für die Bildverarbeitung verwendet werden, folgen einer sogenannten Pyramidenarchitektur. Die erste Faltungsschicht, die auf die Originalbilder angewendet wird, hat typischerweise eine relativ geringe Anzahl von Filtern (8-16), die verschiedenen Pixelkombinationen entsprechen, wie z. B. horizontalen/vertikalen Linien oder Strichen. Auf der nächsten Ebene reduzieren wir die räumliche Dimension des Netzwerks und erhöhen die Anzahl der Filter, was mehr mögliche Kombinationen einfacher Merkmale ermöglicht. Mit jeder Schicht, die wir uns dem finalen Klassifikator nähern, nehmen die räumlichen Dimensionen des Bildes ab, während die Anzahl der Filter zunimmt.
+Die meisten CNNs, die für die Bildverarbeitung verwendet werden, folgen einer sogenannten Pyramidenarchitektur. Die erste Faltungsschicht, die auf die Originalbilder angewendet wird, verfügt typischerweise über eine relativ geringe Anzahl von Filtern (8–16) (8-16), die unterschiedlichen Pixelkombinationen entsprechen, etwa horizontalen/und vertikalen Linien von Strichen. Auf der nächsten Ebene verringern wir die räumliche Dimension des Netzwerks und erhöhen die Anzahl der Filter, was mehr mögliche Kombinationen einfacher Merkmale ermöglicht. Mit jeder Schicht nehmen die räumlichen Dimensionen des Bildes ab und die Anzahl der Filter zu, während wir uns dem abschließenden Klassifikator nähern.
 
-Als Beispiel betrachten wir die Architektur von VGG-16, einem Netzwerk, das 2014 eine Genauigkeit von 92,7 % in der Top-5-Klassifikation von ImageNet erreichte:
+Sehen wir uns als Beispiel die Architektur von VGG-16 an, einem Netzwerk, das 2014 bei der Top-5-Klassifizierung auf ImageNet eine Genauigkeit von 92,7 % erreichte:
 
 ![ImageNet-Schichten](../../../../../translated_images/de/vgg-16-arch1.d901a5583b3a51ba.webp)
 
 ![ImageNet-Pyramide](../../../../../translated_images/de/vgg-16-arch.64ff2137f50dd49f.webp)
 
-> Bild von [Researchgate](https://www.researchgate.net/figure/Vgg16-model-structure-To-get-the-VGG-NIN-model-we-replace-the-2-nd-4-th-6-th-7-th_fig2_335194493)
+> Bild aus [ResearchGate](https://www.researchgate.net/figure/Vgg16-model-structure-To-get-the-VGG-NIN-model-we-replace-the-2-nd-4-th-6-th-7-th_fig2_335194493)
 
 ## Bekannteste CNN-Architekturen
 
-[Setze dein Studium über die bekanntesten CNN-Architekturen fort](CNN_Architectures.md)
+[Setzen Sie sich mit den bekanntesten CNN-Architekturen weiter auseinander](CNN_Architectures.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,111 +2,115 @@
 
 ## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-Eines der wichtigsten Probleme im Bereich der NLP ist die **maschinelle Übersetzung**, eine zentrale Aufgabe, die Tools wie Google Translate zugrunde liegt. In diesem Abschnitt konzentrieren wir uns auf die maschinelle Übersetzung oder allgemeiner auf jede *Sequence-to-Sequence*-Aufgabe (auch **Satztransduktion** genannt).
+Eines der wichtigsten Probleme im NLP-Bereich ist **maschinelle Übersetzung**, eine grundlegende Aufgabe, auf der Tools wie Google Translate basieren. In diesem Abschnitt konzentrieren wir uns auf maschinelle Übersetzung oder allgemeiner auf jede *Sequenz-zu-Sequenz-* Aufgabe (die auch **Satztransduktion**).
 
-Mit RNNs wird Sequence-to-Sequence durch zwei rekurrente Netzwerke implementiert, wobei ein Netzwerk, der **Encoder**, eine Eingabesequenz in einen versteckten Zustand zusammenfasst, während ein anderes Netzwerk, der **Decoder**, diesen versteckten Zustand in ein übersetztes Ergebnis entfaltet. Es gibt jedoch einige Probleme bei diesem Ansatz:
+Bei RNNs wird Sequenz-zu-Sequenz mit zwei rekurrenten Netzwerken implementiert, wobei ein Netzwerk, der **Encoder**, eine Eingabesequenz zu einem verborgenen Zustand zusammenfasst, während ein anderes Netzwerk, der **Decoder**, diesen verborgenen Zustand zu einem übersetzten Ergebnis entfaltet. Dieser Ansatz bringt einige Probleme mit sich:
 
-* Der Endzustand des Encoder-Netzwerks hat Schwierigkeiten, sich an den Anfang eines Satzes zu erinnern, was zu einer schlechten Modellqualität bei langen Sätzen führt.
-* Alle Wörter in einer Sequenz haben den gleichen Einfluss auf das Ergebnis. In der Realität haben jedoch bestimmte Wörter in der Eingabesequenz oft mehr Einfluss auf die sequentiellen Ausgaben als andere.
+* Der letzte Zustand des Encoder-Netzwerks kann sich nur schwer an den Anfang eines Satzes erinnern, was bei langen Sätzen zu einer schlechten Modellqualität führt
+* Alle Wörter einer Sequenz haben denselben Einfluss auf das Ergebnis. In Wirklichkeit haben jedoch bestimmte Wörter in der Eingabesequenz oft einen größeren Einfluss auf die sequenziellen Ausgaben als andere.
 
-**Aufmerksamkeitsmechanismen** bieten eine Möglichkeit, den kontextuellen Einfluss jedes Eingabevektors auf jede Ausgabewahrscheinlichkeit des RNN zu gewichten. Dies wird durch die Erstellung von Abkürzungen zwischen den Zwischenzuständen des Eingabe-RNN und des Ausgabe-RNN umgesetzt. Auf diese Weise berücksichtigen wir beim Generieren des Ausgabesymbols y<sub>t</sub> alle versteckten Eingabezustände h<sub>i</sub>, mit unterschiedlichen Gewichtungskoeffizienten &alpha;<sub>t,i</sub>.
+**Aufmerksamkeitsmechanismen** ermöglichen es, den kontextuellen Einfluss jedes Eingabevektors auf jede Ausgabevorhersage des RNN zu gewichten. Dazu werden direkte Verbindungen zwischen den Zwischenzuständen des Eingabe-RNN und des Ausgabe-RNN hergestellt. Auf diese Weise berücksichtigen wir bei der Erzeugung des Ausgabesymbols y<sub>t</sub>alle verborgenen Eingabezustände h<sub>i</sub>mit unterschiedlichen Gewichtungskoeffizienten &alpha;<sub>t,i</sub>.
 
-![Bild zeigt ein Encoder/Decoder-Modell mit einer additiven Aufmerksamkeits-Schicht](../../../../../translated_images/de/encoder-decoder-attention.7a726296894fb567.webp)
+![Abbildung eines Encoder-/Decoder-Modells mit einer additiven Aufmerksamkeitskomponente](../../../../../translated_images/de/encoder-decoder-attention.7a726296894fb567.webp)
 
 > Das Encoder-Decoder-Modell mit additivem Aufmerksamkeitsmechanismus aus [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), zitiert aus [diesem Blogbeitrag](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-Die Aufmerksamkeitsmatrix {&alpha;<sub>i,j</sub>} repräsentiert den Grad, in dem bestimmte Eingabewörter bei der Generierung eines bestimmten Wortes in der Ausgabesequenz eine Rolle spielen. Unten ist ein Beispiel für eine solche Matrix:
+Die Aufmerksamkeitsmatrix {&alpha;<sub>i,j</sub>} würde darstellen, in welchem Maße bestimmte Eingabewörter zur Erzeugung eines bestimmten Wortes in der Ausgabesequenz beitragen. Unten ist ein Beispiel für eine solche Matrix zu sehen:
 
-![Bild zeigt eine Beispielausrichtung, gefunden von RNNsearch-50, entnommen aus Bahdanau - arviz.org](../../../../../translated_images/de/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Abbildung eines beispielhaften Alignments von RNNsearch-50, entnommen aus Bahdanau – arviz.org](../../../../../translated_images/de/bahdanau-fig3.09ba2d37f202a6af.webp)
 
-> Abbildung aus [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Fig.3)
+> Abbildung aus [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Abb. 3)
 
-Aufmerksamkeitsmechanismen sind verantwortlich für viele der aktuellen oder nahezu aktuellen Spitzenleistungen in der NLP. Das Hinzufügen von Aufmerksamkeit erhöht jedoch die Anzahl der Modellparameter erheblich, was zu Skalierungsproblemen bei RNNs führte. Eine zentrale Einschränkung bei der Skalierung von RNNs ist, dass die rekurrente Natur der Modelle es schwierig macht, das Training zu batchen und zu parallelisieren. In einem RNN muss jedes Element einer Sequenz in der Reihenfolge verarbeitet werden, was eine einfache Parallelisierung verhindert.
+Aufmerksamkeitsmechanismen sind für einen Großteil des aktuellen oder nahezu aktuellen Stands der Technik im NLP verantwortlich. Die zusätzliche Aufmerksamkeit erhöht jedoch die Anzahl der Modellparameter erheblich, was bei RNNs zu Skalierungsproblemen führte. Eine wesentliche Einschränkung bei der Skalierung von RNNs besteht darin, dass sich das Training aufgrund der rekurrenten Natur der Modelle nur schwer stapeln und parallelisieren lässt. In einem RNN muss jedes Element einer Sequenz der Reihe nach verarbeitet werden, sodass es nicht ohne Weiteres parallelisiert werden kann.
 
-![Encoder Decoder mit Aufmerksamkeit](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Ein Encoder liest chinesische Schriftzeichen, während ein Decoder die englische Formulierung „Knowledge is power“ erzeugt.](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
 > Abbildung aus [Googles Blog](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-Die Einführung von Aufmerksamkeitsmechanismen in Kombination mit dieser Einschränkung führte zur Entwicklung der heute bekannten und genutzten Transformer-Modelle, wie BERT und Open-GPT3.
+Die Kombination aus der Einführung von Aufmerksamkeitsmechanismen und dieser Einschränkung führte zur Entwicklung der Transformer-Modelle, die wir heute kennen und verwenden, von BERT (2018) bis hin zur GPT-Familie großer Sprachmodelle.
 
 ## Transformer-Modelle
 
-Eine der Hauptideen hinter Transformern ist es, die sequentielle Natur von RNNs zu vermeiden und ein Modell zu schaffen, das während des Trainings parallelisierbar ist. Dies wird durch die Implementierung von zwei Ideen erreicht:
+Eine der Hauptideen hinter Transformern besteht darin, die sequenzielle Natur von RNNs zu vermeiden und ein Modell zu schaffen, das während des Trainings parallelisiert werden kann. Dies wird durch die Umsetzung zweier Ideen erreicht:
 
 * Positionskodierung
-* Verwendung des Self-Attention-Mechanismus, um Muster zu erfassen, anstelle von RNNs (oder CNNs) (deshalb heißt das Paper, das Transformer einführt, *[Attention is all you need](https://arxiv.org/abs/1706.03762)*).
+* Verwendung eines Selbstaufmerksamkeitsmechanismus zur Erfassung von Mustern anstelle von RNNs (oder CNNs) (deshalb heißt die Arbeit, in der Transformer vorgestellt werden, *[Attention is all you need](https://arxiv.org/abs/1706.03762)*
 
 ### Positionskodierung/Einbettung
 
-Die Idee der Positionskodierung ist folgende:  
-1. Bei der Verwendung von RNNs wird die relative Position der Tokens durch die Anzahl der Schritte dargestellt und muss daher nicht explizit repräsentiert werden.  
-2. Sobald wir jedoch zu Aufmerksamkeit wechseln, müssen wir die relativen Positionen der Tokens innerhalb einer Sequenz kennen.  
-3. Um Positionskodierung zu erhalten, erweitern wir unsere Sequenz von Tokens mit einer Sequenz von Token-Positionen in der Sequenz (d.h. eine Sequenz von Zahlen 0,1, ...).  
-4. Wir mischen dann die Token-Position mit einem Token-Einbettungsvektor. Um die Position (Ganzzahl) in einen Vektor zu transformieren, können wir verschiedene Ansätze verwenden:
+Die Idee der Positionskodierung funktioniert folgendermaßen. 
+1. Bei der Verwendung von RNNs wird die relative Position der Tokens durch die Anzahl der Schritte dargestellt und muss daher nicht explizit angegeben werden. 
+2. Sobald wir jedoch zu Attention wechseln, müssen wir die relativen Positionen der Tokens innerhalb einer Sequenz kennen. 
+3. Für die Positionskodierung ergänzen wir unsere Token-Sequenz um eine Sequenz von Positionen der Tokens innerhalb der Sequenz (d. h. eine Zahlenfolge 0, 1, 2, ...; die Abbildung unten beginnt bei 1 zu zählen, was genauso funktioniert).
+4. Anschließend kombinieren wir die Tokenposition mit einem Token-Einbettungsvektor. Um die Position, die eine (Ganzzahl) ist, in einen Vektor umzuwandeln, können wir verschiedene Ansätze verwenden:
 
-* Trainierbare Einbettung, ähnlich wie Token-Einbettung. Dies ist der Ansatz, den wir hier betrachten. Wir wenden Einbettungsschichten sowohl auf Tokens als auch auf ihre Positionen an, was zu Einbettungsvektoren mit denselben Dimensionen führt, die wir dann zusammen addieren.
-* Feste Positionskodierungsfunktion, wie im ursprünglichen Paper vorgeschlagen.
+* Trainierbare Einbettung, ähnlich der Token-Einbettung. Diesen Ansatz betrachten wir hier. Wir wenden Einbettungsschichten sowohl auf die Tokens als auch auf ihre Positionen an. Dadurch entstehen Einbettungsvektoren gleicher Dimensionen, die wir anschließend addieren.
+* Feste Positionskodierungsfunktion, wie im Originalartikel vorgeschlagen.
 
-<img src="../../../../../translated_images/de/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/de/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
-> Bild vom Autor
+> Abbildung des Autors
 
-Das Ergebnis, das wir mit Positionskodierung erhalten, bettet sowohl das ursprüngliche Token als auch dessen Position innerhalb einer Sequenz ein.
+Das Ergebnis der Positions-Einbettung kodiert sowohl das ursprüngliche Token als auch seine Position innerhalb einer Sequenz.
 
-### Multi-Head Self-Attention
+### Multi-Head-Selbstaufmerksamkeit
 
-Als Nächstes müssen wir einige Muster innerhalb unserer Sequenz erfassen. Um dies zu tun, verwenden Transformer einen **Self-Attention**-Mechanismus, der im Wesentlichen Aufmerksamkeit ist, die auf dieselbe Sequenz als Eingabe und Ausgabe angewendet wird. Die Anwendung von Self-Attention ermöglicht es uns, den **Kontext** innerhalb des Satzes zu berücksichtigen und zu sehen, welche Wörter miteinander in Beziehung stehen. Zum Beispiel ermöglicht es uns zu sehen, auf welche Wörter durch Koreferenzen wie *es* verwiesen wird, und auch den Kontext zu berücksichtigen:
+Als Nächstes müssen wir Muster innerhalb unserer Sequenz erfassen. Dazu verwenden Transformer einen **Selbstaufmerksamkeits-** mechanismus, der im Wesentlichen Attention auf dieselbe Sequenz als Ein- und Ausgabe anwendet. Durch Selbstaufmerksamkeit können wir den **Kontext** innerhalb des Satzes berücksichtigen und erkennen, welche Wörter miteinander in Beziehung stehen. So können wir beispielsweise erkennen, auf welche Wörter sich Koreferenzen beziehen, etwa *es*, und außerdem den Kontext berücksichtigen:
 
-![](../../../../../translated_images/de/CoreferenceResolution.861924d6d384a7d6.webp)
+![In „The animal didn't cross the street because it was too tired“ ist die Aufmerksamkeit von „it“ am stärksten auf „animal“ gerichtet. Wenn „tired“ durch „wide“ ersetzt wird, ist sie am stärksten auf „street“ gerichtet.](../../../../../translated_images/de/CoreferenceResolution.861924d6d384a7d6.webp)
 
-> Bild aus dem [Google Blog](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
+> Abbildung aus dem [Google Blog](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-In Transformern verwenden wir **Multi-Head Attention**, um dem Netzwerk die Fähigkeit zu geben, verschiedene Arten von Abhängigkeiten zu erfassen, z. B. langfristige vs. kurzfristige Wortbeziehungen, Koreferenzen vs. etwas anderes usw.
+In Transformern verwenden wir **Multi-Head Attention** um dem Netzwerk die Fähigkeit zu geben, verschiedene Arten von Abhängigkeiten zu erfassen, z. B. Beziehungen zwischen Wörtern mit langer und kurzer Reichweite, Koreferenzen und anderes.
 
-[TensorFlow Notebook](TransformersTF.ipynb) enthält weitere Details zur Implementierung von Transformer-Schichten.
+[Das TensorFlow-Notebook](TransformersTF.ipynb) enthält weitere Einzelheiten zur Implementierung von Transformer-Schichten.
 
-### Encoder-Decoder-Aufmerksamkeit
+### Encoder-Decoder-Attention
 
-In Transformern wird Aufmerksamkeit an zwei Stellen verwendet:
+In Transformern wird Attention an zwei Stellen verwendet:
 
-* Um Muster innerhalb des Eingabetextes mit Self-Attention zu erfassen
-* Um Sequenzübersetzung durchzuführen – dies ist die Aufmerksamkeits-Schicht zwischen Encoder und Decoder.
+* Zur Erfassung von Mustern im Eingabetext mithilfe von Selbstaufmerksamkeit
+* Zur Durchführung der Sequenzübersetzung – dies ist die Attention-Schicht zwischen Encoder und Decoder.
 
-Encoder-Decoder-Aufmerksamkeit ist der Aufmerksamkeitsmechanismus, der in RNNs verwendet wird, wie zu Beginn dieses Abschnitts beschrieben. Dieses animierte Diagramm erklärt die Rolle der Encoder-Decoder-Aufmerksamkeit.
+Die Encoder-Decoder-Attention ähnelt stark dem zu Beginn dieses Abschnitts beschriebenen Aufmerksamkeitsmechanismus in RNNs. Diese animierte Abbildung veranschaulicht die Rolle der Encoder-Decoder-Attention.
 
-![Animiertes GIF zeigt, wie die Bewertungen in Transformer-Modellen durchgeführt werden.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![Animiertes GIF, das zeigt, wie die Auswertungen in Transformer-Modellen durchgeführt werden.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Da jede Eingabeposition unabhängig von jeder Ausgabeposition abgebildet wird, können Transformer besser parallelisieren als RNNs, was viel größere und ausdrucksstärkere Sprachmodelle ermöglicht. Jeder Aufmerksamkeitskopf kann verwendet werden, um verschiedene Beziehungen zwischen Wörtern zu lernen, was die nachgelagerten Aufgaben der natürlichen Sprachverarbeitung verbessert.
+Da jede Eingabeposition unabhängig jeder Ausgabeposition zugeordnet wird, können Transformer besser parallelisieren als RNNs. Dadurch werden wesentlich größere und ausdrucksstärkere Sprachmodelle möglich. Jeder Attention-Head kann darauf trainiert werden, unterschiedliche Beziehungen zwischen Wörtern zu lernen, wodurch sich nachgelagerte Aufgaben der natürlichen Sprachverarbeitung verbessern.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) ist ein sehr großes mehrschichtiges Transformer-Netzwerk mit 12 Schichten für *BERT-base* und 24 für *BERT-large*. Das Modell wird zunächst auf einem großen Textkorpus (Wikipedia + Bücher) mit unüberwachtem Training (Vorhersage maskierter Wörter in einem Satz) vortrainiert. Während des Vortrainings nimmt das Modell ein erhebliches Maß an Sprachverständnis auf, das dann mit anderen Datensätzen durch Feintuning genutzt werden kann. Dieser Prozess wird als **Transfer Learning** bezeichnet.
+**BERT** (Bidirektionale Encoder-Repräsentationen aus Transformern) ist ein sehr großes, mehrschichtiges Transformer-Netzwerk mit 12 Schichten für *BERT-base*, und 24 für *BERT-large*. Das Modell wird zunächst mit einem großen Textkorpus vortrainiert (Wikipedia + Bücher) unter Verwendung von unüberwachtem Training (bei dem maskierte Wörter in einem Satz vorhergesagt werden). Beim Vortraining nimmt das Modell ein umfassendes Sprachverständnis auf, das anschließend mithilfe von Fine-Tuning auf andere Datensätze übertragen werden kann. Dieser Prozess wird als **Transferlernen**.
 
-![Bild von http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/de/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![BERT erhält einen Satz mit einem maskierten Wort und sagt anhand der Ausgabe an der maskierten Position das Wort voraus.](../../../../../translated_images/de/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
 > Bild [Quelle](http://jalammar.github.io/illustrated-bert/)
 
 ## ✍️ Übungen: Transformer
 
-Setzen Sie Ihr Lernen in den folgenden Notebooks fort:
+Setze dein Lernen in den folgenden Notebooks fort:
 
 * [Transformer in PyTorch](TransformersPyTorch.ipynb)
 * [Transformer in TensorFlow](TransformersTF.ipynb)
 
 ## Fazit
 
-In dieser Lektion haben Sie etwas über Transformer und Aufmerksamkeitsmechanismen gelernt, alles wesentliche Werkzeuge im NLP-Werkzeugkasten. Es gibt viele Variationen von Transformer-Architekturen, einschließlich BERT, DistilBERT, BigBird, OpenGPT3 und mehr, die fein abgestimmt werden können. Das [HuggingFace-Paket](https://github.com/huggingface/) bietet ein Repository für das Training vieler dieser Architekturen mit sowohl PyTorch als auch TensorFlow.
+In dieser Lektion hast du Transformer und Aufmerksamkeitsmechanismen kennengelernt – unverzichtbare Werkzeuge im NLP-Werkzeugkasten. Es gibt viele Varianten von Transformer-Architekturen, darunter BERT, DistilBERT, BigBird, GPT und weitere, die feinabgestimmt werden können. Das [HuggingFace-Paket](https://github.com/huggingface/) bietet ein Repository zum Trainieren vieler dieser Architekturen mit PyTorch. Transformers v5 unterstützt TensorFlow nicht mehr, daher [implementiert das TensorFlow-Notebook](TransformersTF.ipynb) einen Transformer-Block mit Keras und verwendet keine Hugging-Face-Modelle.
 
 ## 🚀 Herausforderung
 
 ## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Überprüfung & Selbststudium
+## Wiederholung und Selbststudium
 
-* [Blogbeitrag](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), der das klassische [Attention is all you need](https://arxiv.org/abs/1706.03762)-Paper über Transformer erklärt.
-* [Eine Serie von Blogbeiträgen](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) über Transformer, die die Architektur im Detail erklären.
+* [Blogbeitrag](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), der die klassische Arbeit [Attention is all you need](https://arxiv.org/abs/1706.03762) über Transformer erläutert.
+* [Eine Reihe von Blogbeiträgen](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) zu Transformern, in denen die Architektur ausführlich erklärt wird.
 
 ## [Aufgabe](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

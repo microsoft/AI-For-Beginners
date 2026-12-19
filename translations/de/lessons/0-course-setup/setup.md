@@ -1,11 +1,11 @@
-# Einstieg in dieses Curriculum
+# Erste Schritte mit diesem Lehrplan
 
 ## Bist du ein Student?
 
 Beginne mit den folgenden Ressourcen:
 
-* [Student Hub Seite](https://docs.microsoft.com/learn/student-hub?WT.mc_id=academic-77998-cacaste) Auf dieser Seite findest du Ressourcen für Anfänger, Student Packs und sogar Möglichkeiten, einen kostenlosen Zertifikatsgutschein zu erhalten. Diese Seite solltest du dir unbedingt als Lesezeichen speichern und regelmäßig besuchen, da wir den Inhalt mindestens monatlich aktualisieren.
-* [Microsoft Student Learn Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Werde Teil einer globalen Gemeinschaft von Studentenbotschaftern – dies könnte dein Einstieg bei Microsoft sein.
+* [Student-Hub-Seite](https://learn.microsoft.com/training/student-hub/?WT.mc_id=academic-77998-cacaste) Entdecke Lernressourcen und Möglichkeiten für Studierende. Angebote und Teilnahmebedingungen können sich ändern. Prüfe daher die Details auf der Website.
+* [Microsoft Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Erfahre mehr über eine Community von Studierenden, die technisches Wissen teilen und anderen beim Lernen helfen.
 
 **Studenten**, es gibt mehrere Möglichkeiten, das Curriculum zu nutzen. Zunächst kannst du einfach den Text lesen und den Code direkt auf GitHub durchsehen. Wenn du den Code in einem der Notebooks ausführen möchtest, [lies unsere Anweisungen](./how-to-run.md) und finde weitere Tipps dazu [in diesem Blogbeitrag](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
@@ -23,7 +23,7 @@ Falls du den Kurs als Selbststudienprojekt absolvieren möchtest, empfehlen wir 
 * Falls ein Labor mit dem Modul verbunden ist, bearbeite die Aufgabe.
 * Besuche das [Diskussionsforum](https://github.com/microsoft/AI-For-Beginners/discussions), um "laut zu lernen".
 
-> Für weiterführendes Lernen empfehlen wir, diese [Microsoft Learn](https://docs.microsoft.com/en-us/users/dmitrysoshnikov-9132/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste) Module und Lernpfade zu verfolgen.
+> Für weiterführende Studien empfehlen wir, diese [Microsoft Learn](https://learn.microsoft.com/en-us/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste) Module und Lernpfade zu absolvieren.
 
 **Lehrer**, wir haben [einige Vorschläge](./for-teachers.md) aufgenommen, wie dieses Curriculum genutzt werden kann.
 
@@ -35,15 +35,15 @@ Wir haben zwei pädagogische Grundsätze gewählt, während wir dieses Curriculu
 
 Indem wir sicherstellen, dass der Inhalt auf Projekte abgestimmt ist, wird der Lernprozess für Studenten ansprechender und das Verständnis der Konzepte wird verbessert. Außerdem setzt ein niedrigschwelliges Quiz vor einer Klasse die Absicht des Studenten, ein Thema zu lernen, während ein zweites Quiz nach der Klasse das Verständnis weiter festigt. Dieses Curriculum wurde so gestaltet, dass es flexibel und unterhaltsam ist und entweder vollständig oder teilweise absolviert werden kann. Die Projekte beginnen klein und werden bis zum Ende des 12-Wochen-Zyklus zunehmend komplexer.
 
-> **Eine Anmerkung zu den Quizfragen**: Alle Quizfragen sind [in dieser App](https://red-field-0a6ddfd03.1.azurestaticapps.net/) enthalten, insgesamt 50 Quizfragen mit jeweils drei Fragen. Sie sind in den Lektionen verlinkt, aber die Quiz-App kann lokal ausgeführt werden; folge den Anweisungen im `etc/quiz-app` Ordner.
+> **Ein Hinweis zu Quizfragen**: Alle Quizze gibt es in der [Quiz-App](https://ff-quizzes.netlify.app/en/ai/), zwei für jede der 24 Lektionen. Sie sind in den Lektionen verlinkt, aber du kannst die Quiz-App auch lokal ausführen; befolge die Anweisungen im `etc/quiz-app` -Ordner.
 
 ## Offline-Zugriff
 
-Du kannst diese Dokumentation offline nutzen, indem du [Docsify](https://docsify.js.org/#/) verwendest. Forke dieses Repository, [installiere Docsify](https://docsify.js.org/#/quickstart) auf deinem lokalen Rechner und gib dann im Root-Ordner dieses Repositories `docsify serve` ein. Die Website wird auf Port 3000 auf deinem localhost bereitgestellt: `localhost:3000`. Eine PDF-Version des Curriculums ist [unter diesem Link](../../../../../../../../../etc/pdf/readme.pdf) verfügbar.
+Sie können diese Dokumentation offline ausführen, indem Sie [Docsify](https://docsify.js.org/#/). Forken Sie dieses Repository, [Docsify installieren](https://docsify.js.org/#/quickstart) auf Ihrem lokalen Rechner und geben Sie dann im Stammverzeichnis dieses Repositorys Folgendes ein `docsify serve`. Die Website wird auf Port 3000 auf Ihrem localhost bereitgestellt: `localhost:3000`. Ein PDF des Lehrplans, das im Mai 2022 exportiert und seitdem nicht aktualisiert wurde, ist verfügbar [unter diesem Link](../../../../etc/pdf/readme.pdf). Die Lektionen in diesem Repository entsprechen der aktuellen Version.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

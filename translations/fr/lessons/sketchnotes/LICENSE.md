@@ -1,24 +1,24 @@
-Attribution-ShareAlike 4.0 International
+Attribution - Partage dans les mêmes conditions 4.0 International
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") n'est pas un cabinet d'avocats et
-ne fournit pas de services juridiques ni de conseils juridiques. La distribution des
-licences publiques Creative Commons ne crée pas une relation avocat-client ou autre.
-Creative Commons met ses licences et informations associées
-à disposition « en l'état ». Creative Commons ne donne aucune
-garantie concernant ses licences, tout matériel licencié sous leurs
-termes et conditions, ou toute information liée. Creative Commons
-décline toute responsabilité pour les dommages résultant de leur utilisation
-dans la mesure maximale permise.
+Creative Commons Corporation (« Creative Commons ») n’est pas un cabinet d’avocats et
+ne fournit pas de services juridiques ni de conseils juridiques. La diffusion des
+licences publiques Creative Commons ne crée aucune relation avocat-client ni aucune
+autre relation. Creative Commons met ses licences et les informations connexes
+à disposition « en l’état ». Creative Commons ne donne aucune
+garantie concernant ses licences, les contenus faisant l’objet de celles-ci
+ou toute information connexe. Creative Commons
+décline toute responsabilité pour les dommages résultant de leur utilisation dans la
+mesure maximale permise.
 
 Utilisation des licences publiques Creative Commons
 
-Les licences publiques Creative Commons fournissent un ensemble standard de termes et
-conditions que les créateurs et autres détenteurs de droits peuvent utiliser pour partager
-des œuvres originales d'auteur et d’autres matériaux soumis au droit d’auteur
-et certains autres droits spécifiés dans la licence publique ci-dessous. Les
-considérations suivantes sont à titre informatif seulement, ne sont pas
+Les licences publiques Creative Commons fournissent un ensemble standard de conditions que les créateurs
+et autres titulaires de droits peuvent utiliser pour partager des
+œuvres originales et d’autres contenus soumis au droit d’auteur
+et à certains autres droits spécifiés dans la licence publique ci-dessous. Les
+considérations suivantes sont fournies à titre informatif uniquement, ne sont pas
 exhaustives et ne font pas partie de nos licences.
 
      Considerations for licensors: Our public licenses are
@@ -54,93 +54,93 @@ exhaustives et ne font pas partie de nos licences.
 
 =======================================================================
 
-Licence Publique Creative Commons Attribution - Partage dans les Mêmes
-Conditions 4.0 International
+Licence publique internationale Creative Commons Attribution - Partage dans les mêmes conditions 4.0
+International
 
-En exerçant les Droits Licenciés (définis ci-dessous), Vous acceptez d’être lié par
-les termes et conditions de cette Licence Publique Creative Commons
-Attribution - Partage dans les Mêmes Conditions 4.0 International (« Licence
-Publique »). Dans la mesure où cette Licence Publique peut être interprétée comme un
-contrat, Vous recevez les Droits Licenciés en contrepartie de Votre
-acceptation de ces termes et conditions, et le Concédant Vous accorde
-ces droits en considération des bénéfices que le Concédant reçoit en
-rendant le Matériel Licencié disponible sous ces termes et
-conditions.
+En exerçant les droits faisant l’objet de la licence (définis ci-dessous), Vous acceptez et convenez
+d’être lié par les conditions de la présente licence publique Creative Commons
+Attribution - Partage dans les mêmes conditions 4.0 International (« Licence
+publique »). Dans la mesure où la présente Licence publique peut être interprétée comme un
+contrat, les droits faisant l’objet de la licence Vous sont accordés en contrepartie de Votre
+acceptation des présentes conditions, et le Concédant Vous accorde
+ces droits en contrepartie des avantages que le Concédant tire de la
+mise à disposition du Contenu sous licence selon les présentes conditions
+.
 
 
-Section 1 -- Définitions.
+Section 1 — Définitions.
 
-  a. Matériel Adapté désigne le matériel soumis au droit d’auteur et droits similaires
-     dérivé ou basé sur le Matériel Licencié
-     et dans lequel le Matériel Licencié est traduit, altéré,
-     arrangé, transformé ou modifié d'une manière nécessitant
-     une autorisation en vertu des droits d’auteur et droits similaires détenus par le
-     Concédant. Aux fins de cette Licence Publique, lorsque le Matériel
-     Licencié est une œuvre musicale, une performance ou un enregistrement sonore,
-     le Matériel Adapté est toujours produit lorsque le Matériel Licencié est
-     synchronisé en relation temporelle avec une image en mouvement.
+  a. Contenu adapté désigne un contenu soumis au droit d’auteur et aux droits connexes
+     qui est dérivé du Contenu sous licence ou fondé sur celui-ci
+     et dans lequel le Contenu sous licence est traduit, modifié,
+     arrangé, transformé ou autrement remanié d’une manière nécessitant une
+     autorisation au titre du droit d’auteur et des droits connexes détenus par le
+     Concédant. Aux fins de la présente Licence publique, lorsque le Contenu
+     sous licence est une œuvre musicale, une interprétation ou un enregistrement sonore,
+     un Contenu adapté est toujours créé lorsque le Contenu sous licence est
+     synchronisé avec une image animée.
 
-  b. Licence de l’Adaptateur désigne la licence que Vous appliquez à Vos droits d’auteur
-     et droits similaires dans Vos contributions au Matériel Adapté conformément
-     aux termes et conditions de cette Licence Publique.
+  b. Licence de l’adaptateur désigne la licence que Vous appliquez à Vos droits d’auteur
+     et droits connexes sur Vos contributions au Contenu adapté conformément
+     aux conditions de la présente Licence publique.
 
-  c. Licence Compatible BY-SA désigne une licence listée sur
+  c. Licence compatible BY-SA désigne une licence figurant sur
      creativecommons.org/compatiblelicenses, approuvée par Creative
-     Commons comme essentiellement équivalente à cette Licence Publique.
+     Commons comme étant essentiellement équivalente à la présente Licence publique.
 
-  d. Droit d’Auteur et Droits Similaires désignent le droit d’auteur et/ou les droits similaires
-     étroitement liés au droit d’auteur, incluant, sans limitation,
-     le droit de représentation, de diffusion, d’enregistrement sonore, et les droits sui generis
-     sur les bases de données, sans considération à la manière dont les droits sont nommés
-     ou catégorisés. Aux fins de cette Licence Publique, les droits
-     spécifiés aux Sections 2(b)(1)-(2) ne sont pas des Droits d'Auteur et Droits Similaires.
+  d. Droit d’auteur et droits connexes désigne le droit d’auteur et/ou les droits similaires
+     étroitement liés au droit d’auteur, notamment, sans limitation, les droits
+     d’interprétation, de diffusion, d’enregistrement sonore et les droits sui generis sur les bases de données,
+     quelle que soit la manière dont ces droits sont désignés ou
+     classés. Aux fins de la présente Licence publique, les droits
+     spécifiés à la Section 2(b)(1)-(2) ne sont pas des droits d’auteur ni des droits
+     connexes.
 
+  e. Mesures techniques efficaces désigne les mesures qui, en l’absence d’une autorisation appropriée,
+     ne peuvent être contournées en vertu des lois
+     mettant en œuvre les obligations prévues à l’article 11 du Traité de l’OMPI sur le droit d’auteur,
+     adopté le 20 décembre 1996, et/ou des accords internationaux
+     similaires.
 
-     adéquate, ne peuvent pas être contournées en vertu des législations
-     satisfaisant aux obligations de l’Article 11 du Traité de l’OMPI sur le droit d’auteur
-     adopté le 20 décembre 1996 et/ou d'accords internationaux similaires.
+  f. Exceptions et limitations désigne l’utilisation équitable, les usages loyaux et/ou
+     toute autre exception ou limitation au droit d’auteur et aux droits connexes
+     qui s’applique à Votre utilisation du Contenu sous licence.
 
+  g. Éléments de licence désigne les caractéristiques de la licence indiquées dans le nom
+     d’une licence publique Creative Commons. Les éléments de licence de la présente
+     Licence publique sont l’Attribution et le Partage dans les mêmes conditions.
 
+  h. Contenu sous licence désigne l’œuvre artistique ou littéraire, la base de données
+     ou tout autre contenu auquel le Concédant a appliqué la présente
+     Licence publique.
 
-     toute autre exception ou limitation aux Droits d’Auteur et Droits Similaires
-     qui s’applique à Votre utilisation du Matériel Licencié.
+  i. Droits faisant l’objet de la licence désigne les droits qui Vous sont accordés sous réserve des
+     conditions de la présente Licence publique et qui se limitent à
+     tous les droits d’auteur et droits connexes applicables à Votre utilisation du
+     Contenu sous licence et que le Concédant est habilité à concéder.
 
+  j. Concédant désigne la ou les personnes physiques(s) ou la ou les entités(s) qui accordent des droits
+     en vertu de la présente Licence publique.
 
-     d’une licence publique Creative Commons. Les Éléments de cette
-     Licence Publique sont Attribution et Partage dans les Mêmes Conditions.
-
-
-     ou autre matériel auquel le Concédant a appliqué cette Licence
-     Publique.
-
-
-     termes et conditions de cette Licence Publique, qui se limitent à
-     tous les droits d’auteur et droits similaires qui s’appliquent à Votre utilisation du
-     Matériel Licencié et que le Concédant a la capacité de concéder.
-
-
-     sous cette Licence Publique.
-
-
-     procédé nécessitant une autorisation en vertu des Droits Licenciés, tel que
-     la reproduction, l’affichage public, la représentation publique, la distribution,
-     la diffusion, la communication ou l’importation, et rendre le matériel
+  k. Partager désigne le fait de mettre un contenu à la disposition du public par tout moyen ou
+     procédé nécessitant une autorisation au titre des droits faisant l’objet de la licence, notamment
+     la reproduction, la présentation publique, l’exécution publique, la distribution,
+     la diffusion, la communication ou l’importation, et de rendre un contenu
      accessible au public, y compris de manière à ce que les membres du
-     public puissent accéder au matériel à partir d’un lieu et à un moment
+     public puissent accéder au contenu depuis un lieu et à un moment
      choisis individuellement par eux.
 
+  l. Droits sui generis sur les bases de données désigne les droits autres que le droit d’auteur
+     découlant de la Directive 96/9/CE du Parlement européen et du Conseil
+     du 11 mars 1996 concernant la protection juridique des bases de données,
+     telle que modifiée et/ou remplacée, ainsi que d’autres droits essentiellement
+     équivalents partout dans le monde.
 
-     résultant de la Directive 96/9/CE du Parlement européen et du
-     Conseil du 11 mars 1996 sur la protection juridique des bases de données,
-     telle que modifiée et/ou remplacée, ainsi que d’autres droits
-     essentiellement équivalents partout dans le monde.
-
-
-     en vertu de cette Licence Publique. Your a une signification correspondante.
-
-
+  m. Vous désigne la personne physique ou l’entité qui exerce les droits faisant l’objet de la licence
+     en vertu de la présente Licence publique. Votre a une signification correspondante.
 
 
+Section 2 — Champ d’application.
 
   a. Octroi de licence.
 
@@ -223,9 +223,9 @@ Section 1 -- Définitions.
           reserves any right to collect such royalties.
 
 
-Section 3 -- Conditions de la licence.
+Section 3 — Conditions de la licence.
 
-Votre exercice des Droits concédés est expressément soumis aux
+L’exercice par Vous des droits faisant l’objet de la licence est expressément soumis aux
 conditions suivantes.
 
   a. Attribution.
@@ -290,67 +290,67 @@ conditions suivantes.
           rights granted under the Adapter's License You apply.
 
 
-Section 4 -- Droits sui generis sur les bases de données.
+Section 4 — Droits sui generis sur les bases de données.
 
-Lorsque les Droits concédés incluent des Droits sui generis sur les bases de données qui
-s’appliquent à votre utilisation du Matériel sous licence :
+Lorsque les droits faisant l’objet de la licence comprennent des droits sui generis sur les bases de données
+qui s’appliquent à Votre utilisation du Contenu sous licence :
 
-  a. pour éviter tout doute, la Section 2(a)(1) vous accorde le droit
-     d’extraire, de réutiliser, de reproduire et de Partager tout ou une partie substantielle
+  a. pour lever tout doute, la Section 2(a)(1) Vous accorde le droit
+     d’extraire, de réutiliser, de reproduire et de Partager la totalité ou une partie substantielle
      du contenu de la base de données ;
 
-  b. si vous incluez tout ou une partie substantielle du contenu de la base de données
-     dans une base de données sur laquelle vous détenez des Droits sui generis,
-     alors la base de données sur laquelle vous détenez des Droits sui generis (mais pas ses contenus individuels)
-     est un Matériel Adapté,
+  b. si Vous incluez la totalité ou une partie substantielle du contenu de la base de données
+     dans une base de données sur laquelle Vous détenez des droits sui generis
+     sur les bases de données, alors la base de données sur laquelle Vous détenez des droits sui generis
+     sur les bases de données (mais pas son contenu pris individuellement) constitue un Contenu adapté ;
 
      including for purposes of Section 3(b); and
-  c. Vous devez respecter les conditions de la Section 3(a) si vous Partagez
-     tout ou une partie substantielle du contenu de la base de données.
+  c. Vous devez respecter les conditions de la Section 3(a) si Vous Partagez
+     la totalité ou une partie substantielle du contenu de la base de données.
 
-Pour éviter tout doute, cette Section 4 complète et ne remplace pas vos obligations en vertu de cette Licence Publique lorsque les Droits
-concédés incluent d'autres Droits d'Auteur et Droits similaires.
-
-
-
+Pour lever tout doute, la présente Section 4 complète et ne
+remplace pas Vos obligations au titre de la présente Licence publique lorsque les droits
+faisant l’objet de la licence comprennent d’autres droits d’auteur et droits connexes.
 
 
-     POSSIBLE, LE CONCÉDANT OFFRE LE MATÉRIEL SOUS LICENCE TEL QUEL
-     ET SELON DISPONIBILITÉ, ET NE FAIT AUCUNE REPRÉSENTATION NI GARANTIE
-     D’AUCUNE SORTE CONCERNANT LE MATÉRIEL SOUS LICENCE, QUELLE SOIT EXPLICITE,
-     IMPLICITE, LÉGALE OU AUTRE. CELA INCLUT, SANS LIMITATION,
-     LES GARANTIES DE TITRE, DE QUALITÉ MARCHANDE, D’ADAPTATION À UN USAGE PARTICULIER,
-     DE NON-VIOLATION, D’ABSENCE DE DÉFAUTS CACHÉS OU AUTRES,
-     DE PRÉCISION OU DE PRÉSENCE OU ABSENCE D’ERREURS, QU’ELLES SOIENT
-     CONNUES OU DÉCOUVRABLES. LÀ OÙ LES EXCLUSIONS DE GARANTIES NE SONT PAS
-     AUTORISÉES EN TOUT OU EN PARTIE, CETTE EXCLUSION PEUT NE PAS S’APPLIQUER À VOUS.
+Section 5 — Exclusion de garantie et limitation de responsabilité.
+
+  a. SAUF ENGAGEMENT DISTINCT DU CONCÉDANT, DANS LA MESURE
+     DU POSSIBLE, LE CONCÉDANT MET LE CONTENU SOUS LICENCE À DISPOSITION EN L’ÉTAT
+     ET SELON SA DISPONIBILITÉ, ET NE FAIT AUCUNE DÉCLARATION NI NE DONNE AUCUNE GARANTIE
+     DE QUELQUE NATURE QUE CE SOIT CONCERNANT LE CONTENU SOUS LICENCE, QU’ELLE SOIT EXPRESSE,
+     IMPLICITE, LÉGALE OU AUTRE. CELA COMPREND, SANS LIMITATION, LES GARANTIES
+     DE TITRE, DE QUALITÉ MARCHANDE, D’ADÉQUATION À UN USAGE PARTICULIER,
+     D’ABSENCE DE CONTREFAÇON, D’ABSENCE DE VICES CACHÉS OU AUTRES,
+     D’EXACTITUDE, OU DE PRÉSENCE OU D’ABSENCE D’ERREURS, QU’ELLES SOIENT
+     CONNUES OU DÉTECTABLES. LORSQUE LES EXCLUSIONS DE GARANTIE NE SONT PAS
+     AUTORISÉES EN TOUT OU EN PARTIE, LA PRÉSENTE EXCLUSION PEUT NE PAS S’APPLIQUER À VOUS.
+
+  b. DANS LA MESURE DU POSSIBLE, LE CONCÉDANT NE SERA EN AUCUN CAS RESPONSABLE
+     ENVERS VOUS, QUEL QUE SOIT LE FONDEMENT JURIDIQUE (Y COMPRIS, SANS LIMITATION,
+     LA NÉGLIGENCE) OU AUTRE, DE TOUTE PERTE DIRECTE, SPÉCIALE, INDIRECTE,
+     ACCESSOIRE, CONSÉCUTIVE, PUNITIVE, EXEMPLAIRE OU AUTRE, DE TOUT COÛT,
+     DÉPENSE OU DOMMAGE DÉCOULANT DE LA PRÉSENTE LICENCE PUBLIQUE OU DE
+     L’UTILISATION DU CONTENU SOUS LICENCE, MÊME SI LE CONCÉDANT A ÉTÉ
+     INFORMÉ DE LA POSSIBILITÉ DE TELLES PERTES, COÛTS, DÉPENSES OU
+     DOMMAGES. LORSQU’UNE LIMITATION DE RESPONSABILITÉ N’EST PAS AUTORISÉE EN TOUT OU
+     EN PARTIE, CETTE LIMITATION PEUT NE PAS S’APPLIQUER À VOUS.
+
+  c. L’exclusion de garantie et la limitation de responsabilité prévues
+     ci-dessus doivent être interprétées de manière à se rapprocher le plus possible, dans la mesure
+     du possible, d’une exclusion absolue de garantie et d’une
+     renonciation à toute responsabilité.
 
 
-     ENVERS VOUS SUR TOUTE THÉORIE JURIDIQUE (Y COMPRIS, SANS LIMITATION,
-     LA NÉGLIGENCE) OU AUTREMENT POUR TOUTE PERTE DIRECTE, SPÉCIALE,
-     INDIRECTE, ACCESSOIRE, CONSÉCUTIVE, PUNITIVE, EXEMPLAIRE OU AUTRE,
-     COÛT, DÉPENSE OU DOMMAGE DÉCOULANT DE CETTE LICENCE PUBLIQUE OU DE
-     L’UTILISATION DU MATÉRIEL SOUS LICENCE, MÊME SI LE CONCÉDANT A ÉTÉ
-     AVISÉ DE LA POSSIBILITÉ DE TELS DOMMAGES, COÛTS, DÉPENSES OU
-     DOMMAGES. LÀ OÙ UNE LIMITATION DE RESPONSABILITÉ N’EST PAS AUTORISÉE EN TOUT OU EN PARTIE,
-     CETTE LIMITATION PEUT NE PAS S’APPLIQUER À VOUS.
+Section 6 — Durée et résiliation.
 
-
-     ci-dessus doivent être interprétées de manière à ce qu’elles,
-     dans la mesure du possible, ressemblent le plus à une exclusion absolue
-     et à une renonciation à toute responsabilité.
-
-
-
-
-
-     Droits similaires concédés ici. Cependant, si vous ne respectez pas
-     cette Licence Publique, vos droits en vertu de cette Licence Publique
+  a. La présente Licence publique s’applique pendant toute la durée des droits d’auteur et
+     droits connexes concédés en vertu des présentes. Toutefois, si Vous ne respectez pas
+     la présente Licence publique, Vos droits au titre de celle-ci
      prennent fin automatiquement.
 
-
-     de la Section 6(a), il se rétablit :
-
+  b. Lorsque Votre droit d’utiliser le Contenu sous licence a pris fin en vertu de la
+     Section 6(a), il est rétabli :
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ concédés incluent d'autres Droits d'Auteur et Droits similaires.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Pour éviter tout doute, le concédant peut également offrir le
-     Matériel sous licence selon des termes ou conditions séparés ou cesser
-     de distribuer le Matériel sous licence à tout moment ; toutefois, cela
-     ne mettra pas fin à cette licence publique.
+  c. Pour lever tout doute, le Concédant peut également proposer le
+     Contenu sous licence selon des conditions distinctes ou cesser de
+     diffuser le Contenu sous licence à tout moment ; toutefois, cela
+     ne mettra pas fin à la présente Licence publique.
 
-  d. Les sections 1, 5, 6, 7 et 8 survivent à la résiliation de cette licence
-     publique.
-
-
-Section 7 -- Autres termes et conditions.
-
-  a. Le concédant ne sera pas lié par des termes ou conditions additionnels ou
-     différents communiqués par Vous, sauf s'ils sont expressément acceptés.
-
-  b. Tout arrangement, compréhension ou accord concernant le Matériel sous
-     licence non indiqué ici est distinct et indépendant des termes et conditions
-     de cette licence publique.
+  d. Les Sections 1, 5, 6, 7 et 8 restent en vigueur après la résiliation de la présente
+     Licence publique.
 
 
-Section 8 -- Interprétation.
+Section 7 — Autres conditions.
 
-  a. Pour éviter tout doute, cette licence publique ne réduit, ne limite,
-     n'impose ni ne restreint aucune utilisation du Matériel sous licence qui
-     pourrait légalement être faite sans permission en vertu de cette licence
-     publique.
+  a. Le Concédant n’est lié par aucune condition supplémentaire ou différente
+     que Vous lui communiquez, sauf accord exprès de sa part.
 
-  b. Dans la mesure du possible, si une disposition de cette licence publique est
-     jugée inapplicable, elle sera automatiquement réformée dans la mesure
-     nécessaire pour la rendre applicable. Si la disposition ne peut pas être
-     réformée, elle sera séparée de cette licence publique sans affecter la
-     validité des autres termes et conditions.
+  b. Tout arrangement, entente ou accord concernant le
+     Contenu sous licence qui n’est pas énoncé dans les présentes est distinct et
+     indépendant des conditions de la présente Licence publique.
 
 
-     au respect consenti sans accord exprès du concédant.
+Section 8 — Interprétation.
 
-  d. Rien dans cette licence publique ne constitue ou ne peut être interprété
+  a. Pour lever tout doute, la présente Licence publique ne réduit, ne limite, ne
+     restreint ni n’assortit de conditions, et ne doit pas être interprétée comme réduisant, limitant, restreignant ou assortissant de conditions,
+     aucune utilisation du Contenu sous licence qui pourrait légalement
+     être faite sans autorisation au titre de la présente Licence publique.
 
-     s’appliquant au concédant ou à Vous, y compris vis-à-vis des procédures
-     juridiques de toute juridiction ou autorité.
+  b. Dans la mesure du possible, si une disposition de la présente Licence publique est
+     jugée inapplicable, elle sera automatiquement réformée dans la mesure minimale
+     nécessaire pour la rendre applicable. Si la disposition
+     ne peut être réformée, elle sera dissociée de la présente Licence publique
+     sans affecter l’applicabilité des autres conditions
+     .
+
+  c. Aucune condition de la présente Licence publique ne sera écartée et aucun
+     manquement ne sera considéré comme accepté sans l’accord exprès du
+     Concédant.
+
+  d. Aucune disposition de la présente Licence publique ne constitue ni ne peut être interprétée
+     comme une limitation ou une renonciation aux privilèges et immunités
+     qui s’appliquent au Concédant ou à Vous, y compris à l’égard des
+     procédures judiciaires de toute juridiction ou autorité.
 
 
+=======================================================================
 
-
-Creative Commons n’est pas partie prenante à ses licences publiques. Nonobstant,
-
-matériel qu’elle publie et dans ces cas sera considérée comme le « concédant ».
-Le texte des licences publiques Creative Commons est dédié au domaine public
-sous la CC0 Public Domain Dedication. Sauf pour l’usage limité indiquant que
-le matériel est partagé sous une licence publique Creative Commons ou tel que
-permis autrement par les politiques Creative Commons publiées sur
-creativecommons.org/policies, Creative Commons n’autorise pas l’utilisation de
-la marque « Creative Commons » ni aucune autre marque ou logo de Creative
-Commons sans son consentement écrit préalable, y compris, sans limitation,
-en lien avec toute modification non autorisée de ses licences publiques ou
-tout autre arrangement, compréhension ou accord relatif à l’utilisation du
-matériel sous licence. Pour éviter tout doute, ce paragraphe ne fait pas partie
-des licences publiques.
-
-Creative Commons peut être contacté à creativecommons.org.
-pour éviter tout doute, ce paragraphe ne fait pas partie des
+Creative Commons n’est pas partie à ses licences
+publiques. Néanmoins, Creative Commons peut choisir d’appliquer l’une de
+ses licences publiques aux contenus qu’elle publie et, dans ces cas,
+sera considérée comme le « Concédant ». Le texte des licences publiques de Creative Commons
+est consacré au domaine public en vertu de la consécration CC0 au domaine public.
+À l’exception du seul usage consistant à indiquer qu’un contenu
+est partagé sous une licence publique Creative Commons, ou de tout autre usage
+autorisé par les politiques de Creative Commons publiées sur
+creativecommons.org/policies, Creative Commons n’autorise pas l’
+utilisation de la marque « Creative Commons » ni d’aucune autre marque ou logo
+de Creative Commons sans son consentement écrit préalable, notamment,
+sans limitation, en lien avec toute modification non autorisée
+de l’une de ses licences publiques ou tout autre arrangement,
+entente ou accord concernant l’utilisation de contenus sous licence. Pour
+lever tout doute, le présent paragraphe ne fait pas partie des
 licences publiques.
 
-Creative Commons peut être contacté à creativecommons.org.
+Creative Commons peut être contacté à l’adresse creativecommons.org.
 
 ---
 

@@ -1,123 +1,129 @@
-# Neuronale Netzwerk-Frameworks
+# Frameworks für neuronale Netze
 
-Wie wir bereits gelernt haben, müssen wir zwei Dinge tun, um neuronale Netzwerke effizient trainieren zu können:
+Wie wir bereits gelernt haben, müssen wir zwei Dinge tun, um neuronale Netze effizient trainieren zu können:
 
-* Mit Tensoren arbeiten, z. B. multiplizieren, addieren und Funktionen wie Sigmoid oder Softmax berechnen.
-* Gradienten aller Ausdrücke berechnen, um die Gradientenabstiegsoptimierung durchzuführen.
+* Mit Tensoren arbeiten, z. B. sie multiplizieren und addieren sowie Funktionen wie Sigmoid oder Softmax berechnen
+* Die Gradienten aller Ausdrücke berechnen, um eine Optimierung mittels Gradientenabstieg durchzuführen
 
 ## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ai/quiz/9)
 
-Während die Bibliothek `numpy` den ersten Teil übernehmen kann, benötigen wir einen Mechanismus, um Gradienten zu berechnen. In [unserem Framework](../04-OwnFramework/OwnFramework.ipynb), das wir im vorherigen Abschnitt entwickelt haben, mussten wir alle Ableitungsfunktionen manuell in der Methode `backward` programmieren, die die Rückwärtsausbreitung durchführt. Idealerweise sollte ein Framework uns die Möglichkeit geben, Gradienten für *jeden Ausdruck* zu berechnen, den wir definieren können.
+Während die `numpy` Bibliothek den ersten Teil übernehmen kann, benötigen wir einen Mechanismus zur Berechnung von Gradienten. In [unserem Framework](../04-OwnFramework/OwnFramework.ipynb) das wir im vorherigen Abschnitt entwickelt haben, mussten wir alle Ableitungsfunktionen manuell in der `backward` Methode programmieren, die die Backpropagation durchführt. Idealerweise sollte uns ein Framework ermöglichen, die Gradienten *jedes Ausdrucks* zu berechnen, den wir definieren können.
 
-Ein weiterer wichtiger Punkt ist die Möglichkeit, Berechnungen auf der GPU oder anderen spezialisierten Recheneinheiten wie [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit) durchzuführen. Das Training tiefer neuronaler Netzwerke erfordert *sehr viele* Berechnungen, und die Möglichkeit, diese Berechnungen auf GPUs zu parallelisieren, ist von großer Bedeutung.
+Ein weiterer wichtiger Punkt ist die Möglichkeit, Berechnungen auf einer GPU oder anderen spezialisierten Recheneinheiten wie einer [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit)durchzuführen. Das Training tiefer neuronaler Netze erfordert *viele* Berechnungen. Diese auf GPUs parallelisieren zu können, ist sehr wichtig.
 
-> ✅ Der Begriff 'parallelisieren' bedeutet, die Berechnungen auf mehrere Geräte zu verteilen.
+> ✅ Eine **Berechnung zu parallelisieren** bedeutet, unabhängige Teile gleichzeitig auszuführen, zum Beispiel auf vielen Verarbeitungseinheiten innerhalb einer GPU oder auf mehreren Geräten.
 
-Derzeit sind die beiden beliebtesten neuronalen Frameworks: [TensorFlow](http://TensorFlow.org) und [PyTorch](https://pytorch.org/). Beide bieten eine Low-Level-API, um mit Tensoren sowohl auf der CPU als auch auf der GPU zu arbeiten. Zusätzlich zur Low-Level-API gibt es auch eine High-Level-API, die [Keras](https://keras.io/) bzw. [PyTorch Lightning](https://pytorchlightning.ai/) genannt wird.
+Zwei weit verbreitete Frameworks für neuronale Netze sind [TensorFlow](https://www.tensorflow.org/) und [PyTorch](https://pytorch.org/). Beide bieten Tensoroperationen und automatische Differenzierung. [Keras](https://keras.io/keras_3/) bietet APIs auf höherer Ebene zum Erstellen und Trainieren von Modellen; Keras 3 kann TensorFlow, PyTorch oder JAX als Backend verwenden. [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/) bietet Tools zum Trainieren von PyTorch-Modellen auf höherer Ebene.
 
-Low-Level API | [TensorFlow](http://TensorFlow.org) | [PyTorch](https://pytorch.org/)
+API auf niedriger Ebene | [TensorFlow](https://www.tensorflow.org/) | [PyTorch](https://pytorch.org/)
 --------------|-------------------------------------|--------------------------------
-High-Level API| [Keras](https://keras.io/) | [PyTorch Lightning](https://pytorchlightning.ai/)
+API auf hoher Ebene| [Keras](https://keras.io/) | [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/)
 
-**Low-Level-APIs** in beiden Frameworks ermöglichen es, sogenannte **Rechengraphen** zu erstellen. Dieser Graph definiert, wie die Ausgabe (normalerweise die Verlustfunktion) mit gegebenen Eingabeparametern berechnet wird, und kann zur Berechnung auf die GPU übertragen werden, falls verfügbar. Es gibt Funktionen, um diesen Rechengraphen zu differenzieren und Gradienten zu berechnen, die dann zur Optimierung der Modellparameter verwendet werden können.
+> Keras 3 kann auch mit PyTorch oder JAX ausgeführt werden. Die Tabelle zeigt daher die übliche Kombination, nicht die einzig mögliche.
 
-**High-Level-APIs** betrachten neuronale Netzwerke im Wesentlichen als eine **Abfolge von Schichten** und erleichtern den Aufbau der meisten neuronalen Netzwerke erheblich. Das Training des Modells erfordert in der Regel die Vorbereitung der Daten und dann das Aufrufen einer `fit`-Funktion, um die Arbeit zu erledigen.
+**APIs auf niedriger Ebene** ermöglichen es dir in beiden Frameworks, sogenannte **Berechnungsgraphen**. Dieser Graph legt fest, wie die Ausgabe berechnet wird (normalerweise die Verlustfunktion) mit den gegebenen Eingabeparametern. Er kann zur Berechnung an die GPU übergeben werden, sofern eine verfügbar ist. Es gibt Funktionen, die diesen Berechnungsgraphen differenzieren und Gradienten berechnen. Diese können anschließend zur Optimierung der Modellparameter verwendet werden.
 
-Die High-Level-API ermöglicht es, typische neuronale Netzwerke sehr schnell zu erstellen, ohne sich um viele Details kümmern zu müssen. Gleichzeitig bieten Low-Level-APIs viel mehr Kontrolle über den Trainingsprozess und werden daher häufig in der Forschung verwendet, wenn es um neue Architekturen neuronaler Netzwerke geht.
+**APIs auf hoher Ebene** erleichtern das Erstellen und Trainieren neuronaler Netze. Ein einfaches Modell kann aus einer Abfolge von Schichten bestehen, während komplexere Modelle Verzweigungen oder gemeinsam genutzte Schichten haben können. Keras stellt eine `fit` Methode bereit; andere Bibliotheken können ihre Trainingsschnittstellen anders organisieren.
 
-Es ist auch wichtig zu verstehen, dass beide APIs zusammen verwendet werden können. Zum Beispiel können Sie Ihre eigene Schichtarchitektur mit der Low-Level-API entwickeln und diese dann in ein größeres Netzwerk einfügen, das mit der High-Level-API erstellt und trainiert wird. Oder Sie definieren ein Netzwerk mit der High-Level-API als Abfolge von Schichten und verwenden dann Ihre eigene Low-Level-Trainingsschleife zur Optimierung. Beide APIs basieren auf denselben grundlegenden Konzepten und sind so konzipiert, dass sie gut zusammenarbeiten.
+Mit der API auf hoher Ebene kannst du typische neuronale Netze sehr schnell erstellen, ohne dich um viele Details kümmern zu müssen. Gleichzeitig bietet die API auf niedriger Ebene wesentlich mehr Kontrolle über den Trainingsprozess und wird daher häufig in der Forschung eingesetzt, wenn man mit neuen Architekturen neuronaler Netze arbeitet.
+
+Es ist außerdem wichtig zu verstehen, dass du beide APIs gemeinsam verwenden kannst. Du kannst zum Beispiel deine eigene Architektur für Netzwerkschichten mithilfe der API auf niedriger Ebene entwickeln und sie dann innerhalb eines größeren Netzwerks verwenden, das mit der API auf hoher Ebene erstellt und trainiert wurde. Oder du kannst ein Netzwerk mithilfe der API auf hoher Ebene als Abfolge von Schichten definieren und dann deine eigene Trainingsschleife auf niedriger Ebene zur Optimierung verwenden. Beide APIs nutzen dieselben grundlegenden Konzepte und sind so konzipiert, dass sie gut zusammenarbeiten.
 
 ## Lernen
 
-In diesem Kurs bieten wir die meisten Inhalte sowohl für PyTorch als auch für TensorFlow an. Sie können Ihr bevorzugtes Framework auswählen und nur die entsprechenden Notebooks durchgehen. Wenn Sie sich nicht sicher sind, welches Framework Sie wählen sollen, lesen Sie einige Diskussionen im Internet über **PyTorch vs. TensorFlow**. Sie können sich auch beide Frameworks ansehen, um ein besseres Verständnis zu bekommen.
+In diesem Kurs stellen wir die meisten Inhalte sowohl für PyTorch als auch für TensorFlow bereit. Du kannst dein bevorzugtes Framework auswählen und nur die dazugehörigen Notebooks bearbeiten. Wenn du dir nicht sicher bist, welches Framework du wählen sollst, lies im Internet einige Diskussionen zu **PyTorch im Vergleich zu TensorFlow**. Du kannst dir auch beide Frameworks ansehen, um ein besseres Verständnis zu bekommen.
 
-Wo möglich, verwenden wir High-Level-APIs, um die Dinge zu vereinfachen. Wir glauben jedoch, dass es wichtig ist, zu verstehen, wie neuronale Netzwerke von Grund auf funktionieren. Daher beginnen wir zunächst mit der Arbeit mit der Low-Level-API und Tensoren. Wenn Sie jedoch schnell loslegen möchten und nicht viel Zeit mit diesen Details verbringen wollen, können Sie diese überspringen und direkt zu den High-Level-API-Notebooks gehen.
+Wo immer möglich, verwenden wir der Einfachheit halber APIs auf hoher Ebene. Wir halten es jedoch für wichtig, von Grund auf zu verstehen, wie neuronale Netze funktionieren. Deshalb beginnen wir zunächst mit APIs auf niedriger Ebene und Tensoren. Wenn du aber schnell loslegen und nicht viel Zeit darauf verwenden möchtest, diese Details zu lernen, kannst du diese Abschnitte überspringen und direkt zu den Notebooks mit APIs auf hoher Ebene übergehen.
 
 ## ✍️ Übungen: Frameworks
 
-Setzen Sie Ihr Lernen in den folgenden Notebooks fort:
+Setze dein Lernen mit den folgenden Notebooks fort:
 
-Low-Level API | [TensorFlow+Keras Notebook](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
+API auf niedriger Ebene | [TensorFlow+Keras-Notebook](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
 --------------|-------------------------------------|--------------------------------
-High-Level API| [Keras](IntroKeras.ipynb) | *PyTorch Lightning*
+API auf hoher Ebene| [Keras](IntroKeras.ipynb) | [PyTorch Lightning](IntroPyTorchLightning.ipynb)
 
-Nachdem Sie die Frameworks gemeistert haben, lassen Sie uns das Konzept des Overfittings rekapitulieren.
+Nachdem wir uns mit den Frameworks vertraut gemacht haben, wollen wir den Begriff Overfitting noch einmal zusammenfassen.
 
 # Overfitting
 
 Overfitting ist ein äußerst wichtiges Konzept im maschinellen Lernen, und es ist sehr wichtig, es richtig zu verstehen!
 
-Betrachten Sie das folgende Problem der Annäherung an 5 Punkte (dargestellt durch `x` in den untenstehenden Diagrammen):
+Betrachte die folgende Aufgabe: Fünf Punkte annähern (dargestellt durch `x` in den folgenden Diagrammen):
 
-![linear](../../../../../translated_images/de/overfit1.f24b71c6f652e59e.webp) | ![overfit](../../../../../translated_images/de/overfit2.131f5800ae10ca5e.webp)
+![linear](../../../../../translated_images/de/overfit1.f24b71c6f652e59e.webp) | ![überangepasst](../../../../../translated_images/de/overfit2.131f5800ae10ca5e.webp)
 -------------------------|--------------------------
-**Lineares Modell, 2 Parameter** | **Nicht-lineares Modell, 7 Parameter**
-Trainingsfehler = 5.3 | Trainingsfehler = 0
-Validierungsfehler = 5.1 | Validierungsfehler = 20
+**Lineares Modell, 2 Parameter** | **Nichtlineares Modell, 7 Parameter**
+Trainingsfehler = 5,3 | Trainingsfehler = 0
+Validierungsfehler = 5,1 | Validierungsfehler = 20
 
-* Links sehen wir eine gute lineare Annäherung. Da die Anzahl der Parameter angemessen ist, erfasst das Modell die Verteilung der Punkte korrekt.
-* Rechts ist das Modell zu mächtig. Da wir nur 5 Punkte haben und das Modell 7 Parameter hat, kann es sich so anpassen, dass es durch alle Punkte verläuft, wodurch der Trainingsfehler 0 wird. Dies verhindert jedoch, dass das Modell das richtige Muster in den Daten versteht, was zu einem sehr hohen Validierungsfehler führt.
+* Links sehen wir eine gute Annäherung durch eine Gerade. Da die Anzahl der Parameter angemessen ist, erfasst das Modell die Verteilung der Punkte richtig.
+* Rechts ist das Modell zu leistungsfähig. Da wir nur 5 Punkte haben und das Modell 7 Parameter besitzt, kann es sich so anpassen, dass es durch alle Punkte verläuft und der Trainingsfehler dadurch 0 beträgt. Das hindert das Modell jedoch daran, das richtige Muster in den Daten zu erkennen, weshalb der Validierungsfehler sehr hoch ist.
 
-Es ist sehr wichtig, ein korrektes Gleichgewicht zwischen der Komplexität des Modells (Anzahl der Parameter) und der Anzahl der Trainingsdaten zu finden.
+Es ist sehr wichtig, ein ausgewogenes Verhältnis zwischen der Komplexität des Modells (Anzahl der Parameter) und der Anzahl der Trainingsbeispiele zu finden.
 
-## Warum tritt Overfitting auf?
+## Ursachen für Overfitting
 
-  * Zu wenig Trainingsdaten
-  * Zu mächtiges Modell
+  * Nicht genügend Trainingsdaten
+  * Zu leistungsfähiges Modell
   * Zu viel Rauschen in den Eingabedaten
 
-## Wie erkennt man Overfitting?
+## Overfitting erkennen
 
-Wie Sie aus dem obigen Diagramm sehen können, kann Overfitting durch einen sehr niedrigen Trainingsfehler und einen hohen Validierungsfehler erkannt werden. Normalerweise sehen wir während des Trainings, dass sowohl der Trainings- als auch der Validierungsfehler abnehmen. An einem bestimmten Punkt könnte der Validierungsfehler jedoch aufhören zu sinken und anfangen zu steigen. Dies ist ein Zeichen für Overfitting und ein Hinweis darauf, dass wir das Training an diesem Punkt wahrscheinlich stoppen sollten (oder zumindest einen Schnappschuss des Modells machen sollten).
+Wie du im obigen Diagramm sehen kannst, lässt sich Overfitting an einem sehr niedrigen Trainingsfehler und einem hohen Validierungsfehler erkennen. Normalerweise sinken während des Trainings zunächst sowohl der Trainings- als auch der Validierungsfehler. Irgendwann sinkt der Validierungsfehler möglicherweise nicht mehr weiter und beginnt wieder anzusteigen. Das ist ein Anzeichen für Overfitting und ein Hinweis darauf, dass wir das Training wahrscheinlich an diesem Punkt beenden sollten (oder zumindest einen Schnappschuss des Modells erstellen sollten).
 
-![overfitting](../../../../../translated_images/de/Overfitting.408ad91cd90b4371.webp)
+![Overfitting](../../../../../translated_images/de/Overfitting.408ad91cd90b4371.webp)
 
-## Wie verhindert man Overfitting?
+## Overfitting verhindern
 
-Wenn Sie feststellen, dass Overfitting auftritt, können Sie Folgendes tun:
+Wenn du feststellst, dass Overfitting auftritt, kannst du eine der folgenden Maßnahmen ergreifen:
 
  * Die Menge der Trainingsdaten erhöhen
  * Die Komplexität des Modells verringern
- * Eine [Regularisierungstechnik](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md) verwenden, wie z. B. [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#Dropout), die wir später betrachten werden.
+ * Eine [Regularisierungstechnik](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md)verwenden, zum Beispiel [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#dropout), das wir später behandeln werden.
 
 ## Overfitting und Bias-Varianz-Abwägung
 
-Overfitting ist eigentlich ein Fall eines allgemeineren Problems in der Statistik, das als [Bias-Varianz-Abwägung](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff) bekannt ist. Wenn wir die möglichen Fehlerquellen in unserem Modell betrachten, können wir zwei Arten von Fehlern erkennen:
+Overfitting ist eigentlich ein Sonderfall eines allgemeineren Problems in der Statistik, das als [Bias-Varianz-Abwägung](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff)bezeichnet wird. Betrachten wir die möglichen Fehlerquellen in unserem Modell, erkennen wir zwei Fehlertypen:
 
-* **Bias-Fehler** entstehen, wenn unser Algorithmus die Beziehung zwischen den Trainingsdaten nicht korrekt erfassen kann. Dies kann darauf zurückzuführen sein, dass unser Modell nicht mächtig genug ist (**Underfitting**).
-* **Varianz-Fehler**, die dadurch entstehen, dass das Modell Rauschen in den Eingabedaten anstelle einer sinnvollen Beziehung approximiert (**Overfitting**).
+* **Bias-Fehler** entstehen, wenn unser Algorithmus den Zusammenhang zwischen den Trainingsdaten nicht richtig erfassen kann. Das kann daran liegen, dass unser Modell nicht leistungsfähig genug ist (**Underfitting**).
+* **Varianzfehler**, entstehen, wenn das Modell das Rauschen in den Eingabedaten statt eines sinnvollen Zusammenhangs nachbildet (**Overfitting**).
 
-Während des Trainings nimmt der Bias-Fehler ab (da unser Modell lernt, die Daten zu approximieren), und der Varianz-Fehler nimmt zu. Es ist wichtig, das Training zu stoppen - entweder manuell (wenn wir Overfitting feststellen) oder automatisch (durch Einführung von Regularisierung) -, um Overfitting zu verhindern.
+Im Sinne der Bias-Varianz-Abwägung passt ein Modell mit hoher Varianz das Rauschen in den Trainingsdaten an. Daher kann der Trainingsfehler weiter sinken, während der Validierungsfehler zu steigen beginnt. **Early Stopping** bedeutet, das Training zu beenden, wenn sich der Validierungsfehler nicht mehr verbessert. Regularisierung ist eine weitere Möglichkeit, Overfitting zu verringern. Keine dieser Methoden garantiert, dass ein Modell gut generalisiert.
 
-## Fazit
+## Zusammenfassung
 
-In dieser Lektion haben Sie die Unterschiede zwischen den verschiedenen APIs der beiden beliebtesten KI-Frameworks, TensorFlow und PyTorch, kennengelernt. Außerdem haben Sie ein sehr wichtiges Thema, Overfitting, behandelt.
+In dieser Lektion hast du die Unterschiede zwischen den verschiedenen APIs der beiden beliebtesten KI-Frameworks, TensorFlow und PyTorch, kennengelernt. Außerdem hast du ein sehr wichtiges Thema behandelt: Overfitting.
 
 ## 🚀 Herausforderung
 
-In den begleitenden Notebooks finden Sie 'Aufgaben' am Ende; arbeiten Sie die Notebooks durch und erledigen Sie die Aufgaben.
+In den zugehörigen Notebooks findest du am Ende „Aufgaben“. Bearbeite die Notebooks und löse die Aufgaben.
 
 ## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ai/quiz/10)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-Recherchieren Sie zu den folgenden Themen:
+Recherchiere zu den folgenden Themen:
 
 - TensorFlow
 - PyTorch
 - Overfitting
 
-Stellen Sie sich die folgenden Fragen:
+Stelle dir die folgenden Fragen:
 
 - Was ist der Unterschied zwischen TensorFlow und PyTorch?
 - Was ist der Unterschied zwischen Overfitting und Underfitting?
 
 ## [Aufgabe](lab/README.md)
 
-In diesem Labor sollen Sie zwei Klassifikationsprobleme mit ein- und mehrschichtigen vollständig verbundenen Netzwerken mithilfe von PyTorch oder TensorFlow lösen.
+In diesem Praktikum sollst du zwei Klassifikationsprobleme mithilfe von vollständig verbundenen Netzwerken mit einer oder mehreren Schichten in PyTorch oder TensorFlow lösen.
 
 * [Anleitung](lab/README.md)
 * [Notebook](lab/LabFrameworks.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

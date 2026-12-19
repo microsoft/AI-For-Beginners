@@ -1,58 +1,58 @@
 # Autoencoder
 
-Beim Training von CNNs besteht eines der Probleme darin, dass wir eine große Menge an gelabelten Daten benötigen. Im Fall der Bildklassifikation müssen wir Bilder in verschiedene Klassen unterteilen, was manuell erfolgen muss.
+Beim Training von CNNs besteht eines der Probleme darin, dass wir viele gelabelte Daten benötigen. Bei der Bildklassifizierung müssen wir Bilder verschiedenen Klassen zuordnen, was manuelle Arbeit erfordert.
 
-## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ai/quiz/17)
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ai/quiz/17)
 
-Es kann jedoch sinnvoll sein, rohe (nicht gelabelte) Daten für das Training von CNN-Feature-Extraktoren zu verwenden, was als **selbstüberwachtes Lernen** bezeichnet wird. Anstelle von Labels verwenden wir Trainingsbilder sowohl als Eingabe als auch als Ausgabe des Netzwerks. Die Hauptidee eines **Autoencoders** besteht darin, ein **Encoder-Netzwerk** zu haben, das das Eingabebild in einen **latenten Raum** (normalerweise ein Vektor mit kleinerer Größe) umwandelt, und ein **Decoder-Netzwerk**, dessen Ziel es ist, das ursprüngliche Bild zu rekonstruieren.
+Allerdings möchten wir möglicherweise rohe (unbeschriftete) Daten zum Training von CNN-Feature-Extractors verwenden. Das bezeichnet man als **selbstüberwachtes Lernen**. Anstelle von Labels verwenden wir Trainingsbilder sowohl als Netzwerkeingabe als auch als Netzwerkausgabe. Die Grundidee eines **Autoencoders** besteht darin, dass wir ein **Encodernetzwerk** haben, das das Eingabebild in einen **latenten Raum** (umwandelt, der normalerweise einfach ein Vektor kleinerer Größe ist). Darauf folgt das **Decodernetzwerk**, mit dem Ziel, das ursprüngliche Bild zu rekonstruieren.
 
-> ✅ Ein [Autoencoder](https://wikipedia.org/wiki/Autoencoder) ist "eine Art künstliches neuronales Netzwerk, das effiziente Codierungen von nicht gelabelten Daten lernt."
+> ✅ Ein [Autoencoder](https://wikipedia.org/wiki/Autoencoder) ist „eine Art künstliches neuronales Netzwerk, das zum Erlernen effizienter Kodierungen unbeschrifteter Daten verwendet wird.“
 
-Da wir einen Autoencoder trainieren, um so viele Informationen wie möglich aus dem ursprünglichen Bild zu erfassen, um eine genaue Rekonstruktion zu ermöglichen, versucht das Netzwerk, die beste **Einbettung** der Eingabebilder zu finden, um deren Bedeutung zu erfassen.
+Da wir einen Autoencoder darauf trainieren, möglichst viele Informationen aus dem Originalbild für eine genaue Rekonstruktion zu erfassen, versucht das Netzwerk, die beste **Einbettung** der Eingabebilder zu finden, um ihre Bedeutung zu erfassen.
 
-![AutoEncoder Diagramm](../../../../../translated_images/de/autoencoder_schema.5e6fc9ad98a5eb61.webp)
+![Autoencoder-Diagramm](../../../../../translated_images/de/autoencoder_schema.5e6fc9ad98a5eb61.webp)
 
-> Bild von [Keras Blog](https://blog.keras.io/building-autoencoders-in-keras.html)
+> Bild aus [dem Keras-Blog](https://blog.keras.io/building-autoencoders-in-keras.html)
 
-## Szenarien für die Verwendung von Autoencodern
+## Anwendungsfälle für Autoencoder
 
-Obwohl die Rekonstruktion von Originalbildern an sich nicht besonders nützlich erscheint, gibt es einige Szenarien, in denen Autoencoder besonders hilfreich sind:
+Die Rekonstruktion von Originalbildern scheint zwar an sich nicht nützlich zu sein, es gibt jedoch einige Anwendungsfälle, in denen Autoencoder besonders hilfreich sind:
 
-* **Reduzierung der Dimension von Bildern zur Visualisierung** oder **Training von Bild-Einbettungen**. Autoencoder liefern in der Regel bessere Ergebnisse als PCA, da sie die räumliche Natur von Bildern und hierarchische Merkmale berücksichtigen.
-* **Rauschunterdrückung**, d. h. das Entfernen von Rauschen aus Bildern. Da Rauschen viele unnütze Informationen enthält, kann der Autoencoder nicht alles in den relativ kleinen latenten Raum einpassen und erfasst daher nur die wichtigen Teile des Bildes. Beim Training von Rauschunterdrückern beginnen wir mit Originalbildern und verwenden Bilder mit künstlich hinzugefügtem Rauschen als Eingabe für den Autoencoder.
-* **Superauflösung**, d. h. die Erhöhung der Bildauflösung. Wir beginnen mit hochauflösenden Bildern und verwenden das Bild mit niedrigerer Auflösung als Eingabe für den Autoencoder.
-* **Generative Modelle**. Sobald wir den Autoencoder trainiert haben, kann der Decoder-Teil verwendet werden, um neue Objekte aus zufälligen latenten Vektoren zu erstellen.
+* **Verringerung der Bilddimension für Visualisierungen** oder **das Trainieren von Bildeinbettungen**. Autoencoder liefern in der Regel bessere Ergebnisse als PCA, da sie die räumliche Natur von Bildern und hierarchische Merkmale berücksichtigen.
+* **Entrauschen**, d. h. das Entfernen von Rauschen aus dem Bild. Da Rauschen viele nutzlose Informationen enthält, kann der Autoencoder nicht alles davon in den relativ kleinen latenten Raum einpassen und erfasst daher nur den wichtigen Teil des Bildes. Beim Training von Entrauschern verwenden wir zunächst Originalbilder und geben dem Autoencoder Bilder mit künstlich hinzugefügtem Rauschen als Eingabe.
+* **Superauflösung**, Erhöhung der Bildauflösung. Wir beginnen mit hochauflösenden Bildern und verwenden das Bild mit niedrigerer Auflösung als Eingabe für den Autoencoder.
+* **Generative Modelle**. Sobald wir den Autoencoder trainiert haben, kann der Decoderteil verwendet werden, um ausgehend von zufälligen latenten Vektoren neue Objekte zu erstellen.
 
-## Variationale Autoencoder (VAE)
+## Variational Autoencoder (VAE)
 
-Traditionelle Autoencoder reduzieren die Dimension der Eingabedaten auf irgendeine Weise und identifizieren die wichtigen Merkmale der Eingabebilder. Allerdings machen latente Vektoren oft wenig Sinn. Mit anderen Worten: Wenn wir das MNIST-Dataset als Beispiel nehmen, ist es nicht einfach herauszufinden, welche Ziffern zu verschiedenen latenten Vektoren gehören, da nahegelegene latente Vektoren nicht unbedingt denselben Ziffern entsprechen.
+Herkömmliche Autoencoder reduzieren die Dimension der Eingabedaten auf irgendeine Weise und ermitteln dabei die wichtigen Merkmale der Eingabebilder. Latente Vektoren ergeben jedoch oft nicht viel Sinn. Am Beispiel des MNIST-Datensatzes ist es mit anderen Worten nicht einfach herauszufinden, welche Ziffern verschiedenen latenten Vektoren entsprechen, da nahe beieinanderliegende latente Vektoren nicht unbedingt denselben Ziffern entsprechen.
 
-Für das Training von *generativen* Modellen ist es jedoch besser, ein Verständnis des latenten Raums zu haben. Diese Idee führt uns zu **variationalen Autoencodern** (VAE).
+Andererseits ist es für das Training *generativer* Modelle besser, ein gewisses Verständnis des latenten Raums zu haben. Diese Idee führt uns zum **variationalen Autoencoder** (VAE).
 
-Ein VAE ist ein Autoencoder, der lernt, die *statistische Verteilung* der latenten Parameter vorherzusagen, die sogenannte **latente Verteilung**. Zum Beispiel möchten wir vielleicht, dass latente Vektoren normal verteilt sind mit einem Mittelwert z<sub>mean</sub> und einer Standardabweichung z<sub>sigma</sub> (beide, Mittelwert und Standardabweichung, sind Vektoren einer bestimmten Dimension d). Der Encoder im VAE lernt, diese Parameter vorherzusagen, und der Decoder nimmt dann einen zufälligen Vektor aus dieser Verteilung, um das Objekt zu rekonstruieren.
+Der VAE ist ein Autoencoder, der lernt, eine *statistische Verteilung* der latenten Parameter vorherzusagen, die sogenannte **latente Verteilung**. Beispielsweise möchten wir vielleicht, dass die latenten Vektoren normalverteilt sind und einen Mittelwert z<sub>mean</sub> sowie eine Standardabweichung z<sub>sigma</sub> (haben, wobei Mittelwert und Standardabweichung Vektoren mit einer bestimmten Dimension d sind). Der Encoder eines VAE lernt, diese Parameter vorherzusagen. Anschließend entnimmt der Decoder dieser Verteilung einen zufälligen Vektor, um das Objekt zu rekonstruieren.
 
-Zusammengefasst:
+Zusammenfassend:
 
- * Aus dem Eingabevektor sagen wir `z_mean` und `z_log_sigma` voraus (anstatt die Standardabweichung direkt vorherzusagen, sagen wir deren Logarithmus voraus).
- * Wir entnehmen einen Vektor `sample` aus der Verteilung N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>)).
- * Der Decoder versucht, das ursprüngliche Bild mithilfe von `sample` als Eingabevektor zu dekodieren.
+ * Aus dem Eingabevektor sagen wir `z_mean` und `z_log_sigma` (anstatt die Standardabweichung selbst vorherzusagen, sagen wir ihren Logarithmus voraus)
+ * Wir ziehen einen Vektor `sample` aus der Verteilung N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
+ * Der Decoder versucht, das ursprüngliche Bild zu decodieren, wobei er `sample` als Eingabevektor verwendet
 
- <img src="../../../../../translated_images/de/vae.464c465a5b6a9e25.webp" width="50%">
+ <img src="../../../../../translated_images/de/vae.464c465a5b6a9e25.webp" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
 > Bild aus [diesem Blogbeitrag](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) von Isaak Dykeman
 
 Variationale Autoencoder verwenden eine komplexe Verlustfunktion, die aus zwei Teilen besteht:
 
-* **Rekonstruktionsverlust** ist die Verlustfunktion, die zeigt, wie nah ein rekonstruiertes Bild am Ziel ist (z. B. Mean Squared Error, MSE). Es ist dieselbe Verlustfunktion wie bei normalen Autoencodern.
-* **KL-Verlust**, der sicherstellt, dass die Verteilung der latenten Variablen nahe an der Normalverteilung bleibt. Er basiert auf dem Konzept der [Kullback-Leibler-Divergenz](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) – einem Maß zur Schätzung der Ähnlichkeit zweier statistischer Verteilungen.
+* **Rekonstruktionsverlust** ist die Verlustfunktion, die angibt, wie ähnlich ein rekonstruiertes Bild dem Zielbild ist (Dabei kann es sich um den mittleren quadratischen Fehler (Mean Squared Error, MSE) handeln). Es ist dieselbe Verlustfunktion wie bei herkömmlichen Autoencodern.
+* **KL-Verlust**, der dafür sorgt, dass die Verteilungen der latenten Variablen nahe an einer Normalverteilung bleiben. Er basiert auf dem Begriff der [Kullback-Leibler-Divergenz](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) – einer Metrik zur Schätzung, wie ähnlich zwei statistische Verteilungen sind.
 
-Ein wichtiger Vorteil von VAEs ist, dass sie es uns ermöglichen, relativ einfach neue Bilder zu generieren, da wir wissen, aus welcher Verteilung wir latente Vektoren entnehmen müssen. Wenn wir beispielsweise einen VAE mit einem 2D-latenten Vektor auf MNIST trainieren, können wir die Komponenten des latenten Vektors variieren, um verschiedene Ziffern zu erhalten:
+Ein wichtiger Vorteil von VAEs besteht darin, dass wir relativ einfach neue Bilder erzeugen können, da wir wissen, aus welcher Verteilung wir latente Vektoren ziehen müssen. Trainieren wir beispielsweise einen VAE mit einem 2D-latenten Vektor auf MNIST, können wir anschließend die Komponenten des latenten Vektors variieren, um verschiedene Ziffern zu erhalten:
 
 <img alt="vaemnist" src="../../../../../translated_images/de/vaemnist.cab9e602dc08dc50.webp" width="50%"/>
 
 > Bild von [Dmitry Soshnikov](http://soshnikov.com)
 
-Beobachten Sie, wie Bilder ineinander übergehen, wenn wir beginnen, latente Vektoren aus verschiedenen Bereichen des latenten Parameterraums zu entnehmen. Wir können diesen Raum auch in 2D visualisieren:
+Beobachte, wie die Bilder ineinander übergehen, wenn wir latente Vektoren aus verschiedenen Bereichen des latenten Parameterraums erhalten. Wir können diesen Raum auch in 2D visualisieren:
 
 <img alt="vaemnist cluster" src="../../../../../translated_images/de/vaemnist-diag.694315f775d5d666.webp" width="50%"/> 
 
@@ -60,41 +60,47 @@ Beobachten Sie, wie Bilder ineinander übergehen, wenn wir beginnen, latente Vek
 
 ## ✍️ Übungen: Autoencoder
 
-Erfahren Sie mehr über Autoencoder in den entsprechenden Notebooks:
+In den folgenden passenden Notebooks erfährst du mehr über Autoencoder:
 
 * [Autoencoder in TensorFlow](AutoencodersTF.ipynb)
 * [Autoencoder in PyTorch](AutoEncodersPyTorch.ipynb)
 
+Der VAE-Abschnitt des TensorFlow-Notebooks verwendet veraltete APIs für den Graph-Modus und ist nicht mit Keras 3 kompatibel. Eine aktuelle Implementierung findest du im [Keras-VAE-Beispiel](https://keras.io/examples/generative/vae/).
+
 ## Eigenschaften von Autoencodern
 
-* **Daten-spezifisch** - Sie funktionieren nur gut mit der Art von Bildern, auf denen sie trainiert wurden. Wenn wir beispielsweise ein Superauflösungsnetzwerk auf Blumen trainieren, funktioniert es nicht gut bei Porträts. Das liegt daran, dass das Netzwerk hochauflösende Bilder erzeugen kann, indem es feine Details aus den Merkmalen des Trainingsdatensatzes übernimmt.
-* **Verlustbehaftet** - Das rekonstruierte Bild ist nicht identisch mit dem Originalbild. Die Art des Verlusts wird durch die während des Trainings verwendete *Verlustfunktion* definiert.
-* Funktioniert mit **nicht gelabelten Daten**
+* **Datenspezifisch** – sie funktionieren nur gut mit den Bildtypen, mit denen sie trainiert wurden. Trainieren wir beispielsweise ein Superauflösungsnetzwerk mit Blumen, funktioniert es bei Porträts nicht gut. Das liegt daran, dass das Netzwerk eine höhere Bildauflösung erzeugen kann, indem es feine Details aus Merkmalen übernimmt, die es anhand des Trainingsdatensatzes gelernt hat.
+* **Verlustbehaftet** – das rekonstruierte Bild ist nicht identisch mit dem Originalbild. Die Art des Verlusts wird durch die *Verlustfunktion* bestimmt, die während des Trainings verwendet wird
+* Funktioniert mit **unbeschrifteten Daten**
 
-## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ai/quiz/18)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ai/quiz/18)
 
 ## Fazit
 
-In dieser Lektion haben Sie die verschiedenen Arten von Autoencodern kennengelernt, die einem KI-Wissenschaftler zur Verfügung stehen. Sie haben gelernt, wie man sie erstellt und wie man sie verwendet, um Bilder zu rekonstruieren. Sie haben auch den VAE kennengelernt und erfahren, wie man ihn verwendet, um neue Bilder zu generieren.
+In dieser Lektion hast du die verschiedenen Arten von Autoencodern kennengelernt, die Wissenschaftlerinnen und Wissenschaftlern im Bereich KI zur Verfügung stehen. Du hast gelernt, wie man sie erstellt und zur Rekonstruktion von Bildern verwendet. Außerdem hast du den VAE und seine Verwendung zur Erzeugung neuer Bilder kennengelernt.
 
 ## 🚀 Herausforderung
 
-In dieser Lektion haben Sie gelernt, wie man Autoencoder für Bilder verwendet. Aber sie können auch für Musik verwendet werden! Schauen Sie sich das [MusicVAE](https://magenta.tensorflow.org/music-vae)-Projekt des Magenta-Projekts an, das Autoencoder verwendet, um Musik zu rekonstruieren. Machen Sie einige [Experimente](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) mit dieser Bibliothek, um zu sehen, was Sie erstellen können.
+In dieser Lektion hast du gelernt, Autoencoder für Bilder zu verwenden. Sie lassen sich aber auch für Musik einsetzen! Sieh dir das Projekt Magenta an: [MusicVAE](https://magenta.tensorflow.org/music-vae) – ein Projekt, das Autoencoder zum Erlernen der Rekonstruktion von Musik verwendet. Mache einige [Experimente](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) mit dieser Bibliothek, um herauszufinden, was du damit erstellen kannst.
 
-## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Wiederholung & Selbststudium
+## Wiederholung und Selbststudium
 
-Lesen Sie zur Referenz mehr über Autoencoder in diesen Ressourcen:
+Weitere Informationen zu Autoencodern findest du in den folgenden Ressourcen:
 
-* [Building Autoencoders in Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
+* [Autoencoder in Keras erstellen](https://blog.keras.io/building-autoencoders-in-keras.html)
 * [Blogbeitrag auf NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
-* [Variational Autoencoders Explained](https://kvfrans.com/variational-autoencoders-explained/)
-* [Conditional Variational Autoencoders](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
+* [Variationale Autoencoder erklärt](https://kvfrans.com/variational-autoencoders-explained/)
+* [Konditionale variationale Autoencoder](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
 
 ## Aufgabe
 
-Am Ende [dieses Notebooks mit TensorFlow](AutoencodersTF.ipynb) finden Sie eine 'Aufgabe' – verwenden Sie diese als Ihre Hausaufgabe.
+Am Ende von [diesem Notebook mit TensorFlow](AutoencodersTF.ipynb)findest du eine „Aufgabe“ – bearbeite sie als deine Aufgabe.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

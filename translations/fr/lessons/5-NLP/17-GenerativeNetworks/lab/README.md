@@ -1,14 +1,18 @@
-# Génération de texte au niveau des mots avec des RNN
+# Génération de texte au niveau du mot à l’aide de RNN
 
-Devoir de laboratoire tiré du [Curriculum AI pour débutants](https://github.com/microsoft/ai-for-beginners).
+Travail pratique tiré du [cursus IA pour débutants](https://github.com/microsoft/ai-for-beginners).
 
 ## Tâche
 
-Dans ce laboratoire, vous devez choisir un livre et l'utiliser comme jeu de données pour entraîner un générateur de texte au niveau des mots.
+Dans ce travail pratique, vous devez choisir n’importe quel livre et l’utiliser comme jeu de données pour entraîner un générateur de texte au niveau du mot.
 
 ## Le jeu de données
 
-Vous êtes libre d'utiliser n'importe quel livre. Vous pouvez trouver de nombreux textes gratuits sur [Project Gutenberg](https://www.gutenberg.org/), par exemple, voici un lien direct vers [Les Aventures d'Alice au Pays des Merveilles](https://www.gutenberg.org/files/11/11-0.txt)) de Lewis Carroll.
+Vous pouvez utiliser n’importe quel livre. Vous trouverez de nombreux textes gratuits sur [Projet Gutenberg](https://www.gutenberg.org/), par exemple, voici un lien direct vers [Les Aventures d’Alice au pays des merveilles](https://www.gutenberg.org/files/11/11-0.txt)) de Lewis Carroll.
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

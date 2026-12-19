@@ -1,76 +1,80 @@
 # Representar texto como tensores
 
-## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ai/quiz/25)
+## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ai/quiz/25)
 
 ## Clasificación de texto
 
-En la primera parte de esta sección, nos enfocaremos en la tarea de **clasificación de texto**. Utilizaremos el conjunto de datos [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset), que contiene artículos de noticias como el siguiente:
+Durante la primera parte de esta sección, nos centraremos en la **tarea de clasificación de texto** . Usaremos el [conjunto de datos AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) , que contiene artículos de noticias como el siguiente:
 
-* Categoría: Ciencia/Tecnología  
-* Título: Empresa de Ky. gana subvención para estudiar péptidos (AP)  
-* Cuerpo: AP - Una empresa fundada por un investigador de química de la Universidad de Louisville ganó una subvención para desarrollar...
+* Categoría: Ciencia/y tecnología
+* Título: Empresa de Kentucky obtiene una subvención para estudiar péptidos (AP)
+* Cuerpo: AP: Una empresa fundada por un investigador de química de la Universidad de Louisville obtuvo una subvención para desarrollar...
 
-Nuestro objetivo será clasificar el artículo de noticias en una de las categorías basándonos en el texto.
+Nuestro objetivo será clasificar la noticia en una de las categorías según el texto.
 
-## Representar texto
+## Representación del texto
 
-Si queremos resolver tareas de Procesamiento de Lenguaje Natural (NLP) con redes neuronales, necesitamos una forma de representar el texto como tensores. Las computadoras ya representan caracteres textuales como números que se asignan a fuentes en tu pantalla utilizando codificaciones como ASCII o UTF-8.
+Si queremos resolver tareas de procesamiento del lenguaje natural (PLN) con redes neuronales, necesitamos alguna forma de representar el texto como tensores. Los computadores ya representan los caracteres textuales como números que se asignan a las fuentes de la pantalla mediante codificaciones como ASCII o UTF-8.
 
-<img alt="Imagen que muestra un diagrama que mapea un carácter a una representación ASCII y binaria" src="../../../../../translated_images/es/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
+<img alt="Image showing diagram mapping a character to an ASCII and binary representation" src="../../../../../translated_images/es/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
 
 > [Fuente de la imagen](https://www.seobility.net/en/wiki/ASCII)
 
-Como humanos, entendemos lo que cada letra **representa** y cómo todos los caracteres se combinan para formar las palabras de una oración. Sin embargo, las computadoras por sí solas no tienen tal comprensión, y la red neuronal debe aprender el significado durante el entrenamiento.
+Como humanos, entendemos lo que cada letra **representa**, y cómo todos los caracteres se combinan para formar las palabras de una oración. Sin embargo, los computadores por sí solos no tienen esa comprensión, y la red neuronal debe aprender el significado durante el entrenamiento.
 
-Por lo tanto, podemos usar diferentes enfoques para representar texto:
+Por lo tanto, podemos usar distintos enfoques para representar el texto:
 
-* **Representación a nivel de caracteres**, donde representamos el texto tratando cada carácter como un número. Dado que tenemos *C* caracteres diferentes en nuestro corpus de texto, la palabra *Hello* se representaría por un tensor de 5x*C*. Cada letra correspondería a una columna del tensor en codificación one-hot.  
-* **Representación a nivel de palabras**, en la que creamos un **vocabulario** de todas las palabras en nuestro texto y luego representamos las palabras utilizando codificación one-hot. Este enfoque es algo mejor, porque cada letra por sí sola no tiene mucho significado, y al usar conceptos semánticos de nivel superior - palabras - simplificamos la tarea para la red neuronal. Sin embargo, dado el tamaño del diccionario, necesitamos manejar tensores dispersos de alta dimensión.
+* **Representación a nivel de carácter**, cuando representamos el texto tratando cada carácter como un número. Si tenemos *C* caracteres distintos en nuestro corpus de texto, la palabra *Hola* se representaría mediante un tensor de 5 ×*C* . Cada letra correspondería a una columna del tensor en una codificación one-hot.
+* **Representación a nivel de palabra**, en la que creamos un **vocabulario** con todas las palabras de nuestro texto y, luego, las representamos mediante una codificación one-hot. Este enfoque es algo mejor, porque cada letra por sí sola no tiene mucho significado y, por lo tanto, al usar conceptos semánticos de nivel superior —las palabras— simplificamos la tarea de la red neuronal. Sin embargo, dado el gran tamaño del diccionario, tenemos que lidiar con tensores dispersos de alta dimensionalidad.
 
-Independientemente de la representación, primero necesitamos convertir el texto en una secuencia de **tokens**, siendo un token un carácter, una palabra o incluso parte de una palabra. Luego, convertimos el token en un número, típicamente usando un **vocabulario**, y este número puede ser alimentado a una red neuronal utilizando codificación one-hot.
+Independientemente de la representación, primero tenemos que convertir el texto en una secuencia de **tokens**, , donde cada token puede ser un carácter, una palabra o, a veces, incluso parte de una palabra. Luego, convertimos el token en un número, normalmente usando un **vocabulario**, y este número se puede introducir en una red neuronal mediante una codificación one-hot.
 
-## N-Gramas
+## N-gramas
 
-En el lenguaje natural, el significado preciso de las palabras solo puede determinarse en contexto. Por ejemplo, los significados de *red neuronal* y *red de pesca* son completamente diferentes. Una de las formas de tener esto en cuenta es construir nuestro modelo basado en pares de palabras, considerando los pares de palabras como tokens separados del vocabulario. De esta manera, la oración *Me gusta ir a pescar* se representará por la siguiente secuencia de tokens: *Me gusta*, *gusta ir*, *ir a*, *a pescar*. El problema con este enfoque es que el tamaño del diccionario crece significativamente, y combinaciones como *a pescar* y *a comprar* se presentan como tokens diferentes, que no comparten ninguna similitud semántica a pesar del mismo verbo.
+En el lenguaje natural, el significado preciso de las palabras solo se puede determinar en contexto. Por ejemplo, los significados de *red neuronal* y *red de pesca* son completamente distintos. Una manera de tener esto en cuenta es construir nuestro modelo a partir de pares de palabras y considerar cada par como un token independiente del vocabulario. De esta forma, la oración *Me gusta ir a pescar* se representará mediante la siguiente secuencia de tokens: *Me gusta*, *gusta ir*, *ir a*, *a pescar*. El problema de este enfoque es que el tamaño del diccionario aumenta considerablemente, y combinaciones como *ir a pescar* e *ir de compras* se representan mediante tokens distintos, que no comparten ninguna similitud semántica pese a tener el mismo verbo.  
 
-En algunos casos, podemos considerar usar tri-gramas, combinaciones de tres palabras. Por lo tanto, este enfoque se denomina **n-gramas**. También tiene sentido usar n-gramas con representación a nivel de caracteres, en cuyo caso los n-gramas corresponderán aproximadamente a diferentes sílabas.
+En algunos casos, también podemos considerar el uso de trigramas —combinaciones de tres palabras—. Por eso, este enfoque suele llamarse **n-gramas**. Además, tiene sentido usar n-gramas con una representación a nivel de carácter, en cuyo caso los n-gramas corresponderán aproximadamente a distintas sílabas.
 
-## Bag-of-Words y TF/IDF
+## Bolsa de palabras y TF/IDF
 
-Cuando resolvemos tareas como la clasificación de texto, necesitamos poder representar el texto mediante un vector de tamaño fijo, que utilizaremos como entrada para el clasificador denso final. Una de las formas más simples de hacerlo es combinar todas las representaciones individuales de palabras, por ejemplo, sumándolas. Si sumamos las codificaciones one-hot de cada palabra, terminaremos con un vector de frecuencias que muestra cuántas veces aparece cada palabra dentro del texto. Tal representación del texto se llama **bag of words** (BoW).
+Al resolver tareas como la clasificación de texto, necesitamos poder representar el texto mediante un vector de tamaño fijo, que usaremos como entrada para el clasificador denso final. Una de las formas más sencillas de hacerlo es combinar todas las representaciones individuales de las palabras, por ejemplo, sumándolas. Si sumamos las codificaciones one-hot de cada palabra, obtendremos un vector de frecuencias que muestra cuántas veces aparece cada palabra en el texto. Esta representación del texto se llama **bolsa de palabras** (BoW).
 
 <img src="../../../../../translated_images/es/bow.3811869cff59368d.webp" width="90%"/>
 
 > Imagen del autor
 
-Un BoW esencialmente representa qué palabras aparecen en el texto y en qué cantidades, lo que puede ser una buena indicación de qué trata el texto. Por ejemplo, un artículo de noticias sobre política probablemente contenga palabras como *presidente* y *país*, mientras que una publicación científica podría tener algo como *colisionador*, *descubierto*, etc. Por lo tanto, las frecuencias de palabras pueden ser en muchos casos un buen indicador del contenido del texto.
+Una BoW representa básicamente qué palabras aparecen en el texto y en qué cantidades, lo que puede ser un buen indicio del tema del texto. Por ejemplo, es probable que un artículo de noticias sobre política contenga palabras como *presidente* y *país*, mientras que una publicación científica podría incluir términos como *colisionador*, *descubierto*, etc. Por lo tanto, en muchos casos, las frecuencias de las palabras pueden ser un buen indicador del contenido del texto.
 
-El problema con BoW es que ciertas palabras comunes, como *y*, *es*, etc., aparecen en la mayoría de los textos y tienen las frecuencias más altas, ocultando las palabras que realmente son importantes. Podemos reducir la importancia de esas palabras teniendo en cuenta la frecuencia con la que ocurren en toda la colección de documentos. Esta es la idea principal detrás del enfoque TF/IDF, que se cubre en más detalle en los cuadernos adjuntos a esta lección.
+El problema de BoW es que ciertas palabras comunes, como *y*, *es*, etc., aparecen en la mayoría de los textos y tienen las frecuencias más altas, lo que oculta las palabras realmente importantes. Podemos reducir la importancia de esas palabras teniendo en cuenta la frecuencia con la que aparecen en toda la colección de documentos. Esta es la idea principal del enfoque TF/IDF, que se explica con más detalle en los cuadernos adjuntos a esta lección.
 
-Sin embargo, ninguno de estos enfoques puede tener en cuenta completamente la **semántica** del texto. Necesitamos modelos de redes neuronales más poderosos para hacerlo, los cuales discutiremos más adelante en esta sección.
+Sin embargo, ninguno de estos enfoques puede tener plenamente en cuenta la **semántica** del texto. Para ello necesitamos modelos de redes neuronales más potentes, que veremos más adelante en esta sección.
 
-## ✍️ Ejercicios: Representación de texto
+## ✍️ Ejercicios: Representación del texto
 
-Continúa tu aprendizaje en los siguientes cuadernos:
+Continúa tu aprendizaje con los siguientes cuadernos:
 
-* [Representación de texto con PyTorch](TextRepresentationPyTorch.ipynb)  
-* [Representación de texto con TensorFlow](TextRepresentationTF.ipynb)  
+* [Representación del texto con PyTorch](TextRepresentationPyTorch.ipynb)
+* [Representación del texto con TensorFlow](TextRepresentationTF.ipynb)
 
 ## Conclusión
 
-Hasta ahora, hemos estudiado técnicas que pueden agregar peso de frecuencia a diferentes palabras. Sin embargo, estas no son capaces de representar el significado o el orden. Como dijo el famoso lingüista J. R. Firth en 1935: "El significado completo de una palabra siempre es contextual, y ningún estudio de significado fuera del contexto puede tomarse en serio". Más adelante en el curso aprenderemos cómo capturar información contextual del texto utilizando modelos de lenguaje.
+Hasta ahora, hemos estudiado técnicas que pueden asignar un peso según la frecuencia a distintas palabras. Sin embargo, no pueden representar el significado ni el orden. Como dijo el famoso lingüista J. R. Firth en 1935: «El significado completo de una palabra siempre depende del contexto, y ningún estudio del significado que prescinda del contexto puede tomarse en serio». Más adelante en el curso aprenderemos a capturar información contextual del texto mediante el modelado del lenguaje.
 
-## 🚀 Desafío
+## 🚀 Reto
 
-Prueba algunos otros ejercicios utilizando bag-of-words y diferentes modelos de datos. Podrías inspirarte en esta [competencia en Kaggle](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
+Prueba otros ejercicios con bolsas de palabras y diferentes modelos de datos. Puede que te inspire esta [competición en Kaggle](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
 
-## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ai/quiz/26)
+## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ai/quiz/26)
 
-## Repaso y autoestudio
+## Repaso y estudio autónomo
 
-Practica tus habilidades con técnicas de embeddings de texto y bag-of-words en [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
+Practica tus habilidades con incrustaciones de texto y técnicas de bolsa de palabras en [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
 
-## [Asignación: Cuadernos](assignment.md)
+## [Tarea: cuadernos](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

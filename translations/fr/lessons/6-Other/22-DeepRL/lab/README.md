@@ -1,14 +1,34 @@
-## L'Environnement
+# Entraîner Mountain Car à s’échapper
 
-L'environnement Mountain Car consiste en une voiture piégée dans une vallée. Votre objectif est de sortir de la vallée et d'atteindre le drapeau. Les actions que vous pouvez effectuer sont : accélérer vers la gauche, accélérer vers la droite, ou ne rien faire. Vous pouvez observer la position de la voiture sur l'axe x, ainsi que sa vitesse.
+Travail pratique du [programme AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
-## Cahier de Départ
+## Tâche
 
-Commencez le laboratoire en ouvrant [MountainCar.ipynb](../../../../../../lessons/6-Other/22-DeepRL/lab/MountainCar.ipynb)
+Votre objectif est d’entraîner un agent d’apprentissage par renforcement à contrôler [Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/) dans Gymnasium.
 
-## Ce qu'il faut Retenir
+<img alt="Mountain Car" src="../../../../../../translated_images/fr/mountaincar.f7b7a7f6d4f9933b.webp" width="300"/>
 
-Vous devriez apprendre au cours de ce laboratoire qu'adapter des algorithmes de RL à un nouvel environnement est souvent assez simple, car OpenAI Gym propose la même interface pour tous les environnements, et les algorithmes ne dépendent pas fortement de la nature de l'environnement. Vous pouvez même restructurer le code Python de manière à passer n'importe quel environnement à l'algorithme de RL en tant que paramètre.
+## L’environnement
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+Mountain Car consiste en une voiture piégée au fond d’une vallée. L’objectif est d’atteindre le drapeau sur la colline à droite. Les actions possibles sont d’accélérer vers la gauche, d’accélérer vers la droite ou de ne pas accélérer. Les observations sont la position et la vitesse. Chaque étape rapporte une récompense de -1 ; un épisode se termine lorsque l’objectif est atteint ou est interrompu à la limite de temps.
+
+## Notebook de départ
+
+Commencez le travail pratique en ouvrant [MountainCar.ipynb](MountainCar.ipynb)
+
+## Consignes
+
+Adaptez le code CartPole de la leçon à Mountain Car. Gymnasium fournit la même interface à chaque environnement, mais votre algorithme doit tout de même être adapté aux observations, aux actions, aux récompenses et aux conditions de fin propres à chaque environnement. Mountain Car comporte deux observations (position et vitesse) et trois actions, et ses récompenses diffèrent de celles de CartPole.
+
+Une fois votre travail terminé, testez votre politique entraînée sur plusieurs épisodes distincts et comparez-la à la référence aléatoire du notebook. Notez vos graines aléatoires et vos paramètres afin que d’autres puissent reproduire votre exécution.
+
+## À retenir
+
+Gymnasium fournit la même interface à chaque environnement ; essayer un algorithme d’apprentissage par renforcement dans un nouvel environnement est donc souvent simple. Vous devez tout de même vérifier que l’algorithme est adapté aux observations, aux actions et aux récompenses de l’environnement.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
