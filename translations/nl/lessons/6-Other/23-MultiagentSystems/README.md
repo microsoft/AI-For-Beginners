@@ -1,155 +1,159 @@
-# Multi-Agent Systemen
+# Multi-agentsystemen
 
-Een van de mogelijke manieren om intelligentie te bereiken is de zogenaamde **emergente** (of **synergetische**) benadering, die gebaseerd is op het feit dat het gecombineerde gedrag van veel relatief eenvoudige agenten kan resulteren in een algeheel complexer (of intelligenter) gedrag van het systeem als geheel. Theoretisch is dit gebaseerd op de principes van [Collectieve Intelligentie](https://en.wikipedia.org/wiki/Collective_intelligence), [Emergentisme](https://en.wikipedia.org/wiki/Global_brain) en [Evolutionaire Cybernetica](https://en.wikipedia.org/wiki/Global_brain), die stellen dat systemen op een hoger niveau een soort toegevoegde waarde verkrijgen wanneer ze op de juiste manier worden gecombineerd vanuit systemen op een lager niveau (het zogenaamde *principe van metasysteemtransitie*).
+Een van de mogelijke manieren om intelligentie te bereiken is de zogenoemde **emergente** (of **synergetische**) benadering, die gebaseerd is op het feit dat het gecombineerde gedrag van veel relatief eenvoudige agents kan leiden tot het complexere gedrag van het systeem als geheel (of intelligente) gedrag van het systeem als geheel. Theoretisch is dit gebaseerd op de principes van [Collectieve intelligentie](https://en.wikipedia.org/wiki/Collective_intelligence), [Emergentisme](https://en.wikipedia.org/wiki/Emergentism) en [Evolutionaire cybernetica](https://en.wikipedia.org/wiki/Global_brain), die stellen dat systemen op een hoger niveau een soort toegevoegde waarde krijgen wanneer ze op de juiste manier worden samengesteld uit systemen op een lager niveau (het zogenoemde *principe van metasysteemtransitie*).
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/45)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ai/quiz/45)
 
-De richting van **Multi-Agent Systemen** ontstond in de AI in de jaren 1990 als reactie op de groei van het internet en gedistribueerde systemen. Een van de klassieke AI-handboeken, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), richt zich op het perspectief van klassieke AI vanuit het oogpunt van multi-agent systemen.
+De richting van **multi-agentsystemen** is in de jaren 90 in AI ontstaan als reactie op de groei van internet en gedistribueerde systemen. Een van de klassieke AI-leerboeken, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), behandelt klassieke AI vanuit het perspectief van multi-agentsystemen.
 
-Centraal in de multi-agent benadering staat het concept van een **Agent** - een entiteit die leeft in een bepaalde **omgeving**, die het kan waarnemen en waarop het kan handelen. Dit is een zeer brede definitie, en er kunnen veel verschillende soorten en classificaties van agenten zijn:
+Centraal in de multi-agentbenadering staat het begrip **agent** - een entiteit die in een bepaalde **omgeving**, leeft, die de agent kan waarnemen en waarop deze kan reageren. Dit is een zeer brede definitie; er zijn veel verschillende typen en classificaties van agents:
 
-* Op basis van hun vermogen om te redeneren:
-   - **Reactieve** agenten hebben meestal een eenvoudig verzoek-antwoord type gedrag
-   - **Deliberatieve** agenten maken gebruik van een vorm van logisch redeneren en/of planningsmogelijkheden
-* Op basis van de plaats waar de agent zijn code uitvoert:
-   - **Statische** agenten werken op een toegewijde netwerknode
-   - **Mobiele** agenten kunnen hun code verplaatsen tussen netwerknodes
+* Op basis van hun redeneervermogen:
+   - **Reactieve** agents vertonen doorgaans eenvoudig gedrag van het type verzoek en antwoord
+   - **Deliberatieve** agents gebruiken een vorm van logisch redeneren en/of planningsmogelijkheden
+* Op basis van de locatie waar de agent zijn code uitvoert:
+   - **Statische** agents werken op een speciaal daarvoor bestemd netwerkknooppunt
+   - **Mobiele** agents kunnen hun code tussen netwerkknooppunten verplaatsen
 * Op basis van hun gedrag:
-   - **Passieve agenten** hebben geen specifieke doelen. Dergelijke agenten kunnen reageren op externe prikkels, maar zullen zelf geen acties initiëren.
-   - **Actieve agenten** hebben bepaalde doelen die ze nastreven
-   - **Cognitieve agenten** betrekken complexere planning en redenering
+   - **Passieve agents** hebben geen specifieke doelen. Zulke agents kunnen reageren op externe prikkels, maar ondernemen zelf geen acties. 
+   - **Actieve agents** hebben doelen die ze nastreven
+   - **Cognitieve agents** maken gebruik van complexe planning en redenering
 
-Multi-agent systemen worden tegenwoordig gebruikt in een aantal toepassingen:
+Multi-agentsystemen worden tegenwoordig in allerlei toepassingen gebruikt:
 
-* In games maken veel niet-speler personages gebruik van een vorm van AI en kunnen ze worden beschouwd als intelligente agenten
-* In videoproductie wordt het renderen van complexe 3D-scènes met menigten meestal gedaan met behulp van multi-agent simulatie
-* In systeemmodellering wordt de multi-agent benadering gebruikt om het gedrag van een complex model te simuleren. Bijvoorbeeld, de multi-agent benadering is succesvol gebruikt om de verspreiding van COVID-19 wereldwijd te voorspellen. Een soortgelijke aanpak kan worden gebruikt om verkeer in een stad te modelleren en te zien hoe het reageert op veranderingen in verkeersregels.
-* In complexe automatiseringssystemen kan elk apparaat functioneren als een onafhankelijke agent, wat het hele systeem minder monolithisch en robuuster maakt.
+* In games gebruiken veel niet-speelbare personages een vorm van AI en kunnen ze worden beschouwd als intelligente agents
+* Bij videoproductie wordt het renderen van complexe 3D-scènes met menigten doorgaans uitgevoerd met behulp van multi-agentsimulatie
+* Bij systeemmodellering wordt de multi-agentbenadering gebruikt om het gedrag van een complex model te simuleren. Zo is deze benadering met succes gebruikt om de wereldwijde verspreiding van COVID-19 te voorspellen. Een vergelijkbare aanpak kan worden gebruikt om het verkeer in een stad te modelleren en te bekijken hoe dat reageert op veranderingen in de verkeersregels.
+* In complexe automatiseringssystemen kan elk apparaat als een onafhankelijke agent functioneren, waardoor het hele systeem minder monolithisch en robuuster wordt.
 
-We zullen niet veel tijd besteden aan het diep ingaan op multi-agent systemen, maar één voorbeeld van **Multi-Agent Modellering** bekijken.
+We gaan niet uitgebreid in op multi-agentsystemen, maar bekijken één voorbeeld van **multi-agentmodellering**.
 
 ## NetLogo
 
-[NetLogo](https://ccl.northwestern.edu/netlogo/) is een multi-agent modelleringsomgeving gebaseerd op een aangepaste versie van de [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) programmeertaal. Deze taal is ontwikkeld om programmeerconcepten aan kinderen te leren en stelt je in staat een agent genaamd **turtle** te besturen, die kan bewegen en een spoor achterlaat. Dit maakt het mogelijk om complexe geometrische figuren te creëren, wat een zeer visuele manier is om het gedrag van een agent te begrijpen.
+[NetLogo](https://ccl.northwestern.edu/netlogo/) is een omgeving voor multi-agentmodellering, gebaseerd op een aangepaste versie van de [Logo-](https://en.wikipedia.org/wiki/Logo_(programming_language)) programmeertaal. Deze taal is ontwikkeld om programmeerconcepten aan kinderen te leren en maakt het mogelijk een agent genaamd **schildpad**, te besturen, die zich kan verplaatsen en daarbij een spoor achterlaat. Zo kunnen complexe geometrische figuren worden gemaakt, een zeer visuele manier om het gedrag van een agent te begrijpen.
 
-In NetLogo kunnen we veel turtles creëren met behulp van het `create-turtles` commando. We kunnen vervolgens alle turtles opdracht geven om acties uit te voeren (in het onderstaande voorbeeld - beweeg 10 punten vooruit):
+In NetLogo kunnen we met de `create-turtles` opdracht veel schildpadden aanmaken. Vervolgens kunnen we alle schildpadden opdracht geven bepaalde acties uit te voeren (in het onderstaande voorbeeld beweegt elke schildpad 10 stappen vooruit):
 
-```
+```netlogo
 create-turtles 10
 ask turtles [
   forward 10
 ]
 ```
 
-Natuurlijk is het niet interessant als alle turtles hetzelfde doen, dus we kunnen `ask` gebruiken om groepen turtles aan te spreken, bijvoorbeeld degenen die zich in de buurt van een bepaald punt bevinden. We kunnen ook turtles van verschillende *rassen* creëren met het `breed [cats cat]` commando. Hier is `cat` de naam van een ras, en we moeten zowel het enkelvoud als het meervoud specificeren, omdat verschillende commando's verschillende vormen gebruiken voor duidelijkheid.
+Natuurlijk is het niet interessant als alle schildpadden hetzelfde doen, dus kunnen we `ask` schildpadden in groepen verdelen, bijvoorbeeld die in de buurt van een bepaald punt. We kunnen ook schildpadden van verschillende *rassen* aanmaken met de `breed [cats cat]` opdracht. Hier is `cat` de naam van een ras; we moeten zowel het enkelvoud als het meervoud opgeven, omdat verschillende opdrachten voor de duidelijkheid verschillende vormen gebruiken.
 
-> ✅ We zullen niet ingaan op het leren van de NetLogo-taal zelf - je kunt de briljante [Beginner's Interactive NetLogo Dictionary](https://ccl.northwestern.edu/netlogo/bind/) raadplegen als je meer wilt leren.
+> ✅ We gaan niet de NetLogo-taal zelf leren; je kunt de uitstekende [Interactieve NetLogo-woordenlijst voor beginners](https://ccl.northwestern.edu/netlogo/bind/) raadplegen als je meer wilt leren.
 
-Je kunt [NetLogo downloaden](https://ccl.northwestern.edu/netlogo/download.shtml) en installeren om het uit te proberen.
+Je kunt NetLogo [downloaden](https://ccl.northwestern.edu/netlogo/download.shtml) en installeren om ermee aan de slag te gaan.
 
 ### Modellenbibliotheek
 
-Een geweldig aspect van NetLogo is dat het een bibliotheek bevat met werkende modellen die je kunt proberen. Ga naar **File &rightarrow; Models Library**, en je hebt veel categorieën modellen om uit te kiezen.
+Een groot voordeel van NetLogo is dat het een bibliotheek met werkende modellen bevat die je kunt uitproberen. Ga naar **Bestand &rightarrow; Modellenbibliotheek**, om uit allerlei modelcategorieën te kiezen.
 
 <img alt="NetLogo Models Library" src="../../../../../translated_images/nl/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
 
-> Een screenshot van de modellenbibliotheek door Dmitry Soshnikov
+> Schermafbeelding van de modellenbibliotheek door Dmitry Soshnikov
 
-Je kunt een van de modellen openen, bijvoorbeeld **Biology &rightarrow; Flocking**.
+Je kunt een van de modellen openen, bijvoorbeeld **Biologie &rightarrow; Groepsvlucht**.
 
-### Hoofdprincipes
+### Belangrijkste principes
 
-Na het openen van het model kom je op het hoofdscherm van NetLogo. Hier is een voorbeeldmodel dat de populatie van wolven en schapen beschrijft, gegeven eindige middelen (gras).
+Na het openen van het model kom je op het hoofdscherm van NetLogo. Hieronder staat een voorbeeldmodel dat de populatie wolven en schapen beschrijft bij een beperkte hoeveelheid hulpbronnen: (gras).
 
-![NetLogo Main Screen](../../../../../translated_images/nl/NetLogo-Main.32653711ec1a01b3.webp)
+![Hoofdscherm van NetLogo](../../../../../translated_images/nl/NetLogo-Main.32653711ec1a01b3.webp)
 
-> Screenshot door Dmitry Soshnikov
+> Schermafbeelding door Dmitry Soshnikov
 
-Op dit scherm kun je zien:
+Op dit scherm zie je:
 
-* Het **Interface** gedeelte dat bevat:
-  - Het hoofdveld, waar alle agenten leven
-  - Verschillende bedieningselementen: knoppen, schuifregelaars, etc.
-  - Grafieken die je kunt gebruiken om parameters van de simulatie weer te geven
-* Het **Code** tabblad dat de editor bevat, waar je NetLogo-programma's kunt typen
+* het gedeelte **Interface** met daarin:
+  - Het hoofdveld waarin alle agents zich bevinden
+  - Verschillende bedieningselementen: knoppen, schuifregelaars enzovoort
+  - Grafieken waarmee je simulatieparameters kunt weergeven
+* het tabblad **Code** met de editor waarin je een NetLogo-programma kunt typen
 
-In de meeste gevallen bevat de interface een **Setup** knop, die de simulatiestatus initialiseert, en een **Go** knop die de uitvoering start. Deze worden afgehandeld door de bijbehorende handlers in de code die er als volgt uitzien:
+In de meeste gevallen bevat de interface een knop **Setup** waarmee de simulatiestatus wordt geïnitialiseerd, en een knop **Go** waarmee de uitvoering wordt gestart. Deze worden afgehandeld door de bijbehorende handlers in de code, die er als volgt uitzien:
 
-```
-to go [
+```netlogo
+to go
 ...
-]
+end
 ```
 
 De wereld van NetLogo bestaat uit de volgende objecten:
 
-* **Agenten** (turtles) die over het veld kunnen bewegen en iets kunnen doen. Je geeft agenten opdrachten met behulp van `ask turtles [...]` syntax, en de code tussen de haakjes wordt uitgevoerd door alle agenten in *turtle mode*.
-* **Patches** zijn vierkante gebieden van het veld waarop agenten leven. Je kunt verwijzen naar alle agenten op dezelfde patch, of je kunt patchkleuren en andere eigenschappen wijzigen. Je kunt ook `ask patches` gebruiken om iets te doen.
-* **Observer** is een unieke agent die de wereld bestuurt. Alle knophandlers worden uitgevoerd in *observer mode*.
+* **Agents** (schildpadden) die zich over het veld kunnen bewegen en iets kunnen doen. Je geeft agents opdrachten met behulp van de `ask turtles [...]` syntaxis; de code tussen haakjes wordt uitgevoerd door alle agents in de *schildpadmodus*.
+* **Patches** zijn vierkante gebieden van het veld waarop agents leven. Je kunt verwijzen naar alle agents op dezelfde patch of de kleuren en andere eigenschappen van patches wijzigen. Je kunt ook `ask patches` iets laten doen.
+* **Waarnemer** is een unieke agent die de wereld bestuurt. Alle knophandlers worden uitgevoerd in de *waarnemersmodus*.
 
-> ✅ Het mooie van een multi-agent omgeving is dat de code die wordt uitgevoerd in turtle mode of patch mode tegelijkertijd door alle agenten parallel wordt uitgevoerd. Dus door een beetje code te schrijven en het gedrag van een individuele agent te programmeren, kun je complex gedrag van het simulatiesysteem als geheel creëren.
+> **Opmerking:** In NetLogo geeft `ask` opdrachten aan elke agent in een groep (zoals alle schildpadden) één voor één, in willekeurige volgorde, en niet allemaal tegelijk. De volgorde kan de resultaten beïnvloeden (zie de [programmeergids van NetLogo](https://docs.netlogo.org/programming.html#ask)). Toch is een beetje code voor individuele agents voldoende om als geheel complex gedrag in de simulatie te creëren.
 
-### Flocking
+### Groepsvlucht
 
-Als voorbeeld van multi-agent gedrag, laten we **[Flocking](https://en.wikipedia.org/wiki/Flocking_(behavior))** bekijken. Flocking is een complex patroon dat erg lijkt op hoe vogelzwermen vliegen. Als je ze ziet vliegen, kun je denken dat ze een soort collectief algoritme volgen, of dat ze een vorm van *collectieve intelligentie* bezitten. Echter, dit complexe gedrag ontstaat wanneer elke individuele agent (in dit geval, een *vogel*) alleen andere agenten in een korte afstand observeert en drie eenvoudige regels volgt:
+Laten we als voorbeeld van multi-agentgedrag **[groepsvlucht](https://en.wikipedia.org/wiki/Flocking_(behavior))**. bekijken. Groepsvlucht is een complex patroon dat sterk lijkt op de manier waarop zwermen vogels vliegen. Als je ze ziet vliegen, kun je denken dat ze een soort collectief algoritme volgen of een vorm van *collectieve intelligentie*. bezitten. Dit complexe gedrag ontstaat echter doordat elke individuele agent (in dit geval een *vogel*) slechts enkele andere agents op korte afstand waarneemt en drie eenvoudige regels volgt:
 
-* **Alignement** - het stuurt naar de gemiddelde richting van naburige agenten
-* **Cohesie** - het probeert te sturen naar de gemiddelde positie van buren (*langeafstandsaantrekking*)
-* **Scheiding** - wanneer het te dicht bij andere vogels komt, probeert het weg te bewegen (*korteafstandafstoting*)
+* **Uitlijning** - de vogel stuurt in de richting van de gemiddelde koers van naburige agents
+* **Samenhang** - de vogel probeert naar de gemiddelde positie van de buren te sturen (*aantrekking over lange afstand*)
+* **Scheiding** - als andere vogels te dichtbij komen, probeert de vogel afstand te nemen (*afstoting over korte afstand*)
 
-Je kunt het flocking voorbeeld uitvoeren en het gedrag observeren. Je kunt ook parameters aanpassen, zoals *mate van scheiding*, of het *zichtbereik*, dat bepaalt hoe ver elke vogel kan zien. Merk op dat als je het zichtbereik verlaagt tot 0, alle vogels blind worden en het flocking stopt. Als je scheiding verlaagt tot 0, verzamelen alle vogels zich in een rechte lijn.
+Je kunt het groepsvluchtvoorbeeld uitvoeren en het gedrag bekijken. Je kunt ook parameters aanpassen, zoals de *mate van scheiding*, of het *gezichtsveld*, dat bepaalt hoe ver elke vogel kan zien. Merk op dat als je het gezichtsveld op 0 zet, alle vogels blind worden en de groepsvlucht stopt. Als je de scheiding op 0 zet, verzamelen alle vogels zich in een rechte lijn.
 
-> ✅ Schakel over naar het **Code** tabblad en bekijk waar de drie regels van flocking (alignement, cohesie en scheiding) in de code zijn geïmplementeerd. Merk op hoe we alleen verwijzen naar die agenten die in zicht zijn.
+> ✅ Ga naar het tabblad **Code** en bekijk waar de drie regels voor groepsvlucht (uitlijning, samenhang en scheiding) in de code zijn geïmplementeerd. Let erop dat we alleen verwijzen naar agents die in het zicht zijn.
 
 ### Andere modellen om te bekijken
 
-Er zijn nog een paar interessante modellen waarmee je kunt experimenteren:
+Er zijn nog enkele interessante modellen waarmee je kunt experimenteren:
 
-* **Art &rightarrow; Fireworks** laat zien hoe een vuurwerk kan worden beschouwd als een collectief gedrag van individuele vuurstromen
-* **Social Science &rightarrow; Traffic Basic** en **Social Science &rightarrow; Traffic Grid** tonen het model van stadsverkeer in een 1D en 2D raster met of zonder verkeerslichten. Elke auto in de simulatie volgt de volgende regels:
-   - Als de ruimte voor hem leeg is - versnellen (tot een bepaalde maximale snelheid)
-   - Als het een obstakel voor zich ziet - remmen (en je kunt aanpassen hoe ver een bestuurder kan zien)
-* **Social Science &rightarrow; Party** laat zien hoe mensen samenkomen tijdens een cocktailparty. Je kunt de combinatie van parameters vinden die leidt tot de snelste toename van de groepsgeluk.
+* **Kunst &rightarrow; Vuurwerk** laat zien hoe vuurwerk kan worden beschouwd als collectief gedrag van afzonderlijke vuurstralen
+* **Sociale wetenschappen &rightarrow; Verkeer basis** en **Sociale wetenschappen &rightarrow; Verkeersrooster** tonen een verkeersmodel van een stad op een 1D- en 2D-rooster, met of zonder verkeerslichten. Elke auto in de simulatie volgt de volgende regels:
+   - Als de ruimte voor de auto vrij is, versnelt deze (tot een bepaalde maximumsnelheid)
+   - Als de auto een obstakel voor zich ziet, remt deze af (en je kunt instellen hoe ver een bestuurder kan kijken)
+* **Sociale wetenschappen &rightarrow; Feestje** laat zien hoe mensen zich tijdens een cocktailparty in groepjes verzamelen. Je kunt de combinatie van parameters vinden die ervoor zorgt dat het geluk van de groep het snelst toeneemt.
 
-Zoals je kunt zien uit deze voorbeelden, kunnen multi-agent simulaties een nuttige manier zijn om het gedrag van een complex systeem te begrijpen dat bestaat uit individuen die dezelfde of vergelijkbare logica volgen. Het kan ook worden gebruikt om virtuele agenten te besturen, zoals [NPCs](https://en.wikipedia.org/wiki/NPC) in computerspellen, of agenten in 3D geanimeerde werelden.
+Zoals je aan deze voorbeelden kunt zien, kunnen multi-agentsimulaties heel nuttig zijn om het gedrag te begrijpen van een complex systeem dat bestaat uit individuen die dezelfde of vergelijkbare logica volgen. Ze kunnen ook worden gebruikt om virtuele agents aan te sturen, zoals [NPC's](https://en.wikipedia.org/wiki/NPC) in computerspellen of agents in 3D-geanimeerde werelden.
 
-## Deliberatieve Agenten
+## Deliberatieve agents
 
-De hierboven beschreven agenten zijn heel eenvoudig en reageren op veranderingen in de omgeving met behulp van een soort algoritme. Als zodanig zijn ze **reactieve agenten**. Soms kunnen agenten echter redeneren en hun acties plannen, in welk geval ze **deliberatieve** agenten worden genoemd.
+De hierboven beschreven agents zijn heel eenvoudig en reageren met een soort algoritme op veranderingen in de omgeving. Het zijn dus **reactieve agents**. Soms kunnen agents echter redeneren en hun acties plannen; in dat geval worden ze **deliberatief**.
 
-Een typisch voorbeeld zou een persoonlijke agent zijn die een instructie ontvangt van een mens om een vakantie te boeken. Stel dat er veel agenten op het internet leven die hem kunnen helpen. Het moet dan contact opnemen met andere agenten om te zien welke vluchten beschikbaar zijn, wat de hotelprijzen zijn voor verschillende data, en proberen de beste prijs te onderhandelen. Wanneer het vakantieplan compleet is en bevestigd door de eigenaar, kan het doorgaan met boeken.
+Een hypothetisch voorbeeld is een persoonlijke agent die de opdracht krijgt een reis te plannen. Deze kan contact opnemen met andere agents die hij mag gebruiken, zoals agents van luchtvaartmaatschappijen en hotels, om beschikbare vluchten en hotelprijzen te vinden en te proberen een goede prijs te bedingen. Voordat de agent iets boekt of betaalt, moet deze het plan aan de eigenaar voorleggen en wachten op diens uitdrukkelijke toestemming. De toegang en acties van de agent moeten beperkt blijven tot wat voor de taak nodig is.
 
-Om dit te doen, moeten agenten **communiceren**. Voor succesvolle communicatie hebben ze nodig:
+Daarvoor moeten agents met elkaar **communiceren**. Voor succesvolle communicatie hebben ze het volgende nodig:
 
-* Sommige **standaardtalen om kennis uit te wisselen**, zoals [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) en [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Deze talen zijn ontworpen op basis van [Speech Act theory](https://en.wikipedia.org/wiki/Speech_act).
-* Deze talen moeten ook enkele **protocollen voor onderhandelingen** bevatten, gebaseerd op verschillende **veilingtypes**.
-* Een **gemeenschappelijke ontologie** om te gebruiken, zodat ze naar dezelfde concepten verwijzen en hun semantiek begrijpen
-* Een manier om te **ontdekken** wat verschillende agenten kunnen doen, ook gebaseerd op een soort ontologie
+* Enkele **standaardtalen om kennis uit te wisselen**, zoals [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) en [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Deze talen zijn ontworpen op basis van de [theorie van taalhandelingen](https://en.wikipedia.org/wiki/Speech_act).
+* Ook moeten deze talen enkele **onderhandelingsprotocollen**, bevatten, gebaseerd op verschillende **veilingtypen**.
+* Een **gemeenschappelijke ontologie** om te gebruiken, zodat ze naar dezelfde concepten verwijzen en de betekenis ervan kennen
+* Een manier om te **ontdekken** wat verschillende agents kunnen doen, eveneens op basis van een soort ontologie
 
-Deliberatieve agenten zijn veel complexer dan reactieve, omdat ze niet alleen reageren op veranderingen in de omgeving, maar ook acties moeten kunnen *initiëren*. Een van de voorgestelde architecturen voor deliberatieve agenten is de zogenaamde Belief-Desire-Intention (BDI) agent:
+Deliberatieve agents zijn veel complexer dan reactieve agents, omdat ze niet alleen op veranderingen in de omgeving reageren, maar ook in staat moeten zijn om zelf acties te *initiëren* . Een van de voorgestelde architecturen voor deliberatieve agents is de zogenoemde Belief-Desire-Intention- (BDI) agent:
 
-* **Beliefs** vormen een set kennis over de omgeving van een agent. Het kan worden gestructureerd als een kennisbank of een set regels die een agent kan toepassen op een specifieke situatie in de omgeving.
-* **Desires** definiëren wat een agent wil doen, d.w.z. zijn doelen. Bijvoorbeeld, het doel van de persoonlijke assistent-agent hierboven is om een reis te boeken, en het doel van een hotelagent is om winst te maximaliseren.
-* **Intentions** zijn specifieke acties die een agent plant om zijn doelen te bereiken. Acties veranderen meestal de omgeving en veroorzaken communicatie met andere agenten.
+* **Overtuigingen** vormen een verzameling kennis over de omgeving van een agent. Deze kan worden gestructureerd als een kennisbank of als een verzameling regels die een agent kan toepassen op een specifieke situatie in de omgeving.
+* **Verlangens** bepalen wat een agent wil doen, oftewel zijn doelen. Het doel van de hierboven beschreven persoonlijke assistent is bijvoorbeeld een reis te plannen die de eigenaar goedkeurt, terwijl het doel van een hotelagent is de winst te maximaliseren.
+* **Intenties** zijn specifieke acties die een agent van plan is uit te voeren om zijn doelen te bereiken. Acties veranderen doorgaans de omgeving en leiden tot communicatie met andere agents.
 
-Er zijn enkele platforms beschikbaar voor het bouwen van multi-agent systemen, zoals [JADE](https://jade.tilab.com/). [Dit artikel](https://arxiv.org/ftp/arxiv/papers/2007/2007.08961.pdf) bevat een overzicht van multi-agent platforms, samen met een korte geschiedenis van multi-agent systemen en hun verschillende gebruiksscenario's.
+Er zijn platforms beschikbaar om multi-agentsystemen te bouwen, zoals [JADE](https://jade.tilab.com/). [Dit artikel](https://arxiv.org/pdf/2007.08961) bevat een overzicht van platforms voor multi-agentsystemen, met een korte geschiedenis van multi-agentsystemen en de verschillende toepassingsscenario's.
 
 ## Conclusie
 
-Multi-Agent systemen kunnen zeer verschillende vormen aannemen en worden gebruikt in veel verschillende toepassingen. 
-Ze richten zich allemaal op het eenvoudigere gedrag van een individuele agent en bereiken complexer gedrag van het algehele systeem door **synergetisch effect**.
+Multi-agentsystemen kunnen heel verschillende vormen aannemen en voor allerlei toepassingen worden gebruikt. 
+Ze richten zich allemaal doorgaans op het eenvoudigere gedrag van een individuele agent en bereiken complexer gedrag van het systeem als geheel dankzij het **synergetische effect**.
 
 ## 🚀 Uitdaging
 
-Breng deze les naar de echte wereld en probeer een multi-agent systeem te conceptualiseren dat een probleem kan oplossen. Wat zou een multi-agent systeem bijvoorbeeld moeten doen om een schoolbusroute te optimaliseren? Hoe zou het kunnen werken in een bakkerij?
+Pas deze les toe op de echte wereld en bedenk een multi-agentsysteem dat een probleem kan oplossen. Wat zou een multi-agentsysteem bijvoorbeeld moeten doen om een schoolbusroute te optimaliseren? Hoe zou het in een bakkerij kunnen werken?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/46)
+## [Quiz na afloop van de les](https://ff-quizzes.netlify.app/en/ai/quiz/46)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Bekijk het gebruik van dit type systeem in de industrie. Kies een domein zoals productie of de videogame-industrie en ontdek hoe multi-agent systemen kunnen worden gebruikt om unieke problemen op te lossen.
+Bestudeer hoe dit type systeem in de industrie wordt gebruikt. Kies een domein, zoals de maakindustrie of de videogame-industrie, en ontdek hoe multi-agentsystemen kunnen worden ingezet om specifieke problemen op te lossen.
 
-## [NetLogo Opdracht](assignment.md)
+## [NetLogo-opdracht](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

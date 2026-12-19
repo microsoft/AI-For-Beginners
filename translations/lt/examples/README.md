@@ -1,40 +1,40 @@
-# Pradedantiesiems Draugiški AI Pavyzdžiai
+# DI pavyzdžiai pradedantiesiems
 
-Sveiki! Šiame kataloge rasite paprastų, savarankiškų pavyzdžių, kurie padės jums pradėti dirbti su dirbtiniu intelektu ir mašininiu mokymusi. Kiekvienas pavyzdys sukurtas taip, kad būtų draugiškas pradedantiesiems su išsamiais komentarais ir žingsnis po žingsnio paaiškinimais.
+Sveiki! Šiame kataloge rasite paprastų, savarankiškų pavyzdžių, kurie padės pradėti mokytis apie DI ir mašininį mokymąsi. Kiekvienas pavyzdys pritaikytas pradedantiesiems: jame rasite išsamius komentarus ir nuoseklius paaiškinimus.
 
-## 📚 Pavyzdžių Apžvalga
+## 📚 Pavyzdžių apžvalga
 
-| Pavyzdys | Aprašymas | Sudėtingumas | Išankstinės Žinios |
+| Pavyzdys | Aprašymas | Sudėtingumas | Būtinos žinios |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Jūsų pirmoji AI programa - paprasta šablonų atpažinimas | ⭐ Pradedantysis | Python pagrindai |
-| [Simple Neural Network](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Sukurkite nervinį tinklą nuo nulio | ⭐⭐ Pradedantysis+ | Python, pagrindinė matematika |
-| [Image Classifier](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Klasifikuokite paveikslėlius su iš anksto apmokytu modeliu | ⭐⭐ Pradedantysis+ | Python, numpy |
-| [Text Sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analizuokite teksto nuotaiką (teigiama/neigiama) | ⭐⭐ Pradedantysis+ | Python |
+| [Sveikas, DI pasauli](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Pirmoji jūsų DI programa – paprastas šablonų atpažinimas | ⭐ Pradedantiesiems | Python pagrindai |
+| [Paprastas neuroninis tinklas](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Sukurkite neuroninį tinklą nuo nulio | ⭐⭐ Pradedantiesiems+ | Python, matematikos pagrindai |
+| [Vaizdų klasifikatorius](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Klasifikuokite vaizdus naudodami iš anksto parengtą modelį | ⭐⭐ Pradedantiesiems+ | Python, numpy |
+| [Teksto nuotaikos analizė](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analizuokite teksto nuotaiką (teigiama/neigiama) | ⭐⭐ Pradedantiesiems+ | Python |
 
 ## 🚀 Pradžia
 
-### Išankstinės sąlygos
+### Būtinos žinios
 
-Įsitikinkite, kad turite įdiegtą Python (rekomenduojama 3.8 arba naujesnė). Įdiekite reikiamus paketus:
+Įsitikinkite, kad įdiegėte Python (Rekomenduojama 3.8 ar naujesnė versija). Įdiekite reikiamus paketus:
 
 ```bash
-# Skirta Python scenarijams
+# For Python scripts
 pip install numpy
 
-# Skirta Jupyter užrašų knygelėms (vaizdų klasifikatorius)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
-Arba naudokite conda aplinką iš pagrindinio mokymo plano:
+Arba naudokite conda aplinką iš pagrindinės mokymo programos:
 
 ```bash
 conda env create --name ai4beg --file ../environment.yml
 conda activate ai4beg
 ```
 
-### Pavyzdžių Vykdymas
+### Pavyzdžių paleidimas
 
-**Python skriptams (.py failai):**
+**Python scenarijams (.py failai):**
 ```bash
 python 01-hello-ai-world.py
 ```
@@ -44,40 +44,40 @@ python 01-hello-ai-world.py
 jupyter notebook 03-image-classifier.ipynb
 ```
 
-## 📖 Mokymosi Kelias
+## 📖 Mokymosi kelias
 
-Rekomenduojame sekti pavyzdžius tokia tvarka:
+Rekomenduojame pavyzdžius nagrinėti eilės tvarka:
 
-1. **Pradėkite nuo "Hello AI World"** - Išmokite pagrindus apie šablonų atpažinimą
-2. **Sukurkite Paprastą Nervinį Tinklą** - Supraskite, kaip veikia nerviniai tinklai
-3. **Išbandykite Paveikslėlių Klasifikatorių** - Pamatykite AI veikimą su realiais vaizdais
-4. **Analizuokite Teksto Nuotaiką** - Tyrinėkite natūralios kalbos apdorojimą
+1. **Pradėkite nuo „Sveikas, DI pasauli"** - Išmokite šablonų atpažinimo pagrindų
+2. **Sukurkite paprastą neuroninį tinklą** - Supraskite, kaip veikia neuroniniai tinklai
+3. **Išbandykite vaizdų klasifikatorių** - Pamatykite, kaip DI veikia su tikrais vaizdais
+4. **Analizuokite teksto nuotaiką** - Susipažinkite su natūralios kalbos apdorojimu
 
-## 💡 Patarimai Pradedantiesiems
+## 💡 Patarimai pradedantiesiems
 
-- **Atidžiai skaitykite kodo komentarus** - Jie paaiškina, ką kiekviena eilutė atlieka
-- **Eksperimentuokite!** - Pabandykite keisti reikšmes ir pamatykite, kas vyksta
-- **Nesijaudinkite, jei nesuprantate visko iš karto** - Mokymasis užtrunka laiko
-- **Užduokite klausimus** - Naudokitės [Diskusijų lenta](https://github.com/microsoft/AI-For-Beginners/discussions)
+- **Atidžiai skaitykite kodo komentarus** - Juose paaiškinama, ką daro kiekviena eilutė
+- **Eksperimentuokite!** - Pabandykite pakeisti reikšmes ir pažiūrėkite, kas nutiks
+- **Nesijaudinkite, jei nesuprantate visko** - Mokymuisi reikia laiko
+- **Užduokite klausimų** - Naudokitės [diskusijų forumu](https://github.com/microsoft/AI-For-Beginners/discussions)
 
-## 🔗 Tolimesni Žingsniai
+## 🔗 Tolesni žingsniai
 
-Užbaigus šiuos pavyzdžius, tyrinėkite visą mokymo planą:
-- [Įvadas į AI](../lessons/1-Intro/README.md)
-- [Nerviniai Tinklai](../lessons/3-NeuralNetworks/README.md)
-- [Kompiuterinė Vizija](../lessons/4-ComputerVision/README.md)
-- [Natūrali Kalbos Apdorojimas](../lessons/5-NLP/README.md)
+Išnagrinėję šiuos pavyzdžius, susipažinkite su visa mokymo programa:
+- [Įvadas į DI](../lessons/1-Intro/README.md)
+- [Neuroniniai tinklai](../lessons/3-NeuralNetworks/README.md)
+- [Kompiuterinė rega](../lessons/4-ComputerVision/README.md)
+- [Natūralios kalbos apdorojimas](../lessons/5-NLP/README.md)
 
 ## 🤝 Prisidėjimas
 
-Ar šie pavyzdžiai jums buvo naudingi? Padėkite mums juos patobulinti:
-- Praneškite apie klaidas arba pasiūlykite patobulinimus
+Ar šie pavyzdžiai jums buvo naudingi? Padėkite mums juos tobulinti:
+- Praneškite apie problemas arba pasiūlykite patobulinimų
 - Pridėkite daugiau pavyzdžių pradedantiesiems
 - Tobulinkite dokumentaciją ir komentarus
 
 ---
 
-*Prisiminkite: Kiekvienas ekspertas kadaise buvo pradedantysis. Sėkmingo mokymosi! 🎓*
+*Atminkite: kiekvienas ekspertas kadaise buvo pradedantysis. Sėkmingo mokymosi! 🎓*
 
 ---
 

@@ -1,155 +1,159 @@
-# Multi-agenttijärjestelmät
+# Moniagenttijärjestelmät
 
-Yksi mahdollinen tapa saavuttaa älykkyyttä on niin sanottu **emergentti** (tai **synergeettinen**) lähestymistapa, joka perustuu siihen, että monien suhteellisen yksinkertaisten agenttien yhdistetty käyttäytyminen voi johtaa järjestelmän kokonaisvaltaisesti monimutkaisempaan (tai älykkäämpään) käyttäytymiseen. Teoreettisesti tämä perustuu [kollektiivisen älykkyyden](https://en.wikipedia.org/wiki/Collective_intelligence), [emergentismin](https://en.wikipedia.org/wiki/Global_brain) ja [evolutionaarisen kybernetiikan](https://en.wikipedia.org/wiki/Global_brain) periaatteisiin, jotka väittävät, että korkeamman tason järjestelmät saavat jonkinlaista lisäarvoa, kun ne yhdistetään asianmukaisesti alemman tason järjestelmistä (niin sanottu *metajärjestelmäsiirtymän periaate*).
+Yksi mahdollinen tapa saavuttaa älykkyyttä on niin sanottu **emergentti** (eli **synergistinen**) lähestymistapa, joka perustuu siihen, että monien suhteellisen yksinkertaisten agenttien yhteinen toiminta voi johtaa koko järjestelmän monimutkaisempaan (tai älykkääseen) toimintaan. Teoreettisesti tämä perustuu seuraavien periaatteisiin: [kollektiivinen älykkyys](https://en.wikipedia.org/wiki/Collective_intelligence), [emergentismi](https://en.wikipedia.org/wiki/Emergentism) ja [evolutionaarinen kybernetiikka](https://en.wikipedia.org/wiki/Global_brain), joiden mukaan ylemmän tason järjestelmät saavat jonkinlaista lisäarvoa, kun ne yhdistetään tarkoituksenmukaisesti alemman tason järjestelmistä (niin sanottu *metasysteemisiirtymän periaate*).
 
 ## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ai/quiz/45)
 
-**Multi-agenttijärjestelmät** nousivat esiin tekoälyn alalla 1990-luvulla vastauksena internetin ja hajautettujen järjestelmien kasvuun. Yksi klassisista tekoälyn oppikirjoista, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), tarkastelee klassista tekoälyä multi-agenttijärjestelmien näkökulmasta.
+Suuntauksena **moniagenttijärjestelmät** nousivat tekoälyssä esiin 1990-luvulla vastauksena Internetin ja hajautettujen järjestelmien kasvuun. Yksi klassisista tekoälyn oppikirjoista, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), tarkastelee klassista tekoälyä moniagenttijärjestelmien näkökulmasta.
 
-Multi-agenttilähestymistavan keskiössä on **agentin** käsite - entiteetti, joka elää jossain **ympäristössä**, jota se voi havaita ja johon se voi vaikuttaa. Tämä on hyvin laaja määritelmä, ja agentteja voi olla monenlaisia ja eri luokitteluita:
+Moniagenttilähestymistavan keskeinen käsite on **agentti** – olio, joka elää jossakin **ympäristössä**, jonka se voi havaita ja johon se voi vaikuttaa. Tämä on hyvin laaja määritelmä, ja agenteista on monia erilaisia tyyppejä ja luokitteluja:
 
-* Kyvyn perusteella tehdä päätöksiä:
-   - **Reaktiiviset** agentit toimivat yleensä yksinkertaisella pyyntö-vastaus-tyyppisellä käyttäytymisellä
-   - **Pohdiskelevat** agentit käyttävät jonkinlaista loogista päättelyä ja/tai suunnittelukykyjä
-* Paikan perusteella, jossa agentti suorittaa koodinsa:
-   - **Staattiset** agentit toimivat omistetulla verkkosolmulla
-   - **Liikkuvat** agentit voivat siirtää koodinsa verkkosolmujen välillä
-* Käyttäytymisen perusteella:
-   - **Passiiviset agentit** eivät omaa erityisiä tavoitteita. Tällaiset agentit voivat reagoida ulkoisiin ärsykkeisiin, mutta eivät aloita toimia itse.
-   - **Aktiiviset agentit** omaavat tavoitteita, joita ne pyrkivät saavuttamaan
-   - **Kognitiiviset agentit** sisältävät monimutkaista suunnittelua ja päättelyä
+* Päättelykyvyn mukaan:
+   - **Reaktiiviset** agentit toimivat yleensä yksinkertaisesti pyyntöön vastaamalla
+   - **Deliberatiiviset** agentit käyttävät jonkinlaista loogista päättelyä ja/tai suunnittelukykyä
+* Sen mukaan, missä agentti suorittaa koodinsa:
+   - **Staattiset** agentit toimivat niille varatussa verkkosolmussa
+   - **Liikkuvat** agentit voivat siirtää koodinsa verkkosolmusta toiseen
+* Toimintatavan mukaan:
+   - **Passiivisilla agenteilla** ei ole erityisiä tavoitteita. Tällaiset agentit voivat reagoida ulkoisiin ärsykkeisiin, mutta eivät käynnistä itse mitään toimintoja. 
+   - **Aktiivisilla agenteilla** on tavoitteita, joita ne pyrkivät saavuttamaan
+   - **Kognitiivisiin agentteihin** kuuluu monimutkaista suunnittelua ja päättelyä
 
-Multi-agenttijärjestelmiä käytetään nykyään monissa sovelluksissa:
+Moniagenttijärjestelmiä käytetään nykyään monenlaisissa sovelluksissa:
 
-* Peleissä monet ei-pelaajahahmot käyttävät jonkinlaista tekoälyä ja voidaan katsoa olevan älykkäitä agentteja
-* Videotuotannossa monimutkaisten 3D-kohtausten renderöinti, jotka sisältävät väkijoukkoja, tehdään tyypillisesti multi-agenttisimulaation avulla
-* Järjestelmämallinnuksessa multi-agenttilähestymistapaa käytetään simuloimaan monimutkaisen mallin käyttäytymistä. Esimerkiksi multi-agenttilähestymistapaa on käytetty menestyksekkäästi ennustamaan COVID-19-taudin leviämistä maailmanlaajuisesti. Samanlaista lähestymistapaa voidaan käyttää mallintamaan kaupungin liikennettä ja tarkastelemaan, miten se reagoi liikennesääntöjen muutoksiin.
-* Monimutkaisissa automaatiojärjestelmissä jokainen laite voi toimia itsenäisenä agenttina, mikä tekee koko järjestelmästä vähemmän monoliittisen ja kestävämmän.
+* Peleissä monet ei-pelattavat hahmot hyödyntävät jonkinlaista tekoälyä, ja niitä voidaan pitää älykkäinä agentteina
+* Videotuotannossa väkijoukkoja sisältävien monimutkaisten 3D-näkymien renderöinti tehdään tyypillisesti moniagenttisimulaatiolla
+* Järjestelmien mallinnuksessa moniagenttilähestymistavalla simuloidaan monimutkaisen mallin toimintaa. Sitä on esimerkiksi käytetty menestyksekkäästi COVID-19-taudin leviämisen ennustamiseen maailmanlaajuisesti. Samalla tavoin voidaan mallintaa kaupungin liikennettä ja tarkastella, miten se reagoi liikennesääntöjen muutoksiin.
+* Monimutkaisissa automaatiojärjestelmissä kukin laite voi toimia itsenäisenä agenttina, mikä tekee koko järjestelmästä vähemmän monoliittisen ja kestävämmän.
 
-Emme käytä paljon aikaa syventyäksemme multi-agenttijärjestelmiin, mutta tarkastelemme yhtä esimerkkiä **multi-agenttimallinnuksesta**.
+Emme käsittele moniagenttijärjestelmiä kovin syvällisesti, mutta tarkastelemme yhtä esimerkkiä **moniagenttimallinnuksesta**.
 
 ## NetLogo
 
-[NetLogo](https://ccl.northwestern.edu/netlogo/) on multi-agenttimallinnusympäristö, joka perustuu muokattuun versioon [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language))-ohjelmointikielestä. Tämä kieli kehitettiin ohjelmointikonseptien opettamiseen lapsille, ja sen avulla voit ohjata agenttia nimeltä **kilpikonna**, joka voi liikkua ja jättää jäljen taakseen. Tämä mahdollistaa monimutkaisten geometristen kuvioiden luomisen, mikä on hyvin visuaalinen tapa ymmärtää agentin käyttäytymistä.
+[NetLogo](https://ccl.northwestern.edu/netlogo/) on moniagenttimallinnusympäristö, joka perustuu muokattuun versioon [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) ohjelmointikielestä. Tämä kieli kehitettiin ohjelmointikäsitteiden opettamiseen lapsille, ja sen avulla voi ohjata agenttia nimeltä **turtle**, , joka voi liikkua ja jättää jälkeensä jäljen. Näin voidaan luoda monimutkaisia geometrisia kuvioita, mikä on hyvin havainnollinen tapa ymmärtää agentin toimintaa.
 
-NetLogossa voimme luoda useita kilpikonnia käyttämällä `create-turtles`-komentoa. Voimme sitten käskeä kaikkia kilpikonnia tekemään joitain toimia (alla olevassa esimerkissä - liikkumaan 10 pistettä eteenpäin):
+NetLogossa voimme luoda useita turtleja käyttämällä komentoa `create-turtles` . Sen jälkeen voimme käskeä kaikkia turtleja tekemään jotakin (alla olevassa esimerkissä jokainen turtle liikkuu 10 askelta eteenpäin):
 
-```
+```netlogo
 create-turtles 10
 ask turtles [
   forward 10
 ]
 ```
 
-Tietenkään ei ole mielenkiintoista, jos kaikki kilpikonnat tekevät saman asian, joten voimme `ask`-komennolla kohdistaa ryhmiä kilpikonnia, esimerkiksi niitä, jotka ovat tietyn pisteen läheisyydessä. Voimme myös luoda kilpikonnia eri *rotuihin* käyttämällä `breed [cats cat]`-komentoa. Tässä `cat` on rodun nimi, ja meidän täytyy määritellä sekä yksikkö- että monikkomuoto, koska eri komennot käyttävät eri muotoja selkeyden vuoksi.
+Ei tietenkään ole kiinnostavaa, jos kaikki turtlet tekevät samaa, joten voimme ryhmitellä turtleja `ask` esimerkiksi niitä, jotka ovat tietyn pisteen läheisyydessä. Voimme myös luoda eri *breeds* käyttämällä komentoa `breed [cats cat]` . Tässä `cat` on rodun nimi. Meidän on määritettävä sekä yksikkö- että monikkomuoto, koska eri komennoissa käytetään selkeyden vuoksi eri muotoja.
 
-> ✅ Emme syvenny NetLogo-kielen oppimiseen - voit vierailla erinomaisessa [Beginner's Interactive NetLogo Dictionary](https://ccl.northwestern.edu/netlogo/bind/)-resurssissa, jos olet kiinnostunut oppimaan lisää.
+> ✅ Emme perehdy itse NetLogo-kieleen – jos haluat oppia lisää, tutustu erinomaiseen resurssiin [Beginner's Interactive NetLogo Dictionary](https://ccl.northwestern.edu/netlogo/bind/) .
 
 Voit [ladata](https://ccl.northwestern.edu/netlogo/download.shtml) ja asentaa NetLogon kokeillaksesi sitä.
 
 ### Mallikirjasto
 
-NetLogon hienous on siinä, että se sisältää kirjaston toimivia malleja, joita voit kokeilla. Siirry **File &rightarrow; Models Library**, ja sinulla on monia mallikategorioita, joista valita.
+NetLogon hieno ominaisuus on sen kirjasto, joka sisältää toimivia malleja kokeiltavaksi. Siirry valikkoon **Tiedosto &rightarrow; Mallikirjasto**, ja voit valita useista malliluokista.
 
 <img alt="NetLogo Models Library" src="../../../../../translated_images/fi/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
 
-> Kuvakaappaus mallikirjastosta Dmitry Soshnikovilta
+> Kuvakaappaus mallikirjastosta, kuvan ottanut Dmitry Soshnikov
 
-Voit avata yhden malleista, esimerkiksi **Biology &rightarrow; Flocking**.
+Voit avata jonkin malleista, esimerkiksi **Biologia &rightarrow; Parveilu**.
 
-### Pääperiaatteet
+### Keskeiset periaatteet
 
-Kun avaat mallin, sinut ohjataan NetLogon pääruutuun. Tässä on esimerkkimalli, joka kuvaa susien ja lampaiden populaatiota rajallisten resurssien (ruohon) avulla.
+Kun avaat mallin, päädyt NetLogon päänäkymään. Tässä on esimerkkimalli, joka kuvaa susi- ja lammaspopulaatiota rajallisten resurssien (ruohon).
 
-![NetLogo Main Screen](../../../../../translated_images/fi/NetLogo-Main.32653711ec1a01b3.webp)
+![NetLogon päänäkymä](../../../../../translated_images/fi/NetLogo-Main.32653711ec1a01b3.webp)
 
-> Kuvakaappaus Dmitry Soshnikovilta
+> Kuvakaappaus: Dmitry Soshnikov
 
-Tällä ruudulla näet:
+Tässä näkymässä näet:
 
-* **Käyttöliittymä**-osion, joka sisältää:
-  - Pääkentän, jossa kaikki agentit elävät
-  - Erilaisia ohjaimia: painikkeita, liukusäätimiä jne.
-  - Graafeja, joita voit käyttää simulaation parametrien näyttämiseen
-* **Koodi**-välilehden, joka sisältää editorin, jossa voit kirjoittaa NetLogo-ohjelman
+* osion **Käyttöliittymä** , joka sisältää:
+  - Pääkentän, jossa kaikki agentit toimivat
+  - Erilaisia säätimiä, kuten painikkeita ja liukusäätimiä
+  - Kaavioita, joilla voit esittää simulaation parametreja
+* välilehden **Koodi** , jossa on editori NetLogo-ohjelman kirjoittamista varten
 
-Useimmissa tapauksissa käyttöliittymässä on **Setup**-painike, joka alustaa simulaation tilan, ja **Go**-painike, joka käynnistää suorituksen. Näitä käsitellään vastaavilla käsittelijöillä koodissa, jotka näyttävät tältä:
+Useimmissa tapauksissa käyttöliittymässä on **Asetukset** painike, joka alustaa simulaation tilan, sekä **Käynnistä** painike, joka käynnistää suorituksen. Niitä käsitellään koodissa vastaavilla käsittelijöillä, jotka näyttävät tältä:
 
-```
-to go [
+```netlogo
+to go
 ...
-]
+end
 ```
 
-NetLogon maailma koostuu seuraavista objekteista:
+NetLogon maailma koostuu seuraavista olioista:
 
-* **Agentit** (kilpikonnat), jotka voivat liikkua kentällä ja tehdä jotain. Voit käskeä agentteja käyttämällä `ask turtles [...]`-syntaksia, ja hakasulkeissa oleva koodi suoritetaan kaikilla agenteilla *kilpikonnatilassa*.
-* **Ruudut** ovat kentän neliömäisiä alueita, joilla agentit elävät. Voit viitata kaikkiin agentteihin samalla ruudulla, tai voit muuttaa ruutujen värejä ja joitain muita ominaisuuksia. Voit myös `ask patches`-komennolla käskeä ruutuja tekemään jotain.
-* **Tarkkailija** on ainutlaatuinen agentti, joka hallitsee maailmaa. Kaikki painikkeiden käsittelijät suoritetaan *tarkkailijatilassa*.
+* **Agentit** (turtlet) , jotka voivat liikkua kentällä ja tehdä jotakin. Agentteja ohjataan käyttämällä `ask turtles [...]` syntaksia, jolloin hakasulkeissa oleva koodi suoritetaan kaikille agenteille *turtle-tilassa*.
+* **Laikut** ovat kentän neliönmuotoisia alueita, joilla agentit elävät. Voit viitata kaikkiin samalla laikulla oleviin agentteihin tai muuttaa laikun väriä ja joitakin muita ominaisuuksia. Voit myös käskeä laikkuja `ask patches` tekemään jotakin.
+* **Tarkkailija** on ainutlaatuinen agentti, joka ohjaa maailmaa. Kaikki painikkeiden käsittelijät suoritetaan *tarkkailijatilassa*.
 
-> ✅ Multi-agenttiympäristön kauneus on siinä, että kilpikonnatilassa tai ruututtilassa suoritettava koodi suoritetaan samanaikaisesti kaikilla agenteilla rinnakkain. Näin ollen kirjoittamalla vähän koodia ja ohjelmoimalla yksittäisen agentin käyttäytymistä, voit luoda monimutkaisen simulaatiojärjestelmän käyttäytymisen kokonaisuutena.
+> **Huomautus:** NetLogossa `ask` antaa komennot ryhmän kullekin agentille (esimerkiksi kaikille turtleille) yksi kerrallaan satunnaisessa järjestyksessä, ei kaikille yhtä aikaa. Järjestys voi vaikuttaa tuloksiin (katso [NetLogon ohjelmointiopas](https://docs.netlogo.org/programming.html#ask)). Silti yksittäisille agenteille kirjoitettu pieni määrä koodia riittää luomaan monimutkaista toimintaa koko simulaatiossa.
 
-### Parvikäyttäytyminen
+### Parveilu
 
-Esimerkkinä multi-agenttikäyttäytymisestä tarkastellaan **[parvikäyttäytymistä](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Parvikäyttäytyminen on monimutkainen kuvio, joka muistuttaa hyvin sitä, miten lintuparvet lentävät. Niiden lentoa katsellessa voi ajatella, että ne noudattavat jonkinlaista kollektiivista algoritmia tai että niillä on jonkinlainen *kollektiivinen älykkyys*. Tämä monimutkainen käyttäytyminen kuitenkin syntyy, kun jokainen yksittäinen agentti (tässä tapauksessa *lintu*) tarkkailee vain joitain muita agentteja lyhyen matkan päässä ja noudattaa kolmea yksinkertaista sääntöä:
+Tarkastellaan esimerkkinä moniagenttien toimintaa **[parveilua](https://en.wikipedia.org/wiki/Flocking_(behavior))**. . Se on monimutkainen ilmiö, joka muistuttaa hyvin paljon lintulaumojen lentämistä. Niiden lentoa katsellessa voi ajatella, että ne noudattavat jonkinlaista kollektiivista algoritmia tai niillä on jonkinlaista *kollektiivista älykkyyttä*. Tämä monimutkainen toiminta syntyy kuitenkin siitä, että kukin yksittäinen agentti (tässä tapauksessa *lintu*) havainnoi vain joitakin lähellä olevia muita agentteja ja noudattaa kolmea yksinkertaista sääntöä:
 
-* **Suuntauksen yhtenäisyys** - se ohjautuu kohti naapureiden keskimääräistä suuntaa
-* **Yhteensulautuminen** - se pyrkii ohjautumaan kohti naapureiden keskimääräistä sijaintia (*pitkän matkan vetovoima*)
-* **Erottelu** - kun se pääsee liian lähelle muita lintuja, se pyrkii siirtymään pois (*lyhyen matkan hylkiminen*)
+* **Samansuuntaisuus** – se ohjautuu naapurien keskimääräiseen kulkusuuntaan
+* **Koheesio** – se pyrkii ohjautumaan naapureiden keskimääräistä sijaintia kohti (*pitkän kantaman vetovoima*)
+* **Erottautuminen** – kun linnut tulevat liian lähelle toisiaan, ne yrittävät siirtyä kauemmas (*lyhyen kantaman hylkimisvoima*)
 
-Voit suorittaa parvikäyttäytymisesimerkin ja tarkkailla käyttäytymistä. Voit myös säätää parametreja, kuten *erottelun astetta* tai *näköetäisyyttä*, joka määrittää, kuinka kauas kukin lintu voi nähdä. Huomaa, että jos vähennät näköetäisyyden nollaan, kaikki linnut tulevat sokeiksi, ja parvikäyttäytyminen lakkaa. Jos vähennät erottelun nollaan, kaikki linnut kerääntyvät suoraan linjaan.
+Voit käynnistää parveiluesimerkin ja tarkkailla toimintaa. Voit myös säätää parametreja, kuten *erottautumisen astetta*, tai *näköetäisyyttä*, , joka määrittää, kuinka kauas kukin lintu näkee. Huomaa, että jos pienennät näköetäisyyden nollaan, kaikki linnut sokeutuvat ja parveilu loppuu. Jos pienennät erottautumisen nollaan, kaikki linnut kerääntyvät suoraksi jonoksi.
 
-> ✅ Vaihda **Koodi**-välilehteen ja katso, missä parvikäyttäytymisen kolme sääntöä (suuntaus, yhteensulautuminen ja erottelu) on toteutettu koodissa. Huomaa, kuinka viittaamme vain niihin agenteihin, jotka ovat näköetäisyydellä.
+> ✅ Siirry **Koodi** -välilehdelle ja katso, missä parveilun kolme sääntöä (samansuuntaisuus, koheesio ja erottautuminen) toteutetaan koodissa. Huomaa, että viittaamme vain niihin agentteihin, jotka ovat näköetäisyydellä.
 
-### Muita malleja kokeiltavaksi
+### Muita tutustumisen arvoisia malleja
 
-On muutamia muita mielenkiintoisia malleja, joita voit kokeilla:
+Voit kokeilla vielä muutamia kiinnostavia malleja:
 
-* **Art &rightarrow; Fireworks** näyttää, kuinka ilotulitus voidaan nähdä yksittäisten tulivirtojen kollektiivisena käyttäytymisenä
-* **Social Science &rightarrow; Traffic Basic** ja **Social Science &rightarrow; Traffic Grid** näyttävät kaupungin liikenteen mallin 1D- ja 2D-ruudukossa liikennevaloilla tai ilman. Jokainen auto simulaatiossa noudattaa seuraavia sääntöjä:
-   - Jos edessä oleva tila on tyhjä - kiihdytä (tiettyyn maksiminopeuteen asti)
-   - Jos se näkee esteen edessä - jarruta (ja voit säätää, kuinka kauas kuljettaja voi nähdä)
-* **Social Science &rightarrow; Party** näyttää, kuinka ihmiset ryhmittyvät yhteen cocktailkutsuilla. Voit löytää parametrien yhdistelmän, joka johtaa ryhmän onnellisuuden nopeimpaan kasvuun.
+* **Taide &rightarrow; Ilotulitus** havainnollistaa, miten ilotulitusta voidaan pitää yksittäisten tulivirtojen yhteisenä toimintana
+* **Yhteiskuntatieteet &rightarrow; Liikenne – perustaso** ja **Yhteiskuntatieteet &rightarrow; Liikenne – ruudukko** mallintavat kaupunkiliikennettä yksi- ja kaksiulotteisessa ruudukossa liikennevaloilla tai ilman niitä. Jokainen simulaation auto noudattaa seuraavia sääntöjä:
+   - Jos edessä oleva tila on tyhjä, kiihdytä (tiettyyn enimmäisnopeuteen asti)
+   - Jos edessä on este, jarruta (ja voit säätää, kuinka kauas kuljettaja näkee)
+* **Yhteiskuntatieteet &rightarrow; Juhlat** näyttää, miten ihmiset ryhmittyvät cocktailkutsuilla. Voit etsiä parametrien yhdistelmän, joka kasvattaa ryhmän onnellisuutta nopeimmin.
 
-Kuten näistä esimerkeistä näet, multi-agenttisimulaatiot voivat olla varsin hyödyllinen tapa ymmärtää monimutkaisen järjestelmän käyttäytymistä, joka koostuu yksilöistä, jotka noudattavat samaa tai samanlaista logiikkaa. Sitä voidaan myös käyttää virtuaalisten agenttien, kuten [NPC:iden](https://en.wikipedia.org/wiki/NPC) ohjaamiseen tietokonepeleissä tai agenttien ohjaamiseen 3D-animoiduissa maailmoissa.
+Kuten näistä esimerkeistä näkyy, moniagenttisimulaatiot voivat olla hyödyllinen tapa ymmärtää monimutkaisen järjestelmän toimintaa, kun se koostuu yksilöistä, jotka noudattavat samaa tai samankaltaista logiikkaa. Niillä voidaan ohjata myös virtuaalisia agentteja, kuten [NPC-hahmoja](https://en.wikipedia.org/wiki/NPC) tietokonepeleissä tai 3D-animoiduissa maailmoissa toimivia agentteja.
 
-## Pohdiskelevat agentit
+## Deliberatiiviset agentit
 
-Edellä kuvatut agentit ovat hyvin yksinkertaisia, reagoiden ympäristön muutoksiin jonkinlaisen algoritmin avulla. Sellaisina ne ovat **reaktiivisia agentteja**. Kuitenkin joskus agentit voivat tehdä päätelmiä ja suunnitella toimintaansa, jolloin niitä kutsutaan **pohdiskeleviksi**.
+Edellä kuvatut agentit ovat hyvin yksinkertaisia: ne reagoivat ympäristön muutoksiin jonkin algoritmin avulla. Ne ovat siis **reaktiivisia agentteja**. . Joskus agentit kuitenkin pystyvät päättelemään ja suunnittelemaan toimintaansa, jolloin niitä kutsutaan **deliberatiivisiksi**.
 
-Tyypillinen esimerkki olisi henkilökohtainen agentti, joka saa ihmiseltä ohjeen varata lomamatkan. Oletetaan, että internetissä on monia agentteja, jotka voivat auttaa sitä. Sen pitäisi sitten ottaa yhteyttä muihin agentteihin nähdäkseen, mitkä lennot ovat saatavilla, mitkä ovat hotellien hinnat eri päivämäärille, ja yrittää neuvotella paras hinta. Kun lomamatkasuunnitelma on valmis ja omistaja vahvistanut sen, se voi jatkaa varausta.
+Hypoteettinen esimerkki on henkilökohtainen agentti, jota pyydetään suunnittelemaan matka. Se voisi ottaa yhteyttä muihin agentteihin, joita sen sallitaan käyttää, kuten lentoyhtiöiden ja hotellien agentteihin, etsiä vapaita lentoja ja hotellihintoja sekä yrittää neuvotella hyvän hinnan. Ennen varaamista tai maksamista sen pitäisi näyttää suunnitelma omistajalleen ja odottaa nimenomaista hyväksyntää. Sen käyttöoikeuksien ja toimien pitäisi rajoittua siihen, mitä tehtävä edellyttää.
 
-Tätä varten agenttien täytyy **kommunikoida**. Onnistuneeseen kommunikointiin ne tarvitsevat:
+Tätä varten agenttien täytyy **viestiä**. Onnistunut viestintä edellyttää seuraavia asioita:
 
-* Joitain **standardikieliä tiedon vaihtoon**, kuten [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) ja [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Nämä kielet on suunniteltu [puheaktiteorian](https://en.wikipedia.org/wiki/Speech_act) pohjalta.
-* Näiden kielten tulisi myös sisältää joitain **neuvotteluprotokollia**, jotka perustuvat erilaisiin **huutokauppatyyppeihin**.
-* **Yhteinen ontologia**, jota käytetään, jotta ne viittaavat samoihin käsitteisiin tietäen niiden semantiikan
-* Tapa **löytää**, mitä eri agentit voivat tehdä, myös perustuen jonkinlaiseen ontologiaan
+* Joitakin **tiedonvaihdon standardikieliä**, kuten [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) ja [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Nämä kielet perustuvat [puheaktiteoriaan](https://en.wikipedia.org/wiki/Speech_act).
+* Kieliin pitäisi sisältyä myös **neuvotteluprotokollia**, , jotka perustuvat erilaisiin **huutokauppatyyppeihin**.
+* Yhteinen **ontologia** käytettäväksi, jotta agentit viittaavat samoihin käsitteisiin ja tuntevat niiden merkityksen
+* Tapa **selvittää** eri agenttien toimintamahdollisuudet, myös jonkinlaisen ontologian perusteella
 
-Pohdiskelevat agentit ovat paljon monimutkaisempia kuin reaktiiviset, koska ne eivät vain reagoi ympäristön muutoksiin, vaan niiden pitäisi myös pystyä *aloittamaan* toimia. Yksi ehdotetuista arkkitehtuureista pohdiskeleville agenteille on niin sanottu Usko-Tavoite-Aikomus (BDI) -agentti:
+Deliberatiiviset agentit ovat paljon reaktiivisia monimutkaisempia, sillä ne eivät ainoastaan reagoi ympäristön muutoksiin, vaan niiden pitäisi myös pystyä *käynnistämään* toimintoja. Yksi ehdotetuista deliberatiivisten agenttien arkkitehtuureista on niin sanottu uskomus–halu–aikomus- (BDI) agentti:
 
-* **Uskomukset** muodostavat joukon tietoa agentin ympäristöstä. Se voi olla jäsennelty tietokantana tai sääntöjoukkona, jota agentti voi soveltaa tiettyyn tilanteeseen ympäristössä.
-* **Tavoitteet** määrittelevät, mitä agentti haluaa tehdä, eli sen päämäärät. Esimerkiksi yllä olevan henkilökohtaisen avustaja-agentin tavoite on varata matka, ja hotellin agentin tavoite on maksimoida voitto.
-* **Aikomukset** ovat erityisiä toimia, joita agentti suunnittelee saavuttaakseen tavoitteensa. Toimet muuttavat tyypillisesti ympäristöä ja aiheuttavat kommunikointia muiden agenttien kanssa.
+* **Uskomukset** muodostavat joukon tietoa agentin ympäristöstä. Tieto voidaan järjestää tietämyskannaksi tai sääntöjoukoksi, jota agentti voi soveltaa ympäristön tietyssä tilanteessa.
+* **Halut** määrittävät, mitä agentti haluaa tehdä eli sen tavoitteet. Esimerkiksi edellä mainitun henkilökohtaisen avustajan agentin tavoitteena on suunnitella matka, jonka omistaja hyväksyy, ja hotellin agentin tavoitteena on maksimoida voitto.
+* **Aikomukset** ovat konkreettisia toimia, joilla agentti pyrkii saavuttamaan tavoitteensa. Toiminnot muuttavat tyypillisesti ympäristöä ja johtavat viestintään muiden agenttien kanssa.
 
-Saatavilla on joitain alustoja multi-agenttijärjestelmien rakentamiseen, kuten [JADE](https://jade.tilab.com/). [Tämä artikkeli](https://arxiv.org/ftp/arxiv/papers/2007/2007.08961.pdf) sisältää katsauksen multi-agenttialustoista sekä lyhyen historian multi-agenttijärjestelmistä ja niiden eri käyttötilanteista.
+Moniagenttijärjestelmien rakentamiseen on saatavilla alustoja, kuten [JADE](https://jade.tilab.com/). [Tämä artikkeli](https://arxiv.org/pdf/2007.08961) sisältää katsauksen moniagenttialustoihin sekä lyhyen historiikin moniagenttijärjestelmistä ja niiden erilaisista käyttökohteista.
 
 ## Yhteenveto
 
-Multi-agenttijärjestelmät voivat ottaa hyvin erilaisia muotoja ja niitä voidaan käyttää monissa eri sovelluksissa. 
-Ne kaikki pyrkivät keskittymään yksittäisen agentin yksinkertaisempaan käyttäytymiseen ja saavuttamaan järjestelmän kokonaisvaltaisesti monimutkaisemman käyttäytymisen **synergeettisen vaikutuksen** ansiosta.
+Moniagenttijärjestelmät voivat olla hyvin erilaisia ja niitä voidaan käyttää monenlaisissa sovelluksissa. 
+Niissä keskitytään yleensä yksittäisen agentin yksinkertaiseen toimintaan, ja koko järjestelmän monimutkaisempi toiminta saavutetaan **synergisen vaikutuksen**.
 
 ## 🚀 Haaste
 
-Vie tämä oppitunti todelliseen maailmaan ja yritä hahmottaa multi-agenttijärjestelmä, joka voi ratkaista ongelman. Mitä esimerkiksi multi-agenttijärjestelmän pitäisi tehdä optimoidakseen koulubussireitin? Miten se voisi toimia leipomossa?
+Vie tämä oppitunti käytäntöön ja yritä hahmotella ongelman ratkaiseva moniagenttijärjestelmä. Mitä moniagenttijärjestelmän pitäisi esimerkiksi tehdä koulubussin reitin optimoimiseksi? Miten sitä voitaisiin hyödyntää leipomossa?
 
 ## [Jälkikysely](https://ff-quizzes.netlify.app/en/ai/quiz/46)
 
-## Katsaus & Itseopiskelu
+## Kertaus ja itseopiskelu
 
-Tarkastele tämän tyyppisen järjestelmän käyttöä teollisuudessa. Valitse jokin ala, kuten valmistus tai videopeliteollisuus, ja selvitä, miten multi-agenttijärjestelmiä voidaan käyttää ainutlaatuisten ongelmien ratkaisemiseen.
+Tutustu tämän järjestelmätyypin käyttöön teollisuudessa. Valitse jokin ala, kuten valmistava teollisuus tai videopeliteollisuus, ja selvitä, miten moniagenttijärjestelmiä voidaan käyttää erityislaatuisten ongelmien ratkaisemiseen.
 
 ## [NetLogo-tehtävä](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

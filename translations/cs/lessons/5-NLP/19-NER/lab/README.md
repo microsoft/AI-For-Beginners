@@ -1,16 +1,16 @@
 # NER
 
-Laboratorní úkol z [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorní úloha z kurzu [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
 
 ## Úkol
 
-V tomto laboratorním úkolu je vaším cílem natrénovat model rozpoznávání pojmenovaných entit (NER) pro lékařské termíny.
+V této laboratorní úloze máte natrénovat model pro rozpoznávání pojmenovaných entit pro lékařské termíny.
 
-## Dataset
+## Datová sada
 
-Pro trénování modelu NER potřebujeme správně označený dataset s lékařskými entitami. [Dataset BC5CDR](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) obsahuje označené entity nemocí a chemických látek z více než 1500 článků. Dataset si můžete stáhnout po registraci na jejich webových stránkách.
+K natrénování modelu NER potřebujeme správně označenou datovou sadu s lékařskými entitami. [datová sada BC5CDR](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) obsahuje označené entity nemocí a chemických látek z více než 1 500 článků. Datovou sadu si můžete stáhnout po registraci na jejich webu.
 
-Dataset BC5CDR vypadá takto:
+Datová sada BC5CDR vypadá takto:
 
 ```
 6794356|t|Tricuspid valve regurgitation and lithium carbonate toxicity in a newborn infant.
@@ -21,30 +21,34 @@ Dataset BC5CDR vypadá takto:
 ...
 ```
 
-V tomto datasetu jsou v prvních dvou řádcích uvedeny názvy článků a abstrakty, a poté následují jednotlivé entity s počátečními a koncovými pozicemi v bloku názvu+abstraktu. Kromě typu entity získáte také ID této entity v rámci určité lékařské ontologie.
+V této datové sadě jsou na prvních dvou řádcích název a abstrakt článku a za nimi jednotlivé entity s pozicemi začátku a konce v bloku tvořeném názvem a abstraktem. Kromě typu entity získáte také její ID v rámci některé lékařské ontologie.
 
-Budete muset napsat nějaký Python kód, který dataset převede do BIO kódování.
+Budete muset napsat kód v Pythonu, který data převede do kódování BIO.
 
 ## Síť
 
-První pokus o NER lze provést pomocí LSTM sítě, jak jste viděli v našem příkladu během lekce. Nicméně u úloh zpracování přirozeného jazyka (NLP) [transformerová architektura](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), a konkrétně [BERT jazykové modely](https://en.wikipedia.org/wiki/BERT_(language_model)), poskytují mnohem lepší výsledky. Předtrénované BERT modely rozumí obecné struktuře jazyka a mohou být doladěny pro specifické úlohy s relativně malými datovými sadami a nízkými výpočetními náklady.
+První pokus o NER lze provést pomocí sítě LSTM, jako v příkladu, který jste viděli během lekce. V úlohách NLP však [architektura transformerů](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), a konkrétně [jazykové modely BERT](https://en.wikipedia.org/wiki/BERT_(language_model)) vykazují mnohem lepší výsledky. Předtrénované modely BERT rozumějí obecné struktuře jazyka a lze je doladit pro konkrétní úlohy s relativně malými datovými sadami a výpočetními náklady.
 
-Vzhledem k tomu, že plánujeme aplikovat NER na lékařský scénář, má smysl použít BERT model natrénovaný na lékařských textech. Microsoft Research vydal předtrénovaný model nazvaný [PubMedBERT][PubMedBERT] ([publikace][PubMedBERT-Pub]), který byl doladěn pomocí textů z repozitáře [PubMed](https://pubmed.ncbi.nlm.nih.gov/).
+Protože plánujeme použít NER v lékařské oblasti, dává smysl využít model BERT natrénovaný na lékařských textech. Microsoft Research vydal předtrénovaný model s názvem [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (dříve nazývaný *PubMedBERT*; viz [publikaci](https://arxiv.org/abs/2007.15779)). Byl předtrénován od začátku na abstraktech z repozitáře [PubMed](https://pubmed.ncbi.nlm.nih.gov/) .
 
-Standardem pro trénování transformerových modelů je knihovna [Hugging Face Transformers](https://huggingface.co/). Obsahuje také repozitář komunitně spravovaných předtrénovaných modelů, včetně PubMedBERT. Pro načtení a použití tohoto modelu stačí jen pár řádků kódu:
+Za *de facto* standard pro trénování modelů transformerů se považuje [knihovna Hugging Face Transformers](https://huggingface.co/) . Obsahuje také repozitář předtrénovaných modelů spravovaných komunitou, včetně modelu BiomedBERT. K načtení a použití tohoto modelu nám stačí několik řádků kódu:
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-Tím získáme samotný `model`, vytvořený pro úlohu klasifikace tokenů s použitím `classes` počtu tříd, a také objekt `tokenizer`, který dokáže rozdělit vstupní text na tokeny. Budete muset dataset převést do BIO formátu, přičemž vezmete v úvahu tokenizaci PubMedBERT. Jako inspiraci můžete použít [tento kousek Python kódu](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88).
+Tím získáme samotný `model` , vytvořený pro úlohu klasifikace tokenů pomocí `classes` počtu tříd a také `tokenizer` objekt, který dokáže rozdělit vstupní text na tokeny. Budete muset převést datovou sadu do formátu BIO a zohlednit přitom tokenizaci BiomedBERT. Jako inspiraci můžete použít [tento kousek kódu v Pythonu](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) jako inspiraci.
 
-## Závěr
+## Shrnutí
 
-Tento úkol je velmi blízký skutečné práci, kterou pravděpodobně budete mít, pokud chcete získat více poznatků z velkých objemů textů v přirozeném jazyce. V našem případě můžeme aplikovat náš natrénovaný model na [dataset článků souvisejících s COVIDem](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) a zjistit, jaké poznatky budeme schopni získat. [Tento blogový příspěvek](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) a [tento článek](https://www.mdpi.com/2504-2289/6/1/4) popisují výzkum, který lze provést na tomto korpusu článků pomocí NER.
+Tato úloha se velmi blíží úloze, se kterou se pravděpodobně setkáte, pokud budete chtít získat další poznatky z rozsáhlých souborů textů v přirozeném jazyce. V našem případě můžeme natrénovaný model použít na [datovou sadu článků souvisejících s COVID-19](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) a zjistit, jaké poznatky z ní dokážeme získat. [Tento blogový příspěvek](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) a [tento článek](https://www.mdpi.com/2504-2289/6/1/4) popisují výzkum, který lze provést nad tímto korpusem článků pomocí NER.
 
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

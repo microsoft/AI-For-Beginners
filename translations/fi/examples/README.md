@@ -1,31 +1,31 @@
-# Aloittelijaystävällisiä tekoälyesimerkkejä
+# Tekoälyesimerkkejä aloittelijoille
 
-Tervetuloa! Tämä hakemisto sisältää yksinkertaisia, itsenäisiä esimerkkejä, jotka auttavat sinua pääsemään alkuun tekoälyn ja koneoppimisen kanssa. Jokainen esimerkki on suunniteltu aloittelijaystävälliseksi yksityiskohtaisten kommenttien ja vaiheittaisten selitysten kera.
+Tervetuloa! Tämä hakemisto sisältää yksinkertaisia, itsenäisiä esimerkkejä, joiden avulla pääset alkuun tekoälyn ja koneoppimisen parissa. Jokainen esimerkki on suunniteltu aloittelijaystävälliseksi, ja niissä on yksityiskohtaisia kommentteja sekä vaiheittaisia selityksiä.
 
-## 📚 Esimerkkien yleiskatsaus
+## 📚 Esimerkkejä
 
-| Esimerkki | Kuvaus | Vaikeustaso | Esivaatimukset |
+| Esimerkki | Kuvaus | Vaikeustaso | Esitiedot |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Ensimmäinen tekoälyohjelmasi – yksinkertainen kuvioiden tunnistus | ⭐ Aloittelija | Pythonin perusteet |
-| [Simple Neural Network](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Rakennetaan neuroverkko alusta alkaen | ⭐⭐ Aloittelija+ | Python, perusmatematiikka |
-| [Image Classifier](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Luokittele kuvia valmiilla mallilla | ⭐⭐ Aloittelija+ | Python, numpy |
-| [Text Sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analysoi tekstin tunne (positiivinen/negatiivinen) | ⭐⭐ Aloittelija+ | Python |
+| [Hei tekoälymaailma](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Ensimmäinen tekoälyohjelmasi – yksinkertaista hahmontunnistusta | ⭐ Aloittelija | Pythonin perusteet |
+| [Yksinkertainen neuroverkko](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Rakenna neuroverkko alusta alkaen | ⭐⭐ Aloittelija+ | Python, matematiikan perusteet |
+| [Kuvantunnistin](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Luokittele kuvia esikoulutetulla mallilla | ⭐⭐ Aloittelija+ | Python, numpy |
+| [Tekstin sävy](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analysoi tekstin sävyä (positiivinen/negatiivinen) | ⭐⭐ Aloittelija+ | Python |
 
-## 🚀 Aloitus
+## 🚀 Näin pääset alkuun
 
-### Esivaatimukset
+### Esitiedot
 
-Varmista, että sinulla on Python asennettuna (3.8 tai uudempi suositeltu). Asenna vaaditut paketit:
+Varmista, että Python on asennettu ((suositellaan versiota 3.8 tai uudempaa)). Asenna tarvittavat paketit:
 
 ```bash
-# Python-skripteille
+# For Python scripts
 pip install numpy
 
-# Jupyter-muistikirjoille (kuvaluokitin)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
-Tai käytä conda-ympäristöä pääopetussuunnitelmasta:
+Tai käytä pääopintokokonaisuuden conda-ympäristöä:
 
 ```bash
 conda env create --name ai4beg --file ../environment.yml
@@ -34,50 +34,50 @@ conda activate ai4beg
 
 ### Esimerkkien suorittaminen
 
-**Python-skriptit (.py tiedostot):**
+**Python-komentosarjoille (.py-tiedostot):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**Jupyter-muistikirjat (.ipynb tiedostot):**
+**Jupyter-muistikirjoille (.ipynb-tiedostot):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
 ## 📖 Oppimispolku
 
-Suosittelemme seuraamaan esimerkkejä järjestyksessä:
+Suosittelemme käymään esimerkit läpi järjestyksessä:
 
-1. **Aloita "Hello AI World"** - Opettele kuvioiden tunnistuksen perusteet
-2. **Rakenna yksinkertainen neuroverkko** - Ymmärrä, miten neuroverkot toimivat
-3. **Kokeile kuvaluokitinta** - Näe tekoäly käytännössä oikeiden kuvien kanssa
-4. **Analysoi tekstin tunne** - Tutustu luonnollisen kielen käsittelyyn
+1. **Aloita esimerkillä "Hei tekoälymaailma"** – Opi hahmontunnistuksen perusteet
+2. **Rakenna yksinkertainen neuroverkko** – Ymmärrä, miten neuroverkot toimivat
+3. **Kokeile kuvantunnistinta** – Näe tekoäly toiminnassa oikeiden kuvien avulla
+4. **Analysoi tekstin sävyä** – Tutustu luonnollisen kielen käsittelyyn
 
 ## 💡 Vinkkejä aloittelijoille
 
-- **Lue koodikommentit huolellisesti** – Ne selittävät, mitä kukin rivi tekee
-- **Kokeile eri asioita!** – Muuta arvoja ja katso, mitä tapahtuu
-- **Älä huoli, jos et ymmärrä kaikkea heti** – Oppiminen vie aikaa
-- **Esitä kysymyksiä** – Käytä [Keskustelualue](https://github.com/microsoft/AI-For-Beginners/discussions)
+- **Lue koodikommentit huolellisesti** – Niissä selitetään, mitä kukin rivi tekee
+- **Kokeile rohkeasti!** – Muuta arvoja ja katso, mitä tapahtuu
+- **Älä huoli, vaikka et ymmärtäisi kaikkea** – Oppiminen vie aikaa
+- **Esitä kysymyksiä** – Käytä [keskustelupalstaa](https://github.com/microsoft/AI-For-Beginners/discussions)
 
-## 🔗 Seuraavat askeleet
+## 🔗 Seuraavat vaiheet
 
-Kun olet suorittanut nämä esimerkit, tutustu koko opetussuunnitelmaan:
+Kun olet käynyt nämä esimerkit läpi, tutustu koko opintokokonaisuuteen:
 - [Johdanto tekoälyyn](../lessons/1-Intro/README.md)
 - [Neuroverkot](../lessons/3-NeuralNetworks/README.md)
-- [Koneen näkö](../lessons/4-ComputerVision/README.md)
+- [Konenäkö](../lessons/4-ComputerVision/README.md)
 - [Luonnollisen kielen käsittely](../lessons/5-NLP/README.md)
 
 ## 🤝 Osallistuminen
 
-Löysitkö näistä esimerkeistä apua? Auta meitä parantamaan niitä:
+Oliko näistä esimerkeistä hyötyä? Auta meitä parantamaan niitä:
 - Ilmoita ongelmista tai ehdota parannuksia
-- Lisää lisää esimerkkejä aloittelijoille
+- Lisää esimerkkejä aloittelijoille
 - Paranna dokumentaatiota ja kommentteja
 
 ---
 
-*Muista: Jokainen asiantuntija on joskus ollut aloittelija. Iloista oppimista! 🎓*
+*Muista: jokainen asiantuntija on joskus ollut aloittelija. Hauskoja oppimishetkiä! 🎓*
 
 ---
 

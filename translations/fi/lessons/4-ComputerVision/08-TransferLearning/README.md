@@ -1,81 +1,84 @@
-# Esikoulutetut verkot ja siirtäminen oppiminen
+# Esikoulutetut verkot ja siirto-oppiminen
 
-CNN:ien kouluttaminen voi viedä paljon aikaa, ja siihen tarvitaan runsaasti dataa. Suuri osa ajasta kuluu kuitenkin parhaita matalan tason suodattimia oppiessa, joita verkko voi käyttää kuvioiden tunnistamiseen kuvista. Luonnollinen kysymys herää - voimmeko käyttää yhdellä datasetillä koulutettua neuroverkkoa ja mukauttaa sen luokittelemaan erilaisia kuvia ilman täydellistä koulutusprosessia?
+CNN-verkkojen kouluttaminen voi viedä paljon aikaa, ja siihen tarvitaan paljon dataa. Suuri osa ajasta kuluu kuitenkin parhaiden matalan tason suodattimien oppimiseen, jotta verkko voi poimia kuvista hahmoja. Tästä herää luonteva kysymys: voimmeko käyttää yhdellä aineistolla koulutettua neuroverkkoa ja mukauttaa sen luokittelemaan erilaisia kuvia ilman koko koulutusprosessin toistamista?
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/15)
+## [Ennen luentoa tehtävä tietovisa](https://ff-quizzes.netlify.app/en/ai/quiz/15)
 
-Tätä lähestymistapaa kutsutaan **siirtämiseksi oppimiseksi**, koska siirrämme tietoa yhdestä neuroverkkon mallista toiseen. Siirtämisessä oppimisessa aloitamme yleensä esikoulutetulla mallilla, joka on koulutettu suurella kuvadatasetillä, kuten **ImageNet**. Nämä mallit osaavat jo hyvin tunnistaa erilaisia piirteitä yleisistä kuvista, ja monissa tapauksissa pelkkä luokittelijan rakentaminen näiden piirteiden päälle voi tuottaa hyviä tuloksia.
+Tätä lähestymistapaa kutsutaan **siirto-oppimiseksi**, koska siirrämme tietoa neuroverkkomallista toiseen. Siirto-oppimisessa aloitamme yleensä esikoulutetulla mallilla, joka on koulutettu suurella kuva-aineistolla, kuten **ImageNet**. Nämä mallit osaavat jo hyvin poimia erilaisia piirteitä yleisistä kuvista, ja monissa tapauksissa pelkän luokittelijan rakentaminen poimittujen piirteiden päälle voi tuottaa hyvän tuloksen.
 
-> ✅ Siirtäminen oppiminen on termi, joka esiintyy myös muilla akateemisilla aloilla, kuten kasvatustieteessä. Se viittaa prosessiin, jossa tietoa siirretään yhdeltä alueelta toiselle.
+> ✅ Siirto-oppiminen on termi, jota käytetään myös muilla tieteenaloilla, kuten kasvatustieteissä. Sillä tarkoitetaan prosessia, jossa yhdeltä alueelta hankittua tietoa sovelletaan toisella alueella.
 
-## Esikoulutetut mallit piirteiden tunnistajina
+## Esikoulutetut mallit piirteiden poimijoina
 
-Edellisessä osiossa käsitellyt konvoluutiot sisältävät useita kerroksia, joista jokainen on tarkoitettu tunnistamaan piirteitä kuvasta, alkaen matalan tason pikseliyhdistelmistä (kuten vaakasuora/pystysuora viiva tai veto) ja päätyen korkeampien tasojen piirteisiin, jotka vastaavat esimerkiksi liekin silmää. Jos koulutamme CNN:n riittävän suurella datasetillä, joka sisältää yleisiä ja monipuolisia kuvia, verkon pitäisi oppia tunnistamaan nämä yleiset piirteet.
+Edellisessä osiossa käsittelemämme konvoluutioneuroverkot koostuivat useista kerroksista, joiden kaikkien on tarkoitus poimia kuvasta joitakin piirteitä, alkaen matalan tason pikseliyhdistelmistä (kuten vaakasuuntaisista/ja pystysuuntaisista viivoista tai vedoista), aina korkeamman tason piirteiden yhdistelmiin asti, jotka vastaavat esimerkiksi silmää tai liekkiä. Jos koulutamme CNN:n riittävän suurella yleisten ja monipuolisten kuvien aineistolla, verkon pitäisi oppia poimimaan nämä yhteiset piirteet.
 
-Sekä Keras että PyTorch sisältävät toimintoja, joilla voi helposti ladata esikoulutettuja neuroverkon painoja joillekin yleisille arkkitehtuureille, joista useimmat on koulutettu ImageNet-kuvilla. Useimmin käytetyt arkkitehtuurit on kuvattu [CNN Architectures](../07-ConvNets/CNN_Architectures.md) -sivulla edellisessä oppitunnissa. Erityisesti kannattaa harkita seuraavia:
+Sekä Kerasissa että PyTorchissa on funktioita, joilla yleisten arkkitehtuurien esikoulutetut neuroverkkojen painot on helppo ladata. Useimmat näistä malleista on koulutettu ImageNet-kuvilla. Yleisimmin käytetyt mallit on esitelty edellisen oppitunnin [CNN-arkkitehtuurit](../07-ConvNets/CNN_Architectures.md) -sivulla. Erityisesti kannattaa harkita jonkin seuraavista malleista käyttämistä:
 
-* **VGG-16/VGG-19**, jotka ovat suhteellisen yksinkertaisia malleja mutta tuottavat silti hyvää tarkkuutta. VGG:n käyttö ensimmäisenä kokeiluna on hyvä valinta, kun halutaan nähdä, miten siirtäminen oppiminen toimii.
-* **ResNet**, Microsoft Researchin vuonna 2015 ehdottama malliperhe. Näissä on enemmän kerroksia, ja ne vaativat enemmän resursseja.
-* **MobileNet**, pienennettyjen mallien perhe, joka sopii mobiililaitteille. Käytä niitä, jos sinulla on rajalliset resurssit ja voit tinkiä hieman tarkkuudesta.
+* **VGG-16/VGG-19** ovat suhteellisen yksinkertaisia malleja, jotka tarjoavat silti hyvän tarkkuuden, joten ne ovat hyvä ensimmäinen kokeilu siirto-oppimisen toiminnan selvittämiseen. Ne ovat kuitenkin suuria (VGG-16:n painot ovat kooltaan noin 500 MB), joten oikeissa projekteissa uudemmilla malleilla, kuten ResNetillä, saa usein paremman tarkkuuden kokoon nähden.
+* **ResNet** on Microsoft Researchin vuonna 2015 ehdottama malliperhe. Sen malleissa on enemmän kerroksia kuin VGG:ssä, mutta ne ovat yleensä tarkempia ja tarvitsevat vähemmän parametreja.
+* **MobileNet** on pienikokoisten mallien perhe, joka soveltuu mobiililaitteisiin. Käytä niitä, jos resurssisi ovat rajalliset ja voit tinkiä hieman tarkkuudesta.
 
-Tässä on esimerkki piirteistä, jotka VGG-16-verkko on tunnistanut kissan kuvasta:
+Tässä on esimerkkejä VGG-16-verkon kissakuvasta poimimista piirteistä:
 
-![Piirteet, jotka VGG-16 tunnisti](../../../../../translated_images/fi/features.6291f9c7ba3a0b95.webp)
+![VGG-16:n poimimat piirteet](../../../../../translated_images/fi/features.6291f9c7ba3a0b95.webp)
 
-## Kissojen ja koirien datasetti
+## Kissat vastaan koirat -aineisto
 
-Tässä esimerkissä käytämme [Kissojen ja koirien](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste) datasettiä, joka on hyvin lähellä todellista kuvanluokitteluskenaariota.
+Tässä esimerkissä käytämme aineistoa, joka sisältää [kissoja ja koiria](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), ja vastaa hyvin tosielämän kuvien luokittelutilannetta.
 
-## ✍️ Harjoitus: Siirtäminen oppiminen
+## ✍️ Harjoitus: siirto-oppiminen
 
-Katsotaan siirtämistä oppimista käytännössä vastaavissa muistikirjoissa:
+Katsotaan siirto-oppimista käytännössä vastaavissa muistikirjoissa:
 
-* [Siirtäminen oppiminen - PyTorch](TransferLearningPyTorch.ipynb)
-* [Siirtäminen oppiminen - TensorFlow](TransferLearningTF.ipynb)
+* [Siirto-oppiminen – PyTorch](TransferLearningPyTorch.ipynb)
+* [Siirto-oppiminen – TensorFlow](TransferLearningTF.ipynb)
 
-## Adversaarisen kissan visualisointi
+## Vastustajakissan visualisointi
 
-Esikoulutettu neuroverkko sisältää erilaisia kuvioita "aivoissaan", mukaan lukien käsityksiä **ihanteellisesta kissasta** (sekä ihanteellisesta koirasta, ihanteellisesta seeprasta jne.). Olisi mielenkiintoista jotenkin **visualisoida tämä kuva**. Tämä ei kuitenkaan ole yksinkertaista, koska kuviot ovat hajautettu verkon painoihin ja järjestetty hierarkkiseen rakenteeseen.
+Esikoulutetun neuroverkon sisällä on sen *aivoissa*, erilaisia hahmoja, mukaan lukien käsitykset **ihannekissasta** (sekä ihannekoirasta, ihanneseeprasta jne.). Olisi kiinnostavaa jotenkin **visualisoida tämä kuva**. Tämä ei kuitenkaan ole helppoa, sillä hahmot ovat hajallaan ympäri verkon painoja ja lisäksi järjestäytyneet hierarkkiseen rakenteeseen.
 
-Yksi lähestymistapa on aloittaa satunnaisesta kuvasta ja yrittää käyttää **gradient descent -optimointitekniikkaa** säätämään kuvaa niin, että verkko alkaa ajatella sen olevan kissa.
+Yksi mahdollinen lähestymistapa on aloittaa satunnaisesta kuvasta ja yrittää sitten käyttää **gradient descent -optimointitekniikkaa** kuvan säätämiseen niin, että verkko alkaa pitää sitä kissana. 
 
 ![Kuvan optimointisilmukka](../../../../../translated_images/fi/ideal-cat-loop.999fbb8ff306e044.webp)
 
-Jos teemme näin, saamme jotain hyvin satunnaisen kohinan kaltaista. Tämä johtuu siitä, että *on monia tapoja saada verkko ajattelemaan, että syötekuva on kissa*, mukaan lukien sellaisia, jotka eivät ole visuaalisesti järkeviä. Vaikka nämä kuvat sisältävät paljon kissalle tyypillisiä kuvioita, mikään ei rajoita niitä olemaan visuaalisesti erottuvia.
+Jos kuitenkin teemme näin, tuloksena on jotain hyvin satunnaista kohinaa muistuttavaa. Tämä johtuu siitä, että *verkon saa pitämään syötekuvaa kissana monella eri tavalla*, mukaan lukien tavoilla, joissa ei ole visuaalisesti mitään järkeä. Vaikka näissä kuvissa on paljon kissalle tyypillisiä hahmoja, mikään ei rajoita niitä visuaalisesti tunnistettaviksi.
 
-Tuloksen parantamiseksi voimme lisätä toisen termin häviöfunktioon, jota kutsutaan **variation loss** -termiksi. Se on mittari, joka osoittaa, kuinka samanlaisia kuvan vierekkäiset pikselit ovat. Variation lossin minimointi tekee kuvasta tasaisemman ja poistaa kohinaa - paljastaen visuaalisesti miellyttävämpiä kuvioita. Tässä esimerkki tällaisista "ihanteellisista" kuvista, jotka luokitellaan kissaksi ja seepraksi suurella todennäköisyydellä:
+Tuloksen parantamiseksi voimme lisätä häviöfunktioon toisen termin, jota kutsutaan **variaatiohäviöksi**. Se on mittari, joka kertoo, kuinka samanlaisia kuvan vierekkäiset pikselit ovat. Variaatiohäviön minimointi tekee kuvasta tasaisemman ja poistaa kohinaa, jolloin esiin tulee visuaalisesti miellyttävämpiä hahmoja. Tässä on esimerkkejä tällaisista ”ihannekuvista”, jotka luokitellaan suurella todennäköisyydellä kissaksi tai seepraksi:
 
-![Ihanteellinen kissa](../../../../../translated_images/fi/ideal-cat.203dd4597643d6b0.webp) | ![Ihanteellinen seepra](../../../../../translated_images/fi/ideal-zebra.7f70e8b54ee15a7a.webp)
+![Ihannekissa](../../../../../translated_images/fi/ideal-cat.203dd4597643d6b0.webp) | ![Ihanneseepra](../../../../../translated_images/fi/ideal-zebra.7f70e8b54ee15a7a.webp)
 -----|-----
- *Ihanteellinen kissa* | *Ihanteellinen seepra*
+ *Ihannekissa* | *Ihanneseepra*
 
-Samaa lähestymistapaa voidaan käyttää suorittamaan niin sanottuja **adversaarisia hyökkäyksiä** neuroverkkoon. Oletetaan, että haluamme huijata neuroverkkoa ja saada koiran näyttämään kissalta. Jos otamme koiran kuvan, jonka verkko tunnistaa koiraksi, voimme sitten säätää sitä hieman gradient descent -optimoinnin avulla, kunnes verkko alkaa luokitella sen kissaksi:
+Samankaltaista lähestymistapaa voidaan käyttää niin sanottujen **adversaaristen hyökkäysten** tekemiseen neuroverkkoa vastaan. Oletetaan, että haluamme huijata neuroverkkoa ja saada koiran näyttämään kissalta. Jos otamme koirakuvan, jonka verkko tunnistaa koiraksi, voimme muokata sitä hieman gradient descent -optimoinnin avulla, kunnes verkko alkaa luokitella sen kissaksi:
 
-![Koiran kuva](../../../../../translated_images/fi/original-dog.8f68a67d2fe0911f.webp) | ![Kuva koirasta, joka luokitellaan kissaksi](../../../../../translated_images/fi/adversarial-dog.d9fc7773b0142b89.webp)
+![Kuva koirasta](../../../../../translated_images/fi/original-dog.8f68a67d2fe0911f.webp) | ![Kuva koirasta, joka luokitellaan kissaksi](../../../../../translated_images/fi/adversarial-dog.d9fc7773b0142b89.webp)
 -----|-----
 *Alkuperäinen kuva koirasta* | *Kuva koirasta, joka luokitellaan kissaksi*
 
-Katso koodi yllä olevien tulosten toistamiseen seuraavasta muistikirjasta:
+Katso seuraavasta muistikirjasta, miten yllä olevat tulokset voidaan tuottaa koodilla:
 
-* [Ihanteellinen ja adversaarinen kissa - TensorFlow](AdversarialCat_TF.ipynb)
-
+* [Ihanne- ja vastustajakissa – TensorFlow](AdversarialCat_TF.ipynb)
 ## Yhteenveto
 
-Siirtämisen oppimisen avulla voit nopeasti rakentaa luokittelijan mukautettuun objektinluokittelutehtävään ja saavuttaa korkean tarkkuuden. Näet, että monimutkaisemmat tehtävät, joita nyt ratkaisemme, vaativat suurempaa laskentatehoa, eikä niitä voida helposti ratkaista CPU:lla. Seuraavassa osiossa yritämme käyttää kevyempää toteutusta saman mallin kouluttamiseen pienemmillä laskentaresursseilla, mikä johtaa vain hieman alhaisempaan tarkkuuteen.
+Siirto-oppimisen avulla voit koota nopeasti luokittimen mukautettua kohteiden luokittelutehtävää varten ja saavuttaa hyvän tarkkuuden. Näet, että nyt ratkaisemamme monimutkaisemmat tehtävät vaativat enemmän laskentatehoa, eikä niitä voi ratkaista helposti suorittimella. Seuraavassa yksikössä kokeilemme kevyempää toteutusta saman mallin kouluttamiseen pienemmillä laskentaresursseilla, jolloin tarkkuus heikkenee vain hieman.
 
 ## 🚀 Haaste
 
-Mukana olevissa muistikirjoissa on alaviitteitä siitä, miten siirtämisen oppiminen toimii parhaiten jossain määrin samanlaisen koulutusdatan kanssa (esimerkiksi uusi eläinlaji). Tee kokeiluja täysin uusilla kuvatyypeillä nähdäksesi, kuinka hyvin tai huonosti siirtämisen oppimisen mallit toimivat.
+Mukana olevien muistikirjojen alaosassa on muistiinpanoja siitä, miten tiedonsiirto toimii parhaiten silloin, kun koulutusdata on jossain määrin samankaltaista (esimerkiksi uuden eläinlajin kohdalla). Kokeile täysin uudenlaisia kuvia ja selvitä, miten hyvin tai huonosti tiedonsiirtomallisi suoriutuvat.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Luennon jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Lue [TrainingTricks.md](TrainingTricks.md) syventääksesi tietämystäsi muista tavoista kouluttaa mallejasi.
+Lue [TrainingTricks.md](TrainingTricks.md) syventääksesi tietämystäsi joistakin muista tavoista kouluttaa mallejasi.
 
 ## [Tehtävä](lab/README.md)
 
-Tässä laboratoriossa käytämme todellista [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) lemmikkieläindatasettiä, joka sisältää 35 kissan- ja koirarotua, ja rakennamme siirtämisen oppimisen luokittelijan.
+Tässä harjoitustyössä käytämme tosielämän [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) lemmikkieläinaineistoa, jossa on 37 kissa- ja koirarotua, ja rakennamme siirto-oppimiseen perustuvan luokittimen.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# تشخیص سر با استفاده از مجموعه داده Hollywood Heads
+# تشخیص سر با استفاده از مجموعه‌دادهٔ Hollywood Heads
 
-تمرین آزمایشگاهی از [برنامه درسی AI for Beginners](https://github.com/microsoft/ai-for-beginners).
+تکلیف آزمایشگاهی از [برنامهٔ درسی هوش مصنوعی برای مبتدیان](https://github.com/microsoft/ai-for-beginners).
 
 ## وظیفه
 
-شمارش تعداد افراد در جریان دوربین نظارتی یک وظیفه مهم است که به ما امکان می‌دهد تعداد بازدیدکنندگان در فروشگاه‌ها، ساعات شلوغی در رستوران‌ها و غیره را تخمین بزنیم. برای حل این وظیفه، باید بتوانیم سر انسان را از زوایای مختلف تشخیص دهیم. برای آموزش مدل تشخیص اشیا برای تشخیص سر انسان، می‌توانیم از [مجموعه داده Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/) استفاده کنیم.
+شمارش تعداد افراد در جریان ویدئویی دوربین نظارتی، وظیفه‌ای مهم است که به ما امکان می‌دهد تعداد بازدیدکنندگان یک فروشگاه، ساعات شلوغی یک رستوران و مواردی از این دست را تخمین بزنیم. برای انجام این کار، باید بتوانیم سر انسان‌ها را از زاویه‌های مختلف تشخیص دهیم. برای آموزش یک مدل تشخیص اشیا به‌منظور شناسایی سر انسان‌ها، می‌توانیم از [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
-## مجموعه داده
+## مجموعه‌داده
 
-[مجموعه داده Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) شامل 369,846 سر انسان است که در 224,740 فریم فیلم‌های هالیوودی علامت‌گذاری شده‌اند. این مجموعه داده در قالب [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) ارائه شده است، که برای هر تصویر یک فایل توضیحات XML نیز وجود دارد که به این شکل است:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) شامل ۳۶۹٬۸۴۶ سر انسان است که در ۲۲۴٬۷۴۰ فریم از فیلم‌های هالیوودی حاشیه‌نویسی شده‌اند. این مجموعه‌داده با قالب [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) ارائه شده است؛ در این قالب، برای هر تصویر یک فایل توصیف XML نیز وجود دارد که به این شکل است:
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@
 </annotation>
 ```
 
-در این مجموعه داده، فقط یک کلاس از اشیا وجود دارد `head`، و برای هر سر، مختصات جعبه محدودکننده ارائه می‌شود. شما می‌توانید فایل‌های XML را با استفاده از کتابخانه‌های پایتون تجزیه کنید، یا از [این کتابخانه](https://pypi.org/project/pascal-voc/) برای کار مستقیم با قالب PASCAL VOC استفاده کنید.
+در این مجموعه‌داده فقط یک کلاس از اشیا وجود دارد `head`، و برای هر سر، مختصات کادر مرزی را دریافت می‌کنید. می‌توانید XML را با استفاده از کتابخانه‌های پایتون تجزیه کنید، یا از [این کتابخانه](https://pypi.org/project/pascal-voc/) برای کار مستقیم با قالب PASCAL VOC استفاده کنید.
 
-## آموزش مدل تشخیص اشیا
+## آموزش تشخیص اشیا 
 
-شما می‌توانید مدل تشخیص اشیا را به یکی از روش‌های زیر آموزش دهید:
+می‌توانید با یکی از روش‌های زیر یک مدل تشخیص اشیا آموزش دهید:
 
-* استفاده از [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) و API پایتون آن برای آموزش مدل به صورت برنامه‌ریزی شده در فضای ابری. Custom Vision نمی‌تواند از بیش از چند صد تصویر برای آموزش مدل استفاده کند، بنابراین ممکن است نیاز باشد مجموعه داده را محدود کنید.
-* استفاده از مثال موجود در [آموزش Keras](https://keras.io/examples/vision/retinanet/) برای آموزش مدل RetunaNet.
-* استفاده از ماژول داخلی [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) در torchvision.
+* استفاده از نمونهٔ موجود در [آموزش Keras](https://keras.io/examples/vision/retinanet/) برای آموزش مدل RetinaNet.
+* استفاده از [مدل RetinaNet در torchvision](https://pytorch.org/vision/stable/models/retinanet.html).
+* تنظیم دقیق یک آشکارساز ازپیش‌آموزش‌دیده از torchvision، همان‌طور که در آموزش [تنظیم دقیق تشخیص اشیا در TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html)شرح داده شده است. نوت‌بوک [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) نحوهٔ بارگیری و اجرای یک آشکارساز ازپیش‌آموزش‌دیده را نشان می‌دهد.
 
-## نتیجه‌گیری
+Azure Custom Vision گزینهٔ ابری دیگری بود، اما مایکروسافت آن را در ۲۵ سپتامبر ۲۰۲۸ بازنشسته خواهد کرد. اگر هم‌اکنون از آن استفاده می‌کنید، راهنمای [مهاجرت](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) را ببینید. روش‌های محلی بالا به اشتراک ابری نیاز ندارند.
 
-تشخیص اشیا یک وظیفه است که اغلب در صنعت مورد نیاز است. در حالی که برخی خدمات وجود دارند که می‌توانند برای انجام تشخیص اشیا استفاده شوند (مانند [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste))، مهم است که درک کنید چگونه تشخیص اشیا کار می‌کند و بتوانید مدل‌های خود را آموزش دهید.
+## نکتهٔ پایانی
 
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است حاوی خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حساس، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما هیچ مسئولیتی در قبال سوءتفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+تشخیص اشیا اغلب در صنعت موردنیاز است. درک نحوهٔ کار آن به شما کمک می‌کند مدل‌ها را ارزیابی کنید و برای داده‌های خودتان آموزش دهید.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

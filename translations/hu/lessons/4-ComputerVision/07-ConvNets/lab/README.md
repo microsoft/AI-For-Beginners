@@ -1,20 +1,20 @@
 # Háziállatok arcainak osztályozása
 
-Laborfeladat az [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) alapján.
+Laborfeladat az [MI kezdőknek tananyagból](https://github.com/microsoft/ai-for-beginners).
 
 ## Feladat
 
-Képzeld el, hogy egy alkalmazást kell fejlesztened egy kisállat óvoda számára, amely katalogizálja az összes háziállatot. Az alkalmazás egyik nagyszerű funkciója az lenne, hogy automatikusan felismeri a fajtát egy fénykép alapján. Ez sikeresen megvalósítható neurális hálózatok segítségével.
+Képzeld el, hogy egy állatmenhely számára olyan alkalmazást kell fejlesztened, amely nyilvántartja az összes állatot. Egy ilyen alkalmazás egyik nagyszerű funkciója lehetne, hogy egy fénykép alapján automatikusan felismeri a fajtát. Ez neurális hálózatok segítségével sikeresen megvalósítható.
 
-Egy konvolúciós neurális hálózatot kell betanítanod, amely képes különböző macska- és kutyafajták osztályozására a **Pet Faces** adathalmaz segítségével.
+Különböző macska- és kutyafajták osztályozásához konvolúciós neurális hálózatot kell betanítanod a **Pet Faces** adathalmaz felhasználásával.
 
 ## Az adathalmaz
 
-Az [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/) adathalmazt fogjuk használni, amely 37 különböző kutya- és macskafajta képeit tartalmazza.
+A [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/)37 különböző kutya- és macskafajta képeit tartalmazza.
 
 ![Az adathalmaz, amellyel dolgozni fogunk](../../../../../../translated_images/hu/data.50b2a9d5484bdbf0.webp)
 
-Az adathalmaz letöltéséhez használd az alábbi kódrészletet:
+Az adathalmaz letöltéséhez használd ezt a kódrészletet:
 
 ```python
 !wget https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz
@@ -22,17 +22,19 @@ Az adathalmaz letöltéséhez használd az alábbi kódrészletet:
 !rm images.tar.gz
 ```
 
-**Megjegyzés:** Az Oxford-IIIT Pet Dataset képei fájlnév szerint vannak rendezve (pl. `Abyssinian_1.jpg`, `Bengal_2.jpg`). A notebook tartalmaz kódot, amely segít ezeket a képeket fajtaspecifikus alkönyvtárakba rendezni az egyszerűbb osztályozás érdekében.
+**Megjegyzés:** Az Oxford-IIIT Pet Dataset képei fájlnév szerint vannak rendszerezve (pl. `Abyssinian_1.jpg`, `Bengal_2.jpg`). A jegyzetfüzet olyan kódot tartalmaz, amely a képeket a könnyebb osztályozás érdekében fajtánként külön alkönyvtárakba rendezi.
 
-## Induló notebook
+## A jegyzetfüzet elindítása
 
-Kezdd el a labort a [PetFaces.ipynb](PetFaces.ipynb) megnyitásával.
+A laborfeladat elkezdéséhez nyisd meg a [PetFaces.ipynb](PetFaces.ipynb)
 
-## Tanulság
+## Összefoglalás
 
-Egy viszonylag összetett problémát oldottál meg, amely a képosztályozásról szól, teljesen az alapoktól! Rengeteg osztály volt, és mégis sikerült elfogadható pontosságot elérned! Érdemes lehet a top-k pontosságot is mérni, mivel könnyű összekeverni néhány osztályt, amelyek még az emberek számára sem különböztethetők meg egyértelműen.
+A képosztályozás viszonylag összetett feladatát oldottad meg az alapoktól! Elég sok osztály volt, mégis sikerült elfogadható pontosságot elérned! Nagy-k pontosságot is érdemes mérni, mert könnyű összetéveszteni néhány olyan osztályt, amelyek még az emberek számára sem különböztethetők meg egyértelműen.
 
 ---
 
-**Felelősségi nyilatkozat**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével került lefordításra. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

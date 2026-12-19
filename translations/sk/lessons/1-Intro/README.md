@@ -1,161 +1,163 @@
-# Úvod do umelej inteligencie
+# Úvod do AI
 
-![Zhrnutie obsahu Úvodu do umelej inteligencie v kresbe](../../../../translated_images/sk/ai-intro.bf28d1ac4235881c.webp)
+![Zhrnutie obsahu úvodu do AI v podobe čmáranice](../../../../translated_images/sk/ai-intro.bf28d1ac4235881c.webp)
 
-> Kresba od [Tomomi Imura](https://twitter.com/girlie_mac)
+> Sketchnote od [Tomomi Imura](https://twitter.com/girlie_mac)
 
-## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/1)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ai/quiz/1)
 
-**Umelá inteligencia** je vzrušujúca vedecká disciplína, ktorá skúma, ako môžeme naučiť počítače prejavovať inteligentné správanie, napríklad robiť veci, v ktorých sú ľudia dobrí.
+**Umelá inteligencia** (skrátene AI) je vzrušujúca vedecká disciplína, ktorá skúma, ako môžeme dosiahnuť, aby počítače prejavovali inteligentné správanie, napríklad vykonávali úlohy, v ktorých sú ľudia dobrí.
 
-Pôvodne boli počítače vynájdené [Charlesom Babbageom](https://en.wikipedia.org/wiki/Charles_Babbage) na prácu s číslami podľa presne definovaného postupu – algoritmu. Moderné počítače, hoci sú oveľa pokročilejšie ako pôvodný model navrhnutý v 19. storočí, stále fungujú na rovnakom princípe riadených výpočtov. Preto je možné naprogramovať počítač na vykonanie úlohy, ak poznáme presnú postupnosť krokov potrebných na dosiahnutie cieľa.
+Pôvodne boli počítače vynájdené [Charlesom Babbageom](https://en.wikipedia.org/wiki/Charles_Babbage) na vykonávanie operácií s číslami podľa presne definovaného postupu – algoritmu. Moderné počítače, hoci sú výrazne pokročilejšie než pôvodný model navrhnutý v 19. storočí, stále fungujú na rovnakom princípe riadených výpočtov. Ak teda poznáme presnú postupnosť krokov potrebných na dosiahnutie cieľa, môžeme počítač naprogramovať, aby niečo vykonal.
 
 ![Fotografia osoby](../../../../translated_images/sk/dsh_age.d212a30d4e54fb5f.webp)
 
-> Fotografia od [Vickie Soshnikova](http://twitter.com/vickievalerie)
+> Fotografia od [Vickie Soshnikovej](http://twitter.com/vickievalerie)
 
-> ✅ Určenie veku osoby z jej fotografie je úloha, ktorú nemožno explicitne naprogramovať, pretože nevieme, ako v hlave prichádzame k číslu, keď to robíme.
+> ✅ Odhadnúť vek človeka z fotografie je ťažké vyjadriť ako úplný súbor výslovných pravidiel. Odhad môže byť nesprávny alebo skreslený, preto by sa nemal považovať za overený vek človeka.
 
 ---
 
-Existujú však úlohy, ktoré nevieme explicitne vyriešiť. Zoberme si napríklad určenie veku osoby z jej fotografie. Nejako sa to naučíme, pretože sme videli veľa príkladov ľudí rôzneho veku, ale nevieme presne vysvetliť, ako to robíme, ani to nevieme naprogramovať do počítača. Práve tento druh úloh je predmetom záujmu **umelej inteligencie** (skrátene AI).
+Existujú však úlohy, pri ktorých je ťažké napísať úplný súbor pravidiel. Predstavte si odhadovanie veku človeka z fotografie. Namiesto ručne napísaných pravidiel sa počítač môže učiť z mnohých fotografií, ku ktorým je priradený správny vek. Tento prístup sa nazýva **strojové učenie**, a stretnete sa s ním neskôr v tejto lekcii. Jeho odhady môžu byť stále nepresné.
 
-✅ Zamyslite sa nad niektorými úlohami, ktoré by ste mohli prenechať počítaču a ktoré by mohli ťažiť z umelej inteligencie. Zvážte oblasti ako financie, medicína a umenie – ako tieto oblasti dnes profitujú z AI?
+✅ Zamyslite sa nad úlohami, ktoré by ste mohli zveriť počítaču a pri ktorých by pomohla AI. Zvážte oblasti financií, medicíny a umenia – ako im dnes AI prospieva?
 
-## Slabá AI vs. Silná AI
+## Slabá AI verzus silná AI
 
 Slabá AI | Silná AI
 ---------------------------------------|-------------------------------------
-Slabá AI označuje systémy AI, ktoré sú navrhnuté a trénované na konkrétnu úlohu alebo úzky súbor úloh.|Silná AI, alebo všeobecná umelá inteligencia (AGI), označuje systémy AI s inteligenciou a porozumením na úrovni človeka.
-Tieto systémy AI nie sú všeobecne inteligentné; vynikajú v plnení preddefinovanej úlohy, ale nemajú skutočné porozumenie alebo vedomie.|Tieto systémy AI majú schopnosť vykonávať akúkoľvek intelektuálnu úlohu, ktorú dokáže človek, prispôsobiť sa rôznym oblastiam a disponovať formou vedomia alebo sebauvedomenia.
-Príklady slabej AI zahŕňajú virtuálnych asistentov ako Siri alebo Alexa, odporúčacie algoritmy používané streamovacími službami a chatboty navrhnuté na konkrétne úlohy zákazníckeho servisu.|Dosiahnutie silnej AI je dlhodobým cieľom výskumu AI a vyžadovalo by vývoj systémov AI, ktoré dokážu uvažovať, učiť sa, chápať a prispôsobovať sa širokému spektru úloh a kontextov.
-Slabá AI je vysoko špecializovaná a nemá kognitívne schopnosti podobné ľuďom ani všeobecné schopnosti riešiť problémy mimo svojej úzkej oblasti.|Silná AI je v súčasnosti teoretický koncept a žiadny systém AI nedosiahol túto úroveň všeobecnej inteligencie.
+Slabá AI označuje systémy AI navrhnuté a trénované na konkrétnu úlohu alebo úzky súbor úloh.|Silná AI alebo všeobecná umelá inteligencia (AGI)označuje systémy AI s inteligenciou a porozumením na úrovni človeka.
+Tieto systémy AI dokážu vykonávať úlohy, na ktoré boli vytvorené alebo trénované, často veľmi dobre, no samo osebe to nedokazuje všeobecnú inteligenciu na ľudskej úrovni.|Definície sa líšia, ale AGI vo všeobecnosti označuje schopnosť učiť sa a vykonávať širokú škálu intelektuálnych úloh. Vedomie je samostatná, diskutovaná otázka, nie všeobecne uznávaná požiadavka.
+Medzi príklady slabej AI patria virtuálni asistenti, ako sú Siri či Alexa, odporúčacie algoritmy používané streamovacími službami a chatboty navrhnuté na konkrétne úlohy zákazníckeho servisu.|Dosiahnutie silnej AI je dlhodobým cieľom výskumu AI a vyžadovalo by vývoj systémov AI, ktoré dokážu uvažovať, učiť sa, rozumieť a prispôsobovať sa širokej škále úloh a kontextov.
+Slabá AI je vysoko špecializovaná a nemá kognitívne schopnosti podobné ľudským ani všeobecné schopnosti riešiť problémy nad rámec svojej úzkej oblasti.|Silná AI je v súčasnosti teoretický koncept a žiadny systém AI nedosiahol túto úroveň všeobecnej inteligencie.
 
-Viac informácií nájdete v článku **[Artificial General Intelligence](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
-
+Ďalšie informácie nájdete v článku **[Všeobecná umelá inteligencia](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
 ## Definícia inteligencie a Turingov test
 
-Jedným z problémov pri zaoberaní sa pojmom **[inteligencia](https://en.wikipedia.org/wiki/Intelligence)** je, že neexistuje jasná definícia tohto pojmu. Dá sa argumentovať, že inteligencia súvisí s **abstraktným myslením** alebo so **sebauvedomením**, ale nemôžeme ju presne definovať.
+Jedným z problémov pri práci s pojmom **[inteligencia](https://en.wikipedia.org/wiki/Intelligence)** je, že neexistuje jeho jasná definícia. Možno tvrdiť, že inteligencia súvisí s **abstraktným myslením**, alebo so **sebauvedomením**, no nedokážeme ju presne definovať.
 
 ![Fotografia mačky](../../../../translated_images/sk/photo-cat.8c8e8fb760ffe457.webp)
 
-> [Fotografia](https://unsplash.com/photos/75715CVEJhI) od [Amber Kipp](https://unsplash.com/@sadmax) z Unsplash
+> [Fotografia](https://unsplash.com/photos/75715CVEJhI) od [Amber Kippovej](https://unsplash.com/@sadmax) z Unsplash
 
-Aby sme videli nejednoznačnosť pojmu *inteligencia*, skúste odpovedať na otázku: „Je mačka inteligentná?“. Rôzni ľudia majú tendenciu dávať rôzne odpovede na túto otázku, pretože neexistuje univerzálne akceptovaný test na preukázanie pravdivosti tohto tvrdenia. A ak si myslíte, že existuje – skúste dať svojej mačke IQ test...
+Ak chcete vidieť nejednoznačnosť pojmu *inteligencia*, skúste odpovedať na otázku: „Je mačka inteligentná?“ Rôzni ľudia zvyknú na túto otázku odpovedať rôzne, pretože neexistuje všeobecne prijatý test, ktorý by dokazoval, či je toto tvrdenie pravdivé. A ak si myslíte, že taký test existuje, skúste svoju mačku podrobiť IQ testu...
 
-✅ Zamyslite sa na chvíľu nad tým, ako definujete inteligenciu. Je vrana, ktorá dokáže vyriešiť bludisko a dostať sa k jedlu, inteligentná? Je dieťa inteligentné?
+✅ Zamyslite sa na chvíľu nad tým, ako definujete inteligenciu. Je inteligentná vrana, ktorá dokáže vyriešiť bludisko a dostať sa k potrave? Je inteligentné dieťa?
 
 ---
 
-Keď hovoríme o AGI, potrebujeme nejaký spôsob, ako zistiť, či sme vytvorili skutočne inteligentný systém. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) navrhol spôsob nazývaný **[Turingov test](https://en.wikipedia.org/wiki/Turing_test)**, ktorý zároveň slúži ako definícia inteligencie. Test porovnáva daný systém s niečím inherentne inteligentným – skutočným človekom, a pretože akékoľvek automatické porovnanie môže byť obídené počítačovým programom, používame ľudského vyšetrovateľa. Ak človek nedokáže rozlíšiť medzi skutočnou osobou a počítačovým systémom v textovom dialógu – systém sa považuje za inteligentný.
+Pri diskusii o AGI výskumníci zvažujú, ako hodnotiť schopnosti systému. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) navrhol napodobňovaciu hru, dnes bežne nazývanú **[Turingov test](https://en.wikipedia.org/wiki/Turing_test)**. V jednej z jeho podôb sa ľudský hodnotiteľ prostredníctvom textovej konverzácie pokúša rozlíšiť počítač od človeka. Výsledok meria výkon v danom kontexte; sám osebe však nedokazuje všeobecnú inteligenciu ani vedomie.
 
-> Chatbot nazvaný [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), vyvinutý v Petrohrade, sa v roku 2014 priblížil k prekonaniu Turingovho testu použitím šikovného triku s osobnosťou. Vopred oznámil, že je 13-ročný ukrajinský chlapec, čo by vysvetľovalo nedostatok vedomostí a niektoré nezrovnalosti v texte. Bot presvedčil 30 % sudcov, že je človek, po 5-minútovom dialógu, čo je metrika, ktorú Turing predpokladal, že stroj bude schopný dosiahnuť do roku 2000. Avšak treba pochopiť, že to neznamená, že sme vytvorili inteligentný systém, alebo že počítačový systém oklamal ľudského vyšetrovateľa – systém neoklamal ľudí, ale skôr tvorcovia bota!
+> Chatbot s názvom [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), vytvorený v Petrohrade, sa v roku 2014 priblížil k úspešnému absolvovaniu Turingovho testu vďaka šikovnému triku s osobnosťou. Vopred oznámil, že je trinásťročný ukrajinský chlapec, čo malo vysvetliť nedostatok vedomostí a niektoré nezrovnalosti v texte. Po päťminútovom rozhovore presvedčil 30 % hodnotiteľov, že je človek. Išlo o mieru úspešnosti, ktorú podľa Turinga mal stroj dosiahnuť do roku 2000. Treba však pochopiť, že to neznamená, že sme vytvorili inteligentný systém alebo že počítačový systém oklamal ľudského vyšetrovateľa – systém neoklamal ľudí, ale tvorcovia bota!
 
-✅ Už vás niekedy chatbot oklamal, že si myslíte, že hovoríte s človekom? Ako vás presvedčil?
+✅ Oklamal vás niekedy chatbot a vy ste si mysleli, že sa rozprávate s človekom? Ako vás presvedčil?
 
 ## Rôzne prístupy k AI
 
-Ak chceme, aby sa počítač správal ako človek, musíme nejako modelovať naše myslenie vo vnútri počítača. Preto musíme skúsiť pochopiť, čo robí človeka inteligentným.
+Ak chceme, aby sa počítač správal ako človek, musíme nejako v počítači modelovať spôsob nášho myslenia. Preto sa musíme pokúsiť pochopiť, čo robí človeka inteligentným.
 
-> Aby sme mohli naprogramovať inteligenciu do stroja, musíme pochopiť, ako fungujú naše vlastné procesy rozhodovania. Ak sa trochu zamyslíte nad sebou, uvedomíte si, že niektoré procesy prebiehajú podvedome – napr. vieme rozlíšiť mačku od psa bez rozmýšľania – zatiaľ čo iné zahŕňajú uvažovanie.
+> Aby sme dokázali naprogramovať inteligenciu do stroja, musíme pochopiť, ako fungujú naše vlastné rozhodovacie procesy. Pri troche sebapozorovania si uvedomíte, že niektoré procesy prebiehajú podvedome – napríklad dokážeme bez rozmýšľania rozoznať mačku od psa – zatiaľ čo iné zahŕňajú uvažovanie.
 
-Existujú dva možné prístupy k tomuto problému:
+K tomuto problému možno pristupovať dvoma spôsobmi:
 
-Prístup zhora nadol (symbolické uvažovanie) | Prístup zdola nahor (neurónové siete)
+Prístup zhora nadol (Symbolické uvažovanie) | Prístup zdola nahor (Neurónové siete)
 ---------------------------------------|-------------------------------------
-Prístup zhora nadol modeluje spôsob, akým človek uvažuje pri riešení problému. Zahŕňa extrakciu **vedomostí** od človeka a ich reprezentáciu v počítačovo čitateľnej forme. Tiež musíme vyvinúť spôsob modelovania **uvažovania** vo vnútri počítača. | Prístup zdola nahor modeluje štruktúru ľudského mozgu, pozostávajúcu z obrovského množstva jednoduchých jednotiek nazývaných **neuróny**. Každý neurón funguje ako vážený priemer svojich vstupov a môžeme trénovať sieť neurónov na riešenie užitočných problémov poskytovaním **tréningových dát**.
+Prístup zhora nadol modeluje spôsob, akým človek uvažuje pri riešení problému. Zahŕňa získavanie **poznatkov** od človeka a ich reprezentáciu v podobe čitateľnej pre počítač. Musíme tiež vytvoriť spôsob, ako modelovať **uvažovanie** v počítači. | Prístup zdola nahor modeluje štruktúru ľudského mozgu, ktorý pozostáva z obrovského množstva jednoduchých jednotiek nazývaných **neuróny**. Každý neurón funguje ako vážený priemer svojich vstupov a sieť neurónov môžeme trénovať na riešenie užitočných problémov tým, že jej poskytneme **tréningové údaje**.
 
-Existujú aj iné možné prístupy k inteligencii:
+Existujú aj ďalšie možné prístupy k inteligencii:
 
-* **Emergentný**, **synergetický** alebo **multi-agentný prístup** sú založené na tom, že komplexné inteligentné správanie môže vzniknúť interakciou veľkého množstva jednoduchých agentov. Podľa [evolučnej kybernetiky](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics) môže inteligencia *vyplynúť* z jednoduchšieho, reaktívneho správania v procese *metasystémového prechodu*.
+* Prístup založený na **emergencii**, **synergický** alebo **multiagentový prístup** vychádza z toho, že z interakcie veľkého množstva jednoduchých agentov môže vzniknúť komplexné inteligentné správanie. Podľa [evolučnej kybernetiky](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics)môže inteligencia *vzniknúť* z jednoduchšieho, reaktívneho správania v procese *metasystémového prechodu*.
 
-* **Evolučný prístup**, alebo **genetický algoritmus**, je optimalizačný proces založený na princípoch evolúcie.
+* Evolučný prístup **alebo**, genetický algoritmus **je** optimalizačný proces založený na princípoch evolúcie.
 
-Tieto prístupy budeme skúmať neskôr v kurze, ale teraz sa zameriame na dva hlavné smery: zhora nadol a zdola nahor.
+Tieto prístupy si rozoberieme neskôr v kurze, no teraz sa zameriame na dva hlavné smery: zhora nadol a zdola nahor.
 
 ### Prístup zhora nadol
 
-Pri **prístupe zhora nadol** sa snažíme modelovať naše uvažovanie. Pretože môžeme sledovať naše myšlienky, keď uvažujeme, môžeme sa pokúsiť tento proces formalizovať a naprogramovať ho do počítača. Toto sa nazýva **symbolické uvažovanie**.
+Pri **prístupe zhora nadol**, sa pokúšame modelovať naše uvažovanie. Keďže pri uvažovaní dokážeme sledovať svoje myšlienky, môžeme sa pokúsiť tento proces formalizovať a naprogramovať ho v počítači. Tento prístup sa nazýva **symbolické uvažovanie**.
 
-Ľudia majú tendenciu mať vo svojej hlave určité pravidlá, ktoré riadia ich rozhodovacie procesy. Napríklad, keď lekár diagnostikuje pacienta, môže si uvedomiť, že osoba má horúčku, a teda môže ísť o nejaký zápal v tele. Použitím veľkej sady pravidiel na konkrétny problém môže lekár dospieť k záverečnej diagnóze.
+Ľudia zvyknú mať v hlave pravidlá, ktoré usmerňujú ich rozhodovanie. Keď napríklad lekár diagnostikuje pacienta, môže zistiť, že má horúčku, a usúdiť, že v jeho tele môže prebiehať zápal. Uplatnením rozsiahleho súboru pravidiel na konkrétny problém môže lekár dospieť ku konečnej diagnóze.
 
-Tento prístup sa silno spolieha na **reprezentáciu vedomostí** a **uvažovanie**. Extrahovanie vedomostí od ľudského experta môže byť najťažšou časťou, pretože lekár v mnohých prípadoch nemusí presne vedieť, prečo dospel k určitej diagnóze. Niekedy riešenie jednoducho príde do jeho hlavy bez explicitného myslenia. Niektoré úlohy, ako napríklad určenie veku osoby z fotografie, sa vôbec nedajú zredukovať na manipuláciu s vedomosťami.
+Tento prístup vo veľkej miere závisí od **reprezentácie znalostí** a **uvažovania**. Získavanie poznatkov od ľudského experta môže byť náročné, pretože ľudia nedokážu vždy vysvetliť každý krok svojho rozhodovania. Pri úlohách, ako je odhadovanie veku z fotografie, môže byť obzvlášť ťažké napísať úplný a spoľahlivý súbor pravidiel.
 
 ### Prístup zdola nahor
 
-Alternatívne môžeme skúsiť modelovať najjednoduchšie prvky v našom mozgu – neurón. Môžeme v počítači vytvoriť takzvanú **umelú neurónovú sieť** a potom sa ju pokúsiť naučiť riešiť problémy poskytovaním príkladov. Tento proces je podobný tomu, ako sa novorodené dieťa učí o svojom okolí pozorovaním.
+Prípadne môžeme skúsiť modelovať najjednoduchšie prvky nášho mozgu – neuróny. Môžeme vytvoriť takzvanú **umelú neurónovú sieť** v počítači a potom ju učiť riešiť problémy tak, že jej budeme dávať príklady. Tento proces sa podobá tomu, ako sa novorodenec pozorovaním učí o svojom okolí.
 
-✅ Urobte si malý výskum o tom, ako sa deti učia. Aké sú základné prvky mozgu dieťaťa?
+✅ Zistite si niečo o tom, ako sa učia bábätká. Aké sú základné prvky mozgu dieťaťa?
 
-> | Čo tak ML?         |      |
+> | A čo ML?         |      |
 > |--------------|-----------|
-> | Časť umelej inteligencie, ktorá je založená na tom, že počítač sa učí riešiť problém na základe niektorých dát, sa nazýva **strojové učenie**. V tomto kurze sa nebudeme zaoberať klasickým strojovým učením – odkazujeme vás na samostatný [kurz Strojové učenie pre začiatočníkov](http://aka.ms/ml-beginners). |   ![ML pre začiatočníkov](../../../../translated_images/sk/ml-for-beginners.9e4fed176fd5817d.webp)    |
+> | Časť umelej inteligencie, ktorá využíva učenie počítača na riešenie problému na základe určitých údajov, sa nazýva **strojové učenie**. Klasickému strojovému učeniu sa v tomto kurze venovať nebudeme – odkazujeme vás na samostatný kurz [Strojové učenie pre začiatočníkov](http://aka.ms/ml-beginners) . |   ![ML pre začiatočníkov](../../../../translated_images/sk/ml-for-beginners.9e4fed176fd5817d.webp)    |
 
 ## Stručná história AI
 
-Umelá inteligencia vznikla ako oblasť v polovici 20. storočia. Spočiatku bol symbolický prístup dominantný a viedol k niekoľkým dôležitým úspechom, ako napríklad expertné systémy – počítačové programy, ktoré dokázali pôsobiť ako odborníci v niektorých obmedzených problémových oblastiach. Avšak čoskoro sa ukázalo, že tento prístup nie je dobre škálovateľný. Extrahovanie vedomostí od experta, ich reprezentácia v počítači a udržiavanie tejto databázy vedomostí presnej sa ukázalo byť veľmi zložitou úlohou a príliš nákladnou na to, aby bola praktická v mnohých prípadoch. To viedlo k takzvanej [AI zime](https://en.wikipedia.org/wiki/AI_winter) v 70. rokoch.
+Umelá inteligencia sa ako odbor začala rozvíjať v polovici 20. storočia. Spočiatku prevládal prístup založený na symbolickom uvažovaní, ktorý priniesol niekoľko významných úspechov, napríklad expertné systémy – počítačové programy schopné vystupovať ako experti v niektorých úzko vymedzených problémových oblastiach. Čoskoro sa však ukázalo, že takýto prístup sa nedá dobre škálovať. Získavanie poznatkov od experta, ich reprezentácia v počítači a udržiavanie aktuálnej znalostnej bázy sa ukázali ako veľmi zložité a v mnohých prípadoch príliš nákladné na praktické využitie. To viedlo k takzvanej [AI zime](https://en.wikipedia.org/wiki/AI_winter) v 70. rokoch.
 
-<img alt="Stručná história AI" src="../../../../translated_images/sk/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
+<img alt="Brief History of AI" src="../../../../translated_images/sk/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
 
-> Obrázok od [Dmitry Soshnikov](http://soshnikov.com)
+> Obrázok od [Dmitryho Soshnikova](http://soshnikov.com)
 
-Ako čas plynul, výpočtové zdroje sa stali lacnejšími a dostupných bolo viac dát, takže prístupy založené na neurónových sieťach začali vykazovať skvelý výkon v súťažení s ľuďmi v mnohých oblastiach, ako je počítačové videnie alebo porozumenie reči. V poslednom desaťročí sa pojem umelá inteligencia väčšinou používa ako synonymum pre neurónové siete, pretože väčšina úspechov AI, o ktorých počujeme, je založená na nich.
+Postupom času sa výpočtové zdroje zlacnili a sprístupnilo sa viac údajov, takže prístupy založené na neurónových sieťach začali dosahovať skvelé výsledky v porovnaní s ľuďmi v mnohých oblastiach, napríklad v počítačovom videní či rozpoznávaní reči. V poslednom desaťročí sa pojem umelá inteligencia používa prevažne ako synonymum neurónových sietí, pretože väčšina úspechov AI, o ktorých počúvame, je založená práve na nich.
 
-Môžeme pozorovať, ako sa prístupy menili, napríklad pri vytváraní počítačového programu na hranie šachu:
+Zmenu prístupov môžeme pozorovať napríklad pri tvorbe počítačového programu na hranie šachu:
 
-* Skoré šachové programy boli založené na vyhľadávaní – program sa explicitne pokúšal odhadnúť možné ťahy súpera na určitý počet nasledujúcich ťahov a vybral optimálny ťah na základe optimálnej pozície, ktorú možno dosiahnuť v niekoľkých ťahoch. To viedlo k vývoju takzvaného [alpha-beta prerezávania](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning).
-* Vyhľadávacie stratégie fungujú dobre na konci hry, kde je vyhľadávací priestor obmedzený malým počtom možných ťahov. Avšak na začiatku hry je vyhľadávací priestor obrovský a algoritmus možno zlepšiť učením sa z existujúcich zápasov medzi ľudskými hráčmi. Následné experimenty využívali takzvané [prípadové uvažovanie](https://en.wikipedia.org/wiki/Case-based_reasoning), kde program hľadal prípady v databáze vedomostí veľmi podobné aktuálnej pozícii v hre.
-* Moderné programy, ktoré vyhrávajú nad ľudskými hráčmi, sú založené na neurónových sieťach a [posilňovacom učení](https://en.wikipedia.org/wiki/Reinforcement_learning), kde sa programy učia hrať výlučne tým, že dlhý čas hrajú proti sebe a učia sa zo svojich vlastných chýb – podobne ako ľudia, keď sa učia hrať šach. Avšak počítačový program môže odohrať oveľa viac hier za oveľa kratší čas, a tak sa môže učiť oveľa rýchlejšie.
+* Prvé šachové programy boli založené na prehľadávaní – program sa výslovne pokúšal odhadnúť možné ťahy súpera na určitý počet nasledujúcich ťahov a na základe najlepšej pozície dosiahnuteľnej za niekoľko ťahov vybral optimálny ťah. To viedlo k vývoju takzvaného algoritmu prehľadávania [s alfa-beta orezávaním](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) .
+* Stratégie prehľadávania fungujú dobre ku koncu hry, keď je priestor možných ťahov obmedzený ich malým počtom. Na začiatku hry je však tento priestor obrovský a algoritmus možno vylepšiť učením sa z existujúcich partií medzi ľudskými hráčmi. V neskorších experimentoch sa použilo takzvané [uvažovanie založené na prípadoch](https://en.wikipedia.org/wiki/Case-based_reasoning), pri ktorom program v znalostnej báze hľadal prípady veľmi podobné aktuálnej pozícii v hre.
+* Moderné programy, ktoré porážajú ľudských hráčov, sú založené na neurónových sieťach a [posilňovanom učení](https://en.wikipedia.org/wiki/Reinforcement_learning), pri ktorom sa programy učia hrať tak, že dlhodobo hrajú samy proti sebe a učia sa z vlastných chýb – podobne ako ľudia pri učení sa šachu. Počítačový program však dokáže odohrať oveľa viac partií za oveľa kratší čas, a preto sa môže učiť oveľa rýchlejšie.
 
-✅ Urobte si malý výskum o iných hrách, ktoré boli hrané AI.
+✅ Zistite si niečo o ďalších hrách, v ktorých AI súťažila.
 
-Podobne môžeme vidieť, ako sa prístup k vytváraniu „hovoriacich programov“ (ktoré by mohli prejsť Turingovým testom) zmenil:
+Podobne môžeme sledovať aj to, ako sa menil prístup k tvorbe „hovoriacich programov“ (ktoré by mohli prejsť Turingovým testom) :
 
-* Skoré programy tohto druhu, ako napríklad [Eliza](https://en.wikipedia.org/wiki/ELIZA), boli založené na veľmi jednoduchých gramatických pravidlách a preformulovaní vstupnej vety na otázku.
-* Moderní asistenti, ako Cortana, Siri alebo Google Assistant, sú všetci hybridné systémy, ktoré používajú neurónové siete na prevod reči na text a rozpoznanie nášho zámeru, a potom využívajú nejaké uvažovanie alebo explicitné algoritmy na vykonanie požadovaných akcií.
-* V budúcnosti môžeme očakávať kompletný model založený na neurónových sieťach, ktorý bude sám zvládať dialóg. Nedávne GPT a [Turing-NLG](https://www.microsoft.com/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft) rodiny neurónových sietí ukazujú veľký úspech v tomto smere.
+* Prvé programy tohto druhu, ako napríklad [Eliza](https://en.wikipedia.org/wiki/ELIZA), boli založené na veľmi jednoduchých gramatických pravidlách a preformulovaní vstupnej vety na otázku.
+* Hlasoví asistenti, ako Siri či Alexa, sú hybridné systémy. Pomocou neurónových sietí prevádzajú reč na text a rozpoznávajú náš zámer, potom využívajú určité uvažovanie alebo výslovné algoritmy na vykonanie požadovaných úkonov. Produkty v tejto oblasti sa rýchlo menia: Microsoft ukončil podporu Cortany v rokoch 2023 a 2024 a Google začal v septembri 2026 na telefónoch nahrádzať Google Assistant službou Gemini.
+* Moderné veľké jazykové modely dokážu vytvárať dialógy na mnohé témy. Aplikácie ich môžu kombinovať s nástrojmi alebo inými komponentmi, no ich plynulé odpovede môžu byť aj nesprávne.
 
-<img alt="evolúcia Turingovho testu" src="../../../../translated_images/sk/turing-test-evol.4184696701293ead.webp" width="70
-> Obrázok od Dmitry Soshnikov, [fotografia](https://unsplash.com/photos/r8LmVbUKgns) od [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
+<img alt="the Turing test's evolution" src="../../../../translated_images/sk/turing-test-evol.4184696701293ead.webp" width="70%"/>
 
-## Nedávny výskum v oblasti AI
+> Obrázok od Dmitryho Soshnikova, [fotografia](https://unsplash.com/photos/r8LmVbUKgns) od [Mariny Abrosimovej](https://unsplash.com/@abrosimova_marina_foto), Unsplash
 
-Obrovský nárast výskumu neurónových sietí začal okolo roku 2010, keď sa začali sprístupňovať veľké verejné dátové súbory. Obrovská zbierka obrázkov nazvaná [ImageNet](https://en.wikipedia.org/wiki/ImageNet), ktorá obsahuje približne 14 miliónov anotovaných obrázkov, dala vzniknúť [ImageNet Large Scale Visual Recognition Challenge](https://image-net.org/challenges/LSVRC/).
+## Nedávny výskum AI
+
+Obrovský nedávny rozmach výskumu neurónových sietí sa začal približne v roku 2010, keď sa sprístupnili veľké verejné súbory údajov. Obrovská zbierka obrázkov s názvom [ImageNet](https://en.wikipedia.org/wiki/ImageNet), ktorá obsahuje približne 14 miliónov anotovaných obrázkov, dala vzniknúť súťaži [ImageNet Large Scale Visual Recognition Challenge](https://image-net.org/challenges/LSVRC/).
 
 ![Presnosť ILSVRC](../../../../lessons/1-Intro/images/ilsvrc.gif)
 
-> Obrázok od [Dmitry Soshnikov](http://soshnikov.com)
+> Obrázok od [Dmitryho Soshnikova](http://soshnikov.com)
 
-V roku 2012 boli [Konvolučné neurónové siete](../4-ComputerVision/07-ConvNets/README.md) prvýkrát použité na klasifikáciu obrázkov, čo viedlo k výraznému poklesu chybovosti klasifikácie (z takmer 30% na 16,4%). V roku 2015 architektúra ResNet od Microsoft Research [dosiahla presnosť na úrovni človeka](https://doi.org/10.1109/ICCV.2015.123).
+V roku 2012 [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) účinnosť hlbokých [konvolučných neurónových sietí](../4-ComputerVision/07-ConvNets/README.md) pri klasifikácii obrázkov v súbore ImageNet. Konvolučné neurónové siete sa na klasifikáciu obrázkov používali aj pred rokom 2012. V roku 2015 architektúra ResNet dosiahla ďalšie zlepšenie v benchmarku klasifikácie ImageNet ([článok o ResNet](https://doi.org/10.1109/CVPR.2016.90)).
 
-Odvtedy neurónové siete preukázali veľmi úspešné správanie v mnohých úlohách:
+Odvtedy neurónové siete dosahovali veľmi dobré výsledky v mnohých úlohách:
 
 ---
 
-Rok | Dosiahnutá úroveň človeka
+Rok | Uvádzané porovnania s ľuďmi v benchmarkoch
 -----|--------
 2015 | [Klasifikácia obrázkov](https://doi.org/10.1109/ICCV.2015.123)
-2016 | [Rozpoznávanie konverzačnej reči](https://arxiv.org/abs/1610.05256)
-2018 | [Automatický preklad](https://arxiv.org/abs/1803.05567) (z čínštiny do angličtiny)
-2020 | [Popisovanie obrázkov](https://arxiv.org/abs/2009.13682)
+2016 | [Rozpoznávanie hovorenej reči v konverzáciách](https://arxiv.org/abs/1610.05256)
+2018 | [Automatický strojový preklad](https://arxiv.org/abs/1803.05567) (z čínštiny do angličtiny)
+2020 | [Tvorba popisov obrázkov](https://arxiv.org/abs/2009.13682)
 
-Za posledné roky sme boli svedkami obrovských úspechov veľkých jazykových modelov, ako sú BERT a GPT-3. Toto sa stalo najmä vďaka tomu, že je k dispozícii veľké množstvo všeobecných textových dát, ktoré nám umožňujú trénovať modely na zachytenie štruktúry a významu textov, predtrénovať ich na všeobecných textových zbierkach a následne špecializovať tieto modely na konkrétnejšie úlohy. Viac sa o [Spracovaní prirodzeného jazyka](../5-NLP/README.md) dozvieme neskôr v tomto kurze.
+Tieto porovnania sa týkajú konkrétnych súborov údajov, metód hodnotenia a úloh; neznamenajú, že systém sa vyrovná ľudským schopnostiam vo všetkých situáciách.
+
+Veľké jazykové modely, ako napríklad BERT a GPT, sa trénujú na rozsiahlych textových súboroch a možno ich prispôsobiť konkrétnejším úlohám. Ich výstupy treba vyhodnocovať, najmä keď môžu chyby spôsobiť škodu. Viac sa o tom dozvieme v téme [Spracovanie prirodzeného jazyka](../5-NLP/README.md) neskôr v tomto kurze.
 
 ## 🚀 Výzva
 
-Preskúmajte internet a určte, kde je podľa vás AI najefektívnejšie využívaná. Je to v aplikácii na mapovanie, službe na prevod reči na text alebo vo videohre? Preskúmajte, ako bol systém vytvorený.
+Preskúmajte internet a zistite, kde sa podľa vás umelá inteligencia využíva najefektívnejšie. Je to v mapovej aplikácii, službe na prevod reči na text alebo vo videohre? Zistite, ako bol daný systém vytvorený.
 
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ai/quiz/2)
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ai/quiz/2)
 
-## Prehľad & Samoštúdium
+## Opakovanie a samostatné štúdium
 
-Preskúmajte históriu AI a ML prečítaním [tejto lekcie](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Vyberte si prvok zo sketchnote na začiatku tejto lekcie alebo tejto a preskúmajte ho podrobnejšie, aby ste pochopili kultúrny kontext, ktorý ovplyvnil jeho vývoj.
+Zopakujte si históriu umelej inteligencie a strojového učenia prečítaním [tejto lekcie](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Vyberte si prvok zo sketchnote na začiatku tejto alebo predchádzajúcej lekcie a podrobnejšie si o ňom zistite viac, aby ste porozumeli kultúrnemu kontextu, ktorý ovplyvnil jeho vývoj.
 
-**Úloha**: [Game Jam](assignment.md)
+**Zadanie**: [Game Jam](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,68 +1,76 @@
-# Innebygginger
+# Embeddinger
 
-## [Quiz før forelesning](https://ff-quizzes.netlify.app/en/ai/quiz/27)
+## [Quiz før forelesningen](https://ff-quizzes.netlify.app/en/ai/quiz/27)
 
-Når vi trente klassifikatorer basert på BoW eller TF/IDF, jobbet vi med høy-dimensjonale bag-of-words-vektorer med lengde `vocab_size`, og vi konverterte eksplisitt fra lav-dimensjonale posisjonsrepresentasjonsvektorer til sparsomme én-hot-representasjoner. Denne én-hot-representasjonen er imidlertid ikke minneeffektiv. I tillegg behandles hvert ord uavhengig av hverandre, dvs. én-hot-kodede vektorer uttrykker ingen semantisk likhet mellom ord.
+Da vi trente klassifikatorer basert på BoW eller TF/IDF, arbeidet vi med høytdimensjonale bag-of-words-vektorer med lengde `vocab_size`, og vi konverterte eksplisitt fra lavtdimensjonale posisjonsrepresentasjonsvektorer til sparsomme one-hot-representasjoner. Denne one-hot-representasjonen er imidlertid ikke minneeffektiv. I tillegg behandles hvert ord uavhengig av de andre, det vil si at one-hot-kodede vektorer ikke uttrykker noen semantisk likhet mellom ord.
 
-Ideen med **innebygging** er å representere ord med lavere-dimensjonale tette vektorer, som på en eller annen måte reflekterer den semantiske betydningen av et ord. Vi vil senere diskutere hvordan man bygger meningsfulle ordinnebygginger, men for nå kan vi bare tenke på innebygginger som en måte å redusere dimensjonaliteten til en ordvektor.
+Tanken bak **embedding** er å representere ord med lavere dimensjonale, tette vektorer som på en eller annen måte gjenspeiler den semantiske betydningen av et ord. Senere skal vi diskutere hvordan vi kan lage meningsfulle ordembeddinger, men foreløpig kan vi tenke på embeddinger som en måte å redusere dimensjonaliteten til en ordvektor på.
 
-Så, innebyggingslaget vil ta et ord som input og produsere en output-vektor med spesifisert `embedding_size`. På en måte er det veldig likt et `Linear`-lag, men i stedet for å ta en én-hot-kodet vektor, vil det kunne ta et ordnummer som input, slik at vi kan unngå å lage store én-hot-kodede vektorer.
+Embedding-laget tar altså et ord som inndata og produserer en utgangsvektor med angitt `embedding_size`. På en måte ligner det svært på et `Linear` lag, men i stedet for å ta en one-hot-kodet vektor kan det ta et ordnummer som inndata, slik at vi slipper å lage store one-hot-kodede vektorer.
 
-Ved å bruke et innebyggingslag som første lag i vårt klassifikatornettverk, kan vi bytte fra en bag-of-words til **embedding bag**-modell, hvor vi først konverterer hvert ord i teksten vår til tilsvarende innebygging, og deretter beregner en aggregatfunksjon over alle disse innebyggingene, som `sum`, `average` eller `max`.  
+Ved å bruke et embedding-lag som det første laget i klassifikatornettverket vårt kan vi gå fra en bag-of-words-modell til en **embedding bag** -modell, der vi først konverterer hvert ord i teksten til den tilsvarende embeddingen og deretter beregner en aggregert funksjon over alle disse embeddingene, for eksempel `sum`, `average` eller `max`.  
 
-![Bilde som viser en innebyggingsklassifikator for fem sekvensord.](../../../../../translated_images/no/embedding-classifier-example.b77f021a7ee67eee.webp)
+![Bilde som viser en embedding-klassifikator for fem sekvensord.](../../../../../translated_images/no/embedding-classifier-example.b77f021a7ee67eee.webp)
 
 > Bilde av forfatteren
 
-## ✍️ Øvelser: Innebygginger
+## ✍️ Øvelser: Embeddinger
 
 Fortsett læringen i følgende notatbøker:
-* [Innebygginger med PyTorch](EmbeddingsPyTorch.ipynb)
-* [Innebygginger med TensorFlow](EmbeddingsTF.ipynb)
+* [Embeddinger med PyTorch](EmbeddingsPyTorch.ipynb)
+* [Embeddinger med TensorFlow](EmbeddingsTF.ipynb)
 
-## Semantiske innebygginger: Word2Vec
+## Semantiske embeddinger: Word2Vec
 
-Mens innebyggingslaget lærte å kartlegge ord til vektorrepresentasjon, hadde denne representasjonen imidlertid ikke nødvendigvis mye semantisk mening. Det ville vært fint å lære en vektorrepresentasjon slik at lignende ord eller synonymer tilsvarer vektorer som er nær hverandre i henhold til en eller annen vektordistanse (f.eks. Euklidsk distanse).
+Embedding-laget lærte å avbilde ord til vektorreprsentasjoner, men denne representasjonen hadde ikke nødvendigvis særlig semantisk betydning. Det hadde vært fint å lære en vektorreprsentasjon der lignende ord eller synonymer tilsvarer vektorer som ligger nær hverandre målt med en eller annen vektoravstand (f.eks. euklidsk avstand).
 
-For å oppnå dette må vi forhåndstrene innebyggingsmodellen vår på en stor samling tekst på en spesifikk måte. En måte å trene semantiske innebygginger på kalles [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Det er basert på to hovedarkitekturer som brukes til å produsere en distribuert representasjon av ord:
+For å gjøre det må vi forhåndstrene embedding-modellen på en stor tekstsamling på en bestemt måte. En måte å trene semantiske embeddinger på kalles [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Den bygger på to hovedarkitekturer som brukes til å lage en distribuert representasjon av ord:
 
- - **Continuous bag-of-words** (CBoW) — i denne arkitekturen trener vi modellen til å forutsi et ord fra den omkringliggende konteksten. Gitt ngrammet $(W_{-2},W_{-1},W_0,W_1,W_2)$, er målet for modellen å forutsi $W_0$ fra $(W_{-2},W_{-1},W_1,W_2)$.
- - **Continuous skip-gram** er motsatt av CBoW. Modellen bruker det omkringliggende vinduet av kontekstord til å forutsi det nåværende ordet.
+ - **Kontinuerlig bag-of-words** (CBoW) — i denne arkitekturen trener vi modellen til å forutsi et ord ut fra den omkringliggende konteksten. Gitt n-grammet $(W_{-2},W_{-1},W_0,W_1,W_2)$, er målet for modellen å forutsi $W_0$ ut fra $(W_{-2},W_{-1},W_1,W_2)$.
+ - **Skip-gram** snur CBoW-oppgaven på hodet: den bruker det gjeldende ordet til å forutsi ord i den omkringliggende konteksten.
 
-CBoW er raskere, mens skip-gram er tregere, men gjør en bedre jobb med å representere sjeldne ord.
+CBoW er raskere, mens skip-gram er langsommere, men gjør en bedre jobb med å representere sjeldne ord.
 
-![Bilde som viser både CBoW- og Skip-Gram-algoritmer for å konvertere ord til vektorer.](../../../../../translated_images/no/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
+![Bilde som viser både CBoW- og Skip-Gram-algoritmene for å konvertere ord til vektorer.](../../../../../translated_images/no/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
 > Bilde fra [denne artikkelen](https://arxiv.org/pdf/1301.3781.pdf)
 
-Forhåndstrente Word2Vec-innebygginger (samt andre lignende modeller, som GloVe) kan også brukes i stedet for innebyggingslag i nevrale nettverk. Imidlertid må vi håndtere vokabularer, fordi vokabularet som ble brukt til å forhåndstrene Word2Vec/GloVe sannsynligvis vil avvike fra vokabularet i vår tekstkorpus. Ta en titt på notatbøkene ovenfor for å se hvordan dette problemet kan løses.
+Forhåndstrente Word2Vec-embeddinger (samt andre lignende modeller, som GloVe,) kan også brukes i stedet for embedding-laget i nevrale nettverk. Vi må imidlertid håndtere ordforrådene, fordi ordforrådet som ble brukt til å forhåndstrene Word2Vec/GloVe sannsynligvis er forskjellig fra ordforrådet i tekstkorpuset vårt. Se på notatbøkene ovenfor for å finne ut hvordan dette problemet kan løses.
 
-## Kontekstuelle innebygginger
+## Kontekstuelle embeddinger
 
-En viktig begrensning med tradisjonelle forhåndstrente innebyggingsrepresentasjoner som Word2Vec er problemet med ordsanse-diskriminering. Mens forhåndstrente innebygginger kan fange noe av betydningen av ord i kontekst, er hver mulig betydning av et ord kodet inn i den samme innebyggingen. Dette kan skape problemer i nedstrømsmodeller, siden mange ord, som ordet 'play', har forskjellige betydninger avhengig av konteksten de brukes i.
+En viktig begrensning ved tradisjonelle forhåndstrente embedding-representasjoner, som Word2Vec, er problemet med å skille mellom ulike betydninger av et ord. Selv om forhåndstrente embeddinger kan fange opp noe av betydningen til ord i en kontekst, kodes alle mulige betydninger av et ord inn i den samme embeddingen. Dette kan skape problemer i modeller som bruker embeddingene videre, siden mange ord, som «play», har ulike betydninger avhengig av konteksten de brukes i.
 
-For eksempel har ordet 'play' i disse to forskjellige setningene ganske forskjellige betydninger:
+For eksempel har ordet «play» ganske forskjellig betydning i disse to setningene:
 
-- Jeg dro på en **forestilling** på teateret.
+- Jeg dro for å se et **teaterstykke** på teateret.
 - John vil **leke** med vennene sine.
 
-De forhåndstrente innebyggingene ovenfor representerer begge disse betydningene av ordet 'play' i den samme innebyggingen. For å overvinne denne begrensningen må vi bygge innebygginger basert på **språkmodellen**, som er trent på en stor tekstkorpus og *vet* hvordan ord kan settes sammen i forskjellige kontekster. Diskusjon om kontekstuelle innebygginger er utenfor rammen for denne opplæringen, men vi vil komme tilbake til dem når vi snakker om språkmodeller senere i kurset.
+De forhåndstrente embeddingene ovenfor representerer begge disse betydningene av ordet «play» i den samme embeddingen. For å overvinne denne begrensningen må vi lage embeddinger basert på **språkmodellen**, som er trent på et stort tekstkorpus, og som *vet* hvordan ord kan settes sammen i ulike kontekster. En diskusjon av kontekstuelle embeddinger ligger utenfor omfanget av denne veiledningen, men vi kommer tilbake til dem når vi snakker om språkmodeller senere i kurset.
 
 ## Konklusjon
 
-I denne leksjonen oppdaget du hvordan du kan bygge og bruke innebyggingslag i TensorFlow og Pytorch for bedre å reflektere den semantiske betydningen av ord.
+I denne leksjonen lærte du hvordan du kan lage og bruke embedding-lag i TensorFlow og PyTorch for bedre å gjenspeile ordenes semantiske betydninger.
 
 ## 🚀 Utfordring
 
-Word2Vec har blitt brukt til noen interessante applikasjoner, inkludert generering av sangtekster og poesi. Ta en titt på [denne artikkelen](https://www.politetype.com/blog/word2vec-color-poems) som viser hvordan forfatteren brukte Word2Vec til å generere poesi. Se også [denne videoen av Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) for å oppdage en annen forklaring på denne teknikken. Prøv deretter å bruke disse teknikkene på din egen tekstkorpus, kanskje hentet fra Kaggle.
+Word2Vec har blitt brukt til noen interessante bruksområder, blant annet til å generere sangtekster og poesi. Ta en titt på [denne artikkelen](https://www.politetype.com/blog/word2vec-color-poems) som går gjennom hvordan forfatteren brukte Word2Vec til å generere poesi. Se også [denne videoen av Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) for å få en annen forklaring på teknikken. Prøv deretter å bruke disse teknikkene på ditt eget tekstkorpus, kanskje hentet fra Kaggle.
 
-## [Quiz etter forelesning](https://ff-quizzes.netlify.app/en/ai/quiz/28)
+## Valgfritt tillegg: Sammenlign embeddinger på din egen datamaskin
 
-## Gjennomgang & Selvstudium
+Hvis du vil se en moderne embedding-modell ved siden av en enkel bag-of-words-modell, kan du prøve det valgfrie [Sammenlign embeddinger med en lokal modell](../../X-Extras/X4-Embeddings/README.md) laboratoriet. Det kjører en liten modell med Foundry Local på din egen datamaskin, krever ingen konto eller nøkkel og laster bare ned omtrent 495 MB hvis du samtykker. Ingenting annet i kurset er avhengig av det.
 
-Les gjennom denne artikkelen om Word2Vec: [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/pdf/1301.3781.pdf)
+## [Quiz etter forelesningen](https://ff-quizzes.netlify.app/en/ai/quiz/28)
+
+## Repetisjon og selvstudium
+
+Les denne artikkelen om Word2Vec: [Effektiv estimering av ordrepresentasjoner i vektorrom](https://arxiv.org/pdf/1301.3781.pdf)
 
 ## [Oppgave: Notatbøker](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

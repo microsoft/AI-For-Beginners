@@ -1,96 +1,113 @@
 # Viktorinos
 
-Šios viktorinos yra prieš ir po paskaitų skirtos AI mokymo programai, esančiai https://aka.ms/ai-beginners
+Šios viktorinos – tai paskaitų prieš ir po jų vykdomos AI mokymo programos viktorinos, kurias rasite adresu https://aka.ms/ai-beginners
 
-## Kaip pridėti išverstą viktorinų rinkinį
+## Išversto viktorinų rinkinio pridėjimas
 
-Pridėkite viktorinų vertimą, sukurdami atitinkamas viktorinų struktūras aplanke `assets/translations`. Pagrindinės viktorinos yra aplanke `assets/translations/en`. Viktorinų rinkiniai yra suskirstyti pagal pamokas. Įsitikinkite, kad numeracija atitinka tinkamą viktorinų skyrių. Šioje mokymo programoje iš viso yra 40 viktorinų, numeracija prasideda nuo 0.
+Pridėkite viktorinos vertimą sukurdami atitinkamas viktorinų struktūras `assets/translations` aplankuose. Pagrindinės viktorinos yra faile `assets/translations/en`. Šios viktorinos suskirstytos į kelias grupes pagal pamokas. Būtinai suderinkite numeraciją su atitinkama viktorinų dalimi. Šioje mokymo programoje yra 48 viktorinos: po vieną prieš paskaitą ir po jos kiekvienai iš 24 pamokų.
 
-Po vertimo redagavimo, redaguokite failą `index.js` vertimo aplanke, kad importuotumėte visus failus pagal `en` aplanko konvencijas.
+Išvertę tekstus, redaguokite vertimų aplanke esantį failą index.js, kad importuotumėte visus failus pagal `en`.
 
-Redaguokite failą `index.js` aplanke `assets/translations`, kad importuotumėte naujus išverstus failus.
+Redaguokite failą `index.js` aplanke `assets/translations` , kad importuotumėte naujus išverstus failus.
 
-Tada redaguokite išskleidžiamąjį meniu faile `App.vue` šiame projekte, kad pridėtumėte savo kalbą. Suderinkite lokalizuotą santrumpą su savo kalbos aplanko pavadinimu.
+Tada redaguokite šiame programėlės `App.vue` išskleidžiamajame sąraše esantį meniu ir pridėkite savo kalbą. Lokalizuotą santrumpą suderinkite su savo kalbos aplanko pavadinimu.
 
-Galiausiai, redaguokite visus viktorinų nuorodas išverstose pamokose, jei jos egzistuoja, kad įtrauktumėte šią lokalizaciją kaip užklausos parametrą: pavyzdžiui, `?loc=fr`.
+Galiausiai, jei išverstose pamokose yra viktorinų nuorodų, redaguokite jas visas, kad įtrauktumėte šią lokalę kaip užklausos parametrą: `?loc=fr` pavyzdžiui.
 
-## Projekto nustatymas
+## Projekto sąranka
+
+Naudokite Node.js 24 LTS. Programėlėje naudojami Vue 3 ir Vite. Viktorinos tekstas lieka
+esamuose vertimų failuose; šiems failams pasirinkti Vue I18n nereikia.
 
 ```
-npm install
+npm ci
 ```
 
-### Kompiliavimas ir greitas perkrovimas kūrimui
+### Sukompiliuoja ir įjungia tiesioginį perkrovimą kūrimo aplinkoje
 
 ```
 npm run serve
 ```
 
-### Kompiliavimas ir minimizavimas gamybai
+### Sukompiliuoja ir sumažina kodą produkcinei aplinkai
 
 ```
 npm run build
 ```
 
-### Failų tikrinimas ir taisymas
+### Patikrina kodą
 
 ```
 npm run lint
 ```
 
-### Konfigūracijos pritaikymas
+Norėdami pritaikyti galimus pataisymus, paleiskite `npm run lint -- --fix`.
 
-Žiūrėkite [Konfigūracijos nuorodą](https://cli.vuejs.org/config/).
+### Išbando produkcinę programėlę
 
-Kreditas: Dėkojame originalios šios viktorinų programėlės versijos autoriui: https://github.com/arpan45/simple-quiz-vue
+```
+npx playwright install chromium
+npm run build
+npm test
+```
+
+Naršyklės testai apima naršymą tarp viktorinų, vertinimą, kalbos pasirinkimą ir
+nepalaikomus kalbos parametrus. Paleiskite `npm audit --audit-level=low` kad patikrintumėte
+abi vykdymo ir kūrimo priklausomybes dėl žinomų pažeidžiamumų.
+
+### Konfigūracijos tinkinimas
+
+Žr. [Vite konfigūracijos žinyną](https://vite.dev/config/).
+
+Padėka: dėkojame už pradinę šios viktorinų programėlės versiją: https://github.com/arpan45/simple-quiz-vue
 
 ## Diegimas į Azure
 
-Štai žingsnis po žingsnio vadovas, kaip pradėti:
+Štai nuoseklus vadovas, padėsiantis pradėti:
 
-1. Fork'inkite GitHub saugyklą  
-Įsitikinkite, kad jūsų statinės žiniatinklio programos kodas yra jūsų GitHub saugykloje. Fork'inkite šią saugyklą.
+1. Sukurkite GitHub saugyklos kopiją
+Įsitikinkite, kad jūsų statinės žiniatinklio programėlės kodas yra GitHub saugykloje. Sukurkite šios saugyklos kopiją.
 
-2. Sukurkite Azure Static Web App  
-- Susikurkite [Azure paskyrą](http://azure.microsoft.com)  
-- Eikite į [Azure portalą](https://portal.azure.com)  
-- Spustelėkite „Create a resource“ ir ieškokite „Static Web App“.  
-- Spustelėkite „Create“.  
+2. Sukurkite Azure statinę žiniatinklio programėlę
+- Sukurkite [Azure paskyrą](http://azure.microsoft.com)
+- Eikite į [Azure portalą](https://portal.azure.com) 
+- Spustelėkite „Create a resource“ ir ieškokite „Static Web App“.
+- Spustelėkite „Create“.
 
-3. Konfigūruokite Static Web App  
-- Pagrindai: Prenumerata: Pasirinkite savo Azure prenumeratą.  
-- Išteklių grupė: Sukurkite naują išteklių grupę arba naudokite esamą.  
-- Pavadinimas: Nurodykite savo statinės žiniatinklio programos pavadinimą.  
-- Regionas: Pasirinkite regioną, artimiausią jūsų vartotojams.  
+3. Sukonfigūruokite statinę žiniatinklio programėlę
+- Pagrindiniai parametrai: Prenumerata: pasirinkite savo Azure prenumeratą.
+- Išteklių grupė: sukurkite naują išteklių grupę arba naudokite esamą.
+- Pavadinimas: nurodykite statinės žiniatinklio programėlės pavadinimą.
+- Regionas: pasirinkite regioną, esantį arčiausiai jūsų naudotojų.
 
-- #### Diegimo detalės:  
-- Šaltinis: Pasirinkite „GitHub“.  
-- GitHub paskyra: Suteikite Azure prieigą prie savo GitHub paskyros.  
-- Organizacija: Pasirinkite savo GitHub organizaciją.  
-- Saugykla: Pasirinkite saugyklą, kurioje yra jūsų statinė žiniatinklio programa.  
-- Šaka: Pasirinkite šaką, iš kurios norite diegti.  
+- #### Diegimo informacija:
+- Šaltinis: pasirinkite „GitHub“.
+- GitHub paskyra: suteikite Azure prieigą prie savo GitHub paskyros.
+- Organizacija: pasirinkite savo GitHub organizaciją.
+- Saugykla: pasirinkite saugyklą, kurioje yra statinė žiniatinklio programėlė.
+- Šaka: pasirinkite šaką, iš kurios norite diegti.
 
-- #### Kūrimo detalės:  
-- Kūrimo šablonai: Pasirinkite sistemą, su kuria sukurta jūsų programa (pvz., React, Angular, Vue ir kt.).  
-- Programos vieta: Nurodykite aplanką, kuriame yra jūsų programos kodas (pvz., / jei jis yra šakniniame aplanke).  
-- API vieta: Jei turite API, nurodykite jos vietą (neprivaloma).  
-- Išvesties vieta: Nurodykite aplanką, kuriame sugeneruojama kūrimo išvestis (pvz., build arba dist).  
+- #### Kūrimo parametrai:
+- Kūrimo išankstiniai nustatymai: pasirinkite karkasą, su kuriuo sukurta jūsų programėlė (pvz., React, Angular, Vue ir kt.).
+- Programėlės vieta: nurodykite aplanką, kuriame yra programėlės kodas (pvz., / jei jis yra šakniniame aplanke).
+- API vieta: jei turite API, nurodykite jos vietą (pasirenkama).
+- Ivesties vieta: nurodykite aplanką, kuriame sukuriami kompiliavimo rezultatai (pvz., build arba dist).
 
-4. Peržiūrėkite ir sukurkite  
-Peržiūrėkite savo nustatymus ir spustelėkite „Create“. Azure sukurs reikalingus išteklius ir sukurs GitHub Actions darbo eigą jūsų saugykloje.
+4. Peržiūrėkite ir sukurkite
+Peržiūrėkite nustatymus ir spustelėkite „Create“. Azure nustatys reikiamus išteklius ir jūsų saugykloje sukurs GitHub Actions darbo eigą.
 
-5. GitHub Actions darbo eiga  
-Azure automatiškai sukurs GitHub Actions darbo eigos failą jūsų saugykloje (.github/workflows/azure-static-web-apps-<name>.yml). Ši darbo eiga tvarkys kūrimo ir diegimo procesą.
+5. GitHub Actions darbo eiga
+Azure automatiškai sukurs GitHub Actions darbo eigos failą jūsų saugykloje (.github/workflows/azure-static-web-apps-<name>.yml). Ši darbo eiga atliks kūrimo ir diegimo procesą.
 
-6. Stebėkite diegimą  
-Eikite į „Actions“ skirtuką savo GitHub saugykloje.  
-Turėtumėte matyti veikiančią darbo eigą. Ši darbo eiga sukurs ir įdiegs jūsų statinę žiniatinklio programą į Azure.  
-Kai darbo eiga bus baigta, jūsų programa bus pasiekiama nurodytu Azure URL adresu.
+6. Stebėkite diegimą
+Eikite į savo GitHub saugyklos skirtuką „Actions“.
+Turėtumėte matyti vykdomą darbo eigą. Ji sukurs ir įdiegs jūsų statinę žiniatinklio programėlę Azure aplinkoje.
+Kai darbo eiga bus baigta, jūsų programėlė bus pasiekiama nurodytu Azure URL adresu.
 
-### Pavyzdinis darbo eigos failas
+### Darbo eigos failo pavyzdys
 
-Štai pavyzdys, kaip gali atrodyti GitHub Actions darbo eigos failas:  
-name: Azure Static Web Apps CI/CD  
+Štai, kaip galėtų atrodyti GitHub Actions darbo eigos failas:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -119,11 +136,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Papildomi ištekliai  
-- [Azure Static Web Apps dokumentacija](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions dokumentacija](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Papildomi ištekliai
+- [Azure Static Web Apps dokumentacija](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions dokumentacija](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,13 +2,19 @@
 
 ## Jak nahlásit problémy a získat pomoc  
 
-Tento projekt používá GitHub Issues ke sledování chyb a požadavků na funkce. Před nahlášením nového problému prosím prohledejte stávající problémy, abyste se vyhnuli duplicitám. Pro nové problémy nahlaste svou chybu nebo požadavek na funkci jako nový Issue.
+Tento projekt používá GitHub Issues ke sledování chyb a požadavků na funkce. Před podáním nových hlášení vyhledejte existující 
+problémy, abyste předešli duplicitám. U nových hlášení nahlaste chybu nebo 
+požadavek na funkci jako nový problém.
 
-Pro pomoc a dotazy týkající se používání tohoto projektu využijte Diskusní fóra.
+S žádostmi o pomoc a dotazy týkajícími se používání tohoto projektu se obracejte na diskuzní fóra.
 
-## Podpora podle zásad společnosti Microsoft  
+## Zásady podpory společnosti Microsoft  
 
-Podpora pro tento projekt je omezena na výše uvedené zdroje.
+Podpora tohoto projektu je omezena na výše uvedené zdroje.
 
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,79 +1,117 @@
-# Multi-Modální Sítě
+# Multimodální sítě
 
-Po úspěchu modelů transformerů při řešení úloh NLP byly stejné nebo podobné architektury aplikovány na úlohy počítačového vidění. Roste zájem o vytváření modelů, které by *kombinovaly* schopnosti vidění a přirozeného jazyka. Jedním z takových pokusů je práce OpenAI, která vytvořila modely CLIP a DALL.E.
+Po úspěchu modelů transformerů při řešení úloh NLP byly podobné architektury použity také v počítačovém vidění. Multimodální modely kombinují různé druhy dat, například obrázky a text. V této lekci představíme CLIP, který přiřazuje text k obrázkům, a poté generátory, které vytvářejí obrázky z textu: DALL·E (vyřazený model, zde ponechaný jako historická ukázka) a hostované modely převodu textu na obrázek, které jej nahradily.
 
-## Kontrastní Předtrénování Obrázků (CLIP)
+## Kontrastivní předtrénování jazyka a obrazu (CLIP)
 
-Hlavní myšlenkou CLIP je schopnost porovnávat textové výzvy s obrázkem a určit, jak dobře obrázek odpovídá dané výzvě.
+Hlavní myšlenkou CLIP je porovnat textové zadání s obrázkem a určit, nakolik obrázek zadání odpovídá.
 
-![CLIP Architektura](../../../../../translated_images/cs/clip-arch.b3dbf20b4e8ed8be.webp)
+![CLIP používá samostatné kodéry obrázků a textu k porovnávání spárovaných reprezentací](../../../../../translated_images/cs/clip-arch.b3dbf20b4e8ed8be.webp)
 
-> *Obrázek z [tohoto blogového příspěvku](https://openai.com/blog/clip/)*
+> *Obrázek z [blogového příspěvku OpenAI o CLIP](https://openai.com/index/clip/)*
 
-Model je trénován na obrázcích získaných z internetu a jejich popiscích. Pro každou dávku vezmeme N párů (obrázek, text) a převedeme je na vektorové reprezentace I, ..., I / T, ..., T. Tyto reprezentace jsou následně spárovány. Ztrátová funkce je definována tak, aby maximalizovala kosinovou podobnost mezi vektory odpovídajícími jednomu páru (např. I a T) a minimalizovala kosinovou podobnost mezi všemi ostatními páry. Proto se tento přístup nazývá **kontrastní**.
+Model se trénuje na obrázcích získaných z internetu a jejich popiscích. Pro každou dávku vezmeme N dvojic (obrázek, text), a převedeme je na vektorové reprezentace I<sub>1</sub>,..., I<sub>N</sub> / T<sub>1</sub>, ..., T<sub>N</sub>. Tyto reprezentace se pak vzájemně porovnají. Ztrátová funkce je definována tak, aby maximalizovala kosinovou podobnost mezi vektory odpovídajícími jedné dvojici (např. I<sub>i</sub> a T<sub>i</sub>), a minimalizovala kosinovou podobnost mezi všemi ostatními dvojicemi. Proto se tento přístup nazývá **kontrastivní**.
 
-Model/knihovna CLIP je dostupná na [GitHubu OpenAI](https://github.com/openai/CLIP). Přístup je popsán v [tomto blogovém příspěvku](https://openai.com/blog/clip/) a podrobněji v [tomto článku](https://arxiv.org/pdf/2103.00020.pdf).
+Model CLIP a knihovna jsou dostupné v [repozitáři OpenAI na GitHubu](https://github.com/openai/CLIP). Tento přístup je popsán v [blogovém příspěvku OpenAI o CLIP](https://openai.com/index/clip/)a podrobněji v článku [Učení přenositelných vizuálních modelů z dohledu přirozeného jazyka](https://arxiv.org/pdf/2103.00020.pdf).
 
-Jakmile je model předtrénován, můžeme mu předložit dávku obrázků a textových výzev, a vrátí tensor s pravděpodobnostmi. CLIP lze použít pro několik úloh:
+Po předtrénování tohoto modelu mu můžeme předložit obrázky a textová zadání a získat skóre podobnosti. Použitím softmaxu na skóre získáme relativní hodnoty pro zadané kandidáty, nikoli kalibrované pravděpodobnosti, že je popis pravdivý. Skóre a predikce závisí na zvolených zadáních a alternativách. CLIP lze použít pro několik úloh:
 
-**Klasifikace Obrázků**
+**Klasifikace obrázků**
 
-Předpokládejme, že potřebujeme klasifikovat obrázky například na kočky, psy a lidi. V tomto případě můžeme modelu předložit obrázek a sérii textových výzev: "*obrázek kočky*", "*obrázek psa*", "*obrázek člověka*". Ve výsledném vektoru s 3 pravděpodobnostmi stačí vybrat index s nejvyšší hodnotou.
+Předpokládejme, že potřebujeme klasifikovat obrázky například na kočky, psy a lidi. V takovém případě můžeme modelu předat obrázek a několik textových zadání: "*obrázek kočky*", "*obrázek psa*", "*obrázek člověka*". Vyberte zadání s nejvyšším skóre podobnosti, ale mějte na paměti, že správný popis nemusí být mezi nabízenými možnostmi.
 
-![CLIP pro Klasifikaci Obrázků](../../../../../translated_images/cs/clip-class.3af42ef0b2b19369.webp)
+![Stejné schéma CLIP: každý obrázek se porovnává se všemi textovými zadáními v mřížce; klasifikace vybere nejvyšší skóre v řádku daného obrázku](../../../../../translated_images/cs/clip-class.3af42ef0b2b19369.webp)
 
-> *Obrázek z [tohoto blogového příspěvku](https://openai.com/blog/clip/)*
+> *Obrázek z [blogového příspěvku OpenAI o CLIP](https://openai.com/index/clip/)*
 
-**Vyhledávání Obrázků na Základě Textu**
+**Vyhledávání obrázků podle textu**
 
-Můžeme také udělat opak. Pokud máme kolekci obrázků, můžeme tuto kolekci předložit modelu spolu s textovou výzvou – model nám vrátí obrázek, který je nejpodobnější dané výzvě.
+Můžeme postupovat i opačně. Pokud máme sbírku obrázků, předáme ji modelu spolu s textovým zadáním – výsledkem bude obrázek, který se danému zadání nejvíce podobá.
 
-## ✍️ Příklad: [Použití CLIP pro Klasifikaci Obrázků a Vyhledávání Obrázků](../../../../../lessons/X-Extras/X1-MultiModal/Clip.ipynb)
+## ✍️ Příklad: [Použití CLIP ke klasifikaci obrázků a vyhledávání obrázků](Clip.ipynb)
 
-Otevřete notebook [Clip.ipynb](../../../../../lessons/X-Extras/X1-MultiModal/Clip.ipynb), abyste viděli CLIP v akci.
+Otevřete [Clip.ipynb](Clip.ipynb) sešit a podívejte se na CLIP v praxi.
 
-## Generování Obrázků s VQGAN+CLIP
+## Generování obrázků pomocí VQGAN+CLIP
 
-CLIP lze také použít pro **generování obrázků** na základě textové výzvy. K tomu potřebujeme **generátorový model**, který bude schopen generovat obrázky na základě nějakého vektorového vstupu. Jedním z takových modelů je [VQGAN](https://compvis.github.io/taming-transformers/) (Vector-Quantized GAN).
+CLIP lze použít také ke **generování obrázků** z textového zadání. K tomu potřebujeme **generativní model** schopný generovat obrázky na základě vektorového vstupu. Jeden z takových modelů se nazývá [VQGAN](https://compvis.github.io/taming-transformers/) (GAN s vektorovou kvantizací).
 
-Hlavní myšlenky VQGAN, které jej odlišují od běžného [GAN](../../4-ComputerVision/10-GANs/README.md), jsou následující:
-* Použití autoregresivní transformerové architektury k vytvoření sekvence vizuálních částí bohatých na kontext, které tvoří obrázek. Tyto vizuální části se učí pomocí [CNN](../../4-ComputerVision/07-ConvNets/README.md).
-* Použití diskriminátoru sub-obrázků, který detekuje, zda jsou části obrázku "reálné" nebo "falešné" (na rozdíl od přístupu "vše nebo nic" u tradičního GAN).
+Přístup VQGAN kombinuje konvoluční kodér a dekodér obrázků s naučenou **kódovou knihou**, – souborem opakovaně použitelných částí obrázků. Během trénování pomáhá dekodéru vytvářet realistické detaily diskriminátor založený na výřezech **diskriminátor** pomáhá dekodéru vytvářet realistické detaily. Jde o síť, která posuzuje, zda každý výřez obrázku vypadá skutečně. Autoregresní transformer se pak učí předpovídat posloupnosti položek kódové knihy, což umožňuje původnímu modelu generovat nové obrázky. Samostatná optimalizace řízená CLIP může použít dekodér, aniž by vzorkovala výstupy z tohoto transformeru.
 
-Více o VQGAN se dozvíte na webu [Taming Transformers](https://compvis.github.io/taming-transformers/).
+Více informací o VQGAN najdete na webu [Taming Transformers](https://compvis.github.io/taming-transformers/) .
 
-Jedním z důležitých rozdílů mezi VQGAN a tradičním GAN je, že tradiční GAN může vytvořit slušný obrázek z jakéhokoli vstupního vektoru, zatímco VQGAN pravděpodobně vytvoří obrázek, který nebude koherentní. Proto je třeba dále řídit proces tvorby obrázku, což lze provést pomocí CLIP.
+VQGAN ani běžný GAN nezaručují, že každý vstup povede ke smysluplnému obrázku. Řízení pomocí CLIP umožňuje nasměrovat generování k textovému popisu, ale nezaručuje, že mu výsledek bude odpovídat.
 
-![VQGAN+CLIP Architektura](../../../../../translated_images/cs/vqgan.5027fe05051dfa31.webp)
+![Generátor vytvoří obrázek, který CLIP porovná s textovým zadáním; toto porovnání řídí optimalizaci](../../../../../translated_images/cs/vqgan.5027fe05051dfa31.webp)
 
-Pro generování obrázku odpovídajícího textové výzvě začneme s nějakým náhodným kódovacím vektorem, který je předán přes VQGAN k vytvoření obrázku. Poté je použit CLIP k vytvoření ztrátové funkce, která ukazuje, jak dobře obrázek odpovídá textové výzvě. Cílem je minimalizovat tuto ztrátu pomocí zpětné propagace k úpravě parametrů vstupního vektoru.
+Abychom vygenerovali obrázek odpovídající textovému zadání, začneme náhodným vektorem kódování, který předáme modelu VQGAN a získáme obrázek. CLIP pak vypočítá ztrátovou funkci vyjadřující, nakolik obrázek odpovídá textovému zadání. Cílem je tuto ztrátu minimalizovat a pomocí zpětného šíření upravovat parametry vstupního vektoru.
 
-Skvělá knihovna, která implementuje VQGAN+CLIP, je [Pixray](http://github.com/pixray/pixray).
+Knihovna, která implementovala VQGAN+CLIP, se jmenovala [Pixray](https://github.com/pixray/pixray). Její hlavní větev se od roku 2022 nezměnila, proto ji berte jako historickou ukázku, nikoli jako nástroj, se kterým byste měli začínat.
 
-![Obrázek vytvořený Pixray](../../../../../translated_images/cs/a_closeup_watercolor_portrait_of_young_male_teacher_of_literature_with_a_book.2384968e9db8a0d0.webp) |  ![Obrázek vytvořený Pixray](../../../../../translated_images/cs/a_closeup_oil_portrait_of_young_female_teacher_of_computer_science_with_a_computer.e0b6495f210a4390.webp) | ![Obrázek vytvořený Pixray](../../../../../translated_images/cs/a_closeup_oil_portrait_of_old_male_teacher_of_math.5362e67aa7fc2683.webp)
+![Obrázek vytvořený pomocí Pixray](../../../../../translated_images/cs/a_closeup_watercolor_portrait_of_young_male_teacher_of_literature_with_a_book.2384968e9db8a0d0.webp) |  ![Obrázek vytvořený pomocí Pixray](../../../../../translated_images/cs/a_closeup_oil_portrait_of_young_female_teacher_of_computer_science_with_a_computer.e0b6495f210a4390.webp) | ![Obrázek vytvořený pomocí Pixray](../../../../../translated_images/cs/a_closeup_oil_portrait_of_old_male_teacher_of_math.5362e67aa7fc2683.webp)
 ----|----|----
-Obrázek vytvořený na základě výzvy *detailní akvarelový portrét mladého učitele literatury s knihou* | Obrázek vytvořený na základě výzvy *detailní olejový portrét mladé učitelky informatiky s počítačem* | Obrázek vytvořený na základě výzvy *detailní olejový portrét starého učitele matematiky před tabulí*
+Obrázek vygenerovaný ze zadání *akvarelový portrét mladého učitele literatury s knihou, detailní záběr* | Obrázek vygenerovaný ze zadání *olejový portrét mladé učitelky informatiky s počítačem, detailní záběr* | Obrázek vygenerovaný ze zadání *olejový portrét staršího učitele matematiky před tabulí, detailní záběr*
 
-> Obrázky z kolekce **Umělí Učitelé** od [Dmitry Soshnikov](http://soshnikov.com)
+> Obrázky ze sbírky **Umělí učitelé** od [Dmitrije Soshnikova](http://soshnikov.com)
 
-## DALL-E
-### [DALL-E 1](https://openai.com/research/dall-e)
-DALL-E je verze GPT-3 trénovaná na generování obrázků z výzev. Byl trénován s 12 miliardami parametrů.
+## DALL·E (vyřazený) a co jej nahradilo
 
-Na rozdíl od CLIP přijímá DALL-E text i obrázek jako jeden tok tokenů pro obrázky i text. Proto lze z více výzev generovat obrázky na základě textu.
+DALL·E byla první široce známá rodina modelů OpenAI pro převod textu na obrázek. Je **vyřazená**, a dnes ji tedy nelze spustit. Přesto stojí za to ji znát jako historický milník, protože obě verze využívaly odlišné principy.
 
-### [DALL-E 2](https://openai.com/dall-e-2)
-Hlavní rozdíl mezi DALL.E 1 a 2 je, že DALL.E 2 generuje realističtější obrázky a umění.
+* **DALL·E 1** ([oznámení](https://openai.com/index/dall-e/)) byla verze GPT-3 s 12 miliardami parametrů. Text a obrázek četla jako jediný proud tokenů, takže mohla pokračovat v textovém zadání pomocí tokenů obrázku.
+* **DALL·E 2** ([oznámení](https://openai.com/index/dall-e-2/)) používala **difuzní model** řízený obrazovými embeddingy CLIP namísto jediného proudu tokenů. Difuzní model začíná náhodným šumem, který postupně odstraňuje. Viz [popis výzkumu autorů](https://openai.com/index/hierarchical-text-conditional-image-generation-with-clip-latents/).
 
-Příklady generování obrázků pomocí DALL-E:
-![Obrázek vytvořený Pixray](../../../../../translated_images/cs/DALL·E%202023-06-20%2015.56.56%20-%20a%20closeup%20watercolor%20portrait%20of%20young%20male%20teacher%20of%20literature%20with%20a%20book.6c235e8271d9ed10ce985d86aeb241a58518958647973af136912116b9518fce.png) |  ![Obrázek vytvořený Pixray](../../../../../translated_images/cs/DALL·E%202023-06-20%2015.57.43%20-%20a%20closeup%20oil%20portrait%20of%20young%20female%20teacher%20of%20computer%20science%20with%20a%20computer.f21dc4166340b6c8b4d1cb57efd1e22127407f9b28c9ac7afe11344065369e64.png) | ![Obrázek vytvořený Pixray](../../../../../translated_images/cs/DALL·E%202023-06-20%2015.58.42%20-%20%20a%20closeup%20oil%20portrait%20of%20old%20male%20teacher%20of%20mathematics%20in%20front%20of%20blackboard.d331c2dfbdc3f7c46aa65c0809066f5e7ed4b49609cd259852e760df21051e4a.png)
+Stránka OpenAI o [vyřazování modelů](https://developers.openai.com/api/docs/deprecations) (zobrazená 11. 12. 2026) uvádí `dall-e-2` a `dall-e-3` s datem ukončení provozu 12. května 2026 a jako náhradu odkazuje na průvodce generováním obrázků. Seznam na webu Microsoft Learn, [seznam modelů prodávaných přímo prostřednictvím Azure](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) (zobrazený 11. 12. 2026) již žádný model DALL·E neuvádí. Nepodařilo se nám ověřit, kdy přestal být dostupný DALL·E 1.
+
+### Současné modely převodu textu na obrázek
+
+V Microsoft Foundry pocházejí současné modely převodu textu na obrázek především ze dvou rodin: modely OpenAI **gpt-image** a modely Microsoftu **MAI-Image** . Stránka Learn uvedená výše obsahuje modely gpt-image a volitelná laboratoř [s modely MAI pro obrázky](../../4-ComputerVision/X1-MAIVision/README.md) používá rozhraní API MAI-Image.
+
+Jak se liší od přístupů z let 2021 a 2022? Difuze, princip stojící za DALL·E 2, je dnes běžným základem generátorů obrázků a Microsoft v [kartě modelu](https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf) (PDF, který jsme četli, je datován listopadem 2026)popisuje MAI-Image 2.7 jako difuzní model. Srovnatelný popis architektury modelů gpt-image jsme nenašli, proto o jejich architektuře nic netvrdíme. Dva praktické rozdíly lze ověřit snadněji: současné modely umí také **upravovat** obrázek, který jim poskytnete, a používáte je jako hostovanou službu s vlastním nasazením, nikoli tak, že byste sami spouštěli model.
+
+Názvy modelů i data se rychle mění, takže tato tabulka zachycuje pouze aktuální stav a není doporučením. Před použitím modelu si ověřte [harmonogram vyřazování modelů ve Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) .
+
+**Modely pro práci s obrázky k prosinci 2026** (Microsoft Learn, zobrazeno 11. 12. 2026)
+
+| Model | Fáze | Datum vyřazení |
+|---|---|---|
+| gpt-image-1 | Preview | 2026-10-28 (již vyřazen) |
+| gpt-image-1-mini | GA | 2027-04-07 |
+| gpt-image-1.5 | GA | 2027-06-16 |
+| gpt-image-2 | GA | 2027-10-21 |
+| gpt-image-2.5-flare | GA | 2027-09-09 |
+| gpt-image-2.5-sunburst | GA | 2027-09-09 |
+| MAI-Image-2.6 a 2.6-Flash | GA podle harmonogramu vyřazování, Preview na stránce modelů | 2027-05-01 |
+| MAI-Image-2.7 a 2.7-Flash | Preview | není uvedeno |
+
+Data pro vlastní rozhraní API OpenAI se mohou lišit od dat Azure. Například stránka OpenAI o vyřazování modelů uvádí `gpt-image-2` s datem ukončení provozu 10. února 2027, tedy dříve než je výše uvedené datum Azure. Vždy si ověřte platformu, kterou budete používat. Nepodařilo se nám ani potvrdit, zda je každý model dostupný novým uživatelům, nebo zda je nutná registrace; stránka Microsoftu [o omezeném přístupu](https://learn.microsoft.com/azure/foundry/responsible-ai/openai/limited-access) uvádí, že registrace je nutná pouze u modelů označených jako dostupné s omezeným přístupem.
+
+### Převod textu na video
+
+Modely umí také generovat krátká videa z textu. Nejznámější je Sora od OpenAI. Článek nápovědy OpenAI [v centru nápovědy](https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation) (zobrazený 11. 12. 2026) uvádí, že webová a aplikační verze Sory byly ukončeny 26. dubna 2026 a rozhraní API Sora 24. září 2026. Stejná stránka o vyřazování modelů uvádí `sora-2` bez přímé náhrady. Přesto stránka modelů Microsoft Learn téhož dne stále popisovala `sora-2` jako „ve verzi Preview“ a datum ukončení provozu v Azure jsme nemohli ověřit. Zdroje si tedy odporují, a proto tato lekce žádný model pro tvorbu videa nepoužívá ani nedoporučuje.
+
+## Obrázky z roku 2023
+
+Tyto tři obrázky byly vytvořeny v červnu 2023 pomocí DALL·E 2, který je nyní vyřazený. Ukazují, co tehdejší generátory obrázků dokázaly; pokud chcete experiment zopakovat, použijte současný model.
+
+![Detailní akvarelový portrét mladého učitele literatury s knihou](../../../../../translated_images/cs/DALL·E%202023-06-20%2015.56.56%20-%20a%20closeup%20watercolor%20portrait%20of%20young%20male%20teacher%20of%20literature%20with%20a%20book.6c235e8271d9ed10.webp) |  ![Detailní olejový portrét mladé učitelky informatiky s počítačem](../../../../../translated_images/cs/DALL·E%202023-06-20%2015.57.43%20-%20a%20closeup%20oil%20portrait%20of%20young%20female%20teacher%20of%20computer%20science%20with%20a%20computer.f21dc4166340b6c8.webp) | ![Olejový portrét staršího učitele matematiky stojícího před tabulí](../../../../../translated_images/cs/DALL·E%202023-06-20%2015.58.42%20-%20%20a%20closeup%20oil%20portrait%20of%20old%20male%20teacher%20of%20mathematics%20in%20front%20of%20blackboard.d331c2dfbdc3f7c4.webp)
 ----|----|----
-Obrázek vytvořený na základě výzvy *detailní akvarelový portrét mladého učitele literatury s knihou* | Obrázek vytvořený na základě výzvy *detailní olejový portrét mladé učitelky informatiky s počítačem* | Obrázek vytvořený na základě výzvy *detailní olejový portrét starého učitele matematiky před tabulí*
+Červen 2023, DALL·E 2 (vyřazený). Zadání: *akvarelový portrét mladého učitele literatury s knihou, detailní záběr* | Červen 2023, DALL·E 2 (vyřazený). Zadání: *olejový portrét mladé učitelky informatiky s počítačem, detailní záběr* | Červen 2023, DALL·E 2 (vyřazený). Zadání: *olejový portrét staršího učitele matematiky před tabulí, detailní záběr*
 
-## Reference
+Vygenerované obrázky mohou odrážet předsudky v trénovacích datech nebo zkreslovat lidi a detaily. Posuďte, zda výstupy odpovídají zamýšlenému použití, informujte lidi, že obrázek vytvořila umělá inteligence, a nepovažujte vygenerovaný obsah za důkaz.
+
+## Vyzkoušení hostovaného modelu převodu textu na obrázek
+
+Pokud chcete generovat a upravovat obrázky pomocí současného hostovaného modelu, podívejte se na volitelnou laboratoř [s modely MAI pro obrázky](../../4-ComputerVision/X1-MAIVision/README.md). Potřebujete účet Azure, každá vytvořená fotka je zpoplatněna a živě byla otestována na jednom modelu 11. 12. 2026.
+
+## Odkazy
 
 * Článek o VQGAN: [Taming Transformers for High-Resolution Image Synthesis](https://compvis.github.io/taming-transformers/paper/paper.pdf)
 * Článek o CLIP: [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/pdf/2103.00020.pdf)
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

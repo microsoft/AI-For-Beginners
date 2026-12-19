@@ -1,16 +1,16 @@
 # NER
 
-Lab-tehtävä [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) -materiaalista.
+Laboratoriotehtävä kurssilta [Tekoälyä aloittelijoille -opetussuunnitelma](https://github.com/microsoft/ai-for-beginners).
 
 ## Tehtävä
 
-Tässä laboratoriossa sinun tulee kouluttaa nimettyjen entiteettien tunnistusmalli (NER) lääketieteellisiä termejä varten.
+Tässä laboratoriossa sinun tulee kouluttaa lääketieteellisiä termejä tunnistava nimettyjen entiteettien tunnistusmalli.
 
-## Datasetti
+## Aineisto
 
-NER-mallin kouluttamiseen tarvitaan asianmukaisesti merkitty datasetti, joka sisältää lääketieteellisiä entiteettejä. [BC5CDR datasetti](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) sisältää merkittyjä sairauksia ja kemiallisia entiteettejä yli 1500 julkaisusta. Voit ladata datasetin rekisteröitymällä heidän verkkosivustollaan.
+NER-mallin kouluttamiseen tarvitsemme asianmukaisesti merkityn aineiston, jossa on lääketieteellisiä entiteettejä. [BC5CDR-aineisto](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) sisältää merkittyjä sairauksia ja kemiallisia entiteettejä yli 1 500 artikkelista. Voit ladata aineiston rekisteröitymällä sen verkkosivustolla.
 
-BC5CDR datasetti näyttää tältä:
+BC5CDR-aineisto näyttää tältä:
 
 ```
 6794356|t|Tricuspid valve regurgitation and lithium carbonate toxicity in a newborn infant.
@@ -21,32 +21,34 @@ BC5CDR datasetti näyttää tältä:
 ...
 ```
 
-Tässä datasetissä ensimmäiset kaksi riviä sisältävät julkaisun otsikon ja tiivistelmän, ja sen jälkeen yksittäiset entiteetit, joissa on alku- ja loppusijainnit otsikko+tiivistelmä -osiossa. Entiteettityypin lisäksi saat tämän entiteetin ontologia-ID:n jossain lääketieteellisessä ontologiassa.
+Tässä aineistossa kaksi ensimmäistä riviä sisältävät artikkelin otsikon ja tiivistelmän, minkä jälkeen luetellaan yksittäiset entiteetit sekä niiden alku- ja loppukohdat otsikon ja tiivistelmän sisältävässä tekstilohkossa. Entiteettityypin lisäksi saat entiteetin ontologiatunnisteen jossakin lääketieteellisessä ontologiassa.
 
-Sinun tulee kirjoittaa Python-koodia muuntaaksesi tämän BIO-koodaukseen.
+Sinun on kirjoitettava Python-koodia tämän muuntamiseksi BIO-koodaukseksi.
 
 ## Verkko
 
-Ensimmäinen yritys NER-mallin luomisessa voidaan tehdä käyttämällä LSTM-verkkoa, kuten esimerkissä, jonka näit oppitunnin aikana. Kuitenkin NLP-tehtävissä [transformer-arkkitehtuuri](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)) ja erityisesti [BERT-kielimallit](https://en.wikipedia.org/wiki/BERT_(language_model)) tuottavat paljon parempia tuloksia. Esikoulutetut BERT-mallit ymmärtävät kielen yleisen rakenteen ja niitä voidaan hienosäätää erityisiin tehtäviin suhteellisen pienillä dataseteillä ja laskentakustannuksilla.
+Ensimmäisen NER-yrityksen voi tehdä käyttämällä LSTM-verkkoa, kuten oppitunnilla näkemässämme esimerkissä. NLP-tehtävissä kuitenkin [muuntaja-arkkitehtuuri](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), ja erityisesti [BERT-kielimallit](https://en.wikipedia.org/wiki/BERT_(language_model)) tuottavat paljon parempia tuloksia. Esikoulutetut BERT-mallit ymmärtävät kielen yleisen rakenteen, ja niitä voidaan hienosäätää tiettyihin tehtäviin suhteellisen pienillä aineistoilla ja laskennallisilla kustannuksilla.
 
-Koska suunnittelemme NER-mallin soveltamista lääketieteelliseen skenaarioon, on järkevää käyttää BERT-mallia, joka on koulutettu lääketieteellisillä teksteillä. Microsoft Research on julkaissut esikoulutetun mallin nimeltä [PubMedBERT][PubMedBERT] ([julkaisu][PubMedBERT-Pub]), joka on hienosäädetty [PubMed](https://pubmed.ncbi.nlm.nih.gov/) -arkiston teksteillä.
+Koska aiomme soveltaa NER:iä lääketieteelliseen käyttötapaukseen, on järkevää käyttää lääketieteellisillä teksteillä koulutettua BERT-mallia. Microsoft Research on julkaissut esikoulutetun mallin nimeltä [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (aiemmin nimeltään *PubMedBERT*; katso [julkaisu](https://arxiv.org/abs/2007.15779)). Se esikoulutettiin alusta alkaen [PubMed](https://pubmed.ncbi.nlm.nih.gov/) tietovaraston tiivistelmillä.
 
-Transformer-mallien koulutuksen *de facto* standardi on [Hugging Face Transformers](https://huggingface.co/) -kirjasto. Se sisältää myös yhteisön ylläpitämän esikoulutettujen mallien arkiston, mukaan lukien PubMedBERT. Tämän mallin lataamiseen ja käyttämiseen tarvitaan vain muutama rivi koodia:
+Käytännössä *vakiintunut* standardi muuntajamallien kouluttamiseen on [Hugging Face Transformers](https://huggingface.co/) kirjasto. Se sisältää myös yhteisön ylläpitämien esikoulutettujen mallien tietovaraston, mukaan lukien BiomedBERTin. Tämän mallin lataamiseen ja käyttämiseen tarvitaan vain muutama rivi koodia:
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-Tämä antaa meille `model`-objektin, joka on rakennettu token-luokittelutehtävää varten käyttäen `classes`-luokkien määrää, sekä `tokenizer`-objektin, joka voi jakaa syötetyn tekstin tokeneiksi. Sinun tulee muuntaa datasetti BIO-muotoon ottaen huomioon PubMedBERT-tokenisointi. Voit käyttää [tätä Python-koodinpätkää](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) inspiraationa.
+Tämä antaa meille `model` itse, joka on rakennettu tokenien luokittelutehtävää varten käyttäen `classes` luokkien määrää sekä `tokenizer` oliota, joka voi jakaa syötetyn tekstin tokeneiksi. Sinun on muunnettava aineisto BIO-muotoon BiomedBERTin tokenisointi huomioiden. Voit käyttää [tätä Python-koodiesimerkkiä](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) esimerkkinä.
 
 ## Yhteenveto
 
-Tämä tehtävä on hyvin lähellä todellista tehtävää, jonka saatat kohdata, jos haluat saada enemmän tietoa suurista luonnollisen kielen tekstimääristä. Meidän tapauksessamme voimme soveltaa koulutettua malliamme [COVID-aiheisten julkaisujen datasettiin](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) ja nähdä, mitä oivalluksia voimme saada. [Tämä blogikirjoitus](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) ja [tämä julkaisu](https://www.mdpi.com/2504-2289/6/1/4) kuvaavat tutkimusta, jota voidaan tehdä tämän julkaisukorpuksen avulla käyttäen NER-mallia.
+Tämä tehtävä on hyvin lähellä todellista tehtävää, johon todennäköisesti törmäät, jos haluat saada lisää tietoa suurista määristä luonnollisen kielen tekstejä. Meidän tapauksessamme voimme soveltaa kouluttamaamme mallia [COVID-aiheisten artikkelien aineistoon](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) ja katsoa, millaisia havaintoja voimme tehdä. [Tässä blogikirjoituksessa](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) ja [tässä artikkelissa](https://www.mdpi.com/2504-2289/6/1/4) kuvataan tutkimusta, jota tässä artikkeliaineistossa voidaan tehdä NER:n avulla.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

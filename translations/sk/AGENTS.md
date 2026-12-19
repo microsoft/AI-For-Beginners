@@ -1,317 +1,245 @@
 # AGENTS.md
 
+Pokyny pre AI programovacích agentov a ľudí, ktorí s nimi pracujú, v projekte **AI for Beginners**. Pred vykonaním akejkoľvek zmeny si prečítajte tento súbor. Ľudia, ktorí prispievajú manuálne, by si mali prečítať aj [CONTRIBUTING.md](./CONTRIBUTING.md) .
+
+Posledná kontrola: 2026-12-12. Ak novší zdroj s dátumom (stránka životného cyklu poskytovateľa, poznámky k vydaniu knižnice) je v rozpore s týmto súborom, platí novší zdroj. Potom tento súbor aktualizujte.
+
+## Pravidlá, ktoré platia vždy
+
+1. **Iba angličtina. Nikdy neupravujte preklady.** Všetky preklady sa vytvárajú automaticky pomocou [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Nevytvárajte, neupravujte, nepremenúvajte, nepresúvajte ani neodstraňujte preložený súbor. Pripomienky k jazyku posielajte projektu Co-op Translator, nie do tohto repozitára. Pozrite si [Preklady sa generujú automaticky](#translations-are-generated-automatically).
+2. **Žiadne zastarané modely.** Žiadny model v ukážke, cvičení, laboratórnej úlohe ani pokynoch nesmie byť zastaraný, vyradený, legacy ani vo fáze preview. V ideálnom prípade by mal mať každý model pred sebou aspoň šesť mesiacov dostupnosti. Keď nájdete zastaraný model, nahraďte ho, potom znova spustite a opravte každú ukážku kódu a cvičenie, v ktorých sa používal, až kým všetky nebudú fungovať. Pozrite si [Modely musia byť aktuálne a podporované](#models-must-be-current-and-supported).
+3. **Uveďte, čo ste spustili.** Spustite to, čo meníte. Každú kontrolu označte ako `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` alebo `NOT RUN`, a nikdy jednu nevydávajte za inú. Pozrite si [Dôkazy](#evidence-what-ran-and-what-did-not).
+4. **Píšte pre začiatočníkov.** Používajte jednoduché slová a malé kroky a každý pojem vysvetlite pri jeho prvom výskyte.
+5. **V repozitári nezverejňujte tajomstvá ani súkromné zdroje.** V kóde, poznámkových blokoch, uložených výstupoch ani dokumentoch nesmú byť kľúče, tokeny, koncové body, osobné údaje ani URL adresy súkromných zdrojov balíkov.
+6. **Najprv sa opýtajte** pred pridaním závislosti, odstránením lekcie alebo poznámkového bloku, zmenou štruktúry kurzu alebo úpravou čohokoľvek v priečinku `.github/`.
+7. **Na GitHube nič neposúvajte, nezlučujte, nezatvárajte ani nekomentujte** pokiaľ vás o to nepožiada osoba, pre ktorú pracujete.
+
 ## Prehľad projektu
 
-AI for Beginners je komplexný 12-týždňový, 24-lekciový kurz pokrývajúci základy umelej inteligencie. Tento vzdelávací repozitár obsahuje praktické lekcie využívajúce Jupyter Notebooks, kvízy a praktické laboratóriá. Kurz zahŕňa:
+AI for Beginners je bezplatný 12-týždňový učebný plán s 24 lekciami. Každá lekcia obsahuje študijné materiály, poznámkové bloky Jupyter (mnohé v PyTorch aj TensorFlow/Keras), laboratórne úlohy k niektorým témam a kvíz. Študenti sú začiatočníci a mnohí z nich pracujú na svojom prvom projekte.
 
-- Symbolickú AI s reprezentáciou znalostí a expertnými systémami
-- Neurónové siete a hlboké učenie s TensorFlow a PyTorch
-- Techniky a architektúry počítačového videnia
-- Spracovanie prirodzeného jazyka (NLP) vrátane transformerov a BERT
-- Špecializované témy: genetické algoritmy, posilňovacie učenie, systémy s viacerými agentmi
-- Etika AI a princípy zodpovednej AI
+Témy: symbolická AI a expertné systémy, neurónové siete, počítačové videnie, spracovanie prirodzeného jazyka, genetické algoritmy, posilňované učenie, multiagentové systémy a etika AI. Voliteľné doplnky využívajúce hostované modely sú takto označené na začiatku lekcie, pretože môžu byť spoplatnené.
 
-**Kľúčové technológie:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (pre aplikáciu kvízov)
+Hlavné technológie: Python, Jupyter, PyTorch, TensorFlow a Keras, OpenCV, scikit-learn, Gensim a Hugging Face Transformers. Aplikácia kvízov používa Vue 3, Vite a Playwright. Dokumentačná lokalita je vytvorená pomocou Docsify zo `index.html` a je publikovaná na <https://microsoft.github.io/AI-For-Beginners/>.
 
-**Architektúra:** Vzdelávací obsah organizovaný v repozitári s Jupyter Notebooks podľa tematických oblastí, doplnený o aplikáciu kvízov založenú na Vue.js a rozsiahlu podporu viacerých jazykov.
+## Štruktúra repozitára
 
-## Príkazy na nastavenie
-
-### Primárne vývojové prostredie (Python/Jupyter)
-
-Kurz je navrhnutý na spustenie s Pythonom a Jupyter Notebooks. Odporúčaný prístup je použitie miniconda:
-
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
-
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Alternatíva: Použitie devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Nastavenie aplikácie kvízov
-
-Aplikácia kvízov je samostatná Vue.js aplikácia umiestnená v `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Vývojový pracovný postup
-
-### Práca s Jupyter Notebooks
-
-1. **Lokálny vývoj:**
-   - Aktivujte conda prostredie: `conda activate ai4beg`
-   - Spustite Jupyter: `jupyter notebook` alebo `jupyter lab`
-   - Prejdite do priečinkov s lekciami a otvorte súbory `.ipynb`
-   - Spúšťajte bunky interaktívne podľa lekcií
-
-2. **VS Code s rozšírením Python:**
-   - Otvorte repozitár vo VS Code
-   - Nainštalujte rozšírenie Python
-   - VS Code automaticky detekuje a používa conda prostredie
-   - Otvorte súbory `.ipynb` priamo vo VS Code
-
-3. **Cloudový vývoj:**
-   - **GitHub Codespaces:** Kliknite na "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Použite odznak Binder v README na spustenie v prehliadači
-   - Poznámka: Binder má obmedzené zdroje a niektoré obmedzenia prístupu na web
-
-### Podpora GPU pre pokročilé lekcie
-
-Neskoršie lekcie výrazne profitujú z akcelerácie GPU:
-
-- **Azure Data Science VM:** Použite NC-series VM s podporou GPU
-- **Azure Machine Learning:** Použite funkcie notebookov s GPU výpočtami
-- **Google Colab:** Nahrajte notebooky jednotlivo (má bezplatnú podporu GPU)
-
-### Vývoj aplikácie kvízov
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Pokyny na testovanie
-
-Toto je vzdelávací repozitár zameraný na obsah učenia, nie na testovanie softvéru. Neexistuje tradičný testovací balík.
-
-### Prístupy k validácii:
-
-1. **Jupyter Notebooks:** Spúšťajte bunky postupne na overenie funkčnosti príkladov kódu
-2. **Testovanie aplikácie kvízov:** Manuálne testovanie cez vývojový server
-3. **Validácia prekladov:** Skontrolujte preložený obsah v priečinku `translations/`
-4. **Linting aplikácie kvízov:** `npm run lint` v `etc/quiz-app/`
-
-### Spúšťanie príkladov kódu:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Štýl kódu
-
-### Štýl Python kódu
-
-- Štandardné Python konvencie pre vzdelávací kód
-- Jasný, čitateľný kód s prioritou učenia pred optimalizáciou
-- Komentáre vysvetľujúce kľúčové koncepty
-- Notebooky priateľské k Jupyter: bunky by mali byť čo najviac samostatné
-- Žiadne prísne požiadavky na linting pre obsah lekcií
-
-### JavaScript/Vue.js (aplikácia kvízov)
-
-- Konfigurácia ESLint v `etc/quiz-app/package.json`
-- Spustite `npm run lint` na kontrolu a automatické opravy problémov
-- Konvencie Vue 2.x
-- Architektúra založená na komponentoch
-
-### Organizácia súborov
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Build a nasadenie
+| Časť | Priečinok | Lekcie |
+|---|---|---|
+| Nastavenie | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Úvod | `lessons/1-Intro/` | 01 Úvod a história AI |
+| II. Symbolická AI | `lessons/2-Symbolic/` | 02 Reprezentácia znalostí a expertné systémy |
+| III. Neurónové siete | `lessons/3-NeuralNetworks/` | 03 Perceptrón, 04 Vlastný framework, 05 PyTorch, Keras a preučenie |
+| IV. Počítačové videnie | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN, 08 Transfer learning, 09 Autoenkódery a VAE, 10 GAN a prenos štýlu, 11 Detekcia objektov, 12 Segmentácia, 12a voliteľná laboratórna úloha MAI s obrázkami (`X1-MAIVision`, hostované, spoplatnené) |
+| V. Spracovanie prirodzeného jazyka | `lessons/5-NLP/` | 13 Reprezentácia textu, 14 Vektory embeddings, 15 Jazykové modelovanie, 16 RNN, 17 Generatívne siete, 18 Transformery a BERT, 19 Rozpoznávanie pomenovaných entít, 20 Veľké jazykové modely |
+| VI. Ďalšie techniky | `lessons/6-Other/` | 21 Genetické algoritmy, 22 Hlboké posilňované učenie, 23 Multiagentové systémy |
+| VII. Etika | `lessons/7-Ethics/` | 24 Etika AI a zodpovedná AI |
+| VIII. Doplnky | `lessons/X-Extras/` | 25 Multimodálne siete, CLIP a VQGAN (`X1-MultiModal`). Voliteľné laboratórne úlohy: (`X2-FoundryLocal`, beží na vašom vlastnom počítači), (`X3-Foundry`, hostované, spoplatnené) a vektory embeddings s lokálnym modelom (`X4-Embeddings`) |
 
-### Obsah Jupyter
+Priečinok lekcie zvyčajne obsahuje `README.md`, jeden alebo viac poznámkových blokov (`*.ipynb`), a niekedy aj `lab/` priečinok s vlastným `README.md`. Koreňový súbor [README.md](./README.md) obsahuje záväznú tabuľku lekcií s odkazmi.
 
-Nie je potrebný žiadny build proces - Jupyter Notebooks sa spúšťajú priamo.
+## Preklady sa generujú automaticky
 
-### Aplikácia kvízov
+Všetky preklady tohto kurzu vytvára automaticky [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) z anglického zdroja. Každý preložený súbor považujte za generovaný výstup.
+
+**Preklady neupravujte manuálne.** Nikdy nevytvárajte, neupravujte, nepremenúvajte, nepresúvajte, nepreformátovávajte ani neodstraňujte:
+
+- `translations/` a `translated_images/` v koreňovom adresári repozitára.
+- Akýkoľvek iný priečinok s názvom `translations`, napríklad `lessons/1-Intro/translations/` a `etc/quiz-app/src/assets/translations/`. Posledný z nich obsahuje aj vygenerované anglické údaje kvízu vo svojom `en/` priečinku.
+- Každý súbor, ktorého názov obsahuje kód jazyka, napríklad `README.ja.md`.
+
+Manuálne úpravy sa prepíšu pri ďalšom spustení prekladača a spôsobia, že sa jednotlivé jazyky začnú rozchádzať.
+
+| Našli ste | Čo robiť |
+|---|---|
+| Chybu v anglickej lekcii, poznámkovom bloku alebo otázke kvízu | Opravte anglický zdroj v pull requeste v tomto repozitári. Preklady sa aktualizujú automaticky. |
+| Nesprávne alebo neprirodzené znenie, poškodené formátovanie alebo nepreložený text v niektorom jazyku | Preložený súbor neopravujte. Vytvorte issue v projekte [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Použite formulár **Pripomienky k prekladu** . |
+| Žiadosť o nový jazyk | Vytvorte issue v projekte Azure/co-op-translator pomocou formulára **Žiadosť o podporu jazyka** . Zoznam [podporovaných jazykov](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) nájdete tam. |
+| Vygenerovaný JSON kvízu vyzerá nesprávne alebo neaktuálne | Upravte anglický zdroj `etc/quiz-src/questions-en.txt`. V pull requeste uveďte, že správca musí znova vygenerovať JSON pomocou `etc/quiz-src/qzmkjson.py`. JSON neupravujte. |
+
+Pravidlá pre agentov:
+
+- Pri každom vyhľadávaní, nahrádzaní, formátovaní, kontrole odkazov, spúšťaní poznámkových blokov a vytváraní snímok tieto priečinky vynechajte. Spolu obsahujú viac než 90 % sledovaných súborov, preto je vyhľadávanie v celom repozitári bez filtrov pomalé a plné nepotrebných výsledkov.
+- Ak vás niekto požiada o úpravu preloženého súboru, vysvetlite mu tieto pravidlá a nasmerujte ho na issue projektu Co-op Translator.
+- Pred dokončením spustite `git diff --name-only origin/main...HEAD` a potvrďte, že žiadna cesta neobsahuje `translations` ani `translated_images`.
+- Ak chcete klonovať repozitár bez prekladov, použite sparse checkout uvedený v koreňovom súbore README.
+
+## Modely musia byť aktuálne a podporované
+
+Tento kurz učí pomocou skutočných modelov, takže lekcia, ktorá uvádza vyradený model, je nefunkčná lekcia. Tieto pravidlá platia pre každý model, ktorý **ukážka kódu, cvičenie, laboratórna úloha, zadanie alebo pokyn „vyskúšajte si“** žiada študenta použiť, bez ohľadu na to, či je hostovaný alebo beží lokálne.
+
+### Požiadavky
+
+1. **Nesmie byť zastaraný.** Podľa vlastnej dokumentácie životného cyklu poskytovateľa model nesmie byť zastaraný, vo fáze vyraďovania, vyradený, legacy ani vo fáze preview. Akceptujú sa iba modely so všeobecnou dostupnosťou.
+2. **Ideálne aspoň šesť mesiacov dostupnosti.** Poskytovateľ by mal uvádzať, že model zostane dostupný aspoň šesť mesiacov od dátumu kontroly. Hraničným dátumom je dátum kontroly plus šesť kalendárnych mesiacov; dátumy zastarania aj vyradenia modelu by mali byť neskoršie. Pri kontrole 2026-12-11 je hraničným dátumom 2027-06-11. Ak zostáva menej času, vyberte iný model. Ponechajte ho iba vtedy, keď s tým správca súhlasí v pull requeste a lekcia uvádza dátum jeho vyradenia.
+3. **Dôkazy, nie pamäť.** Vaše vedomosti o názvoch modelov, verziách a dátumoch vyradenia sú neaktuálne. Prečítajte si aktuálnu stránku životného cyklu poskytovateľa a zaznamenajte presný názov a verziu modelu, oblasť a typ nasadenia, ak sú dôležité, odkaz na zdroj, dátum kontroly, fázu a dátumy zastarania a vyradenia. Ak poskytovateľ dátumy neuvádza, označte model ako `UNVERIFIED` a uprednostnite model, pri ktorom ich uvádza.
+4. **Presné identifikátory.** Uveďte presný názov modelu a verziu. Nespoliehajte sa na `latest`, `default` ani na `auto` aliasy ani na názov nasadenia, ktorý môže bez upozornenia odkazovať na iný model.
+5. **Modely v kóde, možnosti v texte.** Vo vysvetľujúcom texte opíšte, čo daný typ modelu robí, a pridajte odkaz na katalóg modelov poskytovateľa. Ak lekcia musí uvádzať konkrétny model, doplňte vedľa neho „skontrolované dňa <date>“
+6. **Počítajú sa aj modely s otvorenými váhami a knižnice.** Kontrolný bod je dostupný iba vtedy, ak si stále môžete stiahnuť pripnutú verziu a načítať ju pomocou pripnutej verzie knižnice. Knižnica, ktorá ukončila podporu, odstránený odkaz na stiahnutie alebo neudržiavaný balík predstavujú zastaranú závislosť. Na načítanie váh používajte aktuálne API knižnice.
+
+### Historické zmienky nie sú ukážky
+
+Ak veta opisuje históriu („GPT-3 sa objavil v roku 2020“), pôvodný názov ponechajte. Ak by si ho čitateľ mohol pomýliť s niečím, čo môže použiť dnes, uveďte, že ide o historický alebo vyradený model. Ak lekcia uvádza model ako príklad, ktorý môže študent spustiť alebo skopírovať, aktualizujte ho a overte ukážku.
+
+### Keď nájdete zastaraný model
+
+1. **Nájdite každé použitie** v anglickom obsahu: kód a uložené výstupy poznámkových blokov, skripty, text lekcií, laboratórne úlohy a zadania, otázky kvízu v súbore `etc/quiz-src/questions-en.txt`, diagramy a ich popisy, súbory požiadaviek, konfigurácie a predvolené hodnoty skryté vo volaní knižnice. Preložené priečinky vynechajte.
+2. **Vyberte náhradu** z vlastnej dokumentácie poskytovateľa: so všeobecnou dostupnosťou, v ideálnom prípade s aspoň šiestimi mesiacmi zostávajúcej dostupnosti a podľa možností s rovnakým spôsobom prístupu a cenou. Ak sa spôsob prístupu alebo cena zmení, uveďte to v lekcii.
+3. **Aktualizujte všetko, čo model spomína:** kód, text, očakávané výstupy, snímky obrazovky, diagramy a ich alternatívne texty, otázky a odpovede v kvízoch, pevne zakódované názvy, limity a ceny.
+4. **Opakovane overujte, až kým všetko nebude fungovať.** V novom prostredí spustite každý príklad kódu, poznámkový blok, cvičenie a laboratórnu úlohu, ktoré používajú náhradu, od začiatku do konca. Nepreskakujte bunky a neponechávajte zastarané uložené výstupy. Skontrolujte, či výstupy zodpovedajú textu, či funguje úvodný kód cvičenia aj jeho riešenie a či možno dosiahnuť cieľ laboratórnej úlohy. Ukážka je hotová, až keď plne funguje. Ak niektorú nemožno spustiť, pretože (vyžaduje platený alebo obmedzený prístup), označte ju ako `NOT RUN`, vysvetlite prečo a požiadajte správcu, aby ju pred zlúčením spustil. Nikdy nepíšte „malo by to fungovať“.
+5. **Spustite predbežnú kontrolu životného cyklu** a vložte jej záznam o kontrole do pull requestu.
+6. **Zaznamenajte zmenu** v [changelog.md](./changelog.md) a aktualizujte dátumy „skontrolované dňa“.
+
+### Nástroje predbežnej kontroly
+
+Nástroje v [etc/model-preflight](./etc/model-preflight/README.md) používajú iba štandardnú knižnicu Pythonu a nevykonávajú sieťové volania. Predbežnej kontrole životného cyklu odovzdajte dva súbory JSON: inventár ukážok a záznamy o životnom cykle skopírované z dokumentácie poskytovateľa:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Dokumentačná stránka
+Referenčným dátumom je dnešný deň (UTC). Pridajte `--reference-date YYYY-MM-DD` na zopakovanie predchádzajúcej kontroly. Ukončovací kód 0 znamená ACCEPTED, 1 znamená REJECTED a 2 znamená NOT EXECUTED (nič nebolo overené; nejde o schválenie). Nástroj odmietne model, ktorého dátum zastarania alebo vyradenia je hraničný dátum alebo skorší, a akceptuje iba modely so všeobecnou dostupnosťou. `etc/model-preflight/foundry_local_preflight.py` kontroluje, či možno v lekcii použiť alias Foundry Local. Akceptovaný výsledok je datovaný záznam, nie záruka: spustite kontrolu znova pred zlúčením, každý mesiac a ihneď po oznámení poskytovateľa. Zámerne neexistuje zoznam schválených modelov.
 
-Repozitár používa Docsify na dokumentáciu:
-- `index.html` slúži ako vstupný bod
-- Nie je potrebný žiadny build - slúži priamo cez GitHub Pages
-- Prístup na: https://microsoft.github.io/AI-For-Beginners/
+## Nastavenie a spustenie
 
-## Pokyny na prispievanie
+- Použite Python 3.11 alebo 3.12. Pripnuté verzie TensorFlow, Keras a Gensim sa nenainštalujú v iných vydaniach (pozrite si [troubleshoot.md](./troubleshoot.md)). Postupujte podľa [how-to-run.md](./lessons/0-course-setup/how-to-run.md) na vytvorenie prostredia kurzu z `environment.yml` a `requirements.txt`. Použite `.devcontainer/` pre Codespaces a `binder/` pre Binder, ktorý má obmedzené zdroje.
+- Pre každú nekompatibilnú skupinu závislostí použite samostatné prostredie, napríklad pre lekcie TensorFlow a Keras a lekcie NLP v PyTorch. Nekombinujte ich s cieľom spustiť všetko jedným príkazom.
+- Lekcie môžu mať vlastné `requirements.txt`závislosti. Nainštalujte ich pred spustením danej lekcie.
+- Zápisníky pri prvom spustení sťahujú údaje a modely, môžu zapisovať súbory do priečinka lekcie a na CPU môžu bežať dlho. Najprv si prečítajte kód, spúšťajte vždy len jeden náročný zápisník a pre každú bunku nastavte časový limit. Stiahnuté údaje neodovzdávajte do repozitára.
+- Pomoc s GPU: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` a `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow nepoužíva GPU v natívnom prostredí Windows. Na prácu s GPU použite WSL2, Azure Machine Learning alebo Google Colab.
+- Ďalšie riešenia nájdete v [troubleshoot.md](./troubleshoot.md).
 
-### Proces Pull Request
+## Testy a CI
 
-1. **Formát názvu:** Jasné, popisné názvy opisujúce zmenu
-2. **Požiadavka CLA:** Microsoft CLA musí byť podpísané (automatická kontrola)
-3. **Pokyny k obsahu:**
-   - Zachovajte vzdelávací zameranie a prístup pre začiatočníkov
-   - Testujte všetky príklady kódu v notebookoch
-   - Uistite sa, že notebooky fungujú od začiatku do konca
-   - Aktualizujte preklady, ak upravujete anglický obsah
-4. **Zmeny aplikácie kvízov:** Spustite `npm run lint` pred commitom
+Príkazy spúšťajte z koreňového priečinka repozitára.
 
-### Príspevky k prekladom
+| Čo | Príkaz | Požiadavky |
+|---|---|---|
+| Testy testovacieho prostredia zápisníkov | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Testy predbežnej kontroly modelov | `python -m unittest discover -s etc/model-preflight/tests -v` | Iba štandardná knižnica. Prechádza na Pythone 3.10 až 3.15. |
+| Testy pomocných nástrojov NLP | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Jeden voliteľný test zhody sa preskočí, pokiaľ nie je nainštalovaný torchtext. |
+| Testy kontroly kompatibility | `python -m unittest discover -s etc/compat-check/tests -v` | Iba štandardná knižnica. Samotná kontrola potrebuje prístup k sieti na index balíkov. Pozrite si [a podobne/compat-check/README.md](./etc/compat-check/README.md). |
+| Testy laboratória MAI image | `cd lessons/4-ComputerVision/X1-MAIVision`, potom `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` v danom priečinku. Testy sú offline a používajú falošný server. |
+| Testy laboratória Foundry Local | `cd lessons/X-Extras/X2-FoundryLocal`, potom `python -W error -m unittest discover -s tests -v` | Iba štandardná knižnica. Testy sú offline a používajú falošný model. |
+| Testy laboratória Microsoft Foundry | `cd lessons/X-Extras/X3-Foundry`, potom `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` v danom priečinku, na Pythone 3.11 až 3.14. Testy sú offline: bez účtu Azure, prihlásenia či pripojenia na sieť. |
+| Testy laboratória embeddings | `cd lessons/X-Extras/X4-Embeddings`, potom `python -W error -m unittest discover -s tests -v` | Iba štandardná knižnica. Testy sú offline a používajú falošné SDK. |
+| Kvízová aplikácia | `cd etc/quiz-app`, potom `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Preklady sú automatizované cez GitHub Actions pomocou co-op-translator
-- Manuálne preklady idú do `translations/<language-code>/`
-- Preklady kvízov v `etc/quiz-app/src/assets/translations/`
-- Podporované jazyky: 40+ jazykov (pozrite README pre úplný zoznam)
-
-### Aktívne oblasti prispievania
-
-Pozrite `etc/CONTRIBUTING.md` pre aktuálne potreby:
-- Sekcie hlbokého posilňovacieho učenia
-- Vylepšenia detekcie objektov
-- Príklady rozpoznávania pomenovaných entít
-- Ukážky vlastného tréningu embeddingov
-
-## Konfigurácia prostredia
-
-### Požadované závislosti
+Spustite zápisník a uložte dôkazy pomocou testovacieho nástroja. Používa Python, ktorým sa spúšťa, ukladá vykonané kópie a správu JSON a nie je to sandbox, preto si najprv zápisník prečítajte. Vyberte `--output` priečinok mimo pracovnej kópie:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Premenné prostredia
+Pridajte `--mode smoke --max-cells 2` na rýchlu kontrolu importov a `--timeout <seconds>` na obmedzenie času každej bunky. Pozrite si [a podobne/notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Nie sú potrebné žiadne špeciálne premenné prostredia pre základné použitie.
+GitHub Actions v `.github/workflows/`: `codeql.yml` (CodeQL pre Actions, JavaScript/TypeScript a Python), `notebook-security.yml` (bezpečnostnú kontrolu zápisníkov pomocou Ruff), `quiz-security.yml` (inštaláciu, audit a testy Playwright pre kvízovú aplikáciu) a `scorecard.yml` (OpenSSF Scorecard). Dependabot navrhuje aktualizácie pre GitHub Actions, npm a pip. Nezlúčte žiadnu aktualizáciu závislosti, kým neprejdú jej kontroly; pri hlavnej verzii sa poraďte so správcom.
 
-Pre nasadenia na Azure (aplikácia kvízov):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (nastavené automaticky Azure)
+## Dôkazy: čo sa spustilo a čo nie
 
-## Ladenie a riešenie problémov
+Každú kontrolu, o ktorej podávate správu, označte presne jedným z týchto štítkov:
 
-### Bežné problémy
+| Štítok | Význam |
+|---|---|
+| `EXECUTED-FULL` | Každá bunka kódu alebo skript sa v uvedenom prostredí spustili od začiatku do konca, bez preskočenia buniek, a prečítali ste si výsledky. |
+| `EXECUTED-SMOKE` | Spustili sa iba prvé bunky alebo menšia množina údajov či počet epoch. Dokazuje to, že importy a nastavenie fungujú. Nedokazuje to, že funguje trénovanie alebo vyhodnocovanie. |
+| `STATIC-ONLY` | Kód ste si prečítali, skontrolovali lintom alebo v ňom vyhľadávali, ale nespustili ste ho. |
+| `NOT RUN` | Nespustené. Uveďte dôvod. |
 
-**Problém:** Vytvorenie conda prostredia zlyhá
-- **Riešenie:** Najskôr aktualizujte conda: `conda update conda -y`
-- Uistite sa, že máte dostatok miesta na disku (odporúča sa 50GB)
+Pravidlá:
 
-**Problém:** Jupyter kernel nebol nájdený
-- **Riešenie:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Uveďte príkaz, operačný systém, verziu Pythonu a verzie kľúčových balíkov. Úspešný test v jednom prostredí nedokazuje funkčnosť v inom.
+- Funkčný zápisník nedokazuje, že je model dobrý. Prečítajte si metriky a grafy.
+- Nastavte náhodné počiatočné hodnoty, aby sa pri ďalšom spustení dosiahol rovnaký výsledok, alebo uveďte, že to tak nebude.
+- Uložené výstupy zápisníka musia pochádzať zo skutočného spustenia aktuálneho kódu. Výstupy neupravujte ručne. Ak zápisník nemôžete spustiť znova, nechajte jeho výstupy tak a uveďte to.
+- Ak si dva zdroje protirečia, platí novší datovaný zdroj. Uveďte jeho dátum.
 
-**Problém:** GPU nie je detekované v notebookoch
-- **Riešenie:** 
-  - Overte inštaláciu CUDA: `nvidia-smi`
-  - Skontrolujte GPU v PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Skontrolujte GPU v TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Štýl a konvencie
 
-**Problém:** Aplikácia kvízov sa nespustí
-- **Riešenie:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Tón.** Priateľský a priamy. Krátke vety. Každý pojem pri prvom použití vysvetlite. Pred abstraktným vysvetlením uprednostnite konkrétny príklad.
+- **Kód.** Jasný a čitateľný kód je dôležitejší než dômyselný alebo rýchly. Komentármi vysvetľujte myšlienku, nie syntax. Ak môžete, bunky zápisníka majte samostatne spustiteľné. Nepoužívajte absolútne cesty. Zabezpečte, aby kód fungoval vo Windows, macOS a Linuxe: uprednostnite Python (`urllib`, `zipfile`) pred príkazmi shellu, ako napríklad `!wget`.
+- **Zápisníky.** Zachovajte existujúce `nbformat` a poradie buniek. Udržujte rozdiely malé a neukladajte znova celý zápisník len preto, aby ste zmenili jednu bunku. Po úprave zápisníka mimo Jupyteru overte jeho platnosť pomocou `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** V repozitári používajte relatívne odkazy a výstižný text odkazov, nikdy nie „kliknite sem“. Každý obrázok musí mať alternatívny text, ktorý opisuje, čo zobrazuje. Zachovajte poradie nadpisov. Používajte konce riadkov LF.
+- **Kvízová aplikácia.** ESLint je nakonfigurovaný v `etc/quiz-app`. Pred odovzdaním zmien spustite `npm run lint` .
+- **Odkazy.** Pred pridaním alebo ponechaním odkazu overte, že stále funguje. Nefunkčné odkazy nahraďte funkčným zdrojom alebo ich odstráňte a uveďte dôvod.
 
-**Problém:** Binder vyprší čas alebo blokuje sťahovanie
-- **Riešenie:** Použite GitHub Codespaces alebo lokálne nastavenie pre lepší prístup k zdrojom
+## Časté nástrahy pri aktualizácii starého zápisníka
 
-### Problémy s pamäťou
+- **Príkazy shellu.** `!wget`, `!tar` a `!ls` nefungujú vo Windows.
+- **Nedostupné hostiteľské servery údajov.** Mnohé množiny údajov a váhy boli presunuté. Otestujte sťahovanie z čistého priečinka.
+- **Výsledky bez nastaveného náhodného počiatočného stavu.** Presnosť, ktorá sa mení pri každom spustení, mätie začiatočníkov a znemožňuje kontrolu.
+- **Keras 3.** Modul `keras.layers.experimental.preprocessing` už neexistuje. Použite `keras.layers.TextVectorization` a ostatné aktuálne vrstvy.
+- **Prechod z Gym na Gymnasium.** `reset()` vracia `(observation, info)` a `step()` vracia päť hodnôt, `terminated` a `truncated` namiesto `done`.
+- **NumPy.** `np.int`, `np.float` a `np.bool` boli odstránené. Použite `int`, `float` a `bool`.
+- **TorchVision.** Použite `weights=...` namiesto zastaraného `pretrained=True`.
+- **Gensim 4.** `size` sa zmenilo na `vector_size`, `iter` sa zmenilo na `epochs` a `wv.vocab` sa zmenilo na `wv.key_to_index`.
+- **torchtext.** Už sa neudržiava a nemá zostavenia pre aktuálny PyTorch. Lekcia 13 používa pomocný nástroj zo štandardnej knižnice `lessons/5-NLP/13-TextRep/nlpdata.py` namiesto neho.
+- **Zastarané výstupy.** Text opisujúci starý výsledok alebo graf zo staršieho spustenia predstavuje chybu.
 
-Niektoré lekcie vyžadujú značné množstvo RAM (odporúča sa 8GB+):
-- Použite cloudové VM pre lekcie náročné na zdroje
-- Zatvorte ostatné aplikácie pri tréningu modelov
-- Znížte veľkosti dávok v notebookoch, ak dochádza pamäť
+## Žiadosti o zlúčenie
 
-## Dodatočné poznámky
+- Vytvárajte žiadosti o zlúčenie proti `main`. Každá nech obsahuje iba jednu logickú zmenu a vysvetľuje, prečo ste ju urobili. Pripojte odkaz na súvisiaci problém. Napíšte „Súvisí s #123“, pokiaľ zmena problém úplne nevyrieši.
+- V opise uveďte, ktoré modely ste skontrolovali spolu so záznamom predbežnej kontroly a ktoré testy ste spustili spolu s ich štítkami dôkazov.
+- Iba anglické súbory. Žiadosť o zlúčenie, ktorá mení preložené súbory, sa zamietne s odkazom na pravidlá prekladov.
+- Pripínajte závislosti na presné verzie. Zachovajte `requirements.txt` a `.devcontainer/requirements.txt` identické. Binder má vlastný `binder/requirements.txt`. Používajte verejné registre (PyPI a npm) v súboroch requirements a zámkových súboroch. Nikdy neodovzdávajte prihlasovacie údaje ani adresy URL súkromných zdrojov balíkov.
+- Neupravujte vygenerovaný JSON kvízu. Upravte `etc/quiz-src/questions-en.txt` a uveďte to v žiadosti o zlúčenie.
+- Všetko v `.github/`a `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` a `CODE_OF_CONDUCT.md`vyžaduje kontrolu správcu. Takúto zmenu nikdy nezlučujte sami.
+- Pridajte riadok do [changelog.md](./changelog.md) ak si zmenu všimnú študenti.
+- Veľké zmeny si najprv vyžadujú založenie problému: nová lekcia alebo projekt, nová závislosť či nástroj, zmeny webu alebo zostavenia a prepisy zasahujúce viacero lekcií.
 
-### Pre učiteľov kurzu
+## Dokumenty na údržbu
 
-- Pozrite `lessons/0-course-setup/for-teachers.md` pre pokyny na výučbu
-- Lekcie sú samostatné a môžu byť vyučované postupne alebo vybrané individuálne
-- Odhadovaný čas: 12 týždňov pri 2 lekciách týždenne
+| Súbor | Účel |
+|---|---|
+| [changelog.md](./changelog.md) | Čo sa zmenilo, od najnovšieho, s odkazmi na lekcie. |
+| [study_guide.md](./study_guide.md) | Sprievodca pre študentov s cestami, plánovaným časom a bežnými problémami. Aktualizujte ho pri zmene lekcií, doplnkov alebo krokov nastavenia. |
+| [troubleshoot.md](./troubleshoot.md) | Riešenia problémov s nastavením a spustením pre študentov. |
+| [a podobne/CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Témy, pri ktorých sú príspevky obzvlášť vítané. |
+| [a podobne/TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Pravidlá prekladov. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Kde získať pomoc, ako nahlásiť zraniteľnosť a aké sú očakávania komunity. |
 
-### Cloudové zdroje
+## Pred dokončením
 
-- **Azure for Students:** Bezplatné kredity dostupné pre študentov
-- **Microsoft Learn:** Doplnkové vzdelávacie cesty prepojené v celom kurze
-- **Binder:** Bezplatné, ale obmedzené zdroje a niektoré obmedzenia siete
+- [ ] Zmenili sa iba anglické súbory a žiadna cesta neobsahuje `translations` ani `translated_images`.
+- [ ] Každý model v zmenenej ukážke je aktuálny a doložený dôkazmi. Nahradený model bol opätovne overený a spustí sa každá ukážka a cvičenie, ktoré ho používali.
+- [ ] Každá kontrola je uvedená spolu so štítkom dôkazu.
+- [ ] `git diff --check` je čistý a každý nový odkaz funguje.
+- [ ] V kóde, zápisníkoch ani uložených výstupoch nie sú žiadne tajomstvá, koncové body ani osobné údaje.
+- [ ] Ak si zmenu všimnú študenti, aktualizoval sa protokol zmien.
 
-### Možnosti spúšťania kódu
+## Pomoc a správa projektu
 
-1. **Lokálne (odporúčané):** Plná kontrola, najlepší výkon, podpora GPU
-2. **GitHub Codespaces:** Cloudový VS Code, vhodný na rýchly prístup
-3. **Binder:** Jupyter v prehliadači, bezplatný, ale obmedzený
-4. **Azure ML Notebooks:** Podnikové riešenie s podporou GPU
-5. **Google Colab:** Nahrajte notebooky jednotlivo, dostupná bezplatná GPU vrstva
-
-### Práca s notebookmi
-
-- Notebooky sú navrhnuté na spúšťanie bunky po bunke pre učenie
-- Mnohé notebooky sťahujú datasety pri prvom spustení (môže to chvíľu trvať)
-- Niektoré modely vyžadujú GPU pre rozumné časy tréningu
-- Predtrénované modely sa používajú tam, kde je to možné, na zníženie požiadaviek na výpočty
-
-### Výkonnostné úvahy
-
-- Neskoršie lekcie počítačového videnia (CNN, GAN) profitujú z GPU
-- Lekcie NLP s transformermi môžu vyžadovať značné množstvo RAM
-- Tréning od začiatku je vzdelávací, ale časovo náročný
-- Príklady transferového učenia minimalizujú čas tréningu
+Na chyby a požiadavky použite GitHub Issues, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) a [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) na otázky a [SECURITY.md](./SECURITY.md) na súkromné nahlásenie zraniteľnosti. Tento projekt sa riadi [Kódexom správania pre otvorený softvér spoločnosti Microsoft](./CODE_OF_CONDUCT.md). Príspevky vyžadujú Microsoft Contributor License Agreement.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

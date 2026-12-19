@@ -1,36 +1,35 @@
-# Přispějte překladem lekcí
+# Překlady
 
-Uvítáme překlady lekcí v tomto kurzu!
+Všechny překlady kurzu AI pro začátečníky jsou automaticky vytvářeny pomocí [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) z anglického originálu. Lekce v tomto repozitáři nepřekládají lidé ručně.
 
-## Pokyny
+## Neprovádějte ruční změny
 
-V každé složce lekce a složce úvodu lekce jsou složky, které obsahují přeložené soubory ve formátu Markdown.
+Nevytvářejte, neupravujte, nepřejmenovávejte, nepřesouvejte ani nemažte soubory v těchto umístěních:
 
-> Poznámka: prosím, nepřekládejte žádný kód v souborech s ukázkami kódu; jediné, co je třeba přeložit, jsou README, zadání a kvízy. Děkujeme!
+- `translations/` a `translated_images/` v kořenovém adresáři repozitáře.
+- Jakákoli jiná složka s názvem `translations`, včetně `etc/quiz-app/src/assets/translations/`. Tato složka obsahuje také vygenerovaná data kvízů v angličtině.
+- Jakýkoli soubor, jehož název obsahuje kód jazyka, například `README.ja.md`.
 
-Přeložené soubory by měly dodržovat následující konvenci pojmenování:
+Překladač tyto soubory znovu vytváří z anglického originálu, takže ruční úpravy se přepíší a jednotlivé jazykové verze se začnou rozcházet. Pull request, který je mění, bude uzavřen s odkazem na tuto stránku.
 
-**README._[jazyk]_.md**
+## Co dělat místo toho
 
-kde _[jazyk]_ je dvoupísmenná zkratka jazyka podle standardu ISO 639-1 (např. `README.es.md` pro španělštinu a `README.nl.md` pro nizozemštinu).
+| Našli jste | Co dělat |
+|---|---|
+| Chybu v anglické lekci, zápisníku, zadání nebo otázce kvízu | Opravte anglický originál zde prostřednictvím pull requestu. Překlady se pak aktualizují automaticky. Viz [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Nesprávné nebo nepřirozené znění, rozbité formátování nebo nepřeložený text v jednom jazyce | Založte issue v projektu [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) a použijte formulář **Zpětná vazba k překladu** . |
+| Žádost o přidání nového jazyka | Založte issue v projektu Azure/co-op-translator a použijte formulář **Žádost o podporu jazyka** . Seznam [podporovaných jazyků](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) najdete tam. |
+| Kvíz v aplikaci vypadá nesprávně nebo je zastaralý | Upravte anglický originál `etc/quiz-src/questions-en.txt` a uveďte to v pull requestu, aby správce mohl znovu vygenerovat data kvízu. |
 
-**assignment._[jazyk]_.md**
+## Stažení kurzu bez překladů
 
-Podobně jako README, prosím přeložte i zadání.
+Překlady tvoří většinu souborů v tomto repozitáři. Chcete-li ho naklonovat bez nich, použijte řídké checkoutování popsané v části „Podpora více jazyků“ v souboru [README](../README.md).
 
-**Kvízy**
+Děkujeme, že pomáháte všem studentům ve všech jazycích.
 
-1. Přidejte svůj překlad do aplikace kvízů přidáním souboru zde: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, s odpovídající konvencí pojmenování (en.json, fr.json). **Prosím, nelokalizujte slova 'true' nebo 'false'. Děkujeme!**
+---
 
-2. Přidejte kód svého jazyka do rozbalovací nabídky v souboru App.vue aplikace kvízů.
-
-3. Upravte [index.js soubor překladů](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) aplikace kvízů, abyste přidali svůj jazyk.
-
-4. Nakonec upravte VŠECHNY odkazy na kvízy ve svých přeložených README.md souborech tak, aby odkazovaly přímo na váš přeložený kvíz: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 se změní na https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**DĚKUJEME**
-
-Vaše úsilí si opravdu vážíme!
-
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

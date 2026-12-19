@@ -1,90 +1,90 @@
 # Aandachtsmechanismen en Transformers
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/35)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-Een van de belangrijkste problemen binnen het NLP-domein is **machinevertaling**, een essentiële taak die ten grondslag ligt aan tools zoals Google Translate. In deze sectie richten we ons op machinevertaling, of meer algemeen, op elke *sequence-to-sequence* taak (ook wel **zintransductie** genoemd).
+Een van de belangrijkste problemen binnen het NLP-domein is **machinevertaling**, een essentiële taak die ten grondslag ligt aan hulpmiddelen zoals Google Translate. In dit onderdeel richten we ons op machinevertaling, of, meer in het algemeen, op elke *sequence-to-sequence* taak (die ook wel **zinstransductie**).
 
-Met RNNs wordt sequence-to-sequence geïmplementeerd door twee recurrente netwerken, waarbij één netwerk, de **encoder**, een invoersequentie samenvat in een verborgen toestand, terwijl een ander netwerk, de **decoder**, deze verborgen toestand uitrolt tot een vertaald resultaat. Er zijn echter een paar problemen met deze aanpak:
+Met RNN's wordt sequence-to-sequence geïmplementeerd met twee recurrente netwerken, waarbij het ene netwerk, de **encoder**, een invoerreeks samenvoegt tot een verborgen toestand, terwijl een ander netwerk, de **decoder**, deze verborgen toestand uitrolt tot een vertaald resultaat. Deze aanpak kent een aantal problemen:
 
-* De eindtoestand van het encoder-netwerk heeft moeite om het begin van een zin te onthouden, wat leidt tot een slechte kwaliteit van het model voor lange zinnen.
-* Alle woorden in een sequentie hebben dezelfde invloed op het resultaat. In werkelijkheid hebben specifieke woorden in de invoersequentie vaak meer invloed op de opeenvolgende outputs dan andere.
+* De eindtoestand van het encodernetwerk heeft moeite om het begin van een zin te onthouden, wat leidt tot een slechte modelkwaliteit bij lange zinnen
+* Alle woorden in een reeks hebben dezelfde invloed op het resultaat. In werkelijkheid hebben bepaalde woorden in de invoerreeks echter vaak meer invloed op opeenvolgende uitvoerwaarden dan andere.
 
-**Aandachtsmechanismen** bieden een manier om het contextuele effect van elke invoervector op elke outputvoorspelling van de RNN te wegen. Dit wordt geïmplementeerd door shortcuts te creëren tussen de tussenliggende toestanden van de input-RNN en de output-RNN. Op deze manier nemen we bij het genereren van outputsymbool y<sub>t</sub> alle verborgen toestanden h<sub>i</sub> van de input in aanmerking, met verschillende gewichtcoëfficiënten &alpha;<sub>t,i</sub>.
+**Aandachtsmechanismen** bieden een manier om de contextuele invloed van elke invoervector op elke uitvoervoorspelling van het RNN te wegen. Dit wordt geïmplementeerd door verbindingen te maken tussen tussenliggende toestanden van het invoer-RNN en het uitvoer-RNN. Op deze manier houden we bij het genereren van het uitvoersymbool y<sub>t</sub>, rekening met alle verborgen invoertoestanden h<sub>i</sub>, met verschillende weegcoëfficiënten &alpha;<sub>t,i</sub>.
 
-![Afbeelding van een encoder/decoder-model met een additieve aandachtlaag](../../../../../translated_images/nl/encoder-decoder-attention.7a726296894fb567.webp)
+![Afbeelding van een encoder/decodermodel met een additieve aandachtslaag](../../../../../translated_images/nl/encoder-decoder-attention.7a726296894fb567.webp)
 
-> Het encoder-decoder model met additief aandachtsmechanisme in [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), geciteerd uit [deze blogpost](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> Het encoder-decodermodel met een additief aandachtsmechanisme uit [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), overgenomen uit [dit blogbericht](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-De aandachtmatrix {&alpha;<sub>i,j</sub>} vertegenwoordigt de mate waarin bepaalde invoerwoorden een rol spelen bij het genereren van een bepaald woord in de outputsequentie. Hieronder staat een voorbeeld van zo'n matrix:
+De aandachtsmatrix {&alpha;<sub>i,j</sub>} geeft weer in welke mate bepaalde invoerwoorden een rol spelen bij het genereren van een bepaald woord in de uitvoerreeks. Hieronder staat een voorbeeld van zo'n matrix:
 
 ![Afbeelding van een voorbeelduitlijning gevonden door RNNsearch-50, afkomstig van Bahdanau - arviz.org](../../../../../translated_images/nl/bahdanau-fig3.09ba2d37f202a6af.webp)
 
 > Afbeelding uit [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Fig.3)
 
-Aandachtsmechanismen zijn verantwoordelijk voor veel van de huidige of bijna huidige state-of-the-art in NLP. Het toevoegen van aandacht verhoogt echter aanzienlijk het aantal modelparameters, wat leidde tot schaalproblemen met RNNs. Een belangrijke beperking bij het schalen van RNNs is dat de recurrente aard van de modellen het uitdagend maakt om training te batchen en te paralleliseren. In een RNN moet elk element van een sequentie in volgorde worden verwerkt, wat betekent dat het niet gemakkelijk kan worden geparalleliseerd.
+Aandachtsmechanismen zijn verantwoordelijk voor een groot deel van de huidige, of bijna huidige, state-of-the-art in NLP. Aandacht toevoegen verhoogt echter het aantal modelparameters aanzienlijk, wat bij RNN's tot schaalbaarheidsproblemen leidde. Een belangrijke beperking bij het schalen van RNN's is dat de recurrente aard van de modellen het lastig maakt om de training in batches uit te voeren en te paralleliseren. In een RNN moet elk element van een reeks in volgorde worden verwerkt, waardoor het niet eenvoudig kan worden geparalleliseerd.
 
-![Encoder Decoder met Aandacht](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Een encoder leest Chinese tekens terwijl een decoder de Engelse uitdrukking "Knowledge is power" produceert.](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
-> Afbeelding van [Google's Blog](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
+> Afbeelding uit [de blog van Google](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-De adoptie van aandachtsmechanismen in combinatie met deze beperking leidde tot de creatie van de huidige state-of-the-art Transformer-modellen die we vandaag kennen en gebruiken, zoals BERT en Open-GPT3.
+De combinatie van aandachtsmechanismen met deze beperking leidde tot de ontwikkeling van de Transformer-modellen die we vandaag kennen en gebruiken, van BERT (2018) tot de GPT-familie van grote taalmodellen.
 
 ## Transformer-modellen
 
-Een van de belangrijkste ideeën achter transformers is om de sequentiële aard van RNNs te vermijden en een model te creëren dat tijdens training paralleliseerbaar is. Dit wordt bereikt door twee ideeën te implementeren:
+Een van de belangrijkste ideeën achter transformers is om de sequentiële aard van RNN's te vermijden en een model te maken dat tijdens de training parallel kan worden uitgevoerd. Dit wordt bereikt door twee ideeën toe te passen:
 
 * positionele codering
-* het gebruik van zelf-aandachtsmechanismen om patronen vast te leggen in plaats van RNNs (of CNNs) (vandaar dat het artikel dat transformers introduceert *[Attention is all you need](https://arxiv.org/abs/1706.03762)* heet).
+* het zelfaandachtsmechanisme gebruiken om patronen vast te leggen in plaats van RNN's (of CNN's) (daarom heet het artikel waarin transformers worden geïntroduceerd *[Attention is all you need](https://arxiv.org/abs/1706.03762)*
 
-### Positionele Codering/Embedding
+### Positionele codering/Embedding
 
-Het idee van positionele codering is als volgt:
-1. Bij het gebruik van RNNs wordt de relatieve positie van de tokens weergegeven door het aantal stappen, en hoeft dus niet expliciet te worden weergegeven.
-2. Zodra we echter overschakelen naar aandacht, moeten we de relatieve posities van tokens binnen een sequentie kennen.
-3. Om positionele codering te verkrijgen, voegen we onze sequentie van tokens aan met een sequentie van tokenposities in de sequentie (d.w.z. een reeks getallen 0,1, ...).
-4. Vervolgens mengen we de tokenpositie met een tokenembeddingvector. Om de positie (integer) om te zetten in een vector, kunnen we verschillende benaderingen gebruiken:
+Het idee achter positionele codering is als volgt. 
+1. Bij het gebruik van RNN's wordt de relatieve positie van de tokens weergegeven door het aantal stappen en hoeft deze dus niet expliciet te worden weergegeven. 
+2. Zodra we echter overstappen op aandacht, moeten we de relatieve posities van tokens binnen een reeks kennen. 
+3. Voor positionele codering voegen we aan onze reeks tokens een reeks tokenposities binnen de reeks toe (dat wil zeggen een reeks getallen 0, 1, 2, ...; in de onderstaande afbeelding begint het tellen bij 1, wat op dezelfde manier werkt).
+4. Vervolgens combineren we de tokenpositie met een tokenembeddingvector. Om de positie (geheel getal) om te zetten in een vector, kunnen we verschillende benaderingen gebruiken:
 
-* Trainbare embedding, vergelijkbaar met tokenembedding. Dit is de aanpak die we hier beschouwen. We passen embeddinglagen toe op zowel tokens als hun posities, wat resulteert in embeddingvectoren van dezelfde dimensies, die we vervolgens bij elkaar optellen.
-* Vaste positionele coderingsfunctie, zoals voorgesteld in het oorspronkelijke artikel.
+* Trainbare embedding, vergelijkbaar met tokenembedding. Dit is de aanpak die we hier gebruiken. We passen embeddinglagen toe op zowel de tokens als hun posities, wat embeddingvectoren met dezelfde dimensies oplevert. Deze tellen we vervolgens bij elkaar op.
+* Een vaste positionele coderingsfunctie, zoals voorgesteld in het oorspronkelijke artikel.
 
-<img src="../../../../../translated_images/nl/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/nl/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
-> Afbeelding door de auteur
+> Afbeelding van de auteur
 
-Het resultaat dat we krijgen met positionele embedding embedt zowel het oorspronkelijke token als zijn positie binnen een sequentie.
+Het resultaat van positionele embeddings bevat zowel het oorspronkelijke token als de positie ervan binnen een reeks.
 
-### Multi-Head Zelf-Aandacht
+### Multi-head zelfaandacht
 
-Vervolgens moeten we enkele patronen binnen onze sequentie vastleggen. Om dit te doen, gebruiken transformers een **zelf-aandachtsmechanisme**, wat in wezen aandacht is toegepast op dezelfde sequentie als input en output. Het toepassen van zelf-aandacht stelt ons in staat om **context** binnen de zin in aanmerking te nemen en te zien welke woorden met elkaar verbonden zijn. Bijvoorbeeld, het stelt ons in staat om te zien welke woorden worden verwezen door coreferenties, zoals *het*, en ook de context in aanmerking te nemen:
+Vervolgens moeten we patronen binnen onze reeks vastleggen. Daarvoor gebruiken transformers een **zelfaandachts** mechanisme, wat in wezen aandacht is die wordt toegepast op dezelfde reeks als invoer en uitvoer. Dankzij zelfaandacht kunnen we rekening houden met **context** binnen de zin en zien welke woorden met elkaar verband houden. Zo kunnen we bijvoorbeeld zien naar welke woorden verwijzingen zoals *het*, verwijzen en ook rekening houden met de context:
 
-![](../../../../../translated_images/nl/CoreferenceResolution.861924d6d384a7d6.webp)
+![In "The animal didn't cross the street because it was too tired" is de aandacht van "it" het sterkst gericht op "animal". Wanneer "tired" wordt vervangen door "wide", is de aandacht het sterkst gericht op "street".](../../../../../translated_images/nl/CoreferenceResolution.861924d6d384a7d6.webp)
 
-> Afbeelding van de [Google Blog](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
+> Afbeelding uit de [blog van Google](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-In transformers gebruiken we **Multi-Head Attention** om het netwerk de kracht te geven om verschillende soorten afhankelijkheden vast te leggen, bijvoorbeeld lange-termijn versus korte-termijn woordrelaties, coreferentie versus iets anders, enz.
+In transformers gebruiken we **multi-head-aandacht** om het netwerk verschillende soorten afhankelijkheden te laten vastleggen, bijvoorbeeld relaties tussen woorden op lange en korte afstand, coreferentie of iets anders, enzovoort.
 
-[TensorFlow Notebook](TransformersTF.ipynb) bevat meer details over de implementatie van transformerlagen.
+[TensorFlow-notebook](TransformersTF.ipynb) bevat meer informatie over de implementatie van transformerlagen.
 
-### Encoder-Decoder Aandacht
+### Encoder-decoder-aandacht
 
 In transformers wordt aandacht op twee plaatsen gebruikt:
 
-* Om patronen binnen de invoertekst vast te leggen met behulp van zelf-aandacht.
-* Om sequentievertaling uit te voeren - dit is de aandachtlaag tussen encoder en decoder.
+* Om patronen in de invoertekst vast te leggen met zelfaandacht
+* Om sequenties te vertalen: dit is de aandachtslaag tussen de encoder en de decoder.
 
-Encoder-decoder aandacht lijkt sterk op het aandachtsmechanisme dat wordt gebruikt in RNNs, zoals beschreven aan het begin van deze sectie. Dit geanimeerde diagram legt de rol van encoder-decoder aandacht uit.
+Encoder-decoder-aandacht lijkt sterk op het aandachtsmechanisme dat in RNN's wordt gebruikt, zoals aan het begin van dit onderdeel beschreven. Deze geanimeerde afbeelding legt de rol van encoder-decoder-aandacht uit.
 
-![Geanimeerde GIF die laat zien hoe de evaluaties worden uitgevoerd in transformer-modellen.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![Geanimeerde GIF die laat zien hoe de evaluaties in transformer-modellen worden uitgevoerd.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Omdat elke invoerpositie onafhankelijk wordt gekoppeld aan elke uitvoerpositie, kunnen transformers beter paralleliseren dan RNNs, wat veel grotere en expressievere taalmodellen mogelijk maakt. Elke aandachtshoofd kan worden gebruikt om verschillende relaties tussen woorden te leren die downstream Natural Language Processing-taken verbeteren.
+Omdat elke invoerpositie onafhankelijk aan elke uitvoerpositie wordt gekoppeld, kunnen transformers beter parallel werken dan RNN's. Hierdoor zijn veel grotere en expressievere taalmodellen mogelijk. Elke aandachthead kan worden gebruikt om verschillende relaties tussen woorden te leren, wat NLP-taken verderop in de keten verbetert.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) is een zeer groot meerlagig transformernetwerk met 12 lagen voor *BERT-base*, en 24 voor *BERT-large*. Het model wordt eerst voorgetraind op een grote corpus van tekstdata (WikiPedia + boeken) met behulp van ongesuperviseerde training (voorspellen van gemaskeerde woorden in een zin). Tijdens het voortrainen absorbeert het model aanzienlijke niveaus van taalbegrip, die vervolgens kunnen worden benut met andere datasets door middel van fine-tuning. Dit proces wordt **transfer learning** genoemd.
+**BERT** (Bidirectional Encoder Representations from Transformers) is een zeer groot meerlagig transformernetwerk met 12 lagen voor *BERT-base*, en 24 voor *BERT-large*. Het model wordt eerst vooraf getraind op een groot tekstcorpus (WikiPedia + boeken) met ongesuperviseerde training (waarbij gemaskeerde woorden in een zin worden voorspeld). Tijdens de voortraining neemt het model een aanzienlijke hoeveelheid taalkennis op, die vervolgens met andere datasets kan worden benut via fine-tuning. Dit proces heet **transfer learning**.
 
-![Afbeelding van http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/nl/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![BERT krijgt een zin met een gemaskeerd woord en voorspelt het woord op basis van de uitvoer op de gemaskeerde positie.](../../../../../translated_images/nl/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
-> Afbeelding [bron](http://jalammar.github.io/illustrated-bert/)
+> Afbeeldings [bron](http://jalammar.github.io/illustrated-bert/)
 
 ## ✍️ Oefeningen: Transformers
 
@@ -95,18 +95,22 @@ Ga verder met leren in de volgende notebooks:
 
 ## Conclusie
 
-In deze les heb je geleerd over Transformers en Aandachtsmechanismen, allemaal essentiële tools in de NLP-toolbox. Er zijn veel variaties van Transformer-architecturen, waaronder BERT, DistilBERT, BigBird, OpenGPT3 en meer, die kunnen worden fijn afgestemd. Het [HuggingFace-pakket](https://github.com/huggingface/) biedt een repository voor het trainen van veel van deze architecturen met zowel PyTorch als TensorFlow.
+In deze les heb je kennisgemaakt met Transformers en aandachtsmechanismen, essentiële hulpmiddelen in de NLP-gereedschapskist. Er bestaan veel varianten van Transformer-architecturen, waaronder BERT, DistilBERT, BigBird, GPT en meer, die fijn kunnen worden afgestemd. Het [HuggingFace-pakket](https://github.com/huggingface/) biedt een repository voor het trainen van veel van deze architecturen met PyTorch. Transformers v5 biedt geen ondersteuning meer voor TensorFlow, dus het [TensorFlow-notebook](TransformersTF.ipynb) implementeert een transformerblok met Keras en gebruikt geen Hugging Face-modellen.
 
 ## 🚀 Uitdaging
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/36)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Review & Zelfstudie
+## Herhalen en zelfstudie
 
-* [Blogpost](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), die het klassieke [Attention is all you need](https://arxiv.org/abs/1706.03762) artikel over transformers uitlegt.
-* [Een reeks blogposts](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) over transformers, die de architectuur in detail uitleggen.
+* [Blogbericht](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), waarin het klassieke artikel [Attention is all you need](https://arxiv.org/abs/1706.03762) over transformers wordt uitgelegd.
+* [Een reeks blogberichten](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) over transformers, waarin de architectuur in detail wordt uitgelegd.
 
 ## [Opdracht](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

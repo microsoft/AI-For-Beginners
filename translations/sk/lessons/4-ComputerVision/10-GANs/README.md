@@ -1,101 +1,109 @@
-# Generatívne Adverzárne Siete
+# Generatívne adversariálne siete
 
-V predchádzajúcej sekcii sme sa naučili o **generatívnych modeloch**: modeloch, ktoré dokážu generovať nové obrázky podobné tým v tréningovej množine. VAE bol dobrým príkladom generatívneho modelu.
+V predchádzajúcej časti sme sa učili o **generatívnych modeloch**: modeloch, ktoré dokážu vytvárať nové obrázky podobné tým v trénovacej množine. VAE bol dobrým príkladom generatívneho modelu.
 
-## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/19)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ai/quiz/19)
 
-Ak sa však pokúsime generovať niečo naozaj zmysluplné, napríklad maľbu v rozumnej kvalite, pomocou VAE, zistíme, že tréning neprebieha dobre. Pre tento prípad použitia by sme sa mali naučiť o inej architektúre špecificky zameranej na generatívne modely - **Generatívne Adverzárne Siete**, alebo GANs.
+Ak sa však pomocou VAE pokúsime vytvoriť niečo skutočne zmysluplné, napríklad maľbu v rozumnom rozlíšení, zistíme, že tréning nekonverguje dobre. Pre tento prípad použitia by sme sa mali oboznámiť s inou architektúrou, ktorá je špeciálne navrhnutá pre generatívne modely – **generatívne adversariálne siete**, alebo GAN.
 
-Hlavná myšlienka GAN je mať dve neurónové siete, ktoré sa budú trénovať proti sebe:
+Hlavnou myšlienkou GAN je trénovať proti sebe dve neurónové siete:
 
-<img src="../../../../../translated_images/sk/gan_architecture.8f3a5ab62b8d5d69.webp" width="70%"/>
+<img src="../../../../../translated_images/sk/gan_architecture.8f3a5ab62b8d5d69.webp" width="70%" alt="GAN architecture: a generator turns a noise vector into a fake painting; the discriminator must tell fake paintings from real ones."/>
 
-> Obrázok od [Dmitry Soshnikov](http://soshnikov.com)
+> Obrázok od [Dmitrija Soshnikova](http://soshnikov.com)
 
-> ✅ Malý slovník:
-> * **Generátor** je sieť, ktorá prijíma náhodný vektor a ako výsledok produkuje obrázok.
-> * **Diskriminátor** je sieť, ktorá prijíma obrázok a má určiť, či ide o skutočný obrázok (z tréningovej množiny), alebo bol generovaný generátorom. V podstate ide o klasifikátor obrázkov.
+> ✅ Trochu slovníka:
+> * **Generátor** je sieť, ktorá prijíma náhodný vektor a na jeho základe vytvorí obrázok
+> * **Diskriminátor** je sieť, ktorá prijíma obrázok a má určiť, či ide o skutočný obrázok (z trénovacej množiny)alebo ho vytvoril generátor. V podstate ide o klasifikátor obrázkov.
 
 ### Diskriminátor
 
-Architektúra diskriminátora sa nelíši od bežnej siete na klasifikáciu obrázkov. V najjednoduchšom prípade môže ísť o plne prepojený klasifikátor, ale pravdepodobne to bude [konvolučná sieť](../07-ConvNets/README.md).
+Architektúra diskriminátora sa nelíši od bežnej siete na klasifikáciu obrázkov. V najjednoduchšom prípade môže ísť o plne prepojený klasifikátor, ale pravdepodobnejšie to bude [konvolučná sieť](../07-ConvNets/README.md).
 
-> ✅ GAN založený na konvolučných sieťach sa nazýva [DCGAN](https://arxiv.org/pdf/1511.06434.pdf)
+> ✅ GAN založená na konvolučných sieťach sa nazýva [DCGAN](https://arxiv.org/pdf/1511.06434.pdf)
 
-Diskriminátor CNN pozostáva z nasledujúcich vrstiev: niekoľko konvolúcií+poolingov (s klesajúcou priestorovou veľkosťou) a jednej alebo viacerých plne prepojených vrstiev na získanie "vektora vlastností", finálneho binárneho klasifikátora.
+Diskriminátor CNN pozostáva z týchto vrstiev: niekoľkých konvolučných vrstiev a vrstiev združovania (so zmenšujúcou sa priestorovou veľkosťou) a jednej alebo viacerých plne prepojených vrstiev na získanie „vektora príznakov“ a záverečného binárneho klasifikátora.
 
-> ✅ 'Pooling' v tomto kontexte je technika, ktorá zmenšuje veľkosť obrázku. "Poolingové vrstvy znižujú rozmery dát kombinovaním výstupov klastrov neurónov na jednej vrstve do jedného neurónu na nasledujúcej vrstve." - [zdroj](https://wikipedia.org/wiki/Convolutional_neural_network#Pooling_layers)
+> ✅ „Združovanie“ (pooling) je v tomto kontexte technika, ktorá zmenšuje veľkosť obrázka. „Vrstvy združovania zmenšujú rozmery údajov tak, že kombinujú výstupy skupín neurónov v jednej vrstve do jediného neurónu v nasledujúcej vrstve.“ – [zdroj](https://wikipedia.org/wiki/Convolutional_neural_network#Pooling_layers)
 
 ### Generátor
 
-Generátor je o niečo zložitejší. Môžete ho považovať za obrátený diskriminátor. Začína od latentného vektora (namiesto vektora vlastností), má plne prepojenú vrstvu na jeho konverziu do požadovanej veľkosti/tvaru, nasledovanú dekonvolúciami+zväčšovaním. Toto je podobné *dekodéru* v [autoenkóderi](../09-Autoencoders/README.md).
+Generátor je o niečo zložitejší. Môžete si ho predstaviť ako obrátený diskriminátor. Začína latentným vektorom (namiesto vektora príznakov), má plne prepojenú vrstvu, ktorá ho prevedie na požadovanú veľkosť/a tvar, po ktorých nasledujú dekonvolúcie a zväčšovanie. Je to podobné ako *dekódovacia* časť [autokodéra](../09-Autoencoders/README.md).
 
-> ✅ Keďže konvolučná vrstva je implementovaná ako lineárny filter prechádzajúci obrázkom, dekonvolúcia je v podstate podobná konvolúcii a môže byť implementovaná pomocou rovnakej logiky vrstvy.
+> ✅ Keďže konvolučná vrstva je implementovaná ako lineárny filter prechádzajúci obrázkom, dekonvolúcia je v podstate podobná konvolúcii a možno ju implementovať pomocou rovnakej logiky vrstiev.
 
-<img src="../../../../../translated_images/sk/gan_arch_detail.46b95fd366f8e543.webp" width="70%"/>
+<img src="../../../../../translated_images/sk/gan_arch_detail.46b95fd366f8e543.webp" width="70%" alt="DCGAN in detail: the generator reshapes 100 random numbers and applies two deconvolution layers to make a flower painting; the discriminator passes an image through convolution layers to a feature vector and a classifier."/>
 
-> Obrázok od [Dmitry Soshnikov](http://soshnikov.com)
+> Obrázok od [Dmitrija Soshnikova](http://soshnikov.com)
 
 ### Tréning GAN
 
-GAN sa nazývajú **adverzárne**, pretože medzi generátorom a diskriminátorom prebieha neustála súťaž. Počas tejto súťaže sa obidva generátor a diskriminátor zlepšujú, čím sa sieť učí produkovať stále lepšie obrázky.
+GAN sa nazývajú **adversariálne** pretože medzi generátorom a diskriminátorom neustále prebieha súťaž. Počas nej sa zlepšujú generátor aj diskriminátor, takže sa sieť učí vytvárať čoraz kvalitnejšie obrázky.
 
 Tréning prebieha v dvoch fázach:
 
-* **Tréning diskriminátora**. Táto úloha je pomerne jednoduchá: generujeme dávku obrázkov pomocou generátora, označíme ich 0, čo znamená falošný obrázok, a vezmeme dávku obrázkov z vstupnej množiny (s označením 1, skutočný obrázok). Získame nejakú *stratu diskriminátora* a vykonáme spätné šírenie.
-* **Tréning generátora**. Toto je o niečo zložitejšie, pretože nepoznáme očakávaný výstup generátora priamo. Vezmeme celú GAN sieť pozostávajúcu z generátora nasledovaného diskriminátorom, nakŕmime ju náhodnými vektormi a očakávame výsledok 1 (zodpovedajúci skutočným obrázkom). Potom zmrazíme parametre diskriminátora (nechceme, aby sa v tomto kroku trénoval) a vykonáme spätné šírenie.
+* **Tréning diskriminátora**. Táto úloha je pomerne jednoduchá: pomocou generátora vytvoríme dávku obrázkov, označíme ich nulou, ktorá znamená falošný obrázok, a z vstupnej množiny vezmeme dávku obrázkov (s označením 1, teda skutočných obrázkov). Získame tak *stratu diskriminátora*, a vykonáme spätnú propagáciu.
+* **Tréning generátora**. Je to o niečo zložitejšie, pretože priamo nepoznáme očakávaný výstup generátora. Vezmeme celú sieť GAN, ktorá pozostáva z generátora nasledovaného diskriminátorom, zadáme jej náhodné vektory a očakávame výsledok 1 (zodpovedajúci skutočným obrázkom). Potom zmrazíme parametre diskriminátora (nechceme, aby sa v tejto fáze trénoval), a vykonáme spätnú propagáciu.
 
-Počas tohto procesu straty generátora aj diskriminátora výrazne neklesajú. V ideálnej situácii by mali oscilovať, čo zodpovedá zlepšovaniu výkonu oboch sietí.
+Počas tohto procesu sa strata generátora ani diskriminátora výrazne neznižuje. V ideálnom prípade by mala oscilovať, čo by zodpovedalo zlepšovaniu výkonu oboch sietí.
 
-## ✍️ Cvičenia: GANs
+## ✍️ Cvičenia: GAN
 
-* [GAN Notebook v TensorFlow/Keras](GANTF.ipynb)
-* [GAN Notebook v PyTorch](GANPyTorch.ipynb)
+* [Zápisník GAN v TensorFlow/Keras](GANTF.ipynb)
+* [Zápisník GAN v PyTorch](GANPyTorch.ipynb)
 
-### Problémy s tréningom GAN
+### Problémy pri tréningu GAN
 
-GAN sú známe tým, že sú obzvlášť náročné na tréning. Tu je niekoľko problémov:
+Je známe, že tréning GAN je obzvlášť náročný. Tu je niekoľko problémov:
 
-* **Kolaps módu**. Tento termín znamená, že generátor sa naučí produkovať jeden úspešný obrázok, ktorý oklame diskriminátor, a nie rôznorodé obrázky.
-* **Citlivosť na hyperparametre**. Často môžete vidieť, že GAN vôbec nekonverguje, a potom náhle zníženie rýchlosti učenia vedie ku konvergencii.
-* Udržiavanie **rovnováhy** medzi generátorom a diskriminátorom. V mnohých prípadoch strata diskriminátora môže relatívne rýchlo klesnúť na nulu, čo spôsobí, že generátor už nie je schopný ďalej trénovať. Na prekonanie tohto problému môžeme skúsiť nastaviť rôzne rýchlosti učenia pre generátor a diskriminátor, alebo preskočiť tréning diskriminátora, ak je strata už príliš nízka.
-* Tréning pre **vysoké rozlíšenie**. Tento problém, podobný problému s autoenkódermi, nastáva, pretože rekonštrukcia príliš mnohých vrstiev konvolučnej siete vedie k artefaktom. Tento problém sa zvyčajne rieši tzv. **progresívnym rastom**, keď sa najprv niekoľko vrstiev trénuje na obrázkoch s nízkym rozlíšením, a potom sa vrstvy "odomknú" alebo pridajú. Ďalším riešením by bolo pridanie extra spojení medzi vrstvami a tréning viacerých rozlíšení naraz - podrobnosti nájdete v tomto [Multi-Scale Gradient GANs článku](https://arxiv.org/abs/1903.06048).
+* **Kolaps módov**. Generátor vytvára úzky výber obrázkov, ktorými dokáže oklamať diskriminátor, namiesto toho, aby zachytil rozmanitosť trénovacích údajov.
+* **Citlivosť na hyperparametre**. Často sa stáva, že GAN vôbec nekonverguje a potom náhle zníženie rýchlosti učenia vedie ku konvergencii.
+* Udržiavanie **rovnováhy** medzi generátorom a diskriminátorom. V mnohých prípadoch môže strata diskriminátora pomerne rýchlo klesnúť na nulu, čo znemožní ďalší tréning generátora. Aby sme tomu predišli, môžeme nastaviť rôzne rýchlosti učenia pre generátor a diskriminátor alebo vynechať tréning diskriminátora, ak je jeho strata už príliš nízka.
+* Tréning vo **vysokom rozlíšení**. Tento problém, podobne ako pri autokodéroch, vzniká preto, že rekonštrukcia príliš veľkého počtu vrstiev konvolučnej siete vedie k artefaktom. Zvyčajne sa rieši takzvaným **postupným rozširovaním**, pri ktorom sa najprv trénuje niekoľko vrstiev na obrázkoch s nízkym rozlíšením a potom sa ďalšie vrstvy „odomknú“ alebo pridajú. Ďalším riešením je pridať medzi vrstvy ďalšie prepojenia a trénovať naraz pri viacerých rozlíšeniach – podrobnosti nájdete v tomto článku: [článok o GAN s viacškálovým gradientom](https://arxiv.org/abs/1903.06048) .
 
 ## Prenos štýlu
 
-GAN sú skvelým spôsobom, ako generovať umelecké obrázky. Ďalšou zaujímavou technikou je tzv. **prenos štýlu**, ktorý vezme jeden **obrázok obsahu** a prekreslí ho v inom štýle, aplikujúc filtre z **obrázku štýlu**.
+GAN sú skvelým spôsobom tvorby umeleckých obrázkov. Ďalšou zaujímavou technikou je takzvaný **prenos štýlu**, , ktorý vezme jeden **obsahový obrázok**, a prekreslí ho v inom štýle pomocou filtrov z **štýlového obrázka**. 
 
-Ako to funguje:
-* Začíname s náhodným šumovým obrázkom (alebo s obrázkom obsahu, ale pre lepšie pochopenie je jednoduchšie začať s náhodným šumom).
-* Naším cieľom je vytvoriť taký obrázok, ktorý bude blízky obrázku obsahu aj obrázku štýlu. Toto bude určené dvoma stratovými funkciami:
-   - **Strata obsahu** sa vypočíta na základe vlastností extrahovaných CNN na niektorých vrstvách z aktuálneho obrázku a obrázku obsahu.
-   - **Strata štýlu** sa vypočíta medzi aktuálnym obrázkom a obrázkom štýlu šikovným spôsobom pomocou Gramových matíc (viac podrobností v [príkladovom notebooku](StyleTransfer.ipynb)).
-* Aby bol obrázok hladší a odstránil šum, zavádzame tiež **stratu variácie**, ktorá vypočíta priemernú vzdialenosť medzi susednými pixelmi.
-* Hlavná optimalizačná slučka upravuje aktuálny obrázok pomocou gradientného zostupu (alebo iného optimalizačného algoritmu) na minimalizáciu celkovej straty, ktorá je váženým súčtom všetkých troch strát.
+Funguje to takto:
+* Začneme obrázkom s náhodným šumom (alebo obsahovým obrázkom, ale na lepšie pochopenie je jednoduchšie začať s náhodným šumom)
+* Naším cieľom je vytvoriť obrázok, ktorý sa bude podobať obsahovému aj štýlovému obrázku. Určujú to dve stratové funkcie:
+   - **Strata obsahu** sa počíta na základe príznakov, ktoré CNN extrahuje z aktuálneho obrázka a obsahového obrázka v určitých vrstvách
+   - **Strata štýlu** sa vypočíta medzi aktuálnym obrázkom a štýlovým obrázkom šikovným spôsobom pomocou Gramových matíc (viac podrobností nájdete v [ukážkovom zápisníku](StyleTransfer.ipynb))
+* Aby bol obrázok hladší a odstránil sa šum, pridáme aj **stratu variácie**, ktorá počíta priemernú vzdialenosť medzi susednými pixelmi
+* Hlavná optimalizačná slučka upravuje aktuálny obrázok pomocou gradientného zostupu (alebo iného optimalizačného algoritmu) s cieľom minimalizovať celkovú stratu, ktorá je váženým súčtom všetkých troch strát. 
 
 ## ✍️ Príklad: [Prenos štýlu](StyleTransfer.ipynb)
 
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ai/quiz/20)
+## Moderný prístup: modely na generovanie obrázkov dostupné ako hostovaná služba
+
+Dnes je mnoho generátorov a editorov obrázkov založených na difúznych modeloch namiesto GAN. Difúzny model začína náhodným šumom a postupne ho odstraňuje, pričom sa riadi textovým pokynom. Ak si chcete vyskúšať takýto hostovaný model, voliteľné cvičenie [laboratórium modelov obrázkov MAI](../X1-MAIVision/README.md) ukazuje, ako generovať a upravovať obrázky. Vyžaduje účet Azure, používanie sa účtuje za každý obrázok a jeho funkčnosť bola overená naživo na jednom modeli 2026-12-11. Nenahrádza túto lekciu: tu sa naučíte, ako proti sebe trénujú generátor a diskriminátor.
+
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ai/quiz/20)
 
 ## Záver
 
-V tejto lekcii ste sa naučili o GAN a ako ich trénovať. Tiež ste sa naučili o špeciálnych výzvach, ktorým tento typ neurónovej siete môže čeliť, a o niektorých stratégiách, ako ich prekonať.
+V tejto lekcii ste sa dozvedeli o GAN a o tom, ako ich trénovať. Spoznali ste aj osobitné výzvy, ktorým môže tento typ neurónovej siete čeliť, a niekoľko stratégií, ako ich prekonať.
 
 ## 🚀 Výzva
 
-Prejdite si [notebook Prenos štýlu](StyleTransfer.ipynb) s použitím vlastných obrázkov.
+Prejdite si [zápisník o prenose štýlu](StyleTransfer.ipynb) a použite vlastné obrázky.
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samoštúdium
 
-Pre referenciu si prečítajte viac o GAN v týchto zdrojoch:
+Viac informácií o GAN nájdete v týchto zdrojoch:
 
-* Marco Pasini, [10 lekcií, ktoré som sa naučil pri tréningu GAN počas jedného roka](https://towardsdatascience.com/10-lessons-i-learned-training-generative-adversarial-networks-gans-for-a-year-c9071159628)
-* [StyleGAN](https://en.wikipedia.org/wiki/StyleGAN), *de facto* GAN architektúra na zváženie
-* [Vytváranie generatívneho umenia pomocou GAN na Azure ML](https://soshnikov.com/scienceart/creating-generative-art-using-gan-on-azureml/)
+* Marco Pasini, [10 ponaučení, ktoré som získal počas roka tréningu GAN](https://towardsdatascience.com/10-lessons-i-learned-training-generative-adversarial-networks-gans-for-a-year-c9071159628)
+* [StyleGAN](https://en.wikipedia.org/wiki/StyleGAN), *de facto* architektúra GAN, ktorú stojí za to zvážiť
+* [Tvorba generatívneho umenia pomocou GAN v Azure ML](https://soshnikov.com/scienceart/creating-generative-art-using-gan-on-azureml/)
 
 ## Zadanie
 
-Znovu si prejdite jeden z dvoch notebookov priradených k tejto lekcii a znovu natrénujte GAN na vlastných obrázkoch. Čo dokážete vytvoriť?
+Znovu si prejdite jeden z dvoch zápisníkov k tejto lekcii a natrénujte GAN na vlastných obrázkoch. Čo dokážete vytvoriť?
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

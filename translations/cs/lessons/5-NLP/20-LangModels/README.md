@@ -1,55 +1,68 @@
-# Předtrénované velké jazykové modely
+# Velké jazykové modely předtrénované na velkém množství dat
 
-Ve všech našich předchozích úlohách jsme trénovali neuronovou síť, aby vykonávala určitou úlohu pomocí označeného datového souboru. U velkých transformátorových modelů, jako je BERT, používáme jazykové modelování v samostatně řízeném režimu k vytvoření jazykového modelu, který je následně specializován na konkrétní úlohu pomocí dalšího tréninku zaměřeného na danou doménu. Bylo však prokázáno, že velké jazykové modely dokážou řešit mnoho úloh i bez jakéhokoliv tréninku zaměřeného na konkrétní doménu. Rodina modelů schopných tohoto výkonu se nazývá **GPT**: Generative Pre-Trained Transformer.
+Ve všech našich předchozích úlohách jsme trénovali neuronovou síť k provádění určité úlohy pomocí označené datové sady. U velkých modelů Transformer, jako je BERT, používáme jazykové modelování se samořízeným učením k vytvoření jazykového modelu, který se následně specializuje na konkrétní navazující úlohu dalším trénováním na datech z dané domény. Bylo však prokázáno, že velké jazykové modely dokážou řešit i mnoho úloh bez JAKÉHOKOLI trénování na datech z konkrétní domény. Rodina modelů, které to dokážou, se nazývá **GPT**: Generative Pre-Trained Transformer.
 
-## [Kvíz před přednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/39)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ai/quiz/39)
 
 ## Generování textu a perplexita
 
-Myšlenka, že neuronová síť dokáže vykonávat obecné úlohy bez dalšího tréninku, je představena v článku [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf). Hlavní myšlenkou je, že mnoho dalších úloh lze modelovat pomocí **generování textu**, protože porozumění textu v podstatě znamená schopnost ho vytvářet. Díky tomu, že model je trénován na obrovském množství textu zahrnujícího lidské znalosti, stává se také znalým v široké škále témat.
+Myšlenka, že neuronová síť dokáže plnit obecné úlohy bez dalšího trénování, je představena v článku [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) . Hlavní myšlenkou je, že mnoho dalších úloh lze modelovat pomocí **generování textu**, , protože rozumět textu v podstatě znamená umět ho vytvářet. Jelikož je model trénován na obrovském množství textu, které zahrnuje lidské vědění, získává také znalosti o široké škále témat.
 
-> Porozumění textu a schopnost ho vytvářet zahrnuje také znalost světa kolem nás. Lidé se do značné míry učí čtením, a síť GPT je v tomto ohledu podobná.
+> Rozumět textu a umět ho vytvářet zároveň znamená vědět něco o světě kolem nás. I lidé se do značné míry učí čtením a síť GPT je v tomto ohledu podobná.
 
-Sítě pro generování textu fungují na principu předpovídání pravděpodobnosti dalšího slova $$P(w_N)$$. Nicméně, nepodmíněná pravděpodobnost dalšího slova odpovídá frekvenci tohoto slova v textovém korpusu. GPT nám dokáže poskytnout **podmíněnou pravděpodobnost** dalšího slova na základě předchozích slov: $$P(w_N | w_{n-1}, ..., w_0)$$.
+Sítě pro generování textu fungují tak, že předpovídají pravděpodobnost následujícího slova $$P(w_N)$$ Nepodmíněná pravděpodobnost následujícího slova se však rovná četnosti tohoto slova v textovém korpusu. GPT nám dokáže poskytnout **podmíněnou pravděpodobnost** následujícího slova na základě předchozích slov: $$P(w_N | w_{n-1}, ..., w_0)$$
 
-> Více o pravděpodobnostech si můžete přečíst v našem [kurzu Data Science pro začátečníky](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/04-stats-and-probability).
+> Více informací o pravděpodobnostech najdete v našem [kurikulu datové vědy pro začátečníky](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/04-stats-and-probability)
 
-Kvalitu modelu generujícího text lze definovat pomocí **perplexity**. Jedná se o vnitřní metriku, která nám umožňuje měřit kvalitu modelu bez jakéhokoliv datového souboru specifického pro danou úlohu. Je založena na konceptu *pravděpodobnosti věty* - model přiřazuje vysokou pravděpodobnost větám, které jsou pravděpodobně reálné (tj. model není **zmatený**), a nízkou pravděpodobnost větám, které dávají menší smysl (např. *Může to udělat co?*). Když modelu poskytneme věty z reálného textového korpusu, očekáváme, že budou mít vysokou pravděpodobnost a nízkou **perplexitu**. Matematicky je definována jako normalizovaná inverzní pravděpodobnost testovacího souboru:
+Kvalitu modelu generujícího jazyk lze vyjádřit pomocí **perplexity**. Jde o vnitřní metriku, která nám umožňuje měřit kvalitu modelu bez datové sady určené pro konkrétní úlohu. Vychází z pojmu *pravděpodobnosti věty* – model přiřazuje vysokou pravděpodobnost větě, která pravděpodobně odpovídá skutečnosti ((tj. model z ní není **zmatený** ))a nízkou pravděpodobnost větám, které dávají menší smysl (např. *Může to dělat co?*). Když modelu předložíme věty ze skutečného textového korpusu, očekáváme, že jim přiřadí vysokou pravděpodobnost a nízkou hodnotu **perplexity**. Matematicky je definována jako normalizovaná převrácená hodnota pravděpodobnosti testovací množiny:
 $$
-\mathrm{Perplexity}(W) = \sqrt[N]{1\over P(W_1,...,W_N)}
+\mathrm{Perplexita}(W) = \sqrt[N]{1\over P(W_1,...,W_N)}
 $$ 
 
-**Můžete experimentovat s generováním textu pomocí [textového editoru poháněného GPT od Hugging Face](https://transformer.huggingface.co/doc/gpt2-large)**. V tomto editoru začnete psát svůj text a stisknutím **[TAB]** vám budou nabídnuty různé možnosti dokončení. Pokud jsou příliš krátké nebo s nimi nejste spokojeni, stiskněte [TAB] znovu a získáte další možnosti, včetně delších částí textu.
+**S generováním textu můžete experimentovat pomocí nástroje [Write With Transformer, ukázky od Hugging Face, která spouští starší modely GPT-2](https://transformer.huggingface.co/doc/gpt2-large)**. Jde o starší ukázku, takže někdy může být pomalá nebo nedostupná. V tomto editoru začnete psát text a stisknutím **[TAB]** se vám nabídne několik možností pokračování. Pokud jsou příliš krátké nebo s nimi nejste spokojeni, stiskněte [TAB] znovu a zobrazí se další možnosti, včetně delších úseků textu.
 
-## GPT jako rodina
+## GPT je rodina modelů
 
-GPT není jediný model, ale spíše kolekce modelů vyvinutých a trénovaných společností [OpenAI](https://openai.com). 
+GPT není jediný model, ale spíše soubor modelů vyvinutých a trénovaných společností [OpenAI](https://openai.com). 
 
-Mezi modely GPT patří:
+Zde jsou tři historické příklady. Ukazují, jak se tato rodina rozrůstala; nejde o doporučení, který model používat dnes:
 
-| [GPT-2](https://huggingface.co/docs/transformers/model_doc/gpt2#openai-gpt2) | [GPT 3](https://openai.com/research/language-models-are-few-shot-learners) | [GPT-4](https://openai.com/gpt-4) |
+| [GPT-2](https://openai.com/index/better-language-models/) (představený v roce 2019) | [GPT-3](https://arxiv.org/abs/2005.14165) (popsaný v roce 2020) | [GPT-4](https://arxiv.org/abs/2303.08774) (představený v roce 2023) |
 | -- | -- | -- |
-|Jazykový model s až 1,5 miliardami parametrů. | Jazykový model s až 175 miliardami parametrů | 100T parametrů, přijímá jak obrazové, tak textové vstupy a generuje text. |
+| Velký jazykový model založený na architektuře Transformer s 1,5 miliardy parametrů, trénovaný na datové sadě obsahující 8 milionů webových stránek. | Autoregresivní jazykový model (který předpovídá každé další slovo na základě slov, která mu předcházejí) se 175 miliardami parametrů. | Multimodální model, který přijímá obrazové a textové vstupy a vytváří textové výstupy. Technická zpráva neuvádí velikost modelu. |
 
-Modely GPT-3 a GPT-4 jsou dostupné [jako kognitivní služba od Microsoft Azure](https://azure.microsoft.com/en-us/services/cognitive-services/openai-service/#overview?WT.mc_id=academic-77998-cacaste) a také jako [OpenAI API](https://openai.com/api/).
+Údaje pocházejí z odkazovaného oznámení, článku a zprávy. Protože zpráva o GPT-4 neuvádí jeho velikost, považujte jakýkoli uváděný počet parametrů GPT-4 za neověřený.
 
-## Prompt Engineering
+## Spuštění modelu lokálně nebo volání hostované instance
 
-Protože GPT bylo trénováno na obrovských objemech dat, aby porozumělo jazyku a kódu, poskytuje výstupy v reakci na vstupy (prompty). Prompty jsou vstupy nebo dotazy pro GPT, kdy uživatel poskytuje modelům instrukce k úlohám, které mají být dokončeny. Aby bylo dosaženo požadovaného výsledku, je potřeba co nejefektivnější prompt, což zahrnuje výběr správných slov, formátů, frází nebo dokonce symbolů. Tento přístup se nazývá [Prompt Engineering](https://learn.microsoft.com/en-us/shows/ai-show/the-basics-of-prompt-engineering-with-azure-openai-service?WT.mc_id=academic-77998-bethanycheum).
+S jazykovým modelem lze pracovat dvěma způsoby:
 
-[Tato dokumentace](https://learn.microsoft.com/en-us/semantic-kernel/prompt-engineering/?WT.mc_id=academic-77998-bethanycheum) vám poskytne více informací o prompt engineeringu.
+* **Lokální model**: Model běží na vašem počítači. Tento [ukázkový notebook](GPT-PyTorch.ipynb) v této lekci používá tento způsob: stáhne [`HuggingFaceTB/SmolLM2-360M`](https://huggingface.co/HuggingFaceTB/SmolLM2-360M), malý otevřený model (s 362 miliony parametrů a licencí Apache-2.0,) který je trénovaný k předpovídání dalšího slova v textu, a spustí ho pomocí knihovny Hugging Face `transformers` . Původní GPT od OpenAI („GPT-1“, 2018) je historickým výchozím bodem, ale je příliš malý na to, aby si poradil s pokyny v notebooku. Nepotřebujete účet Azure, předplatné ani klíč API.
+* **Hostovaný model**: Cloudová služba spouští model za vás. V Microsoft Foundry vytvoříte *nasazení* (pojmenovaný koncový bod modelu) ve vlastním předplatném Azure a zavoláte ho podle názvu. Tento způsob je volitelný, vyžaduje předplatné Azure a může být zpoplatněn. Služba modely vyřazuje podle [zveřejněného harmonogramu vyřazování](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule), takže model, o kterém jste četli v článku nebo starším výukovém materiálu, už nemusí být k dispozici. Ověřte, který model a verzi vaše nasazení používá a kdy bude vyřazen.
 
-## ✍️ Ukázkový notebook: [Hraní s OpenAI-GPT](GPT-PyTorch.ipynb)
+Volitelné možnosti: spusťte malý model na svém počítači pomocí [Foundry Local](../../X-Extras/X2-FoundryLocal/README.md)nebo vyzkoušejte hostované nasazení pomocí [Microsoft Foundry](../../X-Extras/X3-Foundry/README.md).
 
-Pokračujte ve svém učení v následujících noteboocích:
+## Tvorba promptů
 
-* [Generování textu s OpenAI-GPT a Hugging Face Transformers](GPT-PyTorch.ipynb)
+GPT byl trénován na obrovském množství dat, aby rozuměl jazyku a kódu, a proto vytváří výstupy v reakci na vstupy (prompty). Prompty jsou vstupy neboli dotazy pro GPT, v nichž se modelům zadávají pokyny k úlohám, které mají následně splnit. Chcete-li dosáhnout požadovaného výsledku, potřebujete co nejúčinnější prompt, který zahrnuje výběr správných slov, formátů, frází nebo dokonce symbolů. Tento přístup se nazývá [tvorba promptů](https://learn.microsoft.com/en-us/shows/ai-show/the-basics-of-prompt-engineering-with-azure-openai-service?WT.mc_id=academic-77998-bethanycheum)
+
+[Tato dokumentace](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering?WT.mc_id=academic-77998-bethanycheum) obsahuje další informace o tvorbě promptů.
+
+## ✍️ Ukázkový notebook: [Experimentování s modelem ve stylu GPT](GPT-PyTorch.ipynb)
+
+Pokračujte ve studiu v následujících noteboocích:
+
+* [Generování textu pomocí malého modelu ve stylu GPT a knihovny Hugging Face Transformers](GPT-PyTorch.ipynb)
 
 ## Závěr
 
-Nové obecné předtrénované jazykové modely nejen modelují strukturu jazyka, ale také obsahují obrovské množství přirozeného jazyka. Díky tomu mohou být efektivně využívány k řešení některých úloh z oblasti zpracování přirozeného jazyka v režimu zero-shot nebo few-shot.
+Nové obecné jazykové modely předtrénované na velkém množství dat nejen modelují jazykovou strukturu, ale obsahují také obrovské množství přirozeného jazyka. Lze je proto efektivně využívat k řešení některých úloh NLP v režimu zero-shot nebo few-shot.
 
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ai/quiz/40)
+## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ai/quiz/40)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

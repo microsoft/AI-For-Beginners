@@ -1,22 +1,26 @@
-# Emberi Test Szegmentáció
+# Emberi test szegmentálása
 
-Laborfeladat az [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) keretében.
+Laborfeladat a következő tananyagból: [Mesterséges intelligencia kezdőknek tananyag](https://github.com/microsoft/ai-for-beginners).
 
 ## Feladat
 
-A videógyártásban, például időjárás-jelentések során, gyakran szükség van arra, hogy egy emberi alakot kivágjunk a kameraképből, és egy másik felvételre helyezzük. Ezt általában **chroma key** technikával végezzük, amikor az embert egy egyszínű háttér előtt filmezik, amelyet később eltávolítanak. Ebben a laborban egy neurális hálózat modellt fogunk tanítani, hogy kivágja az emberi sziluettet.
+A videókészítésben – például az időjárás-jelentésekben – gyakran ki kell vágnunk egy kamerával rögzített emberi alakot, és egy másik felvétel elé kell helyeznünk. Ezt általában a **kromakulcsos** technikákkal végzik: az embert egyszínű háttér előtt filmezik, amelyet aztán eltávolítanak. Ebben a laborfeladatban neurális hálózati modellt tanítunk be az emberi sziluett kivágására.
 
-## Az Adatkészlet
+## Az adatkészlet
 
-A [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) adatkészletet fogjuk használni Kaggle-ről. Töltsd le az adatkészletet manuálisan Kaggle-ről.
+A következőt fogjuk használni: [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) a Kaggle-ről. Töltsd le manuálisan az adatkészletet a Kaggle-ről.
 
-## Indító Jegyzetfüzet
+## A jegyzetfüzet megnyitása
 
-Nyisd meg a labort a [BodySegmentation.ipynb](../../../../../../lessons/4-ComputerVision/12-Segmentation/lab/BodySegmentation.ipynb) fájl megnyitásával.
+Kezdd el a laborfeladatot a [BodySegmentation.ipynb](BodySegmentation.ipynb)
 
-## Tanulság
+## Összegzés
 
-Az emberi test szegmentációja csak egy a gyakori feladatok közül, amelyeket emberekről készült képekkel végezhetünk. Más fontos feladatok közé tartozik a **csontváz detektálása** és a **testtartás felismerése**. Nézd meg az [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) könyvtárat, hogy megtudd, hogyan valósíthatók meg ezek a feladatok.
+Az embereket ábrázoló képekkel végezhető gyakori feladatok egyike a szegmentálás. További fontos feladatok közé tartozik a **csontváz felismerése** és a **pózfelismerés**. Nézd meg a [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) könyvtárat, hogy lásd, hogyan valósíthatók meg ezek a feladatok.
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

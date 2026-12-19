@@ -1,24 +1,26 @@
 # Többosztályos osztályozás perceptronnal
 
-Laborfeladat az [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) anyagából.
+Laborfeladat innen: [MI-kezdőknek szóló tananyag](https://github.com/microsoft/ai-for-beginners).
 
 ## Feladat
 
-A kódbázis felhasználásával, amelyet ebben a leckében az MNIST kézzel írt számjegyek bináris osztályozására fejlesztettünk, hozz létre egy többosztályos osztályozót, amely bármely számjegyet képes felismerni. Számítsd ki az osztályozási pontosságot a tanító és teszt adathalmazon, és jelenítsd meg a zavaró mátrixot.
+Az ebben a leckében kidolgozott, az MNIST kézzel írott számjegyeinek bináris osztályozására szolgáló kód felhasználásával hozzon létre egy többosztályos osztályozót, amely bármely számjegyet képes felismerni. Számítsa ki az osztályozás pontosságát a tanító- és tesztadatkészleten, és írja ki a konfúziós mátrixot.
 
-## Tippek
+## Ötletek
 
-1. Minden számjegyhez hozz létre egy adathalmazt, amely a "ez a számjegy vs. az összes többi számjegy" bináris osztályozásra szolgál.
-1. Taníts meg 10 különböző perceptront bináris osztályozásra (egy-egy minden számjegyhez).
-1. Definiálj egy függvényt, amely képes osztályozni egy bemeneti számjegyet.
+1. Minden számjegyhez hozzon létre egy adatkészletet a „ez a számjegy a többi ellenében” bináris osztályozóhoz
+1. Tanítson be 10 különböző perceptront bináris osztályozásra (egyet minden számjegyhez)
+1. Definiáljon egy függvényt, amely osztályozza a bemeneti számjegyet
 
-> **Tipp**: Ha a 10 perceptron súlyait egy mátrixba kombináljuk, akkor egyetlen mátrixszorzással alkalmazhatjuk mind a 10 perceptront a bemeneti számjegyekre. A legvalószínűbb számjegy egyszerűen az `argmax` művelet alkalmazásával található meg a kimeneten.
+> **Tipp**: Ha mind a 10 perceptron súlyait egyetlen mátrixba rendezzük, akkor egyetlen mátrixszorzással mind a 10 perceptront alkalmazhatjuk a bemeneti számjegyekre. A legvalószínűbb számjegyet ezután úgy találhatjuk meg, hogy egyszerűen alkalmazzuk az `argmax` műveletet a kimenetre.
 
-## Kezdő Notebook
+## A jegyzetfüzet megnyitása
 
-Kezdd a labort a [PerceptronMultiClass.ipynb](PerceptronMultiClass.ipynb) megnyitásával.
+A laborfeladat indításához nyissa meg a [PerceptronMultiClass.ipynb](PerceptronMultiClass.ipynb)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

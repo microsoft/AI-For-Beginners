@@ -1,45 +1,47 @@
-# Etinis ir atsakingas dirbtinis intelektas
+# Etiškas ir atsakingas DI
 
-Jūs beveik baigėte šį kursą, ir tikiuosi, kad dabar aiškiai matote, jog dirbtinis intelektas (DI) yra pagrįstas daugybe formalių matematinių metodų, leidžiančių mums rasti ryšius duomenyse ir mokyti modelius atkartoti tam tikrus žmogaus elgesio aspektus. Šiuo istorijos momentu DI laikomas labai galingu įrankiu, padedančiu išgauti duomenų šablonus ir pritaikyti juos naujų problemų sprendimui.
+Jau beveik baigėte šį kursą. Tikiuosi, kad dabar aiškiai matote, jog DI pagrįstas įvairiais formaliais matematiniais metodais, leidžiančiais rasti duomenų sąsajas ir mokyti modelius atkartoti kai kuriuos žmogaus elgesio aspektus. Šiuo metu DI laikome itin galingu įrankiu, padedančiu iš duomenų išgauti dėsningumus ir pritaikyti juos naujoms problemoms spręsti.
 
-## [Prieš paskaitą vykdomas testas](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-Tačiau mokslinėje fantastikoje dažnai matome istorijas, kuriose DI kelia pavojų žmonijai. Paprastai tokios istorijos sukasi apie tam tikrą DI maištą, kai DI nusprendžia priešintis žmonėms. Tai reiškia, kad DI turi tam tikras emocijas arba gali priimti sprendimus, kurių kūrėjai nenumatė.
+Tačiau mokslinėje fantastikoje dažnai matome pasakojimų, kuriuose DI kelia pavojų žmonijai. Paprastai šiuose pasakojimuose vaizduojamas tam tikras DI maištas, kai DI nusprendžia pasipriešinti žmonėms. Tai suponuoja, kad DI turi tam tikrų emocijų arba gali priimti kūrėjams nenumatytus sprendimus.
 
-DI, apie kurį mokėmės šiame kurse, yra ne kas kita, kaip didelė matricų aritmetika. Tai labai galingas įrankis, padedantis mums spręsti problemas, ir kaip bet kuris kitas galingas įrankis – jis gali būti naudojamas tiek geriems, tiek blogiems tikslams. Svarbu paminėti, kad jis gali būti *netinkamai naudojamas*.
+Tikroji rizika yra kur kas kasdieniškesnė. Daugelis šiame kurse aptariamų modelių dėsningumų mokosi skaičiavimais, o kitos DI sistemos naudoja simbolines taisykles. Abiejų tipų sistemos gali padaryti žalos dėl netinkamo naudojimo, klaidų ar pasirinktų projektavimo sprendimų, net jei niekas neketina pakenkti.
 
 ## Atsakingo DI principai
 
-Siekiant išvengti atsitiktinio ar tyčinio DI netinkamo naudojimo, „Microsoft“ nurodo svarbius [Atsakingo DI principus](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Šiuos principus grindžia šios sąvokos:
+Kad būtų išvengta atsitiktinio ar tyčinio netinkamo DI naudojimo, „Microsoft“ nurodo svarbius [atsakingo DI principus](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Šeši principai:
 
-* **Teisingumas** susijęs su svarbia *modelių šališkumo* problema, kuri gali atsirasti naudojant šališkus duomenis mokymui. Pavyzdžiui, kai bandome prognozuoti tikimybę, kad asmuo gaus programinės įrangos kūrėjo darbą, modelis greičiausiai teiks pirmenybę vyrams – tiesiog todėl, kad mokymo duomenų rinkinys greičiausiai buvo šališkas vyrų auditorijos atžvilgiu. Turime kruopščiai subalansuoti mokymo duomenis ir tirti modelį, kad išvengtume šališkumo ir užtikrintume, jog modelis atsižvelgia į svarbesnes savybes.
-* **Patikimumas ir saugumas**. Dėl savo prigimties DI modeliai gali daryti klaidas. Neuroninis tinklas grąžina tikimybes, ir mes turime tai įvertinti priimdami sprendimus. Kiekvienas modelis turi tam tikrą tikslumą ir atpažinimo rodiklį, ir mes turime tai suprasti, kad išvengtume žalos, kurią gali sukelti neteisingi patarimai.
-* **Privatumas ir saugumas** turi tam tikras DI specifines implikacijas. Pavyzdžiui, kai naudojame tam tikrus duomenis modelio mokymui, šie duomenys tam tikru būdu tampa „integruoti“ į modelį. Viena vertus, tai padidina saugumą ir privatumą, kita vertus – turime prisiminti, kokiais duomenimis modelis buvo mokytas.
-* **Įtrauktis** reiškia, kad mes nekuriame DI tam, kad pakeistume žmones, o tam, kad papildytume žmones ir padarytume mūsų darbą kūrybiškesnį. Tai taip pat susiję su teisingumu, nes dirbant su nepakankamai atstovaujamomis bendruomenėmis, dauguma mūsų surinktų duomenų rinkinių greičiausiai bus šališki, ir mes turime užtikrinti, kad šios bendruomenės būtų įtrauktos ir tinkamai apdorotos DI.
-* **Skaidrumas**. Tai apima užtikrinimą, kad visada aiškiai nurodytume, jog naudojamas DI. Be to, kur tik įmanoma, norime naudoti DI sistemas, kurios yra *interpretuojamos*.
-* **Atsakomybė**. Kai DI modeliai priima tam tikrus sprendimus, ne visada aišku, kas yra atsakingas už tuos sprendimus. Turime užtikrinti, kad suprastume, kur slypi DI sprendimų atsakomybė. Daugeliu atvejų norėtume įtraukti žmones į svarbių sprendimų priėmimo procesą, kad faktiniai žmonės būtų atsakingi.
+* **Sąžiningumas**: DI sistemos turėtų sąžiningai elgtis su visais žmonėmis. Pagal ankstesnius įdarbinimo sprendimus išmokytas įdarbinimo modelis gali pakartoti ankstesnę diskriminaciją. Patikrinkite mokymo duomenis ir rezultatus, gautus skirtingoms žmonių grupėms, ir įtraukite žmones, kuriuos tai paveikia. Vien subalansavus duomenis sistema netampa sąžininga.
+* **Patikimumas ir sauga**: DI sistemos turėtų veikti patikimai ir saugiai. Modeliai klysta ir gali veikti kitaip su duomenimis, kurie skiriasi nuo tų, su kuriais buvo išbandyti. Išbandykite modelį aplinkoje, kurioje jis bus naudojamas. Pagalvokite, kaip jis galėtų sugesti, ir įdiekite galimą žalą atitinkančias apsaugos priemones. Modelio įvertis ne visada reiškia tikrą tikimybę: modelis, nurodantis „90 % tikrumą“, gali būti teisus rečiau nei 90 % atvejų.
+* **Privatumas ir saugumas**: DI sistemos turėtų būti saugios ir gerbti privatumą. Modelis gali įsiminti mokymo duomenų dalis ir vėliau jas atskleisti. Rinkite tik tuos jautrius duomenis, kurių reikia, kontroliuokite, kas gali juos pasiekti, ir įvertinkite rizikas per visą sistemos gyvavimo laikotarpį. Modelio mokymas naudojant duomenis nereiškia, kad tie duomenys tampa privatūs.
+* **Įtrauktis**: DI sistemos turėtų suteikti galimybių visiems ir įtraukti visus žmones, nepaisant jų kilmės. Projektuodami ir bandydami sistemą įtraukite įvairių poreikių ir kilmės žmones, įskaitant žmones su negalia. Patikrinkite, ar sistema prieinama ir gerai veikia grupėms, kurios duomenyse pasitaiko retai.
+* **Skaidrumas**: DI sistemos turėtų būti suprantamos. Informuokite žmones, kada naudojamas DI, kokiu tikslu ir kokie jo apribojimai. Interpretuojamas modelis yra toks, kurio sprendimus žmonės gali paaiškinti. Tai naudinga, bet savaime neįrodo, kad sistema yra saugi ar sąžininga.
+* **Atskaitomybė**: Už DI sistemas turėtų būti atsakingi žmonės. Nuspręskite, kurie žmonės ir organizacijos atsako už sprendimus, stebėseną ir problemų sprendimą. Žmogaus priežiūra veiksminga tik tada, kai šie žmonės turi įgaliojimus ginčyti ar taisyti rezultatą. Vien įtraukti žmogų į darbo procesą nepakanka.
 
 ## Atsakingo DI įrankiai
 
-„Microsoft“ sukūrė [Atsakingo DI įrankių rinkinį](https://github.com/microsoft/responsible-ai-toolbox), kuriame yra šie įrankiai:
+„Microsoft“ sukūrė [atsakingo DI įrankių rinkinį](https://github.com/microsoft/responsible-ai-toolbox) , kuriame yra šie įrankiai:
 
-* Interpretacijos prietaisų skydelis (InterpretML)
-* Teisingumo prietaisų skydelis (FairLearn)
-* Klaidų analizės prietaisų skydelis
-* Atsakingo DI prietaisų skydelis, kuris apima:
+* Interpretavimo skydelis (InterpretML)
+* Sąžiningumo skydelis (FairLearn)
+* Klaidų analizės skydelis
+* Atsakingo DI skydelis, kuriame yra
 
-   - EconML – priežastinės analizės įrankis, orientuotas į „kas būtų, jeigu“ klausimus
-   - DiCE – kontrafaktinės analizės įrankis, leidžiantis pamatyti, kokias savybes reikia pakeisti, kad būtų paveiktas modelio sprendimas
+   - EconML – priežastinės analizės įrankis, skirtas klausimams „kas būtų, jeigu“
+   - DiCE – kontrafaktinės analizės įrankis, leidžiantis pamatyti, kurias ypatybes reikia pakeisti, kad pasikeistų modelio sprendimas
 
-Daugiau informacijos apie DI etiką rasite [šiame pamokoje](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) apie mašininio mokymosi mokymo programą, kurioje yra užduočių.
+Daugiau informacijos apie DI etiką rasite [šioje pamokoje](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) iš mašininio mokymosi mokymo programos, kurioje pateikiamos užduotys.
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Pasinaudokite šiuo [mokymosi keliu](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste), kad sužinotumėte daugiau apie atsakingą DI.
+Atlikite šį [mokymosi modulį](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) ir sužinokite daugiau apie atsakingą DI.
 
-## [Po paskaitos vykdomas testas](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

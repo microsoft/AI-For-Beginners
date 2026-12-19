@@ -1,79 +1,83 @@
 # Generatyviniai tinklai
 
-## [Klausimynas prieš paskaitą](https://ff-quizzes.netlify.app/en/ai/quiz/33)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ai/quiz/33)
 
-Pasikartojančių neuroninių tinklų (RNN) ir jų vartų ląstelių variantų, tokių kaip ilgos trumpos atminties ląstelės (LSTM) ir vartų pasikartojančios vienetai (GRU), mechanizmas leidžia modeliuoti kalbą, nes jie gali išmokti žodžių tvarką ir numatyti kitą žodį sekoje. Tai leidžia naudoti RNN **generatyvinėms užduotims**, tokioms kaip paprastas teksto generavimas, mašininis vertimas ar net vaizdų aprašymas.
+Pasikartojantys neuroniniai tinklai (RNN) ir jų variantai su vartais, pavyzdžiui, ilgalaikės trumpalaikės atminties ląstelės (LSTM) ir vartais valdomi pasikartojantys vienetai (GRU) suteikė kalbos modeliavimo galimybę, nes jie gali išmokti žodžių tvarką ir numatyti kitą sekos žodį. Todėl RNN galime naudoti **generatyvinėms užduotims**, pavyzdžiui, įprastam teksto generavimui, mašininiam vertimui ir net vaizdų aprašymų kūrimui.
 
-> ✅ Pagalvokite apie visas situacijas, kai pasinaudojote generatyvinėmis užduotimis, pavyzdžiui, teksto užbaigimu rašant. Pasidomėkite savo mėgstamomis programomis ir sužinokite, ar jos naudojo RNN.
+> ✅ Pagalvokite, kiek kartų jums pravertė generatyvinės užduotys, pavyzdžiui, teksto užbaigimas rašant. Pasidomėkite mėgstamomis programomis ir išsiaiškinkite, ar jose naudojami RNN.
 
-RNN architektūroje, kurią aptarėme ankstesniame skyriuje, kiekvienas RNN vienetas generavo kitą paslėptą būseną kaip išvestį. Tačiau mes taip pat galime pridėti kitą išvestį prie kiekvieno pasikartojančio vieneto, kuris leistų generuoti **seką** (lygią pradinės sekos ilgiui). Be to, galime naudoti RNN vienetus, kurie kiekviename žingsnyje nepriima įvesties, o tiesiog naudoja pradinį būsenos vektorių ir generuoja išvesties seką.
+Ankstesniame skyriuje aptartoje RNN architektūroje kiekvienas RNN vienetas kaip išvestį pateikdavo kitą paslėptąją būseną. Tačiau kiekvienam pasikartojančiam vienetui galime pridėti ir dar vieną išvestį, kuri leistų pateikti **seką** (tokio pat ilgio kaip pradinė seka). Be to, galime naudoti RNN vienetus, kurie negauna įvesties kiekviename žingsnyje, o gauna tik pradinį būsenos vektorių ir tada pateikia išvesčių seką.
 
-Tai leidžia sukurti skirtingas neuronines architektūras, kurios parodytos žemiau esančiame paveikslėlyje:
+Taip gauname skirtingas neuroninių tinklų architektūras, parodytas toliau pateiktame paveikslėlyje:
 
-![Paveikslėlis, rodantis įprastus pasikartojančių neuroninių tinklų modelius.](../../../../../translated_images/lt/unreasonable-effectiveness-of-rnn.541ead816778f42d.webp)
+![Paveikslėlyje parodyti įprasti pasikartojančių neuroninių tinklų šablonai.](../../../../../translated_images/lt/unreasonable-effectiveness-of-rnn.541ead816778f42d.webp)
 
-> Paveikslėlis iš tinklaraščio įrašo [Unreasonable Effectiveness of Recurrent Neural Networks](http://karpathy.github.io/2015/05/21/rnn-effectiveness/) autoriaus [Andrej Karpaty](http://karpathy.github.io/)
+> Paveikslėlis iš tinklaraščio įrašo [Nepaprastas pasikartojančių neuroninių tinklų veiksmingumas](http://karpathy.github.io/2015/05/21/rnn-effectiveness/) autorius [Andrej Karpaty](http://karpathy.github.io/)
 
-* **Vienas su vienu** yra tradicinis neuroninis tinklas su viena įvestimi ir viena išvestimi
-* **Vienas su daugeliu** yra generatyvinė architektūra, kuri priima vieną įvesties reikšmę ir generuoja išvesties reikšmių seką. Pavyzdžiui, jei norime išmokyti tinklą **vaizdų aprašymui**, kuris generuotų tekstinį paveikslėlio aprašymą, galime naudoti paveikslėlį kaip įvestį, perduoti jį per CNN, kad gautume paslėptą būseną, o tada pasikartojanti grandinė generuotų aprašymą žodis po žodžio.
-* **Daug su vienu** atitinka RNN architektūras, kurias aprašėme ankstesniame skyriuje, pavyzdžiui, teksto klasifikavimą.
-* **Daug su daugeliu**, arba **seka į seką**, atitinka užduotis, tokias kaip **mašininis vertimas**, kur pirmasis RNN surenka visą informaciją iš įvesties sekos į paslėptą būseną, o kita RNN grandinė išskleidžia šią būseną į išvesties seką.
+* **Vienas su vienu** tai tradicinis neuroninis tinklas su viena įvestimi ir viena išvestimi
+* **Vienas su daugeliu** tai generatyvinė architektūra, kuri priima vieną įvesties reikšmę ir sugeneruoja išvesties reikšmių seką. Pavyzdžiui, jei norime išmokyti **vaizdų aprašymo** tinklą, kuris pateiktų tekstinį paveikslėlio aprašymą, galime pateikti paveikslėlį kaip įvestį, perduoti jį per CNN ir gauti jo paslėptąją būseną, o tada pasikartojančia grandine generuoti aprašą po vieną žodį
+* **Daugelis su vienu** atitinka ankstesniame skyriuje aprašytas RNN architektūras, pavyzdžiui, teksto klasifikavimą
+* **Daugelis su daugeliu**, arba **seka į seką** atitinka tokias užduotis kaip **mašininis vertimas**, kai pirmasis RNN surenka visą įvesties sekos informaciją į paslėptąją būseną, o kita RNN grandinė šią būseną paverčia išvesties seka.
 
-Šiame skyriuje mes sutelksime dėmesį į paprastus generatyvinius modelius, kurie padeda generuoti tekstą. Paprastumo dėlei naudosime simbolių lygio tokenizaciją.
+Šiame skyriuje daugiausia dėmesio skirsime paprastiems generatyviniams modeliams, padedantiems generuoti tekstą. Kad būtų paprasčiau, naudosime simbolių lygmens tokenizavimą.
 
-Mes išmokysime šį RNN generuoti tekstą žingsnis po žingsnio. Kiekviename žingsnyje imsime simbolių seką, kurios ilgis yra `nchars`, ir paprašysime tinklo generuoti kitą išvesties simbolį kiekvienam įvesties simboliui:
+Mokysime šį RNN generuoti tekstą žingsnis po žingsnio. Kiekviename žingsnyje imsime simbolių seką, kurios ilgis yra `nchars`, ir prašysime tinklo kiekvienam įvesties simboliui sugeneruoti kitą išvesties simbolį:
 
-![Paveikslėlis, rodantis RNN generavimo pavyzdį su žodžiu 'HELLO'.](../../../../../translated_images/lt/rnn-generate.56c54afb52f9781d.webp)
+![Paveikslėlyje parodytas RNN sugeneruotas žodžio „HELLO“ pavyzdys.](../../../../../translated_images/lt/rnn-generate.56c54afb52f9781d.webp)
 
-Generuojant tekstą (inference metu), pradedame nuo tam tikro **pradžios taško**, kuris perduodamas per RNN ląsteles, kad būtų generuojama tarpinė būsena, o tada iš šios būsenos prasideda generavimas. Generuojame po vieną simbolį, perduodame būseną ir sugeneruotą simbolį kitai RNN ląstelei, kad sugeneruotume kitą, kol sugeneruojame pakankamai simbolių.
+Generuodami tekstą (išvadų metu), pradedame nuo tam tikro **pradinio raginimo**, kuris perduodamas per RNN ląsteles, kad būtų sugeneruota tarpinė būsena; tada iš šios būsenos pradedamas generavimas. Generuojame po vieną simbolį ir perduodame būseną bei sugeneruotą simbolį kitai RNN ląstelei, kad ji sugeneruotų kitą simbolį. Taip tęsiame, kol sugeneruojama pakankamai simbolių.
 
 <img src="../../../../../translated_images/lt/rnn-generate-inf.5168dc65e0370eea.webp" width="60%"/>
 
-> Paveikslėlis autoriaus
+> Paveikslėlio autorius
 
-## ✍️ Pratimai: Generatyviniai tinklai
+## ✍️ Pratimai: generatyviniai tinklai
 
-Tęskite mokymąsi šiuose užrašuose:
+Tęskite mokymąsi naudodami šiuos bloknotus:
 
 * [Generatyviniai tinklai su PyTorch](GenerativePyTorch.ipynb)
 * [Generatyviniai tinklai su TensorFlow](GenerativeTF.ipynb)
 
-## Minkštas teksto generavimas ir temperatūra
+## Švelnusis teksto generavimas ir temperatūra
 
-Kiekvienos RNN ląstelės išvestis yra simbolių tikimybių pasiskirstymas. Jei visada pasirinksime simbolį su didžiausia tikimybe kaip kitą simbolį generuojamame tekste, tekstas dažnai gali "užstrigti" tarp tų pačių simbolių sekų, kaip šiame pavyzdyje:
+Kiekvienos RNN ląstelės išvestis yra simbolių tikimybių skirstinys. Jei sugeneruojamame tekste kitu simboliu visada pasirenkame didžiausią tikimybę turintį simbolį, tekstas dažnai ima kartotis tomis pačiomis simbolių sekomis, kaip šiame pavyzdyje:
 
 ```
 today of the second the company and a second the company ...
 ```
 
-Tačiau, jei pažvelgsime į tikimybių pasiskirstymą kitam simboliui, gali būti, kad kelių didžiausių tikimybių skirtumas nėra didelis, pvz., vienas simbolis gali turėti tikimybę 0.2, o kitas - 0.19 ir pan. Pavyzdžiui, ieškant kito simbolio sekoje '*play*', kitas simbolis gali būti tiek tarpas, tiek **e** (kaip žodyje *player*).
+Tačiau pažvelgus į kito simbolio tikimybių skirstinį gali paaiškėti, kad kelių didžiausių tikimybių skirtumas nėra didelis, pavyzdžiui, vieno simbolio tikimybė gali būti 0,2, kito – 0,19 ir t. t. Pavyzdžiui, renkant kitą sekos simbolį '*play*', kitu simboliu vienodai gerai galėtų būti tarpas arba **e** (kaip žodyje *player*).
 
-Tai veda prie išvados, kad ne visada "teisinga" pasirinkti simbolį su didžiausia tikimybe, nes pasirinkus antrą pagal dydį vis tiek galime gauti prasmingą tekstą. Protingiau yra **imti mėginius** iš tikimybių pasiskirstymo, kurį pateikia tinklo išvestis. Taip pat galime naudoti parametrą **temperatūra**, kuris išlygins tikimybių pasiskirstymą, jei norime pridėti daugiau atsitiktinumo, arba padaryti jį statesnį, jei norime labiau laikytis didžiausios tikimybės simbolių.
+Todėl ne visada „teisinga“ rinktis didžiausią tikimybę turintį simbolį, nes pasirinkus antrą pagal dydį tikimybę turintį simbolį vis tiek galima gauti prasmingą tekstą. Geriau **atsitiktinai parinkti** simbolius iš tinklo išvesties tikimybių skirstinio. Taip pat galime naudoti parametrą, vadinamą **temperatūra**, kuris išlygina tikimybių skirstinį, jei norime įvesti daugiau atsitiktinumo, arba padaro jį statesnį, jei norime dažniau rinktis didžiausią tikimybę turinčius simbolius.
 
-Išbandykite, kaip šis minkštas teksto generavimas įgyvendinamas aukščiau pateiktuose užrašuose.
+Panagrinėkite, kaip šis švelnusis teksto generavimas įgyvendintas anksčiau pateiktose nuorodose esančiuose bloknotuose.
 
 ## Išvada
 
-Nors teksto generavimas gali būti naudingas pats savaime, pagrindiniai privalumai atsiranda iš galimybės generuoti tekstą naudojant RNN iš tam tikro pradinio funkcijų vektoriaus. Pavyzdžiui, teksto generavimas naudojamas kaip mašininio vertimo dalis (seka į seką, šiuo atveju būsenos vektorius iš *encoder* naudojamas generuoti arba *decode* išverstą pranešimą) arba generuojant tekstinį vaizdo aprašymą (šiuo atveju funkcijų vektorius būtų gaunamas iš CNN ekstraktoriaus).
+Nors pats teksto generavimas gali būti naudingas, didžiausi privalumai atsiranda generuojant tekstą RNN pagal pradinį požymių vektorių. Pavyzdžiui, teksto generavimas naudojamas mašininiam vertimui ((sekos į seką atveju būsenos vektorius iš *koduotuvo* naudojamas išversti arba *dekoduoti* išverstą pranešimą), arba sugeneruoti vaizdo tekstinį aprašą (tokiu atveju požymių vektorius būtų gaunamas iš CNN požymių ištraukiklio).
 
 ## 🚀 Iššūkis
 
-Pasimokykite apie šią temą Microsoft Learn platformoje:
+Išklausykite keletą „Microsoft Learn“ pamokų šia tema
 
 * Teksto generavimas su [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/6-generative-networks/?WT.mc_id=academic-77998-cacaste)/[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/5-generative-networks/?WT.mc_id=academic-77998-cacaste)
 
-## [Klausimynas po paskaitos](https://ff-quizzes.netlify.app/en/ai/quiz/34)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ai/quiz/34)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Štai keletas straipsnių, kurie padės praplėsti žinias:
+Štai keletas straipsnių, kurie praplės jūsų žinias
 
-* Skirtingi teksto generavimo metodai naudojant Markovo grandinę, LSTM ir GPT-2: [tinklaraščio įrašas](https://towardsdatascience.com/text-generation-gpt-2-lstm-markov-chain-9ea371820e1e)
+* Įvairūs teksto generavimo metodai naudojant Markovo grandinę, LSTM ir GPT-2: [tinklaraščio įrašas](https://towardsdatascience.com/text-generation-gpt-2-lstm-markov-chain-9ea371820e1e)
 * Teksto generavimo pavyzdys [Keras dokumentacijoje](https://keras.io/examples/generative/lstm_character_level_text_generation/)
 
 ## [Užduotis](lab/README.md)
 
-Mes matėme, kaip generuoti tekstą simbolis po simbolio. Laboratorijoje tyrinėsite teksto generavimą žodžių lygiu.
+Matėme, kaip generuoti tekstą po vieną simbolį. Laboratoriniame darbe nagrinėsite žodžių lygmens teksto generavimą.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

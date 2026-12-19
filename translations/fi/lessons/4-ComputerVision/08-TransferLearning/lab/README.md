@@ -1,16 +1,16 @@
-# Oxfordin lemmikkien luokittelu siirtämällä oppimista hyödyntäen
+# Oxford Pets -aineiston luokittelu siirto-oppimisen avulla
 
-Lab-tehtävä [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) -materiaalista.
+Harjoitustehtävä kurssilta [Tekoälyn perusteet -opetussuunnitelma](https://github.com/microsoft/ai-for-beginners).
 
 ## Tehtävä
 
-Kuvittele, että sinun täytyy kehittää sovellus lemmikkien päiväkodille kaikkien lemmikkien luetteloimiseksi. Yksi tällaisen sovelluksen hienoista ominaisuuksista olisi kyky tunnistaa automaattisesti lemmikin rotu valokuvasta. Tässä tehtävässä käytämme siirtämällä oppimista luokitellaksemme oikeiden lemmikkien kuvia [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) -lemmikkidatasta.
+Kuvittele, että sinun täytyy kehittää lemmikkien päivähoitopaikalle sovellus kaikkien lemmikkien luettelointiin. Yksi sovelluksen hienoista ominaisuuksista olisi rodun automaattinen tunnistaminen valokuvasta. Tässä tehtävässä käytämme siirto-oppimista todellisten lemmikkikuvien luokitteluun, ja kuvat ovat peräisin [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) -lemmikkiaineistosta.
 
-## Datasetti
+## Aineisto
 
-Käytämme alkuperäistä [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) -lemmikkidatasettiä, joka sisältää 35 erilaista koira- ja kissarotua.
+Käytämme alkuperäistä [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) -lemmikkiaineistoa, joka sisältää 37 eri koira- ja kissarotua.
 
-Datasetin lataamiseen käytä seuraavaa koodinpätkää:
+Lataa aineisto tämän koodinpätkän avulla:
 
 ```python
 !wget https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
@@ -18,15 +18,17 @@ Datasetin lataamiseen käytä seuraavaa koodinpätkää:
 !rm images.tar.gz
 ```
 
-## Aloitusnotebook
+## Aloitusmuistikirja
 
-Aloita lab-työ avaamalla [OxfordPets.ipynb](OxfordPets.ipynb)
+Aloita harjoitustyö avaamalla [OxfordPets.ipynb](OxfordPets.ipynb)
 
 ## Yhteenveto
 
-Siirtämällä oppiminen ja valmiiksi koulutetut verkot mahdollistavat todellisten kuvien luokitteluongelmien ratkaisemisen suhteellisen helposti. Kuitenkin valmiiksi koulutetut verkot toimivat hyvin samankaltaisilla kuvilla, ja jos alamme luokitella hyvin erilaisia kuvia (esim. lääketieteellisiä kuvia), tulokset todennäköisesti heikkenevät huomattavasti.
+Siirto-oppimisen ja esikoulutettujen verkkojen avulla voimme ratkaista tosielämän kuvien luokitteluongelmia suhteellisen helposti. Esikoulutetut verkot toimivat kuitenkin hyvin samankaltaisilla kuvilla, ja jos alamme luokitella hyvin erilaisia kuvia ((esim. lääketieteellisiä kuvia)), tulokset ovat todennäköisesti paljon huonompia.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

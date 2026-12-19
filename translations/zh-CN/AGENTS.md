@@ -1,317 +1,245 @@
 # AGENTS.md
 
-## 项目概述
+面向 AI 编码代理以及与其协作人员的说明，适用于 **AI for Beginners**. 修改任何内容前请先阅读此文件。手动贡献内容的人员还应阅读 [CONTRIBUTING.md](./CONTRIBUTING.md) 。
 
-AI for Beginners 是一个为期 12 周、共 24 节课的全面课程，涵盖人工智能基础知识。该教育资源库包括使用 Jupyter Notebooks 的实践课程、测验和动手实验。课程内容包括：
+最后审核日期：2026-12-12。如果更新日期较新的来源 (（例如提供商的生命周期页面、库的发行说明）) 与此文件不一致，则以较新的来源为准。然后更新此文件。
 
-- 符号 AI：知识表示与专家系统
-- 使用 TensorFlow 和 PyTorch 的神经网络与深度学习
-- 计算机视觉技术与架构
-- 自然语言处理（NLP），包括 transformers 和 BERT
-- 专题内容：遗传算法、强化学习、多智能体系统
-- AI 伦理与负责任的 AI 原则
+## 始终适用的规则
 
-**关键技术：** Python 3、Jupyter Notebooks、TensorFlow、PyTorch、Keras、OpenCV、Vue.js（用于测验应用）
+1. **仅使用英文。切勿编辑翻译.** 所有翻译均由 [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator)自动生成。不要创建、编辑、重命名、移动或删除任何翻译文件。有关语言的反馈请发送给 Co-op Translator 项目，而非此代码库。请参阅 [翻译会自动生成](#translations-are-generated-automatically).
+2. **不得使用已弃用的模型.** 示例、练习、实验或说明中不得使用已弃用、已退役、旧版或预览阶段的模型。理想情况下，每个模型都应至少还有六个月的已发布可用时间。发现已弃用的模型时，请替换它，然后重新运行并修复所有使用该模型的代码示例和练习，直到全部正常运行。请参阅 [模型必须是当前受支持的版本](#models-must-be-current-and-supported).
+3. **说明运行了什么.** 修改后要运行。标明每项检查是 `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` 还是 `NOT RUN`，切勿将一种检查说成另一种。请参阅 [证据](#evidence-what-ran-and-what-did-not).
+4. **为初学者撰写.** 使用通俗的词语和简短的步骤，并在术语首次出现时加以解释。
+5. **不要将机密信息和私有来源放入代码库.** 代码、笔记本、保存的输出或文档中不得包含密钥、令牌、终结点、个人数据或私有软件包源 URL。
+6. <strong>先征求同意</strong> 添加依赖项、删除课程或笔记本、更改课程结构，或编辑 `.github/`.
+7. **下的任何内容之前。** 除非与你协作的人提出要求，否则不要在 GitHub 上推送、合并、关闭或评论。
 
-**架构：** 教育内容资源库，按主题区域组织的 Jupyter Notebooks，辅以基于 Vue.js 的测验应用和广泛的多语言支持。
+## 项目概览
 
-## 设置命令
+AI for Beginners 是一套免费的 12 周课程，共 24 节课。每节课都包含阅读材料、Jupyter 笔记本 (其中许多课程同时提供 PyTorch 和 TensorFlow 版本/以及 Keras)、部分主题的实验和测验。学习者都是初学者，其中许多是正在进行第一个项目的学生。
 
-### 主要开发环境（Python/Jupyter）
+主题：符号 AI 与专家系统、神经网络、计算机视觉、自然语言处理、遗传算法、强化学习、多智能体系统和 AI 伦理。需要调用托管模型的可选扩展会在课程顶部说明，因为可能会产生费用。
 
-课程设计基于 Python 和 Jupyter Notebooks 运行。推荐使用 miniconda：
+主要技术：Python、Jupyter、PyTorch、TensorFlow 和 Keras、OpenCV、scikit-learn、Gensim 和 Hugging Face Transformers。测验应用使用 Vue 3、Vite 和 Playwright。文档站点使用 Docsify 构建，内容来自 `index.html` 并发布于 <https://microsoft.github.io/AI-For-Beginners/>.
 
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
+## 代码库结构
 
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### 替代方案：使用 devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### 测验应用设置
-
-测验应用是一个独立的 Vue.js 应用，位于 `etc/quiz-app/`：
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## 开发工作流
-
-### 使用 Jupyter Notebooks
-
-1. **本地开发：**
-   - 激活 conda 环境：`conda activate ai4beg`
-   - 启动 Jupyter：`jupyter notebook` 或 `jupyter lab`
-   - 导航到课程文件夹并打开 `.ipynb` 文件
-   - 交互式运行单元格以跟随课程内容
-
-2. **使用 VS Code 和 Python 扩展：**
-   - 在 VS Code 中打开资源库
-   - 安装 Python 扩展
-   - VS Code 会自动检测并使用 conda 环境
-   - 直接在 VS Code 中打开 `.ipynb` 文件
-
-3. **云端开发：**
-   - **GitHub Codespaces：** 点击“Code” → “Codespaces” → “Create codespace on main”
-   - **Binder：** 使用 README 中的 Binder 徽章在浏览器中启动
-   - 注意：Binder 资源有限且有部分网络访问限制
-
-### 高级课程的 GPU 支持
-
-后续课程显著受益于 GPU 加速：
-
-- **Azure Data Science VM：** 使用支持 GPU 的 NC 系列虚拟机
-- **Azure Machine Learning：** 使用带 GPU 计算的 notebook 功能
-- **Google Colab：** 单独上传 notebooks（提供免费 GPU 支持）
-
-### 测验应用开发
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## 测试说明
-
-这是一个以学习内容为重点的教育资源库，而非软件测试，因此没有传统的测试套件。
-
-### 验证方法：
-
-1. **Jupyter Notebooks：** 按顺序执行单元格以验证代码示例是否正常运行
-2. **测验应用测试：** 通过开发服务器进行手动测试
-3. **翻译验证：** 检查 `translations/` 文件夹中的翻译内容
-4. **测验应用代码检查：** 在 `etc/quiz-app/` 中运行 `npm run lint`
-
-### 运行代码示例：
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## 代码风格
-
-### Python 代码风格
-
-- 遵循教育代码的标准 Python 约定
-- 代码清晰易读，优先考虑学习而非优化
-- 注释解释关键概念
-- 适配 Jupyter Notebook：尽量使单元格自包含
-- 对课程内容没有严格的代码检查要求
-
-### JavaScript/Vue.js（测验应用）
-
-- ESLint 配置位于 `etc/quiz-app/package.json`
-- 运行 `npm run lint` 检查并自动修复问题
-- 遵循 Vue 2.x 约定
-- 基于组件的架构
-
-### 文件组织
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## 构建与部署
+| 部分 | 文件夹 | 课程 |
+|---|---|---|
+| 设置 | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. 导论 | `lessons/1-Intro/` | 01 AI 导论与历史 |
+| II. 符号 AI | `lessons/2-Symbolic/` | 02 知识表示与专家系统 |
+| III. 神经网络 | `lessons/3-NeuralNetworks/` | 03 感知机、04 自建框架、05 PyTorch、Keras 与过拟合 |
+| IV. 计算机视觉 | `lessons/4-ComputerVision/` | 06 OpenCV、07 CNN、08 迁移学习、09 自编码器和 VAE、10 GAN 与风格迁移、11 目标检测、12 图像分割、12a 可选 MAI 图像实验 (`X1-MAIVision`，托管服务，需付费) |
+| V. 自然语言处理 | `lessons/5-NLP/` | 13 文本表示、14 嵌入、15 语言建模、16 RNN、17 生成网络、18 Transformers 和 BERT、19 命名实体识别、20 大语言模型 |
+| VI. 其他技术 | `lessons/6-Other/` | 21 遗传算法、22 深度强化学习、23 多智能体系统 |
+| VII. 伦理 | `lessons/7-Ethics/` | 24 AI 伦理与负责任 AI |
+| VIII. 扩展内容 | `lessons/X-Extras/` | 25 多模态网络、CLIP 和 VQGAN (`X1-MultiModal`)。可选实验：Foundry Local (`X2-FoundryLocal`，在自己的计算机上运行)，Microsoft Foundry (`X3-Foundry`，托管服务，需付费) 以及使用本地模型生成嵌入 (`X4-Embeddings`) |
 
-### Jupyter 内容
+课程文件夹通常包含一个 `README.md`、一个或多个笔记本 (`*.ipynb`)，有时还包含一个 `lab/` 文件夹，其中有自己的 `README.md`。根目录中的 [README.md](./README.md) 包含带链接的权威课程表。
 
-无需构建过程 - Jupyter Notebooks 可直接执行。
+## 翻译会自动生成
 
-### 测验应用
+本课程的所有翻译均由 [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) 根据英文源内容自动生成。请将每个翻译文件都视为生成的输出。
+
+**不要手动修改翻译.** 切勿创建、编辑、重命名、移动、重新格式化或删除：
+
+- `translations/` 以及 `translated_images/` （位于代码库根目录）。
+- 任何其他名为 `translations`的文件夹，例如 `lessons/1-Intro/translations/` 和 `etc/quiz-app/src/assets/translations/`。最后一个文件夹的 `en/` 子文件夹中还包含生成的英文测验数据。
+- 名称中带有语言代码的任何文件，例如 `README.ja.md`.
+
+下次运行翻译器时，手动修改会被覆盖，并导致各语言版本不一致。
+
+| 你发现的问题 | 处理方法 |
+|---|---|
+| 英文课程、笔记本或测验题中的错误 | 在此处的拉取请求中修复英文源内容。翻译会自动跟进更新。 |
+| 某种语言的译文措辞错误或不自然、格式损坏或未翻译 | 不要修复翻译文件。请在 [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose)中提交问题。使用 <strong>翻译反馈</strong> 表单。 |
+| 新增语言的请求 | 在 Azure/co-op-translator 中提交问题，并使用 <strong>语言支持请求</strong> 表单。 [支持的语言](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) 列于其中。 |
+| 生成的测验 JSON 有误或已过时 | 编辑英文源文件 `etc/quiz-src/questions-en.txt`。在拉取请求中说明维护者必须使用 `etc/quiz-src/qzmkjson.py`重新生成 JSON。不要编辑 JSON。 |
+
+代理的规则：
+
+- 所有搜索、替换、格式化、链接检查、笔记本运行和快照操作都要排除这些文件夹。它们合计占受跟踪文件的 90% 以上，因此不加筛选地搜索整个代码库既慢又会产生大量无关结果。
+- 如果有人要求你编辑翻译文件，请解释此政策，并引导他们改为在 Co-op Translator 的问题跟踪项目中反馈。
+- 完成前，请运行 `git diff --name-only origin/main...HEAD` 并确认没有任何路径包含 `translations` 或 `translated_images`.
+- 如需克隆代码库但不包含翻译，请使用根目录 README 中所示的稀疏检出方法。
+
+## 模型必须是当前受支持的版本
+
+本课程使用真实模型进行教学，因此课程中提到已退役模型就意味着课程内容有误。以下规则适用于所有要求学习者使用模型的 **代码示例、练习、实验、作业或“试一试”说明** 无论模型由托管服务提供还是在本地运行。
+
+### 要求
+
+1. **不得已弃用.** 根据模型提供商自己的生命周期文档，模型不得处于已弃用、即将弃用、已退役、旧版或预览阶段。只有正式发布的模型才符合要求。
+2. **理想情况下，至少还有六个月的可用期.** 提供商应公布该模型在检查日期后至少六个月内仍可用。检查日期加六个日历月即为截止日期，模型的弃用和退役日期都应晚于该日期。对于 2026-12-11 的检查，截止日期为 2027-06-11。如果模型剩余可用时间更短，请选择其他模型。只有在维护者于拉取请求中同意，且课程说明了模型的退役时间时，才保留该模型。
+3. **依据证据，而非记忆.** 你对模型名称、版本和退役日期的了解可能已经过时。请查阅提供商当前的生命周期页面，并记录确切的模型名称和版本、相关的区域和部署类型、来源链接、检查日期、阶段以及弃用和退役日期。如果提供商未公布日期，请将模型标记为 `UNVERIFIED` 并优先选择公布了日期的模型。
+4. **使用确切标识符.** 写明确切的模型和版本。不要依赖 `latest`, `default` 或 `auto` 别名，也不要使用可能悄悄指向其他模型的部署名称。
+5. **代码中写明模型，说明文字中介绍能力.** 在说明文字中描述某类模型的用途，并链接到提供商的模型目录。课程必须写明模型时，请在旁边添加“检查日期： <date>”。
+6. **开放权重模型和库也适用.** 只有在仍可下载固定版本，并能使用固定版本的库加载该检查点时，它才可用。已放弃支持的库、已移除的下载链接或无人维护的软件包都属于已弃用依赖项。请使用库当前的 API 加载权重。
+
+### 历史提及不算示例
+
+如果句子是在介绍历史 (“GPT-3 于 2020 年问世”)，请保留原名称。如果读者可能误以为现在可以使用该模型，请说明它是历史模型或已退役模型。如果课程将某个模型作为学习者可以运行或复制的示例，请更新模型并验证示例。
+
+### 发现已弃用的模型时
+
+1. <strong>查找所有用例</strong> 检查英文内容中的每一处：笔记本代码和已保存的输出、脚本、课程文本、实验和作业、 `etc/quiz-src/questions-en.txt`中的测验题、图表及其说明、需求文件、配置，以及库调用中隐藏的默认值。跳过翻译文件夹。
+2. <strong>选择替代模型</strong> 从提供商自己的文档中选择：正式发布，理想情况下还剩至少六个月可用期，并且尽可能保持相同的访问方式和费用。如果访问方式或费用发生变化，请在课程中说明。
+3. **更新所有提及该模型的内容:** 代码、正文、预期输出、屏幕截图、图表及其替代文本、测验题及答案、硬编码的名称、限制和价格。
+4. **重新验证，直到正常运行.** 在全新环境中从头到尾运行所有使用替代模型的代码示例、笔记本、练习和实验。不要跳过任何单元格，也不要保留过时的已保存输出。检查输出是否与文本所述相符、练习的起始代码和解答是否都能运行，以及实验目标是否仍可达成。只有完全正常运行，示例才算完成。如果无法运行某个示例 (因为需要付费或受限访问)，请将其标记为 `NOT RUN`，说明原因，并请维护者在合并前运行。切勿写“应该能运行”。
+5. <strong>运行生命周期预检</strong> 并将审核记录粘贴到拉取请求中。
+6. <strong>记录更改</strong> 到 [changelog.md](./changelog.md) 中，并更新“检查日期”。
+
+### 预检工具
+
+中的工具 [等/model-preflight](./etc/model-preflight/README.md) 仅使用 Python 标准库，不会进行网络调用。你需要向生命周期预检工具提供两个 JSON 文件：一个是示例清单，另一个是从提供商文档中复制的生命周期记录：
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### 文档站点
+参考日期为今天 (（UTC）)。添加 `--reference-date YYYY-MM-DD` 可重复较早日期的检查。退出代码 0 表示 ACCEPTED（已接受），1 表示 REJECTED（已拒绝），2 表示 NOT EXECUTED（未执行） (没有证据证明任何内容；这不代表已获批准)。该工具会拒绝弃用或退役日期早于或等于截止日期的模型，并且只接受正式发布的模型。 `etc/model-preflight/foundry_local_preflight.py` 用于检查课程中是否可以使用 Foundry Local 别名。接受结果是一份带日期的记录，而非保证：请在合并前、每个月以及提供商发布通知后立即重新运行。这里有意不提供获批模型列表。
 
-该资源库使用 Docsify 进行文档管理：
-- `index.html` 作为入口点
-- 无需构建 - 直接通过 GitHub Pages 提供服务
-- 访问地址：https://microsoft.github.io/AI-For-Beginners/
+## 设置并运行
 
-## 贡献指南
+- 使用 Python 3.11 或 3.12。固定版本的 TensorFlow、Keras 和 Gensim 无法安装在其他版本上 (参见 [troubleshoot.md](./troubleshoot.md))请遵循 [how-to-run.md](./lessons/0-course-setup/how-to-run.md) ，从 `environment.yml` 和 `requirements.txt`创建课程环境。使用 `.devcontainer/` 用于 Codespaces，使用 `binder/` 用于资源有限的 Binder。
+- 对于不兼容的依赖项堆栈，请分别使用独立环境，例如 TensorFlow 和 Keras 课程与 PyTorch NLP 课程。不要将它们混在一起试图用一条命令运行所有内容。
+- 课程可能有自己的 `requirements.txt`。运行该课程前请先安装它。
+- 笔记本会在首次运行时下载数据和模型，可能会将文件写入课程文件夹，而且在 CPU 上运行可能需要很长时间。请先阅读代码，每次只运行一个耗时较长的笔记本，并为每个单元格设置时间限制。不要提交下载的数据。
+- GPU 帮助： `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` 和 `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`。TensorFlow 在原生 Windows 上不使用 GPU。进行 GPU 相关工作时，请使用 WSL2、Azure Machine Learning 或 Google Colab。
+- 更多修复方法见 [troubleshoot.md](./troubleshoot.md).
 
-### 拉取请求流程
+## 测试与 CI
 
-1. **标题格式：** 清晰、描述性的标题，说明更改内容
-2. **CLA 要求：** 必须签署 Microsoft CLA（自动检查）
-3. **内容指南：**
-   - 保持教育重点和面向初学者的风格
-   - 测试 notebooks 中的所有代码示例
-   - 确保 notebooks 能从头到尾运行
-   - 如果修改英文内容，请更新翻译
-4. **测验应用更改：** 提交前运行 `npm run lint`
+请从仓库根目录运行命令。
 
-### 翻译贡献
+| 内容 | 命令 | 依赖 |
+|---|---|---|
+| 笔记本测试框架测试 | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| 模型预检测试 | `python -m unittest discover -s etc/model-preflight/tests -v` | 仅使用标准库。可在 Python 3.10 到 3.15 上通过。 |
+| NLP 辅助工具测试 | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | 需要 NumPy。除非安装了 torchtext，否则会跳过一项可选的对齐测试。 |
+| 兼容性检查器测试 | `python -m unittest discover -s etc/compat-check/tests -v` | 仅使用标准库。检查器本身需要访问软件包索引网络。参见 [等/compat-check/README.md](./etc/compat-check/README.md). |
+| MAI 图像实验测试 | `cd lessons/4-ComputerVision/X1-MAIVision`，然后 `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` 在该文件夹中运行。测试离线运行，并使用模拟服务器。 |
+| Foundry Local 实验测试 | `cd lessons/X-Extras/X2-FoundryLocal`，然后 `python -W error -m unittest discover -s tests -v` | 仅使用标准库。测试离线运行，并使用模拟模型。 |
+| Microsoft Foundry 实验测试 | `cd lessons/X-Extras/X3-Foundry`，然后 `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` 在该文件夹中运行，适用于 Python 3.11 到 3.14。测试离线运行：无需 Azure 帐户、登录或网络连接。 |
+| 嵌入实验测试 | `cd lessons/X-Extras/X4-Embeddings`，然后 `python -W error -m unittest discover -s tests -v` | 仅使用标准库。测试离线运行，并使用模拟 SDK。 |
+| 测验应用 | `cd etc/quiz-app`，然后 `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- 翻译通过 GitHub Actions 使用 co-op-translator 自动完成
-- 手动翻译存放在 `translations/<language-code>/`
-- 测验翻译存放在 `etc/quiz-app/src/assets/translations/`
-- 支持语言：40+ 种语言（完整列表见 README）
-
-### 活跃贡献领域
-
-请参阅 `etc/CONTRIBUTING.md` 了解当前需求：
-- 深度强化学习部分
-- 目标检测改进
-- 命名实体识别示例
-- 自定义嵌入训练样本
-
-## 环境配置
-
-### 所需依赖项
+使用测试框架运行笔记本并保存证据。它使用启动它的 Python，保存已执行的副本和 JSON 报告；它不是沙箱，因此请先阅读笔记本。选择一个 `--output` 位于检出目录之外的文件夹：
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### 环境变量
+添加 `--mode smoke --max-cells 2` 以快速检查导入，并添加 `--timeout <seconds>` 以限制每个单元格的运行时间。参见 [等/notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-基本使用无需特殊环境变量。
+GitHub Actions 中的 `.github/workflows/`: `codeql.yml` (针对 Actions、JavaScript/TypeScript 和 Python 的 CodeQL), `notebook-security.yml` (笔记本的 Ruff 安全扫描), `quiz-security.yml` (测验应用的安装、审计和 Playwright 测试) 以及 `scorecard.yml` (OpenSSF Scorecard)。Dependabot 会提议更新 GitHub Actions、npm 和 pip。只有检查通过后才合并依赖项更新；主要版本更新请先咨询维护者。
 
-对于 Azure 部署（测验应用）：
-- `AZURE_STATIC_WEB_APPS_API_TOKEN`（由 Azure 自动设置）
+## 证据：运行了什么，没运行什么
 
-## 调试与故障排除
+报告的每项检查都必须且只能使用以下一个标签：
 
-### 常见问题
+| 标签 | 含义 |
+|---|---|
+| `EXECUTED-FULL` | 在你注明的环境中，从头到尾运行了每个代码单元或脚本，没有跳过任何单元，并且你已阅读运行结果。 |
+| `EXECUTED-SMOKE` | 只运行了前几个单元，或使用了缩减的数据集或训练轮数。这只能说明导入和设置正常，不能说明训练或评估可正常运行。 |
+| `STATIC-ONLY` | 你阅读、检查或搜索了代码，但没有运行它。 |
+| `NOT RUN` | 未执行。请说明原因。 |
 
-**问题：** Conda 环境创建失败  
-- **解决方案：** 先更新 conda：`conda update conda -y`  
-- 确保磁盘空间充足（建议 50GB）
+规则：
 
-**问题：** 找不到 Jupyter 内核  
-- **解决方案：**  
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- 注明命令、操作系统、Python 版本和关键软件包的版本。在一个环境中通过，并不能证明在其他环境中也能通过。
+- 笔记本能够运行，并不能证明模型效果良好。请阅读指标和图表。
+- 为随机数设置种子，以便其他人再次运行时得到相同结果；否则请说明结果会有所不同。
+- 保存的笔记本输出必须来自当前代码的真实运行。不要手动编辑输出。如果无法重新运行笔记本，请保持其输出不变并说明原因。
+- 如果两个来源存在冲突，以日期较新的来源为准。请注明其日期。
 
-**问题：** Notebooks 中未检测到 GPU  
-- **解决方案：**  
-  - 验证 CUDA 安装：`nvidia-smi`  
-  - 检查 PyTorch GPU：`python -c "import torch; print(torch.cuda.is_available())"`  
-  - 检查 TensorFlow GPU：`python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## 风格与约定
 
-**问题：** 测验应用无法启动  
-- **解决方案：**  
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **语气.** 友好、直接。句子简短。每个术语首次出现时都要给出定义。抽象说明之前，优先给出具体示例。
+- **代码.** 清晰易读胜过巧妙或快速。添加注释来解释思路，而不是语法。尽可能让笔记本单元格自成一体。不要使用绝对路径。确保代码能在 Windows、macOS 和 Linux 上运行：优先使用 Python (`urllib`, `zipfile`) 而不是诸如 `!wget`.
+- **笔记本.** 保留现有的 `nbformat` 和单元格顺序。尽量缩小差异，不要仅为修改一个单元格就重新保存整个笔记本。在 Jupyter 之外编辑笔记本后，请使用 `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** 在仓库内使用相对链接和描述性链接文本，切勿使用“点击此处”。每张图片都需要说明其内容的替代文本。标题层级应保持顺序。使用 LF 换行符。
+- **测验应用.** ESLint 已在 `etc/quiz-app`中配置。请在提交前运行 `npm run lint` 。
+- **链接.** 添加或保留链接前，请检查它是否仍然有效。将失效链接替换为有效来源，或者删除并说明原因。
 
-**问题：** Binder 超时或阻止下载  
-- **解决方案：** 使用 GitHub Codespaces 或本地设置以获得更好的资源访问
+## 更新旧笔记本时常见的陷阱
 
-### 内存问题
+- **Shell 命令.** `!wget`, `!tar` 和 `!ls` 在 Windows 上会失败。
+- **失效的数据托管站点.** 许多数据集和权重已迁移。请在干净的文件夹中测试下载。
+- **未设置随机种子的结果.** 每次运行都会变化的准确率会让初学者困惑，也会令审核无法进行。
+- **Keras 3.** 模块已移除。请使用 `keras.layers.experimental.preprocessing` 以及其他当前版本的层。 `keras.layers.TextVectorization` 和其他当前版本的层。
+- **从 Gym 迁移到 Gymnasium.** `reset()` 返回 `(observation, info)` 并且 `step()` 返回五个值， `terminated` 并且 `truncated` 而不是 `done`.
+- **NumPy.** `np.int`, `np.float` 和 `np.bool` 已被移除。请使用 `int`, `float` 和 `bool`.
+- **TorchVision.** 请使用 `weights=...` 替代已弃用的 `pretrained=True`.
+- **Gensim 4.** `size` 变成了 `vector_size`, `iter` 变成了 `epochs` 并且 `wv.vocab` 变成了 `wv.key_to_index`.
+- **torchtext.** 该项目已不再维护，也没有适用于当前 PyTorch 的构建版本。第 13 课使用标准库辅助工具 `lessons/5-NLP/13-TextRep/nlpdata.py` 替代。
+- **过时的输出.** 描述旧结果的文本，或来自较早运行的图表，都是错误。
 
-某些课程需要大量内存（建议 8GB+）：  
-- 对于资源密集型课程，使用云端虚拟机  
-- 训练模型时关闭其他应用  
-- 如果内存不足，可在 notebooks 中减少批量大小
+## 拉取请求
 
-## 附加说明
+- 请针对 `main`提交拉取请求。每个请求只包含一项逻辑上独立的更改，并解释更改原因。请链接相关议题。写上“关联议题 #123”，除非该更改完全解决了该议题。
+- 在说明中列出你检查过的模型及其预检记录，以及你运行过的检查及其证据标签。
+- 仅限英文文件。更改翻译文件的拉取请求会被关闭，并附上翻译政策的链接。
+- 将依赖项固定为确切版本。确保 `requirements.txt` 和 `.devcontainer/requirements.txt` 完全一致。Binder 有自己的 `binder/requirements.txt`。在 requirements 和锁定文件中使用公共注册表 (PyPI 和 npm) 。切勿提交凭据或私有软件包源 URL。
+- 不要编辑生成的测验 JSON。请编辑 `etc/quiz-src/questions-en.txt` ，并在拉取请求中说明。
+- 中任何内容，以及 `.github/`和 `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` 和 `CODE_OF_CONDUCT.md`都需要维护者审核。切勿自行合并此类更改。
+- 在 [changelog.md](./changelog.md) 中添加一行，说明学习者能够注意到的更改。
+- 重大更改需要先创建议题：新增课程或项目、新增依赖项或工具、网站或构建流程的更改，以及涉及多门课程的重写。
 
-### 课程讲师须知
+## 维护文档
 
-- 请参阅 `lessons/0-course-setup/for-teachers.md` 获取教学指导
-- 课程内容是自包含的，可按顺序教学或单独选择
-- 预计时间：每周 2 节课，共 12 周
+| 文件 | 用途 |
+|---|---|
+| [changelog.md](./changelog.md) | 按时间倒序记录更改，并附上课程链接。 |
+| [study_guide.md](./study_guide.md) | 面向学习者的指南，包含路径、规划时间和常见问题。课程、扩展内容或设置步骤发生变化时，请更新此指南。 |
+| [troubleshoot.md](./troubleshoot.md) | 为学习者提供设置和运行时问题的修复方法。 |
+| [等/CONTRIBUTING.md](./etc/CONTRIBUTING.md) | 特别欢迎贡献的主题。 |
+| [等/TRANSLATIONS.md](./etc/TRANSLATIONS.md) | 翻译政策。 |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | 获取帮助的途径、漏洞报告方法和社区准则。 |
 
-### 云资源
+## 完成前
 
-- **Azure for Students：** 学生可获得免费额度
-- **Microsoft Learn：** 提供补充学习路径
-- **Binder：** 免费但资源有限，且有部分网络限制
+- [ ] 只更改了英文文件，且路径中不包含 `translations` 或 `translated_images`.
+- [ ] 已更改示例中的每个模型都是当前版本，并有证据支持。替换的模型已经重新验证，所有使用该模型的示例和练习都已运行。
+- [ ] 每项检查都使用其证据标签进行了报告。
+- [ ] `git diff --check` 干净无误，并且每个新链接都有效。
+- [ ] 代码、笔记本或保存的输出中不含秘密信息、终结点或个人数据。
+- [ ] 如果学习者能注意到更改，则已更新变更日志。
 
-### 代码执行选项
+## 帮助与治理
 
-1. **本地（推荐）：** 完全控制，最佳性能，支持 GPU
-2. **GitHub Codespaces：** 基于云的 VS Code，快速访问
-3. **Binder：** 基于浏览器的 Jupyter，免费但有限
-4. **Azure ML Notebooks：** 企业级选项，支持 GPU
-5. **Google Colab：** 单独上传 notebooks，提供免费 GPU 层
-
-### 使用 Notebooks
-
-- Notebooks 设计为逐个单元格运行以便学习
-- 许多 notebooks 在首次运行时会下载数据集（可能需要一些时间）
-- 某些模型训练需要 GPU 才能达到合理的时间
-- 尽可能使用预训练模型以减少计算需求
-
-### 性能注意事项
-
-- 后期的计算机视觉课程（CNNs、GANs）受益于 GPU
-- NLP transformer 课程可能需要大量内存
-- 从头训练是教育性的，但耗时较长
-- 迁移学习示例可最大限度减少训练时间
+请使用 GitHub Issues 报告错误和提出请求，使用 [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) 以及 [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) 提问，并使用 [SECURITY.md](./SECURITY.md) 私下报告漏洞。本项目遵循 [Microsoft 开源行为准则](./CODE_OF_CONDUCT.md)。贡献者必须签署 Microsoft 贡献者许可协议。
 
 ---
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于关键信息，建议使用专业人工翻译。我们不对因使用此翻译而产生的任何误解或误读承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

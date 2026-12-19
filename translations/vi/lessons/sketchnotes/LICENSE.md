@@ -1,25 +1,25 @@
-Attribution-ShareAlike 4.0 Quốc tế
+Ghi công-Chia sẻ tương tự 4.0 Quốc tế
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") không phải là công ty luật và
-không cung cấp dịch vụ pháp lý hoặc tư vấn pháp luật. Việc phân phối
-các giấy phép công cộng Creative Commons không tạo ra mối quan hệ luật sư-khách hàng hoặc
-mối quan hệ khác. Creative Commons cung cấp các giấy phép và thông tin liên quan
-trên cơ sở "nguyên trạng". Creative Commons không đưa ra bất kỳ
-bảo đảm nào liên quan đến các giấy phép này, bất kỳ tài liệu nào được cấp phép theo
+Tổ chức Creative Commons (“Creative Commons”) không phải là công ty luật và
+không cung cấp dịch vụ pháp lý hoặc tư vấn pháp lý. Việc phân phối
+các giấy phép công khai Creative Commons không tạo ra quan hệ luật sư-khách hàng hay
+quan hệ nào khác. Creative Commons cung cấp các giấy phép và thông tin liên quan
+theo nguyên trạng. Creative Commons không đưa ra
+bất kỳ bảo đảm nào liên quan đến các giấy phép, tài liệu được cấp phép theo
 các điều khoản và điều kiện của giấy phép, hoặc bất kỳ thông tin liên quan nào. Creative Commons
-từ chối mọi trách nhiệm đối với thiệt hại phát sinh từ việc sử dụng đó trong phạm vi tối đa có thể.
+từ chối mọi trách nhiệm đối với thiệt hại phát sinh từ việc sử dụng chúng trong phạm vi
+tối đa có thể.
 
+Sử dụng các Giấy phép công khai Creative Commons
 
-Sử dụng Giấy phép Công cộng Creative Commons
-
-Các giấy phép công cộng Creative Commons cung cấp một bộ tiêu chuẩn các điều khoản và
-điều kiện mà các tác giả và chủ sở hữu quyền có thể sử dụng để chia sẻ
-các tác phẩm nguyên bản và các tài liệu khác chịu sự bảo hộ bản quyền
-và một số quyền khác được nêu rõ trong giấy phép công cộng dưới đây. Các
-lưu ý sau đây chỉ mang tính thông tin, không đầy đủ,
-và không phải là một phần của giấy phép của chúng tôi.
+Các giấy phép công khai Creative Commons cung cấp một bộ điều khoản và
+điều kiện tiêu chuẩn mà người sáng tạo và những người nắm giữ quyền khác có thể sử dụng để chia sẻ
+tác phẩm gốc do mình sáng tạo và các tài liệu khác thuộc phạm vi quyền tác giả
+cùng một số quyền khác được nêu trong giấy phép công khai dưới đây. Các
+lưu ý sau đây chỉ nhằm mục đích cung cấp thông tin, không
+đầy đủ và không cấu thành một phần của các giấy phép của chúng tôi.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,95 +54,95 @@ và không phải là một phần của giấy phép của chúng tôi.
 
 =======================================================================
 
-Giấy phép Công cộng Creative Commons Attribution-ShareAlike 4.0 Quốc tế
+Giấy phép công khai Creative Commons Ghi công-Chia sẻ tương tự 4.0 Quốc tế
+Giấy phép
 
-
-bị ràng buộc bởi các điều khoản và điều kiện của Giấy phép Công cộng Creative Commons
-Attribution-ShareAlike 4.0 Quốc tế ("Giấy phép Công cộng"). Trong phạm vi mà Giấy phép Công cộng này có thể được hiểu như một
-hợp đồng, Bạn được cấp các Quyền được Cấp phép như sự đánh đổi cho việc Bạn
-chấp nhận các điều khoản và điều kiện này, và Người cấp phép cấp cho Bạn
-các quyền đó như một sự đánh đổi cho những lợi ích Người cấp phép nhận được từ
-việc làm cho Tài liệu được Cấp phép có sẵn theo các điều khoản và
+Bằng việc thực hiện các Quyền được cấp phép (được định nghĩa dưới đây), Bạn chấp nhận và đồng ý
+chịu sự ràng buộc của các điều khoản và điều kiện trong Giấy phép công khai Creative Commons
+Ghi công-Chia sẻ tương tự 4.0 Quốc tế này (“Giấy
+phép công khai”)”. Trong phạm vi Giấy phép công khai này có thể được hiểu là một
+hợp đồng, Bạn được cấp các Quyền được cấp phép để đổi lấy việc Bạn
+chấp nhận các điều khoản và điều kiện này, và Bên cấp phép cấp cho Bạn
+các quyền đó để đổi lấy những lợi ích mà Bên cấp phép nhận được từ
+việc cung cấp Tài liệu được cấp phép theo các điều khoản và
 điều kiện này.
 
 
+Mục 1 -- Định nghĩa.
 
+  a. Tài liệu được chuyển thể là tài liệu thuộc phạm vi Quyền tác giả và Quyền tương tự,
+     được tạo ra từ hoặc dựa trên Tài liệu được cấp phép
+     và trong đó Tài liệu được cấp phép được dịch, sửa đổi,
+     sắp xếp, biến đổi hoặc thay đổi theo cách khác theo hướng đòi hỏi
+     phải có sự cho phép theo Quyền tác giả và Quyền tương tự do
+     Bên cấp phép nắm giữ. Theo mục đích của Giấy phép công khai này, khi
+     Tài liệu được cấp phép là tác phẩm âm nhạc, buổi biểu diễn hoặc bản ghi âm,
+     Tài liệu được chuyển thể luôn được tạo ra khi Tài liệu được cấp phép
+     được đồng bộ hóa theo thời gian với hình ảnh chuyển động.
 
-  a. Tài liệu Được Chỉnh sửa có nghĩa là tài liệu chịu sự bảo hộ Bản quyền và các Quyền Tương tự
+  b. Giấy phép của bên chuyển thể là giấy phép mà Bạn áp dụng cho Quyền tác giả
+     và Quyền tương tự đối với những đóng góp của Bạn vào Tài liệu được chuyển thể
+     theo các điều khoản và điều kiện của Giấy phép công khai này.
 
-     sắp xếp, biến đổi, hoặc chỉnh sửa theo cách yêu cầu
-     sự cho phép theo các Quyền Bản quyền và Quyền Tương tự thuộc về
-     Người cấp phép. Đối với mục đích của Giấy phép Công cộng này, khi Tài liệu được Cấp phép là tác phẩm âm nhạc,
-     biểu diễn, hoặc bản ghi âm,
-     Tài liệu Được Chỉnh sửa luôn được tạo ra khi Tài liệu được Cấp phép
-     được đồng bộ theo thời gian với hình ảnh chuyển động.
+  c. Giấy phép tương thích BY-SA là giấy phép được liệt kê tại
+     creativecommons.org/compatiblelicenses, được Creative Commons phê duyệt là về cơ bản
+     tương đương với Giấy phép công khai này.
 
-  b. Giấy phép của Người Chỉnh sửa có nghĩa là giấy phép Bạn áp dụng cho Quyền Bản quyền
-     và Quyền Tương tự của Bạn trong các đóng góp của Bạn cho Tài liệu Được Chỉnh sửa theo
+  d. Quyền tác giả và Quyền tương tự là quyền tác giả và/hoặc các quyền tương tự
+     có liên quan chặt chẽ đến quyền tác giả, bao gồm nhưng không giới hạn ở
+     quyền biểu diễn, phát sóng, bản ghi âm và quyền cơ sở dữ liệu đặc thù
+     bất kể các quyền đó được gọi tên hoặc
+     phân loại như thế nào. Theo mục đích của Giấy phép công khai này, các quyền
+     được nêu tại Mục 2(b)(1)-(2) không phải là Quyền tác giả hay
+     Quyền tương tự.
 
+  e. Biện pháp công nghệ hữu hiệu là những biện pháp mà, nếu không có
+     thẩm quyền thích hợp, không thể bị vô hiệu hóa theo các luật
+     thực hiện các nghĩa vụ theo Điều 11 của Hiệp ước về Quyền tác giả của WIPO
+     được thông qua ngày 20 tháng 12 năm 1996, và/hoặc các thỏa thuận quốc tế tương tự.
+     .
 
-  c. Giấy phép Tương thích BY-SA có nghĩa là một giấy phép được liệt kê tại
-     creativecommons.org/compatiblelicenses, được Creative Commons
+  f. Ngoại lệ và Giới hạn là sử dụng hợp lý, giao dịch hợp lý và/hoặc
+     bất kỳ ngoại lệ hoặc giới hạn nào khác đối với Quyền tác giả và Quyền tương tự
+     áp dụng cho việc Bạn sử dụng Tài liệu được cấp phép.
 
+  g. Các yếu tố của Giấy phép là các thuộc tính giấy phép được liệt kê trong tên
+     của một Giấy phép công khai Creative Commons. Các yếu tố của
+     Giấy phép công khai này là Ghi công và Chia sẻ tương tự.
 
-  d. Quyền Bản quyền và Quyền Tương tự có nghĩa là bản quyền và/hoặc các quyền tương tự
-     có liên quan mật thiết đến bản quyền bao gồm, nhưng không giới hạn,
+  h. Tài liệu được cấp phép là tác phẩm nghệ thuật hoặc văn học, cơ sở dữ liệu,
+     hoặc tài liệu khác mà Bên cấp phép áp dụng Giấy phép công khai này
+     cho tài liệu đó.
 
-     không phân biệt cách các quyền này được gán nhãn hoặc
-     phân loại. Đối với mục đích của Giấy phép Công cộng này, các quyền
-     được nêu trong Mục 2(b)(1)-(2) không phải là Quyền Bản quyền và Quyền Tương tự.
+  i. Quyền được cấp phép là các quyền được cấp cho Bạn theo
+     các điều khoản và điều kiện của Giấy phép công khai này, giới hạn trong
+     toàn bộ Quyền tác giả và Quyền tương tự áp dụng cho việc Bạn sử dụng
+     Tài liệu được cấp phép và mà Bên cấp phép có thẩm quyền cấp phép.
 
-  e. Biện pháp Công nghệ Hiệu quả có nghĩa là những biện pháp mà,
-     khi không có thẩm quyền thích hợp, không được phép phá vỡ theo luật
-     thực hiện các nghĩa vụ theo Điều 11 của Hiệp ước Bản quyền WIPO
+  j. Bên cấp phép là cá nhân(hoặc) pháp nhân(hoặc các pháp nhân) cấp quyền
+     theo Giấy phép công khai này.
 
+  k. Chia sẻ là cung cấp tài liệu cho công chúng bằng bất kỳ phương tiện hoặc
+     quy trình nào đòi hỏi phải có sự cho phép theo các Quyền được cấp phép, chẳng hạn
+     như sao chép, trưng bày công khai, biểu diễn công khai, phân phối,
+     phổ biến, truyền đạt hoặc nhập khẩu, và cung cấp tài liệu
+     cho công chúng, kể cả theo cách cho phép các thành viên
+     công chúng tiếp cận tài liệu từ địa điểm và vào thời điểm
+     do họ tự lựa chọn.
 
-  f. Ngoại lệ và Hạn chế nghĩa là việc sử dụng hợp lý, giao dịch hợp lý, và/hoặc
-     bất kỳ ngoại lệ hoặc hạn chế nào khác đối với Quyền Bản quyền và Quyền Tương tự
-     áp dụng cho việc sử dụng Tài liệu được Cấp phép của Bạn.
-
-
-     của một Giấy phép Công cộng Creative Commons. Thành phần Giấy phép của
-     Giấy phép Công cộng này là Attribution và ShareAlike.
-
-
-     hoặc tài liệu khác mà Người cấp phép áp dụng Giấy phép Công cộng này.
-
-  i. Quyền Được Cấp phép là các quyền được cấp cho Bạn theo các
-
-     tất cả các Quyền Bản quyền và Quyền Tương tự áp dụng cho việc sử dụng của Bạn đối với
-     Tài liệu được Cấp phép và mà Người cấp phép có thẩm quyền cấp phép.
-
-
-     theo Giấy phép Công cộng này.
-
-  k. Chia sẻ có nghĩa là cung cấp tài liệu cho công chúng bằng bất kỳ phương tiện hoặc
-     thủ tục nào yêu cầu sự cho phép theo các Quyền Được Cấp phép, chẳng hạn như
-
-     truyền bá, truyền đạt, hoặc nhập khẩu, và làm cho tài liệu
-     có thể tiếp cận công chúng bao gồm các cách mà thành viên công chúng
-
-     do riêng họ lựa chọn.
-
-  l. Quyền cơ sở dữ liệu Sui Generis có nghĩa là các quyền ngoài bản quyền
-     theo Chỉ thị 96/9/EC của Nghị viện Châu Âu và Hội đồng ngày 11 tháng 3 năm 1996 về
-     bảo vệ pháp lý các cơ sở dữ liệu,
-     được sửa đổi và/hoặc thay thế, cũng như các quyền tương đương
-     nói chung ở bất kỳ nơi nào trên thế giới.
-
-  m. Bạn có nghĩa là cá nhân hoặc tổ chức sử dụng các Quyền Được Cấp phép
+  l. Quyền cơ sở dữ liệu đặc thù là các quyền ngoài quyền tác giả
      phát sinh từ Chỉ thị 96/9/EC của Nghị viện Châu Âu và
      Hội đồng ngày 11 tháng 3 năm 1996 về bảo hộ pháp lý cơ sở dữ liệu,
-     đã được sửa đổi và/hoặc thay thế, cũng như các quyền tương đương
-     khác về cơ bản ở bất kỳ nơi nào trên thế giới.
+     đã được sửa đổi và/hoặc thay thế, cũng như các quyền khác về cơ bản
+     tương đương ở bất kỳ nơi nào trên thế giới.
 
-  m. Bạn có nghĩa là cá nhân hoặc tổ chức thực thi Quyền được Cấp phép
-     dưới Giấy Phép Công Cộng này. Của bạn có ý nghĩa tương ứng.
+  m. Bạn là cá nhân hoặc pháp nhân thực hiện các Quyền được cấp phép
+     theo Giấy phép công khai này. “Của Bạn” có nghĩa tương ứng.
 
 
 Mục 2 -- Phạm vi.
 
-  a. Cấp giấy phép.
+  a. Cấp phép.
 
        1. Subject to the terms and conditions of this Public License,
           the Licensor hereby grants You a worldwide, royalty-free,
@@ -223,12 +223,12 @@ Mục 2 -- Phạm vi.
           reserves any right to collect such royalties.
 
 
-Mục 3 -- Các Điều Kiện Giấy Phép.
+Mục 3 -- Điều kiện cấp phép.
 
-Việc bạn thực hiện các Quyền được Cấp là hoàn toàn tuân thủ
+Việc Bạn thực hiện các Quyền được cấp phép rõ ràng phải tuân theo
 các điều kiện sau đây.
 
-  a. Ghi nhận công lao.
+  a. Ghi công.
 
        1. If You Share the Licensed Material (including in modified
           form), You must:
@@ -290,67 +290,67 @@ các điều kiện sau đây.
           rights granted under the Adapter's License You apply.
 
 
-Mục 4 -- Quyền cơ sở dữ liệu Sui Generis.
+Mục 4 -- Quyền cơ sở dữ liệu đặc thù.
 
-Nếu các Quyền được Cấp bao gồm Quyền cơ sở dữ liệu Sui Generis áp dụng cho
-việc bạn sử dụng Tài liệu được Cấp phép:
+Khi các Quyền được cấp phép bao gồm Quyền cơ sở dữ liệu đặc thù
+áp dụng cho việc Bạn sử dụng Tài liệu được cấp phép:
 
-  a. để tránh nghi ngờ, Mục 2(a)(1) cấp cho bạn quyền
+  a. để tránh nhầm lẫn, Mục 2(a)(1) cấp cho Bạn quyền
      trích xuất, tái sử dụng, sao chép và Chia sẻ toàn bộ hoặc một phần đáng kể
      nội dung của cơ sở dữ liệu;
 
-  b. nếu bạn bao gồm toàn bộ hoặc một phần đáng kể nội dung cơ sở dữ liệu
-     vào một cơ sở dữ liệu mà bạn có Quyền cơ sở dữ liệu Sui Generis,
-     thì cơ sở dữ liệu mà bạn có Quyền cơ sở dữ liệu Sui Generis (nhưng không
-     phải nội dung riêng lẻ của nó) là Tài liệu đã được Biến Đổi,
+  b. nếu Bạn đưa toàn bộ hoặc một phần đáng kể nội dung của cơ sở dữ liệu
+     vào một cơ sở dữ liệu mà Bạn có Quyền cơ sở dữ liệu đặc thù
+     đối với cơ sở dữ liệu đó, thì cơ sở dữ liệu mà Bạn có Quyền cơ sở dữ liệu đặc thù
+     đối với cơ sở dữ liệu đó (nhưng không bao gồm từng nội dung riêng lẻ của cơ sở dữ liệu) là Tài liệu được chuyển thể;
 
      including for purposes of Section 3(b); and
-  c. Bạn phải tuân thủ các điều kiện trong Mục 3(a) nếu bạn Chia sẻ
+  c. Bạn phải tuân thủ các điều kiện tại Mục 3(a) nếu Bạn Chia sẻ
      toàn bộ hoặc một phần đáng kể nội dung của cơ sở dữ liệu.
 
-Để tránh nghi ngờ, Mục 4 này bổ sung và không
-thay thế nghĩa vụ của bạn theo Giấy phép Công cộng này khi các Quyền được Cấp bao gồm các Quyền Tác quyền và Quyền Tương tự khác.
+Để tránh nhầm lẫn, Mục 4 này bổ sung chứ không
+thay thế các nghĩa vụ của Bạn theo Giấy phép công khai này khi các Quyền được cấp phép
+bao gồm các Quyền tác giả và Quyền tương tự khác.
 
 
+Mục 5 -- Từ chối bảo đảm và Giới hạn trách nhiệm.
 
+  TRỪ KHI BÊN CẤP PHÉP CÓ CAM KẾT RIÊNG KHÁC, TRONG PHẠM VI
+     CÓ THỂ, BÊN CẤP PHÉP CUNG CẤP TÀI LIỆU ĐƯỢC CẤP PHÉP THEO NGUYÊN TRẠNG
+     VÀ THEO TÌNH TRẠNG SẴN CÓ, ĐỒNG THỜI KHÔNG ĐƯA RA BẤT KỲ TUYÊN BỐ HAY BẢO ĐẢM NÀO
+     DƯỚI BẤT KỲ HÌNH THỨC NÀO VỀ TÀI LIỆU ĐƯỢC CẤP PHÉP, DÙ LÀ RÕ RÀNG,
+     NGỤ Ý, THEO LUẬT ĐỊNH HAY HÌNH THỨC KHÁC. ĐIỀU NÀY BAO GỒM, NHƯNG KHÔNG GIỚI HẠN Ở,
+     BẢO ĐẢM VỀ QUYỀN SỞ HỮU, KHẢ NĂNG TIÊU THỤ, SỰ PHÙ HỢP VỚI MỘT
+     MỤC ĐÍCH CỤ THỂ, KHÔNG XÂM PHẠM, KHÔNG CÓ KHIẾM KHUYẾT TIỀM ẨN HOẶC KHIẾM KHUYẾT KHÁC,
+     ĐỘ CHÍNH XÁC, HOẶC SỰ CÓ MẶT HAY KHÔNG CÓ MẶT CỦA LỖI, DÙ CÓ
+     BIẾT ĐẾN HAY CÓ THỂ PHÁT HIỆN ĐƯỢC HAY KHÔNG. KHI VIỆC TỪ CHỐI BẢO ĐẢM KHÔNG ĐƯỢC
+     CHO PHÉP TOÀN BỘ HOẶC MỘT PHẦN, TUYÊN BỐ TỪ CHỐI NÀY CÓ THỂ KHÔNG ÁP DỤNG VỚI BẠN.
 
-
-     CÓ THỂ, BÊN CẤP PHÉP CUNG CẤP TÀI LIỆU ĐƯỢC CẤP PHÉP NHƯ-ĐANG
-     VÀ NHƯ-CÓ, VÀ KHÔNG ĐẢM BẢO HOẶC CAM ĐOAN DƯỚI MỌI HÌNH THỨC
-     LIÊN QUAN ĐẾN TÀI LIỆU ĐƯỢC CẤP PHÉP, DÙ LÀ RÕ RÀNG,
-     NGẦM ĐỊNH, THEO LUẬT ĐỊNH, HAY KHÁC. ĐIỀU NÀY BAO GỒM, NHƯNG KHÔNG GIỚI HẠN,
-     BẢO ĐẢM VỀ QUYỀN SỞ HỮU, TÍNH THƯƠNG MẠI, PHÙ HỢP CHO MỤC ĐÍCH
-     CỤ THỂ, KHÔNG VI PHẠM, KHÔNG CÓ KHIẾM KHUYẾT TIỀM ẨN HOẶC KHÁC,
-     ĐỘ CHÍNH XÁC, HOẶC SỰ CÓ MẶT HAY KHÔNG CÓ MẶT CÁC SAI SÓT,
-     DÙ CÓ BIẾT HAY PHÁT HIỆN ĐƯỢC HAY KHÔNG. NƠI MÀ VIỆC TỪ CHỐI BẢO ĐẢM
-     KHÔNG ĐƯỢC CHẤP NHẬN TOÀN BỘ HOẶC MỘT PHẦN, ĐIỀU TỪ CHỐI NÀY CÓ THỂ KHÔNG ÁP DỤNG CHO BẠN.
-
-
-     CHỊU TRÁCH NHIỆM PHÁP LÝ NÀO ĐỐI VỚI BẠN (BAO GỒM NHƯNG KHÔNG GIỚI HẠN
-     SỰ CẨU THẢ, V.V...) CHO MỌI TỔN THẤT TRỰC TIẾP, ĐẶC BIỆT, GIÁN TIẾP,
-     NGẪU NHIÊN, HẬU QUẢ, PUNITIVE, MẪU MỰC, HOẶC CÁC TỔN THẤT KHÁC,
-     CHI PHÍ, THUÊ MƯỢN, HOẶC THIỆT HẠI PHÁT SINH TỪ GIẤY PHÉP CÔNG CỘNG NÀY HOẶC
+  b. TRONG PHẠM VI CÓ THỂ, BÊN CẤP PHÉP SẼ KHÔNG CHỊU TRÁCH NHIỆM
+     VỚI BẠN THEO BẤT KỲ CĂN CỨ PHÁP LÝ NÀO (BAO GỒM NHƯNG KHÔNG GIỚI HẠN Ở
+     SỰ BẤT CẨN) HOẶC CĂN CỨ KHÁC ĐỐI VỚI BẤT KỲ TỔN THẤT TRỰC TIẾP, ĐẶC BIỆT, GIÁN TIẾP,
+     NGẪU NHIÊN, HỆ QUẢ, TRỪNG PHẠT, CÓ TÍNH RĂN ĐE HOẶC TỔN THẤT KHÁC,
+     CHI PHÍ, KHOẢN PHÍ HAY THIỆT HẠI PHÁT SINH TỪ GIẤY PHÉP CÔNG KHAI NÀY HOẶC
      VIỆC SỬ DỤNG TÀI LIỆU ĐƯỢC CẤP PHÉP, NGAY CẢ KHI BÊN CẤP PHÉP ĐÃ ĐƯỢC
-     THÔNG BÁO VỀ KHẢ NĂNG XẢY RA CÁC TỔN THẤT, CHI PHÍ HOẶC THIỆT HẠI NÀY.
-     NƠI GIỚI HẠN TRÁCH NHIỆM KHÔNG ĐƯỢC CHẤP NHẬN TOÀN BỘ HOẶC MỘT PHẦN,
-     GIỚI HẠN NÀY CÓ THỂ KHÔNG ÁP DỤNG CHO BẠN.
+     THÔNG BÁO VỀ KHẢ NĂNG XẢY RA CÁC TỔN THẤT, CHI PHÍ, KHOẢN PHÍ HOẶC
+     THIỆT HẠI ĐÓ. KHI VIỆC GIỚI HẠN TRÁCH NHIỆM KHÔNG ĐƯỢC CHO PHÉP TOÀN BỘ HOẶC
+     MỘT PHẦN, GIỚI HẠN NÀY CÓ THỂ KHÔNG ÁP DỤNG VỚI BẠN.
 
-
-     sẽ được diễn giải theo cách mà, trong phạm vi
-     có thể, gần với sự từ chối tuyệt đối và
-     từ bỏ mọi trách nhiệm nhất.
-
+  c. Việc từ chối bảo đảm và giới hạn trách nhiệm được nêu
+     ở trên sẽ được diễn giải theo cách mà, trong phạm vi
+     có thể, gần nhất với việc từ chối tuyệt đối và
+     từ bỏ mọi trách nhiệm.
 
 
 Mục 6 -- Thời hạn và Chấm dứt.
 
-  a. Giấy phép Công cộng này áp dụng trong suốt thời hạn của Quyền Tác giả và
-     Quyền Tương tự được cấp phép ở đây. Tuy nhiên, nếu Bạn không tuân theo
-     Giấy phép Công cộng này, thì quyền của Bạn theo Giấy phép Công cộng này
-     sẽ tự động chấm dứt.
+  a. Giấy phép công khai này có hiệu lực trong suốt thời hạn của Quyền tác giả và
+     Quyền tương tự được cấp phép tại đây. Tuy nhiên, nếu Bạn không tuân thủ
+     Giấy phép công khai này, thì các quyền của Bạn theo Giấy phép công khai này
+     tự động chấm dứt.
 
-  b. Khi quyền của Bạn đối với Việc sử dụng Tài liệu được Cấp phép đã chấm dứt theo
-     Mục 6(a), thì quyền đó sẽ được khôi phục lại:
+  b. Khi quyền sử dụng Tài liệu được cấp phép của Bạn đã chấm dứt theo
+     Mục 6(a), quyền đó được khôi phục:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ Mục 6 -- Thời hạn và Chấm dứt.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Để tránh nghi ngờ, Bên cấp phép cũng có thể cung cấp
-     Tài liệu được Cấp phép theo các điều khoản hoặc điều kiện riêng biệt hoặc ngừng
-     phân phối Tài liệu được Cấp phép vào bất kỳ lúc nào; tuy nhiên, việc làm như vậy
-     sẽ không làm chấm dứt Giấy phép Công cộng này.
+  c. Để tránh nhầm lẫn, Bên cấp phép cũng có thể cung cấp
+     Tài liệu được cấp phép theo các điều khoản hoặc điều kiện riêng, hoặc ngừng
+     phân phối Tài liệu được cấp phép bất cứ lúc nào; tuy nhiên, việc đó
+     không làm chấm dứt Giấy phép công khai này.
 
-  d. Các Mục 1, 5, 6, 7, và 8 vẫn còn hiệu lực sau khi Giấy phép Công cộng này
+  d. Các Mục 1, 5, 6, 7 và 8 vẫn có hiệu lực sau khi Giấy phép công khai này
      chấm dứt.
 
 
-Mục 7 -- Điều khoản và Điều kiện Khác.
+Mục 7 -- Các điều khoản và điều kiện khác.
 
-  a. Bên cấp phép sẽ không bị ràng buộc bởi bất kỳ điều khoản hoặc điều kiện bổ sung
-     hoặc khác do Bạn truyền đạt nếu không được đồng ý rõ ràng.
+  a. Bên cấp phép không bị ràng buộc bởi bất kỳ điều khoản
+     hoặc điều kiện bổ sung hay khác biệt nào do Bạn thông báo, trừ khi đã đồng ý rõ ràng.
 
-  b. Bất kỳ sắp xếp, thỏa thuận, hoặc cam kết nào liên quan đến
-     Tài liệu được Cấp phép mà không được nêu trong văn bản này là riêng biệt và
-     độc lập với các điều khoản và điều kiện của Giấy phép Công cộng này.
-
-
-Mục 8 -- Giải thích.
-
-  a. Để tránh nghi ngờ, Giấy phép Công cộng này không, và
-     sẽ không được hiểu là làm giảm, giới hạn, hạn chế, hoặc áp đặt
-     các điều kiện đối với bất kỳ việc sử dụng nào của Tài liệu được Cấp phép mà có thể
-     được thực hiện hợp pháp mà không cần xin phép theo Giấy phép Công cộng này.
-
-  b. Trong phạm vi có thể, nếu bất kỳ điều khoản nào của Giấy phép Công cộng này bị
-     coi là không thể thực thi, nó sẽ được tự động điều chỉnh lại tới
-     mức tối thiểu cần thiết để có thể thực thi được. Nếu điều khoản đó
-     không thể điều chỉnh lại, nó sẽ bị tách ra khỏi Giấy phép Công cộng này
-     mà không ảnh hưởng đến tính thực thi của các điều khoản và điều kiện còn lại.
+  b. Mọi thỏa thuận, cách hiểu hoặc cam kết liên quan đến
+     Tài liệu được cấp phép nhưng không được nêu trong văn bản này sẽ độc lập và
+     không phụ thuộc vào các điều khoản và điều kiện của Giấy phép công khai này.
 
 
-     sự không tuân thủ nào được chấp nhận trừ khi được bên cấp phép
+Mục 8 -- Diễn giải.
+
+  a. Để tránh nhầm lẫn, Giấy phép công khai này không làm và
+     không được diễn giải là làm giảm, giới hạn, hạn chế hoặc đặt ra
+     điều kiện đối với bất kỳ việc sử dụng Tài liệu được cấp phép nào mà về mặt pháp lý
+     có thể thực hiện mà không cần sự cho phép theo Giấy phép công khai này.
+
+  b. Trong phạm vi có thể, nếu bất kỳ điều khoản nào của Giấy phép công khai này bị
+     xem là không thể thi hành, điều khoản đó sẽ tự động được điều chỉnh ở
+     mức tối thiểu cần thiết để có thể thi hành. Nếu điều khoản đó
+     không thể được điều chỉnh, điều khoản đó sẽ được tách khỏi Giấy phép công khai này
+     mà không ảnh hưởng đến khả năng thi hành của các điều khoản và
+     điều kiện còn lại.
+
+  c. Không điều khoản hay điều kiện nào của Giấy phép công khai này được miễn trừ và không
+     việc không tuân thủ nào được chấp thuận, trừ khi Bên cấp phép
      đồng ý rõ ràng.
 
-
-     một hạn chế hoặc từ bỏ bất kỳ đặc quyền và miễn trừ nào
-     áp dụng cho Bên cấp phép hoặc Bạn, bao gồm cả đối với các thủ tục pháp lý
-     của bất kỳ quyền tài phán hoặc cơ quan nào.
-
-
+  d. Không nội dung nào trong Giấy phép công khai này cấu thành hoặc có thể được diễn giải
+     là sự giới hạn hay từ bỏ bất kỳ đặc quyền và quyền miễn trừ nào
+     áp dụng cho Bên cấp phép hoặc Bạn, bao gồm cả những quyền phát sinh từ
+     các thủ tục pháp lý của bất kỳ khu vực tài phán hoặc cơ quan có thẩm quyền nào.
 
 
+=======================================================================
 
-Tuy nhiên, Creative Commons có thể chọn áp dụng một trong những
-giấy phép công cộng của họ cho tài liệu mà họ xuất bản và trong những trường hợp đó
-sẽ được xem là “Bên cấp phép.” Văn bản của các giấy phép
-công cộng Creative Commons được dành cho phạm vi công cộng theo Cam kết
-Công khai CC0. Ngoại trừ mục đích hạn chế để chỉ ra rằng tài liệu
-được chia sẻ theo giấy phép công cộng Creative Commons hoặc như
-được phép bởi các chính sách Creative Commons được công bố tại
+Creative Commons không phải là một bên trong các giấy phép công khai của mình.
+Dù vậy, Creative Commons có thể lựa chọn áp dụng một trong
+các giấy phép công khai của mình cho tài liệu do mình xuất bản; trong những trường hợp đó,
+Creative Commons sẽ được xem là “Bên cấp phép”. Văn bản của các giấy phép công khai
+Creative Commons được đưa vào phạm vi công cộng theo Tuyên bố đưa vào phạm vi công cộng CC0.
+Ngoại trừ mục đích hạn chế là chỉ ra rằng
+tài liệu được chia sẻ theo giấy phép công khai Creative Commons hoặc
+trường hợp khác được cho phép theo các chính sách của Creative Commons được công bố tại
 creativecommons.org/policies, Creative Commons không cho phép
-việc sử dụng nhãn hiệu “Creative Commons” hoặc bất kỳ nhãn hiệu hoặc biểu tượng nào
-của Creative Commons mà không có sự đồng ý bằng văn bản trước của họ, bao gồm,
-không giới hạn, liên quan đến bất kỳ sửa đổi trái phép nào
-đối với bất kỳ giấy phép công cộng nào của họ hoặc bất kỳ sắp xếp,
-thỏa thuận hoặc cam kết nào về việc sử dụng tài liệu được cấp phép. Để
-tránh nghi ngờ, đoạn văn này không thuộc phần của
-các giấy phép công cộng.
+sử dụng nhãn hiệu “Creative Commons” hoặc bất kỳ nhãn hiệu hay biểu trưng nào khác
+của Creative Commons nếu chưa có sự đồng ý trước bằng văn bản, kể cả
+nhưng không giới hạn ở việc liên quan đến bất kỳ sửa đổi trái phép nào
+đối với các giấy phép công khai của mình hoặc bất kỳ thỏa thuận,
+cách hiểu hay cam kết nào khác liên quan đến việc sử dụng tài liệu được cấp phép. Để
+tránh nhầm lẫn, đoạn này không cấu thành một phần của các
+giấy phép công khai.
 
-
-Creative Commons có thể được liên hệ tại creativecommons.org.
+Có thể liên hệ với Creative Commons tại creativecommons.org.
 
 ---
 

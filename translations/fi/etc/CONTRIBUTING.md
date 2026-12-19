@@ -1,23 +1,31 @@
 # Osallistuminen
 
-Tämä projekti toivottaa tervetulleeksi panoksesi ja ehdotuksesi. Useimmat panokset edellyttävät, että hyväksyt Contributor License Agreementin (CLA), jossa vahvistat, että sinulla on oikeus antaa meille oikeudet käyttää panostasi. Lisätietoja löydät osoitteesta https://cla.microsoft.com.
+Tämä projekti toivottaa tervetulleiksi osallistumiset ja ehdotukset. Useimmat kontribuutiot edellyttävät, että
+hyväksyt avustajan lisenssisopimuksen (CLA) jossa vakuutat, että sinulla on oikeus
+ja että todella myönnät meille oikeuden käyttää kontribuutiotasi. Lisätietoja on osoitteessa
+https://cla.microsoft.com.
 
-Kun lähetät pull requestin, CLA-bot tarkistaa automaattisesti, tarvitsetko CLA:n, ja merkitsee PR:n asianmukaisesti (esim. lisäämällä tunnisteen tai kommentin). Seuraa yksinkertaisesti botin antamia ohjeita. Sinun tarvitsee tehdä tämä vain kerran kaikissa repositorioissa, jotka käyttävät CLA:ta.
+Kun lähetät pull requestin, CLA-botti määrittää automaattisesti, tarvitseeko sinun
+toimittaa CLA ja merkitsee PR:n asianmukaisesti (esim. tunnisteella tai kommentilla). Seuraa vain
+botin antamia ohjeita. Tämä tarvitsee tehdä vain kerran kaikissa CLA:ta käyttävissä repositorioissamme.
 
-Tämä projekti on omaksunut [Microsoftin avoimen lähdekoodin toimintaohjeet](https://opensource.microsoft.com/codeofconduct/). 
-Lisätietoja löydät [toimintaohjeiden usein kysytyistä kysymyksistä](https://opensource.microsoft.com/codeofconduct/faq/) tai ottamalla yhteyttä osoitteeseen [opencode@microsoft.com](mailto:opencode@microsoft.com), jos sinulla on lisäkysymyksiä tai kommentteja.
+Tämä projekti on ottanut käyttöön [Microsoftin avoimen lähdekoodin käytännesäännöt](https://opensource.microsoft.com/codeofconduct/).
+Lisätietoja on [käytännesääntöjen usein kysytyissä kysymyksissä](https://opensource.microsoft.com/codeofconduct/faq/)
+tai ota yhteyttä osoitteeseen [opencode@microsoft.com](mailto:opencode@microsoft.com) , jos sinulla on lisäkysymyksiä tai kommentteja.
 
-# Etsimme panoksia
+# Etsimme kontribuutioita
 
-Etsimme tällä hetkellä aktiivisesti panoksia seuraaviin aiheisiin:
+Etsimme parhaillaan aktiivisesti kontribuutioita seuraaviin aiheisiin:
 
 - [ ] Kirjoita osio syvävahvistusoppimisesta
-- [ ] Paranna osiota + muistikirjaa objektien tunnistamisesta
-- [ ] PyTorch Lightning (tätä osiota varten: https://github.com/microsoft/AI-For-Beginners/blob/main/3-NeuralNetworks/05-Frameworks/README.md)
-- [ ] Kirjoita osio + esimerkit nimettyjen entiteettien tunnistamisesta
-- [ ] Luo esimerkkejä omien upotusten kouluttamisesta tätä osiota varten: https://github.com/microsoft/AI-For-Beginners/tree/main/5-NLP/15-LanguageModeling
+- [ ] Paranna objektintunnistusta käsittelevää osiota ja muistikirjaa
+- [ ] PyTorch Lightning (varten [tätä osiota](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/README.md))
+- [x] Kirjoita osio ja esimerkkejä aiheesta [Nimettyjen entiteettien tunnistus](../lessons/5-NLP/19-NER/README.md), mukaan lukien @pravin-pythonin kontribuoima PyTorch-transformer-muistikirja
+- [ ] Luo esimerkkejä omien upotustemme kouluttamisesta [tätä osiota varten](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/5-NLP/15-LanguageModeling)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Pyrimme tarkkuuteen, mutta huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskääntämistä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

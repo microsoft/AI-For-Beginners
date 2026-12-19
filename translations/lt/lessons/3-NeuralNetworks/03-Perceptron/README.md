@@ -1,8 +1,8 @@
-# Įvadas į neuroninius tinklus: Perceptronas
+# Įvadas į neuroninius tinklus: perceptronas
 
-## [Prieš paskaitos testas](https://ff-quizzes.netlify.app/en/ai/quiz/5)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ai/quiz/5)
 
-Vienas iš pirmųjų bandymų sukurti kažką panašaus į šiuolaikinį neuroninį tinklą buvo atliktas Franko Rosenblatto iš Kornelio aeronautikos laboratorijos 1957 metais. Tai buvo techninė įranga, pavadinta „Mark-1“, sukurta atpažinti primityvias geometrines figūras, tokias kaip trikampiai, kvadratai ir apskritimai.
+Vieną pirmųjų bandymų įgyvendinti tai, kas panašu į šiuolaikinį neuroninį tinklą, 1957 m. atliko Frankas Rosenblattas iš Kornelio aeronautikos laboratorijos. Tai buvo aparatinė įranga, pavadinta „Mark-1“, skirta atpažinti paprastas geometrines figūras, pavyzdžiui, trikampius, kvadratus ir apskritimus.
 
 |      |      |
 |--------------|-----------|
@@ -10,39 +10,39 @@ Vienas iš pirmųjų bandymų sukurti kažką panašaus į šiuolaikinį neuroni
 
 > Vaizdai [iš Vikipedijos](https://en.wikipedia.org/wiki/Perceptron)
 
-Įvesties vaizdas buvo pateikiamas kaip 20x20 fotoląstelių masyvas, todėl neuroninis tinklas turėjo 400 įėjimų ir vieną dvejetainį išėjimą. Paprastas tinklas turėjo vieną neuroną, dar vadinamą **slenksčio logikos vienetu**. Neuroninio tinklo svoriai veikė kaip potenciometrai, kuriuos reikėjo rankiniu būdu reguliuoti mokymo metu.
+Įvesties vaizdas buvo vaizduojamas 20x20 fotoelementų matrica, todėl neuroninis tinklas turėjo 400 įvesčių ir vieną dvejetainę išvestį. Paprastą tinklą sudarė vienas neuronas, dar vadinamas **slenkstinės logikos elementu**. Neuroninio tinklo svoriai veikė kaip potenciometrai, kuriuos mokymo etape reikėjo reguliuoti rankiniu būdu.
 
-> ✅ Potenciometras yra įrenginys, leidžiantis vartotojui reguliuoti grandinės varžą.
+> ✅ Potenciometras yra prietaisas, kuriuo naudotojas gali reguliuoti grandinės varžą.
 
-> Tuo metu „The New York Times“ rašė apie perceptroną: *elektroninio kompiuterio embrionas, kurį [karinis jūrų laivynas] tikisi, kad jis galės vaikščioti, kalbėti, matyti, rašyti, daugintis ir būti sąmoningas savo egzistencijos.*
+> Tuo metu „The New York Times“ apie perceptroną rašė: *elektroninio kompiuterio užuomazga, kurią, kaip [the Navy] tikisi, jis galės išmokti vaikščioti, kalbėti, matyti, rašyti, daugintis ir suvokti savo egzistavimą.*
 
 ## Perceptrono modelis
 
-Tarkime, kad mūsų modelyje yra N savybių, tokiu atveju įvesties vektorius būtų N dydžio vektorius. Perceptronas yra **dvejetainės klasifikacijos** modelis, t. y. jis gali atskirti du įvesties duomenų klases. Mes laikysime, kad kiekvienam įvesties vektoriui x perceptrono išėjimas bus arba +1, arba -1, priklausomai nuo klasės. Išėjimas bus apskaičiuojamas pagal formulę:
+Tarkime, kad mūsų modelyje yra N požymių. Tokiu atveju įvesties vektorius būtų N dydžio vektorius. Perceptronas yra **dvejetainio klasifikavimo** modelis, t. y. jis gali atskirti dvi įvesties duomenų klases. Tarkime, kad kiekvieno įvesties vektoriaus x atveju perceptrono išvestis bus arba +1, arba -1, priklausomai nuo klasės. Išvestis apskaičiuojama pagal formulę:
 
 y(x) = f(w<sup>T</sup>x)
 
-kur f yra slenksčio aktyvacijos funkcija
+čia f yra laiptinė aktyvavimo funkcija
 
 <!-- img src="http://www.sciweavers.org/tex2img.php?eq=f%28x%29%20%3D%20%5Cbegin%7Bcases%7D%0A%20%20%20%20%20%20%20%20%20%2B1%20%26%20x%20%5Cgeq%200%20%5C%5C%0A%20%20%20%20%20%20%20%20%20-1%20%26%20x%20%3C%200%0A%20%20%20%20%20%20%20%5Cend%7Bcases%7D%20%5C%5C%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="f(x) = \begin{cases} +1 & x \geq 0 \\ -1 & x < 0 \end{cases} \\" width="154" height="50" / -->
 <img src="../../../../../translated_images/lt/activation-func.b4924007c7ce7764.webp"/>
 
 ## Perceptrono mokymas
 
-Norint išmokyti perceptroną, reikia rasti svorių vektorių w, kuris teisingai klasifikuotų daugumą reikšmių, t. y. duotų mažiausią **klaidą**. Ši klaida E apibrėžiama pagal **perceptrono kriterijų** taip:
+Norėdami išmokyti perceptroną, turime rasti svorių vektorių w, kuris teisingai klasifikuotų kuo daugiau reikšmių, t. y. kurio rezultatas būtų mažiausia **paklaida**. Ši paklaida E apibrėžiama pagal **perceptrono kriterijų** taip:
 
 E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
-kur:
+čia:
 
-* suma imama iš tų mokymo duomenų taškų i, kurie duoda neteisingą klasifikaciją
-* x<sub>i</sub> yra įvesties duomenys, o t<sub>i</sub> yra -1 arba +1 atitinkamai neigiamų ir teigiamų pavyzdžių.
+* suma imama pagal tuos mokymo duomenų taškus i, kurie klasifikuojami neteisingai
+* x<sub>i</sub> yra įvesties duomenys, o t<sub>i</sub> gali būti -1 arba +1, atitinkamai neigiamiems ir teigiamiems pavyzdžiams.
 
-Šis kriterijus laikomas svorių w funkcija, ir mes turime jį minimizuoti. Dažnai naudojamas metodas, vadinamas **gradientiniu nusileidimu**, kuriame pradedame nuo pradinio svorio w<sup>(0)</sup>, o kiekviename žingsnyje atnaujiname svorius pagal formulę:
+Šis kriterijus laikomas svorių w funkcija, todėl turime jį minimizuoti. Dažnai naudojamas metodas, vadinamas **gradientiniu nusileidimu** taikomas pradedant nuo pradinių svorių w<sup>(0)</sup>, o tada kiekviename žingsnyje svoriai atnaujinami pagal formulę:
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Čia &eta; yra vadinamas **mokymosi greitis**, o &nabla;E(w) reiškia **gradientą** E. Po gradiento apskaičiavimo gauname:
+Čia &eta; yra **mokymosi greitis**, o &nabla;E(w) žymi **gradientą** E. Apskaičiavę gradientą, gauname
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
@@ -70,26 +70,31 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Išvada
 
-Šioje pamokoje sužinojote apie perceptroną, kuris yra dvejetainės klasifikacijos modelis, ir kaip jį išmokyti naudojant svorių vektorių.
+Šioje pamokoje sužinojote apie perceptroną – dvejetainio klasifikavimo modelį – ir kaip jį mokyti naudojant svorių vektorių.
 
 ## 🚀 Iššūkis
 
-Jei norite pabandyti sukurti savo perceptroną, išbandykite [šį laboratorinį darbą Microsoft Learn platformoje](https://docs.microsoft.com/en-us/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste), kuris naudoja [Azure ML dizainerį](https://docs.microsoft.com/en-us/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
+Jei norite pabandyti sukurti savo perceptroną, išbandykite [dviejų klasių vidurkinamo perceptrono komponento nuorodą](https://learn.microsoft.com/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) programoje [Azure ML dizaineryje](https://learn.microsoft.com/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ai/quiz/6)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ai/quiz/6)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Norėdami pamatyti, kaip perceptronas gali būti naudojamas sprendžiant žaislinius ir realaus gyvenimo uždavinius, bei tęsti mokymąsi, apsilankykite [Perceptron](Perceptron.ipynb) užrašų knygelėje.
+Norėdami pamatyti, kaip perceptroną galima naudoti tiek paprastai, tiek realaus pasaulio problemai spręsti, ir tęsti mokymąsi, eikite į [Perceptroną](Perceptron.ipynb) užrašinę.
 
-Taip pat štai įdomus [straipsnis apie perceptronus](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590).
+Štai įdomus [straipsnis apie perceptronus](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590
+) taip pat.
 
 ## [Užduotis](lab/README.md)
 
-Šioje pamokoje mes įgyvendinome perceptroną dvejetainės klasifikacijos užduočiai ir panaudojome jį dviejų ranka rašytų skaitmenų klasifikavimui. Šiame laboratoriniame darbe jūsų prašoma visiškai išspręsti skaitmenų klasifikavimo problemą, t. y. nustatyti, kuris skaitmuo greičiausiai atitinka pateiktą vaizdą.
+Šioje pamokoje įgyvendinome perceptroną dvejetainei klasifikavimo užduočiai spręsti ir panaudojome jį dviem ranka rašytiems skaitmenims atskirti. Šioje laboratorinėje užduotyje reikia išspręsti visą skaitmenų klasifikavimo problemą, t. y. nustatyti, kurį skaitmenį greičiausiai vaizduoja pateiktas vaizdas.
 
 * [Instrukcijos](lab/README.md)
-* [Užrašų knygelė](lab/PerceptronMultiClass.ipynb)
+* [Užrašinė](lab/PerceptronMultiClass.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

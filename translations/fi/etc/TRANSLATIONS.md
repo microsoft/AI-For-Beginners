@@ -1,38 +1,35 @@
-# Osallistu kääntämällä oppitunteja
+# Käännökset
 
-Toivotamme tervetulleiksi käännökset tämän opetussuunnitelman oppitunneille!
+Kaikki AI for Beginners -kurssin käännökset käännetään automaattisesti palvelulla [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) englanninkielisestä lähteestä. Ihmiset eivät käännä tämän arkiston oppitunteja käsin.
 
-## Ohjeet
+## Älä tee muutoksia käsin
 
-Jokaisessa oppituntikansiossa ja oppitunnin johdantokansiossa on kansioita, jotka sisältävät käännetyt markdown-tiedostot.
+Älä luo, muokkaa, nimeä uudelleen, siirrä tai poista tiedostoja seuraavista sijainneista:
 
-> Huomaa, ethän käännä koodinäytteiden tiedostoissa olevaa koodia; ainoat käännettävät asiat ovat README, tehtävät ja visailut. Kiitos!
+- `translations/` ja `translated_images/` arkiston juuressa.
+- Mikä tahansa muu kansio nimeltä `translations`, myös `etc/quiz-app/src/assets/translations/`. Kansiossa ovat myös englanninkielisen version luodut tietovisan tiedot.
+- Tiedosto, jonka nimessä on kielikoodi, esimerkiksi `README.ja.md`.
 
-Käännettyjen tiedostojen tulisi noudattaa tätä nimeämiskäytäntöä:
+Kääntäjä luo nämä tiedostot uudelleen englanninkielisestä lähteestä, joten käsin tehty muutos kumoutuu ja kieliversiot erkanevat toisistaan. Niitä muuttava pull request suljetaan ja sen yhteydessä annetaan linkki tälle sivulle.
 
-**README._[kieli]_.md**
+## Mitä tehdä sen sijaan
 
-missä _[kieli]_ on kahden kirjaimen kielikoodi ISO 639-1 -standardin mukaisesti (esim. `README.es.md` espanjaksi ja `README.nl.md` hollanniksi).
+| Löysit | Toimi näin |
+|---|---|
+| Virheen englanninkielisessä oppitunnissa, muistikirjassa, tehtävässä tai tietovisakysymyksessä | Korjaa englanninkielinen lähde täällä pull requestissa. Käännökset seuraavat automaattisesti. Katso [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Väärän tai epäluontevan ilmauksen, rikkinäisen muotoilun tai kääntämätöntä tekstiä yhdellä kielellä | Avaa issue projektissa [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) ja käytä **Käännöspalaute** -lomaketta. |
+| Pyyntö uudesta kielestä | Avaa issue Azure-projektissa/co-op-translatorissa ja käytä **Kielituen pyyntö** -lomaketta. Siellä [tuetut kielet](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) on lueteltu. |
+| Tietovisasovelluksen tietovisa näyttää virheelliseltä tai vanhentuneelta | Muokkaa englanninkielistä lähdettä `etc/quiz-src/questions-en.txt` ja mainitse asiasta pull requestissa, jotta ylläpitäjä voi luoda tietovisan tiedot uudelleen. |
 
-**assignment._[kieli]_.md**
+## Lataa kurssi ilman käännöksiä
 
-Samanlainen kuin README-tiedostot, käännä myös tehtävät.
+Käännökset kattavat suurimman osan tämän arkiston tiedostoista. Jos haluat kloonata arkiston ilman niitä, käytä sparse checkout -toimintoa README-tiedoston osiossa "Monikielinen tuki". [README](../README.md).
 
-**Visailut**
-
-1. Lisää käännöksesi visailusovellukseen lisäämällä tiedosto tänne: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, käyttäen oikeaa nimeämiskäytäntöä (en.json, fr.json). **Ethän kuitenkaan lokaloi sanoja 'true' tai 'false'. Kiitos!**
-
-2. Lisää kielikoodisi visailusovelluksen pudotusvalikkoon App.vue-tiedostossa.
-
-3. Muokkaa visailusovelluksen [translations index.js -tiedostoa](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) lisätäksesi kielesi.
-
-4. Lopuksi, muokkaa KAIKKI visailulinkit käännetyissä README.md-tiedostoissasi osoittamaan suoraan käännettyyn visailuusi: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 muuttuu muotoon https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**KIITOS**
-
-Arvostamme suuresti ponnistelujasi!
+Kiitos, että autat kaikkia oppijoita kaikilla kielillä.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

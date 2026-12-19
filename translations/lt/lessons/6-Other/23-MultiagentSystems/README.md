@@ -1,153 +1,159 @@
 # Daugiagentės sistemos
 
-Vienas iš galimų būdų pasiekti intelektą yra vadinamasis **emergentinis** (arba **sinerginis**) požiūris, kuris remiasi faktu, kad daugelio palyginti paprastų agentų bendras elgesys gali sukurti sudėtingesnį (arba intelektualesnį) visos sistemos elgesį. Teoriškai tai grindžiama [kolektyvinio intelekto](https://en.wikipedia.org/wiki/Collective_intelligence), [emergentizmo](https://en.wikipedia.org/wiki/Global_brain) ir [evoliucinės kibernetikos](https://en.wikipedia.org/wiki/Global_brain) principais, kurie teigia, kad aukštesnio lygio sistemos įgyja tam tikrą pridėtinę vertę, kai tinkamai sujungiamos iš žemesnio lygio sistemų (*metasistemos perėjimo principas*).
+Vienas iš galimų būdų pasiekti intelektą yra vadinamasis **emergentinis** (arba **sinerginis**) metodas, pagrįstas tuo, kad daugelio palyginti paprastų agentų bendras elgesys gali lemti sudėtingesnį bendrą (arba intelektualų) visos sistemos elgesį. Teoriškai tai grindžiama [kolektyvinio intelekto](https://en.wikipedia.org/wiki/Collective_intelligence), [emergentizmo](https://en.wikipedia.org/wiki/Emergentism) ir [evoliucinės kibernetikos](https://en.wikipedia.org/wiki/Global_brain)principais, teigiančiais, kad tinkamai sujungtos žemesnio lygio sistemos suteikia aukštesnio lygio sistemoms tam tikrą papildomą vertę (vadinamuoju *metasistemos perėjimo principu*).
 
-## [Prieš paskaitą vykdomas testas](https://ff-quizzes.netlify.app/en/ai/quiz/45)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ai/quiz/45)
 
-Daugiagenčių sistemų kryptis dirbtinio intelekto srityje atsirado 1990-aisiais, reaguojant į interneto ir paskirstytų sistemų augimą. Vienas iš klasikinių dirbtinio intelekto vadovėlių, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), nagrinėja klasikinio dirbtinio intelekto požiūrį iš daugiagenčių sistemų perspektyvos.
+Daugiagenčių sistemų **daugiagenčių sistemų** kryptis dirbtinio intelekto srityje susiformavo XX a. dešimtajame dešimtmetyje, reaguojant į interneto ir paskirstytųjų sistemų plėtrą. Viename iš klasikinių dirbtinio intelekto vadovėlių [Dirbtinis intelektas: šiuolaikinis požiūris](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach)klasikinis dirbtinis intelektas nagrinėjamas daugiagenčių sistemų požiūriu.
 
-Daugiagenčių požiūrio centre yra **agentas** – subjektas, kuris gyvena tam tikroje **aplinkoje**, kurią jis gali suvokti ir veikti. Tai labai plati apibrėžtis, ir agentai gali būti skirstomi į daugybę tipų ir klasifikacijų:
+Daugiagenčių sistemų požiūrio pagrindas yra **agentas** – esybė, gyvenanti tam tikroje **aplinkoje**, kurią ji gali suvokti ir kurią gali veikti. Tai labai platus apibrėžimas, todėl agentai gali būti įvairių tipų ir klasifikuojami pagal daugelį požymių:
 
-* Pagal gebėjimą mąstyti:
-   - **Reaktyvūs** agentai paprastai turi paprastą užklausos-atsako tipo elgesį
-   - **Apgalvoti** agentai naudoja tam tikrą loginį mąstymą ir/arba planavimo gebėjimus
+* Pagal gebėjimą samprotauti:
+   - **Reaktyvieji** agentai paprastai pasižymi paprastu užklausos ir atsako tipo elgesiu
+   - **Deliberatyvieji** agentai naudoja tam tikrą loginį samprotavimą ir/arba planavimo gebėjimus
 * Pagal vietą, kurioje vykdomas agento kodas:
-   - **Stacionarūs** agentai veikia dedikuotame tinklo mazge
-   - **Mobilūs** agentai gali perkelti savo kodą tarp tinklo mazgų
+   - **Statiniai** agentai veikia tam skirtame tinklo mazge
+   - **Mobilieji** agentai gali perkelti savo kodą iš vieno tinklo mazgo į kitą
 * Pagal elgesį:
-   - **Pasyvūs agentai** neturi specifinių tikslų. Tokie agentai gali reaguoti į išorinius dirgiklius, bet patys veiksmų neinicijuoja.
-   - **Aktyvūs agentai** turi tam tikrus tikslus, kurių siekia
-   - **Kognityviniai agentai** įtraukia sudėtingą planavimą ir mąstymą
+   - **Pasyvieji agentai** neturi konkrečių tikslų. Jie gali reaguoti į išorinius dirgiklius, bet patys nepradeda jokių veiksmų. 
+   - **Aktyvieji agentai** turi tikslų, kurių siekia
+   - **Kognityvieji agentai** naudoja sudėtingą planavimą ir samprotavimą
 
-Daugiagentės sistemos šiandien naudojamos įvairiose srityse:
+Šiais laikais daugiagentės sistemos naudojamos įvairiose srityse:
 
-* Žaidimuose daugelis ne žaidėjo personažų naudoja tam tikrą dirbtinį intelektą ir gali būti laikomi intelektualiais agentais
-* Vaizdo gamyboje sudėtingų 3D scenų, kuriose dalyvauja minios, atvaizdavimas paprastai atliekamas naudojant daugiagenčių simuliaciją
-* Sistemų modeliavime daugiagentės sistemos naudojamos sudėtingo modelio elgesiui simuliuoti. Pavyzdžiui, daugiagentės sistemos buvo sėkmingai naudojamos COVID-19 ligos plitimui visame pasaulyje prognozuoti. Panašus požiūris gali būti naudojamas miesto eismui modeliuoti ir stebėti, kaip jis reaguoja į eismo taisyklių pokyčius.
-* Sudėtingose automatizavimo sistemose kiekvienas įrenginys gali veikti kaip nepriklausomas agentas, todėl visa sistema tampa mažiau monolitinė ir atsparesnė.
+* Žaidimuose daugelis nežaidėjo valdomų veikėjų naudoja tam tikrą dirbtinį intelektą ir gali būti laikomi intelektiniais agentais
+* Vaizdo įrašų gamyboje sudėtingos 3D scenos su miniomis paprastai kuriamos naudojant daugiagentį modeliavimą
+* Sistemų modeliavime daugiagenčių sistemų metodas naudojamas sudėtingų modelių elgesiui imituoti. Pavyzdžiui, šis metodas sėkmingai taikytas prognozuojant COVID-19 ligos plitimą visame pasaulyje. Panašiai galima modeliuoti eismą mieste ir stebėti, kaip jis reaguoja į eismo taisyklių pakeitimus.
+* Sudėtingose automatizavimo sistemose kiekvienas įrenginys gali veikti kaip nepriklausomas agentas, todėl visa sistema yra mažiau monolitinė ir patikimesnė.
 
-Mes nesigilinsime į daugiagenčių sistemų detales, bet apsvarstysime vieną **daugiagenčių modeliavimą**.
+Išsamiai daugiagenčių sistemų nenagrinėsime, tačiau aptarsime vieną **daugiagentio modeliavimo**.
 
 ## NetLogo
 
-[NetLogo](https://ccl.northwestern.edu/netlogo/) yra daugiagenčių modeliavimo aplinka, pagrįsta modifikuota [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) programavimo kalba. Ši kalba buvo sukurta mokyti vaikus programavimo koncepcijų, ir ji leidžia valdyti agentą, vadinamą **vėžliuku**, kuris gali judėti, palikdamas pėdsaką. Tai leidžia kurti sudėtingas geometrines figūras, kurios yra labai vizualus būdas suprasti agento elgesį.
+[NetLogo](https://ccl.northwestern.edu/netlogo/) yra daugiagentio modeliavimo aplinka, pagrįsta modifikuota [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) programavimo kalbos versija. Ši kalba buvo sukurta programavimo sąvokoms vaikams mokyti. Ji leidžia valdyti agentą, vadinamą **vėžliuku**, kuris gali judėti ir palikti pėdsaką. Taip galima kurti sudėtingas geometrines figūras – tai labai vaizdus būdas suprasti agento elgesį.
 
-NetLogo aplinkoje galime sukurti daug vėžliukų naudodami komandą `create-turtles`. Tada galime nurodyti visiems vėžliukams atlikti tam tikrus veiksmus (pvz., žemiau pateiktame pavyzdyje – pajudėti 10 taškų į priekį):
+NetLogo aplinkoje galime sukurti daug vėžliukų naudodami `create-turtles` komandą. Tada galime nurodyti visiems vėžliukams atlikti tam tikrus veiksmus (toliau pateiktame pavyzdyje kiekvienas vėžliukas pajuda 10 žingsnių į priekį):
 
-```
+```netlogo
 create-turtles 10
 ask turtles [
   forward 10
 ]
 ```
 
-Žinoma, nėra įdomu, kai visi vėžliukai daro tą patį, todėl galime `ask` tam tikras vėžliukų grupes, pvz., esančias tam tikro taško aplinkoje. Taip pat galime sukurti skirtingų *veislių* vėžliukus naudodami komandą `breed [cats cat]`. Čia `cat` yra veislės pavadinimas, ir reikia nurodyti tiek vienaskaitos, tiek daugiskaitos formą, nes skirtingos komandos naudoja skirtingas formas aiškumo dėlei.
+Žinoma, neįdomu, kai visi vėžliukai daro tą patį, todėl galime sukurti `ask` vėžliukų grupes, pavyzdžiui, esančias netoli tam tikro taško. Taip pat galime sukurti skirtingų *veislių* vėžliukų naudodami `breed [cats cat]` komandą. Čia `cat` nurodomas veislės pavadinimas; turime pateikti ir vienaskaitos, ir daugiskaitos formą, nes skirtingose komandose aiškumo dėlei naudojamos skirtingos formos.
 
-> ✅ Mes nesimokysime pačios NetLogo kalbos – jei norite sužinoti daugiau, galite apsilankyti puikiame [Pradedančiųjų interaktyviame NetLogo žodyne](https://ccl.northwestern.edu/netlogo/bind/).
+> ✅ Pačios NetLogo kalbos nesimokysime – jei norite sužinoti daugiau, apsilankykite puikiame šaltinyje [interaktyvusis NetLogo žodynas pradedantiesiems](https://ccl.northwestern.edu/netlogo/bind/) .
 
-Galite [atsisiųsti](https://ccl.northwestern.edu/netlogo/download.shtml) ir įdiegti NetLogo, kad išbandytumėte.
+Galite [atsisiųsti](https://ccl.northwestern.edu/netlogo/download.shtml) ir įdiegti NetLogo, kad galėtumėte ją išbandyti.
 
 ### Modelių biblioteka
 
-Puikus dalykas apie NetLogo yra tai, kad ji turi veikiančių modelių biblioteką, kurią galite išbandyti. Eikite į **File &rightarrow; Models Library**, ir turėsite daugybę modelių kategorijų, iš kurių galite rinktis.
+Puiku tai, kad NetLogo yra veikiančių modelių biblioteka, kuriuos galite išbandyti. Pasirinkite **File &rightarrow; Models Library**, ir galėsite rinktis iš daugybės modelių kategorijų.
 
-<img alt="NetLogo Modelių biblioteka" src="../../../../../translated_images/lt/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
+<img alt="NetLogo Models Library" src="../../../../../translated_images/lt/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
 
 > Dmitry Soshnikov modelių bibliotekos ekrano kopija
 
-Galite atidaryti vieną iš modelių, pavyzdžiui, **Biology &rightarrow; Flocking**.
+Galite atverti vieną iš modelių, pavyzdžiui, **Biologija &rightarrow; Būriais skrendantys paukščiai**.
 
 ### Pagrindiniai principai
 
-Atidarius modelį, būsite nukreipti į pagrindinį NetLogo ekraną. Čia pateikiamas pavyzdinis modelis, aprašantis vilkų ir avių populiaciją, turint ribotus išteklius (žolę).
+Atvėrę modelį pateksite į pagrindinį NetLogo ekraną. Štai pavyzdinis modelis, aprašantis vilkų ir avių populiaciją, kai ištekliai yra riboti (žolė).
 
-![NetLogo Pagrindinis ekranas](../../../../../translated_images/lt/NetLogo-Main.32653711ec1a01b3.webp)
+![Pagrindinis NetLogo ekranas](../../../../../translated_images/lt/NetLogo-Main.32653711ec1a01b3.webp)
 
-> Dmitry Soshnikov ekrano kopija
+> Ekrano kopija: Dmitry Soshnikov
 
-Šiame ekrane galite matyti:
+Šiame ekrane matote:
 
-* **Sąsajos** skyrių, kuriame yra:
+* skiltį **Sąsaja** kurioje yra:
   - Pagrindinis laukas, kuriame gyvena visi agentai
-  - Skirtingi valdikliai: mygtukai, slankikliai ir kt.
-  - Grafikai, kuriuos galite naudoti simuliacijos parametrams rodyti
-* **Kodo** skirtuką, kuriame yra redaktorius, kuriame galite rašyti NetLogo programą
+  - Įvairūs valdikliai: mygtukai, slankikliai ir kt.
+  - Grafikai, kuriuose galite vaizduoti modeliavimo parametrus
+* kortelę **Kodas** su redaktoriumi, kuriame galite rašyti NetLogo programą
 
-Daugeliu atvejų sąsajoje bus **Setup** mygtukas, kuris inicijuoja simuliacijos būseną, ir **Go** mygtukas, kuris pradeda vykdymą. Šie mygtukai valdomi atitinkamais kodų tvarkytojais, kurie atrodo taip:
+Daugeliu atvejų sąsajoje yra **Sąranka** mygtukas, inicijuojantis modeliavimo būseną, ir **Vykdyti** mygtukas, paleidžiantis vykdymą. Jų veikimą apibrėžia atitinkamos kodo apdorojimo funkcijos, atrodančios taip:
 
-```
-to go [
+```netlogo
+to go
 ...
-]
+end
 ```
 
-NetLogo pasaulis susideda iš šių objektų:
+NetLogo pasaulį sudaro šie objektai:
 
-* **Agentai** (vėžliukai), kurie gali judėti po lauką ir atlikti veiksmus. Agentus galite valdyti naudodami `ask turtles [...]` sintaksę, o kodas skliaustuose vykdomas visų agentų *vėžliuko režimu*.
-* **Lopinėliai** yra kvadratinės lauko sritys, kuriose gyvena agentai. Galite kreiptis į visus agentus, esančius tame pačiame lopinėlyje, arba galite keisti lopinėlio spalvas ir kitas savybes. Taip pat galite `ask patches` atlikti veiksmus.
-* **Stebėtojas** yra unikalus agentas, kuris valdo pasaulį. Visi mygtukų tvarkytojai vykdomi *stebėtojo režimu*.
+* **Agentai** (vėžliukai) gali judėti lauke ir ką nors daryti. Agentams nurodymai pateikiami naudojant `ask turtles [...]` sintaksę, o skliaustuose esantis kodas vykdomas visų agentų *vėžliukų režimu*.
+* **Lopai** yra kvadratinės lauko sritys, kuriose gyvena agentai. Galite nurodyti visus tame pačiame lope esančius agentus arba keisti lopų spalvas ir kai kurias kitas savybes. Taip pat galite nurodyti jiems `ask patches` ką nors daryti.
+* **Stebėtojas** yra unikalus agentas, valdantis pasaulį. Visi mygtukų apdorojimo veiksmai vykdomi *stebėtojo režimu*.
 
-> ✅ Daugiagenčių aplinkos grožis yra tas, kad kodas, vykdomas vėžliuko režimu arba lopinėlio režimu, vykdomas tuo pačiu metu visų agentų lygiagrečiai. Taigi, parašę nedaug kodo ir užprogramavę individualaus agento elgesį, galite sukurti sudėtingą visos simuliacijos sistemos elgesį.
+> **Pastaba:** NetLogo komanda `ask` nurodo veiksmus kiekvienam grupės agentui (pavyzdžiui, visiems vėžliukams) po vieną, atsitiktine tvarka, o ne visiems iš karto. Tvarka gali turėti įtakos rezultatams (žr. [NetLogo programavimo vadovą](https://docs.netlogo.org/programming.html#ask)). Vis dėlto pakanka parašyti šiek tiek kodo atskiriems agentams, kad visos simuliacijos elgesys taptų sudėtingas.
 
-### Flocking
+### Būrinis judėjimas
 
-Kaip daugiagenčio elgesio pavyzdį, apsvarstykime **[Flocking](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Flocking yra sudėtingas modelis, labai panašus į tai, kaip paukščių pulkai skrenda. Stebėdami jų skrydį galite pagalvoti, kad jie laikosi tam tikro kolektyvinio algoritmo arba turi tam tikrą *kolektyvinį intelektą*. Tačiau šis sudėtingas elgesys atsiranda, kai kiekvienas individualus agentas (šiuo atveju – *paukštis*) stebi kitus agentus, esančius netoliese, ir laikosi trijų paprastų taisyklių:
+Kaip daugiagentio elgesio pavyzdį panagrinėkime **[būrinį judėjimą](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Būrinis judėjimas yra sudėtingas modelis, labai panašus į paukščių būrio skrydį. Stebint juos skrendančius gali atrodyti, kad jie vadovaujasi kokiu nors kolektyviniu algoritmu arba turi tam tikrą *kolektyvinį intelektą*. Tačiau toks sudėtingas elgesys atsiranda, kai kiekvienas atskiras agentas (šiuo atveju *paukštis*) stebi tik kelis netoliese esančius kitus agentus ir laikosi trijų paprastų taisyklių:
 
-* **Lygiavimas** – jis nukreipia save pagal vidutinę kaimyninių agentų kryptį
-* **Sanglauda** – jis stengiasi nukreipti save pagal vidutinę kaimynų poziciją (*tolimojo diapazono trauka*)
-* **Atsiskyrimas** – kai per daug priartėja prie kitų paukščių, jis stengiasi atsitraukti (*trumpojo diapazono atstūmimas*)
+* **Krypties suderinimas** – keičia kryptį taip, kad ji sutaptų su kaimyninių agentų vidutine judėjimo kryptimi
+* **Sanglauda** – stengiasi judėti kaimynų vidutinės padėties link (*tolimojo nuotolio trauka*)
+* **Atsiskyrimas** – priartėjęs per arti kitų paukščių stengiasi nuo jų nutolti (*artimojo nuotolio stūma*)
 
-Galite paleisti flocking pavyzdį ir stebėti elgesį. Taip pat galite reguliuoti parametrus, tokius kaip *atsiskyrimo laipsnis* arba *matymo diapazonas*, kuris apibrėžia, kaip toli kiekvienas paukštis gali matyti. Atkreipkite dėmesį, kad jei sumažinsite matymo diapazoną iki 0, visi paukščiai taps akli, ir flocking sustos. Jei sumažinsite atsiskyrimą iki 0, visi paukščiai susiburs į tiesią liniją.
+Galite paleisti būrinio judėjimo pavyzdį ir stebėti elgesį. Taip pat galite keisti parametrus, pavyzdžiui, *atsiskyrimo laipsnį*, arba *matymo nuotolį*, kuris apibrėžia, kaip toli gali matyti kiekvienas paukštis. Atkreipkite dėmesį: jei matymo nuotolį sumažinsite iki 0, visi paukščiai apaks ir būrinis judėjimas sustos. Jei atsiskyrimą sumažinsite iki 0, visi paukščiai susitelks į tiesią liniją.
 
-> ✅ Pereikite į **Kodo** skirtuką ir pažiūrėkite, kur trys flocking taisyklės (lygiavimas, sanglauda ir atsiskyrimas) yra įgyvendintos kode. Atkreipkite dėmesį, kaip mes kreipiamės tik į tuos agentus, kurie yra matomi.
+> ✅ Pereikite į kortelę **Kodas** ir pažiūrėkite, kur įgyvendintos trys būrinio judėjimo taisyklės – (krypties suderinimas, sanglauda ir atsiskyrimas) . Atkreipkite dėmesį, kad nurodome tik tuos agentus, kurie patenka į matymo lauką.
 
-### Kiti modeliai, kuriuos verta pamatyti
+### Kiti modeliai, kuriuos verta peržiūrėti
 
-Yra keletas kitų įdomių modelių, kuriuos galite eksperimentuoti:
+Yra dar keletas įdomių modelių, kuriuos galite išbandyti:
 
-* **Art &rightarrow; Fireworks** rodo, kaip fejerverkas gali būti laikomas individualių ugnies srautų kolektyviniu elgesiu
-* **Social Science &rightarrow; Traffic Basic** ir **Social Science &rightarrow; Traffic Grid** rodo miesto eismo modelį 1D ir 2D tinkle su arba be šviesoforų. Kiekvienas automobilis simuliacijoje laikosi šių taisyklių:
-   - Jei erdvė priešais jį tuščia – pagreitėja (iki tam tikro maksimalaus greičio)
-   - Jei mato kliūtį priešais – stabdo (ir galite reguliuoti, kaip toli vairuotojas gali matyti)
-* **Social Science &rightarrow; Party** rodo, kaip žmonės grupuojasi kokteilių vakarėlio metu. Galite rasti parametrų derinį, kuris lemia greičiausią grupės laimės padidėjimą.
+* **Menas &rightarrow; Fejerverkai** parodo, kaip fejerverką galima laikyti atskirų ugnies srautų kolektyviniu elgesiu
+* **Socialiniai mokslai &rightarrow; Eismas: pagrindai** ir **Socialiniai mokslai &rightarrow; Eismas: tinklelis** vaizduoja miesto eismą vienmačiame ir dvimačiame tinklelyje, su šviesoforais arba be jų. Kiekvienas simuliacijos automobilis laikosi šių taisyklių:
+   - Jei priekyje laisva – greitėja (iki tam tikro didžiausio greičio)
+   - Jei priekyje pamato kliūtį – stabdo (taip pat galite nustatyti, kokiu atstumu vairuotojas mato)
+* **Socialiniai mokslai &rightarrow; Vakarėlis** parodo, kaip žmonės kokteilių vakarėlyje buriasi į grupes. Galite rasti parametrų derinį, kuris leidžia sparčiausiai didinti grupės laimės lygį.
 
-Kaip matote iš šių pavyzdžių, daugiagentės simuliacijos gali būti labai naudingas būdas suprasti sudėtingos sistemos, sudarytos iš individų, kurie laikosi tos pačios ar panašios logikos, elgesį. Tai taip pat gali būti naudojama virtualių agentų, tokių kaip [NPCs](https://en.wikipedia.org/wiki/NPC) kompiuteriniuose žaidimuose ar agentų 3D animuotose pasauliuose, valdymui.
+Kaip matote iš šių pavyzdžių, daugiagentės simuliacijos gali būti naudingos norint suprasti sudėtingos sistemos, sudarytos iš tą pačią ar panašią logiką taikančių individų, elgesį. Jas taip pat galima naudoti virtualiems agentams valdyti, pavyzdžiui, [NPC](https://en.wikipedia.org/wiki/NPC) kompiuteriniuose žaidimuose arba agentams 3D animuotuose pasauliuose.
 
-## Apgalvoti agentai
+## Deliberatyvieji agentai
 
-Aukščiau aprašyti agentai yra labai paprasti, reaguojantys į aplinkos pokyčius naudodami tam tikrą algoritmą. Tokie agentai yra **reaktyvūs agentai**. Tačiau kartais agentai gali mąstyti ir planuoti savo veiksmus, tokiu atveju jie vadinami **apgalvotais**.
+Pirmiau aprašyti agentai yra labai paprasti: į aplinkos pokyčius jie reaguoja pagal tam tikrą algoritmą. Todėl jie vadinami **reaktyviaisiais agentais**. Tačiau kartais agentai gali samprotauti ir planuoti savo veiksmus; tokie agentai vadinami **deliberatyviaisiais**.
 
-Tipinis pavyzdys būtų asmeninis agentas, kuris gauna žmogaus instrukciją užsakyti atostogų kelionę. Tarkime, kad internete gyvena daugybė agentų, kurie gali jam padėti. Jis turėtų susisiekti su kitais agentais, kad sužinotų, kokie skrydžiai yra prieinami, kokios yra viešbučių kainos skirtingomis datomis, ir bandyti derėtis dėl geriausios kainos. Kai atostogų planas bus baigtas ir patvirtintas savininko, jis gali tęsti užsakymą.
+Tarkime, asmeninio agento paprašoma suplanuoti kelionę. Jis galėtų susisiekti su kitais agentais, kuriuos jam leidžiama naudoti, pavyzdžiui, oro linijų ir viešbučių agentais, kad rastų galimus skrydžius ir viešbučių kainas bei pamėgintų susitarti dėl geros kainos. Prieš ką nors užsakydamas ar apmokėdamas, jis turėtų pateikti planą savininkui ir sulaukti aiškaus patvirtinimo. Jo prieiga ir veiksmai turėtų apsiriboti tuo, ko reikia užduočiai atlikti.
 
-Tam, kad tai atliktų, agentai turi **bendrauti**. Sėkmingam bendravimui jiems reikia:
+Kad galėtų tai daryti, agentai turi **bendrauti**. Kad bendravimas būtų sėkmingas, jiems reikia:
 
-* Tam tikrų **standartinių kalbų žinių mainams**, tokių kaip [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) ir [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Šios kalbos sukurtos remiantis [kalbos aktų teorija](https://en.wikipedia.org/wiki/Speech_act).
-* Šios kalbos taip pat turėtų apimti tam tikrus **derybų protokolus**, pagrįstus skirtingais **aukcionų tipais**.
-* **Bendros ontologijos**, kad galėtų remtis tais pačiais konceptais, žinodami jų semantiką
-* Būdo **atrasti**, ką skirtingi agentai gali atlikti, taip pat pagrįsto tam tikra ontologija
+* tam tikrų **standartinių kalbų žinioms apsikeisti**, pavyzdžiui, [Žinių apsikeitimo formato](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) ir [Žinių užklausų ir manipuliavimo kalbos](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Šios kalbos sukurtos remiantis [kalbos aktų teorija](https://en.wikipedia.org/wiki/Speech_act).
+* Šiose kalbose taip pat turėtų būti numatyti tam tikri **derybų protokolai**, pagrįsti skirtingais **aukcionų tipais**.
+* bendra **ontologija** kuria remdamiesi agentai galėtų vartoti tas pačias sąvokas ir žinoti jų semantiką
+* būdas **sužinoti** ką gali atlikti skirtingi agentai, taip pat pagrįstas tam tikra ontologija
 
-Apgalvoti agentai yra daug sudėtingesni nei reaktyvūs, nes jie ne tik reaguoja į aplinkos pokyčius, bet ir turi gebėti *inicijuoti* veiksmus. Viena iš siūlomų apgalvotų agentų architektūrų yra vadinamoji Tikėjimo-Noro-Ketinimo (BDI) agento architektūra:
+Deliberatyvieji agentai yra daug sudėtingesni už reaktyviuosius, nes jie ne tik reaguoja į aplinkos pokyčius, bet ir turi gebėti *inicijuoti* veiksmus. Viena iš siūlomų deliberatyviųjų agentų architektūrų vadinama įsitikinimų, troškimų ir ketinimų (BDI) agento architektūra:
 
-* **Tikėjimai** sudaro žinių rinkinį apie agento aplinką. Tai gali būti struktūrizuota kaip žinių bazė arba taisyklių rinkinys, kurį agentas gali taikyti konkrečioje aplinkos situacijoje.
-* **Norai** apibrėžia, ką agentas nori atlikti, t. y. jo tikslus. Pavyzdžiui, aukščiau minėto asmeninio asistento agento tikslas yra užsakyti kelionę, o viešbučio agento tikslas yra maksimaliai padidinti pelną.
-* **Ketinimai** yra konkretūs veiksmai, kuriuos agentas planuoja atlikti, kad pasiektų savo tikslus. Veiksmai paprastai keičia aplinką ir sukelia bendravimą su kitais agentais.
+* **Įsitikinimai** sudaro agento žinių apie aplinką rinkinį. Jis gali būti struktūruotas kaip žinių bazė arba taisyklių rinkinys, kurį agentas gali taikyti konkrečioje aplinkos situacijoje.
+* **Troškimai** apibrėžia, ką agentas nori daryti, t. y. jo tikslus. Pavyzdžiui, pirmiau aprašyto asmeninio asistento agento tikslas – suplanuoti kelionę, kuriai pritartų jo savininkas, o viešbučio agento tikslas – maksimaliai padidinti pelną.
+* **Ketinimai** yra konkretūs veiksmai, kuriuos agentas planuoja atlikti siekdamas savo tikslų. Veiksmais paprastai keičiama aplinka ir bendraujama su kitais agentais.
 
-Yra keletas platformų, skirtų daugiagenčių sistemų kūrimui, tokių kaip [JADE](https://jade.tilab.com/). [Šiame straipsnyje](https://arxiv.org/ftp/arxiv/papers/2007/2007.08961.pdf) pateikiama daugiagenčių platformų apžvalga kartu su trumpa daugiagenčių sistemų istorija ir jų skirtingais naudojimo scenarijais.
+Yra platformų, skirtų daugiagentėms sistemoms kurti, pavyzdžiui, [JADE](https://jade.tilab.com/). [Šiame straipsnyje](https://arxiv.org/pdf/2007.08961) apžvelgiamos daugiagenčių sistemų platformos, pateikiama trumpa daugiagenčių sistemų istorija ir aptariami įvairūs jų naudojimo scenarijai.
 
 ## Išvada
 
-Daugiagentės sistemos gali būti labai įvairios ir naudojamos daugybėje skirtingų sričių. 
-Jos visos linkusios sutelkti dėmesį į paprastesnį individualaus agento elgesį, o sudėtingesnis visos sistemos elgesys pasiekiamas dėl **sinerginio efekto**.
+Daugiagentės sistemos gali būti labai įvairios ir naudojamos daugelyje sričių. 
+Visų jų pagrindas – paprastesnis atskiro agento elgesys, o sudėtingesnis visos sistemos elgesys pasiekiamas dėl **sinerginio poveikio**.
 
 ## 🚀 Iššūkis
 
-Pritaikykite šią pamoką realiame pasaulyje ir pabandykite sukurti daugiagentės sistemos koncepciją, kuri galėtų išspręsti problemą. Pavyzdžiui, ką daugiagentė sistema turėtų atlikti, kad optimizuotų mokyklinio autobuso maršrutą? Kaip ji galėtų veikti kepykloje?
+Pritaikykite šios pamokos idėjas realiame pasaulyje ir sugalvokite daugiagentę sistemą, kuri galėtų išspręsti kokią nors problemą. Pavyzdžiui, ką turėtų daryti daugiagentė sistema, kad optimizuotų mokyklinio autobuso maršrutą? Kaip ji galėtų veikti kepykloje?
 
-## [Po paskaitos vykdomas testas](https://ff-quizzes.netlify.app/en/ai/quiz/46)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ai/quiz/46)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Išn
+Išnagrinėkite, kaip tokio tipo sistemos naudojamos pramonėje. Pasirinkite tokią sritį kaip gamyba arba vaizdo žaidimų pramonė ir išsiaiškinkite, kaip daugiagentės sistemos gali padėti spręsti specifines problemas.
+
+## [NetLogo užduotis](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

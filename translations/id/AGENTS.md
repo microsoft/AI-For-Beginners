@@ -1,317 +1,245 @@
 # AGENTS.md
 
-## Gambaran Proyek
+Petunjuk untuk agen coding AI, dan orang-orang yang bekerja dengannya, tentang **AI for Beginners**. Baca file ini sebelum mengubah apa pun. Kontributor yang bekerja secara manual juga harus membaca [CONTRIBUTING.md](./CONTRIBUTING.md) juga.
 
-AI for Beginners adalah kurikulum komprehensif selama 12 minggu dengan 24 pelajaran yang mencakup dasar-dasar Kecerdasan Buatan. Repositori edukasi ini mencakup pelajaran praktis menggunakan Jupyter Notebooks, kuis, dan laboratorium langsung. Kurikulum ini mencakup:
+Terakhir ditinjau: 2026-12-12. Jika sumber bertanggal lebih baru (halaman siklus hidup penyedia, catatan rilis pustaka) tidak sesuai dengan file ini, sumber yang lebih baru menjadi acuan. Lalu perbarui file ini.
 
-- AI Simbolik dengan Representasi Pengetahuan dan Sistem Pakar
-- Jaringan Neural dan Pembelajaran Mendalam dengan TensorFlow dan PyTorch
-- Teknik dan arsitektur Computer Vision
-- Pemrosesan Bahasa Alami (NLP) termasuk transformers dan BERT
-- Topik khusus: Algoritma Genetik, Pembelajaran Penguatan, Sistem Multi-Agen
-- Etika AI dan prinsip AI yang Bertanggung Jawab
+## Aturan yang selalu berlaku
 
-**Teknologi Utama:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (untuk aplikasi kuis)
+1. **Hanya bahasa Inggris. Jangan pernah mengedit terjemahan.** Semua terjemahan dibuat secara otomatis oleh [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Jangan membuat, mengedit, mengganti nama, memindahkan, atau menghapus file terjemahan. Kirim masukan tentang suatu bahasa ke proyek Co-op Translator, bukan ke repositori ini. Lihat [Terjemahan dibuat secara otomatis](#translations-are-generated-automatically).
+2. **Jangan gunakan model yang sudah tidak digunakan lagi.** Model apa pun dalam contoh, latihan, lab, atau instruksi tidak boleh berstatus deprecated, retired, legacy, atau dalam pratinjau. Idealnya, setiap model masih memiliki ketersediaan yang dipublikasikan setidaknya selama enam bulan. Jika menemukan model yang sudah tidak digunakan lagi, ganti model tersebut, lalu jalankan ulang dan perbaiki setiap contoh kode dan latihan yang menggunakannya hingga semuanya berfungsi. Lihat [Model harus terkini dan didukung](#models-must-be-current-and-supported).
+3. **Sebutkan apa yang Anda jalankan.** Jalankan apa yang Anda ubah. Beri label pada setiap pemeriksaan `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` atau `NOT RUN`, dan jangan pernah menyajikan salah satunya sebagai yang lain. Lihat [Bukti](#evidence-what-ran-and-what-did-not).
+4. **Tulis untuk pemula.** Gunakan kata-kata sederhana dan langkah-langkah kecil, serta jelaskan setiap istilah saat pertama kali muncul.
+5. **Jauhkan rahasia dan sumber privat dari repositori.** Jangan sertakan kunci, token, endpoint, data pribadi, atau URL sumber paket privat dalam kode, notebook, output tersimpan, atau dokumen.
+6. **Tanyakan terlebih dahulu** sebelum menambahkan dependensi, menghapus pelajaran atau notebook, mengubah struktur kursus, atau mengedit apa pun di bawah `.github/`.
+7. **Jangan push, merge, tutup, atau beri komentar di GitHub** kecuali orang yang bekerja sama dengan Anda memintanya.
 
-**Arsitektur:** Repositori konten edukasi dengan Jupyter Notebooks yang diorganisasi berdasarkan area topik, dilengkapi dengan aplikasi kuis berbasis Vue.js dan dukungan multi-bahasa yang luas.
+## Gambaran umum proyek
 
-## Perintah Pengaturan
+AI for Beginners adalah kurikulum gratis selama 12 minggu dengan 24 pelajaran. Setiap pelajaran memadukan bahan bacaan, notebook Jupyter (banyak di antaranya menggunakan PyTorch dan TensorFlow/Keras), lab untuk beberapa topik, dan kuis. Pesertanya adalah pemula, dan banyak di antaranya adalah siswa yang sedang mengerjakan proyek pertama mereka.
 
-### Lingkungan Pengembangan Utama (Python/Jupyter)
+Topik: AI simbolik dan sistem pakar, jaringan saraf, visi komputer, pemrosesan bahasa alami, algoritme genetika, pembelajaran penguatan, sistem multiagen, dan etika AI. Materi tambahan opsional yang menggunakan model yang dihosting menyebutkannya di bagian atas pelajaran karena penggunaannya dapat dikenai biaya.
 
-Kurikulum dirancang untuk dijalankan dengan Python dan Jupyter Notebooks. Pendekatan yang direkomendasikan adalah menggunakan miniconda:
+Teknologi utama: Python, Jupyter, PyTorch, TensorFlow dan Keras, OpenCV, scikit-learn, Gensim, dan Hugging Face Transformers. Aplikasi kuis menggunakan Vue 3, Vite, dan Playwright. Situs dokumentasi dibuat dengan Docsify dari `index.html` dan diterbitkan di <https://microsoft.github.io/AI-For-Beginners/>.
 
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
+## Peta repositori
 
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Alternatif: Menggunakan devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Pengaturan Aplikasi Kuis
-
-Aplikasi kuis adalah aplikasi Vue.js terpisah yang terletak di `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Alur Kerja Pengembangan
-
-### Bekerja dengan Jupyter Notebooks
-
-1. **Pengembangan Lokal:**
-   - Aktifkan lingkungan conda: `conda activate ai4beg`
-   - Mulai Jupyter: `jupyter notebook` atau `jupyter lab`
-   - Navigasikan ke folder pelajaran dan buka file `.ipynb`
-   - Jalankan sel secara interaktif untuk mengikuti pelajaran
-
-2. **VS Code dengan Ekstensi Python:**
-   - Buka repositori di VS Code
-   - Instal ekstensi Python
-   - VS Code secara otomatis mendeteksi dan menggunakan lingkungan conda
-   - Buka file `.ipynb` langsung di VS Code
-
-3. **Pengembangan Cloud:**
-   - **GitHub Codespaces:** Klik "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Gunakan badge Binder di README untuk meluncurkan di browser
-   - Catatan: Binder memiliki sumber daya terbatas dan beberapa pembatasan akses web
-
-### Dukungan GPU untuk Pelajaran Lanjutan
-
-Pelajaran lanjutan sangat diuntungkan dari akselerasi GPU:
-
-- **Azure Data Science VM:** Gunakan VM seri NC dengan dukungan GPU
-- **Azure Machine Learning:** Gunakan fitur notebook dengan komputasi GPU
-- **Google Colab:** Unggah notebook secara individual (memiliki dukungan GPU gratis)
-
-### Pengembangan Aplikasi Kuis
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Instruksi Pengujian
-
-Ini adalah repositori edukasi yang berfokus pada konten pembelajaran daripada pengujian perangkat lunak. Tidak ada suite pengujian tradisional.
-
-### Pendekatan Validasi:
-
-1. **Jupyter Notebooks:** Jalankan sel secara berurutan untuk memverifikasi contoh kode berfungsi
-2. **Pengujian Aplikasi Kuis:** Pengujian manual melalui server pengembangan
-3. **Validasi Terjemahan:** Periksa konten terjemahan di folder `translations/`
-4. **Linting Aplikasi Kuis:** `npm run lint` di `etc/quiz-app/`
-
-### Menjalankan Contoh Kode:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Gaya Kode
-
-### Gaya Kode Python
-
-- Konvensi Python standar untuk kode edukasi
-- Kode yang jelas dan mudah dibaca, memprioritaskan pembelajaran daripada optimasi
-- Komentar yang menjelaskan konsep utama
-- Ramah Jupyter Notebook: sel harus mandiri jika memungkinkan
-- Tidak ada persyaratan linting ketat untuk konten pelajaran
-
-### JavaScript/Vue.js (Aplikasi Kuis)
-
-- Konfigurasi ESLint di `etc/quiz-app/package.json`
-- Jalankan `npm run lint` untuk memeriksa dan memperbaiki masalah secara otomatis
-- Konvensi Vue 2.x
-- Arsitektur berbasis komponen
-
-### Organisasi File
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Build dan Deployment
+| Bagian | Folder | Pelajaran |
+|---|---|---|
+| Penyiapan | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Pendahuluan | `lessons/1-Intro/` | 01 Pendahuluan dan sejarah AI |
+| II. AI simbolik | `lessons/2-Symbolic/` | 02 Representasi pengetahuan dan sistem pakar |
+| III. Jaringan saraf | `lessons/3-NeuralNetworks/` | 03 Perceptron, 04 Kerangka kerja Anda sendiri, 05 PyTorch, Keras, dan overfitting |
+| IV. Visi komputer | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN, 08 Transfer learning, 09 Autoencoder dan VAE, 10 GAN dan transfer gaya, 11 Deteksi objek, 12 Segmentasi, 12a lab gambar MAI opsional (`X1-MAIVision`, dihosting, berbayar) |
+| V. Pemrosesan bahasa alami | `lessons/5-NLP/` | 13 Representasi teks, 14 Embedding, 15 Pemodelan bahasa, 16 RNN, 17 Jaringan generatif, 18 Transformer dan BERT, 19 Pengenalan entitas bernama, 20 Model bahasa besar |
+| VI. Teknik lainnya | `lessons/6-Other/` | 21 Algoritme genetika, 22 Pembelajaran penguatan mendalam, 23 Sistem multiagen |
+| VII. Etika | `lessons/7-Ethics/` | 24 Etika AI dan AI yang bertanggung jawab |
+| VIII. Materi tambahan | `lessons/X-Extras/` | 25 Jaringan multimodal, CLIP, dan VQGAN (`X1-MultiModal`). Lab opsional: Foundry Local (`X2-FoundryLocal`, berjalan di komputer Anda sendiri), Microsoft Foundry (`X3-Foundry`, dihosting, berbayar) dan embedding dengan model lokal (`X4-Embeddings`) |
 
-### Konten Jupyter
+Folder pelajaran biasanya berisi `README.md`, satu atau beberapa notebook (`*.ipynb`), dan terkadang sebuah `lab/` folder dengan `README.md`miliknya sendiri. File [README.md](./README.md) berisi tabel pelajaran definitif dengan tautannya.
 
-Tidak diperlukan proses build - Jupyter Notebooks dijalankan langsung.
+## Terjemahan dibuat secara otomatis
 
-### Aplikasi Kuis
+Semua terjemahan kursus ini diselesaikan secara otomatis oleh [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) dari sumber berbahasa Inggris. Perlakukan setiap file terjemahan sebagai output yang dibuat secara otomatis.
+
+**Jangan mengubah terjemahan secara manual.** Jangan pernah membuat, mengedit, mengganti nama, memindahkan, memformat ulang, atau menghapus:
+
+- `translations/` dan `translated_images/` di root repositori.
+- Folder lain dengan nama `translations`, misalnya `lessons/1-Intro/translations/` dan `etc/quiz-app/src/assets/translations/`. Folder yang terakhir juga menyimpan data kuis bahasa Inggris yang dihasilkan di dalam folder `en/` miliknya.
+- File apa pun yang namanya memuat kode bahasa, misalnya `README.ja.md`.
+
+Perubahan manual akan ditimpa saat penerjemah dijalankan lagi dan menyebabkan terjemahan antarbahasa berbeda-beda.
+
+| Anda menemukan | Yang harus dilakukan |
+|---|---|
+| Kesalahan dalam pelajaran, notebook, atau pertanyaan kuis berbahasa Inggris | Perbaiki sumber berbahasa Inggris dalam pull request di sini. Terjemahan akan diperbarui secara otomatis. |
+| Kata-kata yang salah atau tidak alami, pemformatan rusak, atau teks yang belum diterjemahkan dalam suatu bahasa | Jangan memperbaiki file terjemahan. Buat issue di [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Gunakan formulir **Masukan terjemahan** . |
+| Permintaan untuk bahasa baru | Buat issue di Azure/co-op-translator dengan formulir **Permintaan dukungan bahasa** . Bahasa [yang didukung](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) tercantum di sana. |
+| JSON kuis yang dihasilkan tampak salah atau kedaluwarsa | Edit sumber berbahasa Inggris `etc/quiz-src/questions-en.txt`. Sebutkan dalam pull request bahwa maintainer harus membuat ulang JSON menggunakan `etc/quiz-src/qzmkjson.py`. Jangan edit JSON. |
+
+Aturan untuk agen:
+
+- Jangan sertakan folder-folder ini dalam pencarian, penggantian, pemformatan, pemeriksaan tautan, eksekusi notebook, atau snapshot apa pun. Secara keseluruhan, folder-folder ini memuat lebih dari 90% file yang dilacak, sehingga pencarian seluruh repositori tanpa filter berjalan lambat dan menghasilkan banyak gangguan.
+- Jika seseorang meminta Anda mengedit file terjemahan, jelaskan kebijakan ini dan arahkan mereka untuk membuat issue di Co-op Translator.
+- Sebelum selesai, jalankan `git diff --name-only origin/main...HEAD` dan pastikan tidak ada jalur yang berisi `translations` atau `translated_images`.
+- Untuk mengkloning tanpa terjemahan, gunakan sparse checkout yang ditunjukkan di README root.
+
+## Model harus terkini dan didukung
+
+Kursus ini mengajarkan penggunaan model nyata, jadi pelajaran yang menyebut model yang sudah dihentikan adalah pelajaran yang rusak. Aturan ini berlaku untuk setiap model yang diminta oleh **contoh kode, latihan, lab, tugas, atau instruksi "coba sekarang"** untuk digunakan oleh peserta, baik model tersebut dihosting maupun dijalankan secara lokal.
+
+### Persyaratan
+
+1. **Tidak berstatus deprecated.** Menurut dokumentasi siklus hidup dari penyedianya sendiri, model tidak boleh berstatus deprecated, sedang menuju deprecated, retired, legacy, atau dalam pratinjau. Hanya model yang tersedia secara umum yang memenuhi syarat.
+2. **Idealnya, ketersediaan tersisa setidaknya enam bulan.** Penyedia seharusnya menyatakan bahwa model akan tetap tersedia setidaknya selama enam bulan setelah tanggal pemeriksaan. Tanggal pemeriksaan ditambah enam bulan kalender menjadi batas waktu, dan tanggal penghentian serta pensiun model harus sama-sama jatuh setelahnya. Untuk pemeriksaan pada 2026-12-11, batas waktunya adalah 2027-06-11. Jika waktu tersisa untuk suatu model kurang dari itu, pilih model lain. Pertahankan model tersebut hanya jika maintainer menyetujuinya dalam pull request dan pelajaran menyebutkan kapan model itu dihentikan.
+3. **Bukti, bukan ingatan.** Pengetahuan Anda sendiri tentang nama model, versi, dan tanggal penghentian sudah kedaluwarsa. Baca halaman siklus hidup terkini dari penyedia dan catat nama serta versi model yang tepat, wilayah dan jenis penerapan jika relevan, tautan sumber, tanggal pemeriksaan, tahap siklus hidup, serta tanggal penghentian dan pensiunnya. Jika penyedia tidak menerbitkan tanggal, tandai model sebagai `UNVERIFIED` dan utamakan model yang memiliki tanggal tersebut.
+4. **Pengenal yang tepat.** Sebutkan nama dan versi model yang tepat. Jangan bergantung pada `latest`, `default` atau `auto` alias, atau nama penerapan yang dapat diam-diam mengarah ke model lain.
+5. **Model dalam kode, kemampuan dalam prosa.** Dalam teks penjelasan, uraikan fungsi suatu jenis model dan tautkan ke katalog model penyedia. Jika pelajaran harus menyebutkan suatu model, tambahkan "diperiksa pada <date>" di sebelahnya.
+6. **Model berbobot terbuka dan pustaka juga termasuk.** Checkpoint hanya tersedia jika Anda masih dapat mengunduh versi yang dipatok dan memuatnya dengan versi pustaka yang dipatok. Pustaka yang sudah menghentikan dukungan, tautan unduhan yang dihapus, atau paket yang tidak lagi dipelihara merupakan dependensi yang sudah tidak digunakan lagi. Gunakan API terkini pustaka untuk memuat bobot.
+
+### Penyebutan historis bukan contoh
+
+Jika sebuah kalimat menceritakan sejarah ("GPT-3 muncul pada 2020"), pertahankan nama aslinya. Jika pembaca dapat salah mengira bahwa model itu masih dapat digunakan saat ini, nyatakan bahwa model tersebut bersifat historis atau sudah dihentikan. Jika pelajaran menyebutkan suatu model sebagai contoh yang dapat dijalankan atau disalin oleh peserta, perbarui model tersebut dan verifikasi contohnya.
+
+### Saat menemukan model yang sudah tidak digunakan lagi
+
+1. **Temukan setiap penggunaan** dalam konten berbahasa Inggris: kode dan output tersimpan di notebook, skrip, teks pelajaran, lab dan tugas, pertanyaan kuis di `etc/quiz-src/questions-en.txt`, diagram beserta deskripsinya, file persyaratan, konfigurasi, dan nilai default yang tersembunyi di dalam pemanggilan pustaka. Lewati folder terjemahan.
+2. **Pilih pengganti** dari dokumentasi penyedia itu sendiri: tersedia secara umum, idealnya masih tersedia enam bulan atau lebih, serta sebisa mungkin menggunakan cara akses dan profil biaya yang sama. Jika cara akses atau biayanya berubah, jelaskan dalam pelajaran.
+3. **Perbarui semua yang menyebutkan model tersebut:** kode, prosa, output yang diharapkan, tangkapan layar, diagram dan teks alternatifnya, pertanyaan dan jawaban kuis, nama yang ditetapkan langsung, batasan, dan harga.
+4. **Validasi ulang hingga berfungsi.** Jalankan setiap contoh kode, notebook, latihan, dan lab yang menggunakan pengganti dari awal hingga akhir di lingkungan baru. Jangan lewati sel dan jangan mempertahankan output tersimpan yang sudah kedaluwarsa. Pastikan output sesuai dengan penjelasan teks, kode awal latihan dan solusinya sama-sama berfungsi, serta tujuan lab tetap dapat dicapai. Contoh belum selesai sampai benar-benar berfungsi. Jika Anda tidak dapat menjalankannya (karena memerlukan akses berbayar atau terbatas), beri label `NOT RUN`, jelaskan alasannya, dan minta maintainer menjalankannya sebelum penggabungan. Jangan pernah menulis "seharusnya berfungsi".
+5. **Jalankan pemeriksaan awal siklus hidup** dan tempelkan catatan tinjauannya ke dalam pull request.
+6. **Catat perubahan** di [changelog.md](./changelog.md) dan perbarui tanggal "diperiksa pada".
+
+### Alat pemeriksaan awal
+
+Alat di [dll./model-preflight](./etc/model-preflight/README.md) hanya menggunakan pustaka standar Python dan tidak melakukan panggilan jaringan. Berikan dua file JSON kepada pemeriksaan awal siklus hidup: inventaris contoh dan catatan siklus hidup yang Anda salin dari dokumentasi penyedia:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Situs Dokumentasi
+Tanggal acuan adalah hari ini (UTC). Tambahkan `--reference-date YYYY-MM-DD` untuk mengulangi pemeriksaan sebelumnya. Kode keluar 0 berarti DITERIMA, 1 berarti DITOLAK, dan 2 berarti TIDAK DIJALANKAN (tidak ada yang terbukti; ini bukan persetujuan). Alat ini menolak model yang tanggal penghentian atau pensiunnya sama dengan atau lebih awal dari batas waktu, dan hanya menerima model yang tersedia secara umum. `etc/model-preflight/foundry_local_preflight.py` memeriksa apakah alias Foundry Local boleh digunakan dalam pelajaran. Hasil yang diterima adalah catatan bertanggal, bukan jaminan: jalankan kembali sebelum penggabungan, setiap bulan, dan segera setelah pemberitahuan dari penyedia. Daftar model yang disetujui memang sengaja tidak disediakan.
 
-Repositori menggunakan Docsify untuk dokumentasi:
-- `index.html` berfungsi sebagai titik masuk
-- Tidak diperlukan build - disajikan langsung melalui GitHub Pages
-- Akses di: https://microsoft.github.io/AI-For-Beginners/
+## Menyiapkan dan menjalankan
 
-## Panduan Kontribusi
+- Gunakan Python 3.11 atau 3.12. Versi TensorFlow, Keras, dan Gensim yang dipatok tidak dapat diinstal pada versi lain (lihat [troubleshoot.md](./troubleshoot.md)). Ikuti [how-to-run.md](./lessons/0-course-setup/how-to-run.md) untuk membuat lingkungan kursus dari `environment.yml` dan `requirements.txt`. Gunakan `.devcontainer/` untuk Codespaces dan `binder/` untuk Binder, yang sumber dayanya terbatas.
+- Gunakan lingkungan terpisah untuk setiap tumpukan dependensi yang tidak kompatibel, misalnya pelajaran TensorFlow dan Keras serta pelajaran NLP PyTorch. Jangan mencampurnya untuk menjalankan semuanya dengan satu perintah.
+- Pelajaran dapat memiliki `requirements.txt`sendiri. Instal sebelum menjalankan pelajaran tersebut.
+- Notebook mengunduh data dan model saat pertama kali dijalankan, dapat menulis file ke folder pelajaran, dan mungkin membutuhkan waktu lama di CPU. Baca kodenya terlebih dahulu, jalankan satu notebook berat saja setiap kali, dan tetapkan batas waktu untuk setiap sel. Jangan commit data yang diunduh.
+- Bantuan GPU: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` dan `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow tidak menggunakan GPU di Windows asli. Gunakan WSL2, Azure Machine Learning, atau Google Colab untuk pekerjaan GPU.
+- Perbaikan lainnya ada di [troubleshoot.md](./troubleshoot.md).
 
-### Proses Pull Request
+## Pengujian dan CI
 
-1. **Format Judul:** Judul yang jelas dan deskriptif yang menjelaskan perubahan
-2. **Persyaratan CLA:** Microsoft CLA harus ditandatangani (pemeriksaan otomatis)
-3. **Panduan Konten:**
-   - Pertahankan fokus edukasi dan pendekatan ramah pemula
-   - Uji semua contoh kode di notebook
-   - Pastikan notebook berjalan dari awal hingga akhir
-   - Perbarui terjemahan jika memodifikasi konten bahasa Inggris
-4. **Perubahan Aplikasi Kuis:** Jalankan `npm run lint` sebelum melakukan commit
+Jalankan perintah dari root repositori.
 
-### Kontribusi Terjemahan
+| Apa | Perintah | Membutuhkan |
+|---|---|---|
+| Pengujian harness notebook | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Pengujian preflight model | `python -m unittest discover -s etc/model-preflight/tests -v` | Hanya pustaka standar. Lulus pada Python 3.10 hingga 3.15. |
+| Pengujian helper NLP | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Satu pengujian paritas opsional dilewati kecuali torchtext terinstal. |
+| Pengujian pemeriksa kompatibilitas | `python -m unittest discover -s etc/compat-check/tests -v` | Hanya pustaka standar. Pemeriksa itu sendiri memerlukan akses jaringan ke indeks paket. Lihat [dll./compat-check/README.md](./etc/compat-check/README.md). |
+| Pengujian lab gambar MAI | `cd lessons/4-ComputerVision/X1-MAIVision`, lalu `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` di folder tersebut. Pengujian ini berjalan luring dan menggunakan server tiruan. |
+| Pengujian lab Foundry Local | `cd lessons/X-Extras/X2-FoundryLocal`, lalu `python -W error -m unittest discover -s tests -v` | Hanya pustaka standar. Pengujian ini berjalan luring dan menggunakan model tiruan. |
+| Pengujian lab Microsoft Foundry | `cd lessons/X-Extras/X3-Foundry`, lalu `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` di folder tersebut, pada Python 3.11 hingga 3.14. Pengujian ini berjalan luring: tanpa akun Azure, masuk, atau jaringan. |
+| Pengujian lab embeddings | `cd lessons/X-Extras/X4-Embeddings`, lalu `python -W error -m unittest discover -s tests -v` | Hanya pustaka standar. Pengujian ini berjalan luring dan menggunakan SDK tiruan. |
+| Aplikasi kuis | `cd etc/quiz-app`, lalu `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Terjemahan dilakukan secara otomatis melalui GitHub Actions menggunakan co-op-translator
-- Terjemahan manual ditempatkan di `translations/<kode-bahasa>/`
-- Terjemahan kuis di `etc/quiz-app/src/assets/translations/`
-- Bahasa yang didukung: 40+ bahasa (lihat README untuk daftar lengkap)
-
-### Area Kontribusi Aktif
-
-Lihat `etc/CONTRIBUTING.md` untuk kebutuhan saat ini:
-- Bagian Pembelajaran Penguatan Mendalam
-- Peningkatan Deteksi Objek
-- Contoh Pengenalan Entitas Bernama
-- Sampel pelatihan embedding khusus
-
-## Konfigurasi Lingkungan
-
-### Dependensi yang Diperlukan
+Jalankan notebook dan simpan bukti dengan harness. Harness ini menggunakan Python yang menjalankannya, menyimpan salinan yang telah dieksekusi dan laporan JSON, serta bukan sandbox, jadi baca notebook terlebih dahulu. Pilih `--output` folder di luar checkout:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Variabel Lingkungan
+Tambahkan `--mode smoke --max-cells 2` untuk pemeriksaan impor cepat dan `--timeout <seconds>` untuk membatasi setiap sel. Lihat [dll./notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Tidak diperlukan variabel lingkungan khusus untuk penggunaan dasar.
+GitHub Actions di `.github/workflows/`: `codeql.yml` (CodeQL untuk Actions, JavaScript/TypeScript dan Python), `notebook-security.yml` (pemindaian keamanan Ruff pada notebook), `quiz-security.yml` (penginstalan, audit, dan pengujian Playwright untuk aplikasi kuis) serta `scorecard.yml` (OpenSSF Scorecard). Dependabot mengusulkan pembaruan untuk GitHub Actions, npm, dan pip. Jangan gabungkan pembaruan dependensi kecuali pemeriksaannya lulus, dan tanyakan kepada pengelola tentang versi mayor.
 
-Untuk deployment Azure (aplikasi kuis):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (diatur secara otomatis oleh Azure)
+## Bukti: apa yang dijalankan dan tidak dijalankan
 
-## Debugging dan Pemecahan Masalah
+Beri setiap pemeriksaan yang Anda laporkan tepat satu label berikut:
 
-### Masalah Umum
+| Label | Arti |
+|---|---|
+| `EXECUTED-FULL` | Setiap sel kode atau skrip dijalankan dari awal hingga akhir di lingkungan yang Anda sebutkan, tanpa ada sel yang dilewati, dan Anda membaca hasilnya. |
+| `EXECUTED-SMOKE` | Hanya sel pertama yang dijalankan, atau dengan kumpulan data maupun jumlah epoch yang dikurangi. Ini menunjukkan bahwa impor dan penyiapan berfungsi. Ini tidak menunjukkan bahwa pelatihan atau evaluasi berfungsi. |
+| `STATIC-ONLY` | Anda membaca, memeriksa dengan linter, atau menelusuri kode, tetapi tidak menjalankannya. |
+| `NOT RUN` | Tidak dijalankan. Jelaskan alasannya. |
 
-**Masalah:** Pembuatan lingkungan conda gagal
-- **Solusi:** Perbarui conda terlebih dahulu: `conda update conda -y`
-- Pastikan ruang disk cukup (disarankan 50GB)
+Aturan:
 
-**Masalah:** Kernel Jupyter tidak ditemukan
-- **Solusi:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Sebutkan perintah, sistem operasi, versi Python, dan versi paket-paket utama. Lulus di satu lingkungan tidak membuktikan bahwa lingkungan lain juga lulus.
+- Notebook yang berjalan bukan bukti bahwa modelnya bagus. Baca metrik dan plotnya.
+- Atur seed untuk angka acak agar hasilnya sama saat dijalankan lagi, atau nyatakan bahwa hasilnya tidak akan sama.
+- Keluaran notebook yang disimpan harus berasal dari eksekusi nyata kode saat ini. Jangan mengedit keluaran secara manual. Jika Anda tidak dapat menjalankan ulang notebook, biarkan keluarannya dan jelaskan alasannya.
+- Jika dua sumber berbeda pendapat, gunakan sumber bertanggal yang lebih baru. Cantumkan tanggalnya.
 
-**Masalah:** GPU tidak terdeteksi di notebook
-- **Solusi:** 
-  - Verifikasi instalasi CUDA: `nvidia-smi`
-  - Periksa GPU PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Periksa GPU TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Gaya dan konvensi
 
-**Masalah:** Aplikasi kuis tidak dapat dimulai
-- **Solusi:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Gaya bahasa.** Ramah dan lugas. Gunakan kalimat pendek. Jelaskan setiap istilah saat pertama kali digunakan. Utamakan contoh konkret sebelum abstraksi.
+- **Kode.** Kode yang jelas dan mudah dibaca lebih baik daripada kode yang cerdik atau cepat. Tambahkan komentar yang menjelaskan gagasan, bukan sintaks. Jika memungkinkan, buat sel notebook mandiri. Jangan gunakan jalur absolut. Buat kode berjalan di Windows, macOS, dan Linux: utamakan Python (`urllib`, `zipfile`) daripada perintah shell seperti `!wget`.
+- **Notebook.** Pertahankan `nbformat` yang sudah ada dan urutan selnya. Usahakan perubahan sekecil mungkin, dan jangan menyimpan ulang seluruh notebook hanya untuk mengubah satu sel. Setelah mengedit notebook di luar Jupyter, periksa apakah notebook masih valid dengan `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Gunakan tautan relatif di dalam repositori dan teks tautan yang deskriptif, jangan gunakan "klik di sini". Setiap gambar harus memiliki teks alternatif yang menjelaskan isinya. Pertahankan urutan judul. Gunakan akhiran baris LF.
+- **Aplikasi kuis.** ESLint dikonfigurasi di `etc/quiz-app`. Jalankan `npm run lint` sebelum melakukan commit.
+- **Tautan.** Pastikan tautan masih berfungsi sebelum menambahkan atau mempertahankannya. Ganti tautan mati dengan sumber yang berfungsi, atau hapus dan jelaskan alasannya.
 
-**Masalah:** Binder timeout atau memblokir unduhan
-- **Solusi:** Gunakan GitHub Codespaces atau pengaturan lokal untuk akses sumber daya yang lebih baik
+## Masalah umum saat memperbarui notebook lama
 
-### Masalah Memori
+- **Perintah shell.** `!wget`, `!tar` dan `!ls` tidak berfungsi di Windows.
+- **Host data yang tidak aktif.** Banyak dataset dan bobot model telah berpindah. Uji pengunduhannya dari folder yang bersih.
+- **Hasil tanpa seed.** Akurasi yang berubah setiap kali dijalankan membingungkan pemula dan membuat peninjauan mustahil.
+- **Keras 3.** Modul `keras.layers.experimental.preprocessing` sudah tidak ada. Gunakan `keras.layers.TextVectorization` dan layer terkini lainnya.
+- **Gym ke Gymnasium.** `reset()` menghasilkan `(observation, info)` dan `step()` menghasilkan lima nilai, `terminated` dan `truncated` sebagai ganti `done`.
+- **NumPy.** `np.int`, `np.float` dan `np.bool` telah dihapus. Gunakan `int`, `float` dan `bool`.
+- **TorchVision.** Gunakan `weights=...` sebagai ganti yang sudah usang `pretrained=True`.
+- **Gensim 4.** `size` menjadi `vector_size`, `iter` menjadi `epochs` dan `wv.vocab` menjadi `wv.key_to_index`.
+- **torchtext.** Pustaka ini tidak lagi dipelihara dan tidak memiliki build untuk PyTorch terkini. Pelajaran 13 menggunakan helper pustaka standar `lessons/5-NLP/13-TextRep/nlpdata.py` sebagai gantinya.
+- **Keluaran usang.** Teks yang menjelaskan hasil lama, atau plot dari eksekusi sebelumnya, adalah bug.
 
-Beberapa pelajaran membutuhkan RAM yang signifikan (disarankan 8GB+):
-- Gunakan VM cloud untuk pelajaran yang membutuhkan sumber daya tinggi
-- Tutup aplikasi lain saat melatih model
-- Kurangi ukuran batch di notebook jika kehabisan memori
+## Pull request
 
-## Catatan Tambahan
+- Buat pull request ke `main`. Batasi setiap pull request pada satu perubahan logis, dan jelaskan alasannya. Tautkan isu yang terkait. Tulis "Relates to #123" kecuali perubahan tersebut sepenuhnya menyelesaikan isu.
+- Dalam deskripsi, nyatakan model yang Anda periksa beserta catatan preflight-nya, serta pemeriksaan yang Anda jalankan beserta label buktinya.
+- Hanya file berbahasa Inggris. Pull request yang mengubah file terjemahan akan ditutup dengan rujukan ke kebijakan terjemahan.
+- Patok dependensi ke versi yang tepat. Pastikan `requirements.txt` dan `.devcontainer/requirements.txt` identik. Binder memiliki `binder/requirements.txt`sendiri. Gunakan registry publik (PyPI dan npm) dalam file requirements dan lock. Jangan pernah melakukan commit kredensial atau URL sumber paket privat.
+- Jangan edit JSON kuis yang dihasilkan. Edit `etc/quiz-src/questions-en.txt` dan sebutkan hal tersebut dalam pull request.
+- Apa pun yang ada di bawah `.github/`, dan `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` serta `CODE_OF_CONDUCT.md`, memerlukan peninjauan dari pengelola. Jangan pernah menggabungkan perubahan semacam itu sendiri.
+- Tambahkan baris ke [changelog.md](./changelog.md) jika perubahan tersebut akan diketahui oleh peserta belajar.
+- Perubahan besar memerlukan isu terlebih dahulu: pelajaran atau proyek baru, dependensi atau alat baru, perubahan pada situs atau build, serta penulisan ulang yang mencakup beberapa pelajaran.
 
-### Untuk Pengajar Kursus
+## Dokumen pemeliharaan
 
-- Lihat `lessons/0-course-setup/for-teachers.md` untuk panduan pengajaran
-- Pelajaran bersifat mandiri dan dapat diajarkan secara berurutan atau dipilih secara individual
-- Perkiraan waktu: 12 minggu dengan 2 pelajaran per minggu
+| File | Tujuan |
+|---|---|
+| [changelog.md](./changelog.md) | Perubahan, yang terbaru di urutan pertama, dengan tautan ke pelajaran. |
+| [study_guide.md](./study_guide.md) | Panduan peserta belajar berisi jalur, perkiraan waktu, dan masalah umum. Perbarui saat pelajaran, materi tambahan, atau langkah penyiapan berubah. |
+| [troubleshoot.md](./troubleshoot.md) | Perbaikan penyiapan dan runtime untuk peserta belajar. |
+| [etc/CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Topik yang sangat terbuka untuk kontribusi. |
+| [etc/TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Kebijakan terjemahan. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Tempat meminta bantuan, cara melaporkan kerentanan, dan ekspektasi komunitas. |
 
-### Sumber Daya Cloud
+## Sebelum selesai
 
-- **Azure untuk Mahasiswa:** Kredit gratis tersedia untuk mahasiswa
-- **Microsoft Learn:** Jalur pembelajaran tambahan yang ditautkan di seluruh pelajaran
-- **Binder:** Gratis tetapi dengan sumber daya terbatas dan beberapa pembatasan jaringan
+- [ ] Hanya file berbahasa Inggris yang berubah, dan tidak ada jalur yang memuat `translations` atau `translated_images`.
+- [ ] Semua model dalam contoh yang diubah masih terkini dan disertai bukti. Model yang diganti divalidasi ulang, dan setiap contoh serta latihan yang menggunakannya dijalankan.
+- [ ] Setiap pemeriksaan dilaporkan dengan label buktinya.
+- [ ] `git diff --check` bersih dan semua tautan baru berfungsi.
+- [ ] Tidak ada rahasia, endpoint, atau data pribadi dalam kode, notebook, maupun keluaran yang disimpan.
+- [ ] Changelog diperbarui jika perubahan tersebut akan diketahui oleh peserta belajar.
 
-### Opsi Eksekusi Kode
+## Bantuan dan tata kelola
 
-1. **Lokal (Direkomendasikan):** Kontrol penuh, kinerja terbaik, dukungan GPU
-2. **GitHub Codespaces:** VS Code berbasis cloud, bagus untuk akses cepat
-3. **Binder:** Jupyter berbasis browser, gratis tetapi terbatas
-4. **Notebook Azure ML:** Opsi perusahaan dengan dukungan GPU
-5. **Google Colab:** Unggah notebook secara individual, tersedia tier GPU gratis
-
-### Bekerja dengan Notebook
-
-- Notebook dirancang untuk dijalankan sel demi sel untuk pembelajaran
-- Banyak notebook mengunduh dataset saat pertama kali dijalankan (mungkin memakan waktu)
-- Beberapa model membutuhkan GPU untuk waktu pelatihan yang wajar
-- Model yang sudah dilatih digunakan jika memungkinkan untuk mengurangi kebutuhan komputasi
-
-### Pertimbangan Kinerja
-
-- Pelajaran computer vision lanjutan (CNN, GAN) diuntungkan dari GPU
-- Pelajaran NLP transformer mungkin membutuhkan RAM yang signifikan
-- Pelatihan dari awal bersifat edukatif tetapi memakan waktu
-- Contoh transfer learning meminimalkan waktu pelatihan
+Gunakan GitHub Issues untuk kesalahan dan permintaan, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) serta [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) untuk pertanyaan, dan [SECURITY.md](./SECURITY.md) untuk melaporkan kerentanan secara privat. Proyek ini mengikuti [Microsoft Open Source Code of Conduct](./CODE_OF_CONDUCT.md). Kontribusi memerlukan Microsoft Contributor License Agreement.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang penting, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

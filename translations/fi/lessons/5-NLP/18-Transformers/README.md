@@ -1,112 +1,116 @@
-# Huomiomekanismit ja Transformerit
+# Huomiointimekanismit ja Transformer-mallit
 
 ## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-Yksi NLP:n tärkeimmistä ongelmista on **konekäännös**, olennainen tehtävä, joka on pohjana esimerkiksi Google Kääntäjälle. Tässä osiossa keskitymme konekäännökseen tai yleisemmin mihin tahansa *sekvenssi-sekvenssi*-tehtävään (jota kutsutaan myös **lauseen muunnokseksi**).
+Yksi NLP-alan tärkeimmistä ongelmista on **konekääntäminen**, olennainen tehtävä, joka on esimerkiksi Google Kääntäjän kaltaisten työkalujen taustalla. Tässä osiossa keskitymme konekääntämiseen tai yleisemmin mihin tahansa *sekvenssistä sekvenssiin* tehtävään (jota kutsutaan myös **lauseen transduktioksi**).
 
-RNN:ien avulla sekvenssi-sekvenssi toteutetaan kahdella toistuvalla verkolla, joissa yksi verkko, **enkooderi**, tiivistää syötteen piilotilaan, kun taas toinen verkko, **dekooderi**, purkaa tämän piilotilan käännetyksi tulokseksi. Tässä lähestymistavassa on kuitenkin muutamia ongelmia:
+RNN-verkoissa sekvenssistä sekvenssiin -malli toteutetaan kahdella rekurrentilla verkolla. Toinen verkko, **enkooderi**, tiivistää syötesekvenssin piilotilaksi, kun taas toinen verkko, **dekooderi**, purkaa tämän piilotilan käännetyksi tulokseksi. Tähän lähestymistapaan liittyy muutamia ongelmia:
 
-* Enkooderin verkon lopputila ei muista hyvin lauseen alkua, mikä heikentää mallin laatua pitkien lauseiden kohdalla.
-* Kaikilla sekvenssin sanoilla on sama vaikutus tulokseen. Todellisuudessa tietyillä sanoilla syötteessä on usein suurempi vaikutus kuin toisilla.
+* Enkooderiverkon viimeisen tilan on vaikea muistaa lauseen alkua, mikä heikentää mallin laatua pitkien lauseiden kohdalla
+* Kaikki sekvenssin sanat vaikuttavat tulokseen yhtä paljon. Todellisuudessa tietyt syötesekvenssin sanat vaikuttavat kuitenkin usein toisia enemmän sekventiaalisiin tuloksiin.
 
-**Huomiomekanismit** tarjoavat tavan painottaa kunkin syötevektorin kontekstuaalista vaikutusta RNN:n kunkin ennusteen kohdalla. Tämä toteutetaan luomalla oikoteitä syötteen RNN:n välitilojen ja tuloksen RNN:n välille. Näin ollen, kun tuotetaan ulostulosymbolia y<sub>t</sub>, otamme huomioon kaikki syötteen piilotilat h<sub>i</sub>, eri painokertoimilla &alpha;<sub>t,i</sub>.
+**Huomiointimekanismit** mahdollistavat sen, että RNN:n kukin syötevektori saa oman painonsa kunkin tulosennusteen kontekstissa. Tämä toteutetaan luomalla oikopolkuja syöte-RNN:n ja tulos-RNN:n välitilojen välille. Näin tulossymbolia y tuotettaessa<sub>t</sub>otamme huomioon kaikki syötteen piilotilat h<sub>i</sub>eri painokertoimilla &alpha;<sub>t,i</sub>.
 
-![Kuva, joka näyttää enkooderi/dekooderi-mallin additiivisella huomiokerroksella](../../../../../translated_images/fi/encoder-decoder-attention.7a726296894fb567.webp)
+![Kuva enkooderi-/dekooderimallista, jossa on additiivinen huomiointikerros](../../../../../translated_images/fi/encoder-decoder-attention.7a726296894fb567.webp)
 
-> Enkooderi-dekooderi-malli additiivisella huomiomekanismilla [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), lainattu [tästä blogikirjoituksesta](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> Enkooderi-dekooderimalli, jossa on additiivinen huomiointimekanismi, teoksessa [Bahdanau ym., 2015](https://arxiv.org/pdf/1409.0473.pdf), lainattu [tästä blogikirjoituksesta](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-Huomiomatriisi {&alpha;<sub>i,j</sub>} edustaa sitä, kuinka paljon tietyt syötteen sanat vaikuttavat tietyn sanan tuottamiseen ulostulosekvenssissä. Alla on esimerkki tällaisesta matriisista:
+Huomiointimatriisi {&alpha;<sub>i,j</sub>} kuvaisi sitä, kuinka paljon tietyt syötesanat vaikuttavat tietyn sanan tuottamiseen tulosssekvenssissä. Alla on esimerkki tällaisesta matriisista:
 
-![Kuva, joka näyttää esimerkkikohdistuksen RNNsearch-50:llä, otettu Bahdanau - arviz.org](../../../../../translated_images/fi/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Kuva esimerkkikohdistuksesta, jonka RNNsearch-50 löysi; lähde: Bahdanau – arviz.org](../../../../../translated_images/fi/bahdanau-fig3.09ba2d37f202a6af.webp)
 
-> Kuva [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Fig.3)
+> Kuva lähteestä [Bahdanau ym., 2015](https://arxiv.org/pdf/1409.0473.pdf) (kuva 3)
 
-Huomiomekanismit ovat vastuussa monista nykyisistä tai lähes nykyisistä huipputason NLP-malleista. Huomion lisääminen kuitenkin kasvattaa merkittävästi mallin parametrien määrää, mikä johti RNN:ien skaalausongelmiin. RNN:ien keskeinen rajoite on, että mallien toistuva luonne tekee koulutuksen eräajosta ja rinnakkaistamisesta haastavaa. RNN:ssä jokainen sekvenssin elementti täytyy käsitellä järjestyksessä, mikä tarkoittaa, että sitä ei voi helposti rinnakkaistaa.
+Huomiointimekanismit ovat merkittävässä roolissa NLP:n nykyisessä ja lähes nykyisessä huipputasossa. Huomioinnin lisääminen kasvattaa kuitenkin huomattavasti mallin parametrien määrää, mikä johti RNN-verkkojen skaalautuvuusongelmiin. RNN-verkkojen skaalaamisen keskeinen rajoite on mallien rekurrentti luonne, joka vaikeuttaa koulutuksen eräajoa ja rinnakkaistamista. RNN-verkossa sekvenssin jokainen alkio on käsiteltävä järjestyksessä, joten käsittelyä ei voi helposti rinnakkaistaa.
 
-![Enkooderi Dekooderi Huomiolla](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Enkooderi lukee kiinalaisia merkkejä, kun taas dekooderi tuottaa englanninkielisen ilmauksen "Knowledge is power".](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
-> Kuva [Googlen blogista](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
+> Kuva lähteestä [Googlen blogi](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-Huomiomekanismien käyttöönotto yhdessä tämän rajoitteen kanssa johti nykyisten huipputason Transformer-mallien luomiseen, kuten BERT ja Open-GPT3.
+Huomiointimekanismien käyttöönotto yhdessä tämän rajoitteen kanssa johti nykyisin tuntemiemme ja käyttämiemme Transformer-mallien kehittämiseen, BERTistä (2018) suurten kielimallien GPT-perheeseen.
 
 ## Transformer-mallit
 
-Yksi transformereiden keskeisistä ideoista on välttää RNN:ien sekventiaalinen luonne ja luoda malli, joka on rinnakkaistettavissa koulutuksen aikana. Tämä saavutetaan kahdella idealla:
+Yksi Transformereiden keskeisistä ajatuksista on välttää RNN-verkkojen sekventiaalinen luonne ja luoda malli, jonka koulutus voidaan rinnakkaistaa. Tämä toteutetaan kahdella tavalla:
 
-* positionaalinen koodaus
-* itsehuomiomekanismin käyttö kuvioiden tunnistamiseen RNN:ien (tai CNN:ien) sijaan (siksi paperi, joka esittelee transformerit, on nimeltään *[Attention is all you need](https://arxiv.org/abs/1706.03762)*)
+* paikkakoodaus
+* käyttämällä itsehuomiointimekanismia kuvioiden tunnistamiseen RNN-verkkojen sijaan (tai CNN-verkkojen) (siksi Transformerit esittelevän artikkelin nimi on *[Attention is all you need](https://arxiv.org/abs/1706.03762)*
 
-### Positionaalinen koodaus/Upotus
+### Paikkakoodaus/upotus
 
-Positionaalisen koodauksen idea on seuraava. 
-1. RNN:ien käytössä tokenien suhteellinen sijainti edustetaan askelten määrällä, eikä sitä tarvitse eksplisiittisesti esittää. 
-2. Kun siirrytään huomioon, tokenien suhteelliset sijainnit sekvenssissä täytyy tietää. 
-3. Positionaalisen koodauksen saamiseksi täydennämme token-sekvenssiä sekvenssin token-sijaintien sekvenssillä (esim. numerot 0,1, ...).
-4. Sekoitetaan token-sijainti tokenin upotusvektoriin. Position (kokonaisluku) voidaan muuntaa vektoriksi eri tavoilla:
+Paikkakoodauksen idea on seuraava. 
+1. RNN-verkkoja käytettäessä tokenien suhteellinen sijainti esitetään askelten määrällä, joten sitä ei tarvitse esittää erikseen. 
+2. Kun siirrymme käyttämään huomiointia, meidän on kuitenkin tiedettävä tokenien suhteelliset sijainnit sekvenssissä. 
+3. Paikkakoodaus muodostetaan lisäämällä tokenisekvenssiin toinen sekvenssi, joka sisältää tokenien sijainnit sekvenssissä (eli lukujonon 0, 1, 2, ...; alla olevassa kuvassa laskenta alkaa luvusta 1, mutta tapa toimii samalla tavalla).
+4. Tämän jälkeen yhdistämme tokenin sijainnin tokenin upotusvektoriin. Muuntaaksemme sijainnin (kokonaisluvun) vektoriksi voimme käyttää erilaisia lähestymistapoja:
 
-* Koulutettava upotus, kuten token-upotus. Tämä on lähestymistapa, jota tarkastelemme tässä. Sovellamme upotuskerroksia sekä tokeneihin että niiden sijainteihin, jolloin saadaan samankokoiset upotusvektorit, jotka sitten lisätään yhteen.
-* Kiinteä positionaalinen koodausfunktio, kuten alkuperäisessä paperissa ehdotettiin.
+* Opittava upotus, joka muistuttaa tokenin upotusta. Tässä käytämme tätä lähestymistapaa. Käytämme upotuskerroksia sekä tokeneille että niiden sijainneille, jolloin saadaan samankokoiset upotusvektorit, jotka sitten lasketaan yhteen.
+* Kiinteä paikkakoodausfunktio, kuten alkuperäisessä artikkelissa ehdotetaan.
 
-<img src="../../../../../translated_images/fi/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/fi/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
-> Kuva kirjoittajalta
+> Kuva: kirjoittaja
 
-Tuloksena saadaan positionaalinen upotus, joka upottaa sekä alkuperäisen tokenin että sen sijainnin sekvenssissä.
+Paikkaupottamisen tuloksena saamme upotuksen, joka sisältää sekä alkuperäisen tokenin että sen sijainnin sekvenssissä.
 
-### Monipäinen itsehuomio
+### Monipäinen itsehuomiointi
 
-Seuraavaksi täytyy tunnistaa kuvioita sekvenssissä. Tätä varten transformerit käyttävät **itsehuomiomekanismia**, joka on käytännössä huomio, joka kohdistetaan samaan sekvenssiin syötteenä ja tuloksena. Itsehuomion soveltaminen mahdollistaa **kontekstin** huomioimisen lauseessa ja sen, mitkä sanat liittyvät toisiinsa. Esimerkiksi se auttaa tunnistamaan, mihin sanat kuten *se* viittaavat, ja ottaa kontekstin huomioon:
+Seuraavaksi meidän on tunnistettava sekvenssin kuvioita. Tätä varten Transformerit käyttävät **itsehuomiointi** mekanismia, joka on käytännössä huomiointia, jota sovelletaan samaan sekvenssiin sekä syötteenä että tuloksena. Itsehuomioinnin avulla voimme ottaa huomioon **kontekstin** lauseessa ja havaita, mitkä sanat liittyvät toisiinsa. Sen avulla voimme esimerkiksi nähdä, mihin sanoihin koreferenssit viittaavat, kuten sana *se*, ja ottaa huomioon myös kontekstin:
 
-![](../../../../../translated_images/fi/CoreferenceResolution.861924d6d384a7d6.webp)
+![Lauseessa "Eläin ei ylittänyt katua, koska se oli liian väsynyt" sanan "se" huomio kohdistuu vahvimmin sanaan "eläin". Kun "väsynyt" vaihtuu sanaksi "leveä", huomio kohdistuu vahvimmin sanaan "katu".](../../../../../translated_images/fi/CoreferenceResolution.861924d6d384a7d6.webp)
 
-> Kuva [Googlen blogista](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
+> Kuva lähteestä [Google Blog](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-Transformereissa käytetään **monipäistä huomiota**, jotta verkko pystyy tunnistamaan useita erilaisia riippuvuuksia, kuten pitkäaikaisia vs. lyhytaikaisia sanasuhteita, korrelaatioita vs. jotain muuta jne.
+Transformereissa käytämme **monipäistä huomiointia** jotta verkko pystyy tunnistamaan useita erilaisia riippuvuuksia, kuten pitkän ja lyhyen aikavälin sanasuhteita, koreferensseja ja muita yhteyksiä.
 
-[TensorFlow Notebook](TransformersTF.ipynb) sisältää lisää yksityiskohtia transformer-kerrosten toteutuksesta.
+[TensorFlow-muistikirja](TransformersTF.ipynb) sisältää lisätietoja Transformer-kerrosten toteutuksesta.
 
-### Enkooderi-Dekooderi Huomio
+### Enkooderi-dekooderi-huomiointi
 
-Transformereissa huomiota käytetään kahdessa paikassa:
+Transformereissa huomiointia käytetään kahdessa kohdassa:
 
-* Kuvioiden tunnistamiseen syötetekstissä itsehuomion avulla
-* Sekvenssien kääntämiseen - se on huomio-kerros enkooderin ja dekooderin välillä.
+* syötetextin kuvioiden tunnistamiseen itsehuomioinnin avulla
+* sekvenssin kääntämiseen – kyseessä on enkooderin ja dekooderin välinen huomiointikerros.
 
-Enkooderi-dekooderi huomio on hyvin samanlainen kuin RNN:ien huomiomekanismi, kuten tämän osion alussa kuvattiin. Tämä animoitu diagrammi selittää enkooderi-dekooderi huomion roolin.
+Enkooderi-dekooderi-huomiointi muistuttaa hyvin paljon RNN-verkoissa käytettävää huomiointimekanismia, joka kuvattiin tämän osion alussa. Tämä animoitu kaavio havainnollistaa enkooderi-dekooderi-huomioinnin toimintaa.
 
-![Animoitu GIF, joka näyttää, miten arvioinnit suoritetaan transformer-malleissa.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![Animoitu GIF-kuva, joka näyttää, miten arvioinnit tehdään Transformer-malleissa.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Koska jokainen syötteen sijainti kartoitetaan itsenäisesti jokaiseen tuloksen sijaintiin, transformerit voivat rinnakkaistaa paremmin kuin RNN:t, mikä mahdollistaa paljon suuremmat ja ilmaisukykyisemmät kielimallit. Jokainen huomiopää voidaan käyttää oppimaan erilaisia sanasuhteita, jotka parantavat NLP-tehtäviä.
+Koska kukin syötepaikka yhdistetään itsenäisesti kuhunkin tulospaikkaan, Transformerit voidaan rinnakkaistaa paremmin kuin RNN-verkot. Tämä mahdollistaa paljon suuremmat ja ilmaisuvoimaisemmat kielimallit. Kutakin huomiointipäätä voidaan käyttää oppimaan erilaisia sanasuhteita, mikä parantaa jatkokäsittelyn NLP-tehtäviä.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) on erittäin suuri monikerroksinen transformer-verkko, jossa on 12 kerrosta *BERT-base*-mallissa ja 24 kerrosta *BERT-large*-mallissa. Malli esikoulutetaan ensin suurella tekstikorpuksella (Wikipedia + kirjat) käyttämällä valvomatonta koulutusta (ennustamalla peitettyjä sanoja lauseessa). Esikoulutuksen aikana malli omaksuu merkittävän määrän kielen ymmärrystä, jota voidaan hyödyntää muilla aineistoilla hienosäädön avulla. Tätä prosessia kutsutaan **siirto-oppimiseksi**.
+**BERT** (Bidirectional Encoder Representations from Transformers) on erittäin suuri, 12-kerroksinen monikerroksinen Transformer-verkko, jossa on *BERT-base-mallissa*, ja 24 kerrosta *BERT-large-mallissa*. Malli esikoulutetaan ensin suurella tekstiaineistolla (Wikipedialla ja kirjoilla) käyttäen ohjaamatonta koulutusta (ennustamalla lauseen peitettyjä sanoja). Esikoulutuksen aikana malli omaksuu huomattavan määrän kielitietoa, jota voidaan sen jälkeen hyödyntää muiden aineistojen kanssa hienosäädön avulla. Tätä prosessia kutsutaan **siirto-oppimiseksi**.
 
-![kuva osoitteesta http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/fi/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![BERT saa syötteeksi lauseen, jossa yksi sana on peitetty, ja ennustaa sanan peitetyn kohdan tuloksen perusteella.](../../../../../translated_images/fi/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
 > Kuva [lähde](http://jalammar.github.io/illustrated-bert/)
 
-## ✍️ Harjoitukset: Transformerit
+## ✍️ Harjoitukset: Transformer-mallit
 
-Jatka oppimista seuraavissa muistikirjoissa:
+Jatka opiskelua seuraavissa muistikirjoissa:
 
-* [Transformerit PyTorchilla](TransformersPyTorch.ipynb)
-* [Transformerit TensorFlow'lla](TransformersTF.ipynb)
+* [Transformer-mallit PyTorchissa](TransformersPyTorch.ipynb)
+* [Transformer-mallit TensorFlow'ssa](TransformersTF.ipynb)
 
 ## Yhteenveto
 
-Tässä oppitunnissa opit Transformereista ja Huomiomekanismeista, jotka ovat olennaisia työkaluja NLP:n työkalupakissa. Transformer-arkkitehtuureista on monia variaatioita, kuten BERT, DistilBERT, BigBird, OpenGPT3 ja muita, joita voidaan hienosäätää. [HuggingFace-paketti](https://github.com/huggingface/) tarjoaa alustan monien näiden arkkitehtuurien kouluttamiseen sekä PyTorchilla että TensorFlow'lla.
+Tässä oppitunnissa tutustuit Transformereihin ja huomiointimekanismeihin, jotka ovat olennaisia työkaluja NLP:n työkalupakissa. Transformer-arkkitehtuureista on monia muunnelmia, kuten BERT, DistilBERT, BigBird ja GPT, joita voidaan hienosäätää. Paketti [HuggingFace](https://github.com/huggingface/) tarjoaa arkiston monien näiden arkkitehtuurien kouluttamiseen PyTorchilla. Transformers v5 ei enää tue TensorFlow'ta, joten [TensorFlow-muistikirjassa](TransformersTF.ipynb) toteutetaan Kerasilla Transformer-lohko eikä siinä käytetä Hugging Face -malleja.
 
 ## 🚀 Haaste
 
 ## [Jälkikysely](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Kertaus & Itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* [Blogikirjoitus](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), joka selittää klassisen [Attention is all you need](https://arxiv.org/abs/1706.03762) -paperin transformereista.
-* [Blogikirjoitusten sarja](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) transformereista, joka selittää arkkitehtuurin yksityiskohtaisesti.
+* [Blogikirjoitus](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), jossa selitetään klassinen artikkeli [Attention is all you need](https://arxiv.org/abs/1706.03762) Transformereista.
+* [Blogikirjoitusten sarja](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) Transformereista, jonka arkkitehtuuri selitetään yksityiskohtaisesti.
 
 ## [Tehtävä](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

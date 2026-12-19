@@ -1,136 +1,146 @@
-# Objektų atpažinimas
+# Objektų aptikimas
 
-Vaizdų klasifikavimo modeliai, su kuriais dirbome iki šiol, paimdavo vaizdą ir pateikdavo kategorinį rezultatą, pavyzdžiui, klasę „skaičius“ MNIST problemos atveju. Tačiau daugeliu atvejų mums nepakanka žinoti, kad paveikslėlyje yra objektų – norime nustatyti jų tikslią vietą. Būtent tai ir yra **objektų atpažinimo** esmė.
+Iki šiol nagrinėti vaizdų klasifikavimo modeliai priimdavo vaizdą ir pateikdavo kategorinį rezultatą, pavyzdžiui, klasę „skaičius“ MNIST užduotyje. Tačiau dažnai norime ne tik sužinoti, kad vaizde pavaizduoti objektai – norime nustatyti tikslią jų vietą. Būtent tai ir yra **objektų aptikimas**.
 
-## [Prieš paskaitą: testas](https://ff-quizzes.netlify.app/en/ai/quiz/21)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ai/quiz/21)
 
-![Objektų atpažinimas](../../../../../translated_images/lt/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
+![Objektų aptikimas](../../../../../translated_images/lt/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
 
 > Vaizdas iš [YOLO v2 svetainės](https://pjreddie.com/darknet/yolov2/)
 
-## Naivus požiūris į objektų atpažinimą
+## Naivus objektų aptikimo būdas
 
-Tarkime, norime rasti katę paveikslėlyje. Labai naivus požiūris į objektų atpažinimą būtų toks:
+Tarkime, norime vaizde rasti katę. Labai naivus objektų aptikimo būdas būtų toks:
 
-1. Suskaidyti paveikslėlį į daugybę plytelių.
-2. Atlikti vaizdų klasifikavimą kiekvienoje plytelėje.
-3. Tos plytelės, kurios duoda pakankamai aukštą aktyvaciją, gali būti laikomos turinčiomis ieškomą objektą.
+1. Padalyti vaizdą į kelias sritis
+2. Kiekvienai sričiai pritaikyti vaizdo klasifikavimą.
+3. Sritis, kuriose aktyvacija pakankamai didelė, galima laikyti turinčiomis ieškomą objektą.
 
-![Naivus objektų atpažinimas](../../../../../translated_images/lt/naive-detection.e7f1ba220ccd08c6.webp)
+![Naivus objektų aptikimas](../../../../../translated_images/lt/naive-detection.e7f1ba220ccd08c6.webp)
 
-> *Vaizdas iš [užduočių sąsiuvinio](ObjectDetection-TF.ipynb)*
+> *Vaizdas iš [Praktinių užduočių bloknoto](ObjectDetection.ipynb)*
 
-Tačiau šis metodas yra toli gražu ne idealus, nes leidžia algoritmui labai netiksliai nustatyti objekto ribas. Norint tiksliau nustatyti vietą, reikia atlikti tam tikrą **regresiją**, kad būtų galima prognozuoti ribų koordinates – tam reikalingi specifiniai duomenų rinkiniai.
+Tačiau šis būdas toli gražu nėra idealus, nes pagal jį algoritmas objekto aprėpiantįjį stačiakampį gali nustatyti tik labai netiksliai. Norint nustatyti tikslesnę vietą, reikia taikyti tam tikrą **regresiją** aprėpiančiųjų stačiakampių koordinatėms numatyti – tam reikia specialių duomenų rinkinių.
 
-## Regresija objektų atpažinimui
+## Regresija objektams aptikti
 
-[Šis tinklaraščio įrašas](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) puikiai paaiškina, kaip atpažinti formas.
+[Šiame tinklaraščio įraše](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) pateikiamas puikus, lengvai suprantamas įvadas į formų aptikimą.
 
-## Duomenų rinkiniai objektų atpažinimui
+## Objektų aptikimo duomenų rinkiniai
 
-Galite susidurti su šiais duomenų rinkiniais:
+Šiai užduočiai galite susidurti su šiais duomenų rinkiniais:
 
 * [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) – 20 klasių
-* [COCO](http://cocodataset.org/#home) – Įprasti objektai kontekste. 80 klasių, ribų dėžutės ir segmentavimo kaukės
+* [COCO](http://cocodataset.org/#home) – „Common Objects in Context“. 80 klasių, aprėpiantieji stačiakampiai ir segmentavimo kaukės
 
 ![COCO](../../../../../translated_images/lt/coco-examples.71bc60380fa6cceb.webp)
 
-## Objektų atpažinimo metrikos
+## Objektų aptikimo metrikos
 
-### Sankirta per sąjungą (Intersection over Union)
+### Sankirtos ir sąjungos santykis
 
-Vaizdų klasifikavimui lengva išmatuoti, kaip gerai veikia algoritmas, tačiau objektų atpažinimui reikia įvertinti tiek klasės teisingumą, tiek numatytos ribų dėžutės vietos tikslumą. Pastarajam naudojama vadinamoji **Sankirta per sąjungą** (IoU), kuri matuoja, kaip gerai sutampa dvi dėžutės (arba dvi savavališkos sritys).
+Vaizdų klasifikavimo atveju nesunku išmatuoti algoritmo veikimą, o objektų aptikimo atveju reikia įvertinti ir klasės nustatymo teisingumą, ir numatytos aprėpties vietos tikslumą. Pastarajam įvertinti naudojame vadinamąjį **sankirtos ir sąjungos santykį** (IoU), kuris parodo, kiek sutampa du stačiakampiai (arba dvi bet kokios sritys) .
 
 ![IoU](../../../../../translated_images/lt/iou_equation.9a4751d40fff4e11.webp)
 
-> *2 paveikslas iš [puikaus tinklaraščio apie IoU](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
+> *2 paveikslas iš [šio puikaus tinklaraščio įrašo apie IoU](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
 
-Idėja paprasta – padalijame dviejų figūrų sankirtos plotą iš jų sąjungos ploto. Dviem identiškoms sritims IoU būtų 1, o visiškai nesutampančioms – 0. Kitais atvejais IoU svyruos nuo 0 iki 1. Paprastai laikome tik tas ribų dėžutes, kurių IoU viršija tam tikrą vertę.
+Idėja paprasta – dviejų figūrų sankirtos plotą padalijame iš jų sąjungos ploto. Dviejų vienodų sričių IoU būtų 1, o visiškai nesikertančių sričių – 0. Kitais atvejais jis svyruoja nuo 0 iki 1. Paprastai atsižvelgiame tik į tuos aprėpiančiuosius stačiakampius, kurių IoU viršija tam tikrą reikšmę.
 
-### Vidutinė tikslumas (Average Precision)
+### Vidutinis tikslumas
 
-Tarkime, norime įvertinti, kaip gerai atpažįstama tam tikra objektų klasė $C$. Tam naudojame **Vidutinio tikslumo** metriką, kuri apskaičiuojama taip:
+Tarkime, norime išmatuoti, kaip gerai atpažįstama tam tikra objektų klasė $C$ . Tam naudojame **vidutinio tikslumo** metriką, kuri apskaičiuojama taip:
 
-1. Tikslumo ir atpažinimo kreivė rodo tikslumą priklausomai nuo atpažinimo slenksčio vertės (nuo 0 iki 1).
-2. Priklausomai nuo slenksčio, paveikslėlyje bus aptikta daugiau arba mažiau objektų, o tikslumo ir atpažinimo vertės skirsis.
+1. Tikslumo ir atkūrimo kreivė parodo tikslumą, priklausantį nuo aptikimo slenkstinės reikšmės (nuo 0 iki 1).
+2. Priklausomai nuo slenkstinės reikšmės, vaizde aptiksime daugiau arba mažiau objektų, o tikslumo ir atkūrimo reikšmės skirsis.
 3. Kreivė atrodys taip:
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png" alt="Precision-recall curve for the class Person: precision stays close to 1.0 as recall rises to about 0.8, then drops sharply toward 0.2."/>
 
 > *Vaizdas iš [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-Vidutinis tikslumas tam tikrai klasei $C$ yra plotas po šia kreive. Tiksliau, atpažinimo ašis paprastai padalijama į 10 dalių, o tikslumas vidurkinamas per visus šiuos taškus:
+Vidutinis tam tikros klasės tikslumas $C$ yra plotas po šia kreive. Tiksliau, atkūrimo ašis paprastai padalijama į 10 dalių, o tikslumas apskaičiuojamas kaip visų tų taškų vidurkis:
 
 $$
-AP = {1\over11}\sum_{i=0}^{10}\mbox{Precision}(\mbox{Recall}={i\over10})
+AP = {1\per11}\suma_{i=0}^{10}\mbox{Tikslumas}(\mbox{Atkūrimas}={i\per10})
 $$
 
 ### AP ir IoU
 
-Aptarsime tik tuos aptikimus, kurių IoU viršija tam tikrą vertę. Pavyzdžiui, PASCAL VOC duomenų rinkinyje paprastai $\mbox{IoU Threshold} = 0.5$, o COCO AP matuojamas skirtingoms $\mbox{IoU Threshold}$ vertėms.
+Atsižvelgsime tik į tuos aptikimus, kurių IoU viršija tam tikrą reikšmę. Pavyzdžiui, PASCAL VOC duomenų rinkinyje paprastai $\mbox{IoU slenkstis} = 0.5$ laikomas tokiu, o COCO AP matuojamas esant skirtingoms $\mbox{IoU slenksčio}$.
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png" alt="Precision-recall curves for the class Person at IoU thresholds from 0.50 to 0.95. The stricter the threshold, the lower the maximum recall: about 1.0 at 0.50, about 0.5 at 0.80 and almost 0 at 0.95."/>
 
 > *Vaizdas iš [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
 ### Vidutinis vidutinis tikslumas – mAP
 
-Pagrindinė objektų atpažinimo metrika vadinama **Vidutiniu vidutiniu tikslumu**, arba **mAP**. Tai yra vidutinio tikslumo vertė, vidurkinama per visas objektų klases, o kartais ir per $\mbox{IoU Threshold}$. Išsamiau apie **mAP** skaičiavimo procesą galite perskaityti
-[šiame tinklaraščio įraše](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3)), taip pat [čia su kodo pavyzdžiais](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
+Pagrindinė objektų aptikimo metrika vadinama **vidutiniu vidutiniu tikslumu**, arba **mAP**. Tai vidutinio tikslumo reikšmė, apskaičiuota kaip visų objektų klasių, o kartais ir skirtingų $\mbox{IoU slenksčio}$vidurkis. Išsamiau, kaip apskaičiuojama **mAP** aprašyta
+[šiame tinklaraščio įraše](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3), taip pat [čia pateikiami kodo pavyzdžiai](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
 
-## Skirtingi objektų atpažinimo metodai
+## Ne maksimalaus slopinimo metodas
 
-Yra dvi pagrindinės objektų atpažinimo algoritmų klasės:
+Detektoriai paprastai tam pačiam objektui numato kelis persidengiančius stačiakampius. Kad kiekvienam objektui liktų tik vienas stačiakampis, beveik kiekvienas detektorius užbaigia veikimą taikydamas **ne maksimalaus slopinimo metodą** (NMS):
 
-* **Regionų pasiūlymo tinklai** (R-CNN, Fast R-CNN, Faster R-CNN). Pagrindinė idėja – generuoti **interesų regionus** (ROI) ir per juos paleisti CNN, ieškant didžiausios aktyvacijos. Tai šiek tiek panašu į naivų metodą, išskyrus tai, kad ROI generuojami protingesniu būdu. Vienas pagrindinių tokių metodų trūkumų yra tas, kad jie yra lėti, nes reikia daug CNN klasifikatoriaus perėjimų per vaizdą.
-* **Vieno perėjimo** (YOLO, SSD, RetinaNet) metodai. Šiose architektūrose tinklas sukurtas taip, kad vienu perėjimu prognozuotų tiek klases, tiek ROI.
+1. Surikiuokite stačiakampius pagal patikimumo balą ir palikite geriausią.
+2. Atmeskite visus likusius stačiakampius, kurių IoU su paliktuoju viršija slenkstinę reikšmę (pavyzdžiui, 0,5) – greičiausiai jie aprašo tą patį objektą.
+3. Kartokite su likusiais stačiakampiais.
 
-### R-CNN: Regionais pagrįstas CNN
+Atskira **balų slenkstinė reikšmė** pašalina mažo patikimumo stačiakampius. Kartu šie du parametrai valdo kompromisą tarp nepastebėtų objektų ir klaidingų aptikimų. IoU, NMS ir AP galite įgyvendinti patys šiame [PyTorch bloknote](ObjectDetectionPyTorch.ipynb).
 
-[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) naudoja [Selektyvų paiešką](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf), kad sukurtų hierarchinę ROI regionų struktūrą, kuri vėliau perduodama per CNN funkcijų ištraukėjus ir SVM klasifikatorius, kad būtų nustatyta objekto klasė, o linijinė regresija naudojama *ribų dėžutės* koordinatėms nustatyti. [Oficialus straipsnis](https://arxiv.org/pdf/1506.01497v1.pdf)
+## Skirtingi objektų aptikimo būdai
+
+Objektų aptikimo algoritmus galima suskirstyti į dvi plačias grupes:
+
+* **Regionų pasiūlymo tinklai** (R-CNN, Fast R-CNN, Faster R-CNN). Pagrindinė idėja – generuoti **dominamas sritis** (ROI) ir apdoroti jas CNN, ieškant didžiausios aktyvacijos. Tai šiek tiek primena naivųjį būdą, tik ROI generuojamos išmaniau. Vienas pagrindinių šių metodų trūkumų – lėtumas, nes CNN klasifikatorių vaizdui reikia taikyti daug kartų.
+* **Vieno praėjimo** (YOLO, SSD, RetinaNet) metodai. Šiose architektūrose tinklas kuriamas taip, kad vienu praėjimu numatytų ir klases, ir ROI.
+
+### R-CNN: regionais pagrįstas CNN
+
+[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) naudoja [selektyviąją paiešką](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) hierarchinei ROI sričių struktūrai generuoti. Tada šios sritys perduodamos CNN požymių išskyrimo moduliams ir SVM klasifikatoriams objekto klasei nustatyti, o tiesinei regresijai – *aprėpiančiojo stačiakampio* koordinatėms nustatyti. [Oficialus straipsnis](https://arxiv.org/abs/1311.2524)
 
 ![RCNN](../../../../../translated_images/lt/rcnn1.cae407020dfb1d1f.webp)
 
-> *Vaizdas iš van de Sande et al. ICCV’11*
+> *Vaizdas iš van de Sande ir kt., ICCV’11*
 
 ![RCNN-1](../../../../../translated_images/lt/rcnn2.2d9530bb83516484.webp)
 
 > *Vaizdai iš [šio tinklaraščio](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
 
-### F-RCNN – Greitas R-CNN
+### F-RCNN – Fast R-CNN
 
-Šis metodas panašus į R-CNN, tačiau regionai apibrėžiami po konvoliucinių sluoksnių taikymo.
+Šis būdas panašus į R-CNN, tačiau sritys apibrėžiamos pritaikius konvoliucinius sluoksnius.
 
 ![FRCNN](../../../../../translated_images/lt/f-rcnn.3cda6d9bb4188875.webp)
 
 > Vaizdas iš [oficialaus straipsnio](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
 
-### Greitesnis R-CNN
+### Faster R-CNN
 
-Pagrindinė šio metodo idėja – naudoti neuroninį tinklą ROI prognozavimui – vadinamąjį *Regionų pasiūlymo tinklą*. [Straipsnis](https://arxiv.org/pdf/1506.01497.pdf), 2016
+Pagrindinė šio būdo idėja – naudoti neuroninį tinklą ROI numatyti, t. y. vadinamąjį *regionų pasiūlymo tinklą*. [Straipsnis](https://arxiv.org/pdf/1506.01497.pdf), 2016
 
 ![FasterRCNN](../../../../../translated_images/lt/faster-rcnn.8d46c099b87ef30a.webp)
 
 > Vaizdas iš [oficialaus straipsnio](https://arxiv.org/pdf/1506.01497.pdf)
 
-### R-FCN: Regionais pagrįstas visiškai konvoliucinis tinklas
+### R-FCN: regionais pagrįstas visiškai konvoliucinis tinklas
 
-Šis algoritmas yra dar greitesnis nei Greitesnis R-CNN. Pagrindinė idėja yra tokia:
+Šis algoritmas dar greitesnis už Faster R-CNN. Pagrindinė idėja tokia:
 
-1. Ištraukiame funkcijas naudodami ResNet-101.
-2. Funkcijos apdorojamos **Pozicijos jautriu rezultatų žemėlapiu**. Kiekvienas objektas iš $C$ klasių padalijamas į $k\times k$ regionus, ir mes treniruojame tinklą prognozuoti objektų dalis.
-3. Kiekvienai daliai iš $k\times k$ regionų visi tinklai balsuoja už objektų klases, ir klasė su didžiausiu balsų skaičiumi yra pasirinkta.
+1. Požymius išskiriame naudodami ResNet-101
+1. Požymiai apdorojami naudojant **padėties atžvilgiu jautrų balų žemėlapį**. Kiekvienas objektas iš $C$ klasių padalijamas į $k\kart k$ sritis, o modelis mokomas numatyti objektų dalis.
+1. Kiekvienai daliai iš $k\kart k$ sričių visi tinklai balsuoja už objektų klases, o pasirenkama daugiausia balsų surinkusi objekto klasė.
 
-![r-fcn image](../../../../../translated_images/lt/r-fcn.13eb88158b99a3da.webp)
+![r-fcn vaizdas](../../../../../translated_images/lt/r-fcn.13eb88158b99a3da.webp)
 
 > Vaizdas iš [oficialaus straipsnio](https://arxiv.org/abs/1605.06409)
 
-### YOLO – You Only Look Once
+### YOLO – pamatai tik kartą
 
-YOLO yra realaus laiko vieno perėjimo algoritmas. Pagrindinė idėja yra tokia:
+YOLO yra realiojo laiko vieno praėjimo algoritmas. Pagrindinė idėja tokia:
 
- * Vaizdas padalijamas į $S\times S$ regionus.
- * Kiekvienam regionui **CNN** prognozuoja $n$ galimų objektų, *ribų dėžutės* koordinates ir *pasitikėjimą*=*tikimybę* * IoU.
+ * Vaizdas padalijamas į $S\kart S$ sritis
+ * Kiekvienai sričiai **CNN** numato $n$ galimų objektų, *aprėpiančiojo stačiakampio* koordinates ir *patikimumo*=*tikimybę* * IoU.
 
  ![YOLO](../../../../../translated_images/lt/yolo.a2648ec82ee8bb4e.webp)
 
@@ -139,41 +149,54 @@ YOLO yra realaus laiko vieno perėjimo algoritmas. Pagrindinė idėja yra tokia:
 ### Kiti algoritmai
 
 * RetinaNet: [oficialus straipsnis](https://arxiv.org/abs/1708.02002)
-   - [PyTorch įgyvendinimas Torchvision](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
-   - [Keras įgyvendinimas](https://github.com/fizyr/keras-retinanet)
-   - [Objektų atpažinimas su RetinaNet](https://keras.io/examples/vision/retinanet/) Keras pavyzdžiuose
-* SSD (Single Shot Detector): [oficialus straipsnis](https://arxiv.org/abs/1512.02325)
+   - [PyTorch įgyvendinimas Torchvision bibliotekoje](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
+   - [Keras įgyvendinimas](https://github.com/fizyr/keras-retinanet) (istorinis, neatnaujintas nuo 2023 m. kovo)
+   - [Objektų aptikimas naudojant RetinaNet](https://keras.io/examples/vision/retinanet/) Keras pavyzdžiuose
+* SSD (vieno kadro detektorius): [oficialus straipsnis](https://arxiv.org/abs/1512.02325)
 
-## ✍️ Pratimai: Objektų atpažinimas
+### Šiuolaikiniai detektoriai
 
-Tęskite mokymąsi šiame sąsiuvinyje:
+Objektų aptikimo sritis sparčiai keičiasi, o pirmiau aptartos architektūros yra dabartinių metodų pagrindas:
 
-[ObjectDetection.ipynb](ObjectDetection.ipynb)
+* Šeima **YOLO** nuo pradinės versijos gerokai išsivystė (YOLOv2, v3, ... ir palaikomi [Ultralytics YOLO](https://docs.ultralytics.com/) modeliai). Šie modeliai populiarūs realiojo laiko taikomosiose programose, be to, juos lengva naudoti parašius vos kelias Python kodo eilutes.
+* **DETR** ([straipsnyje](https://arxiv.org/abs/2005.12872)) naudojamas transformeris, tiesiogiai numatantis fiksuoto dydžio *rinkinį* stačiakampių, todėl nereikia NMS ar rankiniu būdu kuriamų regionų pasiūlymų. Iš anksto apmokytus DETR modelius rasite [Hugging Face Transformers](https://huggingface.co/docs/transformers/tasks/object_detection) bibliotekoje.
+* Iš anksto apmokyti Faster R-CNN, RetinaNet, SSD ir kiti su COCO apmokyti detektoriai iškart pasiekiami [torchvision](https://pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection). Praktikoje dažnai pradedama nuo tokio modelio ir jis papildomai apmokomas naudojant savo duomenis.
 
-## Išvada
+## ✍️ Užduotys: objektų aptikimas
 
-Šioje pamokoje apžvelgėte įvairius būdus, kaip galima atlikti objektų atpažinimą!
+Mokykitės toliau naudodami šiuos bloknotus:
+
+* [ObjectDetection.ipynb](ObjectDetection.ipynb) – naivusis sričių skaidymo į plyteles būdas ir paprastas aprėpiančiojo stačiakampio regresijos modelis naudojant Keras.
+* [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) – nuo pradžių įgyvendinkite IoU, ne maksimalaus slopinimo metodą ir vidutinį tikslumą, o iš anksto apmokytą objektų detektorių paleiskite `torchvision` su realiu vaizdu.
+
+## Išvados
+
+Šioje pamokoje apžvelgėte įvairius objektų aptikimo būdus!
 
 ## 🚀 Iššūkis
 
-Perskaitykite šiuos straipsnius ir sąsiuvinius apie YOLO ir išbandykite juos patys:
+Perskaitykite šiuos straipsnius ir bloknotus apie YOLO. Jie yra istoriniai: juose aptariami originalusis YOLO ir YOLOv2, naudojamas Keras 2 ir TensorFlow 1 laikotarpio kodas, neatnaujintas nuo 2023 m. Tad skaitykite juos norėdami suprasti idėjas, o ne vykdyti kodą. Jei norite patys išbandyti detektorių, naudokite iš anksto apmokytus torchvision modelius, pateiktus [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) arba palaikomus [Ultralytics YOLO](https://docs.ultralytics.com/models/) modelius.
 
-* [Puikus tinklaraščio įrašas](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) apie YOLO
+* [Geras tinklaraščio įrašas](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) apie YOLO (2018)
  * [Oficiali svetainė](https://pjreddie.com/darknet/yolo/)
- * Yolo: [Keras įgyvendinimas](https://github.com/experiencor/keras-yolo2), [žingsnis po žingsnio sąsiuvinis](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
- * Yolo v2: [Keras įgyvendinimas](https://github.com/experiencor/keras-yolo2), [žingsnis po žingsnio sąsiuvinis](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo: [Keras įgyvendinimas](https://github.com/experiencor/keras-yolo2) (istorinis, paskutinį kartą atnaujintas 2023 m. kovą), [nuoseklus bloknotas](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo v2: [Keras įgyvendinimas](https://github.com/experiencor/keras-yolo2) (istorinis), [nuoseklus bloknotas](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
 
-## [Po paskaitos: testas](https://ff-quizzes.netlify.app/en/ai/quiz/22)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ai/quiz/22)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-* [Objektų atpažinimas](https://tjmachinelearning.com/lectures/1718/obj/) Nikhil Sardana
-* [Geras objektų atpažinimo algoritmų palyginimas](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
-* [Giliųjų mokymosi algoritmų apžvalga objektų atpažinimui](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
-* [Žingsnis po žingsnio įvadas į pagrindinius objektų atpažinimo algoritmus](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
-* [Greitesnio R-CNN įgyvendinimas Python kalba objektų atpažinimui](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
+* [Objektų aptikimas](https://tjmachinelearning.com/lectures/1718/obj/) parengė Nikhil Sardana
+* [Geras objektų aptikimo algoritmų palyginimas](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
+* [Objektų aptikimo giliojo mokymosi algoritmų apžvalga](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
+* [Žingsnis po žingsnio: įvadas į pagrindinius objektų aptikimo algoritmus](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
+* [Faster R-CNN įgyvendinimas Python kalba objektų aptikimui](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
 
-## [Užduotis: Objektų atpažinimas](lab/README.md)
+## [Užduotis: objektų aptikimas](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

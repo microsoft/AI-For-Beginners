@@ -1,107 +1,107 @@
-# Kennisrepresentatie en Expert Systemen
+# Kennisrepresentatie en expertsystemen
 
-![Samenvatting van Symbolische AI-inhoud](../../../../translated_images/nl/ai-symbolic.715a30cb610411a6.webp)
+![Samenvatting van de inhoud over symbolische AI](../../../../translated_images/nl/ai-symbolic.715a30cb610411a6.webp)
 
-> Sketchnote door [Tomomi Imura](https://twitter.com/girlie_mac)
+> Schetsnotitie van [Tomomi Imura](https://twitter.com/girlie_mac)
 
-De zoektocht naar kunstmatige intelligentie is gebaseerd op een zoektocht naar kennis, om de wereld te begrijpen op een manier die lijkt op hoe mensen dat doen. Maar hoe kun je dit aanpakken?
+De zoektocht naar kunstmatige intelligentie is gebaseerd op het zoeken naar kennis, om de wereld te begrijpen zoals mensen dat doen. Maar hoe pak je dat aan?
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-In de vroege dagen van AI was de top-down benadering om intelligente systemen te creëren (besproken in de vorige les) populair. Het idee was om kennis van mensen te extraheren in een machine-leesbare vorm, en deze vervolgens te gebruiken om automatisch problemen op te lossen. Deze benadering was gebaseerd op twee grote ideeën:
+In de beginjaren van AI was de top-downbenadering voor het maken van intelligente systemen (besproken in de vorige les) populair. Het idee was om kennis van mensen over te brengen naar een vorm die door machines gelezen kan worden, en die vervolgens te gebruiken om problemen automatisch op te lossen. Deze benadering was gebaseerd op twee grote ideeën:
 
 * Kennisrepresentatie
 * Redeneren
 
 ## Kennisrepresentatie
 
-Een van de belangrijke concepten in Symbolische AI is **kennis**. Het is belangrijk om kennis te onderscheiden van *informatie* of *data*. Bijvoorbeeld, men kan zeggen dat boeken kennis bevatten, omdat men boeken kan bestuderen en een expert kan worden. Echter, wat boeken bevatten wordt eigenlijk *data* genoemd, en door boeken te lezen en deze data te integreren in ons wereldmodel zetten we deze data om in kennis.
+Een van de belangrijke concepten in symbolische AI is **kennis**. Het is belangrijk kennis te onderscheiden van *informatie* of *gegevens*. Je kunt bijvoorbeeld zeggen dat boeken kennis bevatten, omdat je boeken kunt bestuderen en een expert kunt worden. Wat boeken bevatten, wordt echter eigenlijk *gegevens*, genoemd; door boeken te lezen en deze gegevens in ons wereldmodel te integreren, zetten we ze om in kennis.
 
-> ✅ **Kennis** is iets dat in ons hoofd zit en onze begrip van de wereld vertegenwoordigt. Het wordt verkregen door een actief **leerproces**, dat stukjes informatie die we ontvangen integreert in ons actieve wereldmodel.
+> ✅ **Kennis** is iets wat in ons hoofd zit en ons begrip van de wereld weergeeft. Ze wordt verkregen door een actief **leer** proces, waarbij stukjes informatie die we ontvangen worden geïntegreerd in ons actieve wereldmodel.
 
-Meestal definiëren we kennis niet strikt, maar stemmen het af met andere gerelateerde concepten met behulp van de [DIKW-piramide](https://en.wikipedia.org/wiki/DIKW_pyramid). Deze bevat de volgende concepten:
+Meestal definiëren we kennis niet strikt, maar brengen we die in verband met andere verwante concepten met behulp van de [DIKW-piramide](https://en.wikipedia.org/wiki/DIKW_pyramid). Die omvat de volgende concepten:
 
-* **Data** is iets dat wordt weergegeven in fysiek medium, zoals geschreven tekst of gesproken woorden. Data bestaat onafhankelijk van mensen en kan tussen mensen worden doorgegeven.
-* **Informatie** is hoe we data interpreteren in ons hoofd. Bijvoorbeeld, wanneer we het woord *computer* horen, hebben we een bepaald begrip van wat het is.
-* **Kennis** is informatie die geïntegreerd is in ons wereldmodel. Bijvoorbeeld, zodra we leren wat een computer is, beginnen we ideeën te krijgen over hoe het werkt, hoeveel het kost, en waar het voor kan worden gebruikt. Dit netwerk van onderling verbonden concepten vormt onze kennis.
-* **Wijsheid** is nog een niveau dieper in ons begrip van de wereld, en vertegenwoordigt *meta-kennis*, bijvoorbeeld een notie over hoe en wanneer de kennis moet worden gebruikt.
+* **Gegevens** zijn iets wat is vastgelegd op een fysiek medium, zoals geschreven tekst of gesproken woorden. Gegevens bestaan onafhankelijk van mensen en kunnen tussen mensen worden doorgegeven.
+* **Informatie** is hoe we gegevens in ons hoofd interpreteren. Als we bijvoorbeeld het woord *computer*, horen, hebben we een bepaald begrip van wat het is.
+* **Kennis** is informatie die in ons wereldmodel is geïntegreerd. Zodra we bijvoorbeeld leren wat een computer is, krijgen we ideeën over hoe die werkt, hoeveel die kost en waarvoor die kan worden gebruikt. Dit netwerk van onderling verbonden concepten vormt onze kennis.
+* **Wijsheid** is nog een niveau van ons begrip van de wereld en staat voor *metakennis*, bijvoorbeeld een idee over hoe en wanneer de kennis moet worden gebruikt.
 
-<img src="../../../../translated_images/nl/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/nl/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
 *Afbeelding [van Wikipedia](https://commons.wikimedia.org/w/index.php?curid=37705247), door Longlivetheux - Eigen werk, CC BY-SA 4.0*
 
-Dus, het probleem van **kennisrepresentatie** is het vinden van een effectieve manier om kennis binnen een computer te representeren in de vorm van data, om het automatisch bruikbaar te maken. Dit kan worden gezien als een spectrum:
+Het probleem van **kennisrepresentatie** is dus een effectieve manier vinden om kennis in de vorm van gegevens in een computer weer te geven, zodat die automatisch kan worden gebruikt. Dit kan worden gezien als een spectrum:
 
 ![Spectrum van kennisrepresentatie](../../../../translated_images/nl/knowledge-spectrum.b60df631852c0217.webp)
 
-> Afbeelding door [Dmitry Soshnikov](http://soshnikov.com)
+> Afbeelding van [Dmitry Soshnikov](http://soshnikov.com)
 
-* Links zijn zeer eenvoudige typen kennisrepresentaties die effectief door computers kunnen worden gebruikt. De eenvoudigste is algoritmisch, waarbij kennis wordt weergegeven door een computerprogramma. Dit is echter niet de beste manier om kennis te representeren, omdat het niet flexibel is. Kennis in ons hoofd is vaak niet-algoritmisch.
-* Rechts zijn representaties zoals natuurlijke tekst. Dit is het krachtigst, maar kan niet voor automatisch redeneren worden gebruikt.
+* Links staan heel eenvoudige soorten kennisrepresentaties die computers effectief kunnen gebruiken. De eenvoudigste is algoritmisch: kennis wordt dan weergegeven door een computerprogramma. Dit is echter niet de beste manier om kennis weer te geven, omdat die niet flexibel is. Kennis in ons hoofd is vaak niet-algoritmisch.
+* Rechts staan representaties zoals natuurlijke tekst. Die is het krachtigst, maar kan niet worden gebruikt voor automatisch redeneren.
 
-> ✅ Denk even na over hoe jij kennis in je hoofd representeert en omzet in aantekeningen. Is er een bepaald formaat dat goed voor jou werkt om het beter te onthouden?
+> ✅ Denk even na over hoe je kennis in je hoofd weergeeft en omzet in aantekeningen. Is er een bepaalde indeling die je helpt om informatie te onthouden?
 
-## Indelen van Computer Kennisrepresentation
+## Computerrepresentaties van kennis classificeren
 
-We kunnen verschillende methoden voor computer-kennisrepresentatie indelen in de volgende categorieën:
+We kunnen verschillende methoden voor computerrepresentatie van kennis indelen in de volgende categorieën:
 
-* **Netwerkrepresentaties** zijn gebaseerd op het feit dat we een netwerk van onderling verbonden concepten in ons hoofd hebben. We kunnen proberen dezezelfde netwerken als een graaf in een computer weer te geven - een zogenaamde **semantisch netwerk**.
+* **Netwerkrepresentaties** zijn gebaseerd op het feit dat we in ons hoofd een netwerk van onderling verbonden concepten hebben. We kunnen proberen dezelfde netwerken als een graaf in een computer weer te geven: een zogenoemd **semantisch netwerk**.
 
-1. **Object-Attribute-Value triplets** of **attribuut-waarde paren**. Aangezien een graaf in een computer kan worden weergegeven als een lijst van knopen en verbindingen, kunnen we een semantisch netwerk representeren door een lijst van triplets, die objecten, attributen en waarden bevatten. Bijvoorbeeld, we bouwen de volgende triplets over programmeertalen:
+1. **Object-attribuut-waardedrietallen** of **attribuut-waardeparen**. Omdat een graaf in een computer kan worden weergegeven als een lijst met knopen en kanten, kunnen we een semantisch netwerk weergeven met een lijst drietallen die objecten, attributen en waarden bevatten. We stellen bijvoorbeeld de volgende drietallen op over programmeertalen:
 
 Object | Attribuut | Waarde
--------|-----------|-------
-Python | is | Untyped-Language
-Python | invented-by | Guido van Rossum
-Python | block-syntax | indentation
-Untyped-Language | doesn't have | type definitions
+-------|-----------|------
+Python | is | Dynamisch getypeerde taal
+Python | uitgevonden door | Guido van Rossum
+Python | bloksyntaxis | inspringing
+Dynamisch getypeerde taal | koppelt | typen tijdens runtime aan waarden
 
-> ✅ Denk na over hoe triplets kunnen worden gebruikt om andere soorten kennis te representeren.
+> ✅ Bedenk hoe drietallen kunnen worden gebruikt om andere soorten kennis weer te geven.
 
-2. **Hiërarchische representaties** benadrukken het feit dat we vaak een hiërarchie van objecten in ons hoofd creëren. Bijvoorbeeld, we weten dat een kanarie een vogel is, en dat alle vogels vleugels hebben. We hebben ook een idee welke kleur een kanarie meestal heeft, en wat hun vliegsnelheid is.
+2. **Hiërarchische representaties** benadrukken dat we in ons hoofd vaak een hiërarchie van objecten vormen. We weten bijvoorbeeld dat een kanarie een vogel is en dat alle vogels vleugels hebben. We hebben ook een idee van de kleur die een kanarie gewoonlijk heeft en hoe snel die vliegt.
 
-   - **Frame-representatie** is gebaseerd op het representeren van elk object of klasse van objecten als een **frame** dat **slots** bevat. Slots hebben mogelijke standaardwaarden, waardebeperkingen of opgeslagen procedures die kunnen worden aangeroepen om de waarde van een slot te verkrijgen. Alle frames vormen een hiërarchie vergelijkbaar met een objecthiërarchie in objectgeoriënteerde programmeertalen.
-   - **Scenario's** zijn een speciaal soort frames die complexe situaties vertegenwoordigen die zich in de tijd kunnen ontvouwen.
+   - **Framerepresentatie** is gebaseerd op het weergeven van elk object of elke klasse van objecten als een **frame** dat **slots**. bevat. Slots kunnen mogelijke standaardwaarden, waardebeperkingen of opgeslagen procedures hebben die kunnen worden aangeroepen om de waarde van een slot te verkrijgen. Alle frames vormen een hiërarchie die vergelijkbaar is met een objecthiërarchie in objectgeoriënteerde programmeertalen.
+   - **Scenario's** zijn een speciaal soort frames die complexe situaties weergeven die zich in de tijd kunnen ontvouwen.
 
 **Python**
 
-Slot | Waarde | Standaardwaarde | Interval |
------|--------|-----------------|----------|
-Name | Python | | |
-Is-A | Untyped-Language | | |
-Variable Case | | CamelCase | |
-Program Length | | | 5-5000 regels |
-Block Syntax | Indent | | |
+Slot | Waarde | Standaardwaarde | Bereik |
+-----|-------|---------------|----------|
+Naam | Python | | |
+Is-een | Dynamisch getypeerde taal | | |
+Schrijfwijze van variabelen | | CamelCase | |
+Programmalengte | | | 5-5000 regels |
+Bloksyntaxis | Inspringing | | |
 
-3. **Procedurele representaties** zijn gebaseerd op het representeren van kennis door een lijst van acties die kunnen worden uitgevoerd wanneer een bepaalde conditie optreedt.
-   - Productieregels zijn als-dan uitspraken die ons toestaan conclusies te trekken. Bijvoorbeeld, een dokter kan een regel hebben die zegt dat **ALS** een patiënt hoge koorts heeft **OF** een hoog niveau van C-reactief proteïne in bloedtest **DAN** heeft hij een ontsteking. Zodra we aan een van de condities voldoen, kunnen we een conclusie trekken over de ontsteking, en deze vervolgens gebruiken in verder redeneren.
-   - Algoritmes kunnen worden beschouwd als een andere vorm van procedurele representatie, hoewel ze bijna nooit direct worden gebruikt in kennisgebaseerde systemen.
+3. **Procedurele representaties** zijn gebaseerd op het weergeven van kennis als een lijst met acties die kunnen worden uitgevoerd wanneer een bepaalde voorwaarde optreedt.
+   - Productieregels zijn als-dan-instructies waarmee we conclusies kunnen trekken. Een voorbeeldregel zou kunnen luiden: **ALS** een dier veren heeft **DAN** classificeer het als een vogel. Regels uit de echte wereld hebben meestal uitzonderingen, dus experts moeten ze beoordelen voordat een systeem erop vertrouwt.
+   - Algoritmen kunnen worden beschouwd als een andere vorm van procedurele representatie, hoewel ze in kennisgebaseerde systemen bijna nooit rechtstreeks worden gebruikt.
 
-4. **Logica** werd oorspronkelijk voorgesteld door Aristoteles als een manier om universele menselijke kennis te representeren.
-   - Predicaatlogica als wiskundige theorie is te rijk om berekenbaar te zijn, daarom wordt normaal een deelverzameling ervan gebruikt, zoals Horn-clausules gebruikt in Prolog.
-   - Beschrijvende Logica is een familie van logische systemen die worden gebruikt om te representeren en redeneren over hiërarchieën van objecten en gedistribueerde kennisrepresentaties zoals *semantisch web*.
+4. **Logica** werd oorspronkelijk door Aristoteles voorgesteld als een manier om universele menselijke kennis weer te geven.
+   - Predicatenlogica is als wiskundige theorie te rijk om berekenbaar te zijn; daarom wordt normaal gesproken een deelverzameling ervan gebruikt, zoals de Horn-clausules die in Prolog worden gebruikt.
+   - Beschrijvingslogica is een familie van logische systemen die wordt gebruikt om hiërarchieën van objecten en gedistribueerde kennisrepresentaties zoals het *semantische web*.
 
-## Expert Systemen
+## Expertsystemen
 
-Een van de vroege successen van symbolische AI waren zogenaamde **expert systemen** - computersystemen die ontworpen waren om als een expert te functioneren in een beperkt probleemdomein. Ze waren gebaseerd op een **kennisbasis** die werd geëxtraheerd van een of meerdere menselijke experts, en ze bevatten een **inference engine** die er bovenop redeneerde.
+Een van de eerste successen van symbolische AI waren de zogenoemde **expertsystemen** — computersystemen die zijn ontworpen om als expert op te treden binnen een beperkt probleemdomein. Ze waren gebaseerd op een **kennisbank** die was samengesteld uit een of meer menselijke experts en bevatten een **inferentie-engine** die daarop redeneringen uitvoerde.
 
-![Menselijke Architectuur](../../../../translated_images/nl/arch-human.5d4d35f1bba3ab1c.webp) | ![Kennisgebaseerd Systeem](../../../../translated_images/nl/arch-kbs.3ec5c150b09fa8da.webp)
+![Menselijke architectuur](../../../../translated_images/nl/arch-human.5d4d35f1bba3ab1c.webp) | ![Kennisgebaseerd systeem](../../../../translated_images/nl/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Vereenvoudigde structuur van een menselijk neuronensysteem | Architectuur van een kennisgebaseerd systeem
+Vereenvoudigde structuur van een menselijk neuraal systeem | Architectuur van een kennisgebaseerd systeem
 
-Expert systemen zijn opgebouwd als het menselijke redeneringssysteem, dat een **korte termijn geheugen** en een **lange termijn geheugen** bevat. Op dezelfde manier onderscheiden we in kennisgebaseerde systemen de volgende componenten:
+Expertsystemen zijn opgebouwd naar het voorbeeld van het menselijke redeneersysteem, dat bestaat uit **kortetermijngeheugen** en **langetermijngeheugen**. Op vergelijkbare wijze onderscheiden we in kennisgebaseerde systemen de volgende componenten:
 
-* **Probleemgeheugen**: bevat kennis over het probleem dat op dat moment wordt opgelost, bijvoorbeeld de temperatuur of bloeddruk van een patiënt, of hij een ontsteking heeft of niet, enz. Deze kennis wordt ook wel **statische kennis** genoemd, omdat het een momentopname bevat van wat we momenteel weten over het probleem - de zogenaamde *probleemtoestand*.
-* **Kennisbasis**: vertegenwoordigt lange termijn kennis over een probleemdomein. Deze is handmatig geëxtraheerd van menselijke experts, en verandert niet van consult tot consult. Omdat het ons toestaat te navigeren van de ene probleemtoestand naar de andere, wordt het ook **dynamische kennis** genoemd.
-* **Inference engine**: orkestreert het hele proces van zoeken in de probleemtoestandruimte, stelt vragen aan de gebruiker waar nodig. Het is ook verantwoordelijk om de juiste regels te vinden die op elke toestand moeten worden toegepast.
+* **Probleemgeheugen**: bevat kennis over het probleem dat momenteel wordt opgelost, zoals de temperatuur of bloeddruk van een patiënt, of diegene een ontsteking heeft, enzovoort. Deze kennis wordt ook **statische kennis**, genoemd, omdat ze een momentopname bevat van wat we op dit moment over het probleem weten: de zogenoemde *probleemtoestand*.
+* **Kennisbank**: bevat langetermijnkennis over een probleemdomein. Deze wordt handmatig verzameld bij menselijke experts en verandert niet van de ene raadpleging naar de andere. Omdat de kennisbank ons in staat stelt van de ene probleemtoestand naar de andere te navigeren, wordt ze ook **dynamische kennis**.
+* **Inferentie-engine**: coördineert het hele proces van zoeken in de ruimte van probleemtoestanden en stelt zo nodig vragen aan de gebruiker. De engine is ook verantwoordelijk voor het vinden van de juiste regels die op elke toestand moeten worden toegepast.
 
-Als voorbeeld nemen we het volgende expertsysteem om een dier te bepalen op basis van zijn fysieke kenmerken:
+Laten we als voorbeeld het volgende expertsysteem bekijken, dat een dier bepaalt aan de hand van zijn fysieke kenmerken:
 
-![AND-OR Boom](../../../../translated_images/nl/AND-OR-Tree.5592d2c70187f283.webp)
+![EN-OF-boom](../../../../translated_images/nl/AND-OR-Tree.5592d2c70187f283.webp)
 
-> Afbeelding door [Dmitry Soshnikov](http://soshnikov.com)
+> Afbeelding van [Dmitry Soshnikov](http://soshnikov.com)
 
-Dit diagram wordt een **AND-OR boom** genoemd, en het is een grafische representatie van een set productieregels. Het tekenen van een boom is nuttig aan het begin van het extraheren van kennis van de expert. Om de kennis binnen de computer te representeren is het handiger regels te gebruiken:
+Dit diagram wordt een **EN-OF-boom**, genoemd en is een grafische weergave van een verzameling productieregels. In de beginfase van het verzamelen van kennis bij de expert is het handig om een boom te tekenen. Om de kennis in de computer weer te geven, is het handiger om regels te gebruiken:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-Je kunt opmerken dat elke conditie aan de linkerkant van de regel en de actie in essentie object-attribute-value (OAV) triplets zijn. **Werkgeheugen** bevat de set OAV-triplets die overeenkomen met het probleem dat op dat moment wordt opgelost. Een **regels-engine** zoekt naar regels waarvan een conditie is voldaan en past ze toe, door een nieuwe triplet aan het werkgeheugen toe te voegen.
+Je kunt zien dat elke voorwaarde aan de linkerkant van de regel en de actie in wezen object-attribuut-waarde (OAV-) drietallen zijn. **Werkgeheugen** bevat de verzameling OAV-drietallen die overeenkomen met het probleem dat momenteel wordt opgelost. Een **regelsengine** zoekt naar regels waarvan aan de voorwaarde is voldaan en past die toe door een volgend drietal aan het werkgeheugen toe te voegen.
 
-> ✅ Schrijf je eigen AND-OR boom over een onderwerp dat je leuk vindt!
+> ✅ Maak zelf een EN-OF-boom over een onderwerp dat je leuk vindt!
 
-### Voorwaartse versus Achterwaartse Redenering
+### Voorwaartse versus achterwaartse inferentie
 
-Het hierboven beschreven proces wordt **voorwaartse redenering** genoemd. Het begint met initiële gegevens over het probleem dat beschikbaar is in het werkgeheugen, en voert vervolgens de volgende redeneerlus uit:
+Het hierboven beschreven proces wordt **voorwaartse inferentie**. genoemd. Het begint met enkele initiële gegevens over het probleem in het werkgeheugen en voert vervolgens de volgende redeneerlus uit:
 
-1. Als het doelattribuut aanwezig is in het werkgeheugen - stop en geef het resultaat
-2. Zoek alle regels waarvan de conditie momenteel is voldaan - verkrijg **conflictset** van regels.
-3. Voer **conflictresolutie** uit - selecteer één regel die in deze stap wordt uitgevoerd. Er kunnen verschillende conflictresolutiestrategieën zijn:
-   - Selecteer de eerste toepasselijke regel in de kennisbasis
+1. Als het doelattribuut in het werkgeheugen aanwezig is, stop dan en geef het resultaat
+2. Zoek alle regels waarvan momenteel aan de voorwaarde is voldaan en stel de **conflictverzameling** van regels samen.
+3. Voer **conflictoplossing** uit: selecteer één regel die in deze stap wordt uitgevoerd. Er zijn verschillende strategieën voor conflictoplossing:
+   - Selecteer de eerste toepasbare regel in de kennisbank
    - Selecteer een willekeurige regel
-   - Selecteer een *meer specifieke* regel, d.w.z. degene die aan de meeste voorwaarden aan de "linkerkant" (LHS) voldoet
-4. Pas de geselecteerde regel toe en voeg een nieuw stuk kennis toe aan de probleemtoestand
+   - Selecteer een *specifiekere* regel, dat wil zeggen de regel die aan de meeste voorwaarden aan de linkerkant voldoet (LHS)
+4. Pas de geselecteerde regel toe en voeg een nieuw stukje kennis toe aan de probleemtoestand
 5. Herhaal vanaf stap 1.
 
-In sommige gevallen willen we echter misschien beginnen met een lege kennis over het probleem, en vragen stellen die ons helpen tot een conclusie te komen. Bijvoorbeeld, bij het stellen van een medische diagnose voeren we gewoonlijk niet alle medische analyses uit voordat we met de diagnose beginnen. We willen liever analyses uitvoeren wanneer er een beslissing genomen moet worden.
+In sommige gevallen willen we echter beginnen zonder kennis over het probleem en vragen stellen die ons naar een conclusie helpen. Bij een medische diagnose voeren we bijvoorbeeld gewoonlijk niet alle medische onderzoeken uit voordat we met de diagnose van de patiënt beginnen. We willen de onderzoeken liever uitvoeren wanneer een beslissing moet worden genomen.
 
-Dit proces kan worden gemodelleerd met **achterwaartse redenering**. Het wordt gestuurd door het **doel** - de attribuutwaarde die we proberen te vinden:
+Dit proces kan worden gemodelleerd met behulp van **achterwaartse inferentie**. Deze wordt gestuurd door het **doel** — de attribuutwaarde die we proberen te vinden:
 
-1. Selecteer alle regels die ons de waarde van een doel kunnen geven (d.w.z. met het doel aan de rechterkant ("right-hand-side")) - een conflictset
-1. Als er geen regels voor dit attribuut zijn, of als er een regel is die zegt dat we de waarde aan de gebruiker moeten vragen - vraag deze dan, anders:
-1. Gebruik conflictresolutiestrategie om een regel te selecteren die we als *hypothese* zullen gebruiken - we proberen deze te bewijzen
-1. Herhaal herhaaldelijk het proces voor alle attributen in de LHS van de regel, waarbij we proberen deze te bewijzen als doelen
-1. Als het proces op enig moment faalt - gebruik een andere regel bij stap 3.
+1. Selecteer alle regels die ons de waarde van een doel kunnen opleveren (dat wil zeggen: regels met het doel aan de RHS (‘rechterkant’)) — zo ontstaat een conflictverzameling
+1. Als er geen regels voor dit attribuut zijn, of als een regel zegt dat we de waarde aan de gebruiker moeten vragen, vraag die dan op; anders:
+1. Gebruik de strategie voor conflictoplossing om één regel te selecteren die we als *hypothese* zullen gebruiken — we proberen die te bewijzen
+1. Herhaal het proces voor alle attributen aan de LHS van de regel en probeer die als doelen te bewijzen
+1. Als het proces op enig moment mislukt, gebruik dan een andere regel bij stap 3.
 
-> ✅ In welke situaties is voorwaartse redenering geschikter? Hoe zit het met achterwaartse redenering?
+> ✅ In welke situaties is voorwaartse inferentie geschikter? En wanneer achterwaartse inferentie?
 
-### Implementeren van Expert Systemen
+### Expertsystemen implementeren
 
-Expertsystemen kunnen worden geïmplementeerd met verschillende hulpmiddelen:
+Expertsystemen kunnen met verschillende hulpmiddelen worden geïmplementeerd:
 
-* Direct programmeren in een hoge-niveau programmeertaal. Dit is niet de beste aanpak, omdat het grootste voordeel van een kennisgebaseerd systeem is dat kennis is gescheiden van inference, en potentieel een deskundige in het probleemgebied zelf regels zou moeten kunnen schrijven zonder de details van het inferentieproces te begrijpen
-* Het gebruik van een **expert systems shell**, dat wil zeggen, een systeem dat specifiek is ontworpen om gevuld te worden met kennis met behulp van een bepaalde kennisrepresentatietaal.
+* Door ze rechtstreeks te programmeren in een programmeertaal op hoog niveau. Dit is geen goed idee, omdat het belangrijkste voordeel van een kennisgebaseerd systeem is dat kennis gescheiden is van inferentie. Bovendien zou een expert op het probleemdomein mogelijk regels moeten kunnen schrijven zonder de details van het inferentieproces te begrijpen.
+* Met behulp van een **shell voor expertsystemen**, oftewel een systeem dat speciaal is ontworpen om te worden gevuld met kennis via een bepaalde kennisrepresentatietaal.
 
-## ✍️ Oefening: Dier-Redenering
+## ✍️ Oefening: inferentie over dieren
 
-Zie [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) voor een voorbeeld van het implementeren van een voorwaarts- en achterwaarts redenerend expertsysteem.
+Bekijk [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) voor een voorbeeld van een expertsysteem met voorwaartse en achterwaartse inferentie.
 
-> **Opmerking**: Dit voorbeeld is vrij eenvoudig en geeft alleen een idee van hoe een expertsysteem eruit ziet. Zodra je begint met het creëren van zo'n systeem, zal je alleen een *intelligent* gedrag ervan opmerken zodra je een bepaald aantal regels bereikt, rond de 200+. Op een gegeven moment worden regels te complex om allemaal in gedachten te houden, en op dat punt vraag je je misschien af waarom een systeem bepaalde beslissingen neemt. Echter, het belangrijke kenmerk van kennisgebaseerde systemen is dat je altijd kunt *uitleggen* hoe elke beslissing precies werd genomen.
+> **Opmerking**: Dit voorbeeld is vrij eenvoudig en geeft alleen een idee van hoe een expertsysteem eruitziet. Zodra je zo'n systeem gaat maken, zul je pas na het bereiken van een bepaald aantal regels — ongeveer 200 of meer — enig *intelligent* gedrag opmerken. Op een gegeven moment worden de regels te ingewikkeld om allemaal te onthouden en vraag je je misschien af waarom een systeem bepaalde beslissingen neemt. Een belangrijk kenmerk van kennisgebaseerde systemen is echter dat je altijd kunt *uitleggen* hoe elke beslissing precies tot stand is gekomen.
 
-## Ontologieën en het Semantisch Web
+## Ontologieën en het semantische web
 
-Aan het einde van de 20e eeuw was er een initiatief om kennisrepresentatie te gebruiken om internetbronnen te annoteren, zodat het mogelijk zou zijn bronnen te vinden die aan zeer specifieke zoekopdrachten voldoen. Deze beweging heette **Semantisch Web**, en was gebaseerd op verschillende concepten:
+Aan het einde van de twintigste eeuw was er een initiatief om kennisrepresentatie te gebruiken om internetbronnen te annoteren, zodat bronnen konden worden gevonden die overeenkwamen met zeer specifieke zoekopdrachten. Dit initiatief werd het **semantische web**, genoemd en was gebaseerd op een aantal concepten:
 
-- Een speciale kennisrepresentatie gebaseerd op **[description logics](https://en.wikipedia.org/wiki/Description_logic)** (DL). Het lijkt op frame-kennisrepresentatie, omdat het een hiërarchie van objecten met eigenschappen opbouwt, maar het heeft formele logische semantiek en inferentie. Er is een hele familie van DL's die een balans vinden tussen expressiviteit en algoritmische complexiteit van inferentie.
-- Gedistribueerde kennisrepresentatie, waarbij alle concepten worden vertegenwoordigd door een globale URI-identificator, wat het mogelijk maakt kennis-hiërarchieën te creëren die het internet overspannen.
-- Een familie van op XML gebaseerde talen voor kennisbeschrijving: RDF (Resource Description Framework), RDFS (RDF Schema), OWL (Ontology Web Language).
+- Een speciale kennisrepresentatie op basis van **[beschrijvingslogica's](https://en.wikipedia.org/wiki/Description_logic)** (DL). Deze lijkt op framerepresentatie van kennis, omdat ze een hiërarchie van objecten met eigenschappen opbouwt, maar heeft formele logische semantiek en inferentie. Er bestaat een hele familie DL's, die een afweging maken tussen expressiviteit en de algoritmische complexiteit van inferentie.
+- Gedistribueerde kennisrepresentatie, waarbij alle concepten worden weergegeven met een globale identificatiecode, een IRI genoemd, zodat kennis hiërarchieën kunnen vormen die zich over het internet uitstrekken.
+- Een familie standaarden voor kennisbeschrijving: RDF (Resource Description Framework), RDFS (RDF Schema), en OWL (Web Ontology Language). RDF kan in verschillende tekstindelingen worden geschreven, zoals Turtle en RDF/XML, dus het is niet beperkt tot XML.
 
-Een kernconcept in het Semantische Web is het concept van **Ontologie**. Dit verwijst naar een expliciete specificatie van een probleemgebied met behulp van een formele kennisrepresentatie. De eenvoudigste ontologie kan gewoon een hiërarchie van objecten in een probleemgebied zijn, maar complexere ontologieën bevatten regels die gebruikt kunnen worden voor afleiding.
+Een kernbegrip in het semantische web is het begrip **Ontologie**. Dit verwijst naar een expliciete specificatie van een probleemdomein met behulp van een formele kennisrepresentatie. De eenvoudigste ontologie kan slechts een hiërarchie van objecten in een probleemdomein zijn, maar complexere ontologieën bevatten ook regels die voor gevolgtrekkingen kunnen worden gebruikt.
 
-In het semantische web zijn alle representaties gebaseerd op triplets. Elk object en elke relatie worden uniek geïdentificeerd door de URI. Bijvoorbeeld, als we het feit willen aangeven dat deze AI Curriculum is ontwikkeld door Dmitry Soshnikov op 1 januari 2022 - hier zijn de triplets die we kunnen gebruiken:
+RDF slaat elk feit op als een **triple**: onderwerp, predicaat, object. Onderwerpen en predicaten worden meestal aangeduid met IRI's, die eruitzien als webadressen. Het object kan een IRI of een gewone waarde zijn, zoals een datum. Deze illustratieve triples geven bijvoorbeeld een aanmaakdatum en een maker:
 
-<img src="../../../../translated_images/nl/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/nl/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Hier zijn `http://www.example.com/terms/creation-date` en `http://purl.org/dc/elements/1.1/creator` enkele bekende en universeel geaccepteerde URI’s om de concepten van *maker* en *creatiedatum* uit te drukken.
+> ✅ De `example.com` identifier voor de aanmaakdatum is illustratief en geen gestandaardiseerde term. De identifier voor de maker is een term uit de Dublin Core-vocabulaire.
 
-In een complexer geval, als we een lijst van makers willen definiëren, kunnen we enkele gegevensstructuren gebruiken die in RDF zijn gedefinieerd.
+RDF-triples lijken op de object-attribuut-waarde-drietallen uit een eerder deel van deze les, maar gebruiken andere namen. Het RDF-onderwerp vervult de rol van het eerdere object, het predicaat die van het attribuut en het RDF-object die van de waarde.
 
-<img src="../../../../translated_images/nl/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+In een complexer geval kunnen we, als we een lijst van makers willen definiëren, enkele gegevensstructuren gebruiken die in RDF zijn gedefinieerd.
 
-> Diagrammen hierboven door [Dmitry Soshnikov](http://soshnikov.com)
+<img src="../../../../translated_images/nl/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-De vooruitgang in het bouwen van het Semantische Web werd enigszins afgeremd door het succes van zoekmachines en technieken voor natuurlijke taalverwerking, waarmee gestructureerde data uit tekst kan worden gehaald. Echter, in sommige gebieden zijn er nog steeds aanzienlijke inspanningen om ontologieën en kennisbanken te onderhouden. Enkele opmerkelijke projecten:
+> De bovenstaande diagrammen zijn van [Dmitry Soshnikov](http://soshnikov.com)
 
-* [WikiData](https://wikidata.org/) is een verzameling van machine-leesbare kennisbanken gekoppeld aan Wikipedia. Het merendeel van de data wordt gewonnen uit Wikipedia *InfoBoxes*, stukken gestructureerde inhoud binnen Wikipedia-pagina’s. Je kunt [query’s uitvoeren](https://query.wikidata.org/) op wikidata in SPARQL, een speciale querytaal voor het Semantische Web. Hier is een voorbeeldquery die de meest populaire oogkleuren onder mensen toont:
+De ontwikkeling van het semantische web werd enigszins afgeremd door het succes van zoekmachines en technieken voor natuurlijke taalverwerking, waarmee gestructureerde gegevens uit tekst kunnen worden gehaald. Toch wordt er op sommige gebieden nog altijd veel moeite gedaan om ontologieën en kennisbanken bij te houden. Enkele projecten die het vermelden waard zijn:
+
+* [WikiData](https://wikidata.org/) is een verzameling machineleesbare kennisbanken die bij Wikipedia horen. De meeste gegevens zijn afkomstig uit *infoboxen*, stukken gestructureerde inhoud op Wikipedia-pagina's. Je kunt [WikiData opvragen](https://query.wikidata.org/) met SPARQL, een speciale querytaal voor het semantische web. Hier is een voorbeeldquery die de populairste oogkleuren onder mensen weergeeft:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,52 +199,52 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) is een andere inspanning vergelijkbaar met WikiData.
+* [DBpedia](https://www.dbpedia.org/) is een vergelijkbaar initiatief als WikiData.
 
-> ✅ Als je wilt experimenteren met het bouwen van je eigen ontologieën, of bestaande openen, is er een geweldige visuele ontologie-editor genaamd [Protégé](https://protege.stanford.edu/). Download het of gebruik het online.
+> ✅ Als je wilt experimenteren met het bouwen van je eigen ontologieën of het openen van bestaande, is er een geweldige visuele ontologie-editor genaamd [Protégé](https://protege.stanford.edu/). Download het programma of gebruik het online.
 
-<img src="../../../../translated_images/nl/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/nl/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Web Protégé-editor geopend met de Romanov Familie-ontologie. Screenshot door Dmitry Soshnikov*
+*Web Protégé-editor geopend met de ontologie van de familie Romanov. Schermafbeelding van Dmitry Soshnikov*
 
-## ✍️ Oefening: Een Familie Ontologie
+## ✍️ Oefening: een familieontologie
 
 
-Bekijk [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) voor een voorbeeld van het gebruik van Semantische Web-technieken om redeneerwerk over familiebanden uit te voeren. We nemen een stamboom die is weergegeven in het veelgebruikte GEDCOM-formaat en een ontologie van familiebanden en bouwen een graaf van alle familiebanden voor een gegeven set individuen.
+Bekijk het [notebook over familieontologieën](FamilyOntology.ipynb) voor een voorbeeld van het gebruik van technieken uit het semantische web om over familierelaties te redeneren. We nemen een stamboom in het gangbare GEDCOM-formaat en een ontologie van familierelaties en bouwen een graaf van alle familierelaties voor een bepaalde groep personen.
 
 ## Microsoft Concept Graph
 
-In de meeste gevallen worden ontologieën zorgvuldig met de hand gemaakt. Het is echter ook mogelijk om ontologieën te **delven** uit ongestructureerde data, bijvoorbeeld uit natuurlijke taalteksten.
+In de meeste gevallen worden ontologieën zorgvuldig met de hand gemaakt. Het is echter ook mogelijk om **ontologieën af te leiden** uit ongestructureerde gegevens, bijvoorbeeld uit teksten in natuurlijke taal.
 
-Een dergelijke poging werd gedaan door Microsoft Research, en resulteerde in de [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+Microsoft Research deed een poging daartoe, die resulteerde in [Microsoft Concept Graph](https://www.microsoft.com/en-us/research/project/probase/) (het onderzoeksproject Probase).
 
-Dit is een grote verzameling entiteiten, gegroepeerd met behulp van de `is-a` erfelijkheidsrelatie. Het maakt het mogelijk vragen zoals "Wat is Microsoft?" te beantwoorden - het antwoord is dan iets van "een bedrijf met een waarschijnlijkheid van 0.87, en een merk met een waarschijnlijkheid van 0.75".
+Het is een grote verzameling entiteiten die zijn gegroepeerd op basis van een `is-a` overervingsrelatie. Hiermee kunnen vragen worden beantwoord zoals "Wat is Microsoft?" Het antwoord kan dan bijvoorbeeld zijn: "een bedrijf met een waarschijnlijkheid van 0,87 en een merk met een waarschijnlijkheid van 0,75".
 
-De grafiek is beschikbaar als REST API, of als een grote downloadbare tekstbestand die alle entiteitenparen opsomt.
+Het oorspronkelijke project publiceerde ook een downloadbaar tekstbestand met paren van entiteiten. De onderstaande oefening gebruikt ConceptNet in plaats van de oorspronkelijke Microsoft Concept Graph-API.
 
-## ✍️ Oefening: Een Conceptgrafiek
+## ✍️ Oefening: een conceptgraaf
 
-Probeer het [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) notitieboek om te zien hoe we de Microsoft Concept Graph kunnen gebruiken om nieuwsartikelen in verschillende categorieën te groeperen.
+Probeer het [notebook over de conceptgraaf](MSConceptGraph.ipynb) om te ontdekken hoe relaties in ConceptNet kunnen helpen nieuwsartikelen in verschillende categorieën in te delen.
 
 ## Conclusie
 
-Tegenwoordig wordt AI vaak beschouwd als een synoniem voor *Machine Learning* of *Neurale Netwerken*. Echter, een mens vertoont ook expliciet redeneren, iets dat momenteel niet door neurale netwerken wordt behandeld. In projecten in de echte wereld wordt expliciet redeneren nog steeds gebruikt voor taken die uitleg vereisen, of waarmee het gedrag van het systeem op een gecontroleerde manier kan worden aangepast.
+Tegenwoordig wordt AI vaak gezien als synoniem voor *machine learning* of *neurale netwerken*. Een mens redeneert echter ook expliciet, iets wat neurale netwerken momenteel niet aankunnen. In echte projecten wordt expliciet redeneren nog steeds gebruikt voor taken waarbij uitleg nodig is of waarbij het gedrag van het systeem op een gecontroleerde manier moet kunnen worden aangepast.
 
 ## 🚀 Uitdaging
 
-In het Family Ontology-notitieboek dat bij deze les hoort, is er een mogelijkheid om te experimenteren met andere familiebanden. Probeer nieuwe connecties tussen mensen in de stamboom te ontdekken.
+In het notebook over familieontologieën dat bij deze les hoort, kun je experimenteren met andere familierelaties. Probeer nieuwe verbanden tussen mensen in de stamboom te ontdekken.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/4)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Doe wat onderzoek op het internet om gebieden te ontdekken waar mensen hebben geprobeerd kennis te kwantificeren en te codificeren. Kijk naar de taxonomie van Bloom en ga terug in de geschiedenis om te leren hoe mensen probeerden hun wereld te begrijpen. Verken het werk van Linnaeus om een taxonomie van organismen te creëren, en observeer de manier waarop Dmitri Mendeleev een methode creëerde om chemische elementen te beschrijven en te groeperen. Welke andere interessante voorbeelden kun je vinden?
+Doe online onderzoek naar gebieden waarop mensen hebben geprobeerd kennis te kwantificeren en te codificeren. Bekijk de taxonomie van Bloom en ga terug in de geschiedenis om te ontdekken hoe mensen hun wereld probeerden te begrijpen. Bekijk het werk van Linnaeus aan een taxonomie van organismen en bestudeer hoe Dmitri Mendelejev een manier ontwikkelde om chemische elementen te beschrijven en te groeperen. Welke andere interessante voorbeelden kun je vinden?
 
-**Opdracht**: [Bouw een Ontologie](assignment.md)
+**Opdracht**: [Bouw een ontologie](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-Dit document is vertaald met behulp van de AI-vertalingsdienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat automatische vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal wordt beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor enige misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

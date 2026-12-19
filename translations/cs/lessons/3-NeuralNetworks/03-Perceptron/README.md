@@ -1,8 +1,8 @@
-# Úvod do neuronových sítí: Perceptron
+# Úvod do neuronových sítí: perceptron
 
 ## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ai/quiz/5)
 
-Jedním z prvních pokusů o implementaci něčeho podobného moderní neuronové síti byl projekt Franka Rosenblatta z Cornell Aeronautical Laboratory v roce 1957. Šlo o hardwarovou implementaci nazvanou "Mark-1", která byla navržena k rozpoznávání primitivních geometrických tvarů, jako jsou trojúhelníky, čtverce a kruhy.
+Jeden z prvních pokusů o implementaci něčeho podobného moderní neuronové síti uskutečnil Frank Rosenblatt z Cornell Aeronautical Laboratory v roce 1957. Šlo o hardwarovou implementaci nazvanou „Mark-1“, navrženou k rozpoznávání jednoduchých geometrických útvarů, jako jsou trojúhelníky, čtverce a kruhy.
 
 |      |      |
 |--------------|-----------|
@@ -10,39 +10,39 @@ Jedním z prvních pokusů o implementaci něčeho podobného moderní neuronov�
 
 > Obrázky [z Wikipedie](https://en.wikipedia.org/wiki/Perceptron)
 
-Vstupní obraz byl reprezentován maticí 20x20 fotobuněk, takže neuronová síť měla 400 vstupů a jeden binární výstup. Jednoduchá síť obsahovala jeden neuron, který se také nazývá **jednotka logického prahu**. Váhy neuronové sítě fungovaly jako potenciometry, které bylo nutné manuálně upravovat během fáze učení.
+Vstupní obraz byl reprezentován soustavou 20×20 fotobuněk, takže neuronová síť měla 400 vstupů a jeden binární výstup. Jednoduchá síť obsahovala jeden neuron, nazývaný také **prahová logická jednotka**. Váhy neuronové sítě fungovaly jako potenciometry, které bylo během trénování nutné nastavovat ručně.
 
-> ✅ Potenciometr je zařízení, které umožňuje uživateli upravit odpor v obvodu.
+> ✅ Potenciometr je zařízení, které uživateli umožňuje nastavit odpor v obvodu.
 
-> New York Times tehdy o perceptronu napsaly: *embryo elektronického počítače, od kterého [námořnictvo] očekává, že bude schopné chodit, mluvit, vidět, psát, reprodukovat se a být si vědomo své existence.*
+> The New York Times tehdy o perceptronu napsal: *zárodek elektronického počítače, který [the Navy] se podle očekávání bude umět pohybovat, mluvit, vidět, psát, reprodukovat, být si vědom své existence.*
 
 ## Model perceptronu
 
-Předpokládejme, že máme N vlastností v našem modelu, v takovém případě by vstupní vektor měl velikost N. Perceptron je model **binární klasifikace**, tj. dokáže rozlišit mezi dvěma třídami vstupních dat. Předpokládáme, že pro každý vstupní vektor x bude výstup našeho perceptronu buď +1, nebo -1, v závislosti na třídě. Výstup se vypočítá podle vzorce:
+Předpokládejme, že náš model má N příznaků; vstupní vektor by tedy měl velikost N. Perceptron je model **binární klasifikace** , tj. dokáže rozlišovat mezi dvěma třídami vstupních dat. Budeme předpokládat, že pro každý vstupní vektor x bude výstupem našeho perceptronu buď +1, nebo -1, podle příslušné třídy. Výstup se vypočítá podle vzorce:
 
 y(x) = f(w<sup>T</sup>x)
 
-kde f je aktivační funkce typu schod.
+kde f je skoková aktivační funkce
 
 <!-- img src="http://www.sciweavers.org/tex2img.php?eq=f%28x%29%20%3D%20%5Cbegin%7Bcases%7D%0A%20%20%20%20%20%20%20%20%20%2B1%20%26%20x%20%5Cgeq%200%20%5C%5C%0A%20%20%20%20%20%20%20%20%20-1%20%26%20x%20%3C%200%0A%20%20%20%20%20%20%20%5Cend%7Bcases%7D%20%5C%5C%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="f(x) = \begin{cases} +1 & x \geq 0 \\ -1 & x < 0 \end{cases} \\" width="154" height="50" / -->
 <img src="../../../../../translated_images/cs/activation-func.b4924007c7ce7764.webp"/>
 
 ## Trénování perceptronu
 
-Abychom perceptron natrénovali, musíme najít vektor vah w, který klasifikuje většinu hodnot správně, tj. vede k nejmenší **chybě**. Tato chyba E je definována pomocí **kritéria perceptronu** následujícím způsobem:
+K natrénování perceptronu potřebujeme najít vektor vah w, který správně klasifikuje co nejvíce hodnot, tj. vede k nejmenší **chybě**. Tato chyba E je definována **kritériem perceptronu** následujícím způsobem:
 
 E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 kde:
 
-* součet se bere přes ty tréninkové datové body i, které vedou k nesprávné klasifikaci
-* x<sub>i</sub> je vstupní data a t<sub>i</sub> je buď -1 nebo +1 pro negativní a pozitivní příklady.
+* součet se počítá přes ty trénovací datové body i, které jsou klasifikovány nesprávně
+* x<sub>i</sub> jsou vstupní data a t<sub>i</sub> je buď -1, nebo +1 pro záporné, respektive kladné příklady.
 
-Toto kritérium je považováno za funkci vah w, kterou je třeba minimalizovat. Často se používá metoda **gradientního sestupu**, při které začneme s počátečními váhami w<sup>(0)</sup> a v každém kroku aktualizujeme váhy podle vzorce:
+Toto kritérium považujeme za funkci vah w a potřebujeme je minimalizovat. Často se používá metoda zvaná **gradientní sestup** , při níž začneme s počátečními vahami w<sup>(0)</sup>a v každém kroku pak váhy aktualizujeme podle vzorce:
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Zde &eta; je tzv. **rychlost učení** a &nabla;E(w) označuje **gradient** E. Po výpočtu gradientu získáme:
+Zde &eta; je takzvaná **rychlost učení**, a &nabla;E(w) označuje **gradient** funkce E. Po výpočtu gradientu dostaneme
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
@@ -70,26 +70,31 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Závěr
 
-V této lekci jste se naučili o perceptronu, což je model binární klasifikace, a jak jej natrénovat pomocí vektoru vah.
+V této lekci jste se seznámili s perceptronem, modelem binární klasifikace, a naučili jste se jej trénovat pomocí vektoru vah.
 
 ## 🚀 Výzva
 
-Pokud si chcete zkusit vytvořit vlastní perceptron, zkuste [tento lab na Microsoft Learn](https://docs.microsoft.com/en-us/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste), který využívá [Azure ML designer](https://docs.microsoft.com/en-us/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
+Pokud si chcete zkusit vytvořit vlastní perceptron, vyzkoušejte [referenci komponenty Two-Class Averaged Perceptron](https://learn.microsoft.com/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) v [návrháři Azure ML](https://learn.microsoft.com/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
 
 ## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ai/quiz/6)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-Chcete-li vidět, jak lze perceptron použít k řešení jednoduchého problému i reálných problémů, a pokračovat v učení, podívejte se na notebook [Perceptron](Perceptron.ipynb).
+Chcete-li zjistit, jak můžeme perceptron použít k řešení jednoduchých i reálných problémů a pokračovat v učení, přejděte na [Perceptron](Perceptron.ipynb) sešit.
 
-Zajímavý [článek o perceptronech](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590) také stojí za přečtení.
+Zde je zajímavý [článek o perceptronech](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590
+) také.
 
-## [Úkol](lab/README.md)
+## [Zadání](lab/README.md)
 
-V této lekci jsme implementovali perceptron pro úlohu binární klasifikace a použili jsme jej k rozlišení mezi dvěma ručně psanými číslicemi. V tomto labu máte za úkol vyřešit problém klasifikace číslic kompletně, tj. určit, která číslice nejpravděpodobněji odpovídá danému obrázku.
+V této lekci jsme implementovali perceptron pro úlohu binární klasifikace a použili jsme jej k rozlišení dvou ručně psaných číslic. V tomto cvičení máte vyřešit celý problém klasifikace číslic, tedy určit, která číslice nejspíš odpovídá danému obrázku.
 
-* [Instrukce](lab/README.md)
-* [Notebook](lab/PerceptronMultiClass.ipynb)
+* [Pokyny](lab/README.md)
+* [Sešit](lab/PerceptronMultiClass.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

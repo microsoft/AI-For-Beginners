@@ -1,21 +1,25 @@
 # Kaip paleisti kodą
 
-Ši mokymo programa turi daug vykdomų pavyzdžių ir laboratorinių darbų, kuriuos norėsite paleisti. Tam reikia galimybės vykdyti Python kodą Jupyter sąsiuviniuose, pateiktuose kaip šios mokymo programos dalis. Yra keletas galimų būdų, kaip paleisti kodą:
+Šioje mokymo programoje yra daug vykdomų pavyzdžių ir praktinių užduočių, kurias norėsite paleisti. Tam reikės galimybės vykdyti Python kodą Jupyter bloknotuose, pateikiamuose kartu su šia mokymo programa. Kodą galite paleisti keliais būdais:
 
-## Paleisti lokaliai savo kompiuteryje
+## Paleidimas vietiniame kompiuteryje
 
-Norėdami paleisti kodą savo kompiuteryje lokaliai, reikia įdiegti Python. Vienas iš rekomenduojamų sprendimų yra įdiegti **[miniconda](https://conda.io/en/latest/miniconda.html)** - tai gana lengva diegimo versija, kuri palaiko `conda` paketų tvarkyklę, skirtą įvairioms Python **virtualioms aplinkoms**.
+Norint paleisti kodą vietiniame kompiuteryje, reikia įdiegti Python. Rekomenduojame įdiegti **[miniconda](https://conda.io/en/latest/miniconda.html)** – tai gana nedidelė įdiegtis, palaikanti `conda` paketų tvarkyklę, skirtą skirtingoms Python **virtualiosioms aplinkoms**.
 
-Įdiegę miniconda, nuklonuokite saugyklą ir sukurkite virtualią aplinką šiam kursui:
+Įdiegę miniconda, klonuokite saugyklą ir sukurkite šiam kursui skirtą virtualiąją aplinką:
 
 ```bash
-git clone http://github.com/microsoft/ai-for-beginners
+git clone https://github.com/microsoft/ai-for-beginners
 cd ai-for-beginners
 conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-> **Windows pastaba**: jei kuriant aplinką nepavyksta įdiegti `gdk-pixbuf` ir atsiranda `UnicodeDecodeError` klaida, kuri nurodo `gbk` kodeką, įjunkite Python UTF-8 režimą savo terminale ir bandykite dar kartą. Naudokite savo terminalo sintaksę:
+Kurse naudojama TensorFlow 2.21 su NumPy 1.26, SciPy 1.13 ir pandas 2.2.2. Failas `environment.yml` nurodo Python 3.12, o Binder aplinkoje naudojama 3.11 versija. Jei kuriate savo aplinką, naudokite Python 3.11 arba 3.12, kad būtų galima kartu įdiegti visus nurodytus paketus.
+
+Kai kurios pamokos parengtos naudojant kitas TensorFlow arba PyTorch versijas, ir keliose iš jų tai nurodyta README faile arba bloknote. Prieš diegdami papildomus paketus, perskaitykite visas tokias pastabas. Jei pamokai reikia kitų versijų, sukurkite jai atskirą aplinką, užuot naujinę paketus `ai4beg`.
+
+> **Pastaba „Windows“ naudotojams**: Jei kuriant aplinką nepavyksta įdiegti `gdk-pixbuf` su `UnicodeDecodeError` kurioje minima `gbk` kodeko problema, įjunkite Python UTF-8 režimą terminale ir bandykite dar kartą. Naudokite savo terminalui tinkamą sintaksę:
 >
 > **PowerShell:**
 >
@@ -24,7 +28,7 @@ conda activate ai4beg
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> **Komandos eilutė (`cmd.exe`) arba Anaconda Prompt:**
+> **Komandų eilutė (`cmd.exe`) arba Anaconda Prompt:**
 >
 > ```cmd
 > set PYTHONUTF8=1
@@ -38,60 +42,78 @@ conda activate ai4beg
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> Jei nepavykusio bandymo metu liko `ai4beg` aplinka, išjunkite ją ir pašalinkite prieš bandydami dar kartą. Pirmiausia naudokite `conda deactivate` kai aplinka yra aktyvi:
+> Jei nepavykus bandymui liko `ai4beg` aplinka, išjunkite ją ir pašalinkite prieš bandydami dar kartą. Jei aplinka aktyvi, pirmiausia naudokite `conda deactivate` pirmiausia, kai aplinka aktyvi:
 >
 > ```text
 > conda deactivate
 > conda env remove --name ai4beg
 > ```
 
-### Naudojant Visual Studio Code su Python plėtiniu
+### Visual Studio Code naudojimas su Python plėtiniu
 
-Šią mokymo programą geriausia naudoti atidarant ją [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) su [Python plėtiniu](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste).
+Atidarykite mokymo programą naudodami [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) ir [Python plėtinį](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) bei [Jupyter plėtinį](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-> **Pastaba**: kai tik nuklonuosite ir atidarysite katalogą VS Code, jis automatiškai pasiūlys įdiegti Python plėtinius. Taip pat turėsite įdiegti miniconda, kaip aprašyta aukščiau.
+Atidarykite bloknotą ir naudokite **Pasirinkti branduolį** viršutiniame dešiniajame kampe, kad pasirinktumėte
+savo `ai4beg` aplinką. Branduolys – tai Python procesas, vykdantis bloknoto
+langelius; pasirinkus tinkamą branduolį, bus pasiekiami įdiegti paketai.
+Žr. [VS Code bloknotų vadovą](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) jei aplinka nerodoma.
 
-> **Pastaba**: jei VS Code pasiūlys atidaryti saugyklą konteineryje, turėtumėte atsisakyti šio pasiūlymo, kad galėtumėte naudoti vietinę Python diegimą.
+> **Pastaba**: Jei VS Code siūlo iš naujo atidaryti saugyklą konteineryje, atsisakykite, kad galėtumėte naudoti vietinę Python įdiegtį. 
 
-### Naudojant Jupyter naršyklėje
+### Jupyter naudojimas naršyklėje
 
-Taip pat galite naudoti Jupyter aplinką naršyklėje savo kompiuteryje. Tiek klasikinis Jupyter, tiek JupyterHub suteikia patogią kūrimo aplinką su automatinio užbaigimo funkcija, kodo paryškinimu ir pan.
+Taip pat galite naudoti Jupyter Notebook arba JupyterLab naršyklėje savo kompiuteryje.
+Abu įrankiai suteikia interaktyvią aplinką bloknotų langeliams redaguoti ir vykdyti.
 
-Norėdami paleisti Jupyter lokaliai, eikite į kursų katalogą ir vykdykite:
+Norėdami paleisti Jupyter vietoje, suaktyvinkite aplinką naudodami `conda activate ai4beg`, eikite į kurso katalogą ir paleiskite:
 
 ```bash
 jupyter notebook
 ```
 arba
 ```bash
-jupyterhub
+jupyter lab
 ```
-Tuomet galite atidaryti bet kurį iš `.ipynb` failų ir pradėti darbą.
+Tada galite pereiti prie bet kurio iš šių `.ipynb` failų, juos atidaryti ir pradėti dirbti.
+
+Tikrindami pavyzdį, paleiskite langelius iš eilės nuo pradžios naujame branduolyje. Seni rezultatai neparodo, ar dabartinis kodas veikia. Prieš paleisdami peržiūrėkite kodą ir neatidarykite bloknotų ar atsisiųstų modelių iš šaltinių, kuriais nepasitikite.
+
+> **Bendraautoriams**: norintiems išbandyti bloknotus ir įrašyti rezultatus, žr. [bloknotų vykdymo vadovą](../../etc/notebook-tests/README.md).
 
 ### Paleidimas konteineryje
 
-Viena iš alternatyvų Python diegimui yra paleisti kodą konteineryje. Kadangi mūsų saugykla pateikia specialų `.devcontainer` katalogą, kuriame aprašyta kaip sukurti konteinerį šiai saugyklai, VS Code siūlo galimybę atidaryti kodą konteineryje. Tam reikės įdiegti Docker, ir ši parinktis yra sudėtingesnė, todėl rekomenduojame ją labiau patyrusiems vartotojams.
+Kita galimybė, užuot įdiegus Python, – paleisti kodą konteineryje. Kadangi mūsų saugykloje yra specialus `.devcontainer` aplankas, kuriame nurodoma, kaip sukurti šios saugyklos konteinerį, VS Code siūlo iš naujo atidaryti kodą konteineryje. Tam reikės įdiegti Docker, be to, tai būtų sudėtingiau, todėl šią parinktį rekomenduojame labiau patyrusiems naudotojams.
 
-## Paleidimas debesyje
+## Paleidimas debesijoje
 
-Jei nenorite lokaliai įdiegti Python ir turite prieigą prie debesies resursų, gera alternatyva būtų paleisti kodą debesyje. Galite rinktis kelis būdus:
+Jei nenorite įdiegti Python vietiniame kompiuteryje ir turite prieigą prie debesijos išteklių, gera alternatyva būtų paleisti kodą debesijoje. Tai galite padaryti keliais būdais:
 
-* Naudojant **[GitHub Codespaces](https://github.com/features/codespaces)** – tai virtuali aplinka, sukurta jums GitHub platformoje, pasiekiama per VS Code naršyklės sąsają. Jei turite prieigą prie Codespaces, tiesiog paspauskite mygtuką **Code** saugykloje, sukurkite kodų erdvę ir pradėkite darbą per greitą laiką.
-* Naudojant **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) suteikia nemokamus kompiuterinius resursus debesyje, skirtus jūsų kodo testavimui GitHub. Pradiniame puslapyje yra mygtukas, leidžiantis atidaryti saugyklą Binder aplinkoje – tai greitai nukreips jus į Binder svetainę, kuri automatiškai sukurs konteinerį ir pradės Jupyter žiniatinklio sąsają.
+* Naudokite **[GitHub Codespaces](https://github.com/features/codespaces)**, – tai jums GitHub platformoje sukurta virtualioji aplinka, pasiekiama per naršyklėje veikiančią VS Code sąsają. Jei turite prieigą prie Codespaces, tiesiog spustelėkite saugyklos **Code** mygtuką, paleiskite codespace ir netrukus galėsite pradėti dirbti.
+* Naudokite **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) siūlo nemokamus debesijos skaičiavimo išteklius, kad galėtumėte išbandyti GitHub esantį kodą. Pagrindiniame puslapyje yra mygtukas, skirtas atidaryti saugyklą Binder aplinkoje. Taip greitai pateksite į Binder svetainę, kurioje bus sukurtas konteineris ir sklandžiai paleista Jupyter žiniatinklio sąsaja.
 
-> **Pastaba**: norint išvengti piktnaudžiavimo, Binder blokuoja prieigą prie kai kurių interneto resursų. Tai gali trukdyti kai kuriems kodo fragmentams, kurie bando parsisiųsti modelius ir/ar duomenų rinkinius iš viešojo interneto, veikti. Gali tekti ieškoti apeinamojo sprendimo. Be to, Binder suteikiami kompiuteriniai resursai yra ganėtinai paprasti, todėl mokymasis vyksta lėtai, ypač vėlesniuose, sudėtingesniuose pamokose.
+> **Pastaba**: Binder blokuoja prieigą prie kai kurių žiniatinklio išteklių, todėl bloknotai, kurie atsisiunčia modelius arba duomenų rinkinius, gali ten neveikti. Užuot bandę apeiti apribojimus, naudokite suderinamą vietinę aplinką arba jums prieinamą debesijos paslaugą. Binder skaičiavimo ištekliai taip pat riboti, todėl vėlesnėse pamokose mokymas gali vykti lėtai.
 
-## Paleidimas debesyje su GPU
+## Paleidimas debesijoje naudojant GPU
 
-Kai kurios vėlesnės šios mokymo programos pamokos ženkliai pasinaudotų GPU palaikymu. Pavyzdžiui, modelio mokymas be to gali būti labai lėtas. Yra keletas galimų būdų, ypač jei turite prieigą prie debesies per [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste) arba savo instituciją:
+Kai kurioms vėlesnėms šios mokymo programos pamokoms labai praverstų GPU palaikymas. Pavyzdžiui, be jo modelių mokymas gali vykti itin lėtai. Galite rinktis iš kelių variantų, ypač jei turite prieigą prie debesijos per [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), arba per savo įstaigą:
 
-* Sukurkite [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) ir prisijunkite prie jos per Jupyter. Galite tiesiogiai klonuoti saugyklą į šią mašiną ir pradėti mokytis. NC serijos VM turi GPU palaikymą.
+* Sukurkite [Data Science Virtual Machine](https://azure.microsoft.com/products/virtual-machines/data-science-virtual-machines/?WT.mc_id=academic-77998-cacaste) ir prisijunkite prie jos per Jupyter. Tada galite klonuoti saugyklą tiesiai į virtualiąją mašiną ir pradėti mokytis. NC serijos virtualiosios mašinos palaiko GPU.
 
-> **Pastaba**: kai kurios prenumeratos, įskaitant Azure for Students, neturi GPU palaikymo pagal numatytuosius nustatymus. Gali reikėti pateikti techninio palaikymo užklausą dėl papildomų GPU branduolių.
+> **Pastaba**: Kai kurios prenumeratos, įskaitant Azure for Students, iš karto nesuteikia GPU palaikymo. Gali reikėti pateikti techninės pagalbos užklausą ir paprašyti papildomų GPU branduolių.
 
-* Sukurkite [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) ir naudokite ten Notebook funkciją. [Šis vaizdo įrašas](https://azure-for-academics.github.io/quickstart/azureml-papers/) rodo, kaip klonuoti saugyklą į Azure ML sąsiuvinį ir pradėti jį naudoti.
+* Sukurkite [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) ir naudokite ten esančią bloknotų funkciją. [Šiame vaizdo įraše](https://azure-for-academics.github.io/quickstart/azureml-papers/) parodoma, kaip klonuoti saugyklą į Azure ML bloknotą ir pradėti juo naudotis.
 
-Taip pat galite naudoti Google Colab, kuris suteikia nemokamą GPU palaikymą, ir ten įkelti Jupyter sąsiuvinius juos vykdyti po vieną.
+Taip pat galite naudoti Google Colab, kuriame suteikiama šiek tiek nemokamų GPU išteklių, ir įkelti ten Jupyter bloknotus, kad vykdytumėte juos po vieną.
+
+**Prieš naudodami GPU**
+
+* GPU prieinamumas priklauso nuo jūsų aparatinės įrangos, paslaugų kvotų ir prenumeratos. Patikrinkite kainas ir baigę darbą sustabdykite debesijos skaičiavimo išteklius.
+* TensorFlow 2.11 ir naujesnės versijos negali naudoti CUDA GPU sistemoje „Windows“, kai veikia tiesiogiai. Naudokite WSL2 arba Linux, arba vykdykite CPU.
+* Vadovaukitės [TensorFlow diegimo vadovu](https://www.tensorflow.org/install/pip) arba [PyTorch diegimo parinkikliu](https://pytorch.org/get-started/locally/) savo platformai. Nemaišykite CUDA paketų versijų.
+
+## Pasirinktiniai kalbos modelių priedai
+
+Jupyter vykdymo vieta ir kalbos modelio vykdymo vieta yra atskiri pasirinkimai. Pagrindinį kursą galite lankyti savo kompiuteryje be Azure paskyros, prenumeratos ar modelio API rakto. Jei norite kartu su pamokomis išbandyti kalbos modelį, galite rinktis iš dviejų pasirinktinių priedų: [Foundry Local](../X-Extras/X2-FoundryLocal/README.md) paleidžia modelį jūsų kompiuteryje, o [Microsoft Foundry](../X-Extras/X3-Foundry/README.md) naudoja modelio diegimą jūsų Azure prenumeratoje, už kurį gali tekti mokėti.
 
 ---
 

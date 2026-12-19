@@ -1,80 +1,84 @@
-# Genetikus Algoritmusok
+# Genetikus algoritmusok
 
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/41)
 
-A **Genetikus Algoritmusok** (GA) az AI egy **evolúciós megközelítésén** alapulnak, amelyben egy populáció evolúciós módszereit használjuk egy adott probléma optimális megoldásának megtalálására. Az algoritmusokat 1975-ben [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland) javasolta.
+**Genetikus algoritmusok** (GA) egy **evolúciós megközelítésen** alapulnak a mesterséges intelligenciában, amelyben a lehetséges megoldások egy populációja fejlődik, hogy jó megoldást találjon. A genetikus algoritmusok nem garantálnak optimális eredményt. A módszert 1975-ben javasolta [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland).
 
-A Genetikus Algoritmusok az alábbi ötleteken alapulnak:
+A genetikus algoritmusok a következő elképzeléseken alapulnak:
 
-* A probléma érvényes megoldásai **génekként** reprezentálhatók
-* A **keresztezés** lehetővé teszi két megoldás kombinálását, hogy új érvényes megoldást kapjunk
-* A **szelekció** segítségével a **fitness függvény** alapján kiválaszthatjuk az optimálisabb megoldásokat
-* **Mutációkat** vezetünk be, hogy destabilizáljuk az optimalizálást és elkerüljük a lokális minimumot
+* A probléma érvényes megoldásai reprezentálhatók **génekként**
+* **A keresztezés** lehetővé teszi két megoldás kombinálását, hogy egy új, érvényes megoldást kapjunk
+* **A szelekció** néhány **illeszkedési függvény**
+* **A mutációk** az optimalizálás megzavarására és a lokális minimumokból való kijutásra szolgálnak
 
-Ha Genetikus Algoritmust szeretnél implementálni, az alábbiakra van szükséged:
+Ha genetikus algoritmust szeretnél megvalósítani, a következőkre lesz szükséged:
 
- * Meg kell találnod egy módszert, amellyel a probléma megoldásait **génekként** kódolhatod g&in;&Gamma;
- * A gének halmazán &Gamma; definiálnod kell egy **fitness függvényt** fit: &Gamma;&rightarrow;**R**. A kisebb függvényértékek jobb megoldásokat jelentenek.
- * Definiálnod kell egy **keresztezési** mechanizmust, amely két gént kombinálva új érvényes megoldást hoz létre crossover: &Gamma;<sup>2</sub>&rightarrow;&Gamma;.
- * Definiálnod kell egy **mutációs** mechanizmust mutate: &Gamma;&rightarrow;&Gamma;.
+ * Találj egy módszert a probléma megoldásainak kódolására **génekkel** g&in;&Gamma;
+ * A gének halmazán &Gamma; meg kell adnunk egy **illeszkedési függvényt** fit: &Gamma;&rightarrow;**R**. A kisebb függvényértékek jobb megoldásoknak felelnek meg.
+ * Meg kell határozni a **keresztezés** mechanizmusát, amely két gént kombinál egy új, érvényes megoldássá. Keresztezés: &Gamma;<sup>2</sup>&rightarrow;&Gamma;.
+ * Meg kell határozni a **mutáció** mechanizmusát. Mutáció: &Gamma;&rightarrow;&Gamma;.
 
-Sok esetben a keresztezés és a mutáció egyszerű algoritmusok, amelyek numerikus sorozatokkal vagy bitvektorokkal manipulálnak.
+Sok esetben a keresztezés és a mutáció meglehetősen egyszerű algoritmus, amely numerikus sorozatokként vagy bitvektorokként kezeli a géneket.
 
-A genetikus algoritmus konkrét implementációja esetről esetre változhat, de az általános struktúra a következő:
+A genetikus algoritmus konkrét megvalósítása esetenként változhat, de az általános felépítése a következő:
 
-1. Válassz egy kezdeti populációt G&subset;&Gamma;
-2. Véletlenszerűen válassz egy műveletet, amelyet ebben a lépésben végrehajtasz: keresztezés vagy mutáció
+1. Válasszunk egy kezdeti G populációt&subset;&Gamma;
+2. Válasszuk ki véletlenszerűen az egyik műveletet, amelyet ebben a lépésben végrehajtunk: keresztezés vagy mutáció
 3. **Keresztezés**:
-  * Véletlenszerűen válassz két gént g<sub>1</sub>, g<sub>2</sub> &in; G
-  * Számítsd ki a keresztezést g=crossover(g<sub>1</sub>,g<sub>2</sub>)
-  * Ha fit(g)<fit(g<sub>1</sub>) vagy fit(g)<fit(g<sub>2</sub>) - cseréld ki a megfelelő gént a populációban g-re.
-4. **Mutáció** - válassz véletlenszerűen egy gént g&in;G és cseréld ki mutate(g)-re
-5. Ismételd a 2. lépéstől, amíg el nem érünk egy elég kicsi fit értéket, vagy amíg el nem érjük a lépések számának korlátját.
+  * Válasszunk ki véletlenszerűen két gént: g<sub>1</sub>, g<sub>2</sub> &in; G
+  * Számítsuk ki a keresztezést: g=keresztezés(g<sub>1</sub>,g<sub>2</sub>)
+  * Ha fit(g)<fit(g<sub>1</sub>) vagy fit(g)<fit(g<sub>2</sub>) – cseréljük le a populáció megfelelő génjét g-re.
+4. **Mutáció** – válasszunk ki véletlenszerűen egy g gént&in;a G-ből, és cseréljük le a mutáció(g)
+5. Ismételjük a 2. lépéstől, amíg a fit értéke elég kicsi nem lesz, vagy el nem érjük a lépések számának korlátját.
 
-## Tipikus Feladatok
+## Jellemző feladatok
 
-A Genetikus Algoritmusokkal általában megoldott feladatok:
+A genetikus algoritmusokkal tipikusan megoldható feladatok:
 
 1. Ütemezés optimalizálása
 1. Optimális csomagolás
 1. Optimális vágás
 1. Kimerítő keresés felgyorsítása
 
-## ✍️ Gyakorlatok: Genetikus Algoritmusok
+## ✍️ Feladatok: genetikus algoritmusok
 
-Folytasd a tanulást az alábbi jegyzetfüzetekben:
+Folytasd a tanulást a következő jegyzetfüzetekben:
 
-Látogass el [ebbe a jegyzetfüzetbe](Genetic.ipynb), hogy két példát láss a Genetikus Algoritmusok használatára:
+Látogass el ide: [ehhez a jegyzetfüzethez](Genetic.ipynb) két, genetikus algoritmusokat alkalmazó példáért:
 
-1. Kincsek igazságos elosztása
-1. 8 Királynő probléma
+1. Kincs igazságos elosztása
+1. A 8 vezér problémája
 
-## Összegzés
+## Összefoglalás
 
-A Genetikus Algoritmusokat számos probléma megoldására használják, beleértve a logisztikai és keresési problémákat. A területet a Pszichológia és Számítástechnika témáinak összeolvadása ihlette.
+A genetikus algoritmusokat számos probléma, köztük logisztikai és keresési problémák megoldására használják. A területet a pszichológia és a számítástechnika témáit ötvöző kutatások inspirálták. 
 
 ## 🚀 Kihívás
 
-"A genetikus algoritmusok egyszerűen implementálhatók, de viselkedésük nehezen érthető." [forrás](https://wikipedia.org/wiki/Genetic_algorithm) Kutass utána egy genetikus algoritmus implementációjának, például egy Sudoku rejtvény megoldásának, és magyarázd el, hogyan működik vázlat vagy folyamatábra formájában.
+„A genetikus algoritmusokat egyszerű megvalósítani, de a működésüket nehéz megérteni.” [forrás](https://wikipedia.org/wiki/Genetic_algorithm) Kutass fel egy genetikus algoritmus-megvalósítást, például egy Sudoku-feladvány megoldására, és magyarázd el a működését vázlat vagy folyamatábra formájában.
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/42)
 
-## Áttekintés és Önálló Tanulás
+## Áttekintés és önálló tanulás
 
-Nézd meg [ezt a remek videót](https://www.youtube.com/watch?v=qv6UVOQ0F44), amely arról szól, hogyan tanulhatnak a számítógépek Super Mario-t játszani genetikus algoritmusokkal tanított neurális hálózatok segítségével. A következő szekcióban [többet fogunk tanulni](../22-DeepRL/README.md) az ilyen típusú játékok tanulásáról.
+Nézd meg [ezt a nagyszerű videót](https://www.youtube.com/watch?v=qv6UVOQ0F44) amely arról szól, hogyan tanulhat meg a számítógép Super Marióval játszani genetikus algoritmusokkal tanított neurális hálózatok segítségével. A következő részben többet tanulunk arról, hogyan tanítható meg a számítógép hasonló játékokra [a következő részben](../22-DeepRL/README.md).
 
-## [Feladat: Diofantoszi Egyenlet](Diophantine.ipynb)
+## [Feladat: Diofantoszi egyenlet](Diophantine.ipynb)
 
-A célod az úgynevezett **Diofantoszi egyenlet** megoldása - egy egyenlet, amelynek egész számú gyökei vannak. Például, tekintsük az a+2b+3c+4d=30 egyenletet. Meg kell találnod azokat az egész számú gyököket, amelyek kielégítik ezt az egyenletet.
+A cél egy úgynevezett **diofantoszi egyenlet** megoldása – olyan egyenleté, amelynek egész gyökei vannak. Például tekintsük az a+2b+3c+4d=30 egyenletet. Meg kell találnod az egyenletet kielégítő egész gyököket.
 
-*Ezt a feladatot [ez a bejegyzés](https://habr.com/post/128704/) ihlette.*
+*Ezt a feladatot az alábbi bejegyzés inspirálta: [ez a bejegyzés](https://habr.com/post/128704/).*
 
 Tippek:
 
-1. Tekintsd a gyököket a [0;30] intervallumban
-1. Génként használj egy listát a gyökértékekről
+1. A gyökök a következő intervallumba eshetnek: [0;30]
+1. Génként használhatod a gyökök értékeit tartalmazó listát
 
-Használd [Diophantine.ipynb](Diophantine.ipynb) kiindulópontként.
+Használd a [Diophantine.ipynb](Diophantine.ipynb) fájlt kiindulási pontként.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

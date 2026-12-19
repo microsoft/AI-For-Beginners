@@ -1,16 +1,16 @@
-# Classificatie van Oxford Huisdieren met Transfer Learning
+# Classificatie van Oxford Pets met behulp van transfer learning
 
-Labopdracht uit [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Praktijkopdracht van [AI for Beginners-curriculum](https://github.com/microsoft/ai-for-beginners).
 
-## Taak
+## Opdracht
 
-Stel je voor dat je een applicatie moet ontwikkelen voor een dierenopvang om alle huisdieren te catalogiseren. Een geweldige functie van zo'n applicatie zou zijn om automatisch het ras te herkennen aan de hand van een foto. In deze opdracht gebruiken we transfer learning om echte foto's van huisdieren uit de [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) dataset te classificeren.
+Stel dat je een applicatie voor een dierenopvang wilt ontwikkelen om alle huisdieren te catalogiseren. Een van de geweldige functies van zo'n applicatie zou zijn dat het ras automatisch op basis van een foto wordt herkend. In deze opdracht gebruiken we transfer learning om afbeeldingen van echte huisdieren te classificeren uit de [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets-dataset.
 
-## De Dataset
+## De dataset
 
-We gebruiken de originele [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) huisdieren-dataset, die 35 verschillende rassen van honden en katten bevat.
+We gebruiken de oorspronkelijke [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets-dataset, die 37 verschillende rassen van honden en katten bevat.
 
-Om de dataset te downloaden, gebruik deze codefragment:
+Gebruik dit codefragment om de dataset te downloaden:
 
 ```python
 !wget https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
@@ -18,15 +18,17 @@ Om de dataset te downloaden, gebruik deze codefragment:
 !rm images.tar.gz
 ```
 
-## Notebook Starten
+## Notebook starten
 
-Begin het lab door [OxfordPets.ipynb](OxfordPets.ipynb) te openen.
+Begin het practicum door het volgende te openen: [OxfordPets.ipynb](OxfordPets.ipynb)
 
-## Belangrijkste Leerpunten
+## Conclusie
 
-Transfer learning en voorgetrainde netwerken stellen ons in staat om relatief eenvoudig echte beeldclassificatieproblemen op te lossen. Echter, voorgetrainde netwerken werken goed op afbeeldingen van een vergelijkbaar type, en als we heel andere afbeeldingen gaan classificeren (bijv. medische beelden), zullen de resultaten waarschijnlijk veel slechter zijn.
+Transfer learning en vooraf getrainde netwerken stellen ons in staat om relatief eenvoudig problemen met beeldclassificatie uit de echte wereld op te lossen. Vooraf getrainde netwerken werken echter goed op afbeeldingen van vergelijkbare soorten, en als we heel verschillende afbeeldingen gaan classificeren (bijv. medische afbeeldingen), zullen we waarschijnlijk veel slechtere resultaten behalen.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

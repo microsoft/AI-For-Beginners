@@ -1,69 +1,73 @@
 # Phân đoạn
 
-Chúng ta đã học về Phát hiện Đối tượng, cho phép xác định vị trí các đối tượng trong hình ảnh bằng cách dự đoán *hộp giới hạn* của chúng. Tuy nhiên, đối với một số nhiệm vụ, chúng ta không chỉ cần hộp giới hạn mà còn cần định vị đối tượng chính xác hơn. Nhiệm vụ này được gọi là **phân đoạn**.
+Trước đây, chúng ta đã tìm hiểu về Phát hiện đối tượng, cho phép xác định vị trí các đối tượng trong ảnh bằng cách dự đoán *các hộp giới hạn*. Tuy nhiên, với một số tác vụ, chúng ta không chỉ cần hộp giới hạn mà còn cần xác định vị trí đối tượng chính xác hơn. Tác vụ này được gọi là  **phân đoạn**.
 
-## [Câu hỏi trước bài giảng](https://ff-quizzes.netlify.app/en/ai/quiz/23)
+## [Câu đố trước bài học](https://ff-quizzes.netlify.app/en/ai/quiz/23)
 
-Phân đoạn có thể được xem như **phân loại điểm ảnh**, trong đó đối với **mỗi** điểm ảnh của hình ảnh, chúng ta phải dự đoán lớp của nó (*nền* là một trong các lớp). Có hai thuật toán phân đoạn chính:
+Có thể xem phân đoạn là **phân loại điểm ảnh**, trong đó, với **mỗi** điểm ảnh của hình ảnh, chúng ta phải dự đoán lớp của nó (*nền* là một trong các lớp). Có hai thuật toán phân đoạn chính:
 
-* **Phân đoạn ngữ nghĩa** chỉ cho biết lớp của điểm ảnh mà không phân biệt giữa các đối tượng khác nhau thuộc cùng một lớp.
-* **Phân đoạn theo đối tượng** chia các lớp thành các đối tượng khác nhau.
+* **Phân đoạn ngữ nghĩa** chỉ cho biết lớp của điểm ảnh và không phân biệt các đối tượng khác nhau thuộc cùng một lớp
+* **Phân đoạn đối tượng** chia các lớp thành những đối tượng riêng biệt.
 
-Ví dụ, trong phân đoạn theo đối tượng, những con cừu này là các đối tượng khác nhau, nhưng trong phân đoạn ngữ nghĩa, tất cả các con cừu đều được biểu diễn bởi một lớp duy nhất.
+Chẳng hạn, trong phân đoạn đối tượng, những con cừu này là các đối tượng khác nhau, nhưng trong phân đoạn ngữ nghĩa, tất cả cừu đều được biểu diễn bằng một lớp.
 
-<img src="../../../../../translated_images/vi/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="../../../../../translated_images/vi/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
 
-> Hình ảnh từ [bài viết này](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
+> Hình ảnh từ [bài đăng blog này](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
-Có nhiều kiến trúc mạng thần kinh khác nhau cho phân đoạn, nhưng tất cả đều có cùng cấu trúc. Theo một cách nào đó, nó tương tự như autoencoder mà bạn đã học trước đây, nhưng thay vì tái tạo hình ảnh gốc, mục tiêu của chúng ta là tái tạo một **mặt nạ**. Do đó, một mạng phân đoạn có các phần sau:
+Có nhiều kiến trúc mạng nơ-ron khác nhau cho phân đoạn, nhưng tất cả đều có cùng cấu trúc. Theo một cách nào đó, chúng tương tự như bộ tự mã hóa mà bạn đã tìm hiểu trước đây, nhưng thay vì tái tạo hình ảnh ban đầu, mục tiêu của chúng ta là tái tạo một **mặt nạ**. Vì vậy, mạng phân đoạn có các thành phần sau:
 
-* **Encoder** trích xuất các đặc trưng từ hình ảnh đầu vào.
-* **Decoder** chuyển đổi các đặc trưng đó thành **hình ảnh mặt nạ**, với kích thước và số lượng kênh tương ứng với số lượng lớp.
+* **Bộ mã hóa** trích xuất đặc trưng từ hình ảnh đầu vào
+* **Bộ giải mã** chuyển đổi những đặc trưng đó thành **hình ảnh mặt nạ**, có cùng kích thước và số kênh tương ứng với số lớp.
 
-<img src="../../../../../translated_images/vi/segm.92442f2cb42ff4fa.webp" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="../../../../../translated_images/vi/segm.92442f2cb42ff4fa.webp" width="80%">
 
 > Hình ảnh từ [ấn phẩm này](https://arxiv.org/pdf/2001.05566.pdf)
 
-Đặc biệt, chúng ta cần đề cập đến hàm mất mát được sử dụng cho phân đoạn. Khi sử dụng autoencoder cổ điển, chúng ta cần đo lường sự tương đồng giữa hai hình ảnh và có thể sử dụng lỗi bình phương trung bình (MSE) để làm điều đó. Trong phân đoạn, mỗi điểm ảnh trong hình ảnh mặt nạ mục tiêu đại diện cho số lớp (được mã hóa one-hot theo chiều thứ ba), vì vậy chúng ta cần sử dụng các hàm mất mát cụ thể cho phân loại - hàm mất mát cross-entropy, được tính trung bình trên tất cả các điểm ảnh. Nếu mặt nạ là nhị phân - **hàm mất mát binary cross-entropy** (BCE) được sử dụng.
+Chúng ta cần đặc biệt đề cập đến hàm mất mát được dùng cho phân đoạn. Khi sử dụng các bộ tự mã hóa cổ điển, chúng ta cần đo độ tương đồng giữa hai hình ảnh và có thể dùng sai số bình phương trung bình (MSE) để thực hiện việc đó. Trong phân đoạn, mỗi điểm ảnh trong hình ảnh mặt nạ mục tiêu biểu thị số lớp (được mã hóa one-hot theo chiều thứ ba), vì vậy chúng ta cần dùng các hàm mất mát dành riêng cho phân loại — hàm mất mát entropy chéo, tính trung bình trên tất cả các điểm ảnh. Nếu mặt nạ là nhị phân — **hàm mất mát entropy chéo nhị phân** (BCE) được sử dụng.
 
-> ✅ Mã hóa one-hot là một cách để mã hóa nhãn lớp thành một vector có độ dài bằng số lượng lớp. Hãy xem [bài viết này](https://datagy.io/sklearn-one-hot-encode/) để tìm hiểu thêm về kỹ thuật này.
+> ✅ Mã hóa one-hot là cách mã hóa nhãn lớp thành một vectơ có độ dài bằng số lớp. Hãy xem [bài viết này](https://datagy.io/sklearn-one-hot-encode/) về kỹ thuật này.
 
-## Phân đoạn trong hình ảnh y tế
+## Phân đoạn cho hình ảnh y tế
 
-Trong bài học này, chúng ta sẽ thấy phân đoạn hoạt động bằng cách huấn luyện mạng để nhận diện các nốt ruồi (còn gọi là nevi) của con người trên hình ảnh y tế. Chúng ta sẽ sử dụng <a href="https://www.fc.up.pt/addi/ph2%20database.html">Cơ sở dữ liệu PH<sup>2</sup></a> của hình ảnh soi da làm nguồn hình ảnh. Bộ dữ liệu này chứa 200 hình ảnh thuộc ba lớp: nốt ruồi điển hình, nốt ruồi không điển hình, và u hắc tố. Tất cả các hình ảnh cũng chứa một **mặt nạ** tương ứng để xác định vùng nốt ruồi.
+Trong bài học này, chúng ta sẽ tìm hiểu cách phân đoạn hoạt động bằng cách huấn luyện mạng nhận diện nốt ruồi ở người (còn được gọi là nevi) trên hình ảnh y tế. Nguồn ảnh là cơ sở dữ liệu ảnh soi da PH², được mô tả trong [bài báo năm 2013 của Mendonça và các cộng sự](https://doi.org/10.1109/EMBC.2013.6610779). Liên kết lưu trữ trước đây không còn khả dụng; nguồn tải xuống được cấp phép hiện tại và các điều khoản của nguồn này chưa được xác minh. Hãy xem ghi chú thiết lập bộ dữ liệu trong một trong hai notebook trước khi tiếp tục. Bộ dữ liệu này chứa 200 hình ảnh thuộc ba lớp: nốt ruồi điển hình, nốt ruồi không điển hình và u hắc tố. Tất cả hình ảnh cũng có mặt nạ tương ứng **mặt nạ** khoanh vùng nốt ruồi.
 
-> ✅ Kỹ thuật này đặc biệt phù hợp với loại hình ảnh y tế này, nhưng bạn có thể hình dung những ứng dụng thực tế nào khác?
+> ✅ Kỹ thuật này đặc biệt phù hợp với loại hình ảnh y tế này, nhưng bạn có thể hình dung ra những ứng dụng thực tế nào khác?
 
 <img alt="navi" src="../../../../../translated_images/vi/navi.2f20b727910110ea.webp"/>
 
-> Hình ảnh từ Cơ sở dữ liệu PH<sup>2</sup>
+> Hình ảnh từ cơ sở dữ liệu PH<sup>2</sup> Database
 
-Chúng ta sẽ huấn luyện một mô hình để phân đoạn bất kỳ nốt ruồi nào khỏi nền của nó.
+Chúng ta sẽ huấn luyện một mô hình để phân đoạn mọi nốt ruồi khỏi nền.
 
 ## ✍️ Bài tập: Phân đoạn ngữ nghĩa
 
-Mở các notebook dưới đây để tìm hiểu thêm về các kiến trúc phân đoạn ngữ nghĩa khác nhau, thực hành làm việc với chúng và xem chúng hoạt động.
+Mở các notebook bên dưới để tìm hiểu thêm về những kiến trúc phân đoạn ngữ nghĩa khác nhau, thực hành sử dụng chúng và xem chúng hoạt động.
 
-* [Phân đoạn ngữ nghĩa Pytorch](SemanticSegmentationPytorch.ipynb)
-* [Phân đoạn ngữ nghĩa TensorFlow](SemanticSegmentationTF.ipynb)
+* [Phân đoạn ngữ nghĩa bằng Pytorch](SemanticSegmentationPytorch.ipynb)
+* [Phân đoạn ngữ nghĩa bằng TensorFlow](SemanticSegmentationTF.ipynb)
 
-## [Câu hỏi sau bài giảng](https://ff-quizzes.netlify.app/en/ai/quiz/24)
+## [Câu đố sau bài học](https://ff-quizzes.netlify.app/en/ai/quiz/24)
 
 ## Kết luận
 
-Phân đoạn là một kỹ thuật rất mạnh mẽ trong phân loại hình ảnh, vượt ra ngoài hộp giới hạn để phân loại ở cấp độ điểm ảnh. Đây là một kỹ thuật được sử dụng trong hình ảnh y tế, cùng với nhiều ứng dụng khác.
+Phân đoạn là một kỹ thuật rất mạnh mẽ để phân loại hình ảnh, vượt ra ngoài hộp giới hạn để phân loại ở cấp độ điểm ảnh. Đây là kỹ thuật được sử dụng trong chẩn đoán hình ảnh y tế và nhiều ứng dụng khác.
 
 ## 🚀 Thử thách
 
-Phân đoạn cơ thể chỉ là một trong những nhiệm vụ phổ biến mà chúng ta có thể thực hiện với hình ảnh của con người. Các nhiệm vụ quan trọng khác bao gồm **phát hiện khung xương** và **phát hiện tư thế**. Hãy thử thư viện [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) để xem cách phát hiện tư thế có thể được sử dụng.
+Phân đoạn cơ thể chỉ là một trong những tác vụ phổ biến có thể thực hiện với hình ảnh người. Những tác vụ quan trọng khác bao gồm **phát hiện bộ xương** và **phát hiện tư thế**. Hãy thử [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) để xem cách thư viện này có thể được sử dụng cho việc phát hiện tư thế.
 
 ## Ôn tập & Tự học
 
-Bài viết [Wikipedia này](https://wikipedia.org/wiki/Image_segmentation) cung cấp một cái nhìn tổng quan tốt về các ứng dụng khác nhau của kỹ thuật này. Tìm hiểu thêm về các phân ngành của Phân đoạn theo đối tượng và Phân đoạn toàn cảnh trong lĩnh vực này.
+Bài viết [trên Wikipedia này](https://wikipedia.org/wiki/Image_segmentation) cung cấp cái nhìn tổng quan hữu ích về các ứng dụng khác nhau của kỹ thuật này. Hãy tự tìm hiểu thêm về các nhánh con của phân đoạn đối tượng và phân đoạn toàn cảnh trong lĩnh vực nghiên cứu này.
 
 ## [Bài tập](lab/README.md)
 
-Trong bài thực hành này, hãy thử **phân đoạn cơ thể con người** bằng cách sử dụng [Bộ dữ liệu Phân đoạn Toàn thân MADS](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) từ Kaggle.
+Trong bài thực hành này, hãy thử **phân đoạn cơ thể người** bằng [Bộ dữ liệu Segmentation Full Body MADS](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) trên Kaggle.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

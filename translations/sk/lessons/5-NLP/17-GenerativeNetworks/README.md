@@ -2,30 +2,30 @@
 
 ## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/33)
 
-Rekurentné neurónové siete (RNN) a ich varianty s bránami, ako sú Long Short Term Memory Cells (LSTM) a Gated Recurrent Units (GRU), poskytujú mechanizmus na modelovanie jazyka, pretože dokážu učiť poradie slov a predpovedať ďalšie slovo v sekvencii. To nám umožňuje používať RNN na **generatívne úlohy**, ako je generovanie textu, strojový preklad a dokonca aj popisovanie obrázkov.
+Rekurentné neurónové siete (RNN) a ich varianty s riadenými bunkami, ako sú bunky s dlhodobou krátkodobou pamäťou (LSTM) a hradlové rekurentné jednotky (GRU) poskytujú mechanizmus na jazykové modelovanie, pretože sa dokážu naučiť poradie slov a predpovedať ďalšie slovo v sekvencii. Vďaka tomu môžeme RNN používať na **generatívne úlohy**, ako je bežné generovanie textu, strojový preklad či dokonca tvorba popisov obrázkov.
 
-> ✅ Zamyslite sa nad všetkými situáciami, kedy ste využili generatívne úlohy, ako napríklad dopĺňanie textu počas písania. Preskúmajte svoje obľúbené aplikácie a zistite, či využívajú RNN.
+> ✅ Zamyslite sa nad tým, koľkokrát vám pomohli generatívne úlohy, napríklad dopĺňanie textu počas písania. Preskúmajte svoje obľúbené aplikácie a zistite, či využívajú RNN.
 
-V architektúre RNN, ktorú sme preberali v predchádzajúcej jednotke, každá jednotka RNN produkovala ako výstup ďalší skrytý stav. Môžeme však pridať ďalší výstup ku každej rekurentnej jednotke, čo nám umožní generovať **sekvenciu** (rovnako dlhú ako pôvodná sekvencia). Navyše môžeme použiť RNN jednotky, ktoré neprijímajú vstup na každom kroku, ale iba počiatočný stavový vektor, a potom generujú sekvenciu výstupov.
+V architektúre RNN, o ktorej sme hovorili v predchádzajúcej lekcii, každá jednotka RNN vytvárala ako výstup nasledujúci skrytý stav. Do každej rekurentnej jednotky však môžeme pridať aj ďalší výstup, ktorý nám umožní vytvoriť **sekvenciu** (rovnako dlhú ako pôvodná sekvencia). Okrem toho môžeme použiť jednotky RNN, ktoré v každom kroku neprijímajú vstup, ale dostanú iba počiatočný stavový vektor a následne vytvoria sekvenciu výstupov.
 
-To umožňuje rôzne neurónové architektúry, ktoré sú znázornené na obrázku nižšie:
+To umožňuje vytvárať rôzne neurónové architektúry, ktoré sú znázornené na obrázku nižšie:
 
-![Obrázok zobrazujúci bežné vzory rekurentných neurónových sietí.](../../../../../translated_images/sk/unreasonable-effectiveness-of-rnn.541ead816778f42d.webp)
+![Obrázok znázorňuje bežné vzory rekurentných neurónových sietí.](../../../../../translated_images/sk/unreasonable-effectiveness-of-rnn.541ead816778f42d.webp)
 
-> Obrázok z blogového príspevku [Unreasonable Effectiveness of Recurrent Neural Networks](http://karpathy.github.io/2015/05/21/rnn-effectiveness/) od [Andreja Karpatyho](http://karpathy.github.io/)
+> Obrázok z blogového príspevku [Neuveriteľná efektívnosť rekurentných neurónových sietí](http://karpathy.github.io/2015/05/21/rnn-effectiveness/) od [Andrej Karpaty](http://karpathy.github.io/)
 
-* **One-to-one** je tradičná neurónová sieť s jedným vstupom a jedným výstupom.
-* **One-to-many** je generatívna architektúra, ktorá prijíma jednu vstupnú hodnotu a generuje sekvenciu výstupných hodnôt. Napríklad, ak chceme trénovať sieť na **popisovanie obrázkov**, ktorá by vytvorila textový popis obrázka, môžeme ako vstup použiť obrázok, prehnať ho cez CNN na získanie skrytého stavu a potom nechať rekurentný reťazec generovať popis slovo po slove.
-* **Many-to-one** zodpovedá architektúram RNN, ktoré sme popísali v predchádzajúcej jednotke, ako je klasifikácia textu.
-* **Many-to-many**, alebo **sekvencia na sekvenciu**, zodpovedá úlohám, ako je **strojový preklad**, kde prvá RNN zhromažďuje všetky informácie zo vstupnej sekvencie do skrytého stavu a ďalší reťazec RNN rozvinie tento stav do výstupnej sekvencie.
+* **Jeden vstup – jeden výstup** je tradičná neurónová sieť s jedným vstupom a jedným výstupom
+* **Jeden vstup – viac výstupov** je generatívna architektúra, ktorá prijíma jednu vstupnú hodnotu a vytvára sekvenciu výstupných hodnôt. Ak napríklad chceme natrénovať sieť na **tvorbu popisov obrázkov** ktorá vytvorí textový opis obrázka, môžeme ako vstup použiť obrázok, spracovať ho pomocou CNN a získať jeho skrytý stav. Rekurentný reťazec potom vytvorí popis slovo po slove
+* **Viac vstupov – jeden výstup** zodpovedá architektúram RNN, ktoré sme opísali v predchádzajúcej lekcii, napríklad klasifikácii textu
+* **Viac vstupov – viac výstupov**, alebo **sekvencia na sekvenciu** zodpovedá úlohám, ako je **strojový preklad**, pri ktorom prvá RNN zhromažďuje všetky informácie zo vstupnej sekvencie do skrytého stavu a ďalší reťazec RNN tento stav rozvinie do výstupnej sekvencie.
 
-V tejto jednotke sa zameriame na jednoduché generatívne modely, ktoré nám pomáhajú generovať text. Pre jednoduchosť použijeme tokenizáciu na úrovni znakov.
+V tejto lekcii sa zameriame na jednoduché generatívne modely, ktoré nám pomôžu generovať text. Na zjednodušenie použijeme tokenizáciu na úrovni znakov.
 
-Budeme trénovať túto RNN na generovanie textu krok za krokom. Na každom kroku vezmeme sekvenciu znakov dĺžky `nchars` a požiadame sieť, aby pre každý vstupný znak vygenerovala ďalší výstupný znak:
+Túto RNN natrénujeme na postupné generovanie textu. V každom kroku vezmeme sekvenciu znakov s dĺžkou `nchars`a požiadame sieť, aby pre každý vstupný znak vygenerovala nasledujúci výstupný znak:
 
-![Obrázok zobrazujúci príklad generovania slova 'HELLO' pomocou RNN.](../../../../../translated_images/sk/rnn-generate.56c54afb52f9781d.webp)
+![Obrázok znázorňuje príklad generovania slova „HELLO“ pomocou RNN.](../../../../../translated_images/sk/rnn-generate.56c54afb52f9781d.webp)
 
-Pri generovaní textu (počas inferencie) začíname s nejakým **podnetom**, ktorý prechádza cez RNN bunky na generovanie jeho medzistavu, a potom z tohto stavu začína generovanie. Generujeme jeden znak naraz a stav spolu s vygenerovaným znakom posielame ďalšej RNN bunke na generovanie ďalšieho znaku, až kým nevygenerujeme dostatok znakov.
+Pri generovaní textu (počas inferencie), začneme nejakým **úvodným textom**, ktorý sa spracuje bunkami RNN a vytvorí ich priebežný stav; z tohto stavu sa potom začne generovanie. Generujeme po jednom znaku a stav spolu s vygenerovaným znakom odovzdáme ďalšej bunke RNN, ktorá vytvorí nasledujúci znak. Takto pokračujeme, kým nevygenerujeme dostatok znakov.
 
 <img src="../../../../../translated_images/sk/rnn-generate-inf.5168dc65e0370eea.webp" width="60%"/>
 
@@ -33,47 +33,51 @@ Pri generovaní textu (počas inferencie) začíname s nejakým **podnetom**, kt
 
 ## ✍️ Cvičenia: Generatívne siete
 
-Pokračujte vo svojom učení v nasledujúcich notebookoch:
+Pokračujte v štúdiu v nasledujúcich notebookoch:
 
 * [Generatívne siete s PyTorch](GenerativePyTorch.ipynb)
 * [Generatívne siete s TensorFlow](GenerativeTF.ipynb)
 
 ## Mäkké generovanie textu a teplota
 
-Výstup každej RNN bunky je pravdepodobnostné rozdelenie znakov. Ak vždy vyberieme znak s najvyššou pravdepodobnosťou ako ďalší znak v generovanom texte, text sa často môže "cyklovať" medzi rovnakými sekvenciami znakov znova a znova, ako v tomto príklade:
+Výstupom každej bunky RNN je rozdelenie pravdepodobnosti znakov. Ak ako nasledujúci znak vo vygenerovanom texte vždy vyberieme znak s najvyššou pravdepodobnosťou, text sa často môže stále dookola opakovať v rovnakých sekvenciách znakov, ako v tomto príklade:
 
 ```
 today of the second the company and a second the company ...
 ```
 
-Ak sa však pozrieme na pravdepodobnostné rozdelenie pre ďalší znak, môže sa stať, že rozdiel medzi niekoľkými najvyššími pravdepodobnosťami nie je veľký, napríklad jeden znak môže mať pravdepodobnosť 0,2, iný 0,19 atď. Napríklad, keď hľadáme ďalší znak v sekvencii '*play*', ďalším znakom môže byť rovnako dobre medzera alebo **e** (ako v slove *player*).
+Ak sa však pozrieme na rozdelenie pravdepodobnosti pre nasledujúci znak, môže sa ukázať, že rozdiel medzi niekoľkými najpravdepodobnejšími znakmi nie je veľký, napríklad jeden znak môže mať pravdepodobnosť 0,2 a iný 0,19. Napríklad pri výbere nasledujúceho znaku v sekvencii '*play*', môže byť nasledujúcim znakom rovnako dobre medzera alebo **e** (ako v slove *player*).
 
-To nás vedie k záveru, že nie je vždy "spravodlivé" vybrať znak s vyššou pravdepodobnosťou, pretože výber druhého najvyššieho môže stále viesť k zmysluplnému textu. Je rozumnejšie **vzorkovať** znaky z pravdepodobnostného rozdelenia daného výstupom siete. Môžeme tiež použiť parameter **teplota**, ktorý vyhladí pravdepodobnostné rozdelenie, ak chceme pridať viac náhodnosti, alebo ho urobiť strmším, ak chceme viac dodržiavať znaky s najvyššou pravdepodobnosťou.
+Z toho vyplýva, že vyberať znak s vyššou pravdepodobnosťou nie je vždy „spravodlivé“, pretože výber znaku s druhou najvyššou pravdepodobnosťou môže stále viesť k zmysluplnému textu. Lepšie je **vzorkovať** znaky z rozdelenia pravdepodobnosti určeného výstupom siete. Môžeme použiť aj parameter **teplota**, ktorý rozdelenie pravdepodobnosti vyrovná, ak chceme pridať viac náhodnosti, alebo ho viac zošikmí, ak chceme uprednostniť znaky s najvyššou pravdepodobnosťou.
 
 Preskúmajte, ako je toto mäkké generovanie textu implementované v notebookoch uvedených vyššie.
 
 ## Záver
 
-Aj keď generovanie textu môže byť užitočné samo o sebe, hlavné výhody prichádzajú zo schopnosti generovať text pomocou RNN z nejakého počiatočného vektorového znaku. Napríklad generovanie textu sa používa ako súčasť strojového prekladu (sekvencia na sekvenciu, v tomto prípade sa stavový vektor z *enkódera* používa na generovanie alebo *dekódovanie* preloženého textu) alebo na generovanie textového popisu obrázka (v tomto prípade by vektor znakov pochádzal z CNN extraktora).
+Hoci môže byť generovanie textu užitočné samo osebe, jeho hlavný prínos spočíva v možnosti generovať text pomocou RNN na základe počiatočného príznakového vektora. Generovanie textu sa napríklad používa pri strojovom preklade (typu sekvencia na sekvenciu; v tomto prípade sa stavový vektor z *kodéra* používa na generovanie alebo *dekódovanie* preloženej správy), prípadne pri generovaní textového opisu obrázka (v tomto prípade pochádza príznakový vektor z extraktora CNN).
 
 ## 🚀 Výzva
 
-Absolvujte niektoré lekcie na Microsoft Learn na túto tému:
+Absolvujte niekoľko lekcií na Microsoft Learn o tejto téme
 
-* Generovanie textu s [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/6-generative-networks/?WT.mc_id=academic-77998-cacaste)/[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/5-generative-networks/?WT.mc_id=academic-77998-cacaste)
+* Generovanie textu pomocou [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/6-generative-networks/?WT.mc_id=academic-77998-cacaste)/[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/5-generative-networks/?WT.mc_id=academic-77998-cacaste)
 
 ## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ai/quiz/34)
 
-## Prehľad a samoštúdium
+## Opakovanie a samoštúdium
 
-Tu sú niektoré články na rozšírenie vašich vedomostí:
+Tu je niekoľko článkov, ktoré rozšíria vaše vedomosti
 
-* Rôzne prístupy k generovaniu textu s Markovovým reťazcom, LSTM a GPT-2: [blogový príspevok](https://towardsdatascience.com/text-generation-gpt-2-lstm-markov-chain-9ea371820e1e)
+* Rôzne prístupy ku generovaniu textu pomocou Markovových reťazcov, LSTM a GPT-2: [blogový príspevok](https://towardsdatascience.com/text-generation-gpt-2-lstm-markov-chain-9ea371820e1e)
 * Ukážka generovania textu v [dokumentácii Keras](https://keras.io/examples/generative/lstm_character_level_text_generation/)
 
-## [Úloha](lab/README.md)
+## [Zadanie](lab/README.md)
 
-Videli sme, ako generovať text znak po znaku. V laboratóriu preskúmate generovanie textu na úrovni slov.
+Videli sme, ako generovať text znak po znaku. V laboratórnej úlohe preskúmate generovanie textu na úrovni slov.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,83 +1,83 @@
-# Příklady pro začátečníky s AI
+# Příklady AI pro začátečníky
 
-Vítejte! Tento adresář obsahuje jednoduché, samostatné příklady, které vám pomohou začít s AI a strojovým učením. Každý příklad je navržen tak, aby byl přívětivý pro začátečníky s podrobnými komentáři a krok za krokem vysvětleními.
+Vítejte! Tento adresář obsahuje jednoduché samostatné příklady, které vám pomohou začít s umělou inteligencí a strojovým učením. Každý příklad je přizpůsoben začátečníkům a obsahuje podrobné komentáře a vysvětlení krok za krokem.
 
 ## 📚 Přehled příkladů
 
 | Příklad | Popis | Obtížnost | Předpoklady |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Váš první program s AI - jednoduché rozpoznávání vzorů | ⭐ Začátečník | Základy Pythonu |
-| [Jednoduchá neuronová síť](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Vytvořte neuronovou síť od začátku | ⭐⭐ Pokročilý začátečník | Python, základní matematika |
-| [Klasifikátor obrázků](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Klasifikujte obrázky s předtrénovaným modelem | ⭐⭐ Pokročilý začátečník | Python, numpy |
-| [Sentiment textu](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analyzujte sentiment textu (pozitivní/negativní) | ⭐⭐ Pokročilý začátečník | Python |
+| [Ahoj, světe AI](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Váš první program s AI – jednoduché rozpoznávání vzorů | ⭐ Začátečník | Základy Pythonu |
+| [Jednoduchá neuronová síť](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Vytvořte neuronovou síť od základu | ⭐⭐ Začátečník+ | Python, základy matematiky |
+| [Klasifikátor obrázků](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Klasifikujte obrázky pomocí předtrénovaného modelu | ⭐⭐ Začátečník+ | Python, numpy |
+| [Sentiment textu](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analyzujte sentiment textu (pozitivní/negativní) | ⭐⭐ Začátečník+ | Python |
 
 ## 🚀 Začínáme
 
 ### Předpoklady
 
-Ujistěte se, že máte nainstalovaný Python (doporučeno verze 3.8 nebo vyšší). Nainstalujte požadované balíčky:
+Ujistěte se, že máte nainstalovaný Python (doporučujeme verzi 3.8 nebo novější). Nainstalujte požadované balíčky:
 
 ```bash
-# Pro Python skripty
+# For Python scripts
 pip install numpy
 
-# Pro Jupyter notebooky (klasifikátor obrazů)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
-Nebo použijte conda prostředí z hlavního kurzu:
+Nebo použijte prostředí conda z hlavního kurikula:
 
 ```bash
 conda env create --name ai4beg --file ../environment.yml
 conda activate ai4beg
 ```
 
-### Spuštění příkladů
+### Spouštění příkladů
 
-**Pro Python skripty (.py soubory):**
+**Pro skripty Pythonu (soubory .py):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**Pro Jupyter notebooky (.ipynb soubory):**
+**Pro notebooky Jupyter (soubory .ipynb):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
 ## 📖 Studijní cesta
 
-Doporučujeme postupovat podle příkladů v tomto pořadí:
+Doporučujeme procházet příklady v tomto pořadí:
 
-1. **Začněte s „Hello AI World“** - Naučte se základy rozpoznávání vzorů
-2. **Postavte jednoduchou neuronovou síť** - Pochopte, jak neuronové sítě fungují
-3. **Vyzkoušejte klasifikátor obrázků** - Uvidíte AI v akci s reálnými obrázky
-4. **Analyzujte sentiment textu** - Prozkoumejte zpracování přirozeného jazyka
+1. **Začněte s "Ahoj, světe AI"** – Naučte se základy rozpoznávání vzorů
+2. **Vytvořte jednoduchou neuronovou síť** – Pochopte, jak fungují neuronové sítě
+3. **Vyzkoušejte klasifikátor obrázků** – Podívejte se, jak AI pracuje se skutečnými obrázky
+4. **Analyzujte sentiment textu** – Prozkoumejte zpracování přirozeného jazyka
 
 ## 💡 Tipy pro začátečníky
 
-- **Pečlivě si přečtěte komentáře v kódu** - Vysvětlují, co každý řádek dělá
-- **Experimentujte!** - Zkoušejte měnit hodnoty a sledujte, co se stane
-- **Nebuďte znepokojeni, když nerozumíte hned všemu** - Učení vyžaduje čas
-- **Ptejte se** - Použijte [diskuzní fórum](https://github.com/microsoft/AI-For-Beginners/discussions)
+- **Pečlivě čtěte komentáře v kódu** – Vysvětlují, co dělá každý řádek
+- **Experimentujte!** – Zkuste měnit hodnoty a sledujte, co se stane
+- **Nedělejte si starosti, pokud všemu nerozumíte** – Učení vyžaduje čas
+- **Ptejte se** – Použijte [diskuzní fórum](https://github.com/microsoft/AI-For-Beginners/discussions)
 
 ## 🔗 Další kroky
 
-Po dokončení těchto příkladů prozkoumejte celý kurz:
+Po dokončení těchto příkladů prozkoumejte celé kurikulum:
 - [Úvod do AI](../lessons/1-Intro/README.md)
 - [Neuronové sítě](../lessons/3-NeuralNetworks/README.md)
 - [Počítačové vidění](../lessons/4-ComputerVision/README.md)
 - [Zpracování přirozeného jazyka](../lessons/5-NLP/README.md)
 
-## 🤝 Přispění
+## 🤝 Přispívání
 
-Považujete tyto příklady za užitečné? Pomozte nám je zlepšit:
-- Nahlaste problémy nebo navrhněte zlepšení
-- Přidejte více příkladů pro začátečníky
+Byly pro vás tyto příklady užitečné? Pomozte nám je vylepšit:
+- Nahlašte problémy nebo navrhněte vylepšení
+- Přidejte další příklady pro začátečníky
 - Vylepšete dokumentaci a komentáře
 
 ---
 
-*Pamatujte: Každý expert byl jednou začátečník. Přejeme šťastné učení! 🎓*
+*Nezapomeňte: Každý odborník byl kdysi začátečníkem. Ať vás učení baví! 🎓*
 
 ---
 

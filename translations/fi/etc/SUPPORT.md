@@ -1,18 +1,20 @@
 # Tuki
 
-## Kuinka raportoida ongelmia ja saada apua  
+## Ongelmailmoitusten tekeminen ja avun saaminen  
 
-Tämä projekti käyttää GitHub Issues -järjestelmää virheiden ja ominaisuuspyyntöjen seurantaan. Etsi olemassa olevia 
-ongelmia ennen kuin luot uuden, jotta vältät päällekkäisyyksiä. Uusien ongelmien osalta, raportoi virheesi tai 
-ominaisuuspyyntösi uutena Issue-merkintänä.
+Tämä projekti seuraa virheitä ja ominaisuuspyyntöjä GitHub Issuessa. Etsi aiemmista 
+ongelmailmoituksista ennen uuden ilmoituksen tekemistä, jotta vältytään kaksoiskappaleilta. Tee uusi virhe- tai 
+ominaisuuspyyntö ilmoittamalla siitä uutena ongelmana.
 
-Apua ja kysymyksiä tämän projektin käytöstä varten voit esittää keskustelupalstoilla.
+Jos tarvitset apua tai sinulla on kysyttävää tämän projektin käytöstä, käytä keskustelupalstoja.
 
 ## Microsoftin tukikäytäntö  
 
-Tuki tälle projektille rajoittuu yllä mainittuihin resursseihin.
+Tämän projektin tuki rajoittuu yllä lueteltuihin resursseihin.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
