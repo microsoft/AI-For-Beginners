@@ -1,65 +1,65 @@
-# Objektide tuvastamine
+# Objektituvastus
 
-Pildiklassifikatsiooni mudelid, millega oleme seni tegelenud, võtsid pildi ja andsid kategoorilise tulemuse, näiteks klassi 'number' MNIST-probleemis. Kuid paljudel juhtudel ei taha me lihtsalt teada, et pilt kujutab objekte – me tahame määrata nende täpse asukoha. Just seda eesmärki täidab **objektide tuvastamine**.
+Seni käsitletud pildiklassifitseerimise mudelid võtsid sisendiks pildi ja andsid kategoorilise tulemuse, näiteks klassi „number” MNIST-i ülesandes. Paljudel juhtudel ei piisa aga teadmisest, et pildil on objektid – soovime määrata ka nende täpse asukoha. Just seda võimaldab **objektituvastus**.
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/21)
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ai/quiz/21)
 
-![Objektide tuvastamine](../../../../../translated_images/et/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
+![Objektituvastus](../../../../../translated_images/et/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
 
-> Pilt [YOLO v2 veebilehelt](https://pjreddie.com/darknet/yolov2/)
+> Pilt pärineb allikast [YOLO v2 veebisaidilt](https://pjreddie.com/darknet/yolov2/)
 
-## Naivne lähenemine objektide tuvastamisele
+## Lihtsakoeline lähenemine objektituvastusele
 
-Oletame, et tahame leida kassi pildilt. Väga naiivne lähenemine objektide tuvastamisele oleks järgmine:
+Oletame, et soovime pildilt kassi leida. Väga lihtsakoeline lähenemine objektituvastusele oleks järgmine:
 
-1. Jagame pildi mitmeks väiksemaks osaks.
-2. Käivitame pildiklassifikatsiooni igal osal.
-3. Need osad, mis annavad piisavalt kõrge aktiveerimise, võib pidada objektiks, mida otsime.
+1. Jaga pilt mitmeks ruuduks
+2. Rakenda igale ruudule pildiklassifitseerimist.
+3. Ruudud, mille aktivatsioon on piisavalt suur, võib lugeda vaadeldavat objekti sisaldavaks.
 
-![Naivne objektide tuvastamine](../../../../../translated_images/et/naive-detection.e7f1ba220ccd08c6.webp)
+![Lihtsakoeline objektituvastus](../../../../../translated_images/et/naive-detection.e7f1ba220ccd08c6.webp)
 
-> *Pilt [harjutuste märkmikust](ObjectDetection-TF.ipynb)*
+> *Pilt pärineb allikast [ülesannete märkmik](ObjectDetection.ipynb)*
 
-Kuid see lähenemine pole ideaalne, kuna see võimaldab algoritmil määrata objekti piiritleva kasti asukohta väga ebatäpselt. Täpsema asukoha määramiseks peame kasutama mingisugust **regressiooni**, et ennustada piiritlevate kastide koordinaate – ja selleks on vaja spetsiifilisi andmekogumeid.
+See lähenemine pole aga kaugeltki ideaalne, sest algoritm suudab objekti piirdekasti asukoha määrata vaid väga ebatäpselt. Asukoha täpsemaks määramiseks peame kasutama mingit tüüpi **regressiooni** piirdekastide koordinaatide ennustamiseks – selleks vajame spetsiaalseid andmestikke.
 
-## Regressioon objektide tuvastamiseks
+## Regressioon objektituvastuses
 
-[See blogipostitus](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) pakub suurepärast sissejuhatust kujundite tuvastamisse.
+[See blogipostitus](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) annab suurepärase ja lihtsa sissejuhatuse kujundite tuvastamisse.
 
-## Andmekogumid objektide tuvastamiseks
+## Objektituvastuse andmestikud
 
-Selle ülesande jaoks võite kohata järgmisi andmekogumeid:
+Selle ülesande jaoks võite kohata järgmisi andmestikke:
 
 * [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) – 20 klassi
-* [COCO](http://cocodataset.org/#home) – Tavalised objektid kontekstis. 80 klassi, piiritlevad kastid ja segmentatsioonimaskid
+* [COCO](http://cocodataset.org/#home) – Common Objects in Context. 80 klassi, piirdekastid ja segmenteerimismaskid
 
 ![COCO](../../../../../translated_images/et/coco-examples.71bc60380fa6cceb.webp)
 
-## Objektide tuvastamise mõõdikud
+## Objektituvastuse mõõdikud
 
-### Ühisosa ja ühenduse suhe (Intersection over Union)
+### Lõike ja ühendi suhe
 
-Kui pildiklassifikatsiooni puhul on lihtne mõõta, kui hästi algoritm töötab, siis objektide tuvastamise puhul peame mõõtma nii klassi õigsust kui ka tuvastatud piiritleva kasti asukoha täpsust. Viimase jaoks kasutame nn **ühisosa ja ühenduse suhet** (IoU), mis mõõdab, kui hästi kaks kasti (või kaks suvalist ala) kattuvad.
+Pildiklassifitseerimises on algoritmi töö tulemuslikkust lihtne mõõta, kuid objektituvastuses peame hindama nii klassi õigsust kui ka ennustatud piirdekasti asukoha täpsust. Viimase mõõtmiseks kasutame niinimetatud **lõike ja ühendi suhet** (IoU), mis mõõdab, kui hästi kaks kasti (või kaks suvalist ala) kattuvad.
 
 ![IoU](../../../../../translated_images/et/iou_equation.9a4751d40fff4e11.webp)
 
-> *Joonis 2 [sellest suurepärasest blogipostitusest IoU kohta](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
+> *Joonis 2 pärineb allikast [see suurepärane IoU-d käsitlev blogipostitus](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
 
-Idee on lihtne – jagame kahe kujundi ühisosa pindala nende ühenduse pindalaga. Kahe identse ala puhul oleks IoU väärtus 1, samas kui täiesti eraldatud alade puhul oleks see 0. Muudel juhtudel varieerub see 0 ja 1 vahel. Tavaliselt arvestame ainult neid piiritlevaid kaste, mille IoU ületab teatud väärtuse.
+Mõte on lihtne – jagame kahe kujundi lõike pindala nende ühendpindalaga. Kahe identse ala korral oleks IoU 1, täielikult eraldatud alade korral aga 0. Muudel juhtudel jääb väärtus vahemikku 0 kuni 1. Tavaliselt arvestame ainult neid piirdekaste, mille IoU ületab teatud väärtuse.
 
-### Keskmine täpsus (Average Precision)
+### Keskmine täpsus
 
-Oletame, et tahame mõõta, kui hästi tuvastatakse teatud klassi objekte $C$. Selleks kasutame **keskmise täpsuse** mõõdikut, mis arvutatakse järgmiselt:
+Oletame, et soovime mõõta, kui hästi tuvastatakse teatud objektiklassi $C$ . Selle mõõtmiseks kasutame **keskmise täpsuse** mõõdikuid, mille arvutamine käib järgmiselt:
 
-1. Võtame täpsuse ja tagasikutsumise kõvera, mis näitab täpsust sõltuvalt tuvastamise läve väärtusest (vahemikus 0 kuni 1).
-2. Sõltuvalt lävest tuvastatakse pildil rohkem või vähem objekte ning täpsuse ja tagasikutsumise väärtused muutuvad.
-3. Kõver näeb välja selline:
+1. Vaatleme täpsuse ja saagise kõverat, mis näitab täpsust sõltuvalt tuvastusläve väärtusest (vahemikus 0 kuni 1).
+2. Olenevalt lävest tuvastatakse pildil rohkem või vähem objekte ning täpsuse ja saagise väärtused erinevad.
+3. Kõver näeb välja järgmine:
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png" alt="Precision-recall curve for the class Person: precision stays close to 1.0 as recall rises to about 0.8, then drops sharply toward 0.2."/>
 
-> *Pilt [NeuroWorkshopist](http://github.com/shwars/NeuroWorkshop)*
+> *Pilt pärineb allikast [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-Keskmine täpsus klassi $C$ jaoks on selle kõvera alune pindala. Täpsemalt jagatakse tagasikutsumise telg tavaliselt 10 osaks ja täpsus keskmistatakse kõigi nende punktide üle:
+Klassi $C$ keskmine täpsus on selle kõvera alune pindala. Täpsemalt jagatakse saagise telg tavaliselt kümneks osaks ning täpsus arvutatakse kõigi nende punktide põhjal:
 
 $$
 AP = {1\over11}\sum_{i=0}^{10}\mbox{Precision}(\mbox{Recall}={i\over10})
@@ -67,115 +67,136 @@ $$
 
 ### AP ja IoU
 
-Arvestame ainult neid tuvastusi, mille IoU ületab teatud väärtuse. Näiteks PASCAL VOC andmekogumis eeldatakse tavaliselt $\mbox{IoU Threshold} = 0.5$, samas kui COCO-s mõõdetakse AP-d erinevate $\mbox{IoU Threshold}$ väärtuste jaoks.
+Arvestame ainult neid tuvastusi, mille IoU ületab teatud väärtuse. Näiteks kasutatakse PASCAL VOC-i andmestikus tavaliselt väärtust $\mbox{IoU lävi} = 0.5$ , COCO-s aga mõõdetakse AP-d mitme erineva väärtuse korral: $\mbox{IoU lävi}$.
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png" alt="Precision-recall curves for the class Person at IoU thresholds from 0.50 to 0.95. The stricter the threshold, the lower the maximum recall: about 1.0 at 0.50, about 0.5 at 0.80 and almost 0 at 0.95."/>
 
-> *Pilt [NeuroWorkshopist](http://github.com/shwars/NeuroWorkshop)*
+> *Pilt pärineb allikast [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-### Keskmine keskmine täpsus – mAP
+### Keskmiste täpsuste keskmine – mAP
 
-Peamine objektide tuvastamise mõõdik on **keskmine keskmine täpsus** ehk **mAP**. See on keskmise täpsuse väärtus, keskmistatud kõigi objektiklasside ja mõnikord ka $\mbox{IoU Threshold}$ üle. Täpsemalt on mAP arvutamise protsess kirjeldatud
-[selles blogipostituses](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3) ja [siin koos koodinäidetega](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
+Objektituvastuse peamist mõõdikut nimetatakse **keskmiste täpsuste keskmiseks**, ehk **mAP-iks**. See on kõigi objektiklasside keskmine Average Precisioni väärtus, mida mõnikord keskmistatakse ka üle $\mbox{IoU läve}$. Täpsemalt kirjeldatakse **mAP-i** arvutamist
+[selles blogipostituses](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3)ja ka [siin koos koodinäidetega](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
 
-## Erinevad objektide tuvastamise lähenemised
+## Mitte-maksimaalse tulemuse mahasurumine
 
-Objektide tuvastamise algoritme on kahte laia klassi:
+Tuvastid ennustavad tavaliselt sama objekti kohta mitu kattuvat kasti. Et jätta iga objekti kohta alles ainult üks kast, lõpetab peaaegu iga tuvastusalgoritm töö sammuga **mitte-maksimaalse tulemuse mahasurumine** (NMS):
 
-* **Piirkonna ettepanekuvõrgud** (R-CNN, Fast R-CNN, Faster R-CNN). Peamine idee on genereerida **huvipiirkonnad** (ROI) ja käivitada nende üle CNN, otsides maksimaalset aktiveerimist. See on natuke sarnane naiivse lähenemisega, välja arvatud see, et ROIsid genereeritakse nutikamalt. Üks peamisi puudusi sellistel meetoditel on see, et need on aeglased, kuna vajame CNN klassifikaatori mitut läbimist pildi üle.
-* **Ühe läbimise** (YOLO, SSD, RetinaNet) meetodid. Nendes arhitektuurides kujundatakse võrk nii, et see ennustaks nii klasse kui ka ROIsid ühe läbimisega.
+1. Sorteeri kastid usaldusskoori järgi ja jäta parim alles.
+2. Eemalda kõik ülejäänud kastid, mis kattuvad alles jäetud kastiga nii, et IoU ületab läve (nt 0,5) – tõenäoliselt kirjeldavad need sama objekti.
+3. Korda seda allesjäänud kastidega.
 
-### R-CNN: Piirkonna põhine CNN
+Eraldi **skoorilävi** eemaldab väikese usaldusskooriga kastid. Need kaks parameetrit määravad koos möödalastud objektide ja valepositiivsete tuvastuste vahelise kompromissi. IoU, NMS-i ja AP saate ise juurutada [PyTorchi märkmikus](ObjectDetectionPyTorch.ipynb).
 
-[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) kasutab [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf), et genereerida ROI piirkondade hierarhiline struktuur, mis seejärel läbib CNN-i funktsioonide ekstraktorid ja SVM-klassi määrajad, et määrata objekti klass, ning lineaarse regressiooni, et määrata *piiritleva kasti* koordinaadid. [Ametlik artikkel](https://arxiv.org/pdf/1506.01497v1.pdf)
+## Objektituvastuse eri lähenemised
+
+Objektituvastuse algoritmid jagunevad kahte laia kategooriasse:
+
+* **Piirkonnaettepanekute võrgud** (R-CNN, Fast R-CNN, Faster R-CNN). Põhiidee on luua **huvipiirkonnad** (ROI) ning käivitada nende peal CNN, otsides maksimaalset aktivatsiooni. See sarnaneb veidi lihtsakoelise lähenemisega, kuid ROI-d luuakse nutikamalt. Selliste meetodite üks suurimaid puudusi on aeglus, sest CNN-klassifikaatorit tuleb pildi peal mitu korda rakendada.
+* **Ühe läbimisega** (YOLO, SSD, RetinaNet) meetodite puhul kavandame võrgustiku nii, et see ennustab ühe läbimisega nii klassid kui ka ROI-d.
+
+### R-CNN: piirkonnapõhine CNN
+
+[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) kasutab [Selective Searchi](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) ROI-piirkondade hierarhilise struktuuri loomiseks. Seejärel läbivad need CNN-i tunnuse eraldajad ja SVM-klassifikaatorid, mis määravad objekti klassi, ning lineaarse regressiooni, mis määrab *piirdekasti* koordinaadid. [Ametlik artikkel](https://arxiv.org/abs/1311.2524)
 
 ![RCNN](../../../../../translated_images/et/rcnn1.cae407020dfb1d1f.webp)
 
-> *Pilt van de Sande et al. ICCV’11*
+> *Pilt pärineb van de Sande jt artiklist, ICCV’11*
 
 ![RCNN-1](../../../../../translated_images/et/rcnn2.2d9530bb83516484.webp)
 
-> *Pildid [sellest blogist](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
+> *Pildid pärinevad allikast [see blogi](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
 
-### F-RCNN – Kiire R-CNN
+### F-RCNN – Fast R-CNN
 
-See lähenemine on sarnane R-CNN-iga, kuid piirkonnad määratakse pärast konvolutsioonikihtide rakendamist.
+See lähenemine sarnaneb R-CNN-iga, kuid piirkonnad määratakse pärast konvolutsioonikihtide rakendamist.
 
 ![FRCNN](../../../../../translated_images/et/f-rcnn.3cda6d9bb4188875.webp)
 
-> Pilt [ametlikust artiklist](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
+> Pilt pärineb allikast [ametlik artikkel](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
 
-### Kiirem R-CNN
+### Faster R-CNN
 
-Selle lähenemise peamine idee on kasutada närvivõrku ROIside ennustamiseks – nn *piirkonna ettepanekuvõrk*. [Artikkel](https://arxiv.org/pdf/1506.01497.pdf), 2016
+Selle lähenemise põhiidee on kasutada närvivõrku ROI-de ennustamiseks – seda nimetatakse *piirkonnaettepanekute võrguks*. [Artikkel](https://arxiv.org/pdf/1506.01497.pdf), 2016
 
 ![FasterRCNN](../../../../../translated_images/et/faster-rcnn.8d46c099b87ef30a.webp)
 
-> Pilt [ametlikust artiklist](https://arxiv.org/pdf/1506.01497.pdf)
+> Pilt pärineb allikast [ametlik artikkel](https://arxiv.org/pdf/1506.01497.pdf)
 
-### R-FCN: Piirkonna põhine täielikult konvolutsiooniline võrk
+### R-FCN: piirkonnapõhine täiskonvolutsiooniline võrk
 
-See algoritm on isegi kiirem kui Faster R-CNN. Peamine idee on järgmine:
+See algoritm on veelgi kiirem kui Faster R-CNN. Põhiidee on järgmine:
 
-1. Ekstraheerime funktsioonid ResNet-101 abil.
-2. Funktsioone töödeldakse **positsioonitundliku skoorikaardiga**. Iga objekt klassist $C$ jagatakse $k\times k$ piirkondadeks ja treenime ennustama objektide osi.
-3. Iga osa $k\times k$ piirkondadest hääletavad kõik võrgud objektiklasside eest ja maksimaalse häälega objektiklass valitakse.
+1. Eraldame tunnused ResNet-101 abil
+1. Tunnuseid töödeldakse **asenditundliku skoorikaardi abil**. Iga objekt $C$ klassist jaotatakse $k\korda k$ piirkonnaks ning mudel treenitakse objekte osade kaupa ennustama.
+1. Iga osa kohta $k\korda k$ piirkonnas annavad kõik võrgud hääle objektiklasside poolt ning valitakse suurima häälte arvuga klass.
 
 ![r-fcn pilt](../../../../../translated_images/et/r-fcn.13eb88158b99a3da.webp)
 
-> Pilt [ametlikust artiklist](https://arxiv.org/abs/1605.06409)
+> Pilt pärineb allikast [ametlik artikkel](https://arxiv.org/abs/1605.06409)
 
 ### YOLO – You Only Look Once
 
-YOLO on reaalajas ühe läbimise algoritm. Peamine idee on järgmine:
+YOLO on reaalajas töötav ühe läbimisega algoritm. Põhiidee on järgmine:
 
- * Pilt jagatakse $S\times S$ piirkondadeks.
- * Iga piirkonna jaoks ennustab **CNN** $n$ võimalikku objekti, *piiritleva kasti* koordinaate ja *usaldusväärsust*=*tõenäosust* * IoU.
+ * Pilt jaotatakse $S\korda S$ piirkonnaks
+ * Iga piirkonna kohta **CNN** ennustab $n$ võimalikku objekti, *piirdekasti* koordinaadid ja *usaldus*=*tõenäosuse* * IoU.
 
  ![YOLO](../../../../../translated_images/et/yolo.a2648ec82ee8bb4e.webp)
 
-> Pilt [ametlikust artiklist](https://arxiv.org/abs/1506.02640)
+> Pilt pärineb allikast [ametlik artikkel](https://arxiv.org/abs/1506.02640)
 
 ### Muud algoritmid
 
 * RetinaNet: [ametlik artikkel](https://arxiv.org/abs/1708.02002)
-   - [PyTorchi implementatsioon Torchvisionis](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
-   - [Kerase implementatsioon](https://github.com/fizyr/keras-retinanet)
-   - [Objektide tuvastamine RetinaNetiga](https://keras.io/examples/vision/retinanet/) Kerase näidetes
+   - [PyTorchi teostus Torchvisionis](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
+   - [Kerase teostus](https://github.com/fizyr/keras-retinanet) (ajalooline, pole pärast 2023. aasta märtsi uuendatud)
+   - [Objektituvastus RetinaNetiga](https://keras.io/examples/vision/retinanet/) Kerase näidetes
 * SSD (Single Shot Detector): [ametlik artikkel](https://arxiv.org/abs/1512.02325)
 
-## ✍️ Harjutused: Objektide tuvastamine
+### Tänapäevased tuvastid
 
-Jätkake õppimist järgmises märkmikus:
+Objektituvastus areneb kiiresti ning ülaltoodud arhitektuurid on tänapäeval kasutatavate lahenduste aluseks:
 
-[ObjectDetection.ipynb](ObjectDetection.ipynb)
+* Perekond **YOLO** on algsest versioonist palju kaugemale arenenud (YOLOv2, v3, ... ning edasiarendatud [Ultralytics YOLO](https://docs.ultralytics.com/) mudelid). Need mudelid on populaarsed reaalajarakendustes ja neid on lihtne kasutada vaid mõne Pythoni koodireaga.
+* **DETR** ([artikkel](https://arxiv.org/abs/2005.12872)) kasutab trafomudelit fikseeritud suurusega *hulga* kastide otse ennustamiseks, mistõttu pole vaja NMS-i ega käsitsi kavandatud piirkonnaettepanekuid. Eeltreenitud DETR-mudelid on saadaval teegis [Hugging Face Transformers](https://huggingface.co/docs/transformers/tasks/object_detection) .
+* COCO-l treenitud eeltreenitud Faster R-CNN-i, RetinaNeti, SSD ja teiste tuvastite mudelid on kohe kasutamiseks saadaval paketis [torchvision](https://pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection). Praktikas alustatakse sageli sellisest mudelist ning kohandatakse seda oma andmetel edasiõppe abil.
+
+## ✍️ Harjutused: objektituvastus
+
+Jätka õppimist järgmistes märkmikes:
+
+* [ObjectDetection.ipynb](ObjectDetection.ipynb) – ruudustikul põhinev lihtsakoeline lähenemine ja lihtne piirdekasti regressioonimudel Keras-es.
+* [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) – IoU, mitte-maksimaalse tulemuse mahasurumise ja keskmise täpsuse nullist juurutamine ning eeltreenitud objektituvasti käivitamine `torchvision` päris pildil.
 
 ## Kokkuvõte
 
-Selles tunnis tegite kiirülevaate erinevatest viisidest, kuidas objektide tuvastamist saab teostada!
+Selles õppetunnis tegite kiire ülevaate kõigist eri viisidest, kuidas objektituvastust saab teha!
 
 ## 🚀 Väljakutse
 
-Lugege läbi need artiklid ja märkmikud YOLO kohta ning proovige neid ise:
+Lugege läbi need YOLO-t käsitlevad artiklid ja märkmikud. Need on ajaloolised: neis käsitletakse algset YOLO-t ja YOLOv2-t ning kasutatakse Keras 2 ja TensorFlow 1 ajastu koodi, mida pole pärast 2023. aastat uuendatud. Lugege neid ideede mõistmiseks, mitte koodi käivitamiseks. Tuvasti proovimiseks kasutage eeltreenitud torchvisioni mudeleid märkmikus [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) või edasiarendatud [Ultralytics YOLO](https://docs.ultralytics.com/models/) mudeleid.
 
-* [Hea blogipostitus](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) YOLO kirjeldamiseks
- * [Ametlik veebileht](https://pjreddie.com/darknet/yolo/)
- * Yolo: [Kerase implementatsioon](https://github.com/experiencor/keras-yolo2), [samm-sammult märkmik](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
- * Yolo v2: [Kerase implementatsioon](https://github.com/experiencor/keras-yolo2), [samm-sammult märkmik](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
+* [Hea blogipostitus](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) YOLO kirjeldus (2018)
+ * [Ametlik veebisait](https://pjreddie.com/darknet/yolo/)
+ * Yolo: [Kerase teostus](https://github.com/experiencor/keras-yolo2) (ajalooline, viimati uuendatud 2023. aasta märtsis), [samm-sammuline märkmik](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo v2: [Kerase teostus](https://github.com/experiencor/keras-yolo2) (ajalooline), [samm-sammuline märkmik](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/22)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ai/quiz/22)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-* [Objektide tuvastamine](https://tjmachinelearning.com/lectures/1718/obj/) autor Nikhil Sardana
-* [Hea võrdlus objektide tuvastamise algoritmide kohta](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
-* [Ülevaade süvaõppe algoritmidest objektide tuvastamiseks](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
-* [Samm-sammuline sissejuhatus põhilistesse objektide tuvastamise algoritmidesse](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
-* [Kiirema R-CNN-i implementatsioon Pythonis objektide tuvastamiseks](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
+* [Objektituvastus](https://tjmachinelearning.com/lectures/1718/obj/) autor Nikhil Sardana
+* [Hea objektituvastuse algoritmide võrdlus](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
+* [Objektituvastuse süvaõppe algoritmide ülevaade](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
+* [Samm-sammuline sissejuhatus objektituvastuse põhilistesse algoritmidesse](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
+* [Faster R-CNN-i teostus Pythonis objektide tuvastamiseks](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
 
-## [Ülesanne: Objektide tuvastamine](lab/README.md)
+## [Ülesanne: objektide tuvastamine](lab/README.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

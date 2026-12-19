@@ -1,28 +1,28 @@
-# Detect Movements wit Optical Flow
+# How to Detect Movement with Optical Flow
 
-Lab Assignment from [AI for Beginners Curriculum](https://aka.ms/ai-beginners).
+Lab assignment wey come from [AI for Beginners Curriculum](https://aka.ms/ai-beginners).
 
 ## Task
 
-Check [dis video](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/palm-movement.mp4), wey person palm dey move go left/right/up/down for stable background.
+Make una consider [dis video](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/palm-movement.mp4), wey one person palm dey move go left/go right/go up/go down for background wey no dey move.
 
 <img src="../../../../../../translated_images/pcm/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Palm Movement Frame"/>
 
-**Your goal** na to use Optical Flow take know which part of di video get up/down/left/right movements.
+**Your aim** na to fit use Optical Flow find which parts of di video get movement go up/go down/go left/go right movement.
 
-**Stretch goal** go be to track di palm/finger movement using skin tone, as dem explain [for dis blog post](https://dev.to/amarlearning/finger-detection-and-tracking-using-opencv-and-python-586m) or [here](http://www.benmeline.com/finger-tracking-with-opencv-and-python/).
+**Extra challenge** go be to actually track di palm/finger movement with skin tone, as dem describe am [for dis blog post](https://dev.to/amarlearning/finger-detection-and-tracking-using-opencv-and-python-586m) or [here](http://www.benmeline.com/finger-tracking-with-opencv-and-python/).
 
-## Starting Notebook
+## Notebook to Start With
 
 Start di lab by opening [MovementDetection.ipynb](MovementDetection.ipynb)
 
-## Takeaway
+## Wetin You Suppose Carry Comot
 
-Sometimes, task wey dey look complex like movement detection or fingertip detection fit dey solved just by computer vision. So, e good make you sabi wetin libraries like OpenCV fit do.
+Sometimes, computer vision fit solve tasks wey seem fairly complex, like detecting movement or fingertips. So e dey very useful to know wetin libraries like OpenCV fit do.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am correct, abeg sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

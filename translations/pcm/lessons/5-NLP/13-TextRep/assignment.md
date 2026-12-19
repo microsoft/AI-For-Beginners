@@ -1,10 +1,10 @@
-# Assignment: Notebooks
+# Taski: Notebooks
 
-Use di notebooks wey dem give for dis lesson (whether na di PyTorch or di TensorFlow version), run am again but dis time use your own dataset, maybe one wey you fit collect from Kaggle, and make sure you give credit. Rewrite di notebook to show wetin you find out by yourself. Try some kind interesting datasets wey fit surprise person, like [dis one about UFO sightings](https://www.kaggle.com/datasets/NUFORC/ufo-sightings) from NUFORC.
+Use the notebooks wey dey connected to this lesson (either di PyTorch or TensorFlow version), run dem again with your own dataset, maybe one from Kaggle, and give credit. Rewrite the notebook to highlight your own findings. Try some innovative datasets wey fit surprise person, like [dis one wey dey about UFO sightings](https://www.kaggle.com/datasets/NUFORC/ufo-sightings) from NUFORC.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say automatik transleshion fit get mistake or no dey correct well. Di original dokyument for im native language na di one wey you go take as di main source. For important informashon, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong meaning wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

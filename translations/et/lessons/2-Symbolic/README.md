@@ -1,107 +1,107 @@
-# Teadmus Representatsioon ja Ekspertsüsteemid
+# Teadmiste esitamine ja ekspertsüsteemid
 
 ![Sümboolse tehisintellekti sisu kokkuvõte](../../../../translated_images/et/ai-symbolic.715a30cb610411a6.webp)
 
-> Sketchnote autor [Tomomi Imura](https://twitter.com/girlie_mac)
+> Sketšmärkme autor [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Tehisintellekti otsing põhineb teadmiste otsimisel, et maailma mõtestada sarnaselt inimestega. Aga kuidas sellega alustada?
+Tehisintellekti otsing põhineb teadmiste otsingul, et mõista maailma nii, nagu seda teevad inimesed. Aga kuidas seda teha?
 
-## [Eel-loengu test](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-Tehisintellekti algusaegadel oli populaarne ülalt-alla lähenemine intelligentsete süsteemide loomisele (kõnealusest eelmises peatükis). Idee seisnes teadmiste väljavõtmises inimestelt masinakõlblikuks vormiks ja selle automaatseks kasutamiseks probleemide lahendamisel. See lähenemine põhines kahel suurel ideel:
+Tehisintellekti algusaegadel oli intelligentsete süsteemide loomisel populaarne ülalt-alla lähenemine (eelmises õppetunnis käsitletud) oli populaarne. Idee oli ammutada inimestelt teadmisi, viia need masinloetavale kujule ja seejärel kasutada neid probleemide automaatseks lahendamiseks. See lähenemine põhines kahel suurel ideel:
 
-* Teadmiste representatsioon
-* Järeldamine
+* Teadmiste esitamine
+* Arutlemine
 
-## Teadmiste Representatsioon
+## Teadmiste esitamine
 
-Sümboolse tehisintellekti üks tähtsamaid mõisteid on **teadmus**. Oluline on eristada teadmust *infost* või *andmetest*. Näiteks võib öelda, et raamatud sisaldavad teadmust, sest nende uurimisega saab ekspertiks. Kuid tegelikult sisaldavad raamatud *andmeid*, ja neid lugedes ning andmeid oma maailmamudelis integreerides muudame need teadmuseks.
+Üks sümboolse tehisintellekti olulisi mõisteid on **teadmised**. Oluline on eristada teadmisi *informatsioonist* või *andmetest*. Näiteks võib öelda, et raamatud sisaldavad teadmisi, sest raamatuid uurides võib saada eksperdiks. Tegelikult nimetatakse raamatutes sisalduvat aga *andmeteks*, ning raamatuid lugedes ja neid andmeid oma maailmamudelisse lõimides muudame need andmed teadmisteks.
 
-> ✅ **Teadmus** on midagi, mis asub meie peas ja peegeldab meie maailma mõistmist. Seda omandatakse aktiivse **õppimise** protsessi käigus, mis liidab saadud teabe meie aktiivse maailmamudeliga.
+> ✅ **Teadmised** on midagi, mis sisaldub meie peas ja väljendab meie arusaama maailmast. Need saadakse aktiivse **õppimise** käigus, mille käigus lõimitakse saadud infokillud meie aktiivsesse maailmamudelisse.
 
-Tihti ei defineerita teadmust täpselt, vaid kooskõlastatakse see teiste seotud mõistetega kasutades [DIKW püramiidi](https://en.wikipedia.org/wiki/DIKW_pyramid). See sisaldab järgmisi mõisteid:
+Enamasti me teadmisi rangelt ei defineeri, vaid seostame neid teiste seotud mõistetega, kasutades [DIKW-püramiidi](https://en.wikipedia.org/wiki/DIKW_pyramid). See hõlmab järgmisi mõisteid:
 
-* **Andmed** on midagi, mis on esitatud füüsilises kandjas, nagu kirjutatud tekst või räägitud sõnad. Andmed eksisteerivad iseseisvalt inimestest ja neid võib üle anda.
-* **Info** on see, kuidas me tõlgendame andmeid oma peas. Näiteks kui kuuleme sõna *arvuti*, siis meil on mingisugune arusaamine, mis see on.
-* **Teadmus** on info, mis integreeritakse meie maailmamudelisse. Näiteks kui me õpime, mis on arvuti, hakkame teadvustama, kuidas see töötab, kui palju maksab ja milleks seda kasutatakse. See omavahel seotud mõistete võrgustik moodustab meie teadmus.
-* **Tarkus** on veel üks tase meie maailmamõistmises, mis tähistab *meta-knowledge’i*, st teadmisi selle kohta, kuidas ja millal teadmust kasutada.
+* **Andmed** on midagi, mis on esitatud füüsilisel kujul, näiteks kirjaliku teksti või öeldud sõnadena. Andmed eksisteerivad inimestest sõltumatult ja neid saab inimeste vahel edastada.
+* **Informatsioon** on see, kuidas me oma peas andmeid tõlgendame. Näiteks kui kuuleme sõna *arvuti*, saame aru, millega on tegu.
+* **Teadmised** on informatsioon, mis on lõimitud meie maailmamudelisse. Näiteks kui oleme teada saanud, mis on arvuti, tekib meil ettekujutus sellest, kuidas see töötab, kui palju maksab ja milleks seda kasutada saab. See omavahel seotud mõistete võrgustik moodustab meie teadmised.
+* **Tarkus** on veel üks meie maailma mõistmise tasand ning väljendab *metateadmisi*, nt arusaama sellest, kuidas ja millal teadmisi kasutada.
 
-<img src="../../../../translated_images/et/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/et/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
-*Pilt [Vikipeediast](https://commons.wikimedia.org/w/index.php?curid=37705247), autor Longlivetheux - enda töö, CC BY-SA 4.0*
+*Pilt [Wikipediast](https://commons.wikimedia.org/w/index.php?curid=37705247), Longlivetheuxi enda töö, CC BY-SA 4.0*
 
-Seega seisneb **teadmiste representatsiooni** probleem selles, et leida mõni tõhus viis teadmiste esindamiseks arvutis andmete kujul, et neid saaks automaatselt kasutada. Seda võib vaadelda spektrina:
+Seega on **teadmiste esitamise** probleemiks leida tõhus viis teadmiste esitamiseks arvutis andmete kujul, et neid saaks automaatselt kasutada. Seda võib vaadelda spektrina:
 
-![Teadmiste representatsiooni spekter](../../../../translated_images/et/knowledge-spectrum.b60df631852c0217.webp)
+![Teadmiste esitamise spekter](../../../../translated_images/et/knowledge-spectrum.b60df631852c0217.webp)
 
-> Pilt autor Dmitry Soshnikov [http://soshnikov.com](http://soshnikov.com)
+> Pildi autor [Dmitry Soshnikov](http://soshnikov.com)
 
-* Vasakul on väga lihtsad teadmusrepresentatsiooni tüübid, mida arvutid efektiivselt kasutada saavad. Kõige lihtsam on algoritmiline, kus teadmus on esindatud arvutiprogrammina. Kuid see pole parim viis teadmiste esindamiseks, sest see pole paindlik. Meie peas olev teadmus on sageli mitte-algoritmiline.
-* Paremal on esindused nagu loomulik tekst. See on kõige võimsam, kuid ei sobi automaatseks järeldamiseks.
+* Vasakul on väga lihtsad teadmiste esitamise viisid, mida arvutid saavad tõhusalt kasutada. Kõige lihtsam neist on algoritmiline esitus, kus teadmised esitatakse arvutiprogrammina. See pole aga parim viis teadmiste esitamiseks, sest see pole paindlik. Meie peas olevad teadmised pole sageli algoritmilised.
+* Paremal on sellised esitused nagu loomulik tekst. See on kõige võimsam, kuid seda ei saa kasutada automaatseks arutlemiseks.
 
-> ✅ Mõtle korra, kuidas sa esindad teadmust oma peas ja kanaldate seda märkmeteks. Kas on mingi formaat, mis sulle hästi aitab teadmiste meeldejätmisel?
+> ✅ Mõtle hetkeks, kuidas sa oma peas teadmisi esitad ja märkmeteks teisendad. Kas mõni kindel vorming aitab sul neid paremini meelde jätta?
 
-## Arvuti Teadmiste Representatsiooni Klassifitseerimine
+## Arvutites teadmiste esitamise viiside liigitamine
 
-Võime erinevaid arvuti teadmusrepresentatsiooni meetodeid liigitada järgmisteks kategooriateks:
+Arvutites kasutatavad erinevad teadmiste esitamise meetodid võib liigitada järgmistesse kategooriatesse:
 
-* **Võrgu esindused** põhinevad tõsiasjal, et meie peas on omavahel seotud mõistete võrgustik. Saame proovida sama võrku arvutis graafikuna taastada - nn **semantiline võrk**.
+* **Võrguesitused** põhinevad asjaolul, et meie peas on omavahel seotud mõistete võrgustik. Võime proovida luua arvutis samasuguse võrgustiku graafina – nn **semantilise võrguna**.
 
-1. **Objekt-atribuut-väärtus tripletid** ehk **atribuut-väärtus paarid**. Kuna graafikut saab arvutis esitada sõlmede ja servade nimekirjana, saame semantilise võrgu esindada tripletite nimekirjana, mis sisaldab objekte, atribuute ja väärtusi. Näiteks koostame järgmised tripletid programmeerimiskeelte kohta:
+1. **Objekt-atribuudi-väärtuse kolmikud** või **atribuudi-väärtuse paarid**. Kuna graafi saab arvutis esitada tippude ja servade loendina, saab semantilist võrku esitada objektidest, atribuutidest ja väärtustest koosnevate kolmikute loendina. Näiteks moodustame programmeerimiskeelte kohta järgmised kolmikud:
 
 Objekt | Atribuut | Väärtus
 -------|-----------|------
-Python | on | Tüübita keel
+Python | on | Dünaamiliselt tüübistatud keel
 Python | leiutas | Guido van Rossum
-Python | plokisüntaks | taandumine
-Tüübita keel | ei oma | tüübimääratlusi
+Python | plokisüntaks | taane
+Dünaamiliselt tüübistatud keel | seostab | tüübid käitusajal väärtustega
 
-> ✅ Mõtle, kuidas tripleteid saab kasutada teiste teadmiste esindamiseks.
+> ✅ Mõtle, kuidas saab kolmikuid kasutada muud tüüpi teadmiste esitamiseks.
 
-2. **Hierarhilised esindused** rõhutavad, et me loome sageli oma peas objektide hierarhia. Näiteks teame, et kanarilind on lind ja kõik linnud omavad tiibu. Samuti on meil aimu, mis värvi kanarilind tavaliselt on ja kui kiiresti nad lendavad.
+2. **Hierarhilised esitused** rõhutavad asjaolu, et loome oma peas sageli objektide hierarhiaid. Näiteks teame, et kanaarilind on lind ja kõigil lindudel on tiivad. Meil on ka mingi ettekujutus sellest, mis värvi kanaarilind tavaliselt on ja kui kiiresti ta lendab.
 
-   - **Raamistiku representatsioon** põhineb iga objekti või objekti klassi kujutamisel **raamistikuna**, mis sisaldab **pesasid**. Pesad võivad omada vaikeväärtusi, väärtusepiiranguid või salvestatud protseduure, mida saab kutsuda pesa väärtuse saamiseks. Kõik raamistikud moodustavad hierarhia, mis sarnaneb objektihierarhiaga objektorienteeritud programmeerimiskeeltes.
-   - **Stsenaariumid** on eriliik raamistikke, mis esindavad keerulisi olukordi, mis võivad ajas areneda.
+   - **Raamiesitus** põhineb iga objekti või objektide klassi esitamisel **raamina** mis sisaldab **pesasid**. Pesadel võivad olla vaikeväärtused ja väärtuspiirangud ning nendega võivad olla seotud salvestatud protseduurid, mida saab pesa väärtuse saamiseks käivitada. Kõik raamid moodustavad hierarhia, mis sarnaneb objektorienteeritud programmeerimiskeelte objektihierarhiaga.
+   - **Stsenaariumid** on erilist tüüpi raamid, mis esitavad keerukaid olukordi, mis võivad aja jooksul lahti rulluda.
 
 **Python**
 
 Pesa | Väärtus | Vaikeväärtus | Vahemik |
------|----------|--------------|---------|
+-----|-------|---------------|----------|
 Nimi | Python | | |
-On-Tüüpi | Tüübita keel | | |
-Muutuja Kirjutus | | CamelCase | |
-Programmi Pikkus | | | 5–5000 rida |
-Ploki Süntaks | Taandumine | | |
+On-a | Dünaamiliselt tüübistatud keel | | |
+Muutujate tähesuurus | | Suurtähtedega sõnade eraldamine | |
+Programmi pikkus | | | 5–5000 rida |
+Plokisüntaks | Taane | | |
 
-3. **Proceduurilised esindused** põhinevad teadmiste kujutamisel tegevuste nimekirjana, mida saab käivitada, kui mingi tingimus täitub.
-   - Tootmisreeglid on kui-siis laused, mis võimaldavad järeldusi teha. Näiteks võib arst omada reeglit, mis ütleb, et **KUI** patsiendil on kõrge palavik **VÕI** kõrge C-reaktiivse valgu tase vereanalüüsis, **SIIS** on tal põletik. Kui kohtame üht tingimust, saame järeldada põletiku olemasolu ja kasutada seda edasises järeldamises.
-   - Algoritme võib pidada teiseks vormiks proceduurilise representatsiooni puhul, kuigi neid peaaegu kunagi teadmistepõhistes süsteemides otse ei kasutata.
+3. **Protseduurilised esitused** põhinevad teadmiste esitamisel tegevuste loendina, mida saab teatud tingimuse ilmnemisel käivitada.
+   - Produktsioonireeglid on kui-siis-laused, mis võimaldavad meil järeldusi teha. Näiteks võib üks lihtne reegel öelda: **KUI** loomal on suled **SIIS** liigita see linnuks. Pärismaailma reeglitel on tavaliselt erandeid, seega peavad eksperdid need üle vaatama, enne kui süsteem neile tugineb.
+   - Algoritme võib pidada protseduurilise esituse üheks vormiks, kuigi teadmuspõhistes süsteemides kasutatakse neid peaaegu mitte kunagi otse.
 
-4. **Loogika** pakkus Aristoteles algselt universaliseeritud inimese teadmiste esindamise vahendina.
-   - Predikaatloogika kui matemaatiline teooria on liiga lai, et olla kõikehõlmav, seega kasutatakse enamasti selle alamkomplekte, näiteks Horn'-klausleid Prologis.
-   - Kirjeldav loogika on loogikasüsteemide perekond, mida kasutatakse objektide hierarhiate ja jaotatud teadmiste representatsioonide nagu *semantilise veebina* esindamiseks ja nende üle järeldamiseks.
+4. **Loogika** pakkus Aristoteles algselt välja universaalsete inimteadmiste esitamise viisina.
+   - Predikaatloogika on matemaatilise teooriana arvutustega tegelemiseks liiga väljendusvõimas, seetõttu kasutatakse tavaliselt selle mõnda alamhulka, näiteks Prologis kasutatavaid Horn'i klausleid.
+   - Kirjeldusloogika on loogikasüsteemide perekond, mida kasutatakse objektide hierarhiate ja hajutatud teadmiste esituste (nt *semantiline veeb*.
 
 ## Ekspertsüsteemid
 
-Üks sümboolse tehisintellekti varajasi edusamme olid nn **ekspertsüsteemid** — arvutisüsteemid, mis olid loodud käituma nagu ekspert kitsas probleemivaldkonnas. Need põhinesid **teadmistebaasil**, mis oli kogutud ühelt või mitmelt inimeselt, ja sisaldasid **järeldusmootorit**, mis teostas järeldamist selle põhjal.
+Üks sümboolse tehisintellekti varajasi edusamme olid niinimetatud **ekspertsüsteemid** – arvutisüsteemid, mis olid loodud toimima eksperdina mõnes piiratud probleemivaldkonnas. Need põhinesid **teadmistebaasil** , mis oli saadud ühelt või mitmelt inimeksperdilt, ning sisaldasid **järeldusmootorit** , mis tegi selle põhjal järeldusi.
 
-![Inimese arhitektuur](../../../../translated_images/et/arch-human.5d4d35f1bba3ab1c.webp) | ![Teadmistepõhise süsteemi arhitektuur](../../../../translated_images/et/arch-kbs.3ec5c150b09fa8da.webp)
+![Inimese ülesehitus](../../../../translated_images/et/arch-human.5d4d35f1bba3ab1c.webp) | ![Teadmuspõhise süsteemi ülesehitus](../../../../translated_images/et/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Inimese närvisüsteemi lihtsustatud struktuur | Teadmistepõhise süsteemi arhitektuur
+Inimese närvisüsteemi lihtsustatud ülesehitus | Teadmuspõhise süsteemi ülesehitus
 
-Ekspertsüsteemid on üles ehitatud inimese mõtlemise süsteemile sarnaselt, mis sisaldab **lühimälu** ja **pikaajalist mälu**. Samamoodi eristame teadmistepõhistes süsteemides järgmisi komponente:
+Ekspertsüsteemid on üles ehitatud nagu inimese arutlussüsteem, mis sisaldab **lühiajalist mälu** ja **pikaajalist mälu**. Samamoodi eristame teadmuspõhistes süsteemides järgmisi komponente:
 
-* **Probleemimälu**: sisaldab teadmisi praegu lahendatava probleemi kohta, nt patsiendi temperatuuri või vererõhku, kas tal on põletik või mitte jne. Seda nimetatakse ka **staatiliseks teadmuseks**, sest see sisaldab hetkepilti sellest, mida me probleemist parasjagu teame – nn *probleemitilanne*.
-* **Teadmistebaas**: esindab pikaajalisi teadmisi antud probleemivaldkonnas. See on käsitsi kogutud inimekspertidelt ja ei muutu konsultatsioonide vahel. Kuna see võimaldab navigeerida ühest probleemistilast teise, nimetatakse seda ka **dünaamiliseks teadmuseks**.
-* **Järeldusmootor**: juhib kogu protsessi probleemitilanne ruumis otsides, küsides kasutajalt vajadusel küsimusi. See vastutab ka õigete reeglite leidmise eest igas etapis.
+* **Probleemimälu**: sisaldab teadmisi parasjagu lahendatava probleemi kohta, näiteks patsiendi temperatuuri või vererõhu, selle kohta, kas tal on põletik või mitte jne. Seda teadmist nimetatakse ka **staatiliseks teadmiseks**, , sest see sisaldab hetkeülesvõtet sellest, mida me probleemi kohta praegu teame – niinimetatud *probleemi olekut*.
+* **Teadmistebaas**: esitab pikaajalisi teadmisi probleemivaldkonna kohta. Need saadakse käsitsi inimekspertidelt ega muutu ühelt konsultatsioonilt teisele. Kuna see võimaldab liikuda ühest probleemi olekust teise, nimetatakse seda ka **dünaamiliseks teadmiseks**.
+* **Järeldusmootor**: juhib kogu probleemi olekuruumis otsimise protsessi, esitades vajaduse korral kasutajale küsimusi. Samuti vastutab see igas olekus rakendatavate õigete reeglite leidmise eest.
 
-Näiteks oluline ekspert­süsteemi näide on looma määramine füüsiliste omaduste põhjal:
+Vaatleme näiteks järgmist ekspertsüsteemi, mis määrab looma tema füüsiliste tunnuste põhjal:
 
-![JA-VÕI puu](../../../../translated_images/et/AND-OR-Tree.5592d2c70187f283.webp)
+![JA-VÕI-puu](../../../../translated_images/et/AND-OR-Tree.5592d2c70187f283.webp)
 
-> Pilt autor Dmitry Soshnikov [http://soshnikov.com](http://soshnikov.com)
+> Pildi autor: [Dmitri Soshnikov](http://soshnikov.com)
 
-See diagramm on nimetatud **JA-VÕI puuks** ja see on tootmisreeglite kogumi graafiline kujutis. Puu joonistamine on kasulik alguses teadmiste väljatöötamisel eksperdilt. Teadmisi arvutis esindamiseks on mugavam kasutada reegleid:
+Seda diagrammi nimetatakse **JA-VÕI-puuks**, ning see on tootmisreeglite hulga graafiline esitus. Puu joonistamine on kasulik eksperdilt teadmiste kogumise alguses. Teadmiste arvutis esitamiseks on mugavam kasutada reegleid:
 
 ```
 IF the animal eats meat
@@ -111,79 +111,81 @@ OR (animal has sharp teeth
 ) 
 THEN the animal is a carnivore
 ```
-  
-Võid märgata, et iga vasakpoolse tingimuse ja tegevuse osa reeglites on sisuliselt objekt-atribuut-väärtus kolmikud (OAV). **Töömälus** hoitakse komplekti OAV kolmikutest, mis vastavad hetkel lahendatavale probleemile. **Reeglimootor** otsib reegleid, mille tingimus on rahuldatud, ja rakendab neid, lisades uue kolmiku töömällu.
 
-> ✅ Kirjuta oma JA-VÕI puu mõnel sulle huvipakkuval teemal!
+Märkad, et reegli vasakpoolse tingimuse ja tegevuse saab sisuliselt esitada objekti-atribuudi-väärtuse (OAV) kolmikutena. **Töömälu** sisaldab praegu lahendatavale probleemile vastavate OAV-kolmikute hulka. Üks **reeglimootor** otsib reegleid, mille tingimus on täidetud, ja rakendab neid, lisades töömällu veel ühe kolmiku.
 
-### Edasi- ja Tagasi-Järeldamine
+> ✅ Koosta omal valikul teemal JA-VÕI-puu!
 
-Ülal kirjeldatud protsessi nimetatakse **edasi-järeldamiseks**. See algab esialgsete andmetega, mis on töömälus olemas ja teeb järgmise järeldusliku tsükli:
+### Edasi- ja tagasisuunaline järeldamine
 
-1. Kui sihtatribuut on töömälus olemas – peatu ja anna tulemus
-2. Otsi välja kõik reeglid, mille tingimus on täidetud – moodusta **konfliktikomplekt**.
-3. Tee **konfliktilahendus** – vali üks reegel, mida käesoleval sammul rakendada. Konfliktilahendusstrateegiaid on mitmeid:
-   - vali teadmistebaasist esimene rakendatav reegel
-   - vali juhuslik reegel
-   - vali *täpsem* reegel, mis vastab kõige rohkem tingimustele vasakul pool
-4. Rakenda valitud reegel ja lisa uus teadmus probleemitilanne'i
-5. Korda kõiki samme alates 1
+Eespool kirjeldatud protsessi nimetatakse **edasisuunaliseks järeldamiseks**. . See algab töömälus olevatest esialgsetest probleemiandmetest ning seejärel käivitab järgmise arutlusahela:
 
-Mõnikord soovime aga alustada probleemist väheste teadmistega ja esitada küsimusi, mis aitavad jõuda järeldusele. Näiteks meditsiinilise diagnoosi puhul ei tee tavaliselt kohe kõiki analüüse enne patsiendi uurimist, vaid teevad vajalikke analüüse arvestades diagnoosimist.
+1. Kui sihtatribuut on töömälus olemas, peatu ja esita tulemus
+2. Otsi üles kõik reeglid, mille tingimus on praegu täidetud, ja koosta **konfliktihulk** reeglite hulgast.
+3. Vii läbi **konflikti lahendamine** – vali üks reegel, mida selles etapis rakendatakse. Konflikti lahendamiseks on mitu strateegiat:
+   - Vali teadmistebaasist esimene rakendatav reegel
+   - Vali juhuslik reegel
+   - Vali *spetsiifilisem* reegel, st see, mis täidab kõige rohkem tingimusi „vasakul poolel” (LHS)
+4. Rakenda valitud reeglit ja lisa probleemi olekusse uus teadmusüksus
+5. Korda alates 1&#46; sammust&#46;
 
-Seda protsessi saab modelleerida **tagasi-järeldamisega**. See algab **eesmärgist** – otsitu atribuudi väärtusest:
+Mõnikord soovime aga alustada probleemist täiesti tühjade teadmistega ja esitada küsimusi, mis aitavad meil järelduseni jõuda&#46; Näiteks meditsiinilise diagnoosi panemisel ei tee me tavaliselt enne patsiendi diagnoosimise alustamist kõiki meditsiinilisi analüüse&#46; Selle asemel soovime analüüse teha siis, kui on vaja otsus langetada&#46;
 
-1. Vali kõik reeglid, mis võivad anda eesmärgi väärtuse (st mille “paremapoolsel” ehk RHS-l on eesmärk) – konfliktikomplekt
-1. Kui selle atribuudi kohta reegleid pole või on reegel, mis ütleb, et kasutajalt tuleb küsida, küsige väärtust kasutajalt, muul juhul:
-1. Kasuta konfliktilahendust ühe hüpoteesi valimiseks – püüa seda tõestada
-1. Korda seda protsessi kõikide reegli vasaku poole (LHS) atribuutide puhul, püüdes neid tõestada eesmärkidena
-1. Kui protsess ebaõnnestub – proovi valida muu reegel sammus 3.
+Seda protsessi saab modelleerida, kasutades **tagasisuunalist järeldamist**. Seda juhib **eesmärk** &#45; atribuudi väärtus, mida soovime leida&#58;
 
-> ✅ Millistes olukordades on edasi-järeldamine sobivam? Kuidas tagasi-järeldamine?
+1. Vali kõik reeglid, mis võivad anda eesmärgi väärtuse (st eesmärgiga RHS&#45;is („parempoolsel poolel”)) &#45; konfliktihulk
+1. Kui selle atribuudi jaoks reegleid pole või on reegel, mis ütleb, et peaksime küsima väärtust kasutajalt, siis küsi seda; muul juhul&#58;
+1. Kasuta konfliktide lahendamise strateegiat, et valida üks reegel, mida kasutame *hüpoteesina* &#45; püüame seda tõestada
+1. Korda protsessi rekursiivselt kõigi reegli LHS&#45;is olevate atribuutide puhul, püüdes neid eesmärkidena tõestada
+1. Kui protsess mingil hetkel ebaõnnestub, kasuta 3&#46; sammus teist reeglit&#46;
 
-### Ekspertsüsteemide Rakendamine
+> ✅ Millistes olukordades on edasisuunaline järeldamine sobivam? Aga tagasisuunaline järeldamine?
 
-Ekspertsüsteemid saab rakendada erinevatel viisidel:
+### Ekspertsüsteemide rakendamine
 
-* Otse programmeerides kõrgema taseme programmeerimiskeeles. See pole parim valik, sest teadmistepõhise süsteemi peamine eelis on teadmistest ja järeldamisest eraldamine ning probleemi eksperdil võiks olla võimalik kirjutada reegleid ilma järeldamisprotsessi detailideta mõistmata.
-* Kasutades **ekspertsüsteemi kestat**, st süsteemi, mis on spetsiaalselt loodud teadmiste sisestamiseks mingis teadmusrepresentatsiooni keeles.
+Ekspertsüsteeme saab rakendada erinevate tööriistade abil&#58;
 
-## ✍️ Harjutus: Loomade Järeldamine
+* Programmeerides need otse mõnes kõrgtaseme programmeerimiskeeles&#46; See pole parim mõte, sest teadmuspõhise süsteemi peamine eelis on see, et teadmised on järeldamisest lahutatud ning valdkonnaekspert peaks saama reegleid kirjutada, mõistmata järeldamisprotsessi üksikasju&#46;
+* Kasutades **ekspertsüsteemi kesta**, st süsteemi, mis on spetsiaalselt loodud teadmistega täitmiseks mõne teadmiste esitamise keele abil&#46;
 
-Näide edasi- ja tagasi-järeldamise ekspert­süsteemi loomise kohta leiad failist [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb).
+## ✍️ Harjutus&#58; loomade järeldamine
 
-> **Märkus**: See näide on suhteliselt lihtne ja annab idee, kuidas ekspert­süsteem välja näeb. Süsteemi loomisel märkad, et *intelligentne* käitumine ilmneb alles reeglite arvu jõudes ligikaudu 200+ juurde. Sel hetkel muutuvad reeglid liiga keerukaks meelde jätta ja tekib küsimus, miks süsteem teatud otsuseid teeb. Kuid oluline iseärasus teadmusbaasilistel süsteemidel on see, et nende otsuseid saab alati *selgitada* täpselt, kuidas need tehti.
+Vaata [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) näitena edasisuunalise ja tagasisuunalise järeldamisega ekspertsüsteemi rakendamisest&#46;
 
-## Ontoloogiad ja Semantiline Veeb
+> **Märkus**: See näide on üsna lihtne ja annab vaid ettekujutuse sellest, milline ekspertsüsteem välja näeb&#46; Sellist süsteemi looma hakates märkate selles mingit *intelligentset* käitumist alles siis, kui jõuate teatud reeglite arvuni – umbes 200 või rohkem&#46; Mingil hetkel muutuvad reeglid liiga keerukaks, et neid kõiki meeles pidada, ja siis võite hakata mõtlema, miks süsteem teatud otsuseid teeb&#46; Teadmuspõhiste süsteemide oluline omadus on aga see, et saate alati *selgitada* täpselt, kuidas mõni otsus tehti&#46;
 
-20. sajandi lõpus algatati teadmiste representatsiooni kasutamine interneti ressursside märgistamiseks, et oleks võimalik leida ressursse väga spetsiifiliste päringute jaoks. Seda algatust kutsuti **semantiliseks veebiks** ja see toetus mitmele mõistele:
+## Ontoloogiad ja semantiline veeb
 
-- Eriline teadmiste esindus, mis tugineb **[kirjeldavatele loogikatele](https://en.wikipedia.org/wiki/Description_logic)** (DL). See on sarnane raamistike esindamisega, sest loob objektide hierarhia omadustega, kuid omab formaalset loogilist semantikat ja järeldamist. DL-id on erineva väljendusvõime ja järeldamisalgoritmi keerukusega süsteemide perekond.
-- Hajutatud teadmiste representatsioon, kus kõik mõisted on esindatud globaalse URI identifikaatoriga, võimaldades luua teadmiste hierarhiaid, mis ulatuvad üle interneti.
-- Perekond XML-põhistest keeltest teadmiste kirjeldamiseks: RDF (Resource Description Framework), RDFS (RDF Schema), OWL (Ontology Web Language).
+20&#46; sajandi lõpus algatati ettevõtmine kasutada teadmiste esitust internetiressursside annoteerimiseks, et oleks võimalik leida väga spetsiifilistele päringutele vastavaid ressursse&#46; Seda ettevõtmist nimetati **semantiliseks veebiks**, ja see tugines mitmele mõistele&#58;
 
-Semantilises veebis on keskne mõiste **Ontoloogia**. See viitab probleemitsooni selgele spetsifikatsioonile, kasutades mõnda formaalset teadmiste esitamise meetodit. Lihtsaim ontoloogia võib olla lihtsalt objektide hierarhia probleemitsoonis, kuid keerukamad ontoloogiad sisaldavad reegleid, mida saab kasutada järeldamiseks.
+- Spetsiaalne teadmiste esituse viis, mis põhineb **[kirjeldusloogikatel](https://en.wikipedia.org/wiki/Description_logic)** (DL)&#46; See sarnaneb raamipõhise teadmiste esitusega, sest loob omadustega objektide hierarhia, kuid sellel on formaalne loogiline semantika ja järeldamine&#46; Olemas on terve DL&#45;ide perekond, mille liikmed tasakaalustavad väljendusvõimet ja järeldamise algoritmilist keerukust&#46;
+- Hajutatud teadmiste esitus, kus kõiki mõisteid tähistatakse globaalse identifikaatoriga, mida nimetatakse IRI&#45;ks&#46; See võimaldab luua teadmiste hierarhiaid, mis ulatuvad üle interneti&#46;
+- Teadmiste kirjeldamise standardite perekond: RDF (ressursikirjelduse raamistik), RDFS (RDF-skeem)ja OWL (veebi ontoloogia keel). RDF-i saab kirjutada mitmes tekstivormingus, näiteks Turtle’is ja RDF/XML-is, seega ei piirdu see XML-iga.
 
-Semantilises veebis põhinevad kõik esitlused triplettidel. Iga objekt ja iga seos on unikaalselt identifitseeritud URI-ga. Näiteks, kui tahame väita fakti, et see AI õppekava töötas Dmitry Soshnikov välja 1. jaanuaril 2022 - siin on tripletid, mida saame kasutada:
+Semantilise veebi keskne mõiste on **ontoloogia**. See tähendab probleemvaldkonna selgesõnalist kirjeldamist mingi formaalse teadmiste esitamise meetodi abil. Lihtsaim ontoloogia võib olla lihtsalt probleemvaldkonna objektide hierarhia, kuid keerukamad ontoloogiad sisaldavad ka reegleid, mida saab kasutada järelduste tegemiseks.
 
-<img src="../../../../translated_images/et/triplet.4b9b332587593298.webp" width="30%"/>
+RDF salvestab iga fakti **kolmikuna**: subjekt, predikaat, objekt. Subjektid ja predikaadid määratakse tavaliselt IRI-dega, mis näevad välja nagu veebiaadressid. Objekt võib olla IRI või lihtväärtus, näiteks kuupäev. Näiteks annavad need näitlikud kolmikud loomiskuupäeva ja looja:
+
+<img src="../../../../translated_images/et/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Siin on `http://www.example.com/terms/creation-date` ja `http://purl.org/dc/elements/1.1/creator` tuntud ja üldtunnustatud URI-d, mis väljendavad mõisteid *looja* ja *loomise kuupäev*.
+> ✅ Tähis `example.com` loomiskuupäeva jaoks on näitlik ega ole standardiseeritud termin. Looja tähis on termin Dublin Core’i sõnavarast.
 
-Keerukamas olukorras, kui tahame määratleda loojate nimekirja, võime kasutada mõnda RDF-is määratletud andmestruktuuri.
+RDF-i kolmikud sarnanevad selle õppetunni varasemas osas käsitletud objekti-atribuudi-väärtuse kolmikutele, kuid kasutavad teistsuguseid nimetusi. RDF-i subjekt vastab varasemale objektile, predikaat atribuudile ja objekt väärtusele.
 
-<img src="../../../../translated_images/et/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+Keerukamal juhul, kui tahame määratleda loojate loendi, saame kasutada mõningaid RDF-is määratletud andmestruktuure.
 
-> Ülaltoodud diagrammid autorilt [Dmitry Soshnikov](http://soshnikov.com)
+<img src="../../../../translated_images/et/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-Semantilise veebiga seotud arendust on mingil määral aeglustanud otsingumootorite ja loomuliku keele töötlemise tehnoloogiate edu, mis võimaldavad tekstist struktureeritud andmeid eraldada. Kuid mõnes valdkonnas tehakse jätkuvalt olulist tööd ontoloogiate ja teadmistebaaside haldamiseks. Mõned silmapaistvad projektid:
+> Ülaltoodud diagrammid: [Dmitri Soshnikov](http://soshnikov.com)
 
-* [WikiData](https://wikidata.org/) on masinloetavate teadmistebaaside kogum, mis on seotud Vikipeediaga. Enamik andmeid on otsitud Vikipeedia *InfoBoxidest*, mis on Vikipeedia lehtede sees olevad struktureeritud sisutükid. WikiData-s saab SPARQL-iga, semantilise veebipäringu keelega, [päringuid esitada](https://query.wikidata.org/). Siin on näide päringust, mis kuvab inimeste seas kõige populaarsemad silmavärvid:
+Semantilise veebi arendamine aeglustus mõnevõrra otsingumootorite ja loomuliku keele töötlemise tehnikate edu tõttu, sest need võimaldavad tekstist struktureeritud andmeid eraldada. Mõnes valdkonnas tehakse siiski endiselt märkimisväärseid jõupingutusi ontoloogiate ja teadmistebaaside haldamiseks. Siin on mõned projektid, mida tasub mainida:
+
+* [Wikidata](https://wikidata.org/) on Wikipediaga seotud masinloetavate teadmistebaaside kogum. Suurem osa andmetest pärineb Wikipediast *infokastidest*, – struktureeritud sisu osadest Wikipedia lehtedel. Võite [päringuid teha](https://query.wikidata.org/) Wikidata kohta SPARQL-is, mis on semantilise veebi spetsiaalne päringukeel. Siin on näidispäring, mis näitab inimeste seas levinumaid silmavärve:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,51 +199,52 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) on veel üks sarnane ettevõtmine nagu WikiData.
+* [DBpedia](https://www.dbpedia.org/) on Wikidataga sarnane algatus.
 
-> ✅ Kui soovid katsetada oma ontoloogiate loomist või olemasolevate avamist, on olemas suurepärane visuaalne ontoloogia redaktor nimega [Protégé](https://protege.stanford.edu/). Laadi see alla või kasuta veebis.
+> ✅ Kui soovite katsetada oma ontoloogiate loomist või olemasolevate avamist, on olemas suurepärane visuaalne ontoloogiate redaktor nimega [Protégé](https://protege.stanford.edu/). Laadige see alla või kasutage seda veebis.
 
-<img src="../../../../translated_images/et/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/et/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Veebiredaktor Protégé avatud Romanovi perekonna ontoloogiaga. Ekraanipilt Dmitry Soshnikovilt*
+*Web Protégé redaktor Romanovite perekonna ontoloogiaga. Ekraanipildi autor Dmitri Soshnikov*
 
-## ✍️ Harjutus: Perekonna ontoloogia
+## ✍️ Harjutus: perekonna ontoloogia
 
-Vaata [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb), mis on näide semantilise veebi tehnikate kasutamisest perekonna suhete järeldamiseks. Võtame perekonnaseisu puu, mis on esitatud tavalises GEDCOM formaadis, ja perekondlike suhete ontoloogiaga ehitame graafi kõigi antud isikute suhete kohta.
 
-## Microsoft Concept Graph
+Vaadake [perekonna ontoloogia märkmikku](FamilyOntology.ipynb) näitena sellest, kuidas kasutada semantilise veebi tehnikaid peresuhete üle järelduste tegemiseks. Võtame levinud GEDCOM-vormingus esitatud sugupuu ja peresuhete ontoloogia ning koostame antud isikute kohta kõigi peresuhete graafi.
 
-Enamikul juhtudel luuakse ontoloogiad hoolikalt käsitsi. Kuid on võimalik ka ontoloogiate **kaevandamine** struktureerimata andmetest, näiteks loomulikus keeles tekstidest.
+## Microsofti mõistegraaf
 
-Üks selline katse tehti Microsoft Researchi poolt, mille tulemuseks oli [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+Enamasti luuakse ontoloogiad hoolikalt käsitsi. Siiski on võimalik ka **kaevandada** ontoloogiaid struktureerimata andmetest, näiteks loomulikus keeles tekstidest.
 
-See on suur üksuste kogum, mis on grupeeritud pärandumissuhtes `is-a`. See võimaldab vastata küsimustele nagu "Mis on Microsoft?" - vastus oleks midagi sarnast "ettevõte tõenäosusega 0.87 ja bränd tõenäosusega 0.75".
+Ühe sellise katse tegi Microsoft Research ning selle tulemusena valmis [Microsoft Concept Graph](https://www.microsoft.com/en-us/research/project/probase/) (Probase’i uurimisprojekt).
 
-See graafik on saadaval kas REST API-na või suurena allalaaditava tekstifailina, mis loetleb kõik üksuste paarid.
+See on suur kogum olemeid, mis on rühmitatud `is-a` pärilusseose abil. See võimaldab vastata näiteks küsimusele „Mis on Microsoft?“, mille vastus võiks olla „ettevõte tõenäosusega 0,87 ja bränd tõenäosusega 0,75“.
 
-## ✍️ Harjutus: Kontseptsioonide graafik
+Algse projekti raames avaldati ka allalaaditav tekstifail olemi paaridega. Allolevas harjutuses kasutatakse algse Microsoft Concept Graphi API asemel ConceptNeti.
 
-Proovi [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) märkmikku, et näha, kuidas Microsoft Concept Graphi saab kasutada uudisteartiklite rühmitamiseks mitmesse kategooriasse.
+## ✍️ Harjutus: mõistegraaf
+
+Proovige [mõistegraafi märkmikku](MSConceptGraph.ipynb) et uurida, kuidas ConceptNeti seosed aitavad uudisartikleid mitmesse kategooriasse rühmitada.
 
 ## Kokkuvõte
 
-Tänapäeval peetakse AI-d sageli masinõppe või närvivõrkude sünonüümiks. Kuid inimene näitab ka otsest järeldamist, mida närvivõrgud praegu ei käsitle. Reaalsetes projektides kasutatakse otsest järeldamist endiselt ülesannete lahendamiseks, mis vajavad selgitusi või süsteemi käitumise muutmise võimalust kontrollitud viisil.
+Tänapäeval peetakse tehisintellekti sageli sünonüümiks järgmisele: *masinõpe* või *närvivõrgud*. Inimene kasutab aga ka selgesõnalist arutlemist, millega närvivõrgud praegu toime ei tule. Päris projektides kasutatakse selgesõnalist arutlemist endiselt ülesannete täitmiseks, kui on vaja selgitusi või võimalust süsteemi käitumist kontrollitult muuta.
 
 ## 🚀 Väljakutse
 
-Selle õppetüki perekonna ontoloogia märkmikus on võimalus katsetada muid perekondlikke suhteid. Proovi leida uusi ühendusi inimeste vahel perekonna puus.
+Selle õppetunniga seotud perekonna ontoloogia märkmikus saab katsetada ka teisi peresuhteid. Proovige avastada sugupuus olevate inimeste vahel uusi seoseid.
 
-## [Loengu järeltest](https://ff-quizzes.netlify.app/en/ai/quiz/4)
+## [Loengu lõpu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Ülevaade ja iseseisev õpe
+## Kordamine ja iseseisev õpe
 
-Uuri internetist, kus valdkondades on inimesed püüdnud teadmisi kvantifitseerida ja kodeerida. Vaata Bloom'i taksonoomiat ja mine ajas tagasi, et õppida, kuidas inimesed on püüdnud maailma mõista. Uuri Linnaeuse tööd organismide taksonoomia loomiseks ning jälgi, kuidas Dmitri Mendelejev lõi keemilistelementide kirjeldamiseks ja rühmitamiseks süsteemi. Milliseid teisi huvitavaid näiteid suudad leida?
+Uurige internetist, millistes valdkondades on inimesed püüdnud teadmisi kvantifitseerida ja süstematiseerida. Tutvuge Bloomi taksonoomiaga ning minge ajaloos tagasi, et teada saada, kuidas inimesed on püüdnud maailma mõtestada. Uurige Linnaeuse tööd organismide taksonoomia loomisel ning vaadake, kuidas Dmitri Mendelejev lõi viisi keemiliste elementide kirjeldamiseks ja rühmitamiseks. Milliseid muid huvitavaid näiteid leiate?
 
-**Kodutöö**: [Loo ontoloogia](assignment.md)
+**Ülesanne**: [Koostage ontoloogia](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ärge usaldage täielikult**:
-See dokument on tõlgitud kasutades tehisintellekti tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame täpsust, palun pidage meeles, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument oma algkeeles loetakse usaldusväärseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta mis tahes arusaamatuste või valesti mõistmiste eest, mis võivad sellest tõlkest tuleneda.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

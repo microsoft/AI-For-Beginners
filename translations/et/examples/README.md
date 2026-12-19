@@ -1,83 +1,83 @@
-# Algajatele Sobivad Tehisintellekti Näited
+# Tehisintellekti näited algajatele
 
-Tere tulemast! See kataloog sisaldab lihtsaid üksikuid näiteid, mis aitavad sul alustada tehisintellekti ja masinõppega. Iga näide on loodud algajasõbralikuna koos põhjalike kommentaaride ja samm-sammuliste selgitustega.
+Tere tulemast! See kataloog sisaldab lihtsaid, iseseisvaid näiteid, mis aitavad sul tehisintellekti ja masinõppega tutvust teha. Iga näide on loodud algajasõbralikuks, sisaldades põhjalikke kommentaare ja samm-sammulisi selgitusi.
 
-## 📚 Näidete Ülevaade
+## 📚 Näidete ülevaade
 
-| Näide | Kirjeldus | Raskusaste | Nõuded |
+| Näide | Kirjeldus | Raskusaste | Eelteadmised |
 |---------|-------------|------------|---------------|
-| [Tere, AI maailm](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Sinu esimene tehisintellekti programm - lihtne mustrituvastus | ⭐ Algaja | Pythoni põhiteadmised |
-| [Lihtne närvivõrk](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Ehita närvivõrk nullist | ⭐⭐ Algaja+ | Python, põhiline matemaatika |
-| [Pildiklassifitseerija](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Klassifitseeri pilte eelõpetatud mudeliga | ⭐⭐ Algaja+ | Python, numpy |
-| [Teksti meeleolu](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analüüsi teksti meelolu (positiivne/negatiivne) | ⭐⭐ Algaja+ | Python |
+| [Tere, tehisintellekti maailm](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Sinu esimene tehisintellekti programm – lihtne mustrite tuvastamine | ⭐ Algaja | Pythoni põhialused |
+| [Lihtne närvivõrk](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Loo närvivõrk algusest peale | ⭐⭐ Algaja+ | Python, matemaatika põhialused |
+| [Pildiklassifikaator](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Liigita pilte eeltreenitud mudeli abil | ⭐⭐ Algaja+ | Python, numpy |
+| [Teksti sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analüüsi teksti sentimenti (positiivne/negatiivne) | ⭐⭐ Algaja+ | Python |
 
 ## 🚀 Alustamine
 
-### Nõudmised
+### Eelteadmised
 
-Veendu, et sinul on Python installitud (soovitatav 3.8 või uuem). Paigalda vajalikud paketid:
+Veendu, et Python oleks installitud (Soovitatav on versioon 3.8 või uuem). Paigalda vajalikud paketid:
 
 ```bash
-# Pythoni skriptide jaoks
+# For Python scripts
 pip install numpy
 
-# Jupyteri märkmike jaoks (pildiklassifikaator)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
-Või kasuta conda keskkonda põhikursusest:
+Või kasuta põhikursuse conda-keskkonda:
 
 ```bash
 conda env create --name ai4beg --file ../environment.yml
 conda activate ai4beg
 ```
 
-### Näidete Käivitamine
+### Näidete käivitamine
 
-**Python skriptide (.py failid) jaoks:**
+**Pythoni skriptide jaoks (.py-failid):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**Jupyter märkmeraamatute (.ipynb failid) jaoks:**
+**Jupyteri märkmike jaoks (.ipynb-failid):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
-## 📖 Õppimise Tee
+## 📖 Õpiteekond
 
-Soovitame järgida näiteid järjekorras:
+Soovitame läbida näited järjekorras:
 
-1. **Alusta "Tere, AI maailm"-ga** - Õpi mustrituvastuse põhialuseid
-2. **Ehita lihtne närvivõrk** - Mõista, kuidas närvivõrgud töötavad
-3. **Proovi pildiklassifitseerijat** - Vaata tehisintellekti toimimas pärispiltidega
-4. **Analüüsi teksti meeleolu** - Uuri loomuliku keele töötlust
+1. **Alusta „Hello AI World"** – Õpi mustrite tuvastamise põhialuseid
+2. **Loo lihtne närvivõrk** – Saa aru, kuidas närvivõrgud töötavad
+3. **Proovi pildiklassifikaatorit** – Vaata, kuidas tehisintellekt päris piltidega toimib
+4. **Analüüsi teksti sentimenti** – Tutvu loomuliku keele töötlusega
 
-## 💡 Nõuanded Algajatele
+## 💡 Näpunäited algajatele
 
-- **Loe koodi kommentaare hoolikalt** - Need selgitavad, mida iga rida teeb
-- **Katseta!** - Proovi muuta väärtusi ja vaata, mis juhtub
-- **Ära muretse, kui kõike kohe ei mõista** - Õppimine võtab aega
-- **Esita küsimusi** - Kasuta [Arutelufoorumit](https://github.com/microsoft/AI-For-Beginners/discussions)
+- **Loe koodikommentaare hoolikalt** – Need selgitavad iga rea eesmärki
+- **Katseta!** – Proovi väärtusi muuta ja vaata, mis juhtub
+- **Ära muretse, kui sa kõigest aru ei saa** – Õppimine võtab aega
+- **Esita küsimusi** – Kasuta [arutelulauda](https://github.com/microsoft/AI-For-Beginners/discussions)
 
-## 🔗 Järgmised Sammud
+## 🔗 Järgmised sammud
 
-Kui oled need näited lõpetanud, uurige kogu õppekava:
+Pärast nende näidete läbimist tutvu kogu õppekavaga:
 - [Sissejuhatus tehisintellekti](../lessons/1-Intro/README.md)
 - [Närvivõrgud](../lessons/3-NeuralNetworks/README.md)
 - [Arvutinägemine](../lessons/4-ComputerVision/README.md)
-- [Loodusliku Keele Töötlus](../lessons/5-NLP/README.md)
+- [Loomuliku keele töötlus](../lessons/5-NLP/README.md)
 
-## 🤝 Panustamine
+## 🤝 Kaasa aitamine
 
-Kas leidsid need näited kasulikuks? Aita meil neid parandada:
-- Teata probleemidest või tee ettepanekuid
-- Lisa rohkem näiteid algajatele
-- Paranda dokumentatsiooni ja kommentaare
+Leidsid neist näidetest abi? Aita meil neid täiustada:
+- Teata probleemidest või paku parandusi
+- Lisa algajatele rohkem näiteid
+- Täienda dokumentatsiooni ja kommentaare
 
 ---
 
-*Pea meeles: iga ekspert oli kord algaja. Edukat õppimist! 🎓*
+*Pea meeles: iga ekspert oli kunagi algaja. Head õppimist! 🎓*
 
 ---
 

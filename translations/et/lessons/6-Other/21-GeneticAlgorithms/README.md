@@ -1,82 +1,84 @@
 # Geneetilised algoritmid
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/41)
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ai/quiz/41)
 
-**Geneetilised algoritmid** (GA) põhinevad **evolutsioonilisel lähenemisel** tehisintellektile, kus populatsiooni evolutsioonimeetodeid kasutatakse optimaalse lahenduse leidmiseks antud probleemile. Need pakkus välja [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland) aastal 1975.
+**Geneetilised algoritmid** (GA) põhinevad **evolutsioonilisel lähenemisel** tehisintellektile, mille puhul kandidaatlahenduste populatsioon areneb, otsides head lahendust. Geneetilised algoritmid ei taga optimaalset tulemust. Meetodi pakkus 1975. aastal välja [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland).
 
 Geneetilised algoritmid põhinevad järgmistel ideedel:
 
-* Kehtivaid lahendusi probleemile saab esitada **geenidena**
-* **Ristamine** võimaldab kombineerida kahte lahendust, et saada uus kehtiv lahendus
-* **Valik** kasutatakse optimaalsemate lahenduste leidmiseks, kasutades **sobivusfunktsiooni**
-* **Mutatsioonid** lisatakse, et destabiliseerida optimeerimist ja vältida lokaalset miinimumi
+* Probleemi kehtivaid lahendusi saab esitada **geenidena**
+* **Ristamine** võimaldab ühendada kaks lahendust, et saada uus kehtiv lahendus
+* **Valikut** kasutatakse paremate lahenduste valimiseks mingi **sobivusfunktsiooni**
+* **Mutatsioone** kasutatakse optimeerimise häirimiseks, et vältida paikset miinimumi
 
 Geneetilise algoritmi rakendamiseks on vaja järgmist:
 
- * Leida meetod, kuidas kodeerida probleemilahendusi **geenide** abil g&in;&Gamma;
- * Geenide hulgal &Gamma; tuleb defineerida **sobivusfunktsioon** fit: &Gamma;&rightarrow;**R**. Väiksemad funktsiooni väärtused vastavad parematele lahendustele.
- * Defineerida **ristamismehhanism**, et kombineerida kaks geeni ja saada uus kehtiv lahendus crossover: &Gamma;<sup>2</sub>&rightarrow;&Gamma;.
- * Defineerida **mutatsioonimehhanism** mutate: &Gamma;&rightarrow;&Gamma;.
+ * Leida viis, kuidas kodeerida probleemi lahendusi **geenide abil** g&in;&Gamma;
+ * Geenide hulgal &Gamma; tuleb määratleda **sobivusfunktsioon** fit: &Gamma;&rightarrow;**R**. Funktsiooni väiksemad väärtused vastavad parematele lahendustele.
+ * Määrata **ristamise** mehhanism kahe geeni ühendamiseks, et saada uus kehtiv lahendus; ristamine: &Gamma;<sup>2</sup>&rightarrow;&Gamma;.
+ * Määrata **mutatsiooni** mehhanism mutate: &Gamma;&rightarrow;&Gamma;.
 
-Paljudel juhtudel on ristamine ja mutatsioon üsna lihtsad algoritmid, mis manipuleerivad geene numbriliste jadade või bittvektoritena.
+Paljudel juhtudel on ristamine ja mutatsioon üsna lihtsad algoritmid, mis töötlevad geene arvjadade või bitivektoritena.
 
-Geneetilise algoritmi konkreetne rakendus võib juhtumiti erineda, kuid üldine struktuur on järgmine:
+Geneetilise algoritmi konkreetne teostus võib juhtumiti erineda, kuid üldine struktuur on järgmine:
 
-1. Valida algpopulatsioon G&subset;&Gamma;
-2. Juhuslikult valida operatsioon, mida sellel sammul teostatakse: ristamine või mutatsioon
+1. Vali algne populatsioon G&subset;&Gamma;
+2. Vali juhuslikult üks toimingutest, mis selles etapis sooritatakse: ristamine või mutatsioon
 3. **Ristamine**:
-  * Juhuslikult valida kaks geeni g<sub>1</sub>, g<sub>2</sub> &in; G
-  * Arvutada ristamine g=crossover(g<sub>1</sub>,g<sub>2</sub>)
-  * Kui fit(g)<fit(g<sub>1</sub>) või fit(g)<fit(g<sub>2</sub>) - asendada vastav geen populatsioonis geeniga g.
-4. **Mutatsioon** - valida juhuslik geen g&in;G ja asendada see mutate(g)-ga
-5. Korrata alates sammust 2, kuni saavutatakse piisavalt väike sobivusfunktsiooni väärtus või kuni sammude arv jõuab piirini.
+  * Vali juhuslikult kaks geeni g<sub>1</sub>, g<sub>2</sub> &in; G-st
+  * Arvuta ristamine g=crossover(g<sub>1</sub>,g<sub>2</sub>)
+  * Kui fit(g)<fit(g<sub>1</sub>) või fit(g)<fit(g<sub>2</sub>) - asenda populatsioonis vastav geen geeniga g.
+4. **Mutatsioon** - vali juhuslik geen g&in;G-st ja asenda see mutatsiooniga mutate(g)
+5. Korda alates 2. sammust, kuni fit väärtus on piisavalt väike või sammude arvu piir on saavutatud.
 
 ## Tüüpilised ülesanded
 
-Geneetiliste algoritmidega lahendatavad ülesanded hõlmavad:
+Geneetiliste algoritmidega lahendatakse tavaliselt järgmisi ülesandeid:
 
-1. Graafiku optimeerimine
+1. Ajakavade optimeerimine
 1. Optimaalne pakkimine
 1. Optimaalne lõikamine
-1. Kurnava otsingu kiirendamine
+1. Täieliku otsingu kiirendamine
 
-## ✍️ Harjutused: Geneetilised algoritmid
+## ✍️ Harjutused: geneetilised algoritmid
 
 Jätka õppimist järgmistes märkmikes:
 
-Mine [sellele märkmikule](Genetic.ipynb), et näha kahte näidet geneetiliste algoritmide kasutamisest:
+Mine [sellesse märkmikku](Genetic.ipynb) et näha kahte näidet geneetiliste algoritmide kasutamisest:
 
 1. Aarde õiglane jagamine
 1. 8 kuninganna probleem
 
 ## Kokkuvõte
 
-Geneetilisi algoritme kasutatakse paljude probleemide lahendamiseks, sealhulgas logistika ja otsinguprobleemid. Valdkond on inspireeritud uurimistööst, mis ühendas psühholoogia ja arvutiteaduse teemasid.
+Geneetilisi algoritme kasutatakse paljude probleemide, sealhulgas logistika- ja otsinguprobleemide lahendamiseks. See valdkond on inspireeritud uuringutest, mis ühendasid psühholoogia ja arvutiteaduse teemasid. 
 
 ## 🚀 Väljakutse
 
-"Geneetilisi algoritme on lihtne rakendada, kuid nende käitumist on raske mõista." [allikas](https://wikipedia.org/wiki/Genetic_algorithm) Uuri geneetilise algoritmi rakendust, näiteks Sudoku lahendamist, ja selgita, kuidas see töötab visandi või vooskeemi abil.
+„Geneetilisi algoritme on lihtne rakendada, kuid nende käitumist on raske mõista.” [allikas](https://wikipedia.org/wiki/Genetic_algorithm) Uuri, kuidas on rakendatud geneetilist algoritmi näiteks Sudoku lahendamiseks, ning selgita selle toimimist visandi või vooskeemi abil.
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/42)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ai/quiz/42)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-Vaata [seda suurepärast videot](https://www.youtube.com/watch?v=qv6UVOQ0F44), mis räägib sellest, kuidas arvuti saab õppida mängima Super Mariot, kasutades geneetiliste algoritmidega treenitud närvivõrke. Õpime rohkem arvuti õppimisest selliste mängude mängimiseks [järgmises osas](../22-DeepRL/README.md).
+Vaata [seda suurepärast videot](https://www.youtube.com/watch?v=qv6UVOQ0F44) sellest, kuidas arvuti saab õppida Super Marios mängima geneetiliste algoritmidega treenitud närvivõrkude abil. Järgmises osas õpime lähemalt, kuidas arvuti saab selliseid mänge mängima õppida [järgmises osas](../22-DeepRL/README.md).
 
-## [Ülesanne: Diofantiline võrrand](Diophantine.ipynb)
+## [Ülesanne: diofantiline võrrand](Diophantine.ipynb)
 
-Sinu eesmärk on lahendada nn **Diofantiline võrrand** - võrrand täisarvuliste juurtega. Näiteks kaalu võrrandit a+2b+3c+4d=30. Pead leidma täisarvulised juured, mis rahuldavad seda võrrandit.
+Sinu eesmärk on lahendada nn **diofantiline võrrand** – võrrand, mille juured on täisarvud. Vaatleme näiteks võrrandit a+2b+3c+4d=30. Pead leidma seda võrrandit rahuldavad täisarvulised juured.
 
 *See ülesanne on inspireeritud [sellest postitusest](https://habr.com/post/128704/).*
 
 Vihjed:
 
-1. Võid kaaluda juuri vahemikus [0;30]
-1. Geenina võid kasutada juurväärtuste loendit
+1. Võid eeldada, et juured kuuluvad vahemikku [0;30]
+1. Geenina võid kasutada juurte väärtuste loendit
 
-Kasuta [Diophantine.ipynb](Diophantine.ipynb) lähtepunktina.
+Kasuta [Diophantine.ipynb](Diophantine.ipynb) lähtekohana.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

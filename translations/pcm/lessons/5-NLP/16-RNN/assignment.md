@@ -1,10 +1,10 @@
 # Assignment: Notebooks
 
-Use di notebooks wey dem join wit dis lesson (whether na di PyTorch or di TensorFlow version), run dem again wit your own dataset, maybe one wey you fit collect from Kaggle, but make sure you give credit. Rewrite di notebook to show wetin you find out. Try one kain different dataset and write down wetin you discover, like dis [Kaggle competition dataset about weather tweets](https://www.kaggle.com/competitions/crowdflower-weather-twitter/data?select=train.csv).
+Use the notebooks wey come with dis lesson (whether na the PyTorch or TensorFlow version), run dem again with your own dataset, maybe one from Kaggle wey you give credit for. Rewrite the notebook to highlight wetin you discover. Try another kind of dataset and write down wetin you discover, using words like [dis Kaggle competition dataset wey dey about weather tweets](https://www.kaggle.com/competitions/crowdflower-weather-twitter/data?select=train.csv).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make am accurate, abeg make you sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

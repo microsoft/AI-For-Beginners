@@ -1,20 +1,20 @@
-# Classification of Pets Faces
+# Classify Pet Faces
 
-Lab Assignment from [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Lab assignment from [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
 
 ## Task
 
-Imagine say you wan develop one app for pet nursery wey go dey catalog all di pets. One beta feature for dis kain app na to fit sabi di breed from di photo. Dis one fit work well if we use neural networks.
+Imagine say you need develop application for pet nursery wey go catalog all pets. One fine feature wey such application fit get na to automatically discover the breed from photograph. Neural networks fit do this well.
 
-You go need train one convolutional neural network to classify di different breeds of cats and dogs using **Pet Faces** dataset.
+You need train convolutional neural network to classify different breeds of cats and dogs using **Pet Faces** dataset.
 
 ## The Dataset
 
-We go use di [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), wey get pictures of 37 different breeds of dogs and cats.
+We go use the [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), wey get images of 37 different breeds of dogs and cats.
 
-![Dataset we go use](../../../../../../translated_images/pcm/data.50b2a9d5484bdbf0.webp)
+![Dataset wey we go work with](../../../../../../translated_images/pcm/data.50b2a9d5484bdbf0.webp)
 
-To download di dataset, use dis code snippet:
+To download the dataset, use this code snippet:
 
 ```python
 !wget https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz
@@ -22,19 +22,19 @@ To download di dataset, use dis code snippet:
 !rm images.tar.gz
 ```
 
-**Note:** Di Oxford-IIIT Pet Dataset pictures dey arranged by filename (e.g., `Abyssinian_1.jpg`, `Bengal_2.jpg`). Di notebook get code wey go help arrange di pictures into breed-specific subdirectories so classification go dey easier.
+**Note:** The Oxford-IIIT Pet Dataset images dey arranged by filename (for example, `Abyssinian_1.jpg`, `Bengal_2.jpg`). The notebook get code to arrange these images into subdirectories for each breed, so classification go easier.
 
-## Stating Notebook
+## Starting Notebook
 
-Start di lab by opening [PetFaces.ipynb](PetFaces.ipynb)
+Start the lab by opening [PetFaces.ipynb](PetFaces.ipynb)
 
-## Takeaway
+## Wetin You Learn
 
-You don solve one kind complex problem of image classification from scratch! Di classes plenty well well, but you still fit get reasonable accuracy! E still make sense to measure top-k accuracy, because e easy to confuse some classes wey no too clear even for human beings.
+You don solve fairly complex problem of classifying images from scratch! Classes plenty well well, but you still fit get accuracy wey make sense! E still make sense to measure top-k accuracy, because e easy to confuse some classes wey no clearly different, even to human beings.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg sabi say automatic translation fit get mistake or no dey accurate well. Di original dokyument for im native language na im you go take as di correct one. For important information, e good make you use professional human translation. We no go fit hold responsible for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,59 +1,68 @@
-# Pre-Trained Large Language Models
+# Big Pre-Trained Language Models
 
-For all di tasks wey we don do before, we dey train neural network to do one kain task wey dey use labeled dataset. But wit big transformer models like BERT, we dey use language modelling for self-supervised way to build language model, wey we go later train for specific downstream task wit domain-specific training. E don show say big language models fit solve plenty tasks even witout ANY domain-specific training. Di models wey fit do dis kain thing na dem we dey call **GPT**: Generative Pre-Trained Transformer.
+For all the tasks wey we don do before now, we dey train neural network to do one particular task with labeled dataset. With big transformer models, like BERT, we dey use language modeling for self-supervised way to build language model, then we dey specialize am for particular downstream task with more training wey focus on that domain. But dem don show say big language models fit solve plenty tasks even without ANY training wey focus on one domain. Dem dey call one group of models wey fit do this **GPT**: Generative Pre-Trained Transformer.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/39)
+## [Quiz before lesson](https://ff-quizzes.netlify.app/en/ai/quiz/39)
 
 ## Text Generation and Perplexity
 
-Di idea say neural network fit do general tasks witout downstream training dey inside [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) paper. Di main idea be say plenty other tasks fit dey modeled wit **text generation**, because to understand text mean say you fit produce am. Since di model dey trained wit plenty text wey cover human knowledge, e go sabi plenty topics.
+Dem present the idea say neural network fit do general tasks without downstream training for [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) paper. The main idea na say dem fit model plenty other tasks with **text generation**, because to understand text, you need to fit produce am. Since dem train the model with plenty text wey contain human knowledge, e come sabi plenty different topics too.
 
-> To understand and fit produce text mean say you sabi somtin about di world wey dey around us. People dey learn wella by reading, and GPT network dey similar for dis area.
+> To understand text and fit produce am, person need know something about the world around us too. People dey learn plenty things by reading, and GPT network dey similar for this way.
 
-Text generation networks dey work by predicting di probability of di next word $$P(w_N)$$. But di unconditional probability of di next word na di frequency of di word for di text corpus. GPT fit give us **conditional probability** of di next word, based on di ones wey don dey before: $$P(w_N | w_{n-1}, ..., w_0)$$
+Text generation networks dey work by predicting the probability of the next word $$P(w_N)$$ But the unconditional probability of the next word na the same as how often the word dey show for the text corpus. GPT fit give us **conditional probability** of the next word, based on the ones wey come before am: $$P(w_N | w_{n-1}, ..., w_0)$$
 
-> You fit read more about probabilities for our [Data Science for Beginers Curriculum](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/04-stats-and-probability)
+> You fit read more about probabilities for our [Data Science for Beginners Curriculum](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/04-stats-and-probability)
 
-Di quality of language generating model fit dey measured wit **perplexity**. E be intrinsic metric wey dey help us measure di model quality witout any task-specific dataset. E dey based on di idea of *probability of a sentence* - di model go give high probability to sentence wey fit dey real (wey mean say di model no **perplexed** by am), and low probability to sentences wey no make sense (like *Can it does what?*). If we give di model sentences from real text corpus, we go expect say dem go get high probability, and low **perplexity**. Mathematically, e dey defined as normalized inverse probability of di test set:
+We fit define the quality of language generation model with **perplexity**. Na metric wey come from inside the model, and e let us measure model quality without any dataset wey focus on one task. E dey based on the idea of *probability of a sentence* — the model dey give high probability to sentence wey fit be real (that is, the model no dey **perplexed** by am), and e dey give low probability to sentences wey no make too much sense (for example *E fit do wetin?*). When we give our model sentences from real text corpus, we expect say dem go get high probability and low **perplexity**. For mathematics, dem define am as the inverse probability of the test set, wey dem don normalize:
 $$
 \mathrm{Perplexity}(W) = \sqrt[N]{1\over P(W_1,...,W_N)}
 $$ 
 
-**You fit try text generation wit [GPT-powered text editor from Hugging Face](https://transformer.huggingface.co/doc/gpt2-large)**. For dis editor, you go start to write your text, and if you press **[TAB]**, e go show you some completion options. If dem short or you no like dem - press [TAB] again, and you go see more options, including longer text.
+**You fit try text generation with [Write With Transformer, a Hugging Face demo wey dey run the older GPT-2 models](https://transformer.huggingface.co/doc/gpt2-large)**. Na old demo, so e fit slow or no dey work sometimes. For this editor, you go start to write your text, then press **[TAB]** go show you some options to complete am. If dem too short, or you no like dem, press [TAB] again, and you go get more options, including longer text.
 
-## GPT na Family
+## GPT Na One Family
 
-GPT no be one model, but na group of models wey [OpenAI](https://openai.com) develop and train.
+GPT no be one model by itself, but na collection of models wey [OpenAI](https://openai.com). 
 
-Under di GPT models, we get:
+Here na three examples from history. Dem show how the family grow, and dem no be recommendations for which model to use today:
 
-| [GPT-2](https://huggingface.co/docs/transformers/model_doc/gpt2#openai-gpt2) | [GPT 3](https://openai.com/research/language-models-are-few-shot-learners) | [GPT-4](https://openai.com/gpt-4) |
+| [GPT-2](https://openai.com/index/better-language-models/) (dem announce am for 2019) | [GPT-3](https://arxiv.org/abs/2005.14165) (dem describe am for 2020) | [GPT-4](https://arxiv.org/abs/2303.08774) (dem report am for 2023) |
 | -- | -- | -- |
-|Language model wey get up to 1.5 billion parameters. | Language model wey get up to 175 billion parameters | 100T parameters wey fit accept both image and text inputs and outputs text. |
+| Na big language model wey transformer be the base, e get 1.5 billion parameters, and dem train am with dataset of 8 million web pages. | Na autoregressive language model (e dey predict each next word from the words wey come before am) wey get 175 billion parameters. | Na multimodal model wey dey accept image and text as input, then e dey produce text as output. E no show the model size for the technical report. |
 
-Di GPT-3 and GPT-4 models dey available [as a cognitive service from Microsoft Azure](https://azure.microsoft.com/en-us/services/cognitive-services/openai-service/#overview?WT.mc_id=academic-77998-cacaste), and as [OpenAI API](https://openai.com/api/).
+The figures come from the announcement, paper and report wey the links point to. Since the GPT-4 report no give the size, no treat any parameter count wey you see for GPT-4 as confirmed.
+
+## Run model for your computer or call hosted deployment
+
+You fit work with language model in two ways:
+
+* **Local model**: The model dey run for your own computer. The [example notebook](GPT-PyTorch.ipynb) for this lesson use this method: e dey download [`HuggingFaceTB/SmolLM2-360M`](https://huggingface.co/HuggingFaceTB/SmolLM2-360M), one small open model (wey get 362 million parameters and Apache-2.0 license) wey dem train to predict the next word for text, and e dey run am with the Hugging Face `transformers` library. The original OpenAI GPT ("GPT-1", 2018) na where the history start, but e too small to follow the notebook prompts. You no need Azure account, subscription or API key.
+* **Hosted model**: Cloud service dey run the model for you. For Microsoft Foundry, you go create *deployment* (one model endpoint wey get name) for your own Azure subscription, then you go call am by name. You no must use this method; e need Azure subscription and e fit cost money. The service dey retire models based on one [published retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule), so dem fit don stop to offer model wey you read about for paper or old tutorial. Check which model and version your deployment dey use, and when dem go retire am.
+
+Optional extras: run small model for your computer with [Foundry Local](../../X-Extras/X2-FoundryLocal/README.md), or try hosted deployment with [Microsoft Foundry](../../X-Extras/X3-Foundry/README.md).
 
 ## Prompt Engineering
 
-Because GPT don train wit plenty data to sabi language and code, e dey give outputs based on di inputs (prompts). Prompts na GPT inputs or queries wey person go use give di model instructions for di task wey e wan make e do. To get di result wey you want, you go need di best prompt wey involve choosing di correct words, formats, phrases or even symbols. Dis method na [Prompt Engineering](https://learn.microsoft.com/en-us/shows/ai-show/the-basics-of-prompt-engineering-with-azure-openai-service?WT.mc_id=academic-77998-bethanycheum)
+Because dem don train GPT with plenty data to understand language and code, e dey provide outputs based on inputs (prompts). Prompts na GPT inputs or queries wey you dey use to give models instructions about the tasks wey you want make dem do next. To get the result wey you want, you need the most effective prompt, and that one involve choosing the right words, formats, phrases or even symbols. Dem dey call this approach [Prompt Engineering](https://learn.microsoft.com/en-us/shows/ai-show/the-basics-of-prompt-engineering-with-azure-openai-service?WT.mc_id=academic-77998-bethanycheum)
 
-[Dis documentation](https://learn.microsoft.com/en-us/semantic-kernel/prompt-engineering/?WT.mc_id=academic-77998-bethanycheum) go give you more gist about prompt engineering.
+[This documentation](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering?WT.mc_id=academic-77998-bethanycheum) go give you more information about prompt engineering.
 
-## ✍️ Example Notebook: [Playing with OpenAI-GPT](GPT-PyTorch.ipynb)
+## ✍️ Example Notebook: [Try one GPT-style model](GPT-PyTorch.ipynb)
 
-Continue your learning wit di notebooks wey dey below:
+Continue your learning with these notebooks:
 
-* [Generating text with OpenAI-GPT and Hugging Face Transformers](GPT-PyTorch.ipynb)
+* [Generate text with small GPT-style model and Hugging Face Transformers](GPT-PyTorch.ipynb)
 
 ## Conclusion
 
-New general pre-trained language models no dey only model language structure, but dem get plenty natural language knowledge. So, dem fit dey used wella to solve some NLP tasks for zero-shop or few-shot settings.
+New general pre-trained language models no just model how language dey work; dem also contain plenty natural language. So, dem fit help solve some NLP tasks well when you use zero-shot or few-shot settings.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/40)
+## [Quiz after lesson](https://ff-quizzes.netlify.app/en/ai/quiz/40)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important mata, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,31 +1,31 @@
 # Sissejuhatus arvutinägemisse
 
-[Arvutinägemine](https://wikipedia.org/wiki/Computer_vision) on valdkond, mille eesmärk on võimaldada arvutitel saavutada kõrgetasemeline arusaam digitaalsetest piltidest. See on üsna lai määratlus, kuna *arusaamine* võib tähendada mitmeid erinevaid asju, sealhulgas objekti leidmist pildilt (**objekti tuvastamine**), toimuvast aru saamist (**sündmuste tuvastamine**), pildi kirjeldamist tekstis või stseeni rekonstrueerimist 3D-s. Samuti on olemas eraldi ülesanded, mis on seotud inimeste piltidega: vanuse ja emotsioonide hindamine, näo tuvastamine ja identifitseerimine ning 3D poosi hindamine, kui nimetada vaid mõnda.
+[Arvutinägemine](https://wikipedia.org/wiki/Computer_vision) on valdkond, mille eesmärk on võimaldada arvutitel digipiltidest kõrgetasemelist arusaamist. See on üsna lai määratlus, sest *mõistmine* võib tähendada paljusid eri asju, sealhulgas pildil oleva objekti leidmist (**objekti tuvastamine**)või pildil toimuva mõistmist (**sündmuste tuvastamine**), pildi kirjeldamist tekstina või stseeni rekonstrueerimist 3D-s. On ka spetsiaalseid, inimeste kujutistega seotud ülesandeid: vanuse ja emotsioonide hindamine, nägude tuvastamine ja identifitseerimine ning 3D-poosi hindamine, kui nimetada vaid mõnda.
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/11)
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ai/quiz/11)
 
 Üks lihtsamaid arvutinägemise ülesandeid on **piltide klassifitseerimine**.
 
-Arvutinägemist peetakse sageli tehisintellekti haruks. Tänapäeval lahendatakse enamik arvutinägemise ülesandeid närvivõrkude abil. Me õpime rohkem arvutinägemise jaoks kasutatava erilise tüüpi närvivõrkude kohta, [konvolutsioonilised närvivõrgud](../07-ConvNets/README.md), kogu selle jaotise jooksul.
+Arvutinägemist peetakse sageli tehisintellekti haruks. Tänapäeval lahendatakse enamik arvutinägemise ülesandeid närvivõrkude abil. Selles jaotises õpime lähemalt tundma arvutinägemises kasutatavat spetsiaalset närvivõrkude tüüpi: [konvolutsioonilised närvivõrgud](../07-ConvNets/README.md).
 
-Siiski, enne kui pilt närvivõrgule edastatakse, on paljudel juhtudel mõistlik kasutada mõningaid algoritmilisi tehnikaid pildi täiustamiseks.
+Enne pildi närvivõrku sisestamist on siiski paljudel juhtudel mõistlik pilti algoritmiliste meetoditega täiustada.
 
-Pilditöötluseks on saadaval mitmeid Python'i teeke:
+Pilditöötluseks on saadaval mitu Pythoni teeki:
 
-* **[imageio](https://imageio.readthedocs.io/en/stable/)** võimaldab lugeda/kirjutada erinevaid pildiformaate. See toetab ka ffmpeg-i, kasulikku tööriista videokaadrite piltideks konverteerimiseks.
-* **[Pillow](https://pillow.readthedocs.io/en/stable/index.html)** (tuntud ka kui PIL) on veidi võimsam ja toetab ka mõningaid pildimanipulatsioone, nagu morfeerimine, paleti kohandamine ja palju muud.
-* **[OpenCV](https://opencv.org/)** on võimas pilditöötluse teek, mis on kirjutatud C++ keeles ja on muutunud pilditöötluse *de facto* standardiks. Sellel on mugav Python'i liides.
-* **[dlib](http://dlib.net/)** on C++ teek, mis rakendab mitmeid masinõppe algoritme, sealhulgas mõningaid arvutinägemise algoritme. Sellel on ka Python'i liides ja seda saab kasutada keeruliste ülesannete jaoks, nagu näo ja näo tunnuste tuvastamine.
+* **[imageio](https://imageio.readthedocs.io/en/stable/)** saab kasutada eri pildivormingute lugemiseks/ja kirjutamiseks. See toetab ka ffmpeg-i, kasulikku tööriista videokaadrite piltideks teisendamiseks.
+* **[Pillow](https://pillow.readthedocs.io/en/stable/index.html)** (tuntud ka kui PIL,) on veidi võimekam ning toetab ka mõningaid pilditöötlustoiminguid, näiteks morfimist, paleti reguleerimist ja muud.
+* **[OpenCV](https://opencv.org/)** on võimas C++-s kirjutatud pilditöötlusteek, millest on saanud *de facto* pilditöötluse standard. Sellel on mugav Pythoni liides.
+* **[dlib](http://dlib.net/)** on C++ teek, mis rakendab paljusid masinõppe algoritme, sealhulgas mõningaid arvutinägemise algoritme. Sellel on ka Pythoni liides ning seda saab kasutada keerukate ülesannete jaoks, näiteks nägude ja näojoonte tuvastamiseks.
 
 ## OpenCV
 
-[OpenCV](https://opencv.org/) peetakse pilditöötluse *de facto* standardiks. See sisaldab palju kasulikke algoritme, mis on rakendatud C++ keeles. OpenCV-d saab kasutada ka Python'is.
+[OpenCV](https://opencv.org/) peetakse *de facto* pilditöötluse standardiks. See sisaldab paljusid kasulikke, C++-s rakendatud algoritme. OpenCV-d saab kasutada ka Pythonist.
 
-Hea koht OpenCV õppimiseks on [see Learn OpenCV kursus](https://learnopencv.com/getting-started-with-opencv/). Meie õppekavas ei ole eesmärk OpenCV-d õppida, vaid näidata mõningaid näiteid, millal seda saab kasutada ja kuidas.
+Hea koht OpenCV õppimiseks on [see Learn OpenCV kursus](https://learnopencv.com/getting-started-with-opencv/). Meie õppekava eesmärk pole OpenCV-d õppida, vaid näidata teile mõningaid näiteid selle kasutusvõimalustest ja sellest, kuidas seda kasutada.
 
 ### Piltide laadimine
 
-Pilte Python'is saab mugavalt esitada NumPy massiivide abil. Näiteks halltoonides pildid, mille suurus on 320x200 pikslit, salvestatakse 200x320 massiivis, ja värvilised pildid sama mõõtmega oleksid kujuga 200x320x3 (3 värvikanali jaoks). Pildi laadimiseks saate kasutada järgmist koodi:
+Pilte saab Pythonis mugavalt esitada NumPy massiividena. Näiteks 320 × 200 piksli suurune halltoonides pilt salvestatakse 200 × 320 massiivina ning sama mõõtmetega värvipildi kuju on 200 × 320 × 3 (kolme värvikanali jaoks). Pildi laadimiseks saab kasutada järgmist koodi:
 
 ```python
 import cv2
@@ -35,80 +35,82 @@ im = cv2.imread('image.jpeg')
 plt.imshow(im)
 ```
 
-Traditsiooniliselt kasutab OpenCV värviliste piltide jaoks BGR (sinine-roheline-punane) kodeeringut, samas kui ülejäänud Python'i tööriistad kasutavad traditsioonilisemat RGB (punane-roheline-sinine). Selleks, et pilt näeks õige välja, peate selle teisendama RGB värviruumi, kas vahetades NumPy massiivi dimensioone või kutsudes OpenCV funktsiooni:
+Tavapäraselt kasutab OpenCV värvipiltide jaoks BGR (sinine-roheline-punane) kodeeringut, samal ajal kui ülejäänud Pythoni tööriistad kasutavad tavapärasemat RGB (punane-roheline-sinine)kodeeringut. Pildi õigeks kuvamiseks tuleb see teisendada RGB-värviruumi, kas NumPy massiivi mõõtmeid vahetades või OpenCV funktsiooni kutsudes:
 
 ```python
 im = cv2.cvtColor(im,cv2.COLOR_BGR2RGB)
 ```
 
-Sama `cvtColor` funktsiooni saab kasutada ka teiste värviruumi teisenduste tegemiseks, näiteks pildi teisendamiseks halltoonidesse või HSV (toon-küllastus-väärtus) värviruumi.
+Sama `cvtColor` funktsiooni saab kasutada ka muudeks värviruumiteisendusteks, näiteks pildi teisendamiseks halltoonidesse või HSV (toon-küllastus-väärtus) värviruumi.
 
-OpenCV-d saab kasutada ka video kaadrite kaupa laadimiseks - näide on antud harjutuses [OpenCV Notebook](OpenCV.ipynb).
+OpenCV abil saab laadida ka videokaadreid ükshaaval – näite leiate harjutusest [OpenCV Notebook](OpenCV.ipynb).
 
 ### Pilditöötlus
 
-Enne pildi edastamist närvivõrgule võite soovida rakendada mitmeid eeltöötluse samme. OpenCV suudab teha palju asju, sealhulgas:
+Enne pildi närvivõrku andmist võib olla vaja teha mitu eeltöötlusetappi. OpenCV võimaldab teha palju, sealhulgas järgmist:
 
-* **Pildi suuruse muutmine** kasutades `im = cv2.resize(im, (320,200),interpolation=cv2.INTER_LANCZOS)`
-* **Pildi hägustamine** kasutades `im = cv2.medianBlur(im,3)` või `im = cv2.GaussianBlur(im, (3,3), 0)`
-* Pildi **heledust ja kontrasti** saab muuta NumPy massiivide manipuleerimise abil, nagu kirjeldatud [selles Stackoverflow märkuses](https://stackoverflow.com/questions/39308030/how-do-i-increase-the-contrast-of-an-image-in-python-opencv).
-* [Läve määramine](https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html) kutsudes `cv2.threshold`/`cv2.adaptiveThreshold` funktsioone, mis on sageli eelistatavamad kui heleduse või kontrasti kohandamine.
-* Erinevate [teisenduste](https://docs.opencv.org/4.5.5/da/d6e/tutorial_py_geometric_transformations.html) rakendamine pildile:
-    - **[Afiinsed teisendused](https://docs.opencv.org/4.5.5/d4/d61/tutorial_warp_affine.html)** võivad olla kasulikud, kui peate kombineerima pildi pööramise, suuruse muutmise ja kallutamise ning teate pildi kolme punkti lähte- ja sihtkohta. Afiinsed teisendused säilitavad paralleelsed jooned paralleelsena.
-    - **[Perspektiiviteisendused](https://medium.com/analytics-vidhya/opencv-perspective-transformation-9edffefb2143)** võivad olla kasulikud, kui teate pildi nelja punkti lähte- ja sihtkohta. Näiteks, kui teete nutitelefoni kaameraga nurga alt pilti ristkülikukujulisest dokumendist ja soovite dokumendi enda ristkülikukujulist pilti.
-* Liikumise mõistmine pildi sees, kasutades **[optilist voolu](https://docs.opencv.org/4.5.5/d4/dee/tutorial_optical_flow.html)**.
+* **Suuruse muutmine** pildi puhul, kasutades `im = cv2.resize(im, (320,200),interpolation=cv2.INTER_LANCZOS)`
+* **Hägustamine** pildi puhul, kasutades `im = cv2.medianBlur(im,3)` või `im = cv2.GaussianBlur(im, (3,3), 0)`
+* Pildi **heleduse ja kontrasti** muutmiseks võib töödelda NumPy massiive, nagu on kirjeldatud [selles Stackoverflow märkuses](https://stackoverflow.com/questions/39308030/how-do-i-increase-the-contrast-of-an-image-in-python-opencv).
+* Kasutada saab [lävendamist](https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html) funktsioone kutsudes, mis on sageli eelistatav heleduse või kontrasti reguleerimisele. `cv2.threshold`/`cv2.adaptiveThreshold` .
+* Pildile saab rakendada eri [teisendusi](https://docs.opencv.org/4.5.5/da/d6e/tutorial_py_geometric_transformations.html) :
+    - **[Afiinsed teisendused](https://docs.opencv.org/4.5.5/d4/d61/tutorial_warp_affine.html)** on kasulikud, kui soovite ühendada pildi pööramise, suuruse muutmise ja kallutamise ning teate pildil kolme punkti lähte- ja sihtasukohti. Afiinsed teisendused säilitavad paralleelsete sirgete paralleelsuse.
+    - **[Perspektiivteisendused](https://medium.com/analytics-vidhya/opencv-perspective-transformation-9edffefb2143)** on kasulikud, kui teate pildil nelja punkti lähte- ja sihtasukohti. Näiteks kui pildistate nurga all oleva nutitelefoni kaameraga ristkülikukujulist dokumenti ja soovite muuta selle dokumendi kujutise ristkülikukujuliseks.
+* Pildi sees liikumise mõistmine, kasutades **[optilist voogu](https://docs.opencv.org/4.5.5/d4/dee/tutorial_optical_flow.html)**.
 
-## Näited arvutinägemise kasutamisest
+## Arvutinägemise kasutamise näiteid
 
-Meie [OpenCV Notebook](OpenCV.ipynb) näitab mõningaid näiteid, millal arvutinägemist saab kasutada konkreetsete ülesannete täitmiseks:
+Meie [OpenCV Notebookis](OpenCV.ipynb)toome näiteid selle kohta, milliste konkreetsete ülesannete lahendamiseks saab arvutinägemist kasutada:
 
-* **Pildi eeltöötlus Braille'i raamatu fotol**. Keskendume sellele, kuidas kasutada läve määramist, tunnuste tuvastamist, perspektiiviteisendust ja NumPy manipuleerimist, et eraldada individuaalsed Braille'i sümbolid edasiseks klassifitseerimiseks närvivõrgu abil.
+* **Punktkirjaraamatu foto eeltöötlemine**. Keskendume sellele, kuidas kasutada lävendamist, tunnuste tuvastamist, perspektiivteisendust ja NumPy massiividega töötlemist, et eraldada üksikud punktkirjasümbolid närvivõrgu abil edasiseks klassifitseerimiseks.
 
-![Braille'i pilt](../../../../../translated_images/et/braille.341962ff76b1bd70.webp) | ![Braille'i pilt eeltöödeldud](../../../../../translated_images/et/braille-result.46530fea020b03c7.webp) | ![Braille'i sümbolid](../../../../../translated_images/et/braille-symbols.0159185ab69d5339.webp)
+![Punktkirjapilt](../../../../../translated_images/et/braille.341962ff76b1bd70.webp) | ![Eeltöödeldud punktkirjapilt](../../../../../translated_images/et/braille-result.46530fea020b03c7.webp) | ![Punktkirjasümbolid](../../../../../translated_images/et/braille-symbols.0159185ab69d5339.webp)
 ----|-----|-----
 
-> Pilt [OpenCV.ipynb](OpenCV.ipynb) failist
+> Pilt failist [OpenCV.ipynb](OpenCV.ipynb)
 
-* **Liikumise tuvastamine videos kaadrite erinevuse abil**. Kui kaamera on fikseeritud, peaksid kaadrid kaamera voos olema üksteisega üsna sarnased. Kuna kaadreid esitatakse massiividena, siis lihtsalt lahutades need massiivid kahe järjestikuse kaadri jaoks saame pikslite erinevuse, mis peaks olema madal staatiliste kaadrite puhul ja muutuma suuremaks, kui pildil toimub märkimisväärne liikumine.
+* **Liikumise tuvastamine videos kaadrite erinevuse abil**. Kui kaamera on paigal, peaksid kaameravoo kaadrid olema üksteisega üsna sarnased. Kuna kaadrid on esitatud massiividena, annab kahe järjestikuse kaadri massiivide lahutamine pikslite erinevuse, mis peaks staatiliste kaadrite puhul olema väike ja pildil märkimisväärse liikumise korral suurenema.
 
-![Kaadrite ja kaadrite erinevuste pilt](../../../../../translated_images/et/frame-difference.706f805491a0883c.webp)
+![Videokaadrite ja kaadrite erinevuste pilt](../../../../../translated_images/et/frame-difference.706f805491a0883c.webp)
 
-> Pilt [OpenCV.ipynb](OpenCV.ipynb) failist
+> Pilt failist [OpenCV.ipynb](OpenCV.ipynb)
 
-* **Liikumise tuvastamine optilise voolu abil**. [Optiline vool](https://docs.opencv.org/3.4/d4/dee/tutorial_optical_flow.html) võimaldab mõista, kuidas individuaalsed pikslid videokaadritel liiguvad. Optilist voolu on kahte tüüpi:
+* **Liikumise tuvastamine optilise voo abil**. [Optiline voog](https://docs.opencv.org/3.4/d4/dee/tutorial_optical_flow.html) võimaldab mõista, kuidas üksikud pikslid videokaadrites liiguvad. Optilist voogu on kahte tüüpi:
 
-   - **Tihe optiline vool** arvutab vektorvälja, mis näitab iga piksli liikumissuunda.
-   - **Hõre optiline vool** põhineb mõningate eristuvate tunnuste (nt servade) võtmisele pildil ja nende trajektoori ehitamisele kaadrist kaadrisse.
+   - **Tihe optiline voog** arvutab vektorvälja, mis näitab iga piksli puhul, kuhu see liigub
+   - **Hõre optiline voog** põhineb pildil mõne eristuva tunnuse valimisel (nt servad)ning nende trajektoori koostamisel kaadrist kaadrisse.
 
-![Optilise voolu pilt](../../../../../translated_images/et/optical.1f4a94464579a83a.webp)
+![Optilise voo pilt](../../../../../translated_images/et/optical.1f4a94464579a83a.webp)
 
-> Pilt [OpenCV.ipynb](OpenCV.ipynb) failist
+> Pilt failist [OpenCV.ipynb](OpenCV.ipynb)
 
-## ✍️ Näidisnotebookid: OpenCV [proovi OpenCV tegevuses](OpenCV.ipynb)
+## ✍️ Näidisvihikud: OpenCV [proovi OpenCV-d praktikas](OpenCV.ipynb)
 
-Teeme mõned eksperimendid OpenCV-ga, uurides [OpenCV Notebook](OpenCV.ipynb).
+Teeme OpenCV-ga katseid, uurides [OpenCV Notebooki](OpenCV.ipynb)
 
 ## Kokkuvõte
 
-Mõnikord saab suhteliselt keerulisi ülesandeid, nagu liikumise tuvastamine või sõrmeotsa tuvastamine, lahendada ainult arvutinägemise abil. Seega on väga kasulik teada arvutinägemise põhitehnikaid ja seda, mida sellised teegid nagu OpenCV suudavad teha.
+Mõnikord saab suhteliselt keerukaid ülesandeid, näiteks liikumise või sõrmeotsa tuvastamist, lahendada üksnes arvutinägemise abil. Seetõttu on väga kasulik tunda arvutinägemise põhivõtteid ja teada, mida sellised teegid nagu OpenCV võimaldavad teha.
 
 ## 🚀 Väljakutse
 
-Vaata [seda videot](https://docs.microsoft.com/shows/ai-show/ai-show--2021-opencv-ai-competition--grand-prize-winners--cortic-tigers--episode-32?WT.mc_id=academic-77998-cacaste) AI Show'st, et õppida Cortic Tigers'i projekti kohta ja kuidas nad ehitasid plokipõhise lahenduse arvutinägemise ülesannete demokratiseerimiseks roboti abil. Uuri teisi sarnaseid projekte, mis aitavad uusi õppijaid valdkonda sisse tuua.
+Vaata [seda videot](https://docs.microsoft.com/shows/ai-show/ai-show--2021-opencv-ai-competition--grand-prize-winners--cortic-tigers--episode-32?WT.mc_id=academic-77998-cacaste) AI Show’st, et saada teada Cortic Tigersi projektist ja sellest, kuidas nad lõid plokkidel põhineva lahenduse arvutinägemise ülesannete demokratiseerimiseks roboti abil. Uuri ka teisi sarnaseid projekte, mis aitavad valdkonnaga tutvuda uutel õppijatel.
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/12)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ai/quiz/12)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-Loe rohkem optilise voolu kohta [selles suurepärases juhendis](https://learnopencv.com/optical-flow-in-opencv/).
+Loe optilise voo kohta lähemalt [sellest suurepärasest õpetusest](https://learnopencv.com/optical-flow-in-opencv/).
 
 ## [Ülesanne](lab/README.md)
 
-Selles laboris teete video lihtsate žestidega ja teie eesmärk on optilise voolu abil tuvastada üles/alla/vasakule/paremale liikumised.
+Selles laboris filmid lihtsaid žeste ning sinu eesmärk on optilise voo abil eraldada liikumised üles/alla/vasakule/paremale
 
-<img src="../../../../../translated_images/et/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Käe liikumise kaader"/>
+<img src="../../../../../translated_images/et/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Palm Movement Frame"/>
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

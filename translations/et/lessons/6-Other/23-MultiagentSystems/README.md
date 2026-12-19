@@ -1,157 +1,159 @@
-# Multiagent süsteemid
+# Mitmeagendisüsteemid
 
-Üks võimalik viis intelligentsuse saavutamiseks on nn **emergentne** (või **sünergeetiline**) lähenemine, mis põhineb faktil, et paljude suhteliselt lihtsate agentide kombineeritud käitumine võib viia süsteemi kui terviku keerukama (või intelligentsema) käitumiseni. Teoreetiliselt põhineb see [kollektiivse intelligentsuse](https://en.wikipedia.org/wiki/Collective_intelligence), [emergentismi](https://en.wikipedia.org/wiki/Global_brain) ja [evolutsioonilise küberneetika](https://en.wikipedia.org/wiki/Global_brain) põhimõtetel, mis väidavad, et kõrgema taseme süsteemid saavutavad teatud lisaväärtuse, kui need on õigesti kombineeritud madalama taseme süsteemidest (nn *metasüsteemi ülemineku põhimõte*).
+Üks võimalik viis intelligentsuse saavutamiseks on niinimetatud **emergentne** (ehk **sünergiline**) lähenemine, mis põhineb asjaolul, et paljude suhteliselt lihtsate agentide koondkäitumine võib anda tulemuseks tervikuna keerukama (või intelligentsema) süsteemi käitumise. Teoreetiliselt põhineb see [kollektiivse intelligentsuse](https://en.wikipedia.org/wiki/Collective_intelligence), [emergentismi](https://en.wikipedia.org/wiki/Emergentism) ja [evolutsioonilise küberneetika](https://en.wikipedia.org/wiki/Global_brain)põhimõtetel, mille kohaselt omandavad kõrgema taseme süsteemid teatava lisaväärtuse, kui need kombineeritakse sobivalt madalama taseme süsteemidest (niinimetatud *metasüsteemi ülemineku põhimõte*).
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/45)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/45)
 
-**Multiagent süsteemide** suund tekkis tehisintellektis 1990ndatel vastusena interneti ja hajutatud süsteemide kasvule. Üks klassikalistest tehisintellekti õpikutest, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), keskendub klassikalise tehisintellekti vaatele multiagent süsteemide kontekstis.
+Mitmeagendisüsteemide **suund** tekkis tehisintellekti valdkonnas 1990. aastatel vastusena interneti ja hajussüsteemide levikule. Üks klassikalisi tehisintellekti õpikuid, [Tehisintellekt: tänapäevane lähenemine](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), käsitleb klassikalist tehisintellekti mitmeagendisüsteemide vaatenurgast.
 
-Multiagent lähenemise keskmes on **agent** – üksus, mis eksisteerib mingis **keskkonnas**, mida ta suudab tajuda ja mõjutada. See on väga lai definitsioon, ja agente saab klassifitseerida mitmel erineval viisil:
+Mitmeagendilise lähenemise keskmes on mõiste **agent** — üksus, mis tegutseb mingis **keskkonnas**, ning suudab seda tajuda ja mõjutada. See on väga lai määratlus ning agente võib olla mitut eri tüüpi ja neid saab eri viisidel liigitada:
 
-* Võime järgi mõelda:
-   - **Reaktiivsed** agendid käituvad tavaliselt lihtsa päring-vastus tüüpi loogika järgi
-   - **Deliberatiivsed** agendid kasutavad mingit loogilist mõtlemist ja/või planeerimisvõimekust
-* Koha järgi, kus agent oma koodi täidab:
-   - **Staatilised** agendid töötavad pühendatud võrgu sõlmes
-   - **Mobiilsed** agendid suudavad oma koodi võrgu sõlmede vahel liigutada
+* Arutlusvõime järgi:
+   - **Reaktiivsed** agendid käituvad tavaliselt lihtsa päringu-vastuse loogika järgi
+   - **Arutlevad** agendid kasutavad mingit loogilist arutlust ja/või planeerimisvõimet
+* Selle järgi, kus agent oma koodi käivitab:
+   - **Staatilised** agendid töötavad selleks määratud võrgusõlmes
+   - **Mobiilsed** agendid saavad oma koodi võrgusõlmede vahel liigutada
 * Käitumise järgi:
-   - **Passiivsed agendid** ei oma konkreetseid eesmärke. Sellised agendid võivad reageerida välistele stiimulitele, kuid ei algata ise tegevusi.
-   - **Aktiivsed agendid** omavad eesmärke, mida nad püüavad saavutada
-   - **Kognitiivsed agendid** kaasavad keerukat planeerimist ja mõtlemist
+   - **Passiivsetel agentidel** pole konkreetseid eesmärke. Sellised agendid võivad reageerida välistele stiimulitele, kuid ei algata ise ühtegi tegevust. 
+   - **Aktiivsetel agentidel** on eesmärgid, mille poole nad püüdlevad
+   - **Kognitiivsed agendid** kasutavad keerukat planeerimist ja arutlust
 
-Multiagent süsteeme kasutatakse tänapäeval mitmesugustes rakendustes:
+Mitmeagendisüsteeme kasutatakse tänapäeval paljudes rakendustes:
 
-* Mängudes kasutavad paljud mitte-mängija tegelased mingit tehisintellekti ja neid võib pidada intelligentseteks agentideks
-* Videoproduktsioonis kasutatakse keerukate 3D stseenide renderdamiseks, mis hõlmavad rahvahulki, tavaliselt multiagent simulatsiooni
-* Süsteemide modelleerimisel kasutatakse multiagent lähenemist keeruka mudeli käitumise simuleerimiseks. Näiteks on multiagent lähenemist edukalt kasutatud COVID-19 haiguse leviku ennustamiseks üle maailma. Sarnast lähenemist saab kasutada linna liikluse modelleerimiseks ja näha, kuidas see reageerib liiklusreeglite muutustele.
-* Keerukates automaatikasüsteemides võib iga seade tegutseda iseseisva agendina, mis muudab kogu süsteemi vähem monoliitseks ja vastupidavamaks.
+* Mängudes kasutavad paljud mängijavälised tegelased mingit tehisintellekti ja neid võib pidada intelligentseteks agentideks
+* Videotöötluses luuakse rahvahulki sisaldavaid keerukaid 3D-stseene tavaliselt mitmeagendisimulatsiooni abil
+* Süsteemide modelleerimisel kasutatakse keeruka mudeli käitumise simuleerimiseks mitmeagendilist lähenemist. Näiteks on seda edukalt kasutatud COVID-19 leviku prognoosimiseks kogu maailmas. Samamoodi saab modelleerida linnaliiklust ja vaadata, kuidas see liiklusreeglite muutustele reageerib.
+* Keerukates automaatikasüsteemides võib iga seade toimida sõltumatu agendina, mis muudab kogu süsteemi vähem monoliitseks ja töökindlamaks.
 
-Me ei kuluta palju aega multiagent süsteemide sügavaks uurimiseks, kuid vaatame ühte näidet **multiagent modelleerimisest**.
+Me ei süvene mitmeagendisüsteemidesse kuigi põhjalikult, kuid vaatleme üht **mitmeagendilise modelleerimise**.
 
 ## NetLogo
 
-[NetLogo](https://ccl.northwestern.edu/netlogo/) on multiagent modelleerimise keskkond, mis põhineb muudetud versioonil [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) programmeerimiskeelest. See keel loodi programmeerimiskontseptsioonide õpetamiseks lastele ja võimaldab kontrollida agenti nimega **kilpkonn**, kes saab liikuda ja jätta enda järel jälje. See võimaldab luua keerukaid geomeetrilisi kujundeid, mis on väga visuaalne viis agendi käitumise mõistmiseks.
+[NetLogo](https://ccl.northwestern.edu/netlogo/) on mitmeagendilise modelleerimise keskkond, mis põhineb muudetud versioonil [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) programmeerimiskeelest. See keel töötati välja programmeerimise põhimõtete õpetamiseks lastele ning selle abil saab juhtida agenti nimega **kilpkonn**, , kes saab liikuda ja endast jälje maha jätta. Nii saab luua keerukaid geomeetrilisi kujundeid, mis on väga visuaalne viis agendi käitumise mõistmiseks.
 
-NetLogos saame luua palju kilpkonni, kasutades käsku `create-turtles`. Seejärel saame käskida kõigil kilpkonnadel teha teatud tegevusi (näiteks liikuda 10 punkti edasi):
+NetLogos saame luua palju kilpkonni, kasutades käsku `create-turtles` . Seejärel saame anda kõigile kilpkonnadele korralduse mõningaid tegevusi teha (alltoodud näites liigub iga kilpkonn 10 sammu edasi):
 
-```
+```netlogo
 create-turtles 10
 ask turtles [
   forward 10
 ]
 ```
 
-Muidugi pole huvitav, kui kõik kilpkonnad teevad sama asja, seega saame `ask` abil suunata tegevusi kilpkonnade gruppidele, näiteks neile, kes asuvad teatud punkti läheduses. Samuti saame luua erinevate *tõugudega* kilpkonni, kasutades käsku `breed [cats cat]`. Siin on `cat` tõu nimi ja me peame määratlema nii ainsuse kui mitmuse vormi, kuna erinevad käsud kasutavad selguse huvides erinevaid vorme.
+Loomulikult pole huvitav, kui kõik kilpkonnad teevad sama asja, seega saame `ask` moodustada kilpkonnadest rühmi, näiteks need, kes asuvad mõne kindla punkti läheduses. Samuti saame luua eri *tõugude* kilpkonni, kasutades käsku `breed [cats cat]` . Siin on `cat` tõu nimi; peame määrama nii ainsuse kui ka mitmuse vormi, sest eri käskudes kasutatakse selguse huvides eri vorme.
 
-> ✅ Me ei hakka NetLogo keelt ise õppima – kui olete huvitatud rohkem teada saama, külastage suurepärast ressurssi [Beginner's Interactive NetLogo Dictionary](https://ccl.northwestern.edu/netlogo/bind/).
+> ✅ Me ei hakka NetLogo keelt ennast õppima — huvi korral võite tutvuda suurepärase ressursiga [NetLogo interaktiivne sõnastik algajatele](https://ccl.northwestern.edu/netlogo/bind/) , kust saate selle kohta rohkem teada.
 
-NetLogo saate [alla laadida](https://ccl.northwestern.edu/netlogo/download.shtml) ja installida, et seda proovida.
+Saate [NetLogo alla laadida](https://ccl.northwestern.edu/netlogo/download.shtml) ja selle proovimiseks installida.
 
-### Mudelite raamatukogu
+### Mudelite kogu
 
-NetLogo suurepärane omadus on see, et see sisaldab töötavate mudelite raamatukogu, mida saate proovida. Minge **File &rightarrow; Models Library**, ja teil on palju mudelikategooriaid, mille vahel valida.
+NetLogo suurepärane omadus on see, et see sisaldab töötavate mudelite kogu, mida saate proovida. Avage **File &rightarrow; Models Library**, ning valida saab paljude mudelikategooriate seast.
 
-<img alt="NetLogo mudelite raamatukogu" src="../../../../../translated_images/et/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
+<img alt="NetLogo Models Library" src="../../../../../translated_images/et/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
 
-> Mudelite raamatukogu ekraanipilt Dmitry Soshnikovilt
+> Dmitri Sošnikovi kuvatõmmis mudelite kogust
 
-Saate avada ühe mudeli, näiteks **Biology &rightarrow; Flocking**.
+Võite avada mõne mudeli, näiteks **Biology &rightarrow; Flocking**.
 
-### Põhiprintsiibid
+### Peamised põhimõtted
 
-Pärast mudeli avamist jõuate NetLogo põhiekraanile. Siin on näidis, mis kirjeldab huntide ja lammaste populatsiooni piiratud ressursside (rohu) tingimustes.
+Pärast mudeli avamist jõuate NetLogo põhivaatesse. Siin on näidismudel, mis kirjeldab huntide ja lammaste populatsiooni piiratud ressursside korral (rohi).
 
-![NetLogo põhiekraan](../../../../../translated_images/et/NetLogo-Main.32653711ec1a01b3.webp)
+![NetLogo põhivaade](../../../../../translated_images/et/NetLogo-Main.32653711ec1a01b3.webp)
 
-> Ekraanipilt Dmitry Soshnikovilt
+> Kuvatõmmis: Dmitri Sošnikov
 
-Sellel ekraanil näete:
+Sellel kuval näete järgmist:
 
-* **Liidese** sektsiooni, mis sisaldab:
-  - Peavälja, kus kõik agendid elavad
-  - Erinevaid juhtnuppe: nuppe, liugureid jne
-  - Graafikuid, mida saate kasutada simulatsiooni parameetrite kuvamiseks
-* **Koodi** vahekaarti, mis sisaldab redaktorit, kuhu saate kirjutada NetLogo programmi
+* jaotis **Interface** , mis sisaldab järgmist:
+  - põhiväli, kus asuvad kõik agendid
+  - eri juhtelemendid: nupud, liugurid jne
+  - graafikud, mille abil saab simulatsiooni parameetreid kuvada
+* vahekaart **Code** , kus on redaktor NetLogo programmi kirjutamiseks
 
-Enamasti on liideses **Setup** nupp, mis algatab simulatsiooni oleku, ja **Go** nupp, mis käivitab täitmise. Neid käsitletakse vastavate käitlejate abil koodis, mis näeb välja selline:
+Enamasti on liideses nupp **Setup** , mis lähtestab simulatsiooni oleku, ja nupp **Go** , mis käivitab täitmise. Neid juhivad vastavad koodis olevad käsitlejad, mis näevad välja nii:
 
-```
-to go [
+```netlogo
+to go
 ...
-]
+end
 ```
 
 NetLogo maailm koosneb järgmistest objektidest:
 
-* **Agendid** (kilpkonnad), kes saavad liikuda üle välja ja midagi teha. Agente juhitakse, kasutades süntaksit `ask turtles [...]`, ja sulgudes olev kood täidetakse kõigi agentide poolt *kilpkonna režiimis*.
-* **Plaastrid** on väljakul ruudukujulised alad, kus agendid elavad. Saate viidata kõigile agentidele samal plaastril või muuta plaastri värve ja muid omadusi. Samuti saate `ask patches` abil midagi teha.
-* **Jälgija** on ainulaadne agent, kes kontrollib maailma. Kõik nupukäsitlejad täidetakse *jälgija režiimis*.
+* **Agendid** (kilpkonnad) , kes saavad väljal liikuda ja midagi teha. Agentidele antakse käske süntaksiga `ask turtles [...]` ning sulgudes olevat koodi täidavad kõik agendid *kilpkonna režiimis*.
+* **Lapid** on välja ruudukujulised alad, kus agendid elavad. Saate viidata kõigile samal lapil asuvatele agentidele või muuta lapi värvi ja muid omadusi. Samuti saate panna nad `ask patches` midagi tegema.
+* **Vaatleja** on ainulaadne agent, mis juhib maailma. Kõik nupukäsitlejad käivitatakse *vaatleja režiimis*.
 
-> ✅ Multiagent keskkonna ilu seisneb selles, et kood, mis töötab kilpkonna režiimis või plaastri režiimis, täidetakse samal ajal kõigi agentide poolt paralleelselt. Seega, kirjutades natuke koodi ja programmeerides individuaalse agendi käitumist, saate luua simulatsioonisüsteemi keeruka käitumise tervikuna.
+> **Märkus:** NetLogos annab käsk `ask` rühma igale agendile ((näiteks kõigile kilpkonnadele)) ükshaaval ja juhuslikus järjekorras, mitte kõigile korraga. Järjekord võib tulemusi mõjutada (vt [NetLogo programmeerimisjuhendit](https://docs.netlogo.org/programming.html#ask)). Sellest hoolimata piisab tervikuna keeruka simulatsioonikäitumise loomiseks sellest, kui kirjutada veidi koodi üksikute agentide jaoks.
 
-### Flocking
+### Parvelend
 
-Multiagent käitumise näitena vaatame **[Flocking](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Flocking on keerukas muster, mis sarnaneb väga sellele, kuidas linnuparved lendavad. Nende lendu vaadates võib tunduda, et nad järgivad mingit kollektiivset algoritmi või et neil on mingi *kollektiivne intelligentsus*. Kuid see keerukas käitumine tekib siis, kui iga individuaalne agent (antud juhul *lind*) jälgib ainult teisi agente lühikese vahemaa kaugusel ja järgib kolme lihtsat reeglit:
+Mitmeagendilise käitumise näitena vaatleme **[parvelendu](https://en.wikipedia.org/wiki/Flocking_(behavior))**. . See on keerukas muster, mis sarnaneb väga lindude parvedena lendamisega. Lendamist jälgides võib arvata, et linnud järgivad mingit kollektiivset algoritmi või et neil on mingisugune *kollektiivne intelligentsus*. See keerukas käitumine tekib aga siis, kui iga üksik agent (antud juhul *lind*) jälgib vaid mõnda läheduses asuvat agenti ja järgib kolme lihtsat reeglit:
 
-* **Joondumine** – liigub naaberagentide keskmise suuna poole
-* **Kooshoidmine** – liigub naabrite keskmise positsiooni poole (*pika vahemaa tõmme*)
-* **Eraldus** – kui teised linnud on liiga lähedal, liigub eemale (*lühikese vahemaa tõrjumine*)
+* **Joondumine** – agent pöörab end naaberagentide keskmise liikumissuuna poole
+* **Ühtehoidmine** – agent püüab liikuda naabrite keskmise asukoha poole (*pikamaa külgetõmme*)
+* **Eraldumine** – teistele lindudele liiga lähedale sattudes püüab agent neist eemale liikuda (*lühimaa tõukumine*)
 
-Saate käivitada flocking-näite ja jälgida käitumist. Samuti saate kohandada parameetreid, nagu *eraldumise aste* või *vaateulatus*, mis määrab, kui kaugele iga lind näeb. Pange tähele, et kui vähendate vaateulatust nullini, muutuvad kõik linnud pimedaks ja flocking peatub. Kui vähendate eraldumist nullini, kogunevad kõik linnud sirgjooneks.
+Saate parvelennu näite käivitada ja käitumist jälgida. Samuti saate muuta parameetreid, näiteks *eraldumise määra*, või *vaateulatust*, , mis määrab, kui kaugele iga lind näeb. Kui vähendate vaateulatuse nullini, jäävad kõik linnud pimedaks ja parvelend lakkab. Kui vähendate eraldumise nullini, kogunevad kõik linnud sirgjooneliselt kokku.
 
-> ✅ Lülituge **Koodi** vahekaardile ja vaadake, kus kolm flocking reeglit (joondumine, kooshoidmine ja eraldus) on koodis rakendatud. Pange tähele, kuidas viidatakse ainult neile agentidele, kes on nähtaval.
+> ✅ Avage vahekaart **Code** ja vaadake, kus on parvelennu kolm reeglit (joondumine, ühtehoidmine ja eraldumine) koodis rakendatud. Pange tähele, et viitame ainult agentidele, kes on vaateväljas.
 
-### Teised mudelid, mida vaadata
+### Veel mudeleid, mida vaadata
 
-On veel mõned huvitavad mudelid, millega saate katsetada:
+On veel mitu huvitavat mudelit, millega saate katsetada:
 
-* **Art &rightarrow; Fireworks** näitab, kuidas ilutulestikku saab pidada individuaalsete tulejoonte kollektiivseks käitumiseks
-* **Social Science &rightarrow; Traffic Basic** ja **Social Science &rightarrow; Traffic Grid** näitavad linna liikluse mudelit 1D ja 2D ruudustikus koos või ilma valgusfoorideta. Iga auto simulatsioonis järgib järgmisi reegleid:
-   - Kui ees olev ruum on tühi – kiirenda (kuni teatud maksimaalse kiiruseni)
-   - Kui näeb ees takistust – pidurda (ja saate kohandada, kui kaugele juht näeb)
-* **Social Science &rightarrow; Party** näitab, kuidas inimesed grupivad kokku kokteilipidudel. Saate leida parameetrite kombinatsiooni, mis viib grupi õnnelikkuse kiireima kasvuni.
+* **Art &rightarrow; Fireworks** näitab, kuidas ilutulestikku võib käsitleda üksikute tulejugade kollektiivse käitumisena
+* **Social Science &rightarrow; Traffic Basic** ja **Social Science &rightarrow; Traffic Grid** kujutavad linnaliikluse mudelit ühe- ja kahemõõtmelisel ruudustikul, fooridega või ilma. Iga auto järgib simulatsioonis järgmisi reegleid:
+   - Kui ees on vaba ruumi, kiirenda (kuni teatud maksimumkiiruseni)
+   - Kui ees on takistus, pidurda (ning saate määrata, kui kaugele juht näeb)
+* **Social Science &rightarrow; Party** näitab, kuidas inimesed kokteilipeol rühmadesse koonduvad. Võite leida parameetrite kombinatsiooni, mis paneb rühma õnnetunde kõige kiiremini kasvama.
 
-Nagu näete nendest näidetest, võivad multiagent simulatsioonid olla üsna kasulik viis mõista keeruka süsteemi käitumist, mis koosneb indiviididest, kes järgivad sama või sarnast loogikat. Seda saab kasutada ka virtuaalsete agentide, näiteks [NPC-de](https://en.wikipedia.org/wiki/NPC) juhtimiseks arvutimängudes või agentide juhtimiseks 3D animeeritud maailmades.
+Nagu näidetest näha, võivad mitmeagendisimulatsioonid olla väga kasulik viis mõista keeruka süsteemi käitumist, kui see koosneb üht või sarnast loogikat järgivatest indiviididest. Seda saab kasutada ka virtuaalsete agentide, näiteks [NPC-de](https://en.wikipedia.org/wiki/NPC) juhtimiseks arvutimängudes või 3D-animatsiooniga maailmades.
 
-## Deliberatiivsed agendid
+## Arutlevad agendid
 
-Ülal kirjeldatud agendid on väga lihtsad, reageerides keskkonna muutustele mingi algoritmi abil. Seetõttu on nad **reaktiivsed agendid**. Kuid mõnikord suudavad agendid mõelda ja planeerida oma tegevusi, sel juhul nimetatakse neid **deliberatiivseteks**.
+Eespool kirjeldatud agendid on väga lihtsad: nad reageerivad keskkonna muutustele mingi algoritmi abil. Seetõttu on nad **reaktiivsed agendid**. . Mõnikord suudavad agendid aga oma tegevuse üle arutleda ja seda planeerida; sel juhul nimetatakse neid **arutlevateks**.
 
-Tüüpiline näide oleks isiklik agent, kes saab inimeselt juhise broneerida puhkusereisi. Oletame, et internetis elab palju agente, kes saavad teda aidata. Ta peaks siis kontakteeruma teiste agentidega, et näha, millised lennud on saadaval, millised on hotellihinnad erinevatel kuupäevadel, ja püüda läbirääkimiste teel saada parimat hinda. Kui puhkuseplaan on valmis ja omanik selle kinnitab, saab ta broneerimisega edasi minna.
+Hüpoteetiline näide on isiklik agent, kellel palutakse reis planeerida. Ta võiks võtta ühendust teiste agentidega, kellega tal on lubatud suhelda, näiteks lennufirmade ja hotellide agentidega, et leida sobivad lennud ja hotellihinnad ning püüda hea hinna üle läbi rääkida. Enne broneeringu tegemist või millegi eest tasumist peaks agent plaani omanikule näitama ja ootama selgesõnalist heakskiitu. Agendi juurdepääs ja tegevused peaksid piirduma ülesande täitmiseks vajalikuga.
 
-Selleks peavad agendid **suhtlema**. Edukaks suhtlemiseks vajavad nad:
+Selleks peavad agendid **suhtlema**. . Edukaks suhtluseks on neil vaja järgmist:
 
-* Mõningaid **standardkeeli teadmiste vahetamiseks**, nagu [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) ja [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Need keeled on loodud [kõneaktiteooria](https://en.wikipedia.org/wiki/Speech_act) põhjal.
-* Need keeled peaksid sisaldama ka **läbirääkimisprotokolle**, mis põhinevad erinevatel **oksjonitüüpidel**.
-* **Ühist ontoloogiat**, et viidata samadele mõistetele, teades nende semantikat
-* Viisi, kuidas **avastada**, mida erinevad agendid suudavad teha, samuti ontoloogia põhjal
+* mõningaid **standardseid keeli teadmiste vahetamiseks**, näiteks [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) ja [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Need keeled põhinevad [kõneakti teoorial](https://en.wikipedia.org/wiki/Speech_act).
+* Need keeled peaksid sisaldama ka mõningaid **läbirääkimisprotokolle**, , mis põhinevad eri **oksjonitüüpidel**.
+* ühist **ontoloogiat** , et kõik kasutaksid samu mõisteid ja tunneksid nende tähendust
+* viisi, kuidas **avastada** , mida eri agendid teha suudavad; ka see peaks põhinema mingil ontoloogial
 
-Deliberatiivsed agendid on palju keerukamad kui reaktiivsed, sest nad ei reageeri ainult keskkonna muutustele, vaid peaksid suutma ka *algatada* tegevusi. Üks pakutud arhitektuuridest deliberatiivsete agentide jaoks on nn Belief-Desire-Intention (BDI) agent:
+Arutlevad agendid on reaktiivsetest palju keerukamad, sest nad ei reageeri üksnes keskkonna muutustele, vaid peavad suutma ka *ise algatada* tegevusi. Üks arutlevate agentide jaoks pakutud arhitektuur on niinimetatud uskumuse, soovi ja kavatsuse (BDI) agent:
 
-* **Uskumused** moodustavad teadmiste kogumi agendi keskkonna kohta. See võib olla struktureeritud kui teadmistebaas või reeglite kogum, mida agent saab rakendada konkreetsele olukorrale keskkonnas.
-* **Soovid** määratlevad, mida agent tahab teha, st tema eesmärgid. Näiteks ülaltoodud isikliku assistendi agendi eesmärk on broneerida reis, ja hotelli agendi eesmärk on maksimeerida kasumit.
-* **Kavatsused** on konkreetsed tegevused, mida agent plaanib oma eesmärkide saavutamiseks. Tegevused muudavad tavaliselt keskkonda ja põhjustavad suhtlust teiste agentidega.
+* **Uskumused** moodustavad teadmiste kogumi agendi keskkonna kohta. See võib olla struktureeritud teadmistebaasina või reeglistikuna, mida agent saab keskkonnas konkreetse olukorra puhul rakendada.
+* **Soovid** määravad, mida agent tahab teha ehk millised on tema eesmärgid. Näiteks on eespool kirjeldatud isikliku abistaja agendi eesmärk kavandada reis, mille omanik heaks kiidab, hotelliagendi eesmärk aga kasumit maksimeerida.
+* **Kavatsused** on konkreetsed tegevused, mida agent kavatseb oma eesmärkide saavutamiseks teha. Tegevused muudavad tavaliselt keskkonda ja põhjustavad suhtlust teiste agentidega.
 
-On olemas mõned platvormid multiagent süsteemide loomiseks, näiteks [JADE](https://jade.tilab.com/). [See artikkel](https://arxiv.org/ftp/arxiv/papers/2007/2007.08961.pdf) sisaldab ülevaadet multiagent platvormidest koos lühikese ajalooga multiagent süsteemidest ja nende erinevatest kasutusstsenaariumitest.
+Mitmeagendisüsteemide loomiseks on saadaval mitu platvormi, näiteks [JADE](https://jade.tilab.com/). [See artikkel](https://arxiv.org/pdf/2007.08961) annab ülevaate mitmeagendiplatvormidest ning lühikese ülevaate mitmeagendisüsteemide ajaloost ja nende eri kasutusviisidest.
 
 ## Kokkuvõte
 
-Multiagent süsteemid võivad võtta väga erinevaid vorme ja neid saab kasutada paljudes erinevates rakendustes. 
-Kõik nad keskenduvad individuaalse agendi lihtsamale käitumisele ja saavutavad kogu süsteemi keerukama käitumise tänu **sünergeetilisele efektile**.
+Mitmeagendisüsteemid võivad olla väga erinevad ning neid saab kasutada paljudes rakendustes. 
+Kõigi puhul keskendutakse üksikagendi lihtsamale käitumisele ning terviksüsteemi keerukam käitumine saavutatakse **sünergilise mõju**.
 
-## 🚀 Väljakutse
+## 🚀 Ülesanne
 
-Rakenda seda õppetundi pärismaailmas ja püüa kavandada multiagent süsteem, mis suudab lahendada probleemi. Mida näiteks peaks multiagent süsteem tegema, et optimeerida koolibussi marsruuti? Kuidas see võiks töötada pagaritöökojas?
+Rakenda selle õppetunni ideid päriselus ja mõtle välja mitmeagendisüsteem, mis suudaks mõne probleemi lahendada. Mida peaks näiteks mitmeagendisüsteem tegema, et koolibussi marsruuti optimeerida? Kuidas võiks see töötada pagaritöökojas?
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/46)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/46)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-Uuri selle tüüpi süsteemi kasutamist tööstuses. Vali valdkond, näiteks tootmine või videomängude tööstus, ja avasta, kuidas multiagent süsteeme saab kasutada unikaalsete probleemide lahendamiseks.
+Uuri, kuidas seda tüüpi süsteeme tööstuses kasutatakse. Vali valdkond, näiteks tootmine või videomängutööstus, ja selgita välja, kuidas mitmeagendisüsteemidega ainulaadseid probleeme lahendada.
 
 ## [NetLogo ülesanne](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

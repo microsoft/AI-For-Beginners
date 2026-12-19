@@ -1,21 +1,25 @@
-# How to Run di Code
+# How to Run Code
 
-Dis curriculum get plenti executable examples and labs wey you go wan run. To fit do dis, you need di ability to run Python code for Jupyter Notebooks wey dem provide as part of dis curriculum. You get plenti ways to run di code:
+Dis curriculum get plenty executable examples and labs wey you go want run. To do am, you need fit run Python code for Jupyter Notebooks wey dey inside dis curriculum. You get some options to run the code:
 
 ## Run am for your computer
 
-To run di code for your computer, you need Python installation. One recommendation na to install **[miniconda](https://conda.io/en/latest/miniconda.html)** - e be lightweight installation wey support di `conda` package manager for different Python **virtual environments**.
+To run the code for your computer, you need install Python. One thing we recommend na to install **[miniconda](https://conda.io/en/latest/miniconda.html)** — e no too heavy to install and e support `conda` package manager for different Python **virtual environments**.
 
-After you install miniconda, clone di repository and create virtual environment wey you go use for dis course:
+After you install miniconda, clone the repository and create one virtual environment wey you go use for dis course:
 
 ```bash
-git clone http://github.com/microsoft/ai-for-beginners
+git clone https://github.com/microsoft/ai-for-beginners
 cd ai-for-beginners
 conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-> **Windows note**: If environment creation no work well while you dey install `gdk-pixbuf` and you see `UnicodeDecodeError` wey talk about `gbk` codec, make you enable Python UTF-8 mode for your terminal and try again. Use di syntax for your terminal:
+Dis course dey use TensorFlow 2.21 with NumPy 1.26, SciPy 1.13 and pandas 2.2.2. The `environment.yml` file dey set Python 3.12, and Binder environment dey use 3.11. If you create your own environment instead, use Python 3.11 or 3.12 so you fit install all the pinned packages together.
+
+Dem write some lessons for other TensorFlow or PyTorch versions, and a few of dem talk about am for their README or notebook. Read any such note before you install extra packages. If one lesson need different versions, create another environment for am instead of upgrading packages inside `ai4beg`.
+
+> **Note about Windows**: If creating the environment fail while e dey install `gdk-pixbuf` with one `UnicodeDecodeError` wey mention the `gbk` codec, turn on Python UTF-8 mode for your terminal and try again. Use the syntax for the terminal wey you dey use:
 >
 > **PowerShell:**
 >
@@ -38,60 +42,78 @@ conda activate ai4beg
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> If your first try fail and `ai4beg` environment still dey, deactivate am and remove before you try again. Use `conda deactivate` first if environment dey active:
+> If one failed attempt leave the `ai4beg` environment behind, deactivate am and remove that environment before you try again. Use `conda deactivate` first if one environment dey active:
 >
 > ```text
 > conda deactivate
 > conda env remove --name ai4beg
 > ```
 
-### How to use Visual Studio Code with Python Extension
+### Use Visual Studio Code with Python Extension
 
-Dis curriculum best if you open am for [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) with [Python Extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste).
+Open the curriculum for [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) with the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) and [Jupyter extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-> **Note**: Once you clone and open di directory for VS Code, e go suggest make you install Python extensions. You go still need install miniconda like we talk before.
+Open one notebook and use **Select Kernel** for the top-right corner to choose
+your `ai4beg` environment. Kernel na the Python process wey dey run notebook
+cells; if you select the correct one, you go fit use the packages wey you don install.
+See the [VS Code notebook guide](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) if the environment no show.
 
-> **Note**: If VS Code suggest say make you re-open di repo inside container, you suppose say no for dat and use the local Python installation. 
+> **Note**: If VS Code suggest make you open the repository again inside one container, you suppose decline am to use the local Python installation. 
 
-### How to use Jupyter for Browser
+### Use Jupyter for Browser
 
-You fit still use Jupyter environment from your browser for your own PC. Both classical Jupyter and JupyterHub dey give better development environment with auto-completion, code highlight, and more.
+You fit also use Jupyter Notebook or JupyterLab for browser on your own computer.
+Both give you interactive environment to edit and run notebook cells.
 
-To start Jupyter locally, waka go di course directory, then run:
+To start Jupyter for your computer, activate your environment with `conda activate ai4beg`, go to the course directory, then run:
 
 ```bash
 jupyter notebook
 ```
 or
 ```bash
-jupyterhub
+jupyter lab
 ```
-Then you fit waka enter any `.ipynb` files, open dem and start work.
+After that, you fit go to any of the `.ipynb` files, open dem and start work.
 
-### Run am for container
+Run the cells from top to bottom inside fresh kernel when you dey check one example. Old outputs no show whether the current code dey work. Check code before you run am, and no open notebooks or downloaded models from sources wey you no trust.
 
-One other way to run code instead of Python install na to run am for container. Since our repo get special `.devcontainer` folder wey talk how to build container for dis repo, VS Code get option for you to re-open di code inside container. Dis one need Docker installation, e go complex small, so na for those wey sabi well.
+> **For contributors**: wey wan test notebooks and record the results, see the [notebook execution guide](../../etc/notebook-tests/README.md).
 
-## Run for Cloud
+### Run am inside container
 
-If you no wan install Python for your computer and you get some cloud resources, one better way na to run di code for cloud. You fit do am for plenti ways:
+Another option wey you fit use instead of installing Python na to run the code inside container. Since our repository get special `.devcontainer` folder wey tell how to build container for dis repo, VS Code dey give you option to open the code again inside container. You go need install Docker, and e go also more complex, so we recommend am for users wey sabi pass.
 
-* Use **[GitHub Codespaces](https://github.com/features/codespaces)**, na virtual environment dem create for you on GitHub, wey you fit access through VS Code browser. If you get Codespaces, you fit just click **Code** button for repo, start codespace, and begin run quick quick.
-* Use **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) dey provide free cloud computing resources for people like you to test code wey dey GitHub. Dem get button for front page to open repo for Binder - e go quick take you go binder site wey go build the container underneath and start Jupyter web interface smoothly.
+## Run am for Cloud
 
-> **Note**: To prevent misuse, Binder block some web resources. Dis fit stop some code wey dey fetch models or datasets from public Internet from working. You fit need find workarounds. Also, di compute resources wey Binder provide basic bare, so training go slow, especially for later complex lessons.
+If you no want install Python for your computer, and you get access to some cloud resources, one good alternative na to run the code for cloud. You fit do am in some ways:
 
-## Run for Cloud with GPU
+* Use **[GitHub Codespaces](https://github.com/features/codespaces)**, wey be virtual environment wey GitHub create for you, and you fit access am through VS Code browser interface. If you fit use Codespaces, just click the **Code** button for the repo, start one codespace, and you go fit start quick-quick.
+* Use **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) dey offer free computing resources for cloud wey people like you fit use to test some code for GitHub. One button dey for the front page to open the repository for Binder—dis one suppose carry you go Binder site quick, where e go build the container wey dey underneath and start Jupyter web interface for you without stress.
 
-Some later lessons for dis curriculum go benefit well well from GPU support. Model training fit slow die if no GPU. You fit follow some options if you get cloud access through [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), or through your institution:
+> **Note**: Binder dey block access to some web resources, so notebooks wey download models or datasets fit no work there. Use compatible local environment or cloud service wey you fit access instead of trying to bypass the restrictions. Binder get limited compute resources too, so training fit slow down for later lessons.
 
-* Create [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) and connect through Jupyter. You fit clone di repo right for di machine and start to learn. NC-series VMs get GPU support.
+## Run am for Cloud with GPU
 
-> **Note**: Some subscriptions, like Azure for Students, no carry GPU support automatically. You fit need request extra GPU cores wit technical support.
+Some later lessons for dis curriculum go gain plenty from GPU support. For example, model training fit slow well-well without am. You get some options to try, especially if you fit access cloud through [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), or through your institution:
 
-* Create [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) and use Notebook feature. [Dis video](https://azure-for-academics.github.io/quickstart/azureml-papers/) show how to clone repo into Azure ML notebook and start to use am.
+* Create [Data Science Virtual Machine](https://azure.microsoft.com/products/virtual-machines/data-science-virtual-machines/?WT.mc_id=academic-77998-cacaste) and connect to am through Jupyter. You fit then clone the repo straight to the machine and start learning. NC-series VMs get GPU support.
+
+> **Note**: Some subscriptions, including Azure for Students, no get GPU support from the start. You fit need send technical support request to ask for extra GPU cores.
+
+* Create [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) then use the Notebook feature wey dey there. [Dis video](https://azure-for-academics.github.io/quickstart/azureml-papers/) show how to clone repository enter Azure ML notebook and start to use am.
 
 You fit also use Google Colab, wey get some free GPU support, and upload Jupyter Notebooks there to run dem one by one.
+
+**Before you depend on GPU**
+
+* GPU availability depend on your hardware, service quotas, and subscription. Check the price, and stop cloud compute when you finish.
+* TensorFlow 2.11 and later no fit use CUDA GPU for native Windows. Use WSL2 or Linux, or run am for CPU.
+* Follow the [TensorFlow installation guide](https://www.tensorflow.org/install/pip) or the [PyTorch installation selector](https://pytorch.org/get-started/locally/) for your platform. No mix CUDA package versions.
+
+## Optional: extra language-model tools
+
+Where Jupyter dey run and where language model dey run na two separate choices. You fit follow the main course for your own computer without Azure account, subscription or model API key. If you wan try language model alongside the lessons, two optional extras dey available: [Foundry Local](../X-Extras/X2-FoundryLocal/README.md) dey run model for your computer, and [Microsoft Foundry](../X-Extras/X3-Foundry/README.md) dey use model deployment inside your own Azure subscription, wey fit cost money.
 
 ---
 

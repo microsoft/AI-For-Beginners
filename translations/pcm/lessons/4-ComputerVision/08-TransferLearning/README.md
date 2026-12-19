@@ -1,85 +1,84 @@
-# Pre-trained Networks and Transfer Learning
+# Network we train before and Transfer Learning
 
-To train CNNs dey fit take plenty time, and e go need plenty data to do am. But most of di time, na to learn di best low-level filters wey network fit use to sabi patterns from images. Di question wey go come be - we fit use neural network wey dem don train for one dataset and adjust am to classify different images without to train am from scratch?
+Training CNNs fit take plenty time, and e need plenty data for the work. But most of the time dey go to learn the best low-level filters wey network fit use take extract patterns from images. One natural question come up — we fit use neural network wey dem train on one dataset, then adjust am to classify different images without doing the whole training process?
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/15)
+## [Quiz before lesson](https://ff-quizzes.netlify.app/en/ai/quiz/15)
 
-Dis method na wetin dem dey call **transfer learning**, because we dey carry some knowledge from one neural network model go another one. For transfer learning, we dey usually start with pre-trained model, wey dem don train for one big image dataset like **ImageNet**. Dis kain models fit already sabi extract different features from general images, and many times, just to build classifier on top di features wey dem extract fit give better result.
+Dem dey call this approach **transfer learning**, because we dey transfer some knowledge from one neural network model go another one. For transfer learning, we dey usually start with model wey dem don train before on one large image dataset, like **ImageNet**. Those models fit already do good work to extract different features from general images, and for many cases, to just build classifier on top of those extracted features fit give good result.
 
-> ✅ Transfer Learning na term wey you fit see for other academic fields like Education. E mean to carry knowledge from one area and use am for another area.
+> ✅ Transfer Learning na term wey you fit find for other academic fields, like Education. E mean the process of taking knowledge from one area and applying am to another one.
 
 ## Pre-Trained Models as Feature Extractors
 
-Di convolutional networks wey we don talk about for di last section get plenty layers, and each layer suppose extract some features from di image, starting from low-level pixel combinations (like horizontal/vertical line or stroke), go reach higher level combinations of features, wey fit mean things like eye of flame. If we train CNN for big enough dataset of general and different images, di network go sabi extract di common features.
+The convolutional networks wey we talk about for the section before get plenty layers, and dem suppose extract some features from the image, starting from low-level pixel combinations (like horizontal/vertical line or stroke), reach higher-level combinations of features, wey match things like eye or flame. If we train CNN with dataset wey big reach and get different kinds of general images, the network suppose learn to extract those common features.
 
-Both Keras and PyTorch get functions wey make am easy to load pre-trained neural network weights for some common architectures, most of dem na ImageNet images dem take train am. Di ones wey people dey use pass dey di [CNN Architectures](../07-ConvNets/CNN_Architectures.md) page from di last lesson. Some of di ones wey you fit consider na:
+Keras and PyTorch both get functions wey make am easy to load pre-trained neural network weights for some common architectures, and dem train most of dem with ImageNet images. The ones we dey use pass dey described for the [CNN Architectures](../07-ConvNets/CNN_Architectures.md) page from the lesson before. You fit especially consider to use one of these:
 
-* **VGG-16/VGG-19** wey be simple models but still dey give better accuracy. To use VGG as first try na better idea to see how transfer learning dey work.
-* **ResNet** na family of models wey Microsoft Research propose for 2015. Dem get more layers, so dem go need more resources.
-* **MobileNet** na family of models wey small in size, wey fit mobile devices. Use dem if you no get plenty resources and you fit manage small accuracy loss.
+* **VGG-16/VGG-19** na models wey no too complex but still dey give good accuracy, so dem good to try first to see how transfer learning dey work. But dem big (the VGG-16 weights dey about 500 MB), so for real projects, newer models like ResNet go often give you better accuracy for the size.
+* **ResNet** na group of models wey Microsoft Research propose for 2015. Dem get more layers pass VGG, but dem dey usually more accurate and need fewer parameters.
+* **MobileNet** na group of models wey size don reduce, wey fit mobile devices. Use dem if your resources no plenty and you fit sacrifice small accuracy.
 
-See example of features wey VGG-16 network extract from cat picture:
+Na so some sample features wey VGG-16 network extract from cat picture look:
 
-![Features extracted by VGG-16](../../../../../translated_images/pcm/features.6291f9c7ba3a0b95.webp)
+![Features wey VGG-16 extract](../../../../../translated_images/pcm/features.6291f9c7ba3a0b95.webp)
 
 ## Cats vs. Dogs Dataset
 
-For dis example, we go use dataset of [Cats and Dogs](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), wey dey very close to real-life image classification.
+For this example, we go use dataset of [Cats and Dogs](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), wey near well-well to image classification situation for real life.
 
 ## ✍️ Exercise: Transfer Learning
 
-Make we see how transfer learning dey work for di notebooks wey follow:
+Make we see transfer learning as e dey work for the notebooks wey go with am:
 
 * [Transfer Learning - PyTorch](TransferLearningPyTorch.ipynb)
 * [Transfer Learning - TensorFlow](TransferLearningTF.ipynb)
 
-## Visualizing Adversarial Cat
+## Make Adversarial Cat Dey Visible
 
-Pre-trained neural network get different patterns for inside e *brain*, including wetin dem dey call **ideal cat** (and also ideal dog, ideal zebra, etc.). E go dey interesting to somehow **see dis image**. But e no easy, because di patterns dey spread for di network weights, and dem dey organized like hierarchy.
+Neural network wey dem train before get different patterns inside im *brain*, including ideas of **ideal cat** (and ideal dog, ideal zebra, and so on.)E go make sense if we fit somehow **show this image**. But e no simple, because the patterns spread across all the network weights, and dem arrange am for hierarchical structure too.
 
-One way we fit try na to start with random image, then use **gradient descent optimization** technique to adjust di image so di network go dey think say na cat.
+One way we fit try na to start with random image, then try to use **gradient descent optimization** technique to adjust the image so the network go start to think say na cat. 
 
 ![Image Optimization Loop](../../../../../translated_images/pcm/ideal-cat-loop.999fbb8ff306e044.webp)
 
-But if we do am like dis, wetin we go get go dey like random noise. Dis na because *plenty ways dey to make network think say di input image na cat*, including some wey no go make sense for eye. Even though di images get plenty patterns wey dey typical for cat, nothing dey hold dem to look clear.
+But if we do this, we go get something wey resemble random noise well-well. Na because *plenty ways dey to make network think say the input image na cat*, including some wey no make visual sense. Although those images get plenty patterns wey dey typical of cat, nothing dey make dem look clearly different by sight.
 
-To make di result better, we fit add another term for di loss function, wey dem dey call **variation loss**. Na metric wey dey show how similar di neighboring pixels of di image be. If we minimize variation loss, e go make di image smooth, and remove noise - so we go fit see di patterns well. See example of dis kain "ideal" images wey dem classify as cat and zebra with high probability:
+To make the result better, we fit add another term to the loss function, wey dem dey call **variation loss**. Na metric wey show how similar neighboring pixels for the image be. When variation loss go down, the image go smooth more and noise go comot — so patterns wey look better by sight go show. Na example of those kind "ideal" images be this; dem classify dem as cat and zebra with high probability:
 
 ![Ideal Cat](../../../../../translated_images/pcm/ideal-cat.203dd4597643d6b0.webp) | ![Ideal Zebra](../../../../../translated_images/pcm/ideal-zebra.7f70e8b54ee15a7a.webp)
 -----|-----
  *Ideal Cat* | *Ideal Zebra*
 
-We fit use similar method to do wetin dem dey call **adversarial attacks** for neural network. Imagine say we wan confuse di neural network make e think say dog be cat. If we carry dog image wey di network recognize as dog, we fit adjust am small small with gradient descent optimization, until di network go dey classify am as cat:
+We fit use similar approach to do wetin dem dey call **adversarial attacks** on neural network. Make we say we wan fool neural network make dog look like cat. If we take dog image wey network recognize as dog, we fit adjust am small using gradient descent optimization, until the network start to classify am as cat:
 
-![Picture of a Dog](../../../../../translated_images/pcm/original-dog.8f68a67d2fe0911f.webp) | ![Picture of a dog classified as a cat](../../../../../translated_images/pcm/adversarial-dog.d9fc7773b0142b89.webp)
+![Picture of a Dog](../../../../../translated_images/pcm/original-dog.8f68a67d2fe0911f.webp) | ![Picture of dog wey dem classify as cat](../../../../../translated_images/pcm/adversarial-dog.d9fc7773b0142b89.webp)
 -----|-----
-*Original picture of a dog* | *Picture of a dog classified as a cat*
+*Original picture of dog* | *Picture of dog wey dem classify as cat*
 
-See di code to reproduce di results wey dey above for dis notebook:
+See the code wey fit reproduce the results above for this notebook:
 
 * [Ideal and Adversarial Cat - TensorFlow](AdversarialCat_TF.ipynb)
-
 ## Conclusion
 
-With transfer learning, you fit quickly build classifier for custom object classification task and get better accuracy. You go see say di more complex tasks wey we dey solve now need higher computational power, and no fit dey solved easily for CPU. For di next unit, we go try use lighter implementation to train di same model with lower compute resources, wey go still give small lower accuracy.
+If you use transfer learning, you fit quickly put together classifier for custom object classification task and get high accuracy. You fit see say the more complex tasks wey we dey solve now need more computing power, and CPU no fit solve dem easily. For the next unit, we go try use lighter implementation to train the same model with fewer computing resources, and accuracy go reduce just small.
 
 ## 🚀 Challenge
 
-For di notebooks wey follow, notes dey for di bottom about how transfer knowledge dey work best with training data wey dey somehow similar (like new type of animal). Try experiment with completely new types of images to see how well or bad your transfer knowledge models go perform.
+For the notebooks wey go with am, notes dey for the bottom wey explain how transfer knowledge dey work best with training data wey get some similarity (a new kind of animal, maybe). Do some experiments with image types wey completely new, to see how well or badly your transfer knowledge models dey perform.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Quiz after lesson](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
 ## Review & Self Study
 
-Read [TrainingTricks.md](TrainingTricks.md) to sabi more about other ways to train your models.
+Read through [TrainingTricks.md](TrainingTricks.md) to know more about some other ways to train your models.
 
 ## [Assignment](lab/README.md)
 
-For dis lab, we go use real-life [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset wey get 35 breeds of cats and dogs, and we go build transfer learning classifier.
+For this lab, we go use real-life [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset wey get 37 breeds of cats and dogs, and we go build transfer learning classifier.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don dey translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am correct, abeg sabi say automatic translation fit get mistake or no dey accurate well. Di original docu for im native language na di main correct source. For important information, e good make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

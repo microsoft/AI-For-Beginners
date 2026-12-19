@@ -1,108 +1,108 @@
-# Süvaõppe treeningnipid
+# Süvaõppe treeningu nipid
 
-Kuna närvivõrgud muutuvad järjest sügavamaks, muutub ka nende treenimine järjest keerukamaks. Üks peamine probleem on niinimetatud [haja gradientide](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) või [plahvatavate gradientide](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.) probleem. [See postitus](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) annab nende probleemide kohta hea ülevaate.
+Närvivõrkude süvenedes muutub nende treenimine üha keerulisemaks. Üks peamisi probleeme on nn [kaduvad gradiendid](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) või [plahvatavad gradiendid](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [See postitus](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) annab neist probleemidest hea ülevaate.
 
-Selleks, et sügavate närvivõrkude treenimine oleks efektiivsem, saab kasutada mitmeid tehnikaid.
+Süvavõrkude treenimise tõhustamiseks saab kasutada mitut tehnikat.
 
 ## Väärtuste hoidmine mõistlikus vahemikus
 
-Mittearvutuslike operatsioonide stabiilsuse tagamiseks tahame olla kindlad, et kõik närvivõrgu väärtused jäävad mõistlikku skaala, tavaliselt [-1..1] või [0..1] vahemikku. See pole väga range nõue, kuid ujukoma-arvutuste olemus on selline, et erineva suurusjärgu väärtusi ei saa täpselt koos manipuleerida. Näiteks, kui liidame 10<sup>-10</sup> ja 10<sup>10</sup>, saame tõenäoliselt 10<sup>10</sup>, sest väiksem väärtus "konverteeritakse" sama suurusjärku kui suurem, ning mantiss võib kaduda.
+Arvutuste arvuliseks stabiliseerimiseks tahame tagada, et kõik närvivõrgu väärtused jääksid mõistlikku suurusjärku, tavaliselt vahemikku [-1..1] või [0..1]. See ei ole kuigi range nõue, kuid ujukomaarvutuste olemuse tõttu ei saa eri suurusjärkudes väärtusi koos täpselt töödelda. Näiteks kui liidame 10<sup>-10</sup> ja 10<sup>10</sup>, saame tõenäoliselt 10<sup>10</sup>, sest väiksem väärtus teisendatakse suuremaga samasse suurusjärku ning nii läheb mantiss kaotsi.
 
-Enamik aktivatsioonifunktsioone on mittenilineaarsed [-1..1] vahemikus, seega on mõistlik skaleerida kogu sisendandmestik [-1..1] või [0..1] vahemikku.
+Enamiku aktivatsioonifunktsioonide mittelineaarsus esineb väärtuste [-1..1]ümbruses, mistõttu on mõistlik skaleerida kõik sisendandmed vahemikku [-1..1] või [0..1] .
 
-## Algne kaalude initsialiseerimine
+## Kaalude algväärtustamine
 
-Ideaalsel juhul soovime, et väärtused jääksid pärast läbimist võrgukihist samasse vahemikku. Seetõttu on oluline kaalud initsialiseerida nii, et säiliks väärtuste jaotus.
+Ideaalis tahame, et väärtused jääksid pärast võrgukihtide läbimist samasse vahemikku. Seetõttu on oluline algväärtustada kaalud nii, et väärtuste jaotus säiliks.
 
-Normaaljaotus **N(0,1)** pole hea valik, sest kui meil on *n* sisendit, on väljundi standardhälve *&radic;n*, ning väärtused võivad tõusta väljapoole [0..1] vahemikku.
+Normaaljaotus **N(0,1)** ei ole hea mõte, sest kui meil on *n* sisendit, oleks väljundi standardhälve *&radic;n*, ning väärtused hüppaksid tõenäoliselt välja vahemikust [0..1] .
 
-Sageli kasutatakse järgmisi initsialiseerimisi:
+Sageli kasutatakse järgmisi algväärtustamismeetodeid:
 
  * Ühtlane jaotus -- `uniform`
  * **N(0,1/n)** -- `gaussian`
- * **N(0,1/&radic;n_in)** tagab, et nullkeskmise ja standardhälbega 1 sisendi puhul jääb keskmine ja standardhälve samaks
- * **N(0,&radic;2/(n_in+n_out))** -- nii-öelda **Xavier initsialiseerimine** (`glorot`), mis aitab hoida signaale vahemikus nii edasi- kui tagasipropagatsiooni ajal
+ * **N(0,1/&radic;n_in)** tagab, et nullkeskmise ja standardhälbega 1 sisendite korral jääb samaks keskmine/ja standardhälve
+ * **N(0,&radic;2/(n_in+n_out))** -- nn **Xavieri algväärtustamine** (`glorot`), mis aitab hoida signaale vahemikus nii päri- kui ka tagasilevimise ajal
 
-## Partiise normaliseerimine
+## Partiinormaliseerimine
 
-Isegi korraliku kaalude initsialiseerimise puhul võivad kaalud treeningu käigus muutuda suvaliselt suurteks või väikesteks, tuues signaalid väljapoole õiget vahemikku. Saame signaale tagasi viia, kasutades ühte **normaliseerimise** tehnikatest. Kuigi neid on mitu (Weight normalization, Layer Normalization), on kõige enam kasutatav Partiise normaliseerimine.
+Isegi sobiva kaalude algväärtustamise korral võivad kaalud treeningu ajal suvaliselt suureks või väikeseks muutuda ning viia signaalid sobivast vahemikust välja. Signaalid saab sobivasse vahemikku tagasi tuua ühe **normaliseerimistehnika** abil. Neid on mitu (kaalude normaliseerimine, kihtide normaliseerimine), kuid kõige sagedamini kasutatakse partiide normaliseerimist.
 
-**Partiise normaliseerimise** idee on võtta kogu minipartiisi väärtused arvesse ja teha normaliseerimine (st lahutada keskmine ja jagada standardhälbega) nende väärtuste põhjal. See on implementeeritud võrgukihina, mis teeb normaliseerimise pärast kaalude rakendamist, kuid enne aktivatsioonifunktsiooni. Tulemuseks on tavaliselt kõrgem lõplik täpsus ja kiirem treenimine.
+Partiinormaliseerimise **mõte** on võtta arvesse kõik minipartii väärtused ja normaliseerida need (ehk lahutada keskmine ja jagada standardhälbega) nende väärtuste põhjal. Seda rakendatakse võrgukihina, mis normaliseerib väärtused pärast kaalude rakendamist, kuid enne aktivatsioonifunktsiooni. Selle tulemusel saavutame tõenäoliselt suurema lõpptäpsuse ja kiirema treeningu.
 
-Siin on [originaaluuring](https://arxiv.org/pdf/1502.03167.pdf) partiise normaliseerimise kohta, [selgitus Wikipedias](https://en.wikipedia.org/wiki/Batch_normalization) ja [hea sissejuhatav blogipostitus](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (ning üks [vene keeles](https://habrahabr.ru/post/309302/)).
+Siin on [algne artikkel](https://arxiv.org/pdf/1502.03167.pdf) partiinormaliseerimise kohta, [Wikipedia selgitus](https://en.wikipedia.org/wiki/Batch_normalization)ja [hea sissejuhatav blogipostitus](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (ning üks [vene keeles](https://habrahabr.ru/post/309302/)).
 
 ## Dropout
 
-**Dropout** on huvitav tehnika, mis eemaldab treeningu ajal juhusliku protsendi neuroneid. See on samuti implementeeritud kihina ühe parameetriga (protsent neuroneid, mida eemaldada - tavaliselt 10%-50%), ja treeningu ajal nullib juhuslikud sisendvektori elemendid enne järgmisesse kihi edastamist.
+**Dropout** on huvitav tehnika, mille puhul eemaldatakse treeningu ajal juhuslikult teatud protsent neuroneid. Ka seda rakendatakse kihina, millel on üks parameeter (— eemaldatavate neuronite protsent, tavaliselt 10–50%), ning treeningu ajal seab see juhuslikud sisendvektori elemendid nulliks, enne kui edastab vektori järgmisele kihile.
 
-Kuigi see kõlab veidralt, võib näha dropouti mõju MNIST numbriklassifikaatori treenimisel [`Dropout.ipynb`](Dropout.ipynb) märkmikus. See kiirendab treeningut ja võimaldab saavutada kõrgemat täpsust vähemate treeningueepoopide jooksul.
+Kuigi see võib tunduda kummalise mõttena, saab dropout’i mõju MNIST-i numbriklassifikaatori treeningule näha [`Dropout.ipynb`](Dropout.ipynb) märkmikus. See kiirendab treeningut ja võimaldab saavutada suurema täpsuse väiksema arvu treeninguepohhidega.
 
-Seda efekti saab seletada mitmel viisil:
+Seda mõju saab selgitada mitmel viisil:
 
- * Seda võib pidada juhuslikuks šokiteguriks mudelile, mis viib optimeerimise välja lokaalsest miinimumist
- * Seda võib käsitleda kui *implitsiitset mudelite keskmistamist*, sest dropouti ajal treenime natuke erinevat mudelit
+ * Seda võib käsitleda juhusliku häiriva tegurina, mis aitab mudelil lokaalsest miinimumist välja pääseda
+ * Seda võib käsitleda *kaudse mudelite keskmistamisena*, , sest võib öelda, et dropout’i ajal treenime veidi erinevat mudelit
 
-> *Mõned ütlevad, et kui purjus inimene üritab midagi õppida, mäletab ta järgmisel hommikul seda paremini kui kainuses olev, sest ajul, millel on mõningaid kahjustunud neuroneid, on parem kohaneda tähenduse mõistmiseks. Me pole ise seda testinud, kas see on tõsi või mitte.*
+> *Mõned ütlevad, et kui purjus inimene püüab midagi õppida, jääb see talle järgmisel hommikul paremini meelde kui kainele inimesele, sest mõne tõrkuva neuroniga aju püüab tähendusest paremini aru saamiseks kohaneda. Me pole ise kontrollinud, kas see on tõsi või mitte*
 
-## Ületreenimise vältimine
+## Ülesobitamise vältimine
 
-Üks süvaõppe väga oluline aspekt on [ületreenimise](../../3-NeuralNetworks/05-Frameworks/Overfitting.md) vältimine. Kuigi võib olla ahvatlev kasutada väga võimsat närvivõrku, peaksime alati tasakaalustama mudeli parameetrite arvu treeningandmete hulgaga.
+Süvaõppe üks väga olulisi aspekte on oskus vältida [ülesobitamist](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting). Kuigi väga võimsa närvivõrgumudeli kasutamine võib ahvatleda, peaksime mudeli parameetrite arvu alati tasakaalustama treeningnäidete arvuga.
 
-> Veenduge, et mõistate varem tutvustatud [ületreenimise](../../3-NeuralNetworks/05-Frameworks/Overfitting.md) kontseptsiooni!
+> Veendu, et mõistad varem tutvustatud [ülesobitamise](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting) mõistet!
 
-Ületreenimist saab vältida mitmel viisil:
+Ülesobitamist saab vältida mitmel viisil:
 
- * Varajane peatamine -- pidev veapõhine jälgimine valideerimiskogumil ja treeningu peatamine, kui valideerimisviga hakkab suurenema.
- * Eksplitseeritud kaalude kahanemine / reguliseerimine -- lisada lisakaristus kadu funktsioonile kõrgete kaalude absoluutväärtuste eest, mis hoiab mudeli stabiilsena.
- * Mudelite keskmistamine -- treenida mitut mudelit ja seejärel tulemusi keskmistada. See aitab vähendada dispersiooni.
- * Dropout (Implitsiitne mudelite keskmistamine)
+ * Varajane peatamine -- jälgi pidevalt viga valideerimiskogumis ja peata treening, kui valideerimisviga hakkab suurenema.
+ * Kaalude eksplitsiitne kahandamine / Regulaarimine -- suure kaalude absoluutväärtuse eest lisatakse kadufunktsioonile täiendav karistus, mis takistab mudelil väga ebastabiilseid tulemusi andmast
+ * Mudelite keskmistamine -- treenitakse mitu mudelit ja seejärel võetakse tulemuste keskmine. See aitab vähendada dispersiooni.
+ * Dropout (Kaudne mudelite keskmistamine)
 
-## Optimeerijad / treeningualgoritmid
+## Optimeerijad / Treeningualgoritmid
 
-Teine oluline treeningu aspekt on valida hea treeningualgoritm. Kuigi klassikaline **gradientlangus** on mõistlik valik, võib see vahel olla liiga aeglane või põhjustada muid probleeme.
+Treeningu teine oluline aspekt on hea treeningualgoritmi valimine. Kuigi klassikaline **gradientlaskumine** on mõistlik valik, võib see mõnikord olla liiga aeglane või põhjustada muid probleeme.
 
-Süvaõppes kasutame **stokastilist gradientlangust** (SGD), mis on gradientlangus, rakendatud minipartiisidele, mis on juhuslikult valitud treeningkogumist. Kaale uuendatakse järgmiselt:
+Süvaõppes kasutame **stohhastilist gradientlaskumist** ((SGD)), mis on minipartiidele rakendatav gradientlaskumine, kus minipartiid valitakse treeningkogumist juhuslikult. Kaalusid kohandatakse järgmise valemiga:
 
 w<sup>t+1</sup> = w<sup>t</sup> - &eta;&nabla;&lagran;
 
-### Momentum
+### Inerts
 
-**Momentumiga SGD** puhul säilitame osa eelmiste sammude gradientidest. See on nagu liikumine inertsi tõttu, kui saadame löögi teises suunas, pole trajektoor kohene muutus, vaid säilib osa algsest liikumisest. Siin tutvustame teist vektorit v, mis tähistab *kiirust*:
+Inertsi kasutava **SGD**, puhul säilitame osa eelmiste sammude gradiendist. See sarnaneb liikumisega, millel on inerts: kui liigume kuhugi ja saame löögi teises suunas, ei muutu meie trajektoor kohe, vaid säilitab osa algsest liikumisest. Siin võtame kasutusele veel ühe vektori v, mis tähistab *kiirust*:
 
 * v<sup>t+1</sup> = &gamma; v<sup>t</sup> - &eta;&nabla;&lagran;
 * w<sup>t+1</sup> = w<sup>t</sup>+v<sup>t+1</sup>
 
-Parameeter &gamma; näitab, kuivõrd arvestame inertsi: &gamma;=0 vastab klassikalisele SGD-le; &gamma;=1 on puhas liikumisvõrrand.
+Siin näitab parameeter &gamma; kuivõrd võtame inertsi arvesse: &gamma;=0 vastab klassikalisele SGD-le; &gamma;=1 on puhas liikumisvõrrand.
 
-### Adam, Adagrad jms
+### Adam, Adagrad jne
 
-Kuna igas kihis korrutame signaale mingi maatriksiga W<sub>i</sub>, siis sõltuvalt ||W<sub>i</sub>|| gradient kas kahaneb ja läheneb nullile või kasvab piiramatult. See on Haja/Plahvatavate Gradientide probleemi olemus.
+Kuna igas kihis korrutame signaalid maatriksiga W<sub>i</sub>, siis olenevalt maatriksist ||W<sub>i</sub>||võib gradient kas kahaneda ja nullile läheneda või piiramatult suureneda. See on plahvatavate/ja kaduvate gradientide probleemi olemus.
 
-Üks lahendusi sellele probleemile on kasutada võrrandis ainult gradienti suunda ja ignoreerida absoluutväärtust, st
+Üks selle probleemi lahendusi on kasutada võrrandis ainult gradiendi suunda ja jätta absoluutväärtus arvestamata, st
 
 w<sup>t+1</sup> = w<sup>t</sup> - &eta;(&nabla;&lagran;/||&nabla;&lagran;||), kus ||&nabla;&lagran;|| = &radic;&sum;(&nabla;&lagran;)<sup>2</sup>
 
-Seda algoritmi nimetatakse **Adagrad**-iks. Samal ideel põhinevaid algoritme on ka **RMSProp**, **Adam**.
+Seda algoritmi nimetatakse **Adagradiks**. Sama ideed kasutavad ka teised algoritmid: **RMSProp**, **Adam**
 
-> **Adam** on paljudes rakendustes väga efektiivne algoritm, nii et kui sa pole kindel, kumba kasutada - kasuta Adamit.
+> **Adamit** peetakse paljudes rakendustes väga tõhusaks algoritmiks, nii et kui sa pole kindel, millist kasutada, kasuta Adamit.
 
-### Gradientide kärpimine
+### Gradiendi piiramine
 
-Gradientide kärpimine on eeltoodud idee laiendus. Kui ||&nabla;&lagran;|| &le; &theta;, arvestame originaalset gradienti kaalude optimeerimisel, ning kui ||&nabla;&lagran;|| > &theta;, jagame gradienti selle normaaliga. Parameeter &theta; on definitsioonipõhine, enamasti sobib &theta;=1 või &theta;=10.
+Gradiendi piiramine on eeltoodud idee laiendus. Kui ||&nabla;&lagran;|| &le; &theta;, kasutame kaalude optimeerimisel algset gradienti, ja kui ||&nabla;&lagran;|| > &theta; — jagame gradiendi selle normiga. Siin on &theta; parameeter; enamasti võime võtta &theta;=1 või &theta;=10.
 
-### Õppemäärade kahanemine
+### Õpisammu kahandamine
 
-Treeningu edu sõltub tihti õppemäärast &eta;. Loogiline on eeldada, et suuremad &eta;-väärtused annavad kiirema treeningu, mida tavaliselt soovime alguses, ning seejärel võimaldab väiksem &eta; võrku peenhäälestada. Seega tahame enamasti &eta;-d treeningu käigus vähendada.
+Treeningu edukus sõltub sageli õpisammu parameetrist &eta;. Loogiline on eeldada, et suuremad väärtused &eta; kiirendavad treeningut, mida me tavaliselt treeningu alguses tahame, ning väiksemad väärtused &eta; võimaldavad võrku peenhäälestada. Seega tahame enamikul juhtudel &eta; treeningu jooksul vähendada.
 
-Seda saab teha, korrutades &eta; mingi arvuga (nt 0.98) iga treeningueepoo järel või kasutades keerulisemat **õppemäärade ajakava**.
+Seda saab teha, korrutades &eta; väärtuse mingi arvuga (nt 0,98) pärast iga treeninguepohhi või kasutades keerukamat **õpisammu ajakava**.
 
-## Erinevad võrgukihid
+## Erinevad võrguarhitektuurid
 
-Õige võrgukihi valik probleemi jaoks võib olla keeruline. Tavaliselt valime arhitektuuri, mis on tõestanud oma töökindlust meie konkreetse ülesande (või sarnase) puhul. Siin on [hea ülevaade](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) arvutinägemise võrgukihidest.
+Probleemile sobiva võrguarhitektuuri valimine võib olla keeruline. Tavaliselt valime arhitektuuri, mille toimivus on meie konkreetse ülesande puhul tõestatud (või sarnase ülesande puhul). Siin on [hea ülevaade](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) arvutinägemise närvivõrkude arhitektuuridest.
 
-> Oluline on valida piisavalt võimas arhitektuur treeningnäidete arvuga arvestades. Liiga võimas mudel võib viia ületreeninguni [ületreenimine](../../3-NeuralNetworks/05-Frameworks/Overfitting.md)
+> Oluline on valida arhitektuur, mis on meie treeningnäidete arvu jaoks piisavalt võimekas. Liiga võimsa mudeli valimine võib põhjustada [ülesobitamist](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting)
 
-Teine hea meetod on kasutada arhitektuuri, mis kohandub automaatselt vajaliku keerukusega. Mõõdukalt on ise-kohanduvad arhitektuurid **ResNet** ja **Inception**. [Rohkem arvutinägemise arhitektuuride kohta](../07-ConvNets/CNN_Architectures.md)
+Teine hea võimalus oleks kasutada arhitektuuri, mis kohandub automaatselt ülesande keerukusega. Mingil määral **ResNeti** arhitektuur ja **Inception** kohanduvad ise. [Lisateavet arvutinägemise arhitektuuride kohta](../07-ConvNets/CNN_Architectures.md)
 
 ---
 

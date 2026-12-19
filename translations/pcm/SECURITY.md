@@ -1,44 +1,48 @@
-## Security
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.7 BLOCK -->
 
-Microsoft dey take di security of dia software products and services serious, e include all di source code repositories wey dem dey manage through dia GitHub organizations, wey include [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), and [our GitHub organizations](https://opensource.microsoft.com/).
+## Securiti
 
-If you feel say you don find security wahala for any Microsoft-owned repository wey match [Microsoft's definition of a security vulnerability](https://aka.ms/opensource/security/definition), abeg report am to us as we describe below.
+Microsoft dey take di securiti of im software products and services serious. Dis one include all source code repositories wey dem manage through our GitHub organizations, wey include [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), and [our GitHub organizations](https://opensource.microsoft.com/).
 
-## How to Report Security Wahala
+If you believe say you don find security vulnerability for any repository wey Microsoft own, and e meet [wetin Microsoft define as security vulnerability](https://aka.ms/opensource/security/definition), abeg report am to us as dem describe below.
 
-**Abeg no report security wahala through public GitHub issues.**
+## How to Report Security Issues
 
-Instead, abeg report am to di Microsoft Security Response Center (MSRC) for [https://msrc.microsoft.com/create-report](https://aka.ms/opensource/security/create-report).
+**Abeg no report security vulnerabilities through public GitHub issues.**
 
-If you wan submit am without login, send email go [secure@microsoft.com](mailto:secure@microsoft.com). If e possible, encrypt your message with our PGP key; abeg download am from di [Microsoft Security Response Center PGP Key page](https://aka.ms/opensource/security/pgpkey).
+Instead, abeg report dem to Microsoft Security Response Center (MSRC) for [https://msrc.microsoft.com/create-report](https://aka.ms/opensource/security/create-report).
 
-You suppose get response within 24 hours. If for any reason you no get response, abeg follow up with email to make sure say we receive your original message. You fit find more info for [microsoft.com/msrc](https://aka.ms/opensource/security/msrc).
+If you prefer to submit am without logging in, send email to [secure@microsoft.com](mailto:secure@microsoft.com). If e possible, encrypt your message with our PGP key; abeg download am from di [Microsoft Security Response Center PGP Key page](https://aka.ms/opensource/security/pgpkey).
 
-Abeg include di information wey we request below (as much as you fit provide) to help us understand di nature and scope of di wahala:
+You suppose receive response within 24 hours. If you no receive am for any reason, abeg follow up by email to make sure say we receive your first message. You fit find more information for [microsoft.com/msrc](https://aka.ms/opensource/security/msrc). 
 
-  * Di type of wahala (e.g. buffer overflow, SQL injection, cross-site scripting, etc.)
-  * Full paths of di source file(s) wey relate to di wahala
+Abeg include di information dem wey we ask for below (as much as you fit provide) to help us understand di kind and scope of di possible issue better:
+
+  * Kind of issue (for example, buffer overflow, SQL injection, cross-site scripting, and so on)
+  * Full path of source file(s) wey relate to how di issue happen
   * Di location of di affected source code (tag/branch/commit or direct URL)
-  * Any special configuration wey you need to reproduce di wahala
-  * Step-by-step instructions to reproduce di wahala
+  * Any special configuration wey dem need to reproduce di issue
+  * Instructions, step by step, to reproduce di issue
   * Proof-of-concept or exploit code (if e possible)
-  * Di impact of di wahala, including how attacker fit use am
+  * Di impact of di issue, including how attacker fit exploit am
 
-Dis information go help us triage your report quick.
+Dis information go help us assess your report more quickly.
 
-If you dey report for bug bounty, di more complete your report be, di higher di bounty award fit be. Abeg visit our [Microsoft Bug Bounty Program](https://aka.ms/opensource/security/bounty) page for more details about di programs wey dey active.
+If you dey report am for bug bounty, more complete reports fit lead to higher bounty award. Abeg visit our [Microsoft Bug Bounty Program](https://aka.ms/opensource/security/bounty) page to get more details about our active programs.
 
-## Preferred Languages
+## Languages We Prefer
 
-We dey prefer make all communication dey for English.
+We prefer make all communication dey in English.
 
 ## Policy
 
 Microsoft dey follow di principle of [Coordinated Vulnerability Disclosure](https://aka.ms/opensource/security/cvd).
 
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
+
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make e accurate, abeg sabi say automated translations fit get mistake or no correct well. Di original document for di native language na di main correct source. For important information, e better make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

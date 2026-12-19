@@ -1,107 +1,107 @@
-# Knowledge Representation and Expert Systems
+# How Dem Represent Knowledge and Expert Systems
 
 ![Summary of Symbolic AI content](../../../../translated_images/pcm/ai-symbolic.715a30cb610411a6.webp)
 
-> Sketchnote by [Tomomi Imura](https://twitter.com/girlie_mac)
+> Sketchnote wey [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Di waka wey dem de find for artificial intelligence na based on search for knowledge, to make sense of di world like how humans de do am. But how you fit take do am?
+Di search for artificial intelligence dey based on search for knowledge, make we fit understand di world like humans dey do. But how you fit do am?
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Quiz before di lesson](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-For di early days of AI, di top-down way of making intelligent systems (wey we talk for di previous lesson) de popular. Di idea na to comot knowledge from people enter some machine-readable form, then use am to automatically solve problems. Dis approach get two big ideas:
+For di early days of AI, di top-down approach to creating intelligent systems (wey we discuss for di lesson before) popular. Di idea na to extract knowledge from people put am for some form wey machine fit read, then use am to solve problems by itself. Dis approach dey based on two big ideas:
 
-* Knowledge Representation
+* How Dem Represent Knowledge
 * Reasoning
 
-## Knowledge Representation
+## How Dem Represent Knowledge
 
-One of di important tins for Symbolic AI na **knowledge**. E important to know di difference between knowledge and *information* or *data*. For example, you fit talk sey books get knowledge, because person fit study books and become expert. But wetin books get na *data*, and by reading books and add dis data to our world model, we dey convert dat data to knowledge.
+One important concept for Symbolic AI na **knowledge**. E important to distinguish knowledge from *information* or *data*. For example, person fit talk say books get knowledge, because person fit study books and become expert. But wetin books really get na wetin dem dey call *data*, and when we read books and join dis data with our model of di world, we dey change di data to knowledge.
 
-> ✅ **Knowledge** na wetin dey inside our head wey represent how we understand di world. E dey come through active **learning** process, wey join pieces of information wey we receive into our active model of di world.
+> ✅ **Knowledge** na wetin dey inside our head and e show how we understand di world. We dey get am through active **learning** process, wey dey join pieces of information wey we receive with our active model of di world.
 
-Most times, we no define knowledge sharp-sharp, but we dey relate am to other related concepts using [DIKW Pyramid](https://en.wikipedia.org/wiki/DIKW_pyramid). E get dis tins:
+Most times, we no dey define knowledge strictly, but we dey connect am with other related ideas using [DIKW Pyramid](https://en.wikipedia.org/wiki/DIKW_pyramid). E get dis concepts:
 
-* **Data** na tins wey dem represent for physical media, like written text or spoken words. Data dey exist independent from people and fit pass from one person to another.
-* **Information** na how we take interpret data for our head. For example, when we hear di word *computer*, we get some understanding of wetin e be.
-* **Knowledge** na information wey don join our world model. For example, once we learn wetin computer be, we dey get some idea about how e dey work, how much e dey cost, and wetin e fit dey used for. Dis network of related concepts na our knowledge.
-* **Wisdom** na another level of our understanding of di world, and e mean *meta-knowledge*, eg. some understanding of how and when knowledge suppose dey used.
+* **Data** na something wey dem represent for physical media, like written text or spoken words. Data dey exist whether human beings dey or no dey, and people fit pass am to each other.
+* **Information** na how we dey interpret data for our head. For example, when we hear di word *computer*, we get some understanding of wetin e be.
+* **Knowledge** na information wey don join our model of di world. For example, once we learn wetin computer be, we go begin get some ideas about how e dey work, how much e dey cost, and wetin dem fit use am do. Dis network of ideas wey connect together na our knowledge.
+* **Wisdom** na one more level of how we understand di world, and e dey represent *meta-knowledge*, for example, some idea about how and when we suppose use di knowledge.
 
-<img src="../../../../translated_images/pcm/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/pcm/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
 *Image [from Wikipedia](https://commons.wikimedia.org/w/index.php?curid=37705247), By Longlivetheux - Own work, CC BY-SA 4.0*
 
-So, di problem of **knowledge representation** na to find how to effectively represent knowledge inside computer as data, to make am automatically usable. E fit be like spectrum:
+So, di problem of **how dem represent knowledge** na to find some effective way to represent knowledge inside computer as data, so computer fit use am by itself. We fit see am as spectrum:
 
-![Knowledge representation spectrum](../../../../translated_images/pcm/knowledge-spectrum.b60df631852c0217.webp)
+![Spectrum of how dem represent knowledge](../../../../translated_images/pcm/knowledge-spectrum.b60df631852c0217.webp)
 
 > Image by [Dmitry Soshnikov](http://soshnikov.com)
 
-* For di left, na simple types of knowledge representations wey computer fit use well. Di simplest one na algorithmic, wey mean knowledge dey inside computer program. But dis no be di best way to represent knowledge because e no flexible. Knowledge inside our head no too get algorithm.
-* For di right, na representations like natural text. E powerful pass, but you no fit use am for automatic reasoning.
+* For di left side, different simple ways to represent knowledge dey wey computers fit use well. Di simplest one na algorithmic, where dem represent knowledge with computer program. But dis no be di best way to represent knowledge, because e no dey flexible. Knowledge inside our head plenty times no dey follow algorithm.
+* For di right side, representations like natural text dey. E powerful pass, but dem no fit use am for automatic reasoning.
 
-> ✅ Think small about how you de represent knowledge inside your head and how you take turn am to notes. You get one particular format wey dey help you remember well?
+> ✅ Think small about how you dey represent knowledge for your head and change am to notes. E get one particular format wey dey help you remember well?
 
-## Classifying Computer Knowledge Representations
+## How Dem Classify Ways to Represent Computer Knowledge
 
-We fit classify different computer knowledge representation methods into dis categories:
+We fit classify different ways to represent computer knowledge into dis categories:
 
-* **Network representations** dey based on di fact sey we get network of related concepts inside our head. We fit try reproduce di same networks as graph inside computer - na so called **semantic network**.
+* **Network representations** dey based on di fact say network of ideas wey connect together dey inside our head. We fit try reproduce di same networks as graph inside computer - wetin dem dey call **semantic network**.
 
-1. **Object-Attribute-Value triplets** or **attribute-value pairs**. Because graph fit represent inside computer as list of nodes and edges, we fit represent semantic network by list of triplets, wey get objects, attributes, and values. For example, we go build dis triplets on programming languages:
+1. **Object-Attribute-Value triplets** or **attribute-value pairs**. Since dem fit represent graph inside computer as list of nodes and edges, we fit represent semantic network with list of triplets wey get objects, attributes, and values. For example, we fit create dis triplets about programming languages:
 
 Object | Attribute | Value
 -------|-----------|------
-Python | is | Untyped-Language
+Python | is | Dynamically-Typed-Language
 Python | invented-by | Guido van Rossum
 Python | block-syntax | indentation
-Untyped-Language | doesn't have | type definitions
+Dynamically-Typed-Language | associates | types with values at runtime
 
-> ✅ Think how triplets fit take represent other kinds of knowledge.
+> ✅ Think about how we fit use triplets to represent other kinds of knowledge.
 
-2. **Hierarchical representations** emphasize sey we dey create hierarchy of objects inside our head. For example, we know sey canary na bird, and all birds get wings. We also get idea about wetin color canary usually be, and wetin their flight speed be.
+2. **Hierarchical representations** dey show say many times we dey create hierarchy of objects inside our head. For example, we know say canary na bird, and all birds get wings. We also get some idea about di colour wey canary dey usually get, and how fast dem dey fly.
 
-   - **Frame representation** na to represent each object or class of object as **frame** wey get **slots**. Slots fit get default values, value restrictions, or stored procedures wey you fit call to get di slot value. All frames make hierarchy like object hierarchy for object-oriented programming languages.
-   - **Scenarios** na special frames wey represent complex situations wey fit happen over time.
+   - **Frame representation** dey based on representing each object or class of objects as **frame** wey get **slots**. Slots fit get default values, value restrictions, or stored procedures wey person fit call to get di value of a slot. All frames form hierarchy wey be like object hierarchy for object-oriented programming languages.
+   - **Scenarios** na special kind of frames wey dey represent complex situations wey fit happen over time.
 
 **Python**
 
 Slot | Value | Default value | Interval |
 -----|-------|---------------|----------|
 Name | Python | | |
-Is-A | Untyped-Language | | |
+Is-A | Dynamically-Typed-Language | | |
 Variable Case | | CamelCase | |
 Program Length | | | 5-5000 lines |
 Block Syntax | Indent | | |
 
-3. **Procedural representations** dey based on representing knowledge as list of actions wey you fit do when condition happen.
-   - Production rules na if-then statements wey dey allow us draw conclusion. For example, doctor fit get rule sey **IF** patient get high fever **OR** high level of C-reactive protein for blood test **THEN** e get inflammation. Once one of condition show, we fit conclude inflammation dey, then use am for further reasoning.
-   - Algorithms fit be another kind procedural representation, although dem no dey use am direct for knowledge-based systems.
+3. **Procedural representations** dey based on representing knowledge with list of actions wey fit run when particular condition happen.
+   - Production rules na if-then statements wey dey help us draw conclusions. For example, one simple rule fit talk say **IF** animal get feathers **THEN** classify am as bird. Rules for real life usually get exceptions, so experts need to check dem before system begin rely on dem.
+   - We fit see algorithms as another kind of procedural representation, even though dem almost never dey use dem directly for knowledge-based systems.
 
-4. **Logic** Aristotle originally propose am as way to represent universal human knowledge.
-   - Predicate Logic as mathematical theory too rich to be computable, so dem dey use subset of am, like Horn clauses wey dem dey use for Prolog.
-   - Descriptive Logic na family of logical systems used to represent and reason about hierarchies of objects inside distributed knowledge representations like *semantic web*.
+4. **Logic** Aristotle first propose am as way to represent all human knowledge.
+   - Predicate Logic as mathematical theory too rich for computer to calculate, so dem normally dey use one part of am, like Horn clauses wey dem dey use for Prolog.
+   - Description Logic na group of logical systems wey dem dey use to represent and reason about hierarchies of objects and distributed knowledge representations like *semantic web*.
 
 ## Expert Systems
 
-One of early successes of symbolic AI na the so-called **expert systems** - computer systems wey dem design to act like expert inside limited problem domain. Dem dey based on **knowledge base** wey dem comot from one or more human experts, and e get **inference engine** wey dey reason on top am.
+One of di early successes of symbolic AI na wetin dem call **expert systems** - computer systems wey dem design to act as expert for one limited problem area. Dem dey based on **knowledge base** wey dem extract from one or more human experts, and dem get **inference engine** wey dey reason on top of am.
 
 ![Human Architecture](../../../../translated_images/pcm/arch-human.5d4d35f1bba3ab1c.webp) | ![Knowledge-Based System](../../../../translated_images/pcm/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Simplified structure of a human neural system | Architecture of a knowledge-based system
+Simple structure of human neural system | Architecture of knowledge-based system
 
-Expert systems be like human reasoning system, wey get **short-term memory** and **long-term memory**. Same way, for knowledge-based systems we get these components:
+Dem build expert systems like human reasoning system, wey get **short-term memory** and **long-term memory**. In di same way, for knowledge-based systems we dey separate dis parts:
 
-* **Problem memory**: get knowledge about di problem wey dem dey try solve now, like temperature or blood pressure of patient, whether e get inflammation or no, etc. Dis knowledge also dey called **static knowledge**, because e show wetin we currently know about di problem - di so-called *problem state*.
-* **Knowledge base**: represent long-term knowledge about problem domain. E dey come from human experts manual, and no dey change from consultation to consultation. Because e allow us shift from one problem state to another, e also dey called **dynamic knowledge**.
-* **Inference engine**: na e dey control di whole process of searching problem state space, dey ask questions to user when necessary. E also dey responsible to find right rules to apply to each state.
+* **Problem memory**: get knowledge about di problem wey dem dey solve at di moment, like di temperature or blood pressure of patient, whether e get inflammation or not, etc. Dem dey also call dis knowledge **static knowledge**, because e get snapshot of wetin we know about di problem now - wetin dem dey call *problem state*.
+* **Knowledge base**: dey represent long-term knowledge about problem area. Dem dey manually extract am from human experts, and e no dey change from one consultation to another. Because e dey allow us move from one problem state go another, dem dey also call am **dynamic knowledge**.
+* **Inference engine**: dey manage di whole process of searching through di problem state space, and e dey ask di user questions when e need to. E also dey responsible for finding di correct rules to apply to each state.
 
-Example, make we check dis expert system for identifying animal based on physical characteristics:
+As example, make we look at dis expert system wey dey identify animal based on im physical features:
 
 ![AND-OR Tree](../../../../translated_images/pcm/AND-OR-Tree.5592d2c70187f283.webp)
 
 > Image by [Dmitry Soshnikov](http://soshnikov.com)
 
-Dis diagram na **AND-OR tree**, and e be graphical representation of production rules set. To draw tree na better way when you dey comot knowledge from expert. But to represent knowledge inside computer, better to use rules:
+Dem dey call dis diagram **AND-OR tree**, and e na graphical way to represent set of production rules. Drawing tree dey useful when you just begin to extract knowledge from expert. To represent di knowledge inside computer, e better to use rules:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-You fit see sey each condition for left side of rule and action na object-attribute-value (OAV) triplets. **Working memory** get OAV triplets wey represent problem wey dem dey solve. **Rules engine** dey find rules wey condition don satisfy and e dey apply dem, dey add new triplet to working memory.
+You fit notice say each condition for di left-hand-side of di rule and di action na basically object-attribute-value (OAV) triplets. **Working memory** get di set of OAV triplets wey match di problem wey dem dey solve now. One **rules engine** dey search for rules wey condition don meet, then e apply dem and add another triplet to di working memory.
 
-> ✅ Make your own AND-OR tree on any topic wey you like!
+> ✅ Draw your own AND-OR tree about any topic wey you like!
 
 ### Forward vs. Backward Inference
 
-The process wey we talk about na **forward inference**. E start with initial data about problem wey dey working memory, then e dey do dis reasoning loop:
+Dem dey call di process wey we describe above **forward inference**. E dey start with some beginning data about di problem wey dey available for working memory, then e dey run dis reasoning loop:
 
-1. If target attribute dey working memory - stop and give result
-2. Find all rules wey condition don satisfy - get **conflict set** of rules.
-3. Do **conflict resolution** - pick one rule wey go run now. Different conflict resolution strategies fit dey:
-   - Pick first applicable rule inside knowledge base
-   - Pick rule randomly
-   - Pick *more specific* rule, i.e. one wey meet most conditions for left side (LHS)
-4. Apply selected rule and add new knowledge to problem state
-5. Repeat from step 1.
+1. If di target attribute dey inside working memory - stop and give di result
+2. Find all di rules wey condition don meet now - get di **conflict set** of rules.
+3. Do **conflict resolution** - choose one rule wey go run for dis step. Different ways dey to resolve conflict:
+   - Choose di first rule for di knowledge base wey fit apply
+   - Choose any rule by chance
+   - Choose one *wey specific pass* rule, in other words, di one wey meet most conditions for di "left-hand-side" (LHS)
+4. Apply di rule wey dem choose and put new piece of knowledge inside di problem state
+5. Start again from step 1.
 
-But sometimes, we fit wan start with empty knowledge about problem, then ask questions to help reach conclusion. For example, for medical diagnosis, we no dey do all medical tests before we start diagnosis. We like do test when decision must make.
+But sometimes, we fit want to start without any knowledge about di problem, and ask questions wey go help us reach conclusion. For example, when doctor dey diagnose person, dem usually no dey do all medical tests before dem start di diagnosis. Instead, dem want to do tests when dem need to make decision.
 
-Dis process fit model as **backward inference**. E dey driven by **goal** - di attribute value wey we want find:
+We fit model dis process using **backward inference**. Na di **goal** wey dey guide am - di attribute value wey we dey try find:
 
-1. Pick all rules wey fit give us goal value (i.e. goal dey RHS ("right-hand-side")) - conflict set
-1. If no rule for dis attribute, or one rule talk sey make we ask user for value - ask am, else:
-1. Use conflict resolution to pick one rule wey we go take as *hypothesis* - we go try prove am
-1. Recursively repeat process for all attributes for LHS of rule, try prove dem as goals
-1. If any time dis process fail - try another rule for step 3.
+1. Choose all di rules wey fit give us di value of one goal (in other words, wey get di goal for di RHS ("right-hand-side")) - na conflict set
+1. If no rule dey for dis attribute, or one rule talk say make we ask di user for di value - ask am. If not:
+1. Use conflict resolution strategy to choose one rule wey we go use as *hypothesis* - na wetin we go try prove
+1. Repeat di process again and again for all attributes for di LHS of di rule, as we dey try prove dem as goals
+1. If di process fail at any point - use another rule for step 3.
 
-> ✅ For which situations forward inference better? How about backward inference?
+> ✅ For which kind situations forward inference dey better? Wetin about backward inference?
 
-### Implementing Expert Systems
+### How to Implement Expert Systems
 
-Expert systems fit implement with different tools:
+Dem fit implement expert systems with different tools:
 
-* Programming dem direct with high-level programming language. But dis no be best idea because main advantage of knowledge-based system na separation of knowledge from inference, and person wey sabi problem domain fit write rules without understanding inference details
-* Use **expert systems shell**, i.e. system specially designed to be filled with knowledge with some knowledge representation language.
+* Program dem directly with some high-level programming language. Dis no be di best idea, because di main advantage of knowledge-based system na say knowledge dey separate from inference, and expert for di problem area fit potentially write rules without understanding di details of di inference process
+* Use **expert systems shell**, in other words, system wey dem design specifically to fill with knowledge using one knowledge representation language.
 
 ## ✍️ Exercise: Animal Inference
 
-See [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) for example wey show how to implement forward and backward inference expert system.
+See [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) for example of how to implement forward and backward inference expert system.
 
-> **Note**: Dis example simple small, and e only show how expert system be like. When you start create system like dis, you go only notice some *intelligent* behavior once rules con reach around 200+. At some point, rules go too complex to remember all, and you fit start wonder why system dey make certain decisions. But important quality of knowledge-based systems na sey you fit *explain* clear how any decision dem make.
+> **Note**: Dis example simple well-well, and e just dey show how expert system dey look. Once you start to create dis kind system, you go only notice some *intelligent* behaviour from am when you get certain number of rules, around 200 or more. After some time, rules go become too complex to remember all of dem, and you fit begin wonder why system dey make particular decisions. But di important thing about knowledge-based systems be say you fit always *explain* exactly how dem make any of di decisions.
 
-## Ontologies and the Semantic Web
+## Ontologies and di Semantic Web
 
-By end of 20th century, dem start initiative to use knowledge representation to tag Internet resources, so e go possible to find resources wey match very specific queries. Dis movement na **Semantic Web**, and e get several concepts:
+For di end of di 20th century, one initiative start to use knowledge representation to add information tags to Internet resources, so people fit find resources wey match very specific questions. Dem call dis idea **Semantic Web**, and e dey depend on some concepts:
 
-- Special knowledge representation based on **[description logics](https://en.wikipedia.org/wiki/Description_logic)** (DL). E resemble frame knowledge representation, because e build hierarchy of objects with properties, but e get formal logical meaning and inference. DL na whole family wey balance expressiveness and algorithmic complexity of inference.
-- Distributed knowledge representation, wey make all concepts get global URI identifier, wey fit make knowledge hierarchies wey stretch all internet possible.
-- A family of XML-based languages for knowledge description: RDF (Resource Description Framework), RDFS (RDF Schema), OWL (Ontology Web Language).
+- Special knowledge representation wey dey based on **[description logics](https://en.wikipedia.org/wiki/Description_logic)** (DL). E be like frame knowledge representation, because e dey build hierarchy of objects with properties, but e get formal logical meaning and inference. Plenty kinds of DL dey, and dem balance how expressive dem be with how complex inference algorithms be.
+- Distributed knowledge representation, where dem dey represent all concepts with one global identifier wey dem dey call IRI, so people fit create knowledge hierarchies wey stretch across di internet.
+- Famili of standards for describing knowledge: RDF (Resource Description Framework), RDFS (RDF Schema), and OWL (Web Ontology Language). You fit write RDF for different text formats, like Turtle and RDF/XML, so e no dey limited to XML.
 
-A core concept for Semantic Web na di concept of **Ontology**. E mean say na clear explanation of one problem area wit some formal knowledge representation. Di simplest ontology fit be just hierarchy of objects for di problem area, but more complex ontologies go include rules wey fit use do inference.
+One main idea for Semantic Web na the idea of **Ontology**. E mean say na clear explanation of one problem area, using some formal way to represent knowledge. The simplest ontology fit just be hierarchy of objects for one problem area, but more complex ontologies go include rules wey person fit use make inferences.
 
-For di semantic web, all di representations dey base on triplets. Every object plus relation get unique URI wey identify am. For example, if we wan talk say dis AI Curriculum na Dmitry Soshnikov develop am for Jan 1st, 2022 - na dis triplets we fit use:
+RDF dey store each fact as one **triple**: subject, predicate, object. Dem dey usually identify subjects and predicates with IRIs, wey look like web addresses. The object fit be IRI or ordinary value, like date. For example, these sample triples show creation date and creator:
 
-<img src="../../../../translated_images/pcm/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/pcm/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Here `http://www.example.com/terms/creation-date` and `http://purl.org/dc/elements/1.1/creator` na some well-known and universally accepted URIs wey dem dey use to express the concepts of *creator* and *creation date*.
+> ✅ The `example.com` creation-date identifier na just example, e no be standard term. The creator identifier na term from the Dublin Core vocabulary.
 
-For one more complex case, if we wan define list of creators, we fit use some data structures wey RDF define.
+RDF triples be like the object-attribute-value triplets wey we see earlier for this lesson, but dem get different names. The RDF subject do the work of the earlier object, the predicate do the work of the attribute, and the RDF object do the work of the value.
 
-<img src="../../../../translated_images/pcm/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+For more complex example, if we wan define list of creators, we fit use some data structures wey RDF define.
 
-> Diagrams wey dey above na by [Dmitry Soshnikov](http://soshnikov.com)
+<img src="../../../../translated_images/pcm/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-Di progress to build Semantic Web slow small because search engines and natural language processing techniques don succeed well, wey dem dey use to take structured data come from text. But for some areas, dem still dey put plenty effort to maintain ontologies and knowledge bases. Some projects wey worth to mention be:
+> Diagrams wey dey up na work by [Dmitry Soshnikov](http://soshnikov.com)
 
-* [WikiData](https://wikidata.org/) na collection of machine readable knowledge bases wey dem link to Wikipedia. Most of the data na dem take comot from Wikipedia *InfoBoxes*, pieces of structured content wey dey inside Wikipedia pages. You fit [query](https://query.wikidata.org/) wikidata with SPARQL, one special query language for Semantic Web. Here be one sample query wey show di most popular eye colours for humans:
+The progress to build Semantic Web slow down small because search engines and natural language processing techniques succeed. These techniques fit extract structured data from text. But for some areas, people still dey make serious effort to maintain ontologies and knowledge bases. Here be some projects wey worth mention:
+
+* [WikiData](https://wikidata.org/) na collection of machine-readable knowledge bases wey connect to Wikipedia. Dem get most of the data from Wikipedia *InfoBoxes*, wey be structured content inside Wikipedia pages. You fit [do query](https://query.wikidata.org/) wikidata with SPARQL, one special query language for Semantic Web. Here be sample query wey show the eye colours wey dey most common among humans:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,51 +199,52 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) na another project wey resemble WikiData.
+* [DBpedia](https://www.dbpedia.org/) na another effort wey be similar to WikiData.
 
-> ✅ If you want try build your own ontologies, or open existing ones, get one beta visual ontology editor wey dem call [Protégé](https://protege.stanford.edu/). Download am, or use am online.
+> ✅ If you wan try to build your own ontologies, or open ones wey don already dey, one fine visual ontology editor dey wey dem call [Protégé](https://protege.stanford.edu/). Download am, or use am online.
 
-<img src="../../../../translated_images/pcm/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/pcm/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Web Protégé editor open with the Romanov Family ontology. Screenshot by Dmitry Soshnikov*
+*Web Protégé editor wey don open the Romanov Family ontology. Screenshot na by Dmitry Soshnikov*
 
-## ✍️ Exercise: A Family Ontology
+## ✍️ Exercise: Family Ontology
 
-See [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) for example of how Semantic Web techniques fit dey use reason about family relationships. We go take family tree wey show for common GEDCOM format and one ontology of family relationships to build graph of all family relationships for given set of people.
+
+Check [family ontology notebook](FamilyOntology.ipynb) for example of how to use Semantic Web techniques to reason about family relationships. We go take family tree wey dem represent with the common GEDCOM format and ontology of family relationships, then build graph of all family relationships for one set of people.
 
 ## Microsoft Concept Graph
 
-For most cases, ontologies na dem dey carefully create by hand. But e possible to **mine** ontologies from unstructured data, example, from natural language texts.
+For most cases, people dey carefully create ontologies by hand. But e still dey possible to **mine** ontologies from data wey no get structure, like natural language texts.
 
-One attempt like dis na from Microsoft Research, wey produce [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+Microsoft Research try one such thing, and e lead to [Microsoft Concept Graph](https://www.microsoft.com/en-us/research/project/probase/) (the Probase research project).
 
-Na large collection of entities grouped together using `is-a` inheritance relationship. E dey fit answer questions like "Wetyn be Microsoft?" - di answer fit be something like "na company with probability 0.87, and na brand with probability 0.75".
+Na big collection of entities wey dem group together using `is-a` inheritance relationship. E dey help answer questions like "Wetin be Microsoft?" — the answer fit be something like "company with probability 0.87, and brand with probability 0.75".
 
-Di Graph dey available either as REST API, or as large text file wey you fit download wey list all entity pairs.
+The original project also publish text file of entity pairs wey people fit download. The exercise below use ConceptNet, no be the original Microsoft Concept Graph API.
 
-## ✍️ Exercise: A Concept Graph
+## ✍️ Exercise: Concept Graph
 
-Try the [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) notebook to see how we fit use Microsoft Concept Graph to group news articles inside several categories.
+Try [Concept Graph notebook](MSConceptGraph.ipynb) to explore how ConceptNet relations fit help group news articles into different categories.
 
 ## Conclusion
 
-Nowadays, AI many people dey consider say e be synonym for *Machine Learning* or *Neural Networks*. But human being still dey do explicit reasoning, way neural networks never really handle yet. For real world projects, explicit reasoning still dey used to do tasks wey need explanation, or to fit change how system dey work for one controlled way.
+Nowadays, people often see AI as another name for *Machine Learning* or *Neural Networks*. But human beings dey also reason in clear and direct ways, and neural networks no dey handle this kind of reasoning yet. For real-world projects, people still dey use explicit reasoning to do tasks wey need explanation, or tasks wey require people to change how the system dey behave in a controlled way.
 
 ## 🚀 Challenge
 
-For the Family Ontology notebook wey relate to this lesson, you get chance to try other family relations. Try find new connections between people inside family tree.
+For the Family Ontology notebook wey connect to this lesson, you fit try other family relations. Try find new connections between people for the family tree.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/4)
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Review & Self Study
+## Review and study by yourself
 
-Try find some research for internet about areas where humans try quantify and codify knowledge. Check Bloom's Taxonomy, and waka go back for history to learn how humans try make sense of dia world. Explore work of Linnaeus to create taxonomy of organisms, and observe how Dmitri Mendeleev take create way for chemical elements to be described and grouped. Wetin be other interesting examples you fit find?
+Do some research online to find areas where people don try measure and write down knowledge in an organized way. Check Bloom's Taxonomy, then look back in history to learn how people try understand their world. Explore how Linnaeus create taxonomy of organisms, and see how Dmitri Mendeleev create a way to describe and group chemical elements. Wetin other interesting examples you fit find?
 
-**Assignment**: [Build an Ontology](assignment.md)
+**Assignment**: [Build one Ontology](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Warning**:
-Dis document na im wey AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) translate. Even though we try make am correct well well, abeg sabi say automatic translation fit get some errors or mistakes. The original document wey dem write for im own language na im get final correct info. If na serious matter, better make human professional translate am. We no go take blame if pesin no understand well or if dem use dis translation do mistake.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
 # Train Skip-Gram Model
 
-Lab Assignment wey come from [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Lab Assignment from [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
 
 ## Task
 
-For dis lab, we go challenge you to train Word2Vec model wey dey use Skip-Gram technique. Train one network wey get embedding to fit predict words wey dey near for $N$-tokens-wide Skip-Gram window. You fit use [code wey dey dis lesson](../CBoW-TF.ipynb), and just small modify am.
+For dis lab, dem dey challenge you to train one Word2Vec model wit Skip-Gram technique. Train one network wey get embedding to predict words wey dey near am inside $N$-tokens-wide Skip-Gram window. You fit use di [code from dis lesson](../CBoW-TF.ipynb), and change am small-small.
 
-## The Dataset
+## Di Dataset
 
-You fit use any book wey you like. You fit find plenty free texts for [Project Gutenberg](https://www.gutenberg.org/), like dis direct link to [Alice's Adventures in Wonderland](https://www.gutenberg.org/files/11/11-0.txt)) wey Lewis Carroll write. Or, you fit use Shakespeare plays, wey you fit get if you run dis code:
+You fit use any book. You fit find plenty free text for [Project Gutenberg](https://www.gutenberg.org/), for example, here na direct link go [Alice's Adventures in Wonderland](https://www.gutenberg.org/files/11/11-0.txt)) by Lewis Carroll. Or, you fit use Shakespeare's plays, wey you fit get wit dis code:
 
 ```python
 path_to_file = tf.keras.utils.get_file(
@@ -19,15 +19,15 @@ text = open(path_to_file, 'rb').read().decode(encoding='utf-8')
 
 ## Explore!
 
-If you get time and wan sabi more for dis topic, try check dis things:
+If you get time and want make you understand di topic more, try explore some things:
 
-* How embedding size dey affect the results?
-* How different text styles dey affect the result?
-* Pick some very different types of words and their synonyms, get their vector representations, use PCA to reduce dimensions to 2, and plot them for 2D space. You dey see any pattern?
+* How embedding size dey affect di results?
+* How different writing styles dey affect di result?
+* Take some words from very different categories and their synonyms, get their vector representations, use PCA to reduce dimensions to 2, and plot dem for 2D space. You dey see any patterns?
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make sure say e correct, abeg make you sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e better make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

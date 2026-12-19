@@ -1,65 +1,65 @@
 # Segmentation
 
-We don learn before about Object Detection, wey dey help us find objects for image by predicting dia *bounding boxes*. But for some tasks, we no only need bounding boxes, we go need more accurate way to locate objects. Dis task na **segmentation**.
+We don learn before about Object Detection, wey dey allow us locate objects for image by predicting dia *bounding boxes*. But for some tasks, we no need only bounding boxes, but also more precise object localization. Dem dey call dis task  **segmentation**.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/23)
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ai/quiz/23)
 
-Segmentation fit be like **pixel classification**, wey mean say for **each** pixel for image, we go predict im class (*background* na one of di classes). Two main segmentation algorithms dey:
+We fit see segmentation as **pixel classification**, but for **every** pixel for image, we gats predict im class (*background* wey be one of di classes). Get two main segmentation algorithms:
 
-* **Semantic segmentation** dey only tell di pixel class, e no dey separate different objects wey dey di same class.
-* **Instance segmentation** dey divide di classes into different instances.
+* **Semantic segmentation** only dey tell us di pixel class, e no dey distinguish different objects wey belong to di same class
+* **Instance segmentation** dey divide classes into different instances.
 
-For instance segmentation, di sheep dem na different objects, but for semantic segmentation, all di sheep go dey under one class.
+For example, these sheep na different objects, but for semantic segmentation, all sheep dey represent one class.
 
-<img src="../../../../../translated_images/pcm/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="../../../../../translated_images/pcm/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
 
 > Image from [this blog post](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
-Different neural architectures dey for segmentation, but all of dem get di same structure. E be like di autoencoder wey you don learn before, but instead of breaking down di original image, our goal na to break down **mask**. So, segmentation network get di following parts:
+Different neural architectures dey for segmentation, but dem all get di same structure. E kind of resemble di autoencoder wey you learn about before, but instead of breaking down di original image, our goal na to break down one **mask**. So, segmentation network get these parts:
 
-* **Encoder** dey extract features from di input image.
-* **Decoder** dey change di features into di **mask image**, wey get di same size and number of channels wey match di number of classes.
+* **Encoder** dey extract features from input image
+* **Decoder** dey turn those features into di **mask image**, wey get di same size and number of channels wey match di number of classes.
 
-<img src="../../../../../translated_images/pcm/segm.92442f2cb42ff4fa.webp" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="../../../../../translated_images/pcm/segm.92442f2cb42ff4fa.webp" width="80%">
 
 > Image from [this publication](https://arxiv.org/pdf/2001.05566.pdf)
 
-We go talk about di loss function wey dem dey use for segmentation. For classical autoencoders, we dey measure di similarity between two images, and we fit use mean square error (MSE) for dat. But for segmentation, each pixel for di target mask image dey represent di class number (one-hot-encoded along di third dimension), so we go need loss functions wey dey specific for classification - cross-entropy loss, wey dem dey average over all di pixels. If di mask na binary - **binary cross-entropy loss** (BCE) go dey used.
+We suppose especially mention di loss function wey dem dey use for segmentation. When we use classical autoencoders, we need measure how similar two images be, and we fit use mean square error (MSE) to do am. For segmentation, each pixel for di target mask image dey represent di class number (one-hot-encoded along the third dimension), so we need use loss functions wey dem design for classification - cross-entropy loss, wey dem average across all pixels. If di mask na binary - **binary cross-entropy loss** (BCE) dem dey use.
 
-> ✅ One-hot encoding na way to encode class label into vector wey get length wey match di number of classes. Check [this article](https://datagy.io/sklearn-one-hot-encode/) to learn about dis technique.
+> ✅ One-hot encoding na one way to encode class label into vector wey im length equal di number of classes. Make you check [this article](https://datagy.io/sklearn-one-hot-encode/) about this technique.
 
 ## Segmentation for Medical Imaging
 
-For dis lesson, we go see segmentation in action by training di network to recognize human nevi (wey people dey call moles) for medical images. We go use <a href="https://www.fc.up.pt/addi/ph2%20database.html">PH<sup>2</sup> Database</a> of dermoscopy images as di image source. Dis dataset get 200 images of three classes: typical nevus, atypical nevus, and melanoma. All di images get corresponding **mask** wey dey outline di nevus.
+For dis lesson, we go see segmentation as e dey work by training di network to recognize human nevi (wey dem also dey call moles) for medical images. Di image source na di PH² dermoscopic image database, wey dem describe for [Mendonça and colleagues' 2013 paper](https://doi.org/10.1109/EMBC.2013.6610779). Di old archive link no dey work, and dem never verify any current authorized download or di terms. Check di dataset setup note for either notebook before you continue. Dis dataset get 200 images wey belong to three classes: typical nevus, atypical nevus, and melanoma. All images also get one matching **mask** wey outline di nevus.
 
-> ✅ Dis technique dey very good for dis type of medical imaging, but which other real-world applications you fit think of?
+> ✅ Dis technique dey especially suitable for dis kind medical imaging, but wetin other real-world uses you fit imagine?
 
 <img alt="navi" src="../../../../../translated_images/pcm/navi.2f20b727910110ea.webp"/>
 
-> Image from di PH<sup>2</sup> Database
+> Image from the PH<sup>2</sup> Database
 
-We go train model to segment any nevus from di background.
+We go train one model to segment any nevus from im background.
 
-## ✍️ Exercises: Semantic Segmentation
+## ✍️ Practice: Semantic Segmentation
 
-Open di notebooks below to learn more about different semantic segmentation architectures, practice how to work with dem, and see how dem dey work.
+Open di notebooks below to learn more about different semantic segmentation architectures, practice how to work with dem, and see dem for action.
 
 * [Semantic Segmentation Pytorch](SemanticSegmentationPytorch.ipynb)
 * [Semantic Segmentation TensorFlow](SemanticSegmentationTF.ipynb)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/24)
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ai/quiz/24)
 
-## Conclusion
+## Wetin we don learn
 
-Segmentation na strong technique for image classification, e dey go beyond bounding boxes to pixel-level classification. E dey used for medical imaging and other applications.
+Segmentation na powerful technique for image classification, wey dey move beyond bounding boxes reach classification for each pixel. Dem dey use am for medical imaging, among other things.
 
 ## 🚀 Challenge
 
-Body segmentation na one of di common tasks wey we fit do with images of people. Another important tasks na **skeleton detection** and **pose detection**. Try [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) library to see how pose detection fit work.
+Body segmentation na one of di common tasks we fit do with images of people. Other important tasks include **skeleton detection** and **pose detection**. Try out [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) library to see how dem fit use pose detection.
 
-## Review & Self Study
+## Review and Self-Study
 
-Dis [wikipedia article](https://wikipedia.org/wiki/Image_segmentation) dey give good overview of di different applications of dis technique. Learn more on your own about di subdomains of Instance segmentation and Panoptic segmentation for dis field.
+Dis [wikipedia article](https://wikipedia.org/wiki/Image_segmentation) dey give good overview of di different ways dem dey use dis technique. Learn more by yourself about di subdomains of Instance segmentation and Panoptic segmentation for dis field of study.
 
 ## [Assignment](lab/README.md)
 
@@ -68,6 +68,6 @@ For dis lab, try **human body segmentation** using [Segmentation Full Body MADS 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say automatic translation fit get mistake or no dey accurate well. Di original document for di language wey dem write am first na di main correct one. For important information, e go better make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

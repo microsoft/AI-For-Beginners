@@ -1,49 +1,55 @@
-# Language Modeling
+# Modelin Lẹ́ńgweji
 
-Semantic embeddings like Word2Vec and GloVe na di first step wey dey lead to **language modeling** - wey mean say we dey create models wey fit *understand* (or *represent*) how language dey work.
+Semantic embeddings, like Word2Vec and GloVe, na actually the first step towards **modelin lẹ́ńgweji** - wey dey create models wey somehow *understand* (or *represent*) the nature of the language.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/29)
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ai/quiz/29)
 
-Di main idea for language modeling na to train am for datasets wey no get label in an unsupervised way. Dis one dey important because we get plenty text wey no get label, but di amount of labeled text go always dey small because of di effort wey e go take to label am. Most times, we fit build language models wey fit **predict missing words** for text, because e dey easy to cover one random word for text and use am as training sample.
+The main idea for modelin lẹ́ńgweji na to train dem with unlabeled datasets without supervision. This one important because plenty unlabeled text dey available, but the amount of labeled text go always depend on how much effort we fit put for labeling. Most times, we fit build language models wey fit **predict missing words** for the text, because e easy to mask one random word for text and use am as training sample.
 
 ## Training Embeddings
 
-For di examples wey we don do before, we use pre-trained semantic embeddings, but e go dey interesting to see how dem dey train di embeddings. Plenty ideas dey wey we fit use:
+For our examples before, we use semantic embeddings wey dem don train already, but e dey interesting to see how dem fit train those embeddings. Several ideas fit work:
 
-* **N-Gram** language modeling, wey mean say we go predict one token by looking di N tokens wey dey before am (N-gram).
-* **Continuous Bag-of-Words** (CBoW), wey mean say we go predict di middle token $W_0$ for one token sequence $W_{-N}$, ..., $W_N$.
-* **Skip-gram**, wey mean say we go predict set of neighboring tokens {$W_{-N},\dots, W_{-1}, W_1,\dots, W_N$} from di middle token $W_0$.
+* **N-Gram** modelin lẹ́ńgweji, where we predict one token by checking N tokens wey come before am (N-gram)
+* **Continuous Bag-of-Words** (CBoW), where we predict the token for the middle $W_0$ inside one sequence of tokens $W_{-N}$, ..., $W_N$.
+* **Skip-gram**, where we predict a set of tokens wey dey near am {$W_{-N},\dots, W_{-1}, W_1,\dots, W_N$} from the token for the middle $W_0$.
 
-![image from paper on converting words to vectors](../../../../../translated_images/pcm/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
+![image from paper about how to turn words into vectors](../../../../../translated_images/pcm/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
 > Image from [this paper](https://arxiv.org/pdf/1301.3781.pdf)
 
-## ✍️ Example Notebooks: Training CBoW model
+## ✍️ Example Notebooks: Train CBoW model
 
-Make you continue your learning for di notebooks wey dey below:
+Continue your learning with these notebooks:
 
-* [Training CBoW Word2Vec with TensorFlow](CBoW-TF.ipynb)
-* [Training CBoW Word2Vec with PyTorch](CBoW-PyTorch.ipynb)
+* [Train CBoW Word2Vec with TensorFlow](CBoW-TF.ipynb)
+* [Train CBoW Word2Vec with PyTorch](CBoW-PyTorch.ipynb)
+
+## Train Word2Vec and FastText with Gensim
+
+After you write your own training loop, try one library wey go handle the loop for you. [Train Word2Vec and FastText with Gensim](Embeddings-Gensim.ipynb), wey @pravin-python contribute originally, dey train CBoW, skip-gram and FastText embeddings with AG News. E dey check similar words, show the vectors visually, save dem and load dem back, and compare frozen and fine-tuned embeddings inside one news classifier.
+
+Use Python 3.11 or 3.12 with Gensim 4.4.0. Install this notebook [requirements](../../../../../lessons/5-NLP/15-LanguageModeling/requirements-gensim.txt) inside another environment; the file keep NumPy 1.26.4 and SciPy 1.17.1 together. Full CPU runs for Linux Docker on 2026-12-12 take 143 seconds with Python 3.11.18 and 151 seconds with Python 3.12.16, using four CPUs and the default data and training settings. These na measurements, no be time limits; other machines fit take longer. The notebook explain how e dey handle articles wey no get any known words.
 
 ## Conclusion
 
-For di last lesson, we don see say word embeddings dey work like magic! Now we sabi say to train word embeddings no too hard, and we fit train our own word embeddings for domain-specific text if e dey necessary.
+For the lesson before, we don see say word embeddings dey work like magic! Now we know say e no too hard to train word embeddings, and if we need am, we suppose fit train our own word embeddings for text wey concern one particular field. 
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/30)
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ai/quiz/30)
 
-## Review & Self Study
+## Review and Self Study
 
 * [Official PyTorch tutorial on Language Modeling](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
-* [Official TensorFlow tutorial on training Word2Vec model](https://www.TensorFlow.org/tutorials/text/word2vec).
-* How to use di **gensim** framework to train di most common embeddings with just few lines of code dey described [for dis documentation](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
+* [Official TensorFlow tutorial on how to train Word2Vec model](https://www.TensorFlow.org/tutorials/text/word2vec).
+* See the [Gensim Word2Vec documentation](https://radimrehurek.com/gensim/models/word2vec.html) for the library training parameters.
 
 ## 🚀 [Assignment: Train Skip-Gram Model](lab/README.md)
 
-For di lab, we dey challenge you to change di code from dis lesson to train skip-gram model instead of CBoW. [Read di details](lab/README.md)
+For the lab, we challenge you to change the code from this lesson so e go train skip-gram model instead of CBoW. [Read the details](lab/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg make you sabi say machine translation fit get mistake or no dey correct well. Di original dokyument wey dey for di native language na di main source wey you go trust. For important information, e good make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

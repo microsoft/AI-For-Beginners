@@ -1,63 +1,63 @@
-# AI-For-Beginners Troubleshooting Guide
+# AI-For-Beginners Gida wey go help solve wahala
 
-Dis guide go help you solve common wahala wey fit happen when you dey use or dey contribute to di [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) repository. Each problem get background, symptoms, explanation, and step-by-step solution.
+Dis gida go help you solve common wahala wey you fit meet as you dey use or contribute to di [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) repository. Each wahala get background, signs, explanation, and solution wey you fit follow one step after another.
 
 ---
 
-## Table of Contents
+## Contents
 
-- [General Wahala](../..)
-- [Installation Wahala](../..)
-- [Configuration Wahala](../..)
-- [Running Notebooks](../..)
-- [Performance Wahala](../..)
-- [Textbook Website Wahala](../..)
-- [Contributing Wahala](../..)
-- [FAQ](../..)
-- [How to Get Help](../..)
+- [General Wahala](#general-issues)
+- [Wahala wey concern Installation](#installation-issues)
+- [Wahala wey concern Configuration](#configuration-issues)
+- [Wahala wey concern Running Notebooks](#running-notebooks)
+- [Wahala wey concern Performance](#performance-problems)
+- [Wahala wey concern Textbook Website](#textbook-website-problems)
+- [Wahala wey concern Contributing](#contributing-issues)
+- [FAQ](#faq)
+- [How to Get Help](#getting-help)
 
 ---
 
 ## General Wahala
 
-### 1. Repository No Wan Clone Well
+### 1. Repository No Clone Well
 
-**Background:** Cloning na di way wey you go fit copy di repository enter your machine.
+**Background:** Cloning dey allow you copy repository go your machine.
 
-**Symptoms:**
+**Signs:**
 - Error: `fatal: repository not found`
 - Error: `Permission denied (publickey)`
 
-**Possible Causes:**
-- Di repository URL no correct
-- You no get permission
-- SSH keys no dey configured
+**Wetin Fit Cause Am:**
+- Repository URL no correct
+- Permission no reach
+- Dem never configure SSH keys
 
 **Solutions:**
-1. **Check di repository URL.**  
-   Use di HTTPS URL:  
+1. **Check repository URL.**  
+   Use HTTPS URL:  
    ```
    git clone https://github.com/microsoft/AI-For-Beginners.git
    ```
-2. **Switch to HTTPS if SSH no work.**  
-   If you see `Permission denied (publickey)`, use di HTTPS link wey dey above instead of SSH.
+2. **Change go HTTPS if SSH no work.**  
+   If you see `Permission denied (publickey)`, use HTTPS link wey dey up instead of SSH.
 3. **Configure SSH keys (optional).**  
-   If you wan use SSH, follow [GitHub's SSH guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
+   If you wan use SSH, follow [GitHub SSH guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
 
 ---
 
-## Installation Wahala
+## Wahala wey concern Installation
 
-### 2. Python Environment Wahala
+### 2. Wahala wey concern Python Environment
 
-**Background:** Di repository dey depend on Python and some libraries.
+**Background:** Dis repository dey depend on Python and different libraries.
 
-**Symptoms:**
+**Signs:**
 - Error: `ModuleNotFoundError: No module named '<package>'`
 - Import errors when you dey run scripts or notebooks
 
-**Possible Causes:**
-- Dependencies no dey installed
+**Wetin Fit Cause Am:**
+- Dem never install dependencies
 - Wrong Python version
 
 **Solutions:**
@@ -71,21 +71,21 @@ Dis guide go help you solve common wahala wey fit happen when you dey use or dey
    pip install -r requirements.txt
    ```
 3. **Check Python version.**  
-   Use Python 3.7 or newer.  
+   Use Python 3.11 or 3.12. Keras 3.15 and Transformers 5.27 need Python 3.11 or newer. Di course NumPy 1.26, SciPy 1.13 and pandas 2.2.2 versions no get ready-made packages for Python 3.13 or newer, even though newer TensorFlow releases support am.
    ```bash
    python --version
    ```
 
-### 3. Jupyter No Dey Installed
+### 3. Dem Never Install Jupyter
 
-**Background:** Notebooks na di main learning resource.
+**Background:** Notebooks na important learning resource.
 
-**Symptoms:**
+**Signs:**
 - Error: `jupyter: command not found`
-- Notebooks no dey launch
+- Notebook no dey launch
 
-**Possible Causes:**
-- Jupyter no dey installed
+**Wetin Fit Cause Am:**
+- Dem never install Jupyter
 
 **Solutions:**
 1. **Install Jupyter Notebook.**  
@@ -101,77 +101,86 @@ Dis guide go help you solve common wahala wey fit happen when you dey use or dey
    jupyter notebook
    ```
 
-### 4. Dependency Version Wahala
+### 4. Dependency Version No Match
 
-**Background:** Projects fit break if package versions no match.
+**Background:** Projects fit spoil if package versions no match.
 
-**Symptoms:**
-- Errors or warnings about incompatible versions
+**Signs:**
+- Errors or warnings about versions wey no compatible
 
-**Possible Causes:**
-- Old or conflicting Python packages
+**Wetin Fit Cause Am:**
+- Old Python packages or packages wey dey conflict
 
 **Solutions:**
-1. **Install for clean environment.**  
-   Delete old venv/conda env and create new one.
+1. **Install am inside clean environment.**  
+   Delete old venv/conda environment and create new one.
 2. **Use exact versions.**  
    Always run:
    ```bash
    pip install -r requirements.txt
    ```
-   If e no work, manually install di missing packages as dem describe for README.
+   If dis one no work, install missing packages by hand as README explain.
+3. **`No module named 'importlib_resources'` when notebook call `tfds.load`.**
+   `tensorflow-datasets` imports dis package but only list am for Python below 3.9. Di updated course and NLP TensorFlow requirements both list am. Install those requirements again or run:
+   ```bash
+   pip install importlib_resources==7.1.0
+   ```
+4. **`cannot import name 'runtime_version' from 'google.protobuf'` when you import `tensorflow_datasets`.**
+   Old course environments use TensorFlow 2.17, wey keep protobuf below 5 and conflict with newer TensorFlow Datasets metadata. Create fresh environment with di updated `requirements.txt`, no be to upgrade protobuf by itself. TensorFlow now stay on 2.21 so e go match Binder `tensorflow-text==2.21.1`; di separate NLP requirements too keep `tf-keras` on 2.21. No update any of dem to 2.22 by itself.
+5. **`ValueError: NoneType copy mode not allowed` when you dey save Keras model.**
+   Keras 3.16 pass `copy=None` go NumPy when e dey save weights, but di course NumPy 1.26 no support dat argument value. Di requirements pin Keras 3.15, wey dey save and load models again with NumPy 1.26. Install di updated requirements again instead of changing NumPy inside course environment wey you don already set up.
 
 ---
 
-## Configuration Wahala
+## Wahala wey concern Configuration
 
-### 5. Environment Variables No Dey Set
+### 5. Environment Variables Never Set
 
 **Background:** Some modules fit need keys, tokens, or config settings.
 
-**Symptoms:**
-- Error: `KeyError` or warnings about missing configuration
+**Signs:**
+- Error: `KeyError` or warnings say configuration no dey
 
-**Possible Causes:**
-- Di environment variables wey dem need no dey set
+**Wetin Fit Cause Am:**
+- Dem never set required environment variables
 
 **Solutions:**
-1. **Check for `.env.example` or similar files.**
-2. **Create `.env` file and put di values wey dem need.**
-3. **Reload your terminal or IDE after you set di environment variables.**
+1. **Check for `.env.example` or files like dem.**
+2. **Create `.env` file and fill in di values wey dem need.**
+3. **Reload your terminal or IDE after you set environment variables.**
 
 ---
 
-## Running Notebooks
+## Wahala wey concern Running Notebooks
 
-### 6. Notebook No Wan Open or Run
+### 6. Notebook No Go Open or Run
 
-**Background:** Jupyter notebooks need proper setup.
+**Background:** Jupyter notebooks need correct setup.
 
-**Symptoms:**
+**Signs:**
 - Notebook no dey launch
-- Browser no dey open automatically
+- Browser no dey open by itself
 
-**Possible Causes:**
-- Jupyter no dey installed
-- Browser configuration wahala
+**Wetin Fit Cause Am:**
+- Dem never install Jupyter
+- Wahala dey with browser configuration
 
 **Solutions:**
-1. **Install Jupyter (check Installation Wahala above).**
-2. **Open notebooks manually.**
-   - Copy di URL from terminal (e.g., `http://localhost:8888/?token=...`) and paste am for your browser.
+1. **Install Jupyter (check Installation Issues wey dey up).**
+2. **Open notebooks by yourself.**
+   - Copy URL from terminal (for example, `http://localhost:8888/?token=...`) then paste am inside your browser.
 
-### 7. Kernel Dey Crash or Freeze
+### 7. Kernel Dey Crash or Hang
 
-**Background:** Notebook kernels fit crash because of resource limits or code errors.
+**Background:** Notebook kernels fit crash because resources no reach or code get errors.
 
-**Symptoms:**
-- Kernel dey die or restart anyhow
+**Signs:**
+- Kernel dey die or restart again and again
 - Out-of-memory errors
 
-**Possible Causes:**
+**Wetin Fit Cause Am:**
 - Big datasets
-- Code or packages wey no dey compatible
+- Code or packages wey no compatible
 
 **Solutions:**
 1. **Restart di kernel.**  
@@ -179,86 +188,108 @@ Dis guide go help you solve common wahala wey fit happen when you dey use or dey
 2. **Check memory usage.**  
    Close apps wey you no dey use.
 3. **Run notebooks for cloud platforms.**  
-   Use [Google Colab](https://colab.research.google.com/) or [Azure Notebooks](https://notebooks.azure.com/).
+   Use [Google Colab](https://colab.research.google.com/) or [notebooks for Azure Machine Learning](https://learn.microsoft.com/azure/machine-learning/how-to-run-jupyter-notebooks).
 
 ---
 
-## Performance Wahala
+## Wahala wey concern Performance
 
-### 8. Notebooks Dey Run Slow
+### 8. Notebooks Dey Run Slowly
 
-**Background:** Some AI tasks dey need plenty memory and CPU.
+**Background:** Some AI tasks need plenty memory and CPU.
 
-**Symptoms:**
-- Execution dey slow
-- Laptop fan dey make noise
+**Signs:**
+- E dey run slowly
+- Laptop fan dey make loud noise
 
-**Possible Causes:**
+**Wetin Fit Cause Am:**
 - Big datasets or models
 - System resources no plenty
 
 **Solutions:**
 1. **Use cloud platform.**
-   - Upload notebook go Colab or Azure Notebooks.
+   - Upload notebook go Colab, or run am for Azure Machine Learning notebooks.
 2. **Reduce dataset size.**
-   - Use sample data for practice.
-3. **Close programs wey you no need.**
+   - Use sample data to practise.
+3. **Close programs wey no necessary.**
    - Free up system RAM.
+
+### 9. E Be Like Say TensorFlow Notebook Hang for Convolution
+
+**Background:** TensorFlow fit use Intel oneDNN library to make some operations run faster for CPU. Dem turn am on by default, and TensorFlow print one line wey start with `oneDNN custom operations are on` when e start.
+
+**Signs:**
+- Cell wey dey run convolutional network for CPU, for example di first VGG16 prediction for di `AdversarialCat_TF` notebook for transfer learning lesson, dey run for many minutes while one or two CPU cores dey busy
+- Di same cell go finish within seconds for another computer
+
+**Wetin Fit Cause Am:**
+- For di one Windows computer wey we measure, TensorFlow 2.22.0 need 281 seconds for di first VGG16 prediction with default setting, and 0.5 seconds when dem turn off oneDNN. We no know which processors and TensorFlow versions dis one affect, so try am if you like, no be rule.
+- First import wey slow or model wey still dey download. Na different wahala be dat: wait make download finish first.
+
+**Solutions:**
+1. **Stop notebook and restart di kernel.**
+2. **Turn off oneDNN before dem import TensorFlow.** Put these lines for di first cell, before di first `import tensorflow`:
+   ```python
+   import os
+   os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
+   ```
+   If dem don already import TensorFlow for dis kernel, restart di kernel first, because dem read di setting only once.
+3. **Leave am as e be if your notebooks dey run at normal speed.** Di two settings dey run calculations in different order, so di numbers wey you see fit small-small differ.
 
 ---
 
-## Textbook Website Wahala
+## Wahala wey concern Textbook Website
 
-### 9. Chapter No Wan Load
+### 10. Chapter No Dey Load
 
 **Background:** Di online textbook dey show lessons and chapters.
 
-**Symptoms:**
-- Chapter (e.g., Transformers/BERT) dey miss or no dey open
+**Signs:**
+- One chapter (for example, Transformers/BERT) no dey or no dey open
 
 **Known Issue:**  
-- [Issue #303](https://github.com/microsoft/AI-For-Beginners/issues/303): “18 Transformers. BERT. no fit open for di textbook website.” E dey caused by filename error (`READMEtransformers.md` instead of `README.md`).
+- [Issue #303](https://github.com/microsoft/AI-For-Beginners/issues/303): “18 Transformers. BERT. can't be opened on the textbook website.” Na filename error cause am (`READMEtransformers.md` instead of `README.md`).
 
 **Solutions:**
-1. **Check for file renaming errors.**  
-   If you be contributor, make sure say chapter files dey named `README.md`.
-2. **Report missing files.**  
-   Open GitHub issue with di chapter name and error details.
+1. **Check whether dem rename file wrong.**  
+   If you dey contribute, make sure dem name chapter files `README.md`.
+2. **Report files wey no dey.**  
+   Open GitHub issue with chapter name and details about di error.
 
 ---
 
-## Contributing Wahala
+## Wahala wey concern Contributing
 
-### 10. PR No Dey Accepted or Builds Dey Fail
+### 11. Dem No Accept PR or Builds Dey Fail
 
 **Background:** Contributions must pass tests and follow guidelines.
 
-**Symptoms:**
-- Pull request dey rejected
-- CI/CD pipeline dey show errors
+**Signs:**
+- Dem reject pull request
+- CI/CD pipeline errors
 
-**Possible Causes:**
+**Wetin Fit Cause Am:**
 - Tests dey fail
 - You no follow coding standards
 
 **Solutions:**
-1. **Read di contribution guidelines.**
-   - Follow di repository’s [CONTRIBUTING.md](https://github.com/microsoft/AI-For-Beginners/blob/main/CONTRIBUTING.md).
-2. **Run tests locally before you push.**
-3. **Check for linting rules or formatting requirements.**
+1. **Read contribution guidelines.**
+   - Follow di repository [CONTRIBUTING.md](https://github.com/microsoft/AI-For-Beginners/blob/main/CONTRIBUTING.md).
+2. **Run tests for your own computer before you push.**
+3. **Check linting rules or formatting requirements.**
 
 ---
 
 ## FAQ
 
 ### Where I fit find help for specific modules?
-- Each module dey usually get im own README. Start from there for setup and usage tips.
+- Most times, each module get im own README. Start there to see setup and how to use am.
 
-### How I go report bug or request feature?
-- [Open GitHub Issue](https://github.com/microsoft/AI-For-Beginners/issues/new) with clear description and steps to reproduce.
+### How I go report bug or ask for new feature?
+- [Open GitHub Issue](https://github.com/microsoft/AI-For-Beginners/issues/new) with clear explanation and steps to make di problem happen again.
 
-### I fit ask for help if my problem no dey listed?
-- Yes! Search di existing issues first, and if you no see your problem, create new issue.
+### I fit ask for help if my problem no dey this list?
+- Yes! First search issues wey don already dey, and if you no find your problem, create new issue.
 
 ---
 
@@ -266,15 +297,15 @@ Dis guide go help you solve common wahala wey fit happen when you dey use or dey
 
 - **Check Issues:** [GitHub Issues](https://github.com/microsoft/AI-For-Beginners/issues)
 - **Ask Questions:** Use GitHub Discussions or open issue.
-- **Community:** Check repository links for chat/forum options.
+- **Community:** Check repository links for chat/and forum options.
 
 ---
 
-_Last Updated: 2025-09-20_
+_Last Updated: 2026-12-12_
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don dey translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg sabi say automatic translation fit get mistake or no correct well. Di original docu for im native language na di main correct source. For important information, e go beta make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

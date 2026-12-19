@@ -1,12 +1,12 @@
 # NetLogo Assignment
 
-Pick one model wey dey NetLogo library and use am simulate one real-life situation as e fit reach. One better example na to adjust the Virus model wey dey Alternative Visualizations folder to show how e fit model how COVID-19 dey spread. You fit build one model wey go resemble how virus dey spread for real life?
+Choose one of the models for NetLogo library and use am to explore one real-life situation. For example, open **Virus** model (inside Models Library, under *Biology*) and adapt am to explore how changing contact rates dey affect one simulated outbreak. Explain wetin your model assume and wetin e no include. Simple simulation no be reliable prediction of real outbreak.
 
-Show wetin you do by saving one copy and make video demo wey go explain how the model connect to real-world situation.
+Save one copy and explain how the model relate to the real-world situation. You fit create video demo with captions, or provide written walkthrough wey people fit access, with screenshots and descriptions.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don dey translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey 100% correct. Di original docu for di language wey dem write am first na di main correct source. For important information, e better make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

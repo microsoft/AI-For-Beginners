@@ -1,8 +1,8 @@
 # Introduction to Neural Networks: Perceptron
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/5)
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ai/quiz/5)
 
-One of di first try wey dem do to create somtin wey resemble modern neural network na Frank Rosenblatt from Cornell Aeronautical Laboratory for 1957. E be hardware wey dem call "Mark-1", wey dem design to sabi primitive geometric shapes like triangle, square and circle.
+One of the first attempts to build something wey resemble modern neural network happen for 1957, when Frank Rosenblatt from Cornell Aeronautical Laboratory make am. Na hardware implementation dem call "Mark-1", wey dem design to recognize simple geometric shapes, like triangles, squares and circles.
 
 |      |      |
 |--------------|-----------|
@@ -10,15 +10,15 @@ One of di first try wey dem do to create somtin wey resemble modern neural netwo
 
 > Images [from Wikipedia](https://en.wikipedia.org/wiki/Perceptron)
 
-Di input image na 20x20 photocell array, so di neural network get 400 inputs and one binary output. Di simple network get one neuron, wey dem dey call **threshold logic unit**. Di neural network weights dey act like potentiometer wey dem go need adjust manually during di training phase.
+Dem represent input image with 20x20 photocell array, so the neural network get 400 inputs and one binary output. Simple network get one neuron, wey dem also call am a **threshold logic unit**. Neural network weights work like potentiometers wey need person to adjust by hand during training.
 
-> ✅ Potentiometer na device wey person fit use to adjust di resistance for circuit.
+> ✅ Potentiometer na device wey allow person to adjust the resistance of circuit.
 
-> Di New York Times talk about perceptron for dat time: *di embryo of one electronic computer wey [di Navy] dey expect say e go fit waka, talk, see, write, reproduce itself and sabi say e dey exist.*
+> The New York Times write about perceptron for that time: *the embryo of an electronic computer wey [the Navy] the Navy expect say e go fit waka, talk, see, write, reproduce itself, and know say e dey exist.*
 
 ## Perceptron Model
 
-Make we assume say we get N features for our model, di input vector go be vector wey get size N. Perceptron na **binary classification** model, e mean say e fit separate two classes of input data. We go assume say for each input vector x, di output of our perceptron go be either +1 or -1, depending on di class. Di output go dey calculate with di formula:
+Make we suppose say our model get N features. For that case, the input vector go get size N. Perceptron na **binary classification** model, wey mean say e fit tell the difference between two classes of input data. We go assume say for every input vector x, the output of our perceptron go be either +1 or -1, depending on the class. We go calculate the output with this formula:
 
 y(x) = f(w<sup>T</sup>x)
 
@@ -27,26 +27,26 @@ where f na step activation function
 <!-- img src="http://www.sciweavers.org/tex2img.php?eq=f%28x%29%20%3D%20%5Cbegin%7Bcases%7D%0A%20%20%20%20%20%20%20%20%20%2B1%20%26%20x%20%5Cgeq%200%20%5C%5C%0A%20%20%20%20%20%20%20%20%20-1%20%26%20x%20%3C%200%0A%20%20%20%20%20%20%20%5Cend%7Bcases%7D%20%5C%5C%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="f(x) = \begin{cases} +1 & x \geq 0 \\ -1 & x < 0 \end{cases} \\" width="154" height="50" / -->
 <img src="../../../../../translated_images/pcm/activation-func.b4924007c7ce7764.webp"/>
 
-## Training the Perceptron
+## How to Train Perceptron
 
-To train perceptron, we need to find weights vector w wey go classify most of di values correct, e mean say e go give di smallest **error**. Dis error E na wetin dem dey define with **perceptron criterion** like dis:
+To train perceptron, we need find weights vector w wey go classify most of the values correctly; in other words, make e produce the smallest **error**. We define this error E with the **perceptron criterion** for this way:
 
 E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 where:
 
-* di sum na for di training data points i wey dey give wrong classification
-* x<sub>i</sub> na di input data, and t<sub>i</sub> na either -1 or +1 for negative and positive examples.
+* we add only those training data points i wey get wrong classification
+* x<sub>i</sub> na the input data, and t<sub>i</sub> na either -1 or +1 for negative and positive examples, as e fit be.
 
-Dis criteria na function of weights w, and we need to minimize am. Most times, dem dey use method wey dem dey call **gradient descent**, wey we go start with some initial weights w<sup>(0)</sup>, and then for each step we go update di weights with di formula:
+We treat this criterion as function of weights w, and we need minimize am. Many times, dem dey use method wey dem call **gradient descent** to do am. We start with some initial weights w<sup>(0)</sup>, then for every step we update the weights with this formula:
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Here &eta; na wetin dem dey call **learning rate**, and &nabla;E(w) na di **gradient** of E. After we calculate di gradient, we go get:
+For here &eta; na wetin dem call **learning rate**, and &nabla;E(w) mean say na the **gradient** of E. After we calculate the gradient, we get
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Di algorithm for Python go look like dis:
+The algorithm for Python look like this:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -70,24 +70,24 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Conclusion
 
-For dis lesson, you don learn about perceptron, wey be binary classification model, and how to train am by using weights vector.
+For this lesson, you learn about perceptron, wey be binary classification model, and how to train am by using weights vector.
 
 ## 🚀 Challenge
 
-If you wan try build your own perceptron, try [dis lab for Microsoft Learn](https://docs.microsoft.com/en-us/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) wey dey use [Azure ML designer](https://docs.microsoft.com/en-us/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
+If you wan try build your own perceptron, try the [Two-Class Averaged Perceptron component reference](https://learn.microsoft.com/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) for the [Azure ML designer](https://learn.microsoft.com/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/6)
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ai/quiz/6)
 
 ## Review & Self Study
 
-To see how we fit use perceptron solve toy problem and real-life problems, and to continue di learning - go [Perceptron](Perceptron.ipynb) notebook.
+To see how we fit use perceptron solve small practice problem and real-life problems, and continue to learn, go to [Perceptron](Perceptron.ipynb) notebook.
 
-Here na one interesting [article about perceptrons](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590
+Here get one interesting [article about perceptrons](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590
 ) too.
 
 ## [Assignment](lab/README.md)
 
-For dis lesson, we don implement perceptron for binary classification task, and we don use am to classify between two handwritten digits. For dis lab, dem dey ask you to solve di problem of digit classification completely, e mean say make you determine which digit dey most likely correspond to di given image.
+For this lesson, we build perceptron for binary classification task, and use am to classify two handwritten digits. For this lab, dem ask you solve the whole digit classification problem; in other words, decide which digit most likely match one given image.
 
 * [Instructions](lab/README.md)
 * [Notebook](lab/PerceptronMultiClass.ipynb)
@@ -95,6 +95,6 @@ For dis lesson, we don implement perceptron for binary classification task, and 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make e accurate, abeg sabi say automated translations fit get mistake or no correct well. Di original docu for di language wey dem write am first na di main correct one. For important information, e good make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,45 +1,47 @@
 # Eetiline ja vastutustundlik tehisintellekt
 
-Oled peaaegu lõpetanud selle kursuse, ja loodetavasti näed nüüd selgelt, et tehisintellekt põhineb mitmetel formaalsetel matemaatilistel meetoditel, mis võimaldavad meil leida seoseid andmetes ja treenida mudeleid, et jäljendada mõningaid inimkäitumise aspekte. Praegusel ajal peame tehisintellekti väga võimsaks tööriistaks, mis aitab andmetest mustreid välja tuua ja neid mustreid uute probleemide lahendamiseks rakendada.
+Oled selle kursuse peaaegu lõpetanud ja ma loodan, et nüüdseks on sulle selge, et tehisintellekt põhineb mitmel formaalsel matemaatilisel meetodil, mis võimaldavad meil leida andmetest seoseid ja treenida mudeleid inimkäitumise mõne aspekti jäljendamiseks. Praegusel ajal peame tehisintellekti väga võimsaks tööriistaks, mille abil andmetest mustreid leida ja neid mustreid uute probleemide lahendamiseks rakendada.
 
-## [Eelloengu viktoriin](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-Siiski näeme ulmekirjanduses tihti lugusid, kus tehisintellekt kujutab endast ohtu inimkonnale. Tavaliselt keskenduvad need lood mingisugusele tehisintellekti mässule, kus AI otsustab inimestele vastu astuda. See eeldab, et tehisintellektil on mingisugused emotsioonid või et ta suudab teha otsuseid, mida tema arendajad ei osanud ette näha.
+Ulmekirjanduses näeme aga sageli lugusid, kus tehisintellekt kujutab endast ohtu inimkonnale. Tavaliselt keskenduvad need lood mingisugusele tehisintellekti mässule, kus tehisintellekt otsustab inimestele vastu astuda. See eeldab, et tehisintellektil on mingisugused emotsioonid või et ta suudab teha otsuseid, mida tema arendajad ette ei näinud.
 
-Selle kursuse raames õpitud tehisintellekt ei ole midagi muud kui suur maatriksarvutus. See on väga võimas tööriist, mis aitab meil probleeme lahendada, ja nagu iga teine võimas tööriist - seda saab kasutada nii heaks kui ka halbadeks eesmärkideks. Oluline on, et seda saab ka *valesti kasutada*.
+Tegelikud riskid on argisemad. Paljud selle kursuse mudelid kasutavad mustrite õppimiseks arvutusi arvandmetega, samas kui teised tehisintellektisüsteemid kasutavad sümbolreegleid. Mõlemad võivad kahju tekitada väärkasutuse, vigade või disainivalikute tõttu ka siis, kui keegi ei kavatse kahju teha.
 
 ## Vastutustundliku tehisintellekti põhimõtted
 
-Et vältida tehisintellekti juhuslikku või tahtlikku väärkasutust, on Microsoft välja toonud olulised [Vastutustundliku tehisintellekti põhimõtted](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Järgnevad mõisted toetavad neid põhimõtteid:
+Tehisintellekti juhusliku või tahtliku väärkasutuse vältimiseks sõnastab Microsoft olulised [vastutustundliku tehisintellekti põhimõtted](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Neid põhimõtteid on kuus:
 
-* **Õiglus** on seotud olulise probleemiga, milleks on *mudeli kallutatus*, mis võib tekkida kallutatud andmete kasutamisel mudeli treenimiseks. Näiteks, kui püüame ennustada inimese tõenäosust saada tarkvaraarendaja töökoht, võib mudel eelistada mehi - lihtsalt seetõttu, et treeningandmestik oli tõenäoliselt kallutatud meeste suunas. Peame hoolikalt tasakaalustama treeningandmeid ja uurima mudelit, et vältida kallutatust ning tagada, et mudel arvestab olulisemaid tunnuseid.
-* **Usaldusväärsus ja turvalisus**. Oma olemuselt võivad tehisintellekti mudelid teha vigu. Neuraalvõrk tagastab tõenäosusi, ja me peame seda otsuste tegemisel arvesse võtma. Igal mudelil on teatud täpsus ja tagasikutsumine, ning me peame seda mõistma, et vältida kahju, mida valed soovitused võivad põhjustada.
-* **Privaatsus ja turvalisus** omavad tehisintellekti spetsiifilisi mõjusid. Näiteks, kui kasutame treeningmudeli jaoks mõningaid andmeid, muutuvad need andmed mingil määral mudelisse "integreerituks". Ühelt poolt suurendab see turvalisust ja privaatsust, teisalt peame meeles pidama, milliste andmetega mudel treeniti.
-* **Kaasatus** tähendab, et me ei loo tehisintellekti selleks, et inimesi asendada, vaid pigem selleks, et inimesi täiendada ja muuta meie töö loovamaks. See on seotud ka õiglusega, sest kui tegeleme alahinnatud kogukondadega, on enamik kogutud andmestikest tõenäoliselt kallutatud, ja peame tagama, et need kogukonnad on kaasatud ja tehisintellekt käsitleb neid õigesti.
-* **Läbipaistvus**. See hõlmab tagamist, et oleme alati selged tehisintellekti kasutamise osas. Samuti, kus võimalik, tahame kasutada tehisintellekti süsteeme, mis on *tõlgendatavad*.
-* **Vastutus**. Kui tehisintellekti mudelid teevad otsuseid, ei ole alati selge, kes nende otsuste eest vastutab. Peame tagama, et mõistame, kus tehisintellekti otsuste vastutus lasub. Enamasti tahaksime kaasata inimesi oluliste otsuste tegemise protsessi, et tegelikud inimesed oleksid vastutavad.
+* **Õiglus**: Tehisintellektisüsteemid peaksid kohtlema kõiki inimesi õiglaselt. Varasemate värbamisotsuste põhjal treenitud värbamismudel võib korrata varasemat diskrimineerimist. Kontrolli treeningandmeid ja tulemusi eri inimrühmade puhul ning kaasa inimesed, keda see mõjutab. Ainuüksi andmete tasakaalustamine ei muuda süsteemi õiglaseks.
+* **Töökindlus ja ohutus**: Tehisintellektisüsteemid peaksid toimima töökindlalt ja ohutult. Mudelid teevad vigu ning nende käitumine võib olla teistsugune andmetel, mis erinevad neist, mille põhjal neid testiti. Testi mudelit keskkonnas, kus seda kasutama hakatakse. Mõtle, kuidas see võib tõrkuda, ja lisa võimalikule kahjule vastavad kaitsemeetmed. Mudeli skoor ei näita alati tegelikku tõenäosust: mudel, mis ütleb „90% kindel“, võib osutuda õigeks harvem kui 90% juhtudest.
+* **Privaatsus ja turvalisus**: Tehisintellektisüsteemid peaksid olema turvalised ja austama privaatsust. Mudel võib osa treeningandmetest meelde jätta ja need hiljem avaldada. Kogu ainult neid tundlikke andmeid, mida vajad, piira juurdepääsu neile ja hinda riske süsteemi kogu eluea vältel. Andmete kasutamine mudeli treenimiseks ei muuda neid andmeid privaatseks.
+* **Kaasatus**: Tehisintellektisüsteemid peaksid andma kõigile jõudu juurde ja kaasama kõiki, olenemata nende taustast. Kaasa süsteemi kavandamisse ja testimisse erinevate vajaduste ja taustaga inimesi, sealhulgas puuetega inimesi. Kontrolli, et süsteem oleks ligipääsetav ja toimiks hästi ka rühmade puhul, keda andmetes esineb harva.
+* **Läbipaistvus**: Tehisintellektisüsteemid peaksid olema arusaadavad. Anna inimestele teada, millal tehisintellekti kasutatakse, milleks seda kasutatakse ja millised on selle piirangud. Tõlgendatav mudel on selline, mille otsuseid inimesed suudavad selgitada. See aitab, kuid ei tõenda iseenesest, et süsteem on ohutu või õiglane.
+* **Vastutus**: Inimesed peaksid vastutama tehisintellektisüsteemide eest. Määra, millised inimesed ja organisatsioonid vastutavad otsuste, seire ja probleemide lahendamise eest. Inimese järelevalve toimib ainult siis, kui neil inimestel on õigus tulemust vaidlustada või parandada. Inimese lisamisest töövoogu üksi ei piisa.
 
 ## Vastutustundliku tehisintellekti tööriistad
 
-Microsoft on välja töötanud [Vastutustundliku tehisintellekti tööriistakasti](https://github.com/microsoft/responsible-ai-toolbox), mis sisaldab mitmeid tööriistu:
+Microsoft on välja töötanud [Vastutustundliku tehisintellekti tööriistakasti](https://github.com/microsoft/responsible-ai-toolbox) , mis sisaldab järgmisi tööriistu:
 
-* Tõlgendatavuse armatuurlaud (InterpretML)
-* Õigluse armatuurlaud (FairLearn)
-* Vigade analüüsi armatuurlaud
-* Vastutustundliku tehisintellekti armatuurlaud, mis sisaldab:
+* Tõlgendatavuse juhtpaneel (InterpretML)
+* Õigluse juhtpaneel (FairLearn)
+* Vigade analüüsi juhtpaneel
+* Vastutustundliku tehisintellekti juhtpaneel, mis sisaldab
 
-   - EconML - põhjusliku analüüsi tööriist, mis keskendub "mis siis kui" küsimustele
-   - DiCE - vastandlike analüüside tööriist, mis võimaldab näha, milliseid tunnuseid tuleb muuta, et mõjutada mudeli otsust
+   - EconML – põhjusliku analüüsi tööriist, mis keskendub „mis siis, kui“ küsimustele
+   - DiCE – kontrafaktuaalse analüüsi tööriist, mille abil saad teada, milliseid tunnuseid tuleb mudeli otsuse mõjutamiseks muuta
 
-Lisateabe saamiseks tehisintellekti eetika kohta külastage [seda õppetundi](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) masinõppe õppekavas, mis sisaldab ülesandeid.
+Lisateavet tehisintellekti eetika kohta leiad, kui külastad [seda õppetundi](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) masinõppe õppekavas, mis sisaldab ülesandeid.
 
-## Ülevaade ja iseseisev õpe
+## Kokkuvõte ja iseseisev õppimine
 
-Läbige see [õppejuhis](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste), et õppida rohkem vastutustundliku tehisintellekti kohta.
+Läbi see [õppemoodul](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) et saada rohkem teada vastutustundliku tehisintellekti kohta.
 
-## [Järelloengu viktoriin](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

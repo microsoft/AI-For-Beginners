@@ -1,38 +1,35 @@
-# Panusta tundide tõlkimisega
+# Tõlked
 
-Ootame selle õppekava tundide tõlkeid!
+Kõik AI for Beginnersi tõlked tehakse automaatselt [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) abil ingliskeelse lähteteksti põhjal. Selles hoidlas ei tõlgi inimesed õppetunde käsitsi.
 
-## Juhised
+## Palun ärge tehke käsitsi muudatusi
 
-Igas tunni kaustas ja tunni sissejuhatuse kaustas on kaustad, mis sisaldavad tõlgitud markdown-faile.
+Ärge looge, muutke, nimetage ümber, teisaldage ega kustutage faile järgmistes asukohtades:
 
-> Märkus: palun ärge tõlkige koodi näidetes; ainukesed asjad, mida tõlkida, on README, ülesanded ja viktoriinid. Aitäh!
+- `translations/` ja `translated_images/` hoidla juurkaustas.
+- Ükskõik milline muu kaust nimega `translations`, sealhulgas `etc/quiz-app/src/assets/translations/`. Selles kaustas asuvad ka ingliskeelse versiooni loodud viktoriiniandmed.
+- Iga fail, mille nimes on keelekood, näiteks `README.ja.md`.
 
-Tõlgitud failid peaksid järgima järgmist nimekonventsiooni:
+Tõlkija loob need failid ingliskeelse lähteteksti põhjal uuesti, seega kirjutatakse käsitsi tehtud muudatused üle ja keeled lähevad lahku. Neid muutvad pull request’id suletakse ning vastuseks viidatakse sellele lehele.
 
-**README._[keel]_.md**
+## Mida selle asemel teha
 
-kus _[keel]_ on kahe täheline keele lühend vastavalt ISO 639-1 standardile (nt `README.es.md` hispaania keele jaoks ja `README.nl.md` hollandi keele jaoks).
+| Leidsid | Mida teha |
+|---|---|
+| Vea ingliskeelses õppetunnis, märkmikus, ülesandes või viktoriiniküsimuses | Paranda ingliskeelset lähteteksti siin pull request’is. Tõlked uuenevad automaatselt. Vaata [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Ühes keeles vale või ebaloomulik sõnastus, vigane vorming või tõlkimata tekst | Loo issue projektis [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) ja kasuta **Tõlke tagasiside** vormi. |
+| Uue keele lisamise taotlus | Ava issue Azure’is/co-op-translator ja kasuta **Keele toe taotlus** vormi. Seal on loetletud [toetatud keeled](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) . |
+| Viktoriinirakenduses olev viktoriin paistab vale või aegunud | Muuda ingliskeelset lähteteksti `etc/quiz-src/questions-en.txt` ja maini seda pull request’is, et hooldaja saaks viktoriiniandmed uuesti luua. |
 
-**assignment._[keel]_.md**
+## Laadi kursus alla ilma tõlgeteta
 
-Sarnaselt README-failidele, palun tõlkige ka ülesanded.
+Tõlked hõlmavad enamikku selle hoidla failidest. Nende tõlgeteta kloonimiseks kasuta jaotises „Mitmekeelne tugi” kirjeldatud sparse checkout’i juhiseid failist [README](../README.md).
 
-**Viktoriinid**
-
-1. Lisage oma tõlge viktoriinirakendusse, lisades faili siia: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, kasutades õiget nimekonventsiooni (en.json, fr.json). **Palun ärge lokaliseerige sõnu 'true' või 'false'. Aitäh!**
-
-2. Lisage oma keelekood viktoriinirakenduse App.vue faili rippmenüüsse.
-
-3. Muutke viktoriinirakenduse [translations index.js faili](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js), et lisada oma keel.
-
-4. Lõpuks muutke KÕIKI viktoriinilinke oma tõlgitud README.md failides, et need viitaksid otse teie tõlgitud viktoriinile: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 muutub https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**AITÄH**
-
-Hindame teie pingutusi väga!
+Täname, et aitate kõiki õppijaid igas keeles.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

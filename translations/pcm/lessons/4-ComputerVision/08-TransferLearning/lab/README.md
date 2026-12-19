@@ -1,14 +1,14 @@
-# Classification of Oxford Pets using Transfer Learning
+# Classify Oxford Pets wit Transfer Learning
 
 Lab Assignment from [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
 
 ## Task
 
-Imagine say you wan develop one app for pet nursery wey go dey catalog all pets. One better feature for dat app na to fit sabi di breed from di photo. For dis assignment, we go use transfer learning to classify real-life pet images from [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset.
+Imagine say you need develop app for pet nursery to list all di pets. One big feature wey app like dis fit get na to automatically find di breed from photo. For dis assignment, we go use transfer learning to classify real-life pet pictures from [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset.
 
-## The Dataset
+## Di Dataset
 
-We go use di original [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset, wey get 35 different breeds of dogs and cats.
+We go use di original [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset, wey get 37 different breeds of dogs and cats.
 
 To download di dataset, use dis code snippet:
 
@@ -18,17 +18,17 @@ To download di dataset, use dis code snippet:
 !rm images.tar.gz
 ```
 
-## Stating Notebook
+## Notebook to Start
 
 Start di lab by opening [OxfordPets.ipynb](OxfordPets.ipynb)
 
-## Takeaway
+## Wetin You Go Learn
 
-Transfer learning and pre-trained networks dey help us solve real-world image classification problems easy. But, pre-trained networks dey work well for images wey be di same kind, and if we start to classify images wey dey very different (like medical images), di result fit no too good.
+Transfer learning and pre-trained networks dey help us solve real-world image classification problems fairly easily. But pre-trained networks dey work well on similar kinds of images, and if we start to classify very different images (for example, medical images), e likely say we go get much worse results.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don dey translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey 100% correct. Di original docu for di native language na di main correct source. For important information, e good make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

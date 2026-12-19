@@ -1,317 +1,245 @@
 # AGENTS.md
 
+Tehisintellekti algajatele mõeldud **AI for Beginners**. Lugege see fail läbi enne muudatuste tegemist. Käsitsi panustajad peaksid lugema ka faili [CONTRIBUTING.md](./CONTRIBUTING.md) .
+
+Viimati üle vaadatud: 2026-12-12. Kui uuem kuupäevaga allikas (teenusepakkuja olelusringi leht või teegi väljalaskemärkmed) on selle failiga vastuolus, kehtib uuem allikas. Seejärel värskendage seda faili.
+
+## Alati kehtivad reeglid
+
+1. **Ainult inglise keeles. Ärge kunagi muutke tõlkeid.** Kõik tõlked koostatakse automaatselt tööriistaga [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Ärge looge, muutke, nimetage ümber, teisaldage ega kustutage tõlgitud faile. Keele kohta tagasiside andmiseks võtke ühendust Co-op Translatori projektiga, mitte selle hoidlaga. Vt [Tõlked luuakse automaatselt](#translations-are-generated-automatically).
+2. **Ärge kasutage aegunud mudeleid.** Ükski näidetes, harjutustes, laboritöödes ega juhistes kasutatav mudel ei tohi olla aegunud, kasutuselt kõrvaldatud, pärandmudel ega eelvaates. Ideaalis peaks mudeli avaliku kättesaadavuse lõpuni olema jäänud vähemalt kuus kuud. Kui leiate aegunud mudeli, asendage see, seejärel käivitage uuesti ja parandage kõik koodinäited ning harjutused, kus seda kasutati, kuni need kõik töötavad. Vt [Mudelid peavad olema ajakohased ja toetatud](#models-must-be-current-and-supported).
+3. **Kirjeldage, mida käivitasite.** Käivitage tehtud muudatused. Märgistage iga kontroll `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` või `NOT RUN`ning ärge kunagi esitage üht teisena. Vt [Tõendid](#evidence-what-ran-and-what-did-not).
+4. **Kirjutage algajatele.** Kasutage lihtsaid sõnu ja lühikesi samme ning selgitage iga mõistet selle esmakordsel esinemisel.
+5. **Hoidke saladused ja privaatsed allikad hoidlast eemal.** Ärge lisage koodi, märkmikesse, salvestatud väljunditesse ega dokumentidesse võtmeid, tokeneid, lõpp-punkte, isikuandmeid ega privaatsete paketiallikate URL-e.
+6. **Küsige enne luba** enne sõltuvuse lisamist, õppetunni või märkmiku kustutamist, kursuse struktuuri muutmist või millegi redigeerimist kataloogis `.github/`.
+7. **Ärge tehke GitHubis push'i ega merge'i, ärge sulgege ega kommenteerige** välja arvatud juhul, kui teie koostööpartner seda palub.
+
 ## Projekti ülevaade
 
-AI for Beginners on põhjalik 12-nädalane, 24-õppetunniga õppekava, mis hõlmab tehisintellekti põhialuseid. See hariduslik repositoorium sisaldab praktilisi õppetunde Jupyter Notebookides, teste ja praktilisi laboreid. Õppekava hõlmab:
+AI for Beginners on tasuta 12-nädalane 24 õppetunniga õppekava. Iga õppetund sisaldab lugemismaterjale, Jupyteri märkmikke (paljud neist nii PyTorchi kui ka TensorFlow' jaoks/Keras), mõne teema puhul laboritöid ning viktoriini. Õppijad on algajad ja paljud neist on õpilased, kes teevad oma esimest projekti.
 
-- Sümboolne AI koos teadmiste esitluse ja ekspertsüsteemidega
-- Neuraalvõrgud ja süvaõpe TensorFlow ja PyTorch abil
-- Arvutinägemise tehnikad ja arhitektuurid
-- Loodusliku keele töötlemine (NLP), sealhulgas transformerid ja BERT
-- Spetsialiseeritud teemad: geneetilised algoritmid, tugevdusõpe, multiagent-süsteemid
-- AI eetika ja vastutustundliku AI põhimõtted
+Teemad: sümboolne tehisintellekt ja ekspertsüsteemid, närvivõrgud, arvutinägemine, loomuliku keele töötlemine, geneetilised algoritmid, süvaõpe tugevdusõppe abil, mitme agendi süsteemid ja tehisintellekti eetika. Valikulised lisad, mis kasutavad majutatud mudeleid, on õppetunni alguses sellest teada andnud, sest need võivad olla tasulised.
 
-**Peamised tehnoloogiad:** Python 3, Jupyter Notebookid, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (testirakenduse jaoks)
+Peamised tehnoloogiad: Python, Jupyter, PyTorch, TensorFlow ja Keras, OpenCV, scikit-learn, Gensim ja Hugging Face Transformers. Viktoriinirakendus kasutab Vue 3, Vite'i ja Playwrighti. Dokumentatsiooni sait on koostatud Docsify abil allikast `index.html` ja avaldatakse aadressil <https://microsoft.github.io/AI-For-Beginners/>.
 
-**Arhitektuur:** Haridusliku sisu repositoorium, kus Jupyter Notebookid on organiseeritud teemade kaupa, täiendatud Vue.js-põhise testirakenduse ja ulatusliku mitmekeelse toega.
+## Hoidla struktuur
 
-## Seadistamise käsud
-
-### Peamine arenduskeskkond (Python/Jupyter)
-
-Õppekava on loodud töötama Pythoniga ja Jupyter Notebookidega. Soovitatav lähenemine on kasutada minicondat:
-
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
-
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Alternatiiv: devcontaineri kasutamine
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Testirakenduse seadistamine
-
-Testirakendus on eraldi Vue.js rakendus, mis asub kaustas `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Arenduse töövoog
-
-### Töötamine Jupyter Notebookidega
-
-1. **Kohalik arendus:**
-   - Aktiveeri conda keskkond: `conda activate ai4beg`
-   - Käivita Jupyter: `jupyter notebook` või `jupyter lab`
-   - Liigu õppetundide kaustadesse ja ava `.ipynb` failid
-   - Käivita lahtrid interaktiivselt, et õppetundidega kaasa minna
-
-2. **VS Code Python laiendiga:**
-   - Ava repositoorium VS Code'is
-   - Paigalda Python laiendus
-   - VS Code tuvastab ja kasutab automaatselt conda keskkonda
-   - Ava `.ipynb` failid otse VS Code'is
-
-3. **Pilvearendus:**
-   - **GitHub Codespaces:** Klõpsa "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Kasuta README-s olevat Binderi märki, et käivitada brauseris
-   - Märkus: Binderil on piiratud ressursid ja mõned veebipääsu piirangud
-
-### GPU tugi edasijõudnud õppetundide jaoks
-
-Hilisemad õppetunnid saavad GPU kiirendusest märkimisväärset kasu:
-
-- **Azure Data Science VM:** Kasuta NC-seeria VM-e GPU toega
-- **Azure Machine Learning:** Kasuta GPU arvutusvõimalustega märkmikufunktsioone
-- **Google Colab:** Laadi märkmikud individuaalselt üles (pakub tasuta GPU tuge)
-
-### Testirakenduse arendus
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Testimisjuhised
-
-See on hariduslik repositoorium, mis keskendub õppesisule, mitte tarkvara testimisele. Traditsioonilist testikomplekti ei ole.
-
-### Valideerimise lähenemised:
-
-1. **Jupyter Notebookid:** Käivita lahtrid järjestikku, et kontrollida koodinäidete toimimist
-2. **Testirakenduse testimine:** Käsitsi testimine arendusserveri kaudu
-3. **Tõlgete valideerimine:** Kontrolli tõlgitud sisu kaustas `translations/`
-4. **Testirakenduse lintimine:** `npm run lint` kaustas `etc/quiz-app/`
-
-### Koodinäidete käivitamine:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Koodistiil
-
-### Pythoni koodistiil
-
-- Standardne Pythoni konventsioon haridusliku koodi jaoks
-- Selge ja loetav kood, mis eelistab õppimist optimeerimise asemel
-- Kommentaarid, mis selgitavad põhikontseptsioone
-- Jupyter Notebooki-sõbralik: lahtrid peaksid olema võimalikult iseseisvad
-- Õppetundide sisule ei kehti ranged lintimisnõuded
-
-### JavaScript/Vue.js (testirakendus)
-
-- ESLinti konfiguratsioon kaustas `etc/quiz-app/package.json`
-- Käivita `npm run lint`, et kontrollida ja automaatselt parandada probleeme
-- Vue 2.x konventsioonid
-- Komponentidel põhinev arhitektuur
-
-### Failide organiseerimine
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Ehitamine ja juurutamine
+| Osa | Kaust | Õppetunnid |
+|---|---|---|
+| Seadistamine | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Sissejuhatus | `lessons/1-Intro/` | 01 Tehisintellekti sissejuhatus ja ajalugu |
+| II. Sümboolne tehisintellekt | `lessons/2-Symbolic/` | 02 Teadmiste esitamine ja ekspertsüsteemid |
+| III. Närvivõrgud | `lessons/3-NeuralNetworks/` | 03 Perceptron, 04 Oma raamistik, 05 PyTorch, Keras ja üleõppimine |
+| IV. Arvutinägemine | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN-id, 08 Ülekandeõpe, 09 Autokodeerijad ja VAE-d, 10 GAN-id ja stiiliülekanne, 11 Objektituvastus, 12 Segmenteerimine, 12a valikuline MAI pildilabor (`X1-MAIVision`, majutatud, tasuline) |
+| V. Loomuliku keele töötlemine | `lessons/5-NLP/` | 13 Teksti esitamine, 14 Manused, 15 Keelemudeldus, 16 RNN-id, 17 Generatiivsed võrgud, 18 Transformerid ja BERT, 19 Nimega üksuste tuvastamine, 20 Suured keelemudelid |
+| VI. Muud meetodid | `lessons/6-Other/` | 21 Geneetilised algoritmid, 22 Süvaõpe tugevdusõppe abil, 23 Mitme agendi süsteemid |
+| VII. Eetika | `lessons/7-Ethics/` | 24 Tehisintellekti eetika ja vastutustundlik tehisintellekt |
+| VIII. Lisad | `lessons/X-Extras/` | 25 Multimodaalsed võrgud, CLIP ja VQGAN (`X1-MultiModal`). Valikulised laboritööd: Foundry Local (`X2-FoundryLocal`, töötab teie arvutis), Microsoft Foundry (`X3-Foundry`, majutatud, tasuline) ja manused kohaliku mudeliga (`X4-Embeddings`) |
 
-### Jupyteri sisu
+Õppetunni kaust sisaldab tavaliselt faili `README.md`, üht või mitut märkmikku (`*.ipynb`)ja mõnikord ka `lab/` kausta, millel on oma `README.md`. Juuretaseme [README.md](./README.md) sisaldab autoriteetset õppetundide tabelit koos linkidega.
 
-Ehitamisprotsessi ei ole vaja - Jupyter Notebookid käivitatakse otse.
+## Tõlked luuakse automaatselt
 
-### Testirakendus
+Kõik selle kursuse tõlked koostab automaatselt [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) ingliskeelsest allikast. Käsitlege iga tõlgitud faili genereeritud väljundina.
+
+**Ärge muutke tõlkeid käsitsi.** Ärge kunagi looge, muutke, nimetage ümber, teisaldage, vormindage ümber ega kustutage järgmist:
+
+- `translations/` ja `translated_images/` hoidla juurkaustas.
+- Kõik muud kaustad nimega `translations`, näiteks `lessons/1-Intro/translations/` ja `etc/quiz-app/src/assets/translations/`. Viimane sisaldab oma `en/` kaustas ka genereeritud ingliskeelse viktoriini andmeid.
+- Kõik failid, mille nimes on keelekood, näiteks `README.ja.md`.
+
+Järgmine tõlkija käivitamine kirjutab käsitsi tehtud muudatused üle ning need põhjustavad keelte lahknemist.
+
+| Leidsite | Mida teha |
+|---|---|
+| Vea ingliskeelses õppetunnis, märkmikus või viktoriiniküsimuses | Parandage ingliskeelne lähtetekst siin pull request'is. Tõlked järgnevad automaatselt. |
+| Vale või ebaloomulik sõnastus, vigane vorming või tõlkimata tekst mõnes keeles | Ärge parandage tõlgitud faili. Avage probleem Azure'i projektis [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Kasutage **Tõlketagasiside** vormi. |
+| Uue keele lisamise taotlus | Avage probleem Azure'i projektis/co-op-translator, kasutades **Keeletoe taotlus** vormi. Seal on loetletud [toetatud keeled](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) . |
+| Genereeritud viktoriini JSON näib olevat vale või aegunud | Muutke ingliskeelset lähteteksti `etc/quiz-src/questions-en.txt`. Märkige pull request'is, et haldur peab JSON-i uuesti genereerima käsuga `etc/quiz-src/qzmkjson.py`. Ärge muutke JSON-i. |
+
+Reeglid agentidele:
+
+- Jätke need kaustad kõigist otsingu-, asendus-, vormindus-, lingikontrolli-, märkmiku käivitamise ja hetkeseisupiltide võrdluse toimingutest välja. Kokku sisaldavad need üle 90% jälgitavatest failidest, seega on filtreerimata otsing kogu hoidlas aeglane ja mürarikas.
+- Kui keegi palub teil tõlgitud faili redigeerida, selgitage seda põhimõtet ja suunake ta selle asemel Co-op Translatori probleemide juurde.
+- Enne töö lõpetamist käivitage `git diff --name-only origin/main...HEAD` ja veenduge, et ükski tee ei sisaldaks `translations` ega `translated_images`.
+- Tõlkeid vältivaks kloonimiseks kasutage hoidla juur-README-s kirjeldatud hajusat väljavõtet.
+
+## Mudelid peavad olema ajakohased ja toetatud
+
+See kursus õpetab päris mudelite abil, seega on õppetund, milles nimetatakse kasutuselt kõrvaldatud mudelit, vigane õppetund. Need reeglid kehtivad iga mudeli kohta, mida **koodinäide, harjutus, laboritöö, ülesanne või juhis „proovi ise“** palub õppijal kasutada, olenemata sellest, kas mudel on majutatud või töötab kohapeal.
+
+### Nõuded
+
+1. **Pole aegunud.** Mudel ei tohi teenusepakkuja enda olelusringi dokumentatsiooni kohaselt olla aegunud, aegumas, kasutuselt kõrvaldatud, pärandmudel ega eelvaates. Sobivad ainult üldiselt kättesaadavad mudelid.
+2. **Ideaalis vähemalt kuus kuud kättesaadavust.** Teenusepakkuja peaks avaldama, et mudel jääb kättesaadavaks vähemalt kuueks kuuks pärast selle kontrollimise kuupäeva. Kontrollimise kuupäevast kuus kalendrikuud hilisem kuupäev on piir, ning nii mudeli aegumise kui ka kasutuselt kõrvaldamise kuupäev peaksid olema sellest hilisemad. Kui kontrollisite mudelit 2026-12-11, on piirkuupäev 2027-06-11. Kui mudeli kasutusaega on vähem järel, valige mõni muu mudel. Jätke see alles ainult juhul, kui haldur nõustub pull request'is ning õppetunnis on märgitud, millal mudel kasutuselt kõrvaldatakse.
+3. **Tõendid, mitte mälu.** Teie teadmised mudelite nimede, versioonide ja kasutuselt kõrvaldamise kuupäevade kohta on aegunud. Lugege teenusepakkuja ajakohast olelusringi lehte ja märkige üles mudeli täpne nimi ja versioon, piirkond ja juurutustüüp, kui need on olulised, allika link, kontrollimise kuupäev, etapp ning aegumise ja kasutuselt kõrvaldamise kuupäevad. Kui teenusepakkuja kuupäevi ei avalda, märkige mudel `UNVERIFIED` ja eelistage mudelit, mille kohta need andmed on olemas.
+4. **Täpsed identifikaatorid.** Nimetage mudeli täpne nimi ja versioon. Ärge tuginege `latest`, `default` või `auto` pseudonüümidele ega juurutusnimele, mis võib märkamatult viidata teisele mudelile.
+5. **Mudelid koodis, võimalused proosas.** Kirjeldage selgitavas tekstis, mida teatud tüüpi mudel teeb, ja lisage link teenusepakkuja mudelikataloogile. Kui õppetunnis tuleb mudel nimetada, lisage selle kõrvale „kontrollitud <date>“.
+6. **Arvesse lähevad ka avatud kaaludega mudelid ja teegid.** Kontrollpunkt on kättesaadav ainult siis, kui saate endiselt alla laadida kinnitatud versiooni ja laadida selle sisse kinnitatud teegi versiooniga. Tugi lõpetanud teek, eemaldatud allalaadimislink või hooldamata pakett on aegunud sõltuvus. Kasutage kaalude laadimiseks teegi praegust API-t.
+
+### Ajaloolised mainimised pole näited
+
+Kui lause kirjeldab ajalugu („GPT-3 ilmus 2020. aastal“), jätke algne nimi alles. Kui lugeja võib pidada seda tänapäeval kasutatavaks mudeliks, öelge, et see on ajalooline või kasutuselt kõrvaldatud. Kui õppetunnis nimetatakse mudelit näitena, mida õppija saab käivitada või kopeerida, uuendage seda ja kontrollige näidet.
+
+### Aegunud mudeli leidmisel
+
+1. **Leidke kõik kasutuskohad** ingliskeelsest sisust: märkmikukood ja salvestatud väljundid, skriptid, õppetundide tekstid, laboritööd ja ülesanded, viktoriiniküsimused kataloogis `etc/quiz-src/questions-en.txt`, diagrammid ja nende kirjeldused, nõuete failid, konfiguratsioon ning teegi väljakutsetesse peidetud vaikeväärtused. Jätke tõlgitud kaustad vahele.
+2. **Valige asendus** teenusepakkuja enda dokumentatsiooni põhjal: üldiselt kättesaadav mudel, mille kasutusaega on ideaaljuhul jäänud kuus kuud või rohkem, ning võimaluse korral sama juurdepääsutee ja hinnastusega. Kui juurdepääsutee või hind muutub, öelge seda õppetunnis.
+3. **Uuendage kõike, kus mudelit mainitakse:** kood, proosa, eeldatavad väljundid, ekraanipildid, diagrammid ja nende alternatiivtekstid, viktoriiniküsimused ja vastused, kõvakodeeritud nimed, piirangud ning hinnad.
+4. **Kontrollige uuesti, kuni kõik töötab.** Käivitage asendusmudelit kasutav koodinäide, märkmik, harjutus ja laboritöö algusest lõpuni värskes keskkonnas. Ärge jätke ühtegi lahtrit vahele ega jätke alles aegunud salvestatud väljundeid. Kontrollige, et väljundid vastaksid tekstis kirjeldatule, harjutuse algkood ja lahendused töötaksid ning laboritöö eesmärki oleks endiselt võimalik saavutada. Näide pole valmis enne, kui see täielikult töötab. Kui te ei saa seda käivitada (tasulise või piiratud juurdepääsu tõttu), märkige see `NOT RUN`, selgitage põhjust ja paluge halduril see enne ühendamist käivitada. Ärge kunagi kirjutage „peaks töötama“.
+5. **Käivitage olelusringi eelkontroll** ja lisage selle ülevaatuskirje pull request'i.
+6. **Märkige muudatus üles failis** failis [changelog.md](./changelog.md) ning värskendage „kontrollitud“ kuupäevi.
+
+### Eelkontrolli tööriistad
+
+Asukohas [jne/model-preflight](./etc/model-preflight/README.md) olevad tööriistad kasutavad ainult Pythoni standardteeki ega tee võrgupäringuid. Esitage olelusringi eelkontrollile kaks JSON-faili: näidete loend ning teenusepakkuja dokumentatsioonist kopeeritud olelusringi kirjed:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Dokumentatsiooni sait
+Viitekuupäev on tänane kuupäev (UTC järgi). Varasema kontrolli kordamiseks lisage `--reference-date YYYY-MM-DD` . Väljumiskood 0 tähendab ACCEPTED, 1 tähendab REJECTED ja 2 tähendab NOT EXECUTED (midagi pole tõestatud; see ei ole heakskiit). Tööriist lükkab tagasi mudeli, mille aegumise või kasutuselt kõrvaldamise kuupäev on piirkuupäeval või sellest varasem, ning aktsepteerib ainult üldiselt kättesaadavaid mudeleid. `etc/model-preflight/foundry_local_preflight.py` kontrollib, kas Foundry Locali pseudonüümi võib õppetunnis kasutada. Aktsepteeritud tulemus on kuupäevaga kirje, mitte garantii: käivitage kontroll uuesti enne ühendamist, iga kuu ning kohe pärast teenusepakkuja teadet. Heakskiidetud mudelite loendit teadlikult ei ole.
 
-Repositoorium kasutab dokumentatsiooni jaoks Docsifyt:
-- `index.html` toimib sissepääsupunktina
-- Ehitamist ei ole vaja - teenindatakse otse GitHub Pages kaudu
-- Juurdepääs: https://microsoft.github.io/AI-For-Beginners/
+## Seadistamine ja käivitamine
 
-## Kaastöö juhised
+- Kasuta Python 3.11 või 3.12. Fikseeritud TensorFlow, Keras ja Gensim versioonid ei installi teiste väljalasetega (vaata [troubleshoot.md](./troubleshoot.md)). Järgi juhiseid failis [how-to-run.md](./lessons/0-course-setup/how-to-run.md) kursuse keskkonna loomiseks failist `environment.yml` ja `requirements.txt`. Kasuta `.devcontainer/` Codespacesi jaoks ja `binder/` Binderi jaoks, mille ressursid on piiratud.
+- Kasuta iga ühildumatu sõltuvuste pinu jaoks eraldi keskkonda, näiteks TensorFlow ja Kerase õppetundide ning PyTorchi NLP-õppetundide jaoks. Ära sega neid kokku, et kõike ühe käsuga käivitada.
+- Õppetundidel võib olla oma `requirements.txt`. Paigalda see enne õppetunni käivitamist.
+- Märkmikud laadivad esimesel käivitamisel alla andmed ja mudelid, võivad kirjutada faile õppetunni kausta ning võivad protsessoriga kaua töötada. Loe kood kõigepealt läbi, käivita korraga üks ressursimahukas märkmik ja määra igale lahtrile ajalimiit. Ära lisa allalaaditud andmeid versioonihaldusse.
+- GPU kasutamise abi: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` ja `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow ei kasuta GPU-d algupärases Windowsis. GPU kasutamiseks kasuta WSL2-te, Azure Machine Learningut või Google Colabi.
+- Veel lahendusi leiad failist [troubleshoot.md](./troubleshoot.md).
 
-### Pull Request protsess
+## Testimine ja CI
 
-1. **Pealkirja formaat:** Selged ja kirjeldavad pealkirjad, mis kirjeldavad muudatust
-2. **CLA nõue:** Microsofti CLA peab olema allkirjastatud (automaatne kontroll)
-3. **Sisu juhised:**
-   - Säilita hariduslik fookus ja algajasõbralik lähenemine
-   - Testi kõiki koodinäiteid märkmikes
-   - Veendu, et märkmikud töötavad algusest lõpuni
-   - Uuenda tõlkeid, kui muudate ingliskeelset sisu
-4. **Testirakenduse muudatused:** Käivita `npm run lint` enne commitimist
+Käivita käsud hoidla juurkaustast.
 
-### Tõlgete kaastöö
+| Mida | Käsk | Vajalikud sõltuvused |
+|---|---|---|
+| Märkmikute testimise taristu testid | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Mudelite eelkontrolli testid | `python -m unittest discover -s etc/model-preflight/tests -v` | Ainult standardteek. Töötab Pythoniga 3.10–3.15. |
+| NLP abifunktsioonide testid | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Üks valikuline ühilduvustest jäetakse vahele, kui torchtext pole paigaldatud. |
+| Ühilduvuskontrolli testid | `python -m unittest discover -s etc/compat-check/tests -v` | Ainult standardteek. Kontrollija ise vajab paketiregistriga ühenduse loomiseks võrguühendust. Vaata [etc/compat-check/README.md](./etc/compat-check/README.md). |
+| MAI pildilabori testid | `cd lessons/4-ComputerVision/X1-MAIVision`, seejärel `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` selles kaustas. Testid töötavad võrguühenduseta ja kasutavad näivserverit. |
+| Foundry Locali labori testid | `cd lessons/X-Extras/X2-FoundryLocal`, seejärel `python -W error -m unittest discover -s tests -v` | Ainult standardteek. Testid töötavad võrguühenduseta ja kasutavad näivmudelit. |
+| Microsoft Foundry labori testid | `cd lessons/X-Extras/X3-Foundry`, seejärel `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` selles kaustas, Pythoniga 3.11–3.14. Testid töötavad võrguühenduseta: Azure'i kontot, sisselogimist ega võrguühendust pole vaja. |
+| Manustuste labori testid | `cd lessons/X-Extras/X4-Embeddings`, seejärel `python -W error -m unittest discover -s tests -v` | Ainult standardteek. Testid töötavad võrguühenduseta ja kasutavad näiv-SDK-d. |
+| Viktoriinirakendus | `cd etc/quiz-app`, seejärel `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Tõlked tehakse automaatselt GitHub Actionsi kaudu, kasutades co-op-translatorit
-- Käsitsi tõlked lähevad kausta `translations/<language-code>/`
-- Testide tõlked kausta `etc/quiz-app/src/assets/translations/`
-- Toetatud keeled: üle 40 keele (vt README täieliku loendi jaoks)
-
-### Aktiivsed kaastöövaldkonnad
-
-Vaata `etc/CONTRIBUTING.md` praeguste vajaduste jaoks:
-- Süva tugevdusõppe sektsioonid
-- Objektituvastuse täiustused
-- Näidete lisamine nimeüksuste tuvastamiseks
-- Kohandatud embeddingu treeningnäidised
-
-## Keskkonna konfiguratsioon
-
-### Nõutavad sõltuvused
+Käivita märkmik ja salvesta tõendid testimise taristuga. See kasutab selle käivitamiseks kasutatavat Pythonit, salvestab käivitatud koopiad ja JSON-aruande ega ole liivakast, seega loe märkmik kõigepealt läbi. Vali `--output` kaust väljaspool töökoopiat:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Keskkonnamuutujad
+Lisa `--mode smoke --max-cells 2` kiireks impordikontrolliks ja `--timeout <seconds>` iga lahtri käitusaja piiramiseks. Vaata [etc/notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Põhikasutuseks ei ole vaja spetsiaalseid keskkonnamuutujaid.
+GitHub Actions kasutab `.github/workflows/`: `codeql.yml` (CodeQL-i Actionsi, JavaScripti/TypeScripti ja Pythoni jaoks), `notebook-security.yml` (märkmike turvakontrolliks Ruffi), `quiz-security.yml` (viktoriinirakenduse paigaldus-, audit- ja Playwrighti teste) ning `scorecard.yml` (OpenSSF Scorecardi). Dependabot pakub GitHub Actionsi, npm-i ja pipi uuendusi. Ära ühenda ühtegi sõltuvuse uuendust, kui selle kontrollid pole edukad; suure versiooniuuenduse korral küsi hooldajalt nõu.
 
-Azure'i juurutuste jaoks (testirakendus):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (Azure määrab automaatselt)
+## Tõendid: mida käivitati ja mida mitte
 
-## Silumine ja tõrkeotsing
+Märgista iga raporteeritud kontroll täpselt ühega neist siltidest:
 
-### Levinud probleemid
+| Silt | Tähendus |
+|---|---|
+| `EXECUTED-FULL` | Kõik koodilahtrid või skriptid käivitati nimetatud keskkonnas algusest lõpuni, ühtegi lahtrit vahele jätmata, ja tulemused vaadati läbi. |
+| `EXECUTED-SMOKE` | Käivitati ainult esimesed lahtrid või kasutati vähendatud andmestikku või epohhide arvu. See näitab, et importimine ja seadistus toimivad. See ei tõenda, et treenimine või hindamine toimib. |
+| `STATIC-ONLY` | Kood loeti läbi, lintiti või otsiti sellest midagi, kuid seda ei käivitatud. |
+| `NOT RUN` | Ei käivitatud. Ütle, miks. |
 
-**Probleem:** Conda keskkonna loomine ebaõnnestub
-- **Lahendus:** Uuenda esmalt condat: `conda update conda -y`
-- Veendu, et kettaruumi oleks piisavalt (soovitatav 50GB)
+Reeglid:
 
-**Probleem:** Jupyteri kernelit ei leitud
-- **Lahendus:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Nimeta käsk, operatsioonisüsteem, Pythoni versioon ja võtmetähtsusega pakettide versioonid. Ühes keskkonnas edukas kontroll ei tõenda, et see toimib ka teises.
+- Töötav märkmik ei tõenda, et mudel on hea. Vaata mõõdikuid ja graafikuid.
+- Sea juhuarvude seemned, et järgmine käivitus annaks sama tulemuse, või ütle, et tulemus võib muutuda.
+- Salvestatud märkmikuväljundid peavad pärinema praeguse koodi tegelikust käivitusest. Ära muuda väljundeid käsitsi. Kui sa ei saa märkmikku uuesti käivitada, jäta selle väljundid muutmata ja ütle seda.
+- Kui kaks allikat on vastuolus, eelista uuemat kuupäevaga allikat. Viita selle kuupäevale.
 
-**Probleem:** GPU ei tuvastatud märkmikes
-- **Lahendus:** 
-  - Kontrolli CUDA paigaldust: `nvidia-smi`
-  - Kontrolli PyTorchi GPU-d: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Kontrolli TensorFlow GPU-d: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Stiil ja tavad
 
-**Probleem:** Testirakendus ei käivitu
-- **Lahendus:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Hääl.** Sõbralik ja otsekohene. Lühikesed laused. Selgita iga terminit esmakordsel kasutamisel. Too enne abstraktset selgitust konkreetne näide.
+- **Kood.** Selge ja loetav kood on tähtsam kui nutikas või kiire kood. Lisa kommentaare, mis selgitavad ideed, mitte süntaksit. Hoia märkmiku lahtrid võimaluse korral iseseisvana. Ära kasuta absoluutseid radu. Pane kood tööle Windowsis, macOS-is ja Linuxis: eelista Pythonit (`urllib`, `zipfile`) shellikäskudele, nagu `!wget`.
+- **Märkmikud.** Säilita olemasolev `nbformat` ja lahtrite järjestus. Hoia muudatused väikesed ning ära salvesta tervet märkmikku uuesti ainult ühe lahtri muutmiseks. Pärast märkmiku redigeerimist väljaspool Jupyterit kontrolli käsuga, et see oleks endiselt korrektne `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Kasuta hoidlas suhtelisi linke ja kirjeldavat lingiteksti, mitte kunagi teksti „klõpsa siin”. Igal pildil peab olema alternatiivtekst, mis kirjeldab selle sisu. Hoia pealkirjad õiges järjestuses. Kasuta LF-reavahetusi.
+- **Viktoriinirakendus.** ESLint on seadistatud failis `etc/quiz-app`. Käivita `npm run lint` enne sissekandmist.
+- **Lingid.** Enne lingi lisamist või alles jätmist kontrolli, kas see avaneb. Asenda mittetöötavad lingid toimiva allikaga või eemalda need ja ütle, miks.
 
-**Probleem:** Binder aegub või blokeerib allalaadimised
-- **Lahendus:** Kasuta GitHub Codespacesi või kohalikku seadistust parema ressursikasutuse jaoks
+## Levinud komistuskivid vana märkmiku uuendamisel
 
-### Mälu probleemid
+- **Shellikäsklused.** `!wget`, `!tar` ja `!ls` ei tööta Windowsis.
+- **Aegunud andmeallikad.** Paljud andmestikud ja mudelite kaalud on mujale kolitud. Katseta allalaadimist tühjast kaustast.
+- **Juhuarvudega määramata tulemused.** Igal käivitusel muutuv täpsus ajab algajad segadusse ja muudab koodi ülevaatamise võimatuks.
+- **Keras 3.** Moodul `keras.layers.experimental.preprocessing` ja kasuta `keras.layers.TextVectorization` ning teisi ajakohaseid kihte.
+- **Gymilt Gymnasiumile.** `reset()` tagastab `(observation, info)` ja `step()` tagastab viis väärtust, `terminated` ning `truncated` asemel `done`.
+- **NumPy.** `np.int`, `np.float` ja `np.bool` eemaldati. Kasuta `int`, `float` ja `bool`.
+- **TorchVision.** Kasuta `weights=...` aegunud `pretrained=True`.
+- **Gensim 4.** `size` muutus `vector_size`, `iter` muutus `epochs` ja `wv.vocab` muutus `wv.key_to_index`.
+- **torchtext.** Seda enam ei hooldata ja praeguste PyTorchi versioonide jaoks pole järke. 13. õppetund kasutab standardteegi abifunktsiooni `lessons/5-NLP/13-TextRep/nlpdata.py` selle asemel.
+- **Aegunud väljundid.** Vana tulemust kirjeldav tekst või varasemast käivitusest pärit graafik on viga.
 
-Mõned õppetunnid nõuavad märkimisväärset RAM-i (soovitatav 8GB+):
-- Kasuta pilve VM-e ressursimahukate õppetundide jaoks
-- Sulge muud rakendused mudelite treenimise ajal
-- Vähenda märkmikes batch-suurusi, kui mälu otsa saab
+## Tõmbepäringud
 
-## Täiendavad märkused
+- Ava tõmbepäringud haru `main`. Hoia iga päring ühe loogilise muudatuse piires ja selgita, miks selle tegid. Lisa link seotud probleemile. Kirjuta „Relates to #123”, välja arvatud juhul, kui muudatus lahendab probleemi täielikult.
+- Kirjelda päringu selgituses, milliseid mudeleid kontrollisid koos eelkontrolli tõendiga ning millised kontrollid koos tõendussiltidega käivitasid.
+- Ainult ingliskeelsed failid. Tõlgitud faile muutev tõmbepäring suletakse ja sellele viidatakse tõlkepoliitikas.
+- Kinnita sõltuvused täpsetele versioonidele. Hoia failid `requirements.txt` ja `.devcontainer/requirements.txt` identsena. Binderil on oma fail `binder/requirements.txt`. Kasuta avalikke registriesid (PyPI ja npm) nõuete- ja lukustusfailides. Ära kunagi lisa versioonihaldusse mandaate ega privaatsete paketiallikate URL-e.
+- Ära muuda loodud viktoriini JSON-faili. Muuda faili `etc/quiz-src/questions-en.txt` ja ütle seda tõmbepäringu kirjelduses.
+- Kõik, mis asub kaustas `.github/`või `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` ja `CODE_OF_CONDUCT.md`vajab hooldaja ülevaatust. Ära kunagi ühenda sellist muudatust omal käel.
+- Lisa rida faili [changelog.md](./changelog.md) kui õppijad muudatust märkavad.
+- Suured muudatused vajavad esmalt probleemi kirjeldust: uus õppetund või projekt, uus sõltuvus või tööriist, saidi või järgu muudatused ning mitut õppetundi hõlmavad ümberkirjutused.
 
-### Kursuse juhendajatele
+## Hooldusdokumendid
 
-- Vaata `lessons/0-course-setup/for-teachers.md` õpetamisjuhiste jaoks
-- Õppetunnid on iseseisvad ja neid saab õpetada järjestikku või individuaalselt valida
-- Hinnanguline kestus: 12 nädalat, 2 õppetundi nädalas
+| Fail | Eesmärk |
+|---|---|
+| [changelog.md](./changelog.md) | Muudatused, alustades uusimatest, koos linkidega õppetundidele. |
+| [study_guide.md](./study_guide.md) | Õppija juhend, mis sisaldab asukohti, ajakulu ja levinud probleeme. Uuenda seda, kui õppetunnid, lisamaterjalid või seadistustoimingud muutuvad. |
+| [troubleshoot.md](./troubleshoot.md) | Õppijatele mõeldud seadistus- ja käitamisprobleemide lahendused. |
+| [etc/CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Teemad, mille puhul on kaastööd eriti oodatud. |
+| [etc/TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Tõlkepoliitika. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Kust saada abi, kuidas teatada turvanõrkusest ja millised on kogukonna ootused. |
 
-### Pilveressursid
+## Enne lõpetamist
 
-- **Azure for Students:** Tasuta krediidid saadaval tudengitele
-- **Microsoft Learn:** Täiendavad õpiteed, mis on lingitud kogu kursuse jooksul
-- **Binder:** Tasuta, kuid piiratud ressursid ja mõned võrgupiirangud
+- [ ] Muudeti ainult ingliskeelseid faile ja ükski failitee ei sisalda `translations` ega `translated_images`.
+- [ ] Iga muudetud näidise mudel on tõendite alusel ajakohane. Asendatud mudelit on uuesti valideeritud ning kõik seda kasutavad näited ja harjutused töötavad.
+- [ ] Iga kontrolli juures on esitatud selle tõendussilt.
+- [ ] `git diff --check` on korras ja iga uus link avaneb.
+- [ ] Koodis, märkmikes ega salvestatud väljundites pole saladusi, lõpp-punkte ega isikuandmeid.
+- [ ] Muudatuste logi on uuendatud, kui õppijad muudatust märkavad.
 
-### Koodi käivitamise valikud
+## Abi ja juhtimine
 
-1. **Kohalik (soovitatav):** Täielik kontroll, parim jõudlus, GPU tugi
-2. **GitHub Codespaces:** Pilvepõhine VS Code, hea kiireks juurdepääsuks
-3. **Binder:** Brauseripõhine Jupyter, tasuta, kuid piiratud
-4. **Azure ML märkmikud:** Ettevõtte valik GPU toega
-5. **Google Colab:** Laadi märkmikud individuaalselt üles, saadaval tasuta GPU tase
-
-### Töötamine märkmikega
-
-- Märkmikud on loodud lahtrite kaupa käivitamiseks õppimise eesmärgil
-- Paljud märkmikud laadivad esmakordsel käivitamisel andmekogumeid (võib võtta aega)
-- Mõned mudelid vajavad GPU-d mõistliku treeninguaja saavutamiseks
-- Eeltreenitud mudeleid kasutatakse võimalusel, et vähendada arvutusnõudeid
-
-### Jõudluse kaalutlused
-
-- Hilisemad arvutinägemise õppetunnid (CNN-id, GAN-id) saavad kasu GPU-st
-- NLP transformeri õppetunnid võivad vajada märkimisväärset RAM-i
-- Nullist treenimine on hariduslik, kuid aeganõudev
-- Ülekandeõppe näited vähendavad treeninguaega
+Kasuta vigade ja soovide jaoks GitHub Issuesit, [GitHub Discussionsi](https://github.com/microsoft/AI-For-Beginners/discussions) ja [Microsoft Foundry Discordi](https://discord.gg/nTYy5BXMWG) küsimuste jaoks ning [SECURITY.md](./SECURITY.md) haavatavusest privaatselt teatamiseks. See projekt järgib käitumisjuhendit [Microsoft Open Source Code of Conduct](./CODE_OF_CONDUCT.md). Kaastöö tegemiseks on vaja Microsoft Contributor License Agreementi.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

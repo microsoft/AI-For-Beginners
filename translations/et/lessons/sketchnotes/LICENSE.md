@@ -1,436 +1,430 @@
-Attribution-ShareAlike 4.0 International
+Autorile viitamine&#45;Jagamine samadel tingimustel 4&#46;0 Rahvusvaheline
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") ei ole advokaadibüroo ning
-ei paku õiguslikke teenuseid ega juriidilist nõu. Litsentside levitamine
-Creative Commons avalike litsentside levitamine ei loo advokaadi-kliendi ega
-muud suhet. Creative Commons teeb oma litsentsid ja seotud
-informatsiooni kättesaadavaks "nagu on" alusel. Creative Commons ei anna mingeid
-garantiisid seoses oma litsentsidega, ühegi all nende
-tingimuste alusel litsentseeritud materjaliga ega ühegi seotud teabega.
-Creative Commons keeldub kõikidest kohustustest kahjude osas, mis tulenevad nende kasutamisest kuni
-kõige suurema lubatud ulatuseni.
+Creative Commons Corporation („Creative Commons”) ei ole advokaadibüroo ega
+osuta õigusteenuseid ega anna õigusnõu&#46; Creative Commonsi avalike
+litsentside levitamine ei loo advokaadi ja kliendi suhet ega muud
+suhet&#46; Creative Commons teeb oma litsentsid ja nendega seotud teabe
+kättesaadavaks „olemasoleval kujul”&#46; Creative Commons ei anna
+garantiisid oma litsentside, nende tingimuste alusel litsentsitud
+materjalide ega nendega seotud teabe kohta&#46; Creative Commons
+ütleb maksimaalses võimalikus ulatuses lahti kogu vastutusest nende
+kasutamisest tuleneva kahju eest&#46;
 
-Using Creative Commons Public Licenses
+Creative Commonsi avalike litsentside kasutamine
 
-Creative Commonsi avalikud litsentsid pakuvad standardset tingimuste ja
-sätete komplekti, mida loojad ja teised õiguste omanikud võivad kasutada jagamiseks
-originaaltööde ja muu autoriõiguse alla kuuluva materjali
-ja teatud muude õiguste, mis on allpool avalikus litsentsis täpsustatud. Järgmised
-kaalutlused on ainult informatiivse iseloomuga, ei ole
-ammendavad ega kuulu meie litsentside koosseisu.
+Creative Commonsi avalikud litsentsid pakuvad standardseid tingimusi,
+mida autorid ja muud õiguste omajad võivad kasutada oma
+originaalteoste ja muude autoriõigusega ning teatavate allpool
+nimetatud avalikus litsentsis sätestatud muude õigustega kaitstud
+materjalide jagamiseks&#46; Järgmised kaalutlused on üksnes teavitamise
+eesmärgil, need ei ole ammendavad ega moodusta osa meie litsentsidest&#46;
 
-     Mõtlemisvõtud litsentsiandjatele: Meie avalikud litsentsid on
-     mõeldud kasutamiseks nende poolt, kellel on volitus anda avalikkusele
-     luba kasutada materjali viisil, mis muidu oleks piiratud autoriõiguse ja
-     teatud muude õigustega. Meie litsentsid on
-     tühistamatud. Litsentsiandjad peaksid valitud litsentsi tingimusi enne selle rakendamist läbi lugema ja mõistma.
-     enne selle rakendamist.
-     Litsentsiandjad peaksid samuti hankima kõik vajalikud õigused enne
-     meie litsentside rakendamist, et avalikkus saaks materjali oodatud viisil uuesti kasutada.
-     Litsentsiandjad peaksid selgelt märkima kõik materjalid, mis ei kuulu litsentsi alla.
-     See hõlmab muid CC-
-     litsentseeritud materjale või materjale, mida kasutatakse autoriõiguse erandi või piirangu alusel
-     . Rohkem kaalutlusi litsentsiandjatele:
+     Considerations for licensors: Our public licenses are
+     intended for use by those authorized to give the public
+     permission to use material in ways otherwise restricted by
+     copyright and certain other rights. Our licenses are
+     irrevocable. Licensors should read and understand the terms
+     and conditions of the license they choose before applying it.
+     Licensors should also secure all rights necessary before
+     applying our licenses so that the public can reuse the
+     material as expected. Licensors should clearly mark any
+     material not subject to the license. This includes other CC-
+     licensed material, or material used under an exception or
+     limitation to copyright. More considerations for licensors:
 	wiki.creativecommons.org/Considerations_for_licensors
 
-     Avalikkuse jaoks mõeldud kaalutlused: Ühe meie avaliku litsentsi kasutamisel annab litsentsiandja avalikkusele loa
-     kasutada litsentseeritud materjali
-     vastavalt täpsustatud tingimustele. Kui
-     litsentsiandja luba ei ole mingil põhjusel vajalik—näiteks
-     seoses mõne rakenduva erandi või piiranguga autoriõiguse
-     puhul—siis seda kasutust litsents ei reguleeri. Meie
-     litsentsid annavad üksnes õigused autoriõiguse ja teatud
-     teiste õiguste osas, mida litsentsiandja võib anda. Litsentseeritud
-     materjali kasutamine võib siiski olla piiratud muudel
-     põhjustel, sealhulgas sellepärast, et teistel võivad olla autoriõigused või muud
-     õigused selles materjalis. Litsentsiandja võib teha erisoove,
-     näiteks nõuda, et kõik tehtud muudatused oleksid märgistatud või kirjeldatud.
-     Kuigi meie litsentsid seda ei nõua, soovitatakse teil
-     neid soove mõistlikul juhul austada. Rohkem kaalutlusi
-     avalikkusele:
+     Considerations for the public: By using one of our public
+     licenses, a licensor grants the public permission to use the
+     licensed material under specified terms and conditions. If
+     the licensor's permission is not necessary for any reason--for
+     example, because of any applicable exception or limitation to
+     copyright--then that use is not regulated by the license. Our
+     licenses grant only permissions under copyright and certain
+     other rights that a licensor has authority to grant. Use of
+     the licensed material may still be restricted for other
+     reasons, including because others have copyright or other
+     rights in the material. A licensor may make special requests,
+     such as asking that all changes be marked or described.
+     Although not required by our licenses, you are encouraged to
+     respect those requests where reasonable. More_considerations
+     for the public:
 	wiki.creativecommons.org/Considerations_for_licensees
 
 =======================================================================
 
-Creative Commons Attribution-ShareAlike 4.0 International Public
-License
+Creative Commonsi autorile viitamise ja samadel tingimustel jagamise 4&#46;0 rahvusvaheline avalik
+litsents
 
-Kasutades litsentseeritud õigusi (allpool määratletud), nõustute ja aktsepteerite
-olla seotud selle Creative Commonsi
-Attribution-ShareAlike 4.0 International Avaliku litsentsi ("Avalik
-litsents"). Selles osas, kui seda avalikku litsentsi võiks tõlgendada kui
-lepingut, antakse Teile litsentseeritud õigused Teie nende tingimuste vastuvõtmise
-tõttu ning litsentsiandja annab Teile sellised õigused
+Litsentsitud õigusi kasutades (määratletud allpool), nõustute ja kohustute järgima
+selle Creative Commonsi autorile viitamise ja samadel tingimustel jagamise 4&#46;0 rahvusvahelise avaliku
+litsentsi („avalik
+litsents”)&#46; Kui seda avalikku litsentsi võib tõlgendada lepinguna, antakse teile litsentsitud õigused vastu
+selle eest, et nõustute nende tingimustega, ning litsentsiandja annab teile
+need õigused vastu
 selle eest, et litsentsiandja saab kasu
-sellest, et ta teeb litsentseeritud materjali kättesaadavaks nende
-tingimuste alusel.
+litsentsitud materjali kättesaadavaks tegemisest nende tingimuste
+alusel&#46;
 
 
-Section 1 -- Definitions.
+1&#46; jagu – Mõisted&#46;
 
-  a. Kohandatud materjal tähendab materjali, mis kuulub autoriõiguse ja sarnaste
+  a&#46; Kohandatud materjal – autoriõiguse ja sellega kaasnevate õigustega kaitstud
+     materjal, mis on tuletatud litsentsitud materjalist või põhineb sellel
+     ning milles litsentsitud materjali on tõlgitud, muudetud,
+     seatud, ümber kujundatud või muul viisil muudetud viisil, milleks on vaja
+     litsentsiandjale kuuluvaid autoriõigusi ja sellega kaasnevaid õigusi arvestades
+     luba&#46; Selle avaliku litsentsi tähenduses, kui litsentsitud
+     materjal on muusikateos, esitus või helisalvestis,
+     tekib kohandatud materjal alati, kui litsentsitud materjal on
+     sünkroniseeritud liikuva pildiga&#46;
 
-     Õigused, mis tulenevad litsentseeritud materjalist või põhinevad sellel
-     ja milles on litsentseeritud materjal tõlgitud, muudetud,
-     kohandatud, teisendatud või muul viisil muudetud viisil, mis nõuab
-     luba vastavalt autoriõigusele ja sarnastele õigustele, mida omab
-     Litsentsiandja. Selle avaliku litsentsi tähenduses, kui litsentseeritud
-     materjal on muusikaline teos, esitus või helisalvestis,
-     tekib kohandatud materjal alati, kui litsentseeritud materjal on
-     ajaliselt sünkroonitud liikuva pildiga.
+  b&#46; Kohandaja litsents – litsents, mida te kohaldade oma autoriõigusele
+     ja sellega kaasnevatele õigustele, mis kehtivad teie panuse suhtes kohandatud materjali
+     loomisel vastavalt selle avaliku litsentsi tingimustele&#46;
 
-  b. Adapter's License means the license You apply to Your Copyright
-     and Similar Rights in Your contributions to Adapted Material in
-     accordance with the terms and conditions of this Public License.
+  c&#46; BY&#45;SA&#45;ga ühilduv litsents – litsents, mis on loetletud aadressil
+     creativecommons.org/compatiblelicenses ja mille Creative
+     Commons on heaks kiitnud sisuliselt samaväärsena selle avaliku litsentsiga&#46;
 
-  c. BY-SA Compatible License means a license listed at
-     creativecommons.org/compatiblelicenses, heaks kiidetud Creative
-     Commonsi poolt kui põhimõtteliselt käesoleva avaliku litsentsiga võrdväärne.
+  d&#46; Autoriõigus ja sellega kaasnevad õigused – autoriõigus ja/või sellega sarnased õigused,
+     mis on autoriõigusega tihedalt seotud, sealhulgas, kuid mitte ainult,
+     esitusõigused, ringhäälinguõigused, helisalvestise õigused ja sui generis andmebaasiõigused,
+     olenemata sellest, kuidas õigusi nimetatakse või
+     liigitatakse&#46; Selle avaliku litsentsi tähenduses ei käsitata 2&#46; jao
+     punktis(b)(1)-(2) nimetatud õigusi autoriõiguse ega sellega kaasnevate
+     õigustena&#46;
 
-  d. Copyright and Similar Rights means copyright and/or similar rights
-     closely related to copyright including, without limitation,
-     performance, broadcast, sound recording, and Sui Generis Database
-     õiguste hulka, sõltumata sellest, kuidas neid õigusi on nimetatud või
-     kategoriseeritud. Käesoleva avaliku litsentsi tähenduses ei ole lõigus
-     2(b)(1)-(2) sätestatud õigused autoriõiguse ja sarnaste
-     õiguste hulka.
+  e&#46; Tõhusad tehnoloogilised meetmed – meetmed, millest kõrvalehoidmine on
+     nõuetekohase volituseta keelatud õigusaktidega, millega täidetakse
+     20&#46; detsembril 1996 vastu võetud WIPO autoriõiguse lepingu artiklist 11 tulenevaid kohustusi,
+     ja/või sarnaste rahvusvaheliste
+     lepingutega&#46;
 
-  e. Effective Technological Measures means those measures that, in the
-     absence of proper authority, may not be circumvented under laws
-     fulfilling obligations under Article 11 of the WIPO Copyright
-     Treaty adopted on December 20, 1996, and/or similar international
-     agreements.
+  f&#46; Erandid ja piirangud – õiglane kasutamine, õiglane käitlemine ja/või
+     mis tahes muu autoriõiguse ja sellega kaasnevate õiguste erand või piirang,
+     mis kehtib teie litsentsitud materjali kasutamise suhtes&#46;
 
-  f. Exceptions and Limitations means fair use, fair dealing, and/or
-     any other exception or limitation to Copyright and Similar Rights
-     that applies to Your use of the Licensed Material.
+  g&#46; Litsentsi elemendid – litsentsi omadused, mis on loetletud
+     Creative Commonsi avaliku litsentsi nimes&#46; Selle
+     avaliku litsentsi elemendid on autorile viitamine ja samadel tingimustel jagamine&#46;
 
-  g. License Elements means the license attributes listed in the name
-     of a Creative Commons Public License. The License Elements of this
-     Public License are Attribution and ShareAlike.
+  h&#46; Litsentsitud materjal – kunstiteos, kirjandusteos, andmebaas
+     või muu materjal, millele litsentsiandja on selle avaliku
+     litsentsi kohaldanud&#46;
 
-  h. Licensed Material means the artistic or literary work, database,
-     or other material to which the Licensor applied this Public
-     License.
+  i&#46; Litsentsitud õigused – teile antud õigused, mille suhtes kehtivad
+     selle avaliku litsentsi tingimused ja mis piirduvad
+     kõigi autoriõiguste ja nendega kaasnevate õigustega, mis kehtivad teie
+     litsentsitud materjali kasutamise suhtes ja mida litsentsiandjal on õigus litsentsida&#46;
 
-  i. Licensed Rights means the rights granted to You subject to the
-     terms and conditions of this Public License, which are limited to
-     all Copyright and Similar Rights that apply to Your use of the
-     Licensed Material and that the Licensor has authority to license.
+  j&#46; Litsentsiandja – isik(või) üksus(ed) kes annab õigused
+     selle avaliku litsentsi alusel&#46;
 
-  j. Licensor means the individual(s) or entity(ies) granting rights
-     under this Public License.
+  k&#46; Jagama – materjali avalikkusele mis tahes viisil või
+     protsessi abil kättesaadavaks tegema, kui selleks on vaja litsentsitud õiguste alusel luba, näiteks
+     paljundamiseks, avalikuks eksponeerimiseks, avalikuks esitamiseks, levitamiseks,
+     levitamiseks, edastamiseks või importimiseks, ning materjali avalikkusele
+     kättesaadavaks tegema, sealhulgas viisil, mis võimaldab avalikkuse liikmetel
+     materjalile juurde pääseda nende enda valitud kohas ja
+     ajal&#46;
 
-  k. Share means to provide material to the public by any means or
-     process that requires permission under the Licensed Rights, such
-     as reproduction, public display, public performance, distribution,
-     dissemination, communication, or importation, and to make material
-     available to the public including in ways that members of the
-     public may access the material from a place and at a time
-     individually chosen by them.
+  l&#46; Sui generis andmebaasiõigused – muud kui autoriõigused,
+     mis tulenevad Euroopa Parlamendi ja nõukogu 11&#46; märtsi 1996&#46; aasta direktiivist 96/9/EÜ
+     andmebaaside õiguskaitse kohta,
+     muudetud kujul ja/või asendamisel, ning muud sisuliselt
+     samaväärsed õigused kõikjal maailmas&#46;
 
-  l. Sui Generis Database Rights means rights other than copyright
-     resulting from Directive 96/9/EC of the European Parliament and of
-     the Council of 11 March 1996 on the legal protection of databases,
-     as amended and/or succeeded, as well as other essentially
-     equivalent rights anywhere in the world.
-
-  m. You means the individual or entity exercising the Licensed Rights
-     under this Public License. Your has a corresponding meaning.
-
+  m&#46; Teie – isik või üksus, kes kasutab litsentsitud õigusi
+     selle avaliku litsentsi alusel&#46; Teie omab vastavat tähendust&#46;
 
 
-Jaotis 2 -- Ulatus.
+2&#46; jagu – Kohaldamisala&#46;
 
+  a&#46; Litsentsi andmine&#46;
 
-  a. Litsentsi andmine.
+       1. Subject to the terms and conditions of this Public License,
+          the Licensor hereby grants You a worldwide, royalty-free,
+          non-sublicensable, non-exclusive, irrevocable license to
+          exercise the Licensed Rights in the Licensed Material to:
 
-       1. Käesoleva avaliku litsentsi tingimuste ja nõuete alusel,
-          Litsentsiandja annab Teile käesolevaga ülemaailmse, autoritasudeta,
-          mitte-edalitsentsitava, mitte-eksklusiivse, tagasivõtmatu litsentsi, et
-          kasutada litsentsitud õigusi litsentseeritud materjalis, et:
+            a. reproduce and Share the Licensed Material, in whole or
+               in part; and
 
-            a. paljundada ja Jagada litsentseeritud materjali, tervikuna või
-               osaliselt; ning
+            b. produce, reproduce, and Share Adapted Material.
 
-            b. toota, paljundada ja Jagada kohandatud materjali.
+       2. Exceptions and Limitations. For the avoidance of doubt, where
+          Exceptions and Limitations apply to Your use, this Public
+          License does not apply, and You do not need to comply with
+          its terms and conditions.
 
-       2. Erandid ja piirangud. Kahtluse vältimiseks, kui
-          Erandid ja piirangud kehtivad Teie kasutamise suhtes, siis see Avalik
-          Litsents ei kehti, ning Teil ei ole vaja järgida
-          selle tingimusi ja nõudeid.
-
-       3. Kehtivusaeg. Käesoleva avaliku litsentsi kehtivusaeg on määratletud jaotises
+       3. Term. The term of this Public License is specified in Section
           6(a).
 
-       4. Meediumid ja formaadid; tehnilised muudatused on lubatud. Litsentsiandja
-          annab Teile volituse kasutada litsentsitud õigusi
-          kõikides meediumites ja formaatides, olgu need praegu teada või edaspidi loodud,
-          ja teha selleks vajalikud tehnilised muudatused. Litsentsiandja
-          loobub ja/või kohustub mitteesitama ühtki õigust või
-          volitust keelata Teil teha tehnilisi muudatusi
-          mis on vajalikud litsentsitud õiguste kasutamiseks, sealhulgas
-          tehnilised muudatused, mis on vajalikud tõhusate
-          tehnoloogiliste meetmete vältimiseks. Käesoleva avaliku litsentsi,
-          lihtsalt selles jaotises 2(a) lubatud muudatuste tegemine
-          (4) ei tekita kunagi kohandatud materjali.
-
-       5. Alamvastuvõtjad.
-
-            a. Pakkumine litsentsiandjalt -- litsentseeritud materjal. Iga
-               litsentseeritud materjali saaja saab automaatselt
-               litsentsiandjalt pakkumise kasutada
-               litsentsitud õigusi selle
-               avaliku litsentsi.
-
-            b. Lisapakkumine litsentsiandjalt -- kohandatud materjal.
-               Iga Teilt saadud kohandatud materjali saaja
-               saab automaatselt litsentsiandjalt pakkumise
-               kasutada litsentsitud õigusi kohandatud materjalis
-               vastavalt Adapteri litsentsi tingimustele, mida Te rakendate.
-
-            c. Puuduvad edasised piirangud. Te ei tohi pakkuda ega kehtestada
-               mingeid täiendavaid või erinevaid tingimusi ega nõudeid
-               rakendada mingeid Tõhusaid Tehnoloogilisi Meetmeid
-               litsentseeritud materjalile, kui selle tegemine piirab litsentsitud
-               õiguste kasutamist ühegi litsentseeritud
-               materjali saaja poolt.
+       4. Media and formats; technical modifications allowed. The
+          Licensor authorizes You to exercise the Licensed Rights in
+          all media and formats whether now known or hereafter created,
+          and to make technical modifications necessary to do so. The
+          Licensor waives and/or agrees not to assert any right or
+          authority to forbid You from making technical modifications
+          necessary to exercise the Licensed Rights, including
+          technical modifications necessary to circumvent Effective
+          Technological Measures. For purposes of this Public License,
+          simply making modifications authorized by this Section 2(a)
+          (4) never produces Adapted Material.
+
+       5. Downstream recipients.
+
+            a. Offer from the Licensor -- Licensed Material. Every
+               recipient of the Licensed Material automatically
+               receives an offer from the Licensor to exercise the
+               Licensed Rights under the terms and conditions of this
+               Public License.
+
+            b. Additional offer from the Licensor -- Adapted Material.
+               Every recipient of Adapted Material from You
+               automatically receives an offer from the Licensor to
+               exercise the Licensed Rights in the Adapted Material
+               under the conditions of the Adapter's License You apply.
+
+            c. No downstream restrictions. You may not offer or impose
+               any additional or different terms or conditions on, or
+               apply any Effective Technological Measures to, the
+               Licensed Material if doing so restricts exercise of the
+               Licensed Rights by any recipient of the Licensed
+               Material.
+
+       6. No endorsement. Nothing in this Public License constitutes or
+          may be construed as permission to assert or imply that You
+          are, or that Your use of the Licensed Material is, connected
+          with, or sponsored, endorsed, or granted official status by,
+          the Licensor or others designated to receive attribution as
+          provided in Section 3(a)(1)(A)(i).
+
+  b&#46; Muud õigused&#46;
+
+       1. Moral rights, such as the right of integrity, are not
+          licensed under this Public License, nor are publicity,
+          privacy, and/or other similar personality rights; however, to
+          the extent possible, the Licensor waives and/or agrees not to
+          assert any such rights held by the Licensor to the limited
+          extent necessary to allow You to exercise the Licensed
+          Rights, but not otherwise.
+
+       2. Patent and trademark rights are not licensed under this
+          Public License.
 
-       6. Mitte toetamine. Miski käesolevas avalikus litsentsis ei tähenda ega
-          võidakse tõlgendada kui luba väita või vihjata, et Teie
-          olete, või et Teie litsentseeritud materjali kasutamine on seotud
-          kellegagi, või sponsoreeritud, toetatud või antud ametlikku staatust
-          litsentsiandja või teiste poolt, kes on määratud saama tunnustust vastavalt
-          jaotisele 3(a)(1)(A)(i).
+       3. To the extent possible, the Licensor waives any right to
+          collect royalties from You for the exercise of the Licensed
+          Rights, whether directly or through a collecting society
+          under any voluntary or waivable statutory or compulsory
+          licensing scheme. In all other cases the Licensor expressly
+          reserves any right to collect such royalties.
+
+
+3&#46; jagu – Litsentsi tingimused&#46;
+
+Litsentsitud õiguste kasutamise suhtes kehtivad sõnaselgelt
+järgmised tingimused&#46;
+
+  a&#46; Autorile viitamine&#46;
+
+       1. If You Share the Licensed Material (including in modified
+          form), You must:
+
+            a. retain the following if it is supplied by the Licensor
+               with the Licensed Material:
+
+                 i. identification of the creator(s) of the Licensed
+                    Material and any others designated to receive
+                    attribution, in any reasonable manner requested by
+                    the Licensor (including by pseudonym if
+                    designated);
+
+                ii. a copyright notice;
+
+               iii. a notice that refers to this Public License;
+
+                iv. a notice that refers to the disclaimer of
+                    warranties;
+
+                 v. a URI or hyperlink to the Licensed Material to the
+                    extent reasonably practicable;
+
+            b. indicate if You modified the Licensed Material and
+               retain an indication of any previous modifications; and
+
+            c. indicate the Licensed Material is licensed under this
+               Public License, and include the text of, or the URI or
+               hyperlink to, this Public License.
+
+       2. You may satisfy the conditions in Section 3(a)(1) in any
+          reasonable manner based on the medium, means, and context in
+          which You Share the Licensed Material. For example, it may be
+          reasonable to satisfy the conditions by providing a URI or
+          hyperlink to a resource that includes the required
+          information.
 
-  b. Muud õigused.
+       3. If requested by the Licensor, You must remove any of the
+          information required by Section 3(a)(1)(A) to the extent
+          reasonably practicable.
 
-       1. Moraalsed õigused, nagu terviklikkuse õigus, ei kuulu
-          selle avaliku litsentsi alla, samuti ei hõlma see
-          avalikkuse kasutamise õigusi, privaatsust ja/või muid sarnaseid isiksuseõigusi; siiski,
-          nii palju kui võimalik, loobub Litsentsiandja ja/või nõustub mitte
-          esitama või nõudma selliseid õigusi, mis kuuluvad Litsentsiandjale, kuni sellisel määral
-          mis on vajalik, et võimaldada Teil kasutada litsentsitud
-          õigusi, kuid mitte muul viisil.
+  b&#46; Samadel tingimustel jagamine&#46;
 
-       2. Patendi- ja kaubamärgiõigused ei kuulu selle
-          Avaliku litsentsi alla.
+     In addition to the conditions in Section 3(a), if You Share
+     Adapted Material You produce, the following conditions also apply.
 
+       1. The Adapter's License You apply must be a Creative Commons
+          license with the same License Elements, this version or
+          later, or a BY-SA Compatible License.
 
-       3. Kui võimalik, loobub Litsentsiandja igasugusest õigusest
-          küsida Teilt tasusid litsentsitud
-          õiguste kasutamise eest, kas otse või läbi kogumisühistu
-          mis tahes vabatahtliku või loobutava seadusliku või kohustusliku
-          litsentsiskeemi puhul. Kõigil muudel juhtudel jätab Litsentsiandja selgesõnaliselt
-          õiguse selliseid tasusid nõuda.
+       2. You must include the text of, or the URI or hyperlink to, the
+          Adapter's License You apply. You may satisfy this condition
+          in any reasonable manner based on the medium, means, and
+          context in which You Share Adapted Material.
 
+       3. You may not offer or impose any additional or different terms
+          or conditions on, or apply any Effective Technological
+          Measures to, Adapted Material that restrict exercise of the
+          rights granted under the Adapter's License You apply.
 
-Section 3 -- License Conditions.
 
-Teie litsentsitud õiguste kasutamine allub selgesõnaliselt järgmistele
-järgnevatele tingimustele.
+4&#46; jagu – Sui generis andmebaasiõigused&#46;
 
-  a. Attribution.
+Kui litsentsitud õigused hõlmavad sui generis andmebaasiõigusi, mis
+kehtivad teie litsentsitud materjali kasutamise suhtes&#58;
 
-       1. Kui Te jagate litsentsitud materjali (sealhulgas muudetud
-          kujul), peate Te:
+  a&#46; kahtluste vältimiseks annab 2&#46; jao(a)(1) teile õiguse
+     andmebaasi sisu tervikuna või olulist osa sellest välja võtta, taaskasutada, paljundada ja jagada;
+     andmebaasi sisu;
 
-            a. säilitada järgnev, kui see on Litsentsiandja poolt
-               litsentsitud materjaliga kaasasolev:
+  b&#46; kui lisate andmebaasi sisu tervikuna või olulise osa sellest
+     andmebaasi, mille suhtes teil on sui generis andmebaasiõigused, siis
+     loetakse andmebaas, mille suhtes teil on sui generis andmebaasiõigused,
+     õiguste (kuid mitte selle üksiksisu) kohandatud materjaliks,
 
-                 i. litsentsitud materjali looja(te) tuvastamine
-                    ja kõigi teiste, keda on määratud
-                    tunnustuse saamiseks, mõistlikul viisil, nagu
-                    Litsentsiandja nõuab (sh pseudonüümi
-                    kasutamine, kui see on määratud);
+     including for purposes of Section 3(b); and
+  c&#46; peate järgima 3&#46; jao tingimusi(a) kui jagate
+     andmebaasi sisu tervikuna või olulist osa sellest&#46;
 
-                ii. autoriõiguse märkus;
+Kahtluste vältimiseks täiendab käesolev 4&#46; jagu teie kohustusi selle avaliku litsentsi alusel ega
+asenda neid juhul, kui litsentsitud
+õigused hõlmavad muid autoriõigusi ja nendega kaasnevaid õigusi&#46;
 
-               iii. teade, mis viitab sellele Avalikule Litsentsile;
 
-                iv. teade, mis viitab garantiidest
-                    loobumisele;
+5&#46; jagu – Garantiidest lahtiütlemine ja vastutuse piiramine&#46;
 
-                 v. litsentsitud materjali URI või hüperlinki nii palju kui
-                    mõistlikult võimalik;
+  KUI LITSENTSIANDJA EI OLE ERALDI KOKKU LEPPINUD TEISITI, ANNAB TA
+     VÕIMALIKUS ULATUSES LITSENTSITUD MATERJALI „OLEMASOLEVAL KUJUL” JA
+     „NAGU SEE ON KÄTTESAADAV” NING EI ANNA LITSENTSITUD MATERJALI KOHTA
+     MINGEID KINNITUSI EGA GARANTIISID, OLENEMATA SELLEST, KAS NEED ON SÕNASELGESED,
+     KAUDSED, SEADUSEST TULENEVAD VÕI MUUD&#46; SEE HÕLMAB MUU HULGAS
+     OMANDIÕIGUSE, TURUSTATAVUSE JA KONKREETSEKS OTSTARBEKS SOBIVUSE
+     GARANTIID, MITTERIKKUMIST, VARJATUD VÕI MUUDE PUUDUSTE PUUDUMIST,
+     TÄPSUST NING VIGADE OLEMASOLU VÕI PUUDUMIST, OLENEMATA SELLEST, KAS NEED ON
+     TEADA VÕI AVASTATAVAD&#46; KUI GARANTIIDEST LAHTIÜTLEMINE EI OLE TÄIELIKULT VÕI OSALISELT
+     LUBATUD, EI PRUUGI SEE LAHTIÜTLEMINE TEIE SUHTES KEHTIDA&#46;
 
-            b. märkida, kui Te olete litsentsitud materjali muutnud ja
-               säilitada viide kõikidele varasematele muudatustele; ja
+  VÕIMALIKUS ULATUSES EI VASTUTA LITSENTSIANDJA MITTE MINGIL JUHUL
+     TEIE EES ÜHELGI ÕIGUSLIKUL ALUSEL, (SEALHULGAS, KUID MITTE AINULT,
+     HOOLETUSE TÕTTU) VÕI MUUL ALUSEL MIS TAHES OTSESE, ERILISE, KAUDSE,
+     JUHUSLIKU, KAASNEVA, KARISTUSLIKU, EESKUJULIKU VÕI MUU KAHJU,
+     KULU, VÄLJAMINEKU VÕI KAHJU EEST, MIS TULENEB SELLEST AVALIKUST LITSENTSIST VÕI
+     LITSENTSITUD MATERJALI KASUTAMISEST, ISEGI KUI LITSENTSIANDJAT ON
+     TEAVITATUD SELLISEST KAHJUST, KULUST, VÄLJAMINEKUST VÕI
+     KAHJUST&#46; KUI VASTUTUSE PIIRAMINE EI OLE TÄIELIKULT VÕI OSALISELT
+     LUBATUD, EI PRUUGI SEE PIIRANG TEIE SUHTES KEHTIDA&#46;
 
-            c. märkida, et litsentsitud materjal on litsentsitud selle
-               Avaliku Litsentsi alusel, ning lisada selle teksti või URI või
-               sellele Avalikule Litsentsile viitav hüperlink.
+  c&#46; Eespool sätestatud garantiidest lahtiütlemist ja vastutuse piiramist
+     tuleb tõlgendada viisil, mis võimalikult suures ulatuses
+     läheneb absoluutsele lahtiütlemisele
+     ja kogu vastutusest loobumisele&#46;
 
-       2. Te võite täita jaotise 3(a)(1) tingimused igal
-          mõistlikul viisil, lähtudes meediumist, vahenditest ja kontekstist,
-          milles Te jagate litsentsitud materjali. Näiteks võib olla
-          mõistlik täita tingimused, pakkudes URI-d või hüperlinki
-          ressursile, mis sisaldab nõutavat
-          teavet.
 
-       3. Kui Litsentsiandja seda palub, peate Te eemaldama mistahes
-          jaotise 3(a)(1)(A) poolt nõutud teabe
-          ulatuses, mis on mõistlikult teostatav.
+6&#46; jagu – Kehtivusaeg ja lõpetamine&#46;
 
-  b. ShareAlike.
+  a&#46; See avalik litsents kehtib siin litsentsitud autoriõiguste ja
+     nendega kaasnevate õiguste kehtivusaja jooksul&#46; Kui te aga ei järgi
+     seda avalikku litsentsi, lõpevad teie õigused selle avaliku litsentsi alusel
+     automaatselt&#46;
 
-     Lisaks jaotise 3(a) tingimustele, kui Te jagate
-     Teie loodud kohandatud materjali, kehtivad ka järgmised tingimused.
+  b&#46; Kui teie õigus litsentsitud materjali kasutada on lõppenud
+     6&#46; jao(punkti)a alusel, taastub see&#58;
 
-       1. Adapteri litsents, mida Te rakendate, peab olema Creative Commons'i
-          litsents sama litsentsielementidega, selle versiooni või
-          uuemat versiooni alusel, või BY-SA ühilduv litsents.
+       1. automatically as of the date the violation is cured, provided
+          it is cured within 30 days of Your discovery of the
+          violation; or
 
-       2. Te peate kaasama rakendatava adapteri litsentsi teksti või selle URI või hüperlingi,
-          mida Te rakendate. Selle tingimuse võite täita mistahes mõistliku
-          viisi abil, lähtudes meediumist, vahenditest ja
-          kontekstist, milles Te jagate kohandatud materjali.
+       2. upon express reinstatement by the Licensor.
 
-       3. Te ei tohi pakkuda ega kehtestada mingeid täiendavaid või erinevaid tingimusi
-          ega tingimusi või rakendada mingeid tõhusaid tehnoloogilisi
-          meetmeid kohandatud materjali suhtes, mis piiravad adapteri litsentsi
-          alusel Teie poolt antud õiguste kasutamist.
+     For the avoidance of doubt, this Section 6(b) does not affect any
+     right the Licensor may have to seek remedies for Your violations
+     of this Public License.
 
+  c&#46; Kahtluste vältimiseks võib litsentsiandja pakkuda
+     litsentsitud materjali igal ajal ka eraldi tingimustel või lõpetada
+     litsentsitud materjali levitamise; see ei
+     lõpeta siiski seda avalikku litsentsi&#46;
 
-Section 4 -- Sui Generis Database Rights.
+  d&#46; Selle avaliku litsentsi lõppemisel jäävad kehtima 1&#46;, 5&#46;, 6&#46;, 7&#46; ja 8&#46; jagu&#46;
+     litsents&#46;
 
-Kui litsentsitud õigused hõlmavad Sui Generis andmebaasiõigusi, mis
-kehtivad Teie litsentsitud materjali kasutamisele:
 
-  a. kahtluse vältimiseks annab jaotis 2(a)(1) Teile õiguse
-     välja võtta, taaskasutada, reprodutseerida ja jagada kogu või olulist
-     osa andmebaasi sisust;
+7&#46; jagu – Muud tingimused&#46;
 
-  b. kui Te kaasate kogu või olulise osa andmebaasi
-     sisust andmebaasi, milles Teil on Sui Generis andmebaasi
+  a&#46; Litsentsiandja ei ole seotud ühegi täiendava ega teistsuguse
+     tingimusega, mille te edastate, kui ta pole nendega sõnaselgelt nõustunud&#46;
 
-     Rights, siis andmebaas, milles Teil on Sui Generis Database
-     Rights (kuid mitte selle üksikuid osi) on Adapted Material,
+  b&#46; Litsentsitud materjaliga seotud kokkulepped, arusaamad või lepingud, mida
+     siin ei ole sätestatud, on sellest avalikust litsentsist eraldiseisvad ja
+     selle tingimustest sõltumatud&#46;
 
-     sealhulgas Section 3(b) eesmärgil; ja
 
-  c. Te peate järgima lõike 3(a) tingimusi, kui Te jagate
-     kogu või olulist osa andmebaasi sisust.
+8&#46; jagu – Tõlgendamine&#46;
 
-Kahtluse vältimiseks täiendab see jaotis 4 ning ei asenda
-     Teie kohustusi selle avaliku litsentsi alusel, kui litsentseeritud
-     õigused hõlmavad muid autoriõigusi ja sarnaseid õigusi.
+  a&#46; Kahtluste vältimiseks ei vähenda ega piira see avalik litsents
+     litsentsitud materjali mis tahes kasutamist, mis on seaduslikult võimalik ilma selle avaliku litsentsi alusel luba küsimata, ega kehtesta sellele
+     kasutamisele piiranguid ega
+     tingimusi&#46;
 
+  b&#46; Kui selle avaliku litsentsi mõnda sätet peetakse jõustamatuks, tuleb see võimalikus ulatuses
+     automaatselt ümber sõnastada vähimas vajalikus ulatuses, et muuta see jõustatavaks&#46; Kui sätet
+     ei saa ümber sõnastada, tuleb see
+     sellest avalikust litsentsist eraldada
+     ilma et see mõjutaks ülejäänud tingimuste
+     jõustatavust&#46;
 
-Jaotis 5 -- Garantii-erandid ja vastutuse piiramine.
+  c&#46; Ühtegi selle avaliku litsentsi tingimust ei loobuta ega nõustu
+     litsentsiandja ühegi rikkumisega, välja arvatud juhul, kui ta on sellega sõnaselgelt
+     nõustunud&#46;
 
-  a. KUI LITSENTSANDJA EI OLE TEISITI ERALDI VÕTNUD, KUI
-     VÕIMALIK, PAKUB LITSENTSANDJA LITSENTSEERITUD MATERJALI NII KUI ON
-     JA NII KUI SEE ON SAADAVAL, JA EI ANNA MINGISUGUSEID VÄITMISI VÕI GARANTII(E)
-     KAS SEE ON VÄLJENDATUD, IMPLITSIITNE, SEADUSEST TULENEV VÕI MUU. SEE HÕLMAB ILMA PIIRANGUTA,
-     OMANDIÕIGUSE GARANTII(E), KAUBANDUSKÕLBLIKKUSE GARANTII(E), SOBIVUST KONKREETSEKS
-     EESMÄRGIKS, MITTE-RIKKUMIST, VARJATUTE VÕI MUUDE DEFEKTIDE PUUDUMIST,
-     TÄPSUST VÕI VIGADE OLEKUT VÕI MITTEOLEKUT, OLENEVALT KAS NEED ON
-     TEADLIKUD VÕI AVASTATAVAD. KUI GARANTII-LOOBUMISI EI LUBA TÄIELIKULT VÕI
-     OSALISELT, EI OLE SEE GARANTII-LOOBUMINE TEILE RAKENDATAV.
-
-
-  b. KUI VÕIMALIK, MITTE KUNAGI EI OLE LITSENTSANDJA VASTUTAV
-     TEIE EEST ÜHELGI ÕIGUSTEOORIAL (KAASATES, KUID MITTE PIIRATUD,
-     HOOLEPUUDUSE) VÕI MUUL VIISIL ÜHEGI OTSESE, ERI, KAUDSE,
-     JUHTUMILISE, JÄRGNEVA, KARISTUS- VÕI EESKUJU‑LAADSE VÕI MUUDE KAOTUSTE,
-     KULUDE, RÄNNUSTE VÕI KAHJUDE EEST, MIS TULENEVAD KÄESOLEVAST AVALIKUST LITSENTSIST VÕI
-     LITSENTSEERITUD MATERJALI KASUTUSEST, ISEGI KUI LITSENTSANDJA ON OLENUD
-     TEATATUD SELLISETE KAOTUSTE, KULUDE, RÄNNUSTE VÕI KAHJUDE VÕIMALIKKUSEST.
-     KUI VASTUTUSE PIIRAMINE EI OLE LUBA TÄIELIKULT VÕI OSALISELT,
-     EI OLE SEE PIIRANG TEIE KOHALDUV.
-
-  c. Ülaltoodud garantiidest loobumine ja vastutuse piiramine
-     tuleb tõlgendada nii, et see, kus vähegi võimalik,
-     vastaks võimalikult lähedaselt absoluutsele garantiist loobumisele ja
-     kõigi vastutuste loobumisele.
-
-
-Jaotis 6 -- Kehtivusaeg ja lõpetamine.
-
-  a. Käesolev avalik litsents kehtib autoriõiguse ja
-     sarnaste õiguste kehtivuse perioodi jooksul. Kui Te aga eirate
-     seda avalikku litsentsi, siis Teie õigused selle avaliku litsentsi
-     alusel lõpevad automaatselt.
-
-  b. Kui Teie õigus kasutada litsentseeritud materjali on lõppenud vastavalt
-     lõikele 6(a), taastub see:
-
-       1. automaatselt alates rikkumise kõrvaldamise kuupäevast, eeldusel
-          et see kõrvaldatakse 30 päeva jooksul pärast Teie rikkumise
-          avastamist; või
-
-       2. litsentsiandja selgesõnalise taastamise alusel.
-
-     Kahtluse vältimiseks ei mõjuta see jaotis 6(b) ühegi
-     õigust, mis litsentsiandjal võib olla, otsida abinõusid Teie rikkumiste
-     eest selle avaliku litsentsi alusel.
-
-  c. Kahtluse vältimiseks võib litsentsiandja samuti pakkuda
-     litsentseeritud materjali eritingimustel või lõpetada
-     litsentseeritud materjali levitamise igal ajal; siiski
-     sellest ei tulene selle avaliku litsentsi lõpetamine.
-
-  d. Jaotised 1, 5, 6, 7 ja 8 jäävad kehtima ka pärast selle avaliku
-     litsentsi lõpetamist.
-
-
-Jaotis 7 -- Muud tingimused ja sätted.
-
-  a. Litsentsiandjat ei ole kohustatud siduma Teie poolt edastatud täiendavad või erinevad
-     tingimused, välja arvatud juhul, kui selleks on selgesõnaliselt kokku lepitud.
-
-  b. Kõik korraldused, kokkulepped või lepingud, mis puudutavad
-     litsentseeritud materjali ja mida siin ei ole välja toodud,
-     on eraldi ja sõltumatud käesoleva avaliku litsentsi tingimustest.
-
-
-Jaotis 8 -- Tõlgendamine.
-
-  a. Kahtluse vältimiseks ei vähenda ega tohiks see avalik litsents
-     välja tõlgendada nii, et see piiraks või paneks tingimusi mis tahes
-     litsentseeritud materjali kasutamisele, mida oleks seaduslik teha ilma
-     loata vastavalt käesolevale avalikule litsentsile.
-
-  b. Kui vähegi võimalik, kui mõni käesoleva avaliku litsentsi sätetest
-     loetakse täitmiseks mittetäitvaks, muudetakse see automaatselt
-     miinimaalsel määral, mis on vajalik selle jõustatavaks tegemiseks.
-     Kui sätet ei saa ümber kujundada, eemaldatakse see käesolevast
-     avalikust litsentsist ilma, et see mõjutaks ülejäänud
-     tingimuste jõustatavust.
-
-  c. Ühtegi käesoleva avaliku litsentsi sätet ei loobuta ja
-     täitmata jätmisele ei anta nõusolekut, kui seda ei ole selgesõnaliselt
-     kokku lepitud litsentsiandjaga.
-
-  d. Miski käesolevas avalikus litsentsis ei tähenda ega peaks olema tõlgendatav
-     kui piirang või loobumine mistahes privileegidest ja immuniteetidest
-     mis kehtivad litsentsiandja või Teie suhtes, sealhulgas õigusalaste
-     protsesside osas mistahes jurisdiktsiooni või asutuse poolt.
+  d&#46; Miski selles avalikus litsentsis ei kujuta endast ega ole tõlgendatav
+     piiranguna ühelegi litsentsiandjale või teile kohalduvale privileegile ega immuniteedile või sellest loobumisena,
+     sealhulgas privileegidele ja immuniteetidele, mis tulenevad mis tahes jurisdiktsiooni või asutuse
+     õigusmenetlustest&#46;
 
 
 =======================================================================
 
-Creative Commons ei ole osaline oma avalikes
-litsentsides. Sellest hoolimata võib Creative Commons otsustada kohaldada üht
-oma avalikest litsentsidest materjalile, mida ta avaldab, ja sellistel juhtudel
-seda käsitatakse kui „Litsentsiandjat“. Creative Commonsi avalike litsentside tekst on pühendatud
-avalikule domeenile CC0 Public Domain Dedication alla.
-Domain Dedication. Välja arvatud piiratud eesmärgil, et näidata, et
-materjal jagatakse Creative Commonsi avaliku litsentsi alusel või nagu
-muul viisil lubatud Creative Commonsi poliitikate poolt, mis on avaldatud aadressil creativecommons.org/policies, Creative Commons ei anna luba kasutada
-kasutamist kaubamärgi "Creative Commons" või mis tahes muu Creative Commonsi kaubamärgi või logo
-ilma selle eelneva kirjaliku nõusolekuta, sealhulgas,
-piiranguta, mis puudutavad mis tahes volitamata muudatusi
-mis tahes selle avalike litsentside või mis tahes muude korralduste,
-mõistmiste või lepingute osas, mis käsitlevad litsentseeritud materjali kasutamist. Kahtluse vältimiseks
-see lõik ei ole osa
-avalikest litsentsidest.
+Creative Commons ei ole oma avalike litsentside osaline&#46;
+Sellest hoolimata võib Creative Commons otsustada kohaldada üht oma
+avalikest litsentsidest enda avaldatud materjalile ning sellisel juhul
+loetakse ta „litsentsiandjaks”&#46; Creative Commonsi avalike
+litsentside tekst on CC0 üldkasutatavaks andmise aktiga antud üldkasutusse&#46;
+Välja arvatud piiratud eesmärgil näidata, et
+materjali jagatakse Creative Commonsi avaliku litsentsi alusel, või
+Creative Commonsi veebilehel avaldatud eeskirjadega muul viisil lubatud juhtudel aadressil
+creativecommons.org/policies, ei anna Creative Commons luba
+kaubamärgi „Creative Commons” ega ühegi muu Creative Commonsi kaubamärgi või logo kasutamiseks
+ilma Creative Commonsi eelneva kirjaliku nõusolekuta, sealhulgas
+ilma piiranguteta seoses tema avalike litsentside lubamatute muudatustega
+või muude kokkulepete,
+arusaamade või lepingutega litsentsitud materjali kasutamise kohta&#46; Kahtluste
+vältimiseks ei kuulu see lõik
+avalike litsentside hulka&#46;
 
-
-Creative Commonsiga saab ühendust aadressil creativecommons.org.
+Creative Commonsiga saab ühendust aadressil creativecommons&#46;org&#46;
 
 ---
 

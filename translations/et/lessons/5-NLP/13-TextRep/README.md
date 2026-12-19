@@ -1,78 +1,80 @@
-# Teksti esindamine tensoritena
+# Teksti esitamine tensoritena
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/25)
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ai/quiz/25)
 
-## Tekstiklassifikatsioon
+## Teksti klassifitseerimine
 
-Selle osa esimeses pooles keskendume **tekstiklassifikatsiooni** ülesandele. Kasutame [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) andmestikku, mis sisaldab uudisartikleid, näiteks järgmisi:
+Selle jaotise esimeses osas keskendume **teksti klassifitseerimise** ülesandele. Kasutame [AG Newsi](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) andmestikku, mis sisaldab näiteks järgmisi uudisartikleid:
 
-* Kategooria: Teadus/Tehnoloogia
-* Pealkiri: Ky. ettevõte võidab granti peptiidide uurimiseks (AP)
-* Sisu: AP - Keemiauuringutega tegeleva Louisville'i ülikooli teadlase asutatud ettevõte võitis granti, et arendada...
+* Kategooria: teadus/tehnoloogia
+* Pealkiri: Kentucky ettevõte saab stipendiumi peptiidide uurimiseks (AP)
+* Sisu: AP – Louisville'i ülikooli keemiateadlase asutatud ettevõte sai stipendiumi, et arendada...
 
-Meie eesmärk on klassifitseerida uudisartikkel üheks kategooriaks, tuginedes tekstile.
+Meie eesmärk on klassifitseerida uudis ühte kategooriatest selle teksti põhjal.
 
-## Teksti esindamine
+## Teksti esitamine
 
-Kui tahame lahendada loomuliku keele töötlemise (NLP) ülesandeid närvivõrkudega, peame leidma viisi, kuidas teksti tensoritena esitada. Arvutid esindavad tekstimärke juba numbritena, mis kaardistuvad ekraanil olevate fontidega, kasutades kodeeringuid nagu ASCII või UTF-8.
+Kui tahame lahendada loomuliku keele töötlemise (NLP) ülesandeid närvivõrkudega, vajame viisi, kuidas esitada teksti tensoritena. Arvutid esitavad tekstimärke juba arvudena, mis seostuvad ekraanil kuvatavate fontidega, kasutades kodeeringuid, näiteks ASCII või UTF-8.
 
-<img alt="Pilt, mis näitab skeemi, kuidas märk kaardistub ASCII ja binaarse esitusena" src="../../../../../translated_images/et/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
+<img alt="Image showing diagram mapping a character to an ASCII and binary representation" src="../../../../../translated_images/et/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
 
 > [Pildi allikas](https://www.seobility.net/en/wiki/ASCII)
 
-Inimestena mõistame, mida iga täht **esindab**, ja kuidas kõik märgid kokku moodustavad lause sõnad. Kuid arvutid ise sellist arusaama ei oma, ning närvivõrk peab tähenduse õppima treeningu käigus.
+Inimestena mõistame, mida iga täht **tähistab**, ja kuidas kõik märgid ühinevad lause sõnadeks. Arvutitel endil sellist arusaama aga pole ning närvivõrk peab tähenduse treeningu käigus õppima.
 
-Seetõttu saame teksti esindamisel kasutada erinevaid lähenemisviise:
+Seetõttu saame teksti esitamisel kasutada erinevaid lähenemisviise:
 
-* **Tasemel esindamine**, kus käsitleme iga märki numbrina. Kui meil on *C* erinevat märki tekstikorpuses, siis sõna *Hello* esitatakse 5x*C* tensorina. Iga täht vastab ühe-kuuma kodeeringus tensoriveerule.
-* **Sõnatasemel esindamine**, kus loome tekstis kõigi sõnade **sõnavara** ja esindame sõnu ühe-kuuma kodeeringuga. See lähenemine on mõnevõrra parem, sest iga täht iseenesest ei oma suurt tähendust, ja kasutades kõrgema taseme semantilisi mõisteid - sõnu - lihtsustame ülesannet närvivõrgule. Kuid suure sõnastiku suuruse tõttu peame tegelema kõrgedimensiooniliste hõredate tensoritega.
+* **Märgitaseme esitus**, kus esitame teksti, käsitledes iga märki arvuna. Kui meie tekstikorpuses on *C* erinevat märki, esitatakse sõna *Hello* tensorina mõõtmetega 5 ×*C* . Iga täht vastab one-hot-kodeeringus ühele tensoriveerule.
+* **Sõnataseme esitus**, kus loome kõigi tekstis esinevate sõnade **sõnavara** ja esitame seejärel sõnu one-hot-kodeeringu abil. See lähenemine on mõnevõrra parem, sest üksikul tähel pole iseenesest kuigi palju tähendust ning kõrgema taseme semantiliste mõistete ehk sõnade kasutamine lihtsustab närvivõrgu ülesannet. Suure sõnastiku tõttu peame aga tegelema suuremõõtmeliste hõredate tensoritega.
 
-Sõltumata esitusviisist peame esmalt teisendama teksti **tokenite** jadaks, kus üks token on kas märk, sõna või mõnikord isegi osa sõnast. Seejärel teisendame tokeni numbriks, kasutades tavaliselt **sõnavara**, ja see number saab ühe-kuuma kodeeringu kaudu närvivõrku sisendiks.
+Esitusviisist olenemata peame teksti esmalt teisendama **tokenite jadaks**, ; token võib olla märk, sõna või mõnikord isegi sõnaosa. Seejärel teisendame tokeni arvuks, kasutades tavaliselt **sõnavara**, ning selle arvu saab one-hot-kodeeringu abil närvivõrku sisestada.
 
 ## N-grammid
 
-Loomulikus keeles saab sõnade täpset tähendust määrata ainult kontekstis. Näiteks on *närvivõrk* ja *kalavõrk* tähendused täiesti erinevad. Üks viis seda arvesse võtta on luua mudel sõnapaaride põhjal ja käsitleda sõnapaare eraldi sõnavara tokenitena. Sel viisil esitatakse lause *Mulle meeldib kalal käia* järgmiste tokenite jadana: *Mulle meeldib*, *meeldib käia*, *käia kalal*. Selle lähenemise probleem on, et sõnastiku suurus kasvab märkimisväärselt, ja kombinatsioonid nagu *käia kalal* ja *käia poes* esitatakse erinevate tokenitena, mis ei jaga semantilist sarnasust vaatamata sama verbi kasutamisele.
+Loomulikus keeles saab sõnade täpse tähenduse kindlaks teha ainult konteksti põhjal. Näiteks on väljendite *närvivõrk* ja *kalavõrk* tähendused täiesti erinevad. Üks viis sellega arvestada on luua mudel sõnapaaride põhjal ja käsitleda sõnapaare eraldi sõnavaratokenitena. Nii esitatakse lause *Mulle meeldib kalal käia* järgmise tokenijadana: *Mulle meeldib*, *meeldib kalal*, *kalal käia*, *käia kalal*. Selle lähenemisviisi probleem on see, et sõnastik kasvab märkimisväärselt ning sellised kombinatsioonid nagu *kalal käia* ja *poodides käia* esitatakse erinevate tokenitena, millel puudub semantiline sarnasus, kuigi verb on sama.  
 
-Mõnel juhul võime kaaluda ka tri-grammide - kolme sõna kombinatsioonide - kasutamist. Seetõttu nimetatakse seda lähenemist sageli **n-grammideks**. Samuti on mõistlik kasutada n-gramme märgitasemel esindamisel, kus n-grammid vastavad ligikaudu erinevatele silpidele.
+Mõnel juhul võime kasutada ka trigramme ehk kolmest sõnast koosnevaid kombinatsioone. Seega nimetatakse seda lähenemisviisi sageli **n-grammideks**. Samuti on mõistlik kasutada n-gramme märgitasemel esitusega; sel juhul vastavad n-grammid ligikaudu erinevatele silpidele.
 
 ## Sõnakott ja TF/IDF
 
-Tekstiklassifikatsiooni ülesannete lahendamisel peame suutma esitada teksti ühe fikseeritud suurusega vektorina, mida kasutame lõpliku tiheda klassifikaatori sisendina. Üks lihtsamaid viise seda teha on kombineerida kõik üksikud sõnaesitused, näiteks neid liites. Kui liidame iga sõna ühe-kuuma kodeeringud, saame sagedusvektori, mis näitab, mitu korda iga sõna tekstis esineb. Sellist teksti esitust nimetatakse **sõnakotiks** (BoW).
+Teksti klassifitseerimise taoliste ülesannete lahendamisel peame suutma esitada teksti kindla suurusega vektorina, mida kasutame sisendina lõplikule tihedale klassifikaatorile. Üks lihtsamaid viise selleks on ühendada kõik üksikute sõnade esitused, näiteks need kokku liita. Kui liidame kokku iga sõna one-hot-kodeeringud, saame sagedusvektori, mis näitab, mitu korda iga sõna tekstis esineb. Sellist teksti esitust nimetatakse **sõnakotiks** ((BoW).).
 
 <img src="../../../../../translated_images/et/bow.3811869cff59368d.webp" width="90%"/>
 
-> Pilt autori poolt
+> Pildi autor
 
-Sõnakott esindab sisuliselt, millised sõnad tekstis esinevad ja millistes kogustes, mis võib tõepoolest olla hea näitaja, millest tekst räägib. Näiteks poliitiliste uudiste artikkel sisaldab tõenäoliselt sõnu nagu *president* ja *riik*, samas kui teaduslikus publikatsioonis leidub midagi sellist nagu *kollider*, *avastatud* jne. Seega võivad sõnade sagedused paljudel juhtudel olla hea näitaja teksti sisust.
+Sõnakott näitab sisuliselt, millised sõnad tekstis esinevad ja kui sageli, ning see võib tõepoolest anda hea vihje teksti sisu kohta. Näiteks sisaldab poliitikauudis tõenäoliselt selliseid sõnu nagu *president* ja *riik*, samas kui teadusartiklis võib esineda näiteks sõna *põrgataja*, *avastatud*, ja nii edasi. Seega võivad sõnade sagedused paljudel juhtudel olla hea teksti sisu näitaja.
 
-Sõnakoti probleem on aga see, et teatud tavalised sõnad, nagu *ja*, *on* jne, esinevad enamikus tekstides ja neil on kõrgeimad sagedused, varjutades sõnu, mis on tõeliselt olulised. Nende sõnade tähtsust saame vähendada, võttes arvesse sõnade esinemissagedust kogu dokumendikogus. See on TF/IDF lähenemise peamine idee, mida käsitletakse selle õppetunni juurde kuuluvates märkmikes üksikasjalikumalt.
+Sõnakoti probleem on see, et teatud levinud sõnad, näiteks *ja*, *on*, ja nii edasi, esinevad enamikus tekstides ning nende sagedus on suurim, varjutades tegelikult olulised sõnad. Nende sõnade tähtsust saab vähendada, võttes arvesse sõnade esinemissagedust kogu dokumendikogus. See on TF-/IDF-lähenemise põhiidee; seda käsitletakse üksikasjalikumalt selle õppetunniga kaasas olevates märkmikes.
 
-Kuid ükski neist lähenemistest ei suuda täielikult arvesse võtta teksti **semantikat**. Selleks vajame võimsamaid närvivõrgu mudeleid, mida käsitleme hiljem selles osas.
+Ükski neist lähenemisviisidest ei suuda aga teksti **semantikat** täielikult arvesse võtta. Selleks vajame võimekamaid närvivõrgu mudeleid, mida käsitleme hiljem selles jaotises.
 
-## ✍️ Harjutused: Teksti esitus
+## ✍️ Harjutused: teksti esitamine
 
 Jätka õppimist järgmistes märkmikes:
 
-* [Teksti esitus PyTorchiga](TextRepresentationPyTorch.ipynb)
-* [Teksti esitus TensorFlowga](TextRepresentationTF.ipynb)
+* [Teksti esitamine PyTorchiga](TextRepresentationPyTorch.ipynb)
+* [Teksti esitamine TensorFlow'ga](TextRepresentationTF.ipynb)
 
 ## Kokkuvõte
 
-Siiani oleme uurinud tehnikaid, mis lisavad sõnadele sageduskaalu. Need ei suuda siiski esitada tähendust ega järjekorda. Nagu kuulus lingvist J. R. Firth ütles 1935. aastal: "Sõna täielik tähendus on alati kontekstuaalne, ja ükski tähenduse uurimine väljaspool konteksti ei ole tõsiseltvõetav." Õpime hiljem kursusel, kuidas tekstist kontekstuaalset teavet püüda, kasutades keelemudeleid.
+Oleme seni uurinud tehnikaid, mis annavad eri sõnadele sageduse põhjal kaalu. Need ei suuda aga esitada tähendust ega sõnade järjekorda. Nagu ütles kuulus keeleteadlane J. R. Firth 1935. aastal: „Sõna täielik tähendus sõltub alati kontekstist ning ühtki kontekstivälist tähenduse uurimist ei saa tõsiselt võtta.“ Hiljem õpime kursusel, kuidas keelemudelite abil tekstist kontekstiteavet kätte saada.
 
 ## 🚀 Väljakutse
 
-Proovi mõnda muud harjutust, kasutades sõnakotti ja erinevaid andmemudeleid. Inspiratsiooni võid saada sellest [Kaggle'i võistlusest](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words).
+Proovi veel harjutusi, kasutades sõnakoti meetodit ja erinevaid andmemudeleid. Inspiratsiooni võid saada sellest [Kaggle'i võistlusest](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/26)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ai/quiz/26)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-Harjuta oma oskusi tekstiesituste ja sõnakoti tehnikatega [Microsoft Learnis](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste).
+Harjuta tekstimanuste ja sõnakoti tehnikate kasutamist saidil [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
 
-## [Ülesanne: Märkmikud](assignment.md)
+## [Ülesanne: märkmikud](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,70 +1,76 @@
-# Sisestused
+# Embeddingud
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/27)
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ai/quiz/27)
 
-Kui treenisime klassifitseerijaid, mis põhinesid BoW-l või TF/IDF-il, töötasime kõrgedimensiooniliste sõnakottide vektoritega, mille pikkus oli `vocab_size`, ja teisendasime madaladimensioonilised positsioonirepresentatsiooni vektorid selgesõnaliselt hõredateks ühekuumadeks representatsioonideks. See ühekuum representatsioon ei ole aga mälusäästlik. Lisaks käsitletakse iga sõna üksteisest sõltumatult, st ühekuumad kodeeritud vektorid ei väljenda sõnade semantilist sarnasust.
+Klassifikaatorite treenimisel BoW-i või TF/IDF-i põhjal töötasime suuremõõtmeliste kotisõnevektoritega, mille pikkus oli `vocab_size`, ning teisendasime madalamõõtmelised positsioonilised esitusvektorid selgesõnaliselt hõredateks one-hot-esitusteks. See one-hot-esitus pole aga mälukasutuse poolest tõhus. Lisaks käsitletakse iga sõna teistest sõltumatult, st one-hot-kodeeritud vektorid ei väljenda sõnade semantilist sarnasust.
 
-**Sisestuse** idee seisneb selles, et sõnu esitatakse madaladimensiooniliste tihedate vektoritega, mis mingil moel peegeldavad sõna semantilist tähendust. Hiljem arutame, kuidas luua tähenduslikke sõnasisestusi, kuid praegu mõtleme sisestustest kui viisist vähendada sõnavektori dimensionaalsust.
+Mõte **embedding'ust** on esitada sõnu madalamõõtmeliste tihedate vektoritena, mis peegeldavad mingil määral sõna semantilist tähendust. Hiljem arutame, kuidas luua tähenduslikke sõnaembedding'eid, kuid praegu mõelgem embedding'utest kui viisist sõnavektori mõõtmete arvu vähendada.
 
-Sisestuskihi ülesanne on võtta sõna sisendina ja anda väljundvektor kindlaksmääratud `embedding_size`-ga. Mingis mõttes on see väga sarnane `Linear` kihiga, kuid selle asemel, et võtta ühekuum kodeeritud vektor, suudab see võtta sõna numbri sisendina, võimaldades meil vältida suurte ühekuumade vektorite loomist.
+Seega võtaks embedding-kiht sisendiks sõna ja väljastaks kindla suurusega `embedding_size`. Mõnes mõttes sarnaneb see väga `Linear` kihiga, kuid one-hot-kodeeritud vektori asemel saab sellele sisendiks anda sõna järjenumbri, nii et meil pole vaja luua suuri one-hot-kodeeritud vektoreid.
 
-Kasutades sisestuskihti meie klassifitseerimisvõrgu esimese kihina, saame liikuda sõnakotilt **sisestuskoti** mudelile, kus esmalt teisendame iga sõna meie tekstis vastavaks sisestuseks ja seejärel arvutame nende sisestuste üle mingi koondfunktsiooni, nagu `sum`, `average` või `max`.  
+Kui kasutame klassifikaatorvõrgu esimese kihina embedding-kihti, saame kotisõnemudelilt üle minna **embedding bag'i** mudelile, kus teisendame kõigepealt oma teksti iga sõna vastavaks embedding'uks ja arvutame seejärel kõigi nende embedding'ute põhjal mingi koondfunktsiooni, näiteks `sum`, `average` või `max`.  
 
-![Pilt, mis näitab sisestuskihi klassifitseerijat viie järjestikuse sõna jaoks.](../../../../../translated_images/et/embedding-classifier-example.b77f021a7ee67eee.webp)
+![Pilt, millel on kujutatud viie järjestikuse sõna embedding-klassifikaator.](../../../../../translated_images/et/embedding-classifier-example.b77f021a7ee67eee.webp)
 
-> Pilt autori poolt
+> Pilt autori tehtud
 
-## ✍️ Harjutused: Sisestused
+## ✍️ Harjutused: embeddingud
 
 Jätka õppimist järgmistes märkmikes:
-* [Sisestused PyTorchiga](EmbeddingsPyTorch.ipynb)
-* [Sisestused TensorFlowga](EmbeddingsTF.ipynb)
+* [Embeddingud PyTorchiga](EmbeddingsPyTorch.ipynb)
+* [Embeddingud TensorFlowga](EmbeddingsTF.ipynb)
 
-## Semantilised sisestused: Word2Vec
+## Semantilised embeddingud: Word2Vec
 
-Kuigi sisestuskiht õppis sõnu vektorrepresentatsiooniks teisendama, ei pruugi see representatsioon tingimata omada palju semantilist tähendust. Oleks tore õppida vektorrepresentatsiooni, kus sarnased sõnad või sünonüümid vastavad vektoritele, mis on üksteisele lähedal mingi vektorkauguse (nt Eukleidese kauguse) mõttes.
+Embedding-kiht õppis küll sõnu vektoriteks teisendama, kuid see esitus ei pruukinud tingimata kanda erilist semantilist tähendust. Oleks hea õppida selline vektoriesitus, et sarnased sõnad või sünonüümid vastaksid vektoritele, mis on mingi vektorkauguse järgi üksteisele lähedal (nt Eukleidese kauguse järgi).
 
-Selleks peame oma sisestusmudeli eelnevalt treenima suure tekstikogu peal spetsiifilisel viisil. Üks viis semantiliste sisestuste treenimiseks on [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). See põhineb kahel peamisel arhitektuuril, mida kasutatakse sõnade hajutatud representatsiooni loomiseks:
+Selleks peame oma embedding-mudeli teatud viisil suurel tekstikogul eeltreenima. Üks semantiliste embedding'ute treenimise viis kannab nime [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). See põhineb kahel põhiarhitektuuril, mille abil luuakse sõnade hajutatud esitus:
 
- - **Jätkuv sõnakott** (CBoW) — selles arhitektuuris treenime mudelit ennustama sõna ümbritseva konteksti põhjal. Arvestades ngrammi $(W_{-2},W_{-1},W_0,W_1,W_2)$, on mudeli eesmärk ennustada $W_0$ $(W_{-2},W_{-1},W_1,W_2)$ põhjal.
- - **Jätkuv hüppegramm** on CBoW vastand. Mudel kasutab ümbritsevat kontekstiakent, et ennustada praegust sõna.
+ - **Pidev kotisõnamudel** (CBoW) — selle arhitektuuri puhul treenime mudelit ümbritseva konteksti põhjal sõna ennustama. N-grammi $(W_{-2},W_{-1},W_0,W_1,W_2)$korral on mudeli eesmärk ennustada $W_0$ vektori $(W_{-2},W_{-1},W_1,W_2)$.
+ - **Skip-gram** pöörab CBoW-i ülesande vastupidiseks: see ennustab praeguse sõna põhjal selle ümbritseva konteksti sõnu.
 
-CBoW on kiirem, samas kui hüppegramm on aeglasem, kuid teeb paremat tööd harvaesinevate sõnade esindamisel.
+CBoW on kiirem, samas kui skip-gram on aeglasem, kuid esitab harva esinevaid sõnu paremini.
 
-![Pilt, mis näitab nii CBoW kui ka hüppegrammi algoritme sõnade vektoriteks teisendamiseks.](../../../../../translated_images/et/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
+![Pilt, millel on kujutatud CBoW- ja Skip-Gram-algoritme sõnade vektoriteks teisendamiseks.](../../../../../translated_images/et/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
-> Pilt [sellest artiklist](https://arxiv.org/pdf/1301.3781.pdf)
+> Pilt allikast [see artikkel](https://arxiv.org/pdf/1301.3781.pdf)
 
-Word2Vec eelnevalt treenitud sisestusi (samuti teisi sarnaseid mudeleid, nagu GloVe) saab kasutada sisestuskihi asemel närvivõrkudes. Siiski peame tegelema sõnavaradega, kuna Word2Vec/GloVe eeltreenimiseks kasutatud sõnavara erineb tõenäoliselt meie tekstikorpuse sõnavarast. Vaata ülaltoodud märkmikke, et näha, kuidas seda probleemi lahendada.
+Word2Veci eeltreenitud embedding'eid ((samuti teisi sarnaseid mudeleid, nagu GloVe)) saab närvivõrkudes kasutada ka embedding-kihi asemel. Peame aga arvestama sõnavaradega, sest Word2Veci eeltreenimiseks kasutatud sõnavara/GloVe'i sõnavara erineb tõenäoliselt meie tekstikorpuse sõnavarast. Vaata ülaltoodud märkmikke, et näha, kuidas seda probleemi lahendada.
 
-## Kontekstuaalsed sisestused
+## Kontekstuaalsed embeddingud
 
-Traditsiooniliste eeltreenitud sisestusrepresentatsioonide, nagu Word2Vec, üks peamisi piiranguid on sõna tähenduse eristamise probleem. Kuigi eeltreenitud sisestused suudavad tabada osa sõnade tähendusest kontekstis, kodeeritakse iga sõna võimalik tähendus samasse sisestusse. See võib põhjustada probleeme järgnevatel mudelitel, kuna paljudel sõnadel, nagu näiteks sõnal 'play', on erinevad tähendused sõltuvalt kontekstist, milles neid kasutatakse.
+Traditsiooniliste eeltreenitud embedding-esituste, näiteks Word2Veci, üks oluline piirang on sõnatähenduste eristamise probleem. Eeltreenitud embeddingud suudavad küll osa sõnade kontekstitähendusest tabada, kuid sõna kõik võimalikud tähendused kodeeritakse samasse embedding'usse. See võib tekitada probleeme järgnevates mudelites, sest paljudel sõnadel, näiteks sõnal „play“, on olenevalt kasutuskontekstist erinev tähendus.
 
-Näiteks sõnal 'play' on nendes kahes erinevas lauses üsna erinev tähendus:
+Näiteks on sõna „play“ tähendus järgmises kahes lauses üsna erinev:
 
-- Ma käisin teatris **etendust** vaatamas.
-- John tahab oma sõpradega **mängida**.
+- Käisin teatris **etendust** .
+- John tahab **mängida** oma sõpradega.
 
-Eeltreenitud sisestused esindavad mõlemat tähendust sõnast 'play' samas sisestuses. Selle piirangu ületamiseks peame looma sisestusi, mis põhinevad **keelemudelil**, mis on treenitud suure tekstikorpuse peal ja *teab*, kuidas sõnu saab erinevates kontekstides kokku panna. Kontekstuaalsete sisestuste arutamine jääb selle õpetuse ulatusest välja, kuid tuleme nende juurde tagasi, kui räägime keelemudelitest hiljem kursuse jooksul.
+Ülaltoodud eeltreenitud embeddingud esitavad sõna „play“ mõlemat tähendust sama embedding'uga. Selle piirangu ületamiseks peame looma embeddingud, mis põhinevad **keelemudelil**, , mida treenitakse suurel tekstikorpusel ja mis *teab* , kuidas sõnu eri kontekstides kokku panna. Kontekstuaalsete embedding'ute käsitlemine jääb selle õpetuse raamest välja, kuid pöördume nende juurde hiljem kursusel keelemudelitest rääkides tagasi.
 
 ## Kokkuvõte
 
-Selles õppetunnis avastasite, kuidas luua ja kasutada sisestuskihte TensorFlow ja Pytorch abil, et paremini peegeldada sõnade semantilisi tähendusi.
+Selles õppetunnis õppisid looma ja kasutama embedding-kihte TensorFlow's ja PyTorchis, et kajastada paremini sõnade semantilisi tähendusi.
 
 ## 🚀 Väljakutse
 
-Word2Vec-i on kasutatud huvitavate rakenduste jaoks, sealhulgas laulutekstide ja luule genereerimiseks. Vaata [seda artiklit](https://www.politetype.com/blog/word2vec-color-poems), mis selgitab, kuidas autor kasutas Word2Vec-i luule loomiseks. Vaata ka [seda videot Dan Shiffmannilt](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain), et avastada selle tehnika teistsugust selgitust. Seejärel proovi rakendada neid tehnikaid oma tekstikorpusele, võib-olla Kaggle'ist pärit andmetele.
+Word2Veci on kasutatud mitmes huvitavas rakenduses, sealhulgas laulusõnade ja luuletuste loomisel. Vaata [seda artiklit](https://www.politetype.com/blog/word2vec-color-poems) , kus kirjeldatakse, kuidas autor kasutas Word2Veci luuletuste loomiseks. Vaata ka [seda Dan Shiffmanni videot](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) teistsuguse selgituse saamiseks selle tehnika kohta. Seejärel proovi neid võtteid rakendada oma tekstikorpusele, mille võid näiteks Kagglist hankida.
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/28)
+## Valikuline lisamaterjal: embedding'ute võrdlemine oma arvutis
 
-## Ülevaade ja iseseisev õppimine
+Kui soovid võrrelda tänapäevast embedding-mudelit lihtsa kotisõnamudeliga, proovi valikulist harjutust [Embedding'ute võrdlemine kohaliku mudeliga](../../X-Extras/X4-Embeddings/README.md) . See käitab sinu arvutis Foundry Localiga väikest mudelit, ei vaja kontot ega võtit ning laadib alla umbes 495 MB andmeid ainult sinu nõusolekul. Ükski teine kursuse osa sellest ei sõltu.
 
-Loe läbi see artikkel Word2Vec-i kohta: [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/pdf/1301.3781.pdf)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ai/quiz/28)
 
-## [Ülesanne: Märkmikud](assignment.md)
+## Kordamine ja iseseisev õppimine
+
+Loe läbi see Word2Veci käsitlev artikkel: [Sõnaesituste tõhus hindamine vektorruumis](https://arxiv.org/pdf/1301.3781.pdf)
+
+## [Ülesanne: märkmikud](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

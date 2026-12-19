@@ -1,102 +1,106 @@
-# Autoenkoodrid
+# Autokodeerijad
 
-CNN-ide treenimisel on üheks probleemiks see, et vajame palju märgistatud andmeid. Näiteks pildiklassifikatsiooni puhul peame pildid jagama erinevatesse klassidesse, mis on käsitsi tehtav töö.
+CNN-ide treenimisel on üks probleem see, et vajame palju märgendatud andmeid. Piltide klassifitseerimisel peame pildid eri klassidesse jaotama, mis nõuab käsitsi tööd.
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/17)
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ai/quiz/17)
 
-Siiski võime soovida kasutada toorandmeid (märgistamata) CNN-i funktsioonide ekstraktorite treenimiseks, mida nimetatakse **iseseisvaks õppimiseks**. Siltide asemel kasutame treeningpilte nii võrgu sisendina kui ka väljundina. **Autoenkoodri** peamine idee seisneb selles, et meil on **enkoodrivõrk**, mis teisendab sisendpildi mingisse **latentruumi** (tavaliselt on see lihtsalt väiksema suurusega vektor), ja **dekoodrivõrk**, mille eesmärk on taastada algne pilt.
+Siiski võime soovida kasutada töötlemata (märgendamata) andmeid CNN-i tunnuste eraldajate treenimiseks. Seda nimetatakse **eneseseirega õppimiseks**. Siltide asemel kasutame treeningpilte nii võrgu sisendi kui ka väljundina. Põhiidee, millel põhineb **autokodeerija** seisneb selles, et meil on **kodeerija võrk** mis teisendab sisendpildi mingiks **latentseks ruumiks** (tavaliselt on see lihtsalt väiksema mõõtmega vektor), millele järgneb **dekooderi võrk**, mille eesmärk on algne pilt rekonstrueerida.
 
-> ✅ [Autoenkooder](https://wikipedia.org/wiki/Autoencoder) on "tehisnärvivõrkude tüüp, mida kasutatakse märgistamata andmete tõhusate kodeeringute õppimiseks."
+> ✅ [autokodeerija](https://wikipedia.org/wiki/Autoencoder) on „tehisnärvivõrgu tüüp, mida kasutatakse märgendamata andmete tõhusate kodeeringute õppimiseks.”
 
-Kuna treenime autoenkoodrit, et haarata võimalikult palju teavet algsest pildist täpseks taastamiseks, püüab võrk leida parima **sisendpiltide representatsiooni**, et tabada nende tähendus.
+Kuna treenime autokodeerijat, et see talletaks algsest pildist võimalikult palju teavet ja suudaks selle täpselt rekonstrueerida, püüab võrk leida sisendpiltide parima **vektorrepresentatsiooni** piltide tähenduse tabamiseks.
 
-![Autoenkoodri skeem](../../../../../translated_images/et/autoencoder_schema.5e6fc9ad98a5eb61.webp)
+![Autokodeerija diagramm](../../../../../translated_images/et/autoencoder_schema.5e6fc9ad98a5eb61.webp)
 
-> Pilt [Kerase blogist](https://blog.keras.io/building-autoencoders-in-keras.html)
+> Pilt allikast [Keras blogi](https://blog.keras.io/building-autoencoders-in-keras.html)
 
-## Autoenkoodrite kasutamise stsenaariumid
+## Autokodeerijate kasutusvaldkonnad
 
-Kuigi algsete piltide taastamine ei pruugi iseenesest tunduda kasulik, on mõned stsenaariumid, kus autoenkoodrid on eriti kasulikud:
+Kuigi algsete piltide rekonstrueerimine ei pruugi iseenesest kasulik tunduda, on mitu valdkonda, kus autokodeerijad on eriti kasulikud:
 
-* **Piltide dimensiooni vähendamine visualiseerimiseks** või **piltide representatsioonide treenimine**. Tavaliselt annavad autoenkoodrid paremaid tulemusi kui PCA, kuna nad arvestavad piltide ruumilist olemust ja hierarhilisi omadusi.
-* **Müravähendus**, st müra eemaldamine pildilt. Kuna müra sisaldab palju kasutut teavet, ei suuda autoenkooder seda kõike suhteliselt väikesesse latentruumi mahutada ja seega haarab ainult olulise osa pildist. Müravähendajate treenimisel alustame algsetest piltidest ja kasutame autoenkoodri sisendina pilte, millele on kunstlikult müra lisatud.
-* **Superresolutsioon**, pildi eraldusvõime suurendamine. Alustame kõrge eraldusvõimega piltidest ja kasutame autoenkoodri sisendina madalama eraldusvõimega pilti.
-* **Generatiivsed mudelid**. Kui oleme autoenkoodri treeninud, saab dekoodri osa kasutada uute objektide loomiseks, alustades juhuslikest latentvektoritest.
+* **Piltide mõõtmete vähendamine visualiseerimiseks** või **piltide vektorrepresentatsioonide õppimiseks**. Tavaliselt annavad autokodeerijad PCA-st paremaid tulemusi, sest võtavad arvesse piltide ruumilist olemust ja hierarhilisi tunnuseid.
+* **Müra eemaldamine**, st pildilt müra eemaldamine. Kuna müra sisaldab palju kasutut teavet, ei suuda autokodeerija seda kõike suhteliselt väikesesse latentsesse ruumi mahutada ning talletab seetõttu ainult pildi olulise osa. Müra eemaldaja treenimiseks alustame algsetest piltidest ja kasutame autokodeerija sisendina kunstlikult müraga täiendatud pilte.
+* **Ülieraldusvõime**, pildi eraldusvõime suurendamine. Alustame suure eraldusvõimega piltidest ja kasutame autokodeerija sisendina väiksema eraldusvõimega pilti.
+* **Generatiivsed mudelid**. Kui oleme autokodeerija treeninud, saab dekooderi osa kasutada uute objektide loomiseks juhuslikest latentsetest vektoritest lähtudes.
 
-## Variatsioonilised autoenkoodrid (VAE)
+## Variatsioonilised autokodeerijad (VAE)
 
-Traditsioonilised autoenkoodrid vähendavad sisendandmete dimensiooni, tuvastades sisendpiltide olulised omadused. Kuid latentvektorid ei pruugi sageli olla mõistlikud. Teisisõnu, kui võtta MNIST andmestik näiteks, siis pole lihtne aru saada, millised numbrid vastavad erinevatele latentvektoritele, kuna lähedased latentvektorid ei pruugi tingimata vastata samadele numbritele.
+Traditsioonilised autokodeerijad vähendavad mingil viisil sisendandmete mõõtmeid, selgitades välja sisendpiltide olulised tunnused. Latentsed vektorid ei pruugi aga sageli kuigi mõistlikud olla. Teisisõnu, kui võtta näiteks MNIST-i andmestik, pole lihtne aru saada, millised numbrid vastavad eri latentsetele vektoritele, sest lähestikku asuvad latentsed vektorid ei pruugi vastata samadele numbritele.
 
-Generatiivsete mudelite treenimiseks on aga parem omada mingit arusaama latentruumist. See idee viib meid **variatsioonilise autoenkoodrini** (VAE).
+Seevastu generatiivsete *generatiivsete* mudelite treenimiseks on parem latentset ruumi mõista. See idee viib meid **variatsioonilise autokodeerijani** (VAE).
 
-VAE on autoenkooder, mis õpib ennustama latentparameetrite *statistilist jaotust*, nn **latentjaotust**. Näiteks võime soovida, et latentvektorid jaotuksid normaalselt mingi keskmise z<sub>mean</sub> ja standardhälbe z<sub>sigma</sub> järgi (nii keskmine kui ka standardhälve on mingis dimensioonis d vektorid). VAE enkooder õpib ennustama neid parameetreid ja dekooder võtab seejärel juhusliku vektori sellest jaotusest, et objekti taastada.
+VAE on autokodeerija, mis õpib ennustama latentsete parameetrite *statistilist jaotust* ehk niinimetatud **latentset jaotust**. Näiteks võime soovida, et latentsed vektorid oleksid normaaljaotusega, mille keskväärtus on z<sub>keskväärtus</sub> ja standardhälve z<sub>sigma</sub> (nii keskväärtus kui ka standardhälve on d-mõõtmelised vektorid). VAE kodeerija õpib neid parameetreid ennustama ning seejärel võtab dekooder sellest jaotusest juhusliku vektori, et objekt rekonstrueerida.
 
 Kokkuvõtteks:
 
- * Sisendvektorist ennustame `z_mean` ja `z_log_sigma` (standardhälbe asemel ennustame selle logaritmi)
- * Valime vektori `sample` jaotusest N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
- * Dekooder püüab dekodeerida algset pilti, kasutades `sample` sisendvektorina
+ * Sisendvektori põhjal ennustame `z_mean` ja `z_log_sigma` (selle asemel et ennustada standardhälvet ennast, ennustame selle logaritmi)
+ * Valime vektori `sample` jaotusest N(z<sub>keskväärtus</sub>,exp(z<sub>log\_sigma</sub>))
+ * Dekooder püüab algse pildi dekodeerida, kasutades `sample` sisendvektorina
 
- <img src="../../../../../translated_images/et/vae.464c465a5b6a9e25.webp" width="50%">
+ <img src="../../../../../translated_images/et/vae.464c465a5b6a9e25.webp" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
-> Pilt [sellest blogipostitusest](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) autorilt Isaak Dykeman
+> Pilt allikast [sellest blogipostitusest](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) autor Isaak Dykeman
 
-Variatsioonilised autoenkoodrid kasutavad keerulist kaotusefunktsiooni, mis koosneb kahest osast:
+Variatsiooniliste autokodeerijate kadufunktsioon koosneb kahest osast:
 
-* **Taastamiskaotus** on kaotusefunktsioon, mis näitab, kui lähedane taastatud pilt on sihtpildile (see võib olla keskmine ruutude summa ehk MSE). See on sama kaotusefunktsioon nagu tavalistes autoenkoodrites.
-* **KL-kaotus**, mis tagab, et latentmuutuja jaotused jäävad normaalse jaotuse lähedale. See põhineb [Kullback-Leibleri divergentsi](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) mõistel - meetrikal, mis hindab, kui sarnased kaks statistilist jaotust on.
+* **Rekonstruktsioonikadu** on kadufunktsioon, mis näitab, kui sarnane on rekonstrueeritud pilt sihtpildiga (selleks võib olla keskmine ruutviga ehk MSE). See on sama kadufunktsioon, mida kasutatakse tavalistes autokodeerijates.
+* **KL-kadu**, mis tagab, et latentsete muutujate jaotused püsiksid normaaljaotuse lähedal. See põhineb mõistel [Kullbacki-Leibleri divergents](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) — mõõdikul, millega hinnatakse kahe statistilise jaotuse sarnasust.
 
-Üks oluline eelis VAE-de puhul on see, et need võimaldavad meil suhteliselt lihtsalt uusi pilte genereerida, kuna teame, millist jaotust latentvektorite valimiseks kasutada. Näiteks kui treenime VAE-d 2D latentvektoriga MNIST andmestikul, saame seejärel muuta latentvektori komponente, et saada erinevaid numbreid:
+VAE-de üks oluline eelis on see, et nende abil saab suhteliselt hõlpsalt uusi pilte luua, kuna teame, millisest jaotusest latentseid vektoreid võtta. Näiteks kui treenime MNIST-il kahemõõtmelise latentse vektoriga VAE, saame seejärel muuta latentse vektori komponente, et saada erinevaid numbreid:
 
 <img alt="vaemnist" src="../../../../../translated_images/et/vaemnist.cab9e602dc08dc50.webp" width="50%"/>
 
-> Pilt autorilt [Dmitry Soshnikov](http://soshnikov.com)
+> Pildi autor [Dmitry Soshnikov](http://soshnikov.com)
 
-Vaadake, kuidas pildid sulanduvad üksteisesse, kui hakkame saama latentvektoreid latentparameetrite ruumi erinevatest osadest. Samuti saame visualiseerida seda ruumi 2D-s:
+Pane tähele, kuidas pildid sulanduvad üksteiseks, kui võtame latentse parameetrite ruumi eri osadest latentseid vektoreid. Saame seda ruumi ka kahemõõtmeliselt visualiseerida:
 
 <img alt="vaemnist cluster" src="../../../../../translated_images/et/vaemnist-diag.694315f775d5d666.webp" width="50%"/> 
 
-> Pilt autorilt [Dmitry Soshnikov](http://soshnikov.com)
+> Pildi autor [Dmitry Soshnikov](http://soshnikov.com)
 
-## ✍️ Harjutused: Autoenkoodrid
+## ✍️ Harjutused: autokodeerijad
 
-Tutvuge autoenkoodritega nendes vastavates märkmikes:
+Tutvu autokodeerijatega lähemalt järgmistes märkmikes:
 
-* [Autoenkoodrid TensorFlow's](AutoencodersTF.ipynb)
-* [Autoenkoodrid PyTorchis](AutoEncodersPyTorch.ipynb)
+* [Autokodeerijad TensorFlow's](AutoencodersTF.ipynb)
+* [Autokodeerijad PyTorchis](AutoEncodersPyTorch.ipynb)
 
-## Autoenkoodrite omadused
+TensorFlow märkmiku VAE-osas kasutatakse pärandatud graafirežiimi API-sid, mis ei ühildu Keras 3-ga. Uuemaks teostuseks kasuta [Kerase VAE näidet](https://keras.io/examples/generative/vae/).
 
-* **Andmespetsiifilised** - need töötavad hästi ainult selliste piltidega, millel nad on treenitud. Näiteks kui treenime superresolutsioonivõrku lillede peal, ei tööta see hästi portreede puhul. See on tingitud sellest, et võrk suudab luua kõrgema eraldusvõimega pilte, kasutades peeneid detaile, mis on treeningandmestikust õpitud.
-* **Kaotusega** - taastatud pilt ei ole sama mis algne pilt. Kaotuse olemus määratakse treeningu ajal kasutatud *kaotusefunktsiooni* järgi.
-* Töötab **märgistamata andmetega**
+## Autokodeerijate omadused
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/18)
+* **Andmepõhised** — need töötavad hästi ainult seda tüüpi piltidega, mille peal neid treeniti. Näiteks kui treenime lillepiltidel ülieraldusvõrgu, ei tööta see portreedel hästi. Seda seetõttu, et võrk saab pildi eraldusvõimet suurendada, võttes peened detailid treeningandmestikust õpitud tunnustest.
+* **Kadudega** — rekonstrueeritud pilt ei ole algse pildiga identne. Kao olemuse määrab treeningu ajal kasutatav *kadufunktsioon* kasutatud
+* Töötavad **märgendamata andmetega**
+
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ai/quiz/18)
 
 ## Kokkuvõte
 
-Selles õppetükis õppisite erinevat tüüpi autoenkoodrite kohta, mis on AI teadlasele kättesaadavad. Õppisite, kuidas neid ehitada ja kasutada piltide taastamiseks. Samuti õppisite VAE kohta ja kuidas seda kasutada uute piltide genereerimiseks.
+Selles õppetunnis õppisid tundma tehisintellekti uurijatele saadaolevaid eri tüüpi autokodeerijaid. Õppisid neid looma ja piltide rekonstrueerimiseks kasutama. Samuti õppisid tundma VAE-d ja seda, kuidas selle abil uusi pilte luua.
 
 ## 🚀 Väljakutse
 
-Selles õppetükis õppisite autoenkoodrite kasutamist piltide jaoks. Kuid neid saab kasutada ka muusika jaoks! Vaadake Magenta projekti [MusicVAE](https://magenta.tensorflow.org/music-vae) projekti, mis kasutab autoenkoodreid muusika taastamise õppimiseks. Tehke [katseid](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) selle teegiga, et näha, mida suudate luua.
+Selles õppetunnis õppisid autokodeerijaid piltidega kasutama. Neid saab kasutada ka muusika jaoks! Tutvu Magenta projekti [MusicVAE](https://magenta.tensorflow.org/music-vae) projektiga, mis kasutab autokodeerijaid muusika rekonstrueerimise õppimiseks. Tee mõned [katsed](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) selle teegiga ja vaata, mida saad luua.
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-Lisateabe saamiseks autoenkoodrite kohta lugege neid ressursse:
+Lisateavet autokodeerijate kohta leiad järgmistest materjalidest:
 
-* [Autoenkoodrite ehitamine Kerasis](https://blog.keras.io/building-autoencoders-in-keras.html)
+* [Autokodeerijate loomine Kerasis](https://blog.keras.io/building-autoencoders-in-keras.html)
 * [Blogipostitus NeuroHive'is](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
-* [Variatsioonilised autoenkoodrid selgitatud](https://kvfrans.com/variational-autoencoders-explained/)
-* [Tingimuslikud variatsioonilised autoenkoodrid](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
+* [Variatsioonilised autokodeerijad selgitatuna](https://kvfrans.com/variational-autoencoders-explained/)
+* [Tingimuslikud variatsioonilised autokodeerijad](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
 
 ## Ülesanne
 
-[TensorFlow märkmiku](AutoencodersTF.ipynb) lõpus leiate "ülesande" - kasutage seda oma kodutööna.
+Jaotise lõpus [selles TensorFlow märkmikus](AutoencodersTF.ipynb)leiad ülesande — kasuta seda oma kodutööna.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
