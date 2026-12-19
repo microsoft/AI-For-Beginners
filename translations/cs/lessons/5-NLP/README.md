@@ -1,51 +1,60 @@
 # Zpracování přirozeného jazyka
 
-![Shrnutí úloh NLP v náčrtu](../../../../translated_images/cs/ai-nlp.b22dcb8ca4707cea.webp)
+![Přehled úloh zpracování přirozeného jazyka v podobě čmáranice](../../../../translated_images/cs/ai-nlp.b22dcb8ca4707cea.webp)
 
-V této části se zaměříme na použití neuronových sítí k řešení úloh souvisejících s **Zpracováním přirozeného jazyka (NLP)**. Existuje mnoho NLP problémů, které chceme, aby počítače uměly řešit:
+V této části se zaměříme na použití neuronových sítí k řešení úloh souvisejících se **zpracováním přirozeného jazyka (NLP)**. Existuje mnoho problémů v oblasti NLP, které chceme, aby počítače dokázaly řešit:
 
-* **Klasifikace textu** je typický klasifikační problém týkající se posloupností textu. Příklady zahrnují klasifikaci e-mailových zpráv jako spam vs. ne-spam, nebo kategorizaci článků jako sport, obchod, politika atd. Také při vývoji chatbotů často potřebujeme pochopit, co chtěl uživatel říct – v tomto případě řešíme **klasifikaci záměru**. Často při klasifikaci záměrů musíme pracovat s mnoha kategoriemi.
-* **Analýza sentimentu** je typický regresní problém, kde je potřeba přiřadit číslo (sentiment) odpovídající tomu, jak pozitivní/negativní je význam věty. Pokročilejší verze analýzy sentimentu je **analýza sentimentu založená na aspektech** (ABSA), kde sentiment není přiřazován celé větě, ale různým částem věty (aspektům), například *V této restauraci se mi líbila kuchyně, ale atmosféra byla hrozná*.
-* **Rozpoznávání pojmenovaných entit** (NER) odkazuje na problém extrakce určitých entit z textu. Například můžeme potřebovat pochopit, že ve frázi *Potřebuji zítra letět do Paříže* slovo *zítra* označuje DATUM a *Paříž* je MÍSTO.  
-* **Extrahování klíčových slov** je podobné jako NER, ale potřebujeme automaticky extrahovat slova důležitá pro význam věty, aniž bychom trénovali na konkrétní typy entit.
-* **Shlukování textu** může být užitečné, když chceme seskupit podobné věty, například podobné požadavky v technické podpoře.
-* **Odpovídání na otázky** znamená schopnost modelu odpovědět na konkrétní otázku. Model dostane jako vstupy textový úryvek a otázku a musí poskytnout místo v textu, kde je odpověď obsažena (nebo někdy vygenerovat text odpovědi).
-* **Generování textu** je schopnost modelu generovat nový text. Může být považováno za klasifikační úlohu, která předpovídá další písmeno/slovo na základě nějakého *textového podnětu*. Pokročilé modely generování textu, jako GPT-3, jsou schopné řešit i jiné úlohy NLP, například klasifikaci pomocí techniky nazývané [programování podnětů](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0) nebo [inženýrství podnětů](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29)
-* **Shrnutí textu** je technika, kdy chceme, aby počítač "přečetl" dlouhý text a shrnul jej do několika vět.
-* **Strojový překlad** lze pohlížet jako kombinaci porozumění textu v jednom jazyce a generování textu v jiném jazyce.
+* **Klasifikace textu** je typickým klasifikačním problémem týkajícím se textových sekvencí. Příkladem je klasifikace e-mailových zpráv na spam a zprávy, které spam nejsou, nebo kategorizace článků jako sport, obchod, politika atd. Při vývoji chatovacích botů také často potřebujeme porozumět tomu, co chtěl uživatel říct — v takovém případě řešíme **klasifikaci záměrů**. Při klasifikaci záměrů často pracujeme s mnoha kategoriemi.
+* **Analýza sentimentu** určuje sentiment textu. Může jít o klasifikační úlohu (například pozitivní nebo negativní) nebo regresní úlohu (předpovídající spojité skóre). Při **analýze sentimentu založené na aspektech** (ABSA)přiřazujeme sentiment k různým aspektům, například: *V této restauraci mi chutnalo jídlo, ale atmosféra byla hrozná*.
+* **Rozpoznávání pojmenovaných entit** (NER) označuje úlohu extrakce určitých entit z textu. Například bychom mohli potřebovat rozpoznat, že ve větě *Zítra potřebuji letět do Paříže* slovo *zítra* označuje DATUM a *Paříž* je LOKALITA.  
+* **Extrakce klíčových slov** je podobná rozpoznávání pojmenovaných entit, ale potřebujeme automaticky extrahovat slova důležitá pro význam věty, aniž bychom předem trénovali model na konkrétní typy entit.
+* **Shlukování textu** se může hodit, když chceme seskupit podobné věty, například podobné požadavky v konverzacích s technickou podporou.
+* **Odpovídání na otázky** označuje schopnost modelu odpovědět na konkrétní otázku. Model dostane jako vstup textovou pasáž a otázku a musí určit místo v textu, kde se odpověď na otázku nachází (nebo někdy vytvořit text odpovědi).
+* **Generování textu** je schopnost modelu vytvářet nový text. Lze ho považovat za klasifikační úlohu, která předpovídá další písmeno/slovo na základě určitého *textového podnětu*. Pokročilé modely pro generování textu, známé jako velké jazykové modely (jedním příkladem je rodina GPT, viz [lekci 20](./20-LangModels/README.md)), dokážou řešit i další úlohy NLP, například klasifikaci, a to pomocí techniky zvané [programování pomocí promptů](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0) nebo [inženýrství promptů](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29)
+* **Shrnutí textu** je technika, při které chceme, aby počítač dlouhý text „přečetl“ a shrnul ho do několika vět.
+* **Strojový překlad** lze chápat jako kombinaci porozumění textu v jednom jazyce a generování textu v jiném jazyce.
 
-Zpočátku bylo většinu úloh NLP řešeno tradičními metodami, jako jsou gramatiky. Například při strojovém překladu byly používány parsers, které transformovaly počáteční větu do syntaktického stromu, poté byly extrahovány vyšší úrovně sémantických struktur pro reprezentaci významu věty, a na základě tohoto významu a gramatiky cílového jazyka byl generován výsledek. Dnes je mnoho úloh NLP efektivněji řešeno pomocí neuronových sítí.
+Zpočátku se většina úloh NLP řešila tradičními metodami, například pomocí gramatik. Při strojovém překladu se například používaly syntaktické analyzátory k převodu původní věty na syntaktický strom. Poté se extrahovaly struktury vyšší úrovně reprezentující význam věty a na základě tohoto významu a gramatiky cílového jazyka se vytvořil výsledný překlad. V současnosti se mnoho úloh NLP řeší efektivněji pomocí neuronových sítí.
 
-> Mnoho klasických metod NLP je implementováno v Python knihovně [Natural Language Processing Toolkit (NLTK)](https://www.nltk.org). K dispozici je vynikající online [NLTK kniha](https://www.nltk.org/book/), která popisuje, jak různé úlohy NLP řešit pomocí NLTK.
+> Mnoho klasických metod NLP je implementováno v knihovně [Natural Language Processing Toolkit (NLTK)](https://www.nltk.org) pro Python. Na internetu je k dispozici skvělá [kniha NLTK](https://www.nltk.org/book/) , která popisuje, jak lze pomocí NLTK řešit různé úlohy NLP.
 
-V našem kurzu se většinou zaměříme na použití neuronových sítí pro NLP a NLTK budeme používat tam, kde to bude potřeba.
+V našem kurzu se zaměříme především na použití neuronových sítí pro NLP a podle potřeby budeme používat NLTK.
 
-Už jsme se naučili používat neuronové sítě pro práci s tabulkovými daty a s obrázky. Hlavní rozdíl mezi těmito typy dat a textem je, že text je sekvence proměnné délky, zatímco vstupní velikost u obrázků je předem známá. Zatímco konvoluční sítě dokážou extrahovat vzory ze vstupních dat, vzory v textu jsou složitější. Například negace může být oddělena od subjektu mnoha slovy (např. *Nemám rád pomeranče* vs. *Nemám rád ty velké barevné chutné pomeranče*) a to by mělo být stále interpretováno jako jeden vzor. Proto pro zpracování jazyka potřebujeme zavést nové typy neuronových sítí, jako jsou *recurrentní sítě* a *transformery*.
+Již jsme se naučili používat neuronové sítě pro práci s tabulkovými daty a obrázky. Hlavní rozdíl mezi těmito typy dat a textem spočívá v tom, že text je sekvence proměnlivé délky, zatímco velikost vstupu u obrázků je předem známá. Konvoluční sítě dokážou ze vstupních dat extrahovat vzory, ale vzory v textu jsou složitější. Například zápor může být od podmětu oddělen libovolným počtem slov (např. *Nemám rád pomeranče*, oproti *Nemám rád ty velké, barevné a chutné pomeranče*), a přesto by se to mělo vykládat jako jeden vzor. Abychom tedy mohli pracovat s jazykem, musíme představit nové typy neuronových sítí, například *rekurentní sítě* a *transformery*.
 
 ## Instalace knihoven
 
-Pokud používáte lokální instalaci Pythonu k běhu tohoto kurzu, může být potřeba nainstalovat všechny požadované knihovny pro NLP pomocí následujících příkazů:
+Požadavky PyTorch (`requirements-pytorch.txt`) a požadavky TensorFlow (`requirements-tf.txt`) byly aktualizovány pro aktuální notebooky. Konkrétně:
 
-**Pro PyTorch**
-```bash
-pip install -r requirements-pytorch.txt
-```
-**Pro TensorFlow**
-```bash
-pip install -r requirements-tf.txt
-```
+* Notebooky PyTorch již nepoužívají `torchtext`, jejichž [vývoj byl ukončen](https://docs.pytorch.org/text/stable/). Data načítají a slovníky vytvářejí pomocí malého `nlpdata.py` pomocného programu v adresáři každé lekce a vektory GloVe v notebooku s vnořeními pocházejí z `gensim.downloader`.
+* Notebooky TensorFlow používají Keras 3 s verzemi uvedenými v souboru [requirements-tf.txt](../../../../lessons/5-NLP/requirements-tf.txt) (TensorFlow 2.21, Keras 3.15, Gensim 4). Soubor neuvádí Hugging Face Transformers: [Transformers v5 odstraňuje backend TensorFlow](https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md#removal-of-tensorflow-and-jax), takže notebook s transformery pro TensorFlow vytváří vlastní blok transformeru a nedolaďuje modely Hugging Face BERT; k tomu použijte notebook PyTorch.
+* `tensorflow_text` nemá balíčky pro Windows, a proto se instaluje pouze v Linuxu a macOS. Žádný z notebooků TensorFlow ho nepotřebuje.
+* `tensorflow-datasets` importuje `importlib_resources` ale uvádí jej jako závislost pouze pro Python starší než verze 3.9, takže je uveden jak v tomto souboru, tak v požadavcích kurzu. Také připínají PyArrow na verzi 25.0.0, aby zůstala zachována kompatibilita s prostředím kurzu s NumPy 1.26. Kořenový soubor requirements nyní používá stejnou řadu TensorFlow 2.21; ve starších prostředích TensorFlow 2.17 může docházet ke konfliktu s protobuf (viz [troubleshoot.md](../../troubleshoot.md)).
+* Notebook TensorFlow pro rozpoznávání pojmenovaných entit potřebuje `ner_dataset.csv` soubor z [Kaggle](https://www.kaggle.com/datasets/abhinavwalia95/entity-annotated-corpus), který je nutné stáhnout do složky s notebookem.
 
-> NLP můžete vyzkoušet s TensorFlow na [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste)
+Používejte izolované prostředí a ověřte závislosti pro notebook, který si vyberete. Oba frameworky mají samostatné požadavky.
 
-## Varování ohledně GPU
+**ÚPLNÉ PROVEDENÍ:** Aktuální požadavky TensorFlow byly nainstalovány společně s požadavky kurzu a Binderu v Linux Dockeru s Pythonem 3.11.18 a 3.12.16, NumPy 1.26.4 a SciPy 1.13.1. Z kořenového adresáře repozitáře `python -m unittest discover -s etc/dependency-tests -p "test_*.py" -v` úspěšně prošlo všech osm offline kontrol, včetně přípravy datové sady, tokenizace, trénování a uložení modelu.
+
+**ZÁKLADNÍ KONTROLA:** Dřívější verze těchto požadavků byly nainstalovány v Pythonu 3.13, kde šest notebooků TensorFlow Datasets a sedm notebooků PyTorch prošlo prvních šest buněk kódu.
+
+**NESPUŠTĚNO:** Notebooky NLP nebyly v aktualizované sestavě znovu spuštěny celé. Některé stahují datové sady nebo předtrénované modely (notebook s vnořeními stahuje přibližně 1,7 GB), což může vyžadovat značné místo na disku a přístup k síti.
+
+> NLP s TensorFlow si můžete vyzkoušet na webu [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste)
+
+## Poznámky k pomocnému kódu PyTorch
+
+Pomocné nástroje PyTorch vyhrazují ve slovníku datové sady index 0 pro doplnění a index 1 pro neznámá slova. Při použití externího slovníku bez `<unk>`zadejte `unk` index pro `encode` a zajistěte, aby model měl odpovídající řádek pro vnoření. Uváděná ztráta za epochu je průměr skalárních ztrát jednotlivých dávek vážený počtem vzorků; ztráty s redukcí typu sum se dělí počtem příkladů.
+
+## Upozornění týkající se GPU
 
 V této části budeme v některých příkladech trénovat poměrně velké modely.
-* **Používejte počítač s podporou GPU**: Doporučuje se spouštět notebooky na počítači s GPU, aby se snížila doba čekání při práci s velkými modely.
-* **Omezení paměti GPU**: Běh na GPU může vést k situacím, kdy dojde paměť GPU, zvláště při tréninku velkých modelů.
-* **Spotřeba paměti GPU**: Množství paměti GPU využité během tréninku závisí na různých faktorech, včetně velikosti minibatch.
-* **Minimalizujte velikost minibatch**: Pokud narazíte na problémy s pamětí GPU, zvažte snížení velikosti minibatch ve svém kódu jako možná řešení.
-* **Uvolnění paměti GPU v TensorFlow**: Starší verze TensorFlow nemusí správně uvolňovat paměť GPU při tréninku více modelů v jednom Python kernelu. Pro efektivní správu paměti GPU můžete nastavit TensorFlow tak, aby alokoval paměť GPU pouze podle potřeby.
-* **Zahrnutí kódu**: Pro nastavení TensorFlow, aby rozšiřoval alokaci paměti GPU pouze podle potřeby, zahrňte následující kód do svých notebooků:
+* **Používejte počítač s GPU**: Při práci s velkými modely doporučujeme spouštět notebooky na počítači s GPU, abyste zkrátili čekání.
+* **Omezení paměti GPU**: Při běhu na GPU může dojít k vyčerpání paměti GPU, zejména při trénování velkých modelů.
+* **Spotřeba paměti GPU**: Množství paměti GPU spotřebované během trénování závisí na různých faktorech, včetně velikosti minibatchů.
+* **Zmenšete velikost minibatchů**: Pokud máte problémy s pamětí GPU, zkuste jako možné řešení zmenšit velikost minibatchů v kódu.
+* **Uvolňování paměti GPU v TensorFlow**: Starší verze TensorFlow nemusí při trénování více modelů v jednom jádře Pythonu správně uvolňovat paměť GPU. Chcete-li efektivně spravovat využití paměti GPU, můžete TensorFlow nastavit tak, aby paměť GPU přiděloval pouze podle potřeby.
+* **Zařazení kódu**: Chcete-li nastavit TensorFlow tak, aby přiděloval další paměť GPU pouze podle potřeby, vložte do notebooků následující kód:
 
 ```python
 physical_devices = tf.config.list_physical_devices('GPU') 
@@ -53,17 +62,19 @@ if len(physical_devices)>0:
     tf.config.experimental.set_memory_growth(physical_devices[0], True) 
 ```
 
-Pokud vás zajímá učení NLP z klasické perspektivy ML, navštivte [tuto sadu lekcí](https://github.com/microsoft/ML-For-Beginners/tree/main/6-NLP)
+Pokud se chcete dozvědět o NLP z pohledu klasického strojového učení, navštivte [tuto sadu lekcí](https://github.com/microsoft/ML-For-Beginners/tree/main/6-NLP)
 
 ## V této části
-V této části se naučíme o:
+V této části se naučíme:
 
-* [Reprezentaci textu jako tenzorů](13-TextRep/README.md)
-* [Word embeddings](14-Embeddings/README.md)
-* [Modelování jazyka](15-LanguageModeling/README.md)
-* [Recurrentní neuronové sítě](16-RNN/README.md)
+* [Reprezentace textu jako tenzorů](13-TextRep/README.md)
+* [Vnoření slov](14-Embeddings/README.md)
+* [Jazykové modelování](15-LanguageModeling/README.md)
+* [Rekurentní neuronové sítě](16-RNN/README.md)
 * [Generativní sítě](17-GenerativeNetworks/README.md)
 * [Transformery](18-Transformers/README.md)
+* [Rozpoznávání pojmenovaných entit](19-NER/README.md)
+* [Předtrénované velké jazykové modely](20-LangModels/README.md)
 
 ---
 

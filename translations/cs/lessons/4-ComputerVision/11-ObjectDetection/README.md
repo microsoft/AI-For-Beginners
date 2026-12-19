@@ -1,6 +1,6 @@
 # Detekce objektů
 
-Modely pro klasifikaci obrázků, se kterými jsme se dosud zabývali, přijímaly obrázek a produkovaly kategorický výsledek, například třídu 'číslo' v problému MNIST. V mnoha případech však nechceme jen vědět, že obrázek zobrazuje objekty – chceme být schopni určit jejich přesnou polohu. Přesně o tom je **detekce objektů**.
+Modely klasifikace obrázků, kterými jsme se dosud zabývali, přijaly obrázek a vytvořily kategorický výsledek, například třídu „číslice“ v úloze MNIST. V mnoha případech ale nechceme pouze vědět, že obrázek zachycuje objekty – chceme být schopni určit jejich přesnou polohu. Právě o tom je **detekce objektů**.
 
 ## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ai/quiz/21)
 
@@ -8,58 +8,58 @@ Modely pro klasifikaci obrázků, se kterými jsme se dosud zabývali, přijíma
 
 > Obrázek z [webu YOLO v2](https://pjreddie.com/darknet/yolov2/)
 
-## Naivní přístup k detekci objektů
+## Jednoduchý přístup k detekci objektů
 
-Předpokládejme, že chceme najít kočku na obrázku. Velmi naivní přístup k detekci objektů by mohl být následující:
+Předpokládejme, že chceme na obrázku najít kočku. Velmi jednoduchý přístup k detekci objektů by vypadal takto:
 
-1. Rozdělte obrázek na množství dlaždic.
-2. Proveďte klasifikaci obrázků na každé dlaždici.
-3. Dlaždice, které vykazují dostatečně vysokou aktivaci, lze považovat za obsahující hledaný objekt.
+1. Rozdělíme obrázek na několik dlaždic
+2. Na každé dlaždici spustíme klasifikaci obrázku.
+3. Dlaždice, které vykazují dostatečně vysokou aktivaci, můžeme považovat za ty, které obsahují hledaný objekt.
 
-![Naivní detekce objektů](../../../../../translated_images/cs/naive-detection.e7f1ba220ccd08c6.webp)
+![Jednoduchá detekce objektů](../../../../../translated_images/cs/naive-detection.e7f1ba220ccd08c6.webp)
 
-> *Obrázek z [cvičebního notebooku](ObjectDetection-TF.ipynb)*
+> *Obrázek z [cvičného notebooku](ObjectDetection.ipynb)*
 
-Tento přístup však není ideální, protože algoritmu umožňuje pouze velmi nepřesně lokalizovat ohraničující rámeček objektu. Pro přesnější lokalizaci potřebujeme použít nějaký typ **regrese**, abychom předpověděli souřadnice ohraničujících rámečků – a k tomu potřebujeme specifické datové sady.
+Tento přístup však není zdaleka ideální, protože algoritmu umožňuje určit ohraničující rámeček objektu jen velmi nepřesně. Pro přesnější určení polohy potřebujeme použít nějaký druh **regrese** k předpovědi souřadnic ohraničujících rámečků – a k tomu potřebujeme specifické datové sady.
 
 ## Regrese pro detekci objektů
 
-[Tento blogový příspěvek](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) nabízí skvělý úvod do detekce tvarů.
+[Tento blogový příspěvek](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) nabízí skvělý a srozumitelný úvod do detekce tvarů.
 
 ## Datové sady pro detekci objektů
 
-Můžete narazit na následující datové sady pro tento úkol:
+Pro tuto úlohu můžete narazit na následující datové sady:
 
 * [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) – 20 tříd
-* [COCO](http://cocodataset.org/#home) – Common Objects in Context. 80 tříd, ohraničující rámečky a segmentační masky
+* [COCO](http://cocodataset.org/#home) – Common Objects in Context. 80 tříd, ohraničující rámečky a masky segmentace
 
 ![COCO](../../../../../translated_images/cs/coco-examples.71bc60380fa6cceb.webp)
 
-## Metriky pro detekci objektů
+## Metriky detekce objektů
 
-### Průnik přes sjednocení (Intersection over Union)
+### Průnik přes sjednocení
 
-Zatímco u klasifikace obrázků je snadné měřit, jak dobře algoritmus funguje, u detekce objektů musíme měřit jak správnost třídy, tak přesnost určené polohy ohraničujícího rámečku. Pro druhé zmíněné používáme tzv. **Průnik přes sjednocení** (IoU), který měří, jak dobře se dva rámečky (nebo dvě libovolné oblasti) překrývají.
+U klasifikace obrázků lze snadno měřit, jak dobře algoritmus funguje. U detekce objektů však musíme měřit správnost třídy i přesnost odhadnuté polohy ohraničujícího rámečku. Pro druhý případ používáme takzvanou metriku **průniku přes sjednocení** (IoU), která měří, jak moc se dva rámečky (nebo dvě libovolné oblasti) překrývají.
 
 ![IoU](../../../../../translated_images/cs/iou_equation.9a4751d40fff4e11.webp)
 
 > *Obrázek 2 z [tohoto skvělého blogového příspěvku o IoU](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
 
-Princip je jednoduchý – rozdělíme plochu průniku dvou útvarů plochou jejich sjednocení. Pro dvě identické oblasti bude IoU rovno 1, zatímco pro zcela nesouvisející oblasti bude rovno 0. Jinak se bude pohybovat mezi 0 a 1. Obvykle bereme v úvahu pouze ty ohraničující rámečky, u kterých je IoU nad určitou hodnotou.
+Myšlenka je jednoduchá – plochu průniku dvou útvarů vydělíme plochou jejich sjednocení. U dvou totožných oblastí by IoU bylo 1, zatímco u zcela disjunktních oblastí by bylo 0. V ostatních případech nabývá hodnot od 0 do 1. Obvykle bereme v úvahu pouze ohraničující rámečky, jejichž IoU překračuje určitou hodnotu.
 
-### Průměrná přesnost (Average Precision)
+### Průměrná přesnost
 
-Předpokládejme, že chceme měřit, jak dobře je rozpoznána daná třída objektů $C$. K měření používáme metriku **Průměrná přesnost**, která se vypočítává následujícím způsobem:
+Předpokládejme, že chceme změřit, jak dobře se rozpoznává daná třída objektů $C$ . K jejímu měření používáme metriku **průměrné přesnosti** , která se vypočítá takto:
 
-1. Zvažte křivku přesnosti a odvolání (Precision-Recall), která ukazuje přesnost v závislosti na hodnotě prahové detekce (od 0 do 1).
-2. V závislosti na prahu získáme více či méně detekovaných objektů na obrázku a různé hodnoty přesnosti a odvolání.
+1. Uvažujme křivku přesnosti a úplnosti, která znázorňuje přesnost v závislosti na prahové hodnotě detekce (od 0 do 1).
+2. Podle prahové hodnoty bude na obrázku detekováno více či méně objektů a hodnoty přesnosti a úplnosti se budou lišit.
 3. Křivka bude vypadat takto:
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png" alt="Precision-recall curve for the class Person: precision stays close to 1.0 as recall rises to about 0.8, then drops sharply toward 0.2."/>
 
 > *Obrázek z [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-Průměrná přesnost pro danou třídu $C$ je plocha pod touto křivkou. Přesněji řečeno, osa odvolání je obvykle rozdělena na 10 částí a přesnost je průměrována přes všechny tyto body:
+Průměrná přesnost pro danou třídu $C$ je plocha pod touto křivkou. Přesněji řečeno, osa úplnosti se obvykle rozdělí na 10 částí a přesnost se zprůměruje přes všechny tyto body:
 
 $$
 AP = {1\over11}\sum_{i=0}^{10}\mbox{Precision}(\mbox{Recall}={i\over10})
@@ -67,39 +67,49 @@ $$
 
 ### AP a IoU
 
-Budeme brát v úvahu pouze ty detekce, u kterých je IoU nad určitou hodnotou. Například v datové sadě PASCAL VOC se obvykle předpokládá $\mbox{IoU Threshold} = 0.5$, zatímco v COCO se AP měří pro různé hodnoty $\mbox{IoU Threshold}$.
+Budeme uvažovat pouze detekce, u kterých je IoU vyšší než určitá hodnota. Například u datové sady PASCAL VOC se obvykle předpokládá $\mbox{prahová hodnota IoU} = 0.5$ , zatímco u COCO se AP měří pro různé hodnoty $\mbox{prahové hodnoty IoU}$.
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png" alt="Precision-recall curves for the class Person at IoU thresholds from 0.50 to 0.95. The stricter the threshold, the lower the maximum recall: about 1.0 at 0.50, about 0.5 at 0.80 and almost 0 at 0.95."/>
 
 > *Obrázek z [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
 ### Průměrná průměrná přesnost – mAP
 
-Hlavní metrika pro detekci objektů se nazývá **Průměrná průměrná přesnost**, nebo **mAP**. Jedná se o hodnotu průměrné přesnosti, průměrovanou přes všechny třídy objektů, a někdy také přes $\mbox{IoU Threshold}$. Podrobnější popis procesu výpočtu **mAP** najdete
-[v tomto blogovém příspěvku](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3)), a také [zde s ukázkami kódu](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
+Hlavní metrika pro detekci objektů se nazývá **průměrná průměrná přesnost**, neboli **mAP**. Jde o průměrnou hodnotu průměrné přesnosti vypočítanou přes všechny třídy objektů, někdy také přes $\mbox{prahovou hodnotu IoU}$. Podrobnější popis výpočtu **mAP** najdete v
+[tomto blogovém příspěvku](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3)a také [zde, včetně ukázek kódu](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
+
+## Potlačení nepřekrývajících se maxim
+
+Detektory obvykle předpovídají pro tentýž objekt několik překrývajících se rámečků. Aby zůstal jen jeden rámeček pro každý objekt, téměř každý detektor na závěr použije **potlačení nepřekrývajících se maxim** (NMS):
+
+1. Seřadíme rámečky podle skóre spolehlivosti a ponecháme ten nejlepší.
+2. Vyřadíme všechny zbývající rámečky, které se s ponechaným rámečkem překrývají nad prahovou hodnotu IoU (například 0,5) – s největší pravděpodobností popisují tentýž objekt.
+3. Postup opakujeme se zbývajícími rámečky.
+
+Samostatný **prahový limit skóre** odstraní rámečky s nízkou mírou spolehlivosti. Tyto dva parametry společně určují kompromis mezi přehlédnutými objekty a falešnými poplachy. IoU, NMS a AP si můžete sami implementovat v [notebooku PyTorch](ObjectDetectionPyTorch.ipynb).
 
 ## Různé přístupy k detekci objektů
 
-Existují dvě široké kategorie algoritmů pro detekci objektů:
+Algoritmy pro detekci objektů lze rozdělit do dvou hlavních skupin:
 
-* **Sítě pro návrh oblastí** (R-CNN, Fast R-CNN, Faster R-CNN). Hlavní myšlenkou je generovat **oblasti zájmu** (ROI) a spustit na nich CNN, hledající maximální aktivaci. Je to trochu podobné naivnímu přístupu, s výjimkou toho, že ROI jsou generovány chytřejším způsobem. Jednou z hlavních nevýhod těchto metod je, že jsou pomalé, protože potřebujeme mnoho průchodů klasifikátoru CNN přes obrázek.
-* **Jednoprůchodové** (YOLO, SSD, RetinaNet) metody. V těchto architekturách navrhujeme síť tak, aby předpovídala jak třídy, tak ROI v jednom průchodu.
+* **Sítě pro návrh oblastí** (R-CNN, Fast R-CNN, Faster R-CNN). Hlavní myšlenkou je generovat **oblasti zájmu** (ROI) a spouštět nad nimi CNN, která hledá nejvyšší aktivaci. Je to poněkud podobné jednoduchému přístupu s tím rozdílem, že ROI se generují chytřejším způsobem. Jednou z hlavních nevýhod těchto metod je jejich pomalost, protože klasifikátor CNN musíme nad obrázkem spustit mnohokrát.
+* **Jednoprůchodové** (YOLO, SSD, RetinaNet) metody. V těchto architekturách navrhujeme síť tak, aby v jediném průchodu předpovídala třídy i ROI.
 
-### R-CNN: Region-Based CNN
+### R-CNN: CNN založená na oblastech
 
-[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) používá [Selektivní vyhledávání](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) k vytvoření hierarchické struktury oblastí ROI, které jsou následně zpracovány extraktory funkcí CNN a klasifikátory SVM k určení třídy objektu, a lineární regresí k určení souřadnic *ohraničujícího rámečku*. [Oficiální článek](https://arxiv.org/pdf/1506.01497v1.pdf)
+[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) používá [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) ke generování hierarchické struktury oblastí ROI. Ty pak procházejí extraktory příznaků CNN a klasifikátory SVM, které určují třídu objektu, a lineární regresí, která určuje *souřadnice ohraničujícího rámečku* . [Oficiální článek](https://arxiv.org/abs/1311.2524)
 
 ![RCNN](../../../../../translated_images/cs/rcnn1.cae407020dfb1d1f.webp)
 
-> *Obrázek od van de Sande et al. ICCV’11*
+> *Obrázek z práce van de Sande et al., ICCV’11*
 
 ![RCNN-1](../../../../../translated_images/cs/rcnn2.2d9530bb83516484.webp)
 
 > *Obrázky z [tohoto blogu](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
 
-### F-RCNN - Fast R-CNN
+### F-RCNN – Fast R-CNN
 
-Tento přístup je podobný R-CNN, ale oblasti jsou definovány po aplikaci konvolučních vrstev.
+Tento přístup je podobný jako R-CNN, ale oblasti se určují až po aplikaci konvolučních vrstev.
 
 ![FRCNN](../../../../../translated_images/cs/f-rcnn.3cda6d9bb4188875.webp)
 
@@ -107,30 +117,30 @@ Tento přístup je podobný R-CNN, ale oblasti jsou definovány po aplikaci konv
 
 ### Faster R-CNN
 
-Hlavní myšlenkou tohoto přístupu je použití neuronové sítě k předpovědi ROI – tzv. *Region Proposal Network*. [Článek](https://arxiv.org/pdf/1506.01497.pdf), 2016
+Hlavní myšlenkou tohoto přístupu je použít neuronovou síť k předpovídání ROI – takzvanou *síť pro návrh oblastí*. [Článek](https://arxiv.org/pdf/1506.01497.pdf), 2016
 
 ![FasterRCNN](../../../../../translated_images/cs/faster-rcnn.8d46c099b87ef30a.webp)
 
 > Obrázek z [oficiálního článku](https://arxiv.org/pdf/1506.01497.pdf)
 
-### R-FCN: Region-Based Fully Convolutional Network
+### R-FCN: plně konvoluční síť založená na oblastech
 
-Tento algoritmus je ještě rychlejší než Faster R-CNN. Hlavní myšlenka je následující:
+Tento algoritmus je ještě rychlejší než Faster R-CNN. Jeho hlavní myšlenka je následující:
 
-1. Extrahujeme funkce pomocí ResNet-101.
-2. Funkce jsou zpracovány pomocí **Position-Sensitive Score Map**. Každý objekt z $C$ tříd je rozdělen na $k\times k$ oblasti a trénujeme na předpověď částí objektů.
-3. Pro každou část z $k\times k$ oblastí všechny sítě hlasují pro třídy objektů a třída objektu s maximálním počtem hlasů je vybrána.
+1. Příznaky extrahujeme pomocí ResNet-101
+1. Příznaky zpracovává **mapa skóre citlivá na polohu**. Každý objekt z $C$ tříd se rozdělí na $k\krát k$ oblastí a síť učíme předpovídat části objektů.
+1. Pro každou část z $k\krát k$ oblastí hlasují všechny sítě o třídách objektů a vybere se třída objektu s nejvyšším počtem hlasů.
 
-![r-fcn image](../../../../../translated_images/cs/r-fcn.13eb88158b99a3da.webp)
+![obrázek r-fcn](../../../../../translated_images/cs/r-fcn.13eb88158b99a3da.webp)
 
 > Obrázek z [oficiálního článku](https://arxiv.org/abs/1605.06409)
 
-### YOLO - You Only Look Once
+### YOLO – You Only Look Once
 
-YOLO je algoritmus pro detekci v reálném čase s jedním průchodem. Hlavní myšlenka je následující:
+YOLO je jednoprůchodový algoritmus pracující v reálném čase. Jeho hlavní myšlenka je následující:
 
- * Obrázek je rozdělen na $S\times S$ oblasti.
- * Pro každou oblast **CNN** předpovídá $n$ možných objektů, souřadnice *ohraničujícího rámečku* a *důvěru*=*pravděpodobnost* * IoU.
+ * Obrázek se rozdělí na $S\krát S$ oblastí
+ * Pro každou oblast **CNN** předpovídá $n$ možných objektů, *souřadnice ohraničujícího rámečku a* a *pravděpodobnost*=*spolehlivosti* * IoU.
 
  ![YOLO](../../../../../translated_images/cs/yolo.a2648ec82ee8bb4e.webp)
 
@@ -140,40 +150,53 @@ YOLO je algoritmus pro detekci v reálném čase s jedním průchodem. Hlavní m
 
 * RetinaNet: [oficiální článek](https://arxiv.org/abs/1708.02002)
    - [Implementace v PyTorch v Torchvision](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
-   - [Implementace v Keras](https://github.com/fizyr/keras-retinanet)
+   - [Implementace v Keras](https://github.com/fizyr/keras-retinanet) (historická, od března 2023 neaktualizovaná)
    - [Detekce objektů pomocí RetinaNet](https://keras.io/examples/vision/retinanet/) v ukázkách Keras
 * SSD (Single Shot Detector): [oficiální článek](https://arxiv.org/abs/1512.02325)
 
+### Moderní detektory
+
+Detekce objektů je rychle se rozvíjející obor a výše uvedené architektury tvoří základ dnes používaných řešení:
+
+* Rodina **YOLO** se od původní verze dále rozvíjela (YOLOv2, v3, ... a udržované modely [Ultralytics YOLO](https://docs.ultralytics.com/) modely). Tyto modely jsou oblíbené pro aplikace v reálném čase a snadno se používají pomocí několika řádků kódu v Pythonu.
+* **DETR** ([článek](https://arxiv.org/abs/2005.12872)) využívá transformer k přímému předpovídání pevně velké *množiny* rámečků, takže nepotřebuje NMS ani ručně navržené návrhy oblastí. Předtrénované modely DETR jsou dostupné v knihovně [Hugging Face Transformers](https://huggingface.co/docs/transformers/tasks/object_detection) .
+* Předtrénované detektory Faster R-CNN, RetinaNet, SSD a další modely natrénované na COCO jsou připravené k použití v [torchvision](https://pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection). V praxi často začnete s takovým modelem a doladíte jej na vlastních datech.
+
 ## ✍️ Cvičení: Detekce objektů
 
-Pokračujte ve svém učení v následujícím notebooku:
+Pokračujte ve studiu v následujících noteboocích:
 
-[ObjectDetection.ipynb](ObjectDetection.ipynb)
+* [ObjectDetection.ipynb](ObjectDetection.ipynb) – jednoduchý přístup založený na dlaždicích a jednoduchý model regrese ohraničujících rámečků v Keras.
+* [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) – implementujte IoU, potlačení nepřekrývajících se maxim a průměrnou přesnost od základu a spusťte předtrénovaný detektor objektů `torchvision` na skutečném obrázku.
 
 ## Závěr
 
-V této lekci jste se rychle seznámili s různými způsoby, jak lze detekci objektů provádět!
+V této lekci jste rychle prošli různé způsoby, jak lze provádět detekci objektů!
 
 ## 🚀 Výzva
 
-Projděte si tyto články a notebooky o YOLO a vyzkoušejte je sami:
+Projděte si tyto články a notebooky o YOLO. Jsou historické: zabývají se původním YOLO a YOLOv2 a používají kód z éry Keras 2 a TensorFlow 1, který nebyl od roku 2023 aktualizován. Čtěte je tedy kvůli pochopení myšlenek, ne kvůli spuštění. Pokud si chcete detektor sami vyzkoušet, použijte předtrénované modely torchvision v [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) nebo udržované [modely Ultralytics YOLO](https://docs.ultralytics.com/models/) .
 
-* [Skvělý blogový příspěvek](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) popisující YOLO
+* [Dobrý blogový příspěvek](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) popisující YOLO (2018)
  * [Oficiální web](https://pjreddie.com/darknet/yolo/)
- * Yolo: [Implementace v Keras](https://github.com/experiencor/keras-yolo2), [podrobný notebook](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
- * Yolo v2: [Implementace v Keras](https://github.com/experiencor/keras-yolo2), [podrobný notebook](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo: [implementace v Keras](https://github.com/experiencor/keras-yolo2) (historická, naposledy aktualizovaná v březnu 2023), [podrobný notebook](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo v2: [implementace v Keras](https://github.com/experiencor/keras-yolo2) (historická), [podrobný notebook](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
 
 ## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ai/quiz/22)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
 * [Detekce objektů](https://tjmachinelearning.com/lectures/1718/obj/) od Nikhila Sardany
-* [Dobrý přehled algoritmů pro detekci objektů](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
+* [Dobré srovnání algoritmů pro detekci objektů](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
 * [Přehled algoritmů hlubokého učení pro detekci objektů](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
 * [Úvod do základních algoritmů pro detekci objektů krok za krokem](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
 * [Implementace Faster R-CNN v Pythonu pro detekci objektů](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
 
-## [Úkol: Detekce objektů](lab/README.md)
+## [Zadání: Detekce objektů](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

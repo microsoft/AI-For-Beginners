@@ -1,151 +1,163 @@
 # Bevezetés a mesterséges intelligenciába
 
-![A mesterséges intelligencia bevezetésének összefoglalása egy rajzban](../../../../translated_images/hu/ai-intro.bf28d1ac4235881c.webp)
+![A mesterséges intelligencia bemutatásának rajzos összefoglalója](../../../../translated_images/hu/ai-intro.bf28d1ac4235881c.webp)
 
-> Rajz: [Tomomi Imura](https://twitter.com/girlie_mac)
+> A vizuális jegyzet készítője: [Tomomi Imura](https://twitter.com/girlie_mac)
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/1)
+## [Óra előtti kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/1)
 
-**Mesterséges intelligencia** egy izgalmas tudományos terület, amely azt vizsgálja, hogyan lehet számítógépeket intelligens viselkedésre bírni, például olyan dolgokra, amelyekben az emberek jók.
+**A mesterséges intelligencia** (röviden MI) izgalmas tudományterület, amely azt vizsgálja, hogyan érhetjük el, hogy a számítógépek intelligensen viselkedjenek, például olyan dolgokat végezzenek, amelyekben az emberek jók.
 
-Eredetileg a számítógépeket [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) találta fel, hogy számokkal dolgozzanak egy jól meghatározott eljárás – algoritmus – alapján. A modern számítógépek, bár jelentősen fejlettebbek, mint a 19. században javasolt eredeti modell, még mindig ugyanazt az irányított számítási elvet követik. Ezért lehetséges egy számítógépet programozni, hogy valamit elvégezzen, ha pontosan ismerjük a cél eléréséhez szükséges lépések sorrendjét.
+A számítógépeket eredetileg [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) azért találta fel, hogy számokon végezzenek műveleteket egy pontosan meghatározott eljárás, egy algoritmus szerint. A modern számítógépek, bár jóval fejlettebbek a 19. században javasolt eredeti modellnél, továbbra is az irányított számítások ugyanazon elvét követik. Így ha pontosan ismerjük a cél eléréséhez szükséges lépések sorrendjét, beprogramozhatjuk a számítógépet a feladat elvégzésére.
 
-![Egy személy fotója](../../../../translated_images/hu/dsh_age.d212a30d4e54fb5f.webp)
+![Egy ember fényképe](../../../../translated_images/hu/dsh_age.d212a30d4e54fb5f.webp)
 
-> Fotó: [Vickie Soshnikova](http://twitter.com/vickievalerie)
+> A fényképet készítette: [Vickie Soshnikova](http://twitter.com/vickievalerie)
 
-> ✅ Egy személy életkorának meghatározása a fényképe alapján olyan feladat, amelyet nem lehet kifejezetten programozni, mert nem tudjuk pontosan, hogyan jutunk el egy számhoz a fejünkben, amikor ezt tesszük.
+> ✅ Egy személy életkorának fénykép alapján történő becslését nehéz teljes, egyértelmű szabályrendszerrel leírni. A becslés téves vagy torzított lehet, ezért nem szabad ellenőrzött életkorként kezelni.
 
 ---
 
-Vannak azonban olyan feladatok, amelyeket nem tudunk kifejezetten megoldani. Vegyük például egy személy életkorának meghatározását a fényképe alapján. Valahogy megtanuljuk ezt, mert sok példát láttunk különböző korú emberekről, de nem tudjuk pontosan megmagyarázni, hogyan csináljuk, és nem tudjuk programozni a számítógépet, hogy megtegye. Pontosan az ilyen típusú feladatok érdeklik a **mesterséges intelligenciát** (röviden MI).
+Vannak azonban olyan feladatok, amelyekhez nehéz teljes szabályrendszert írni. Ilyen például egy személy életkorának fénykép alapján történő becslése. Kézzel írt szabályok helyett a számítógép sok olyan fényképből tanulhat, amelyekhez a helyes életkor is meg van adva. Ezt a megközelítést **gépi tanulásnak**, nevezzük, és a lecke későbbi részében találkozhatsz vele. A becslései továbbra is pontatlanok lehetnek.
 
-✅ Gondolj néhány feladatra, amelyet számítógépre bízhatnál, és amely hasznot húzna az MI-ből. Fontold meg a pénzügyek, az orvostudomány és a művészetek területét – hogyan profitálnak ezek a területek ma az MI-ből?
+✅ Gondolj néhány olyan feladatra, amelyet számítógépre bízhatnál, és amelynél hasznos lenne az MI. Gondolj a pénzügyekre, az orvoslásra és a művészetekre: hogyan hasznosítják ma ezeken a területeken az MI-t?
 
-## Gyenge MI vs. Erős MI
+## Gyenge MI és erős MI
 
 Gyenge MI | Erős MI
 ---------------------------------------|-------------------------------------
-A gyenge MI olyan rendszerekre utal, amelyeket egy adott feladatra vagy szűk feladatkörre terveztek és képeztek ki.|Az erős MI, vagy mesterséges általános intelligencia (AGI), olyan rendszerekre utal, amelyek emberi szintű intelligenciával és megértéssel rendelkeznek.
-Ezek a rendszerek nem általánosan intelligensek; kiválóan teljesítenek egy előre meghatározott feladatban, de hiányzik belőlük a valódi megértés vagy tudatosság.|Ezek a rendszerek képesek bármilyen intellektuális feladatot elvégezni, amit egy ember meg tud tenni, alkalmazkodni különböző területekhez, és rendelkeznek egyfajta tudatossággal vagy önismerettel.
-A gyenge MI példái közé tartoznak a virtuális asszisztensek, mint Siri vagy Alexa, a streaming szolgáltatások ajánló algoritmusai, és az ügyfélszolgálati chatbotok.|Az erős MI elérése az MI kutatás hosszú távú célja, amelyhez olyan rendszerek fejlesztése szükséges, amelyek képesek érvelni, tanulni, megérteni és alkalmazkodni széles körű feladatokhoz és kontextusokhoz.
-A gyenge MI erősen specializált, és nem rendelkezik emberi szintű kognitív képességekkel vagy általános problémamegoldó képességekkel a szűk területén kívül.|Az erős MI jelenleg elméleti koncepció, és egyetlen MI rendszer sem érte el ezt az általános intelligencia szintet.
+A gyenge MI olyan MI-rendszereket jelent, amelyeket egy adott feladatra vagy feladatok szűk körére terveztek és tanítottak be.|Az erős MI, más néven általános mesterséges intelligencia (AGI), emberi szintű intelligenciával és megértéssel rendelkező MI-rendszereket jelent.
+Ezek az MI-rendszerek képesek elvégezni azokat a feladatokat, amelyekre létrehozták vagy betanították őket, gyakran nagyon jól, ez azonban önmagában nem bizonyítja az emberi szintű általános intelligencia meglétét.|A meghatározások eltérnek, de az AGI általában a szellemi feladatok széles körének elsajátítására és elvégzésére való képességet jelenti. A tudatosság különálló, vitatott kérdés, nem pedig általánosan elfogadott követelmény.
+A gyenge MI példái közé tartoznak az olyan virtuális asszisztensek, mint a Siri vagy az Alexa, a streamingszolgáltatások ajánlóalgoritmusai, valamint a meghatározott ügyfélszolgálati feladatokra tervezett csevegőbotok.|Az erős MI elérése az MI-kutatás hosszú távú célja, és olyan MI-rendszerek kifejlesztését igényelné, amelyek feladatok és helyzetek széles körében képesek következtetni, tanulni, megérteni és alkalmazkodni.
+A gyenge MI rendkívül specializált, és szűk területén túl nem rendelkezik emberhez hasonló kognitív képességekkel vagy általános problémamegoldó képességgel.|Az erős MI jelenleg elméleti fogalom, és egyetlen MI-rendszer sem érte el az általános intelligencia ezen szintjét.
 
-További információért lásd **[Mesterséges általános intelligencia](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
+További információért lásd: **[Általános mesterséges intelligencia](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
+## Az intelligencia meghatározása és a Turing-teszt
 
-## Az intelligencia definíciója és a Turing-teszt
+Az **[intelligencia](https://en.wikipedia.org/wiki/Intelligence)** fogalmának használatakor az egyik probléma, hogy nincs egyértelmű meghatározása. Állíthatjuk, hogy az intelligencia összefügg az **absztrakt gondolkodással**, vagy az **öntudattal**, de nem tudjuk pontosan meghatározni.
 
-Az egyik probléma az **[intelligencia](https://en.wikipedia.org/wiki/Intelligence)** kifejezéssel kapcsolatban az, hogy nincs egyértelmű definíciója. Egyesek szerint az intelligencia kapcsolódik az **absztrakt gondolkodáshoz**, vagy az **önismerethez**, de nem tudjuk megfelelően meghatározni.
+![Egy macska fényképe](../../../../translated_images/hu/photo-cat.8c8e8fb760ffe457.webp)
 
-![Macska fotója](../../../../translated_images/hu/photo-cat.8c8e8fb760ffe457.webp)
+> [Fénykép](https://unsplash.com/photos/75715CVEJhI) készítője: [Amber Kipp](https://unsplash.com/@sadmax) az Unsplashről
 
-> [Fotó](https://unsplash.com/photos/75715CVEJhI) készítette [Amber Kipp](https://unsplash.com/@sadmax) az Unsplash-en
+Az *intelligencia*, fogalmának kétértelműségét szemléltetendő próbálj válaszolni a kérdésre: „Intelligens-e a macska?” Az emberek általában különböző válaszokat adnak, mivel nincs általánosan elfogadott teszt, amellyel eldönthető lenne, igaz-e ez az állítás. Ha pedig szerinted van ilyen, próbáld meg kitölttetni a macskáddal egy IQ-tesztet...
 
-Az *intelligencia* kifejezés kétértelműségét szemléltetve próbálj meg válaszolni egy kérdésre: "Intelligens-e egy macska?". Különböző emberek hajlamosak különböző válaszokat adni erre a kérdésre, mivel nincs univerzálisan elfogadott teszt, amely bizonyítaná az állítás igazságát vagy hamisságát. És ha úgy gondolod, hogy van – próbáld meg lefuttatni a macskádat egy IQ-teszten...
-
-✅ Gondolkodj el egy percig arról, hogyan határozod meg az intelligenciát. Intelligens-e egy varjú, amely képes megoldani egy labirintust, hogy elérje az ételt? Intelligens-e egy gyermek?
+✅ Gondolkodj el egy percig azon, hogyan határozod meg az intelligenciát. Intelligens-e egy varjú, amely képes megoldani egy útvesztőt és élelemhez jutni? Intelligens-e egy gyermek?
 
 ---
 
-Amikor az AGI-ról beszélünk, szükségünk van egy módszerre, hogy megállapítsuk, valóban intelligens rendszert hoztunk-e létre. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) javasolt egy módszert, amelyet **[Turing-teszt](https://en.wikipedia.org/wiki/Turing_test)** néven ismerünk, és amely egyben az intelligencia definíciójaként is szolgál. A teszt összehasonlítja az adott rendszert valami eredendően intelligens dologgal – egy valódi emberrel, és mivel bármilyen automatikus összehasonlítást megkerülhet egy számítógépes program, emberi kérdezőt használunk. Tehát, ha egy ember nem képes megkülönböztetni egy valódi személyt és egy számítógépes rendszert szöveges párbeszédben – a rendszert intelligensnek tekintjük.
+Az AGI vizsgálatakor a kutatók azt is mérlegelik, hogyan lehet értékelni egy rendszer képességeit. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) egy utánzási játékot javasolt, amelyet ma általában **[Turing-tesztnek](https://en.wikipedia.org/wiki/Turing_test)**. neveznek. Az egyik változatában egy emberi bíró szöveges beszélgetés útján próbálja megkülönböztetni a számítógépet az embertől. Az eredmény az adott helyzetben nyújtott teljesítményt méri; önmagában nem bizonyítja az általános intelligencia vagy a tudatosság meglétét.
 
-> Egy [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman) nevű chatbot, amelyet Szentpéterváron fejlesztettek, 2014-ben közel került a Turing-teszt teljesítéséhez egy ügyes személyiségtrükk segítségével. Előre bejelentette, hogy egy 13 éves ukrán fiú, ami megmagyarázta a tudás hiányát és néhány szövegbeli eltérést. A bot meggyőzte a bírák 30%-át arról, hogy ember, egy 5 perces párbeszéd után, egy olyan mérőszámot, amelyet Turing szerint egy gép képes lenne teljesíteni 2000-re. Azonban meg kell érteni, hogy ez nem jelenti azt, hogy intelligens rendszert hoztunk létre, vagy hogy egy számítógépes rendszer becsapta az emberi kérdezőt – nem a rendszer csapta be az embereket, hanem a bot készítői!
+> Egy [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman)nevű, Szentpéterváron fejlesztett csevegőbot 2014-ben egy ügyes személyiségtrükk segítségével közel került ahhoz, hogy átmenjen a Turing-teszten. Előre közölte, hogy egy 13 éves ukrán fiú, ami magyarázatot adhatott a hiányos ismeretekre és a szöveg egyes következetlenségeire. Egy ötperces párbeszéd után a bírák 30%-át meggyőzte arról, hogy ember: Turing úgy vélte, hogy egy gép 2000-re képes lesz elérni ezt az eredményt. Fontos azonban megérteni, hogy ez nem jelenti azt, hogy intelligens rendszert hoztunk létre, vagy hogy egy számítógépes rendszer megtévesztette az emberi kérdezőt: nem a rendszer, hanem inkább a bot készítői tévesztették meg az embereket!
 
-✅ Téged valaha becsapott egy chatbot, hogy azt hidd, emberrel beszélsz? Hogyan győzött meg?
+✅ Előfordult már, hogy egy csevegőbot elhitette veled, hogy emberrel beszélsz? Hogyan győzött meg?
 
-## Különböző megközelítések az MI-hez
+## Az MI különböző megközelítései
 
-Ha azt akarjuk, hogy egy számítógép úgy viselkedjen, mint egy ember, valahogy modelleznünk kell a gondolkodásmódunkat a számítógépen belül. Következésképpen meg kell próbálnunk megérteni, mi teszi az embert intelligenssé.
+Ha azt akarjuk, hogy egy számítógép emberként viselkedjen, valahogyan modelleznünk kell benne a gondolkodásmódunkat. Ehhez meg kell próbálnunk megérteni, mitől intelligens az ember.
 
-> Ahhoz, hogy intelligenciát programozzunk egy gépbe, meg kell értenünk, hogyan működnek a saját döntéshozatali folyamataink. Ha egy kicsit önvizsgálatot végzel, rájössz, hogy vannak olyan folyamatok, amelyek tudat alatt történnek – például meg tudjuk különböztetni a macskát a kutyától anélkül, hogy gondolkodnánk rajta –, míg mások érvelést igényelnek.
+> Ahhoz, hogy intelligenciát programozhassunk egy gépbe, meg kell értenünk saját döntéshozatali folyamataink működését. Egy kis önvizsgálattal felismerhetjük, hogy egyes folyamatok tudat alatt zajlanak – például gondolkodás nélkül meg tudjuk különböztetni a macskát a kutyától –, míg mások következtetést igényelnek.
 
-Két lehetséges megközelítés létezik erre a problémára:
+A probléma kétféleképpen közelíthető meg:
 
-Felülről lefelé irányuló megközelítés (Szimbolikus érvelés) | Alulról felfelé irányuló megközelítés (Neurális hálózatok)
+Felülről lefelé irányuló megközelítés (Szimbolikus következtetés) | Alulról felfelé irányuló megközelítés (Neurális hálózatok)
 ---------------------------------------|-------------------------------------
-A felülről lefelé irányuló megközelítés modellezi, hogyan érvel egy ember egy probléma megoldásához. Ez magában foglalja az **ismeretek** kinyerését egy emberből, és számítógéppel olvasható formában történő ábrázolását. Emellett ki kell fejlesztenünk egy módot az **érvelés** modellezésére a számítógépen belül. | Az alulról felfelé irányuló megközelítés modellezi az emberi agy szerkezetét, amely hatalmas számú egyszerű egységből, úgynevezett **neuronokból** áll. Minden neuron úgy működik, mint a bemeneteinek súlyozott átlaga, és egy neuronhálózatot hasznos problémák megoldására taníthatunk **tanulási adatok** biztosításával.
+A felülről lefelé irányuló megközelítés azt modellezi, ahogyan az ember egy probléma megoldása során következtet. Ennek része az emberi **tudás** kinyerése és számítógép által olvasható formában való megjelenítése. Azt is ki kell dolgoznunk, hogyan modellezzük a **következtetést** a számítógépben. | Az alulról felfelé irányuló megközelítés az emberi agy szerkezetét modellezi, amely rengeteg egyszerű egységből áll; ezeket **neuronoknak nevezzük**. Minden neuron a bemenetei súlyozott átlagához hasonlóan működik, és a neuronok hálózatát hasznos problémák megoldására taníthatjuk be **tanítóadatok segítségével**.
 
-Vannak más lehetséges megközelítések is az intelligenciához:
+Az intelligenciának más lehetséges megközelítései is vannak:
 
-* Az **Emergens**, **Szinergikus** vagy **multi-ügynök megközelítés** azon az elven alapul, hogy az intelligens viselkedés komplexitása elérhető sok egyszerű ügynök interakciójával. Az [evolúciós kibernetika](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics) szerint az intelligencia *kialakulhat* egyszerűbb, reaktív viselkedésből a *metarendszer átmenet* folyamatában.
+* Az **emergens**, **szinergetikus** vagy **többágenses megközelítés** azon alapul, hogy nagyszámú egyszerű ágens kölcsönhatásából összetett intelligens viselkedés jöhet létre. Az [evolúciós kibernetika](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics)szerint az intelligencia *kialakulhat* egyszerűbb, reaktív viselkedésből a *metarendszer-átmenet folyamatában*.
 
-* Az **Evolúciós megközelítés**, vagy **genetikus algoritmus** egy optimalizációs folyamat, amely az evolúció elvein alapul.
+* Az **evolúciós megközelítés**, vagy **genetikus algoritmus** az evolúció alapelvein nyugvó optimalizálási eljárás.
 
-Ezeket a megközelítéseket később tárgyaljuk a kurzus során, de most két fő irányra összpontosítunk: felülről lefelé és alulról felfelé.
+Ezekkel a megközelítésekkel a kurzus későbbi részében foglalkozunk, most azonban két fő irányra összpontosítunk: a felülről lefelé és az alulról felfelé irányuló megközelítésre.
 
-### Felülről lefelé irányuló megközelítés
+### A felülről lefelé irányuló megközelítés
 
-A **felülről lefelé irányuló megközelítésben** megpróbáljuk modellezni az érvelésünket. Mivel követni tudjuk a gondolatainkat, amikor érvelünk, megpróbálhatjuk formalizálni ezt a folyamatot, és programozni a számítógépen belül. Ezt **szimbolikus érvelésnek** nevezzük.
+A **felülről lefelé irányuló megközelítésben**, a következtetésünket próbáljuk modellezni. Mivel következtetés közben követni tudjuk gondolatainkat, megpróbálhatjuk formalizálni ezt a folyamatot, és beprogramozni a számítógépbe. Ezt nevezzük **szimbolikus következtetésnek**.
 
-Az emberek hajlamosak bizonyos szabályokat tartani a fejükben, amelyek irányítják döntéshozatali folyamataikat. Például, amikor egy orvos diagnosztizál egy beteget, rájöhet, hogy az illetőnek láza van, és így valószínűleg valamilyen gyulladás zajlik a testben. Egy nagy szabályhalmaz alkalmazásával egy adott problémára az orvos képes lehet végső diagnózist felállítani.
+Az emberek fejében általában vannak olyan szabályok, amelyek irányítják a döntéshozatalukat. Például amikor egy orvos diagnosztizál egy beteget, észlelheti, hogy a beteg lázas, és ebből arra következtethet, hogy gyulladás lehet a szervezetében. Számos szabályt alkalmazva az adott problémára az orvos eljuthat a végső diagnózishoz.
 
-Ez a megközelítés erősen támaszkodik a **tudásábrázolásra** és az **érvelésre**. Az emberi szakértőtől való tudás kinyerése lehet a legnehezebb rész, mert az orvos sok esetben nem tudja pontosan, miért jut egy adott diagnózishoz. Néha a megoldás egyszerűen megjelenik a fejében anélkül, hogy kifejezetten gondolkodna. Néhány feladat, például egy személy életkorának meghatározása egy fényképről, egyáltalán nem redukálható a tudás manipulálására.
+Ez a megközelítés nagymértékben támaszkodik a **tudásreprezentációra** és a **következtetésre**. Az emberi szakértő tudásának kinyerése nehéz lehet, mert az emberek nem mindig tudják megmagyarázni egy döntés minden lépését. Az olyan feladatoknál, mint az életkor fénykép alapján történő becslése, különösen nehéz lehet teljes és megbízható szabályrendszert írni.
 
-### Alulról felfelé irányuló megközelítés
+### Az alulról felfelé irányuló megközelítés
 
-Alternatívaként megpróbálhatjuk modellezni az agyunk legegyszerűbb elemeit – egy neuront. Létrehozhatunk egy úgynevezett **mesterséges neurális hálózatot** a számítógépen belül, majd megpróbálhatjuk megtanítani problémák megoldására példák bemutatásával. Ez a folyamat hasonló ahhoz, ahogyan egy újszülött gyermek tanul a környezetéről megfigyelések révén.
+Másik lehetőségként megpróbálhatjuk modellezni agyunk legegyszerűbb elemeit, a neuronokat. Létrehozhatunk egy úgynevezett **mesterséges neurális hálózatot** a számítógépben, majd példák segítségével megpróbálhatjuk megtanítani problémák megoldására. Ez a folyamat hasonlít ahhoz, ahogyan egy újszülött megfigyelések révén megismeri a környezetét.
 
-✅ Végezz egy kis kutatást arról, hogyan tanulnak a csecsemők. Mik az alapvető elemei egy csecsemő agyának?
+✅ Nézz utána, hogyan tanulnak a csecsemők! Melyek a csecsemő agyának alapvető elemei?
 
-> | Mi a helyzet az ML-lel?         |      |
+> | És mi a helyzet a gépi tanulással?         |      |
 > |--------------|-----------|
-> | A mesterséges intelligencia azon része, amely a számítógép tanulásán alapul, hogy egy problémát megoldjon bizonyos adatok alapján, **gépi tanulásnak** nevezzük. Ebben a kurzusban nem foglalkozunk a klasszikus gépi tanulással – erre külön [Gépi tanulás kezdőknek](http://aka.ms/ml-beginners) tananyagot ajánlunk. |   ![ML kezdőknek](../../../../translated_images/hu/ml-for-beginners.9e4fed176fd5817d.webp)    |
+> | A mesterséges intelligencia azon területét, amely arra épül, hogy a számítógép adatok alapján megtanuljon megoldani egy problémát, **gépi tanulásnak nevezzük**. Ebben a kurzusban nem foglalkozunk a klasszikus gépi tanulással; ehelyett egy külön tananyagot ajánlunk: [Gépi tanulás kezdőknek](http://aka.ms/ml-beginners) tananyag. |   ![Gépi tanulás kezdőknek](../../../../translated_images/hu/ml-for-beginners.9e4fed176fd5817d.webp)    |
 
-## A mesterséges intelligencia rövid története
+## Az MI rövid története
 
-A mesterséges intelligencia mint terület a huszadik század közepén indult. Kezdetben a szimbolikus érvelés volt az uralkodó megközelítés, és számos fontos sikert eredményezett, például szakértői rendszereket – számítógépes programokat, amelyek képesek voltak szakértőként működni bizonyos korlátozott problématerületeken. Azonban hamar világossá vált, hogy ez a megközelítés nem skálázható jól. A tudás kinyerése egy szakértőtől, annak számítógépes ábrázolása és a tudásbázis pontosan tartása rendkívül összetett feladatnak bizonyult, és sok esetben túl drága volt ahhoz, hogy gyakorlati legyen. Ez az úgynevezett [MI télhez](https://en.wikipedia.org/wiki/AI_winter) vezetett az 1970-es években.
+A mesterséges intelligencia mint tudományterület a 20. század közepén indult. Kezdetben a szimbolikus következtetés volt az uralkodó megközelítés, és számos fontos sikerhez vezetett, például a szakértői rendszerekhez: olyan számítógépes programokhoz, amelyek bizonyos körülhatárolt problématerületeken szakértőként tudtak működni. Hamarosan azonban világossá vált, hogy ez a megközelítés nem skálázható jól. A szakértői tudás kinyerése, számítógépes megjelenítése és a tudásbázis pontosságának fenntartása rendkívül összetett feladatnak bizonyult, amely sok esetben túl költséges volt a gyakorlati alkalmazáshoz. Ez vezetett az úgynevezett [MI-télhez](https://en.wikipedia.org/wiki/AI_winter) az 1970-es években.
 
-<img alt="A mesterséges intelligencia rövid története" src="../../../../translated_images/hu/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
+<img alt="Brief History of AI" src="../../../../translated_images/hu/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
 
-> Kép: [Dmitry Soshnikov](http://soshnikov.com)
+> A kép készítője: [Dmitry Soshnikov](http://soshnikov.com)
 
-Ahogy telt az idő, a számítástechnikai erőforrások olcsóbbá váltak, és több adat vált elérhetővé, így a neurális hálózati megközelítések nagy teljesítményt kezdtek mutatni az emberi lényekkel való versenyben számos területen, például a számítógépes látásban vagy a beszédértésben. Az elmúlt évtizedben a mesterséges intelligencia kifejezést leginkább a neurális hálózatok szinonimájaként használták, mivel az MI sikerei, amelyeket hallunk, többnyire ezekre épülnek.
+Idővel olcsóbbá váltak a számítási erőforrások, és több adat vált elérhetővé, így a neurális hálózatokra épülő megközelítések számos területen, például a gépi látásban és a beszédmegértésben is nagyszerű teljesítményt kezdtek nyújtani az emberekkel összevetve. Az elmúlt évtizedben a mesterséges intelligencia kifejezést többnyire a neurális hálózatok szinonimájaként használták, mert az MI legtöbb ismert sikere ezeken alapul.
 
-Megfigyelhetjük, hogyan változtak a megközelítések például egy sakkprogram létrehozásában:
+A megközelítések változását például egy sakkozó számítógépes program létrehozásán keresztül is megfigyelhetjük:
 
-* A korai sakkprogramok keresésen alapultak – a program kifejezetten megpróbálta megbecsülni az ellenfél lehetséges lépéseit egy adott számú következő lépésre, és kiválasztotta az optimális lépést az alapján, hogy milyen optimális pozíció érhető el néhány lépésben. Ez vezetett az úgynevezett [alfa-béta metszés](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) keresési algoritmus kifejlesztéséhez.
-* A keresési stratégiák jól működnek a játék végén, ahol a keresési tér korlátozott a lehetséges lépések kis számával. Azonban a játék elején a keresési tér hatalmas, és az algoritmus javítható az emberi játékosok közötti meglévő mérkőzésekből való tanulással. Későbbi kísérletek alkalmazták az úgynevezett [esetalapú érvelést](https://en.wikipedia.org/wiki/Case-based_reasoning), ahol a program hasonló eseteket keresett a tudásbázisban, mint a játék aktuális pozíciója.
-* A modern programok, amelyek legyőzik az emberi játékosokat, neurális hálózatokon és [megerősítéses tanuláson](https://en.wikipedia.org/wiki/Reinforcement_learning) alapulnak, ahol a
-> Kép Dmitry Soshnikovtól, [fotó](https://unsplash.com/photos/r8LmVbUKgns) Marina Abrosimovától, [Unsplash](https://unsplash.com/@abrosimova_marina_foto)
+* A korai sakkprogramok keresésen alapultak: a program kifejezetten megpróbálta felmérni az ellenfél lehetséges lépéseit meghatározott számú következő lépésre előre, és az alapján választotta ki az optimális lépést, hogy milyen legjobb pozíciót lehet elérni néhány lépésen belül. Ez vezetett az úgynevezett [alfa-béta vágás](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) keresési algoritmusának kifejlesztéséhez.
+* A keresési stratégiák jól működnek a játszma végén, amikor a keresési teret korlátozza a lehetséges lépések kis száma. A játszma elején azonban a keresési tér óriási, és az algoritmus javítható az emberi játékosok korábbi játszmáiból való tanulással. A későbbi kísérletekben úgynevezett [esetalapú következtetést](https://en.wikipedia.org/wiki/Case-based_reasoning)alkalmaztak, amelynek során a program az aktuális játékálláshoz nagyon hasonló eseteket keresett a tudásbázisban.
+* Az emberi játékosokat legyőző modern programok neurális hálózatokon és [megerősítéses tanuláson](https://en.wikipedia.org/wiki/Reinforcement_learning)alapulnak: a programok kizárólag úgy tanulnak meg játszani, hogy hosszú ideig önmaguk ellen játszanak, és tanulnak a saját hibáikból – hasonlóan ahhoz, ahogyan az emberek sakkozni tanulnak. Egy számítógépes program azonban sokkal több játszmát tud lejátszani jóval kevesebb idő alatt, így sokkal gyorsabban tanulhat.
 
-## Legújabb AI Kutatások
+✅ Nézz utána más játékoknak is, amelyeket MI játszott!
 
-A neurális hálózatok kutatásának hatalmas növekedése körülbelül 2010-ben kezdődött, amikor nagy nyilvános adatbázisok váltak elérhetővé. Egy hatalmas képgyűjtemény, az [ImageNet](https://en.wikipedia.org/wiki/ImageNet), amely körülbelül 14 millió annotált képet tartalmaz, életre hívta az [ImageNet Large Scale Visual Recognition Challenge](https://image-net.org/challenges/LSVRC/) versenyt.
+Hasonlóképpen megfigyelhetjük, hogyan változott a „beszélgető programok” létrehozásának megközelítése (amelyek átmehetnek a Turing-teszten) :
 
-![ILSVRC Pontosság](../../../../lessons/1-Intro/images/ilsvrc.gif)
+* Az ilyen típusú korai programok, például az [Eliza](https://en.wikipedia.org/wiki/ELIZA)nagyon egyszerű nyelvtani szabályokon és a bemeneti mondat kérdéssé alakításán alapultak.
+* A hangasszisztensek, például a Siri vagy az Alexa, hibrid rendszerek. Neurális hálózatokkal alakítják a beszédet szöveggé és ismerik fel a szándékunkat, majd következtetést vagy egyértelmű algoritmusokat alkalmaznak a szükséges műveletek végrehajtására. Az ezen a területen kínált termékek gyorsan változnak: a Microsoft 2023-ban és 2024-ben kivezette a Cortanát, a Google pedig 2026 szeptemberében elkezdte a Google Assistantot Geminire cserélni a telefonokon.
+* A modern nagy nyelvi modellek számos témában képesek párbeszédet létrehozni. Az alkalmazások eszközökkel vagy más összetevőkkel kombinálhatják őket, gördülékeny válaszaik azonban továbbra is lehetnek helytelenek.
 
-> Kép [Dmitry Soshnikovtól](http://soshnikov.com)
+<img alt="the Turing test's evolution" src="../../../../translated_images/hu/turing-test-evol.4184696701293ead.webp" width="70%"/>
 
-2012-ben először használták a [Konvolúciós Neurális Hálózatokat](../4-ComputerVision/07-ConvNets/README.md) képosztályozásra, ami jelentős csökkenést eredményezett az osztályozási hibákban (majdnem 30%-ról 16,4%-ra). 2015-ben a Microsoft Research ResNet architektúrája [emberi szintű pontosságot ért el](https://doi.org/10.1109/ICCV.2015.123).
+> A kép készítője Dmitry Soshnikov, [a fénykép](https://unsplash.com/photos/r8LmVbUKgns) készítője: [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
 
-Azóta a neurális hálózatok számos feladatban rendkívül sikeresek voltak:
+## Újabb MI-kutatások
+
+A neurális hálózatok kutatásának közelmúltbeli hatalmas fellendülése 2010 körül kezdődött, amikor nagy nyilvános adathalmazok váltak elérhetővé. A körülbelül 14 millió feliratozott képet tartalmazó hatalmas képgyűjtemény, az [ImageNet](https://en.wikipedia.org/wiki/ImageNet)hívta életre a következő versenyt: [ImageNet Large Scale Visual Recognition Challenge](https://image-net.org/challenges/LSVRC/).
+
+![Az ILSVRC pontossága](../../../../lessons/1-Intro/images/ilsvrc.gif)
+
+> A kép forrása: [Dmitry Soshnikov](http://soshnikov.com)
+
+2012-ben [az AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) mutatta meg a mély [konvolúciós neurális hálózatok](../4-ComputerVision/07-ConvNets/README.md) hatékonyságát az ImageNet osztályozásában. A CNN-eket már 2012 előtt is használták képosztályozásra. 2015-ben a ResNet architektúra további javulást ért el az ImageNet osztályozási benchmarkján ([ResNet-tanulmány](https://doi.org/10.1109/CVPR.2016.90)).
+
+Azóta a neurális hálózatok számos feladatban rendkívül sikeresnek bizonyultak:
 
 ---
 
-Év | Emberi szintű teljesítmény elérése
+Év | Jelentett benchmark-összehasonlítások emberi teljesítménnyel
 -----|--------
 2015 | [Képosztályozás](https://doi.org/10.1109/ICCV.2015.123)
-2016 | [Beszédfelismerés](https://arxiv.org/abs/1610.05256)
-2018 | [Automatikus gépi fordítás](https://arxiv.org/abs/1803.05567) (Kínai-angol)
-2020 | [Képaláírás generálás](https://arxiv.org/abs/2009.13682)
+2016 | [Társalgási beszédfelismerés](https://arxiv.org/abs/1610.05256)
+2018 | [Automatikus gépi fordítás](https://arxiv.org/abs/1803.05567) (Kínai–angol)
+2020 | [Képaláírás-generálás](https://arxiv.org/abs/2009.13682)
 
-Az elmúlt néhány évben hatalmas sikereket láthattunk a nagy nyelvi modellekkel, mint például a BERT és a GPT-3. Ez főként annak köszönhető, hogy rengeteg általános szöveges adat áll rendelkezésre, amely lehetővé teszi, hogy modelleket képezzünk a szövegek szerkezetének és jelentésének megragadására, általános szöveggyűjteményeken előképzést végezzünk, majd ezeket a modelleket specifikusabb feladatokra specializáljuk. A [Természetes Nyelvfeldolgozásról](../5-NLP/README.md) később többet fogunk tanulni ebben a kurzusban.
+Ezek az összehasonlítások meghatározott adathalmazokra, értékelési módszerekre és feladatokra vonatkoznak; nem jelentik azt, hogy egy rendszer minden helyzetben felér az emberi képességekkel.
+
+A nagy nyelvi modelleket, például a BERT-et és a GPT-t, nagy szöveggyűjteményeken tanítják, és konkrétabb feladatokra is adaptálhatók. A kimeneteiket értékelni kell, különösen akkor, ha a hibák károkat okozhatnak. A [természetes nyelvfeldolgozásról](../5-NLP/README.md) a kurzus későbbi részében tanulunk még többet.
 
 ## 🚀 Kihívás
 
-Tegyél egy körutat az interneten, hogy meghatározd, véleményed szerint hol használják az AI-t a leghatékonyabban. Egy térképező alkalmazásban, egy beszéd-szöveg szolgáltatásban vagy egy videojátékban? Kutasd fel, hogyan építették fel a rendszert.
+Böngéssz az interneten, és derítsd ki, szerinted hol használják a leghatékonyabban a mesterséges intelligenciát. Térképes alkalmazásban, valamilyen beszédet szöveggé alakító szolgáltatásban vagy videojátékban? Nézz utána, hogyan építették fel a rendszert.
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/2)
 
-## Áttekintés és Önálló Tanulás
+## Áttekintés és önálló tanulás
 
-Tekintsd át az AI és ML történetét, olvasd el [ezt a leckét](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Válassz ki egy elemet a sketchnote-ból ennek a leckének az elején vagy ebből, és kutasd mélyebben, hogy megértsd a kulturális kontextust, amely befolyásolta annak fejlődését.
+Tekintsd át a mesterséges intelligencia és a gépi tanulás történetét ennek a leckének az elolvasásával [ezt a leckét](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Válassz ki egy elemet a lecke elején található vázlatrajzból vagy ebből a leckéből, és kutasd alaposabban, hogy megértsd az evolúcióját alakító kulturális környezetet.
 
 **Feladat**: [Game Jam](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

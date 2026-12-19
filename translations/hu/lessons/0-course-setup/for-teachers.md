@@ -1,26 +1,30 @@
 # Oktatóknak
 
-Szeretné használni ezt a tananyagot az osztályában? Nyugodtan tegye meg!
+Szeretnéd ezt a tananyagot használni az osztályodban? Nyugodtan tedd meg!
 
-Valójában a GitHubon belül is használhatja, a GitHub Classroom segítségével.
+Valójában közvetlenül a GitHubon belül is használhatod a GitHub Classroom segítségével.
 
-Ehhez fork-olja ezt a repót. Minden leckéhez létre kell hoznia egy külön repót, tehát ki kell emelnie minden mappát egy külön repóba. Így a [GitHub Classroom](https://classroom.github.com/classrooms) külön-külön tudja kezelni az egyes leckéket.
+Ehhez készíts forkot erről a repóról. Minden leckéhez külön repót kell létrehoznod, ezért minden mappát külön repóba kell átemelned. Így a [GitHub Classroom](https://classroom.github.com/classrooms) külön-külön be tudja olvasni az egyes leckéket. 
 
-Ezek az [átfogó útmutatók](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) segítenek megérteni, hogyan állíthatja be az osztálytermet.
+Ezek az [részletes útmutatók](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) ötletet adnak arról, hogyan állítsd be az osztálytermedet.
 
-## A repó használata jelenlegi formájában
+## A repó használata változtatás nélkül
 
-Ha szeretné a repót úgy használni, ahogy most van, GitHub Classroom nélkül, az is lehetséges. Ebben az esetben kommunikálnia kell a diákjaival, hogy melyik leckén dolgozzanak együtt.
+Ha ezt a repót a jelenlegi formájában, a GitHub Classroom használata nélkül szeretnéd használni, arra is van lehetőség. Egyeztetned kell a diákjaiddal, hogy közösen melyik leckén dolgozzatok.
 
-Online formátumban (Zoom, Teams vagy más platform) létrehozhat kisebb csoportokat a kvízekhez, és mentorálhatja a diákokat, hogy felkészüljenek a tanulásra. Ezután meghívhatja a diákokat a kvízekre, és kérheti, hogy egy adott időpontban 'issue'-ként nyújtsák be a válaszaikat. Ugyanezt teheti a feladatokkal is, ha azt szeretné, hogy a diákok nyíltan, együttműködve dolgozzanak.
+Online formában (Zoomon, Teamson vagy más platformon) kialakíthatsz különszobákat a kvízekhez, és mentorálhatod a diákokat, hogy felkészüljenek a tanulásra. Ezután kérd meg a diákokat, hogy töltsék ki a kvízeket, és egy adott időpontban küldjék be válaszaikat „issue”-ként. Ugyanezt teheted a feladatokkal is, ha azt szeretnéd, hogy a diákok nyíltan, együttműködve dolgozzanak.
 
-Ha inkább privát formátumot részesít előnyben, kérje meg a diákjait, hogy fork-olják a tananyagot, leckéről leckére, saját GitHub repóikba, privát repóként, és adjanak Önnek hozzáférést. Így a kvízeket és a feladatokat privát módon végezhetik el, és issue-ként nyújthatják be azokat az Ön osztálytermi repójába.
+Ha inkább privát formában dolgoznátok, kérd meg a diákjaidat, hogy leckénként forkold a tananyagot a saját GitHub-repóikba privát repóként, majd adjanak hozzáférést neked. Így privát módon oldhatják meg a kvízeket és a feladatokat, majd az osztálytermi repódban létrehozott issue-kon keresztül küldhetik be őket neked.
 
-Számos módja van annak, hogy ez működjön egy online osztálytermi formátumban. Kérjük, ossza meg velünk, hogy Önnek mi vált be a legjobban!
+Sokféleképpen megvalósítható ez egy online tantermi környezetben. Kérjük, jelezd, mi működik neked a legjobban!
 
-## Kérjük, ossza meg velünk a véleményét
+## Mondd el nekünk a véleményed
 
-Szeretnénk, hogy ez a tananyag Önnek és a diákjainak is megfelelő legyen. Kérjük, ossza meg velünk visszajelzéseit a vitafórumokon!
+Szeretnénk, hogy ez a tananyag neked és a diákjaidnak is megfelelő legyen. Kérjük, küldj visszajelzést a beszélgetési fórumokon!
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

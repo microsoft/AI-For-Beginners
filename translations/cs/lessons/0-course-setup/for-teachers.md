@@ -1,26 +1,30 @@
 # Pro pedagogy
 
-Chcete použít tento vzdělávací program ve své třídě? Klidně do toho!
+Chtěli byste tyto osnovy použít ve své třídě? Neváhejte!
 
-Ve skutečnosti ho můžete použít přímo na GitHubu pomocí GitHub Classroom.
+Ve skutečnosti je můžete používat přímo na GitHubu prostřednictvím GitHub Classroom.
 
-Abyste to mohli udělat, vytvořte si fork tohoto repozitáře. Budete potřebovat vytvořit repozitář pro každou lekci, takže budete muset extrahovat každou složku do samostatného repozitáře. Tímto způsobem může [GitHub Classroom](https://classroom.github.com/classrooms) zpracovat každou lekci zvlášť.
+Abyste to udělali, vytvořte fork tohoto repozitáře. Budete muset vytvořit repozitář pro každou lekci, takže budete muset každou složku extrahovat do samostatného repozitáře. Díky tomu, [GitHub Classroom](https://classroom.github.com/classrooms) může každou lekci načíst samostatně. 
 
-Tyto [podrobné instrukce](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vám poskytnou představu, jak nastavit svou třídu.
+Tyto [podrobné pokyny](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vám ukážou, jak si nastavit učebnu.
 
-## Použití repozitáře tak, jak je
+## Použití repozitáře v současné podobě
 
-Pokud chcete použít tento repozitář v jeho současné podobě, bez použití GitHub Classroom, je to také možné. Budete muset komunikovat se svými studenty, kterou lekci mají společně projít.
+Pokud byste chtěli použít tento repozitář v jeho současné podobě, bez GitHub Classroom, je to také možné. Budete muset studentům sdělit, kterou lekci mají společně projít.
 
-V online formátu (Zoom, Teams nebo jiném) můžete vytvořit skupinové místnosti pro kvízy a mentorovat studenty, aby se připravili na učení. Poté pozvěte studenty ke kvízům a požádejte je, aby své odpovědi odeslali jako 'issues' v určitém čase. Totéž můžete udělat s úkoly, pokud chcete, aby studenti pracovali společně veřejně.
+V online prostředí (Zoom, Teams apod.) můžete pro kvízy vytvořit skupinové místnosti a pomáhat studentům s přípravou na výuku. Poté studenty vyzvěte, aby vypracovali kvízy a v určený čas odevzdali své odpovědi jako „issues“. Totéž můžete udělat i se zadáními, pokud chcete, aby studenti spolupracovali veřejně.
 
-Pokud preferujete více soukromý formát, požádejte své studenty, aby si forkli vzdělávací program, lekci po lekci, do svých vlastních soukromých repozitářů na GitHubu a dali vám přístup. Poté mohou dokončit kvízy a úkoly soukromě a odeslat je vám prostřednictvím issues na vašem třídním repozitáři.
+Pokud dáváte přednost soukromějšímu prostředí, požádejte studenty, aby si každou lekci osnov zkopírovali do vlastního soukromého repozitáře na GitHubu a udělili vám k němu přístup. Poté mohou soukromě vypracovat kvízy a zadání a odevzdat vám je prostřednictvím issues ve vašem třídním repozitáři.
 
-Existuje mnoho způsobů, jak to v online třídě zorganizovat. Dejte nám prosím vědět, co vám funguje nejlépe!
+Existuje mnoho způsobů, jak to v online učebně zařídit. Dejte nám vědět, co vám nejlépe vyhovuje!
 
-## Prosíme o vaše názory
+## Napište nám, co si myslíte
 
-Chceme, aby tento vzdělávací program fungoval pro vás a vaše studenty. Prosíme, dejte nám zpětnou vazbu na diskusních fórech!
+Chceme, aby tyto osnovy vyhovovaly vám i vašim studentům. Napište nám svou zpětnou vazbu v diskusních fórech!
 
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

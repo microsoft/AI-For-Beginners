@@ -1,36 +1,36 @@
-# Szegmentáció
+# Szegmentálás
 
-Korábban már tanultunk az objektumfelismerésről, amely lehetővé teszi számunkra, hogy azonosítsuk az objektumok helyét a képen az *határoló dobozok* előrejelzésével. Azonban bizonyos feladatokhoz nemcsak határoló dobozokra van szükségünk, hanem pontosabb objektumlokalizációra is. Ezt a feladatot **szegmentációnak** nevezzük.
+Korábban megismerkedtünk az objektumdetektálással, amely lehetővé teszi, hogy azonosítsuk a képen lévő objektumokat az alábbiak előrejelzésével *határolókereteik*. Egyes feladatokhoz azonban nemcsak határolókeretekre, hanem az objektumok pontosabb lokalizálására is szükségünk van. Ezt a feladatot  **szegmentálásnak**.
 
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/23)
 
-A szegmentációt tekinthetjük **pixelek osztályozásának**, ahol a kép **minden egyes** pixeléről meg kell jósolnunk az osztályát (*háttér* is egy osztály). Két fő szegmentációs algoritmus létezik:
+A szegmentálás felfogható **pixelbesorolásként**, míg **a kép minden egyes** pixelének meg kell jósolnunk az osztályát (*háttér* pedig az egyik osztály). Két fő szegmentálási algoritmus létezik:
 
-* **Szemantikus szegmentáció**, amely csak a pixel osztályát határozza meg, és nem különbözteti meg az azonos osztályba tartozó különböző objektumokat.
-* **Instance szegmentáció**, amely az osztályokat különböző példányokra bontja.
+* **Szemantikus szegmentálás** csak a pixel osztályát határozza meg, és nem tesz különbséget az azonos osztályba tartozó különböző objektumok között
+* **Példányszintű szegmentálás** az osztályokat különálló példányokra bontja.
 
-Például az instance szegmentáció esetében ezek a juhok különböző objektumok, míg a szemantikus szegmentáció esetében az összes juh egy osztályba tartozik.
+Például a példányszintű szegmentálásnál ezek a juhok különböző objektumok, a szemantikus szegmentálásnál viszont az összes juh egyetlen osztályként jelenik meg.
 
-<img src="../../../../../translated_images/hu/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="../../../../../translated_images/hu/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
 
-> Kép ebből a [blogbejegyzésből](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
+> A kép forrása: [ez a blogbejegyzés](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
-Különböző neurális architektúrák léteznek a szegmentációhoz, de mindegyiknek ugyanaz a felépítése. Bizonyos értelemben hasonlít az autoenkóderhez, amelyről korábban tanultál, de az eredeti kép rekonstruálása helyett a célunk egy **maszk** rekonstruálása. Így egy szegmentációs hálózat a következő részekből áll:
+A szegmentáláshoz különböző neurális hálózati architektúrák használhatók, de mindegyiknek azonos a felépítése. Bizonyos szempontból hasonlít a korábban megismert autoenkóderre, de az eredeti kép lebontása helyett a célunk egy **maszk**. A szegmentáló hálózat tehát a következő részekből áll:
 
-* **Kódoló**: kivonja a jellemzőket a bemeneti képből.
-* **Dekódoló**: ezeket a jellemzőket átalakítja a **maszk képpé**, amelynek mérete és csatornaszáma megegyezik az osztályok számával.
+* **Kódoló** jellemzőket nyer ki a bemeneti képből
+* **Dekóder** ezeket a jellemzőket alakítja át a **maszk képévé**, amelynek mérete megegyezik a bemeneti képével, csatornáinak száma pedig az osztályok számának felel meg.
 
-<img src="../../../../../translated_images/hu/segm.92442f2cb42ff4fa.webp" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="../../../../../translated_images/hu/segm.92442f2cb42ff4fa.webp" width="80%">
 
-> Kép ebből a [publikációból](https://arxiv.org/pdf/2001.05566.pdf)
+> A kép forrása: [ez a publikáció](https://arxiv.org/pdf/2001.05566.pdf)
 
-Különösen meg kell említenünk a szegmentációhoz használt veszteségfüggvényt. Klasszikus autoenkóderek használatakor mérnünk kell a hasonlóságot két kép között, és ehhez használhatjuk a négyzetes hibaátlagot (MSE). A szegmentációban a célmaszk kép minden egyes pixele az osztályszámot képviseli (egy-egy forró kódolással a harmadik dimenzió mentén), ezért osztályozás-specifikus veszteségfüggvényeket kell használnunk - keresztentrópia-veszteséget, amelyet az összes pixelre átlagolunk. Ha a maszk bináris, akkor **bináris keresztentrópia-veszteséget** (BCE) használunk.
+Különösen fontos megemlíteni a szegmentáláshoz használt veszteségfüggvényt. Hagyományos autoenkóderek esetén két kép hasonlóságát kell mérnünk, ehhez pedig használhatjuk a négyzetes középhibát (MSE) erre. Szegmentálásnál a célmaszk kép minden egyes pixele az osztály sorszámát jelöli (one-hot kódolással a harmadik dimenzió mentén), ezért osztályozásra specializált veszteségfüggvényeket kell használnunk: a keresztentrópia-veszteséget, amelyet az összes pixelre átlagolunk. Ha a maszk bináris, **bináris keresztentrópia-veszteséget** (BCE) használunk.
 
-> ✅ Az egy-egy forró kódolás egy olyan módszer, amely egy osztálycímkét egy olyan vektorrá alakít, amelynek hossza megegyezik az osztályok számával. Nézd meg [ezt a cikket](https://datagy.io/sklearn-one-hot-encode/) erről a technikáról.
+> ✅ Az one-hot kódolás egy olyan módszer, amellyel egy osztálycímkét az osztályok számával megegyező hosszúságú vektorrá alakíthatunk. Erről a technikáról [ebben a cikkben](https://datagy.io/sklearn-one-hot-encode/) olvashatsz.
 
-## Szegmentáció az orvosi képalkotásban
+## Szegmentálás orvosi képalkotásban
 
-Ebben a leckében a szegmentációt gyakorlatban is megfigyelhetjük, amikor a hálózatot arra tanítjuk, hogy felismerje az emberi anyajegyeket (más néven nevi) orvosi képeken. A képek forrásaként a <a href="https://www.fc.up.pt/addi/ph2%20database.html">PH<sup>2</sup> adatbázist</a> fogjuk használni. Ez az adatbázis 200 képet tartalmaz három osztályból: tipikus anyajegy, atipikus anyajegy és melanoma. Minden képhez tartozik egy **maszk**, amely körvonalazza az anyajegyet.
+Ebben a leckében a szegmentálást a gyakorlatban is kipróbáljuk: a hálózatot arra tanítjuk, hogy felismerje az emberi anyajegyeket (más néven nevi) orvosi képeken. A képek a PH² dermatoszkópos képadatbázisból származnak, amelyet [Mendonça és munkatársai 2013-as tanulmánya](https://doi.org/10.1109/EMBC.2013.6610779)ismertet. Az előző archívumhivatkozás nem érhető el, és egy jelenleg engedélyezett letöltési forrást, valamint annak feltételeit nem sikerült ellenőrizni. A folytatás előtt olvasd el az adathalmaz beállításáról szóló megjegyzést az egyik jegyzetfüzetben. Az adathalmaz 200 képet tartalmaz, három osztályba sorolva: tipikus anyajegy, atipikus anyajegy és melanoma. Minden képhez tartozik egy megfelelő **maszk** amely körvonalazza az anyajegyet.
 
 > ✅ Ez a technika különösen alkalmas az ilyen típusú orvosi képalkotásra, de milyen más valós alkalmazásokat tudnál elképzelni?
 
@@ -38,32 +38,36 @@ Ebben a leckében a szegmentációt gyakorlatban is megfigyelhetjük, amikor a h
 
 > Kép a PH<sup>2</sup> adatbázisból
 
-Egy modellt fogunk betanítani arra, hogy bármilyen anyajegyet elkülönítsen a háttértől.
+Olyan modellt fogunk tanítani, amely bármelyik anyajegyet képes elkülöníteni a háttértől.
 
-## ✍️ Gyakorlatok: Szemantikus szegmentáció
+## ✍️ Gyakorlatok: szemantikus szegmentálás
 
-Nyisd meg az alábbi jegyzetfüzeteket, hogy többet megtudj a különböző szemantikus szegmentációs architektúrákról, gyakorold a velük való munkát, és lásd őket működés közben.
+Nyisd meg az alábbi jegyzetfüzeteket, hogy többet tudj meg a különböző szemantikus szegmentálási architektúrákról, gyakorold a használatukat, és lásd őket működés közben.
 
-* [Szemantikus szegmentáció Pytorch](SemanticSegmentationPytorch.ipynb)
-* [Szemantikus szegmentáció TensorFlow](SemanticSegmentationTF.ipynb)
+* [Szemantikus szegmentálás PyTorch segítségével](SemanticSegmentationPytorch.ipynb)
+* [Szemantikus szegmentálás TensorFlow segítségével](SemanticSegmentationTF.ipynb)
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/24)
 
-## Összegzés
+## Összefoglalás
 
-A szegmentáció egy nagyon erőteljes technika a képosztályozásban, amely túlmutat a határoló dobozokon, és pixel szintű osztályozást tesz lehetővé. Ez a technika az orvosi képalkotásban és más alkalmazásokban is használatos.
+A szegmentálás rendkívül hatékony képosztályozási technika: a határolókereteken túl, pixelszintű osztályozást tesz lehetővé. Többek között az orvosi képalkotásban is alkalmazzák.
 
 ## 🚀 Kihívás
 
-A test szegmentációja csak egy a gyakori feladatok közül, amelyeket emberekről készült képekkel végezhetünk. Más fontos feladatok közé tartozik a **csontváz-felismerés** és a **testtartás-felismerés**. Próbáld ki az [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) könyvtárat, hogy lásd, hogyan használható a testtartás-felismerés.
+A testszegmentálás csak egyike azoknak a gyakori feladatoknak, amelyeket emberekről készült képeken végezhetünk. További fontos feladatok például a **vázdetektálás** és a **pózdetektálás**. Próbáld ki az [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) könyvtárat, és nézd meg, hogyan használható a pózdetektálás.
 
 ## Áttekintés és önálló tanulás
 
-Ez a [wikipedia cikk](https://wikipedia.org/wiki/Image_segmentation) jó áttekintést nyújt ennek a technikának a különböző alkalmazásairól. Tanulj többet önállóan az Instance szegmentáció és a Panoptikus szegmentáció alágazatairól ezen a területen.
+Ez a [Wikipédia-cikk](https://wikipedia.org/wiki/Image_segmentation) jó áttekintést nyújt a technika különféle alkalmazásairól. Ismerkedj meg önállóan a terület példányszintű szegmentálással és panoptikus szegmentálással foglalkozó részterületeivel.
 
 ## [Feladat](lab/README.md)
 
-Ebben a laborban próbáld ki az **emberi test szegmentációját** a [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) adathalmazzal a Kaggle-ről.
+Ebben a laborfeladatban próbáld ki az **emberi test szegmentálását** a [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) adathalmazzal a Kaggle-ről.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

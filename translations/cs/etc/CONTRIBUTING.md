@@ -1,22 +1,31 @@
 # Přispívání
 
-Tento projekt vítá příspěvky a návrhy. Většina příspěvků vyžaduje, abyste souhlasili s licenční smlouvou pro přispěvatele (CLA), která potvrzuje, že máte právo a skutečně udělujete práva k použití vašeho příspěvku. Podrobnosti naleznete na https://cla.microsoft.com.
+Tento projekt vítá příspěvky a návrhy. Většina příspěvků vyžaduje, abyste
+souhlasili s licenční smlouvou pro přispěvatele (CLA) v níž prohlašujete, že máte právo
+a skutečně nám udělujete práva k použití svého příspěvku. Podrobnosti najdete na
+https://cla.microsoft.com.
 
-Když odešlete pull request, CLA-bot automaticky určí, zda je potřeba poskytnout CLA, a příslušně označí PR (např. štítkem, komentářem). Stačí postupovat podle pokynů, které vám bot poskytne. Tento proces budete muset provést pouze jednou pro všechny repozitáře, které používají naši CLA.
+Když odešlete žádost o začlenění změn (pull request), robot CLA automaticky určí, zda potřebujete
+poskytnout CLA, a odpovídajícím způsobem označí PR (např. štítek, komentář). Stačí postupovat podle
+pokynů od robota. To budete muset udělat pouze jednou ve všech úložištích, která používají naši CLA.
 
-Tento projekt přijal [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-Další informace naleznete v [FAQ k pravidlům chování](https://opensource.microsoft.com/codeofconduct/faq/) 
-nebo kontaktujte [opencode@microsoft.com](mailto:opencode@microsoft.com) s případnými dalšími dotazy nebo komentáři.
+Tento projekt přijal [Kodex chování Microsoftu pro open source](https://opensource.microsoft.com/codeofconduct/).
+Další informace najdete v [častých dotazech ke Kodexu chování](https://opensource.microsoft.com/codeofconduct/faq/)
+nebo se obraťte na [opencode@microsoft.com](mailto:opencode@microsoft.com) s dalšími dotazy či připomínkami.
 
 # Hledáme příspěvky
 
-Aktuálně aktivně hledáme příspěvky k následujícím tématům:
+V současné době aktivně hledáme příspěvky k následujícím tématům:
 
-- [ ] Napsat sekci o hlubokém posilovaném učení
-- [ ] Vylepšit sekci + notebook o detekci objektů
-- [ ] PyTorch Lightning (pro [tuto sekci](https://github.com/microsoft/AI-For-Beginners/blob/main/3-NeuralNetworks/05-Frameworks/README.md))
-- [ ] Napsat sekci + příklady o rozpoznávání pojmenovaných entit
-- [ ] Vytvořit příklady pro trénování vlastních embeddingů pro [tuto sekci](https://github.com/microsoft/AI-For-Beginners/tree/main/5-NLP/15-LanguageModeling)
+- [ ] Napsat část o hlubokém posilovaném učení
+- [ ] Vylepšit část a notebook o detekci objektů
+- [ ] PyTorch Lightning (pro [tuto část](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/README.md))
+- [x] Napsat část a ukázky týkající se [rozpoznávání pojmenovaných entit](../lessons/5-NLP/19-NER/README.md), včetně notebooku s transformátorem PyTorch, jehož autorem je @pravin-python
+- [ ] Vytvořit ukázky pro trénování vlastních embeddingů pro [tuto část](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/5-NLP/15-LanguageModeling)
 
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

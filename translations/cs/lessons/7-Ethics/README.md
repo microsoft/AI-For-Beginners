@@ -1,43 +1,47 @@
-# Etická a odpovědná AI
+# Etická a zodpovědná AI
 
-Tento kurz máte téměř za sebou a doufám, že nyní jasně vidíte, že AI je založena na řadě formálních matematických metod, které nám umožňují nacházet vztahy v datech a trénovat modely, aby napodobovaly některé aspekty lidského chování. V této fázi historie považujeme AI za velmi mocný nástroj pro extrakci vzorců z dat a jejich aplikaci na řešení nových problémů.
+Tento kurz jste téměř dokončili a doufám, že už jasně vidíte, že AI je založená na řadě formálních matematických metod, které nám umožňují hledat vztahy v datech a trénovat modely tak, aby napodobovaly některé aspekty lidského chování. V této historické chvíli považujeme AI za velmi mocný nástroj k odhalování vzorců v datech a k jejich využití při řešení nových problémů.
 
-## [Kvíz před přednáškou](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Kvíz před přednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-Nicméně ve vědeckofantastických příbězích často vidíme scénáře, kde AI představuje hrozbu pro lidstvo. Tyto příběhy se obvykle točí kolem nějaké formy vzpoury AI, kdy se AI rozhodne postavit proti lidem. To naznačuje, že AI má nějaké emoce nebo dokáže činit rozhodnutí, která její vývojáři nepředpokládali.
+Ve sci-fi však často vídáme příběhy, ve kterých AI představuje nebezpečí pro lidstvo. Tyto příběhy se obvykle soustředí na nějakou vzpouru AI, kdy se AI rozhodne postavit lidem. To předpokládá, že AI má nějaké emoce nebo může činit rozhodnutí, která její vývojáři nepředvídali.
 
-Typ AI, o kterém jsme se učili v tomto kurzu, není nic jiného než rozsáhlá maticová aritmetika. Je to velmi mocný nástroj, který nám pomáhá řešit problémy, a stejně jako každý jiný mocný nástroj - může být použit k dobrým i špatným účelům. Důležité je, že může být *zneužit*.
+Skutečná rizika jsou běžnější. Mnoho modelů v tomto kurzu používá k učení vzorců numerické výpočty, zatímco jiné systémy AI používají symbolická pravidla. Oba typy mohou způsobit škodu v důsledku zneužití, chyb nebo návrhových rozhodnutí, i když nikdo škodu nezamýšlí.
 
-## Principy odpovědné AI
+## Zásady zodpovědné AI
 
-Abychom se vyhnuli náhodnému nebo úmyslnému zneužití AI, Microsoft stanovuje důležité [Principy odpovědné AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Tyto principy jsou založeny na následujících konceptech:
+Abychom předešli neúmyslnému či úmyslnému zneužití AI, uvádí Microsoft důležité [zásady zodpovědné AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Je jich šest:
 
-* **Spravedlnost** souvisí s důležitým problémem *předpojatosti modelu*, která může vzniknout použitím zaujatých dat pro trénink. Například když se snažíme předpovědět pravděpodobnost, že někdo získá práci softwarového vývojáře, model pravděpodobně upřednostní muže - jednoduše proto, že tréninková data byla pravděpodobně zaujatá ve prospěch mužského publika. Musíme pečlivě vyvážit tréninková data a zkoumat model, abychom se vyhnuli předpojatostem a zajistili, že model zohlední relevantnější vlastnosti.
-* **Spolehlivost a bezpečnost**. Ze své podstaty mohou AI modely dělat chyby. Neuronová síť vrací pravděpodobnosti, a to musíme brát v úvahu při rozhodování. Každý model má určitou přesnost a citlivost, a je důležité to pochopit, abychom předešli škodám, které by mohly způsobit špatné rady.
-* **Soukromí a bezpečnost** mají specifické dopady v oblasti AI. Například když používáme nějaká data pro trénink modelu, tato data se určitým způsobem "integrují" do modelu. Na jedné straně to zvyšuje bezpečnost a soukromí, na druhé straně si musíme pamatovat, na jakých datech byl model trénován.
-* **Inkluzivita** znamená, že AI nevytváříme proto, aby nahradila lidi, ale aby je doplnila a učinila naši práci kreativnější. To také souvisí se spravedlností, protože při práci s nedostatečně zastoupenými komunitami jsou většina dat, která sbíráme, pravděpodobně zaujatá, a musíme zajistit, že tyto komunity budou zahrnuty a správně zpracovány AI.
-* **Transparentnost**. To zahrnuje zajištění, že vždy jasně uvádíme, že je používána AI. Také, kdykoli je to možné, chceme používat AI systémy, které jsou *interpretovatelné*.
-* **Odpovědnost**. Když AI modely přicházejí s nějakými rozhodnutími, není vždy jasné, kdo je za tato rozhodnutí odpovědný. Musíme zajistit, že chápeme, kde leží odpovědnost za rozhodnutí AI. Ve většině případů bychom chtěli zahrnout lidi do procesu rozhodování, aby za důležitá rozhodnutí byli odpovědní skuteční lidé.
+* **Spravedlnost**: Systémy AI by měly se všemi lidmi zacházet spravedlivě. Model pro nábor zaměstnanců natrénovaný na dřívějších rozhodnutích o náboru může opakovat dřívější diskriminaci. Prověřte trénovací data i výsledky u různých skupin lidí a zapojte ty, kterých se to týká. Samotné vyvážení dat nezaručuje spravedlivý systém.
+* **Spolehlivost a bezpečnost**: Systémy AI by měly fungovat spolehlivě a bezpečně. Modely chybují a na datech odlišných od těch, na kterých byly testovány, se mohou chovat jinak. Testujte model v prostředí, ve kterém se bude používat. Zamyslete se nad tím, jak by mohl selhat, a zaveďte ochranná opatření odpovídající možným škodám. Skóre modelu nemusí vždy odpovídat skutečné pravděpodobnosti: model, který tvrdí, že si je „na 90 % jistý“, může mít pravdu méně než v 90 % případů.
+* **Ochrana soukromí a zabezpečení**: Systémy AI by měly být zabezpečené a respektovat soukromí. Model si může zapamatovat části trénovacích dat a později je prozradit. Shromažďujte pouze citlivá data, která potřebujete, kontrolujte, kdo k nim má přístup, a posuzujte rizika během celého životního cyklu systému. Natrénování modelu na datech neznamená, že jsou tato data soukromá.
+* **Inkluzivita**: Systémy AI by měly podporovat všechny lidi a zapojovat je bez ohledu na jejich zázemí. Při navrhování a testování systému zapojujte lidi s různými potřebami a zázemím, včetně lidí se zdravotním postižením. Ověřte, že je systém přístupný a dobře funguje i pro skupiny, které se v datech objevují zřídka.
+* **Transparentnost**: Systémy AI by měly být srozumitelné. Informujte lidi o tom, kdy se AI používá, k čemu slouží a jaká jsou její omezení. Interpretovatelný model je takový, jehož rozhodnutí dokážou lidé vysvětlit. To je užitečné, ale samo o sobě to nedokazuje, že je systém bezpečný nebo spravedlivý.
+* **Odpovědnost**: Za systémy AI by měli nést odpovědnost lidé. Určete, kteří lidé a organizace odpovídají za rozhodnutí, monitorování a řešení problémů. Lidský dohled funguje jen tehdy, když mají tito lidé pravomoc výsledek zpochybnit nebo opravit. Pouhé zapojení člověka do pracovního postupu nestačí.
 
-## Nástroje pro odpovědnou AI
+## Nástroje pro zodpovědnou AI
 
-Microsoft vyvinul [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox), který obsahuje sadu nástrojů:
+Microsoft vyvinul [sadu nástrojů Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) , která obsahuje tyto nástroje:
 
-* Interpretability Dashboard (InterpretML)
-* Fairness Dashboard (FairLearn)
-* Error Analysis Dashboard
-* Responsible AI Dashboard, který zahrnuje:
+* Panel interpretovatelnosti (InterpretML)
+* Panel spravedlnosti (FairLearn)
+* Panel analýzy chyb
+* Panel zodpovědné AI, který zahrnuje
 
-   - EconML - nástroj pro kauzální analýzu, zaměřený na otázky typu "co kdyby"
-   - DiCE - nástroj pro kontrafaktuální analýzu, který vám umožní zjistit, které vlastnosti je třeba změnit, aby se ovlivnilo rozhodnutí modelu
+   - EconML – nástroj pro kauzální analýzu, zaměřený na otázky typu „co kdyby“
+   - DiCE – nástroj pro kontrafaktuální analýzu, který vám umožní zjistit, které vlastnosti je třeba změnit, aby se změnilo rozhodnutí modelu
 
-Pro více informací o etice AI navštivte [tuto lekci](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) v kurikulu strojového učení, která zahrnuje úkoly.
+Další informace o etice AI najdete v [této lekci](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) v učebních osnovách strojového učení, která obsahuje úkoly.
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-Abyste se dozvěděli více o odpovědné AI, projděte si tento [výukový program](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste).
+Absolvujte tento [vzdělávací modul](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) a dozvíte se více o zodpovědné AI.
 
-## [Kvíz po přednášce](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

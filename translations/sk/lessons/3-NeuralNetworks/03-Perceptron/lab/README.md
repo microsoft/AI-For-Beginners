@@ -1,24 +1,26 @@
-# Klasifikácia viacerých tried pomocou perceptronu
+# Klasifikácia viacerých tried pomocou perceptrónu
 
-Laboratórna úloha z [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratórna úloha z [učebných osnov AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
-## Úloha
+## Zadanie
 
-Pomocou kódu, ktorý sme vyvinuli v tejto lekcii na binárnu klasifikáciu ručne písaných číslic MNIST, vytvorte klasifikátor viacerých tried, ktorý bude schopný rozpoznať akékoľvek číslo. Vypočítajte presnosť klasifikácie na tréningovej a testovacej množine a zobrazte maticu zámien.
+Pomocou kódu, ktorý sme vytvorili v tejto lekcii na binárnu klasifikáciu ručne písaných číslic z MNIST, vytvorte klasifikátor viacerých tried, ktorý dokáže rozpoznať ľubovoľnú číslicu. Vypočítajte presnosť klasifikácie na trénovacej a testovacej množine a vypíšte maticu zámen.
 
-## Tipy
+## Rady
 
-1. Pre každé číslo vytvorte dataset pre binárny klasifikátor „toto číslo vs. všetky ostatné čísla“
-1. Natrénujte 10 rôznych perceptronov na binárnu klasifikáciu (jeden pre každé číslo)
-1. Definujte funkciu, ktorá bude klasifikovať vstupné číslo
+1. Pre každú číslicu vytvorte množinu údajov pre binárny klasifikátor „táto číslica verzus všetky ostatné číslice“.
+1. Natrénujte 10 rôznych perceptrónov na binárnu klasifikáciu (jeden pre každú číslicu)
+1. Definujte funkciu, ktorá klasifikuje vstupnú číslicu
 
-> **Tip**: Ak skombinujeme váhy všetkých 10 perceptronov do jednej matice, mali by sme byť schopní aplikovať všetkých 10 perceptronov na vstupné čísla jedným násobením matíc. Najpravdepodobnejšie číslo potom môžeme nájsť jednoducho použitím operácie `argmax` na výstupe.
+> **Tip**: Ak spojíme váhy všetkých 10 perceptrónov do jednej matice, mali by sme byť schopní použiť všetkých 10 perceptrónov na vstupné číslice jedným násobením matíc. Najpravdepodobnejšiu číslicu potom môžeme nájsť jednoducho použitím funkcie `argmax` na výstupe.
 
-## Východiskový notebook
+## Spustenie zápisníka
 
-Začnite laboratórium otvorením [PerceptronMultiClass.ipynb](PerceptronMultiClass.ipynb)
+Cvičenie začnite otvorením [PerceptronMultiClass.ipynb](PerceptronMultiClass.ipynb)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

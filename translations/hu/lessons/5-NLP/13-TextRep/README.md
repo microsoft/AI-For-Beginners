@@ -1,76 +1,80 @@
-# Szöveg ábrázolása tenzorokként
+# Szöveg tenzorokként való reprezentálása
 
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/25)
 
-## Szöveg osztályozása
+## Szövegosztályozás
 
-A szakasz első részében a **szöveg osztályozására** fogunk összpontosítani. Az [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) adathalmazt fogjuk használni, amely olyan hírcikkeket tartalmaz, mint például:
+A fejezet első részében végig a következőre összpontosítunk: **szövegosztályozási** feladat. Az [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) adathalmazt használjuk, amely olyan hírcikkeket tartalmaz, mint az alábbi:
 
 * Kategória: Tudomány/Technológia
-* Cím: Ky. cég támogatást nyert peptidek tanulmányozására (AP)
-* Szöveg: AP - Egy, a Louisville-i Egyetem kémiai kutatója által alapított cég támogatást nyert egy fejlesztéshez...
+* Cím: Kentucky-i vállalat támogatást nyer peptidek kutatására (AP)
+* Törzs: AP – A Louisville-i Egyetem egyik kémikusa által alapított vállalat támogatást nyert egy fejlesztéshez...
 
-Célunk az lesz, hogy a híreket a szöveg alapján az egyik kategóriába soroljuk.
+Célunk, hogy a szöveg alapján a hírt a kategóriák egyikébe soroljuk.
 
-## Szöveg ábrázolása
+## A szöveg reprezentálása
 
-Ha neurális hálózatokkal szeretnénk megoldani természetes nyelvfeldolgozási (NLP) feladatokat, valamilyen módon a szöveget tenzorokként kell ábrázolnunk. A számítógépek már most is számokként ábrázolják a szöveges karaktereket, amelyek a képernyőn megjelenő betűtípusokhoz vannak hozzárendelve, például ASCII vagy UTF-8 kódolás segítségével.
+Ha neurális hálózatokkal természetesnyelv-feldolgozási (NLP) feladatokat szeretnénk megoldani, szükségünk van valamilyen módszerre, amellyel a szöveget tenzorokként reprezentálhatjuk. A számítógépek már eleve számokként reprezentálják a szöveges karaktereket, amelyek kódolások — például az ASCII vagy az UTF-8 — segítségével a képernyőn megjelenő betűtípusokhoz rendelhetők.
 
-<img alt="Kép, amely egy karakter ASCII és bináris ábrázolását mutatja" src="../../../../../translated_images/hu/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
+<img alt="Image showing diagram mapping a character to an ASCII and binary representation" src="../../../../../translated_images/hu/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
 
-> [Kép forrása](https://www.seobility.net/en/wiki/ASCII)
+> [A kép forrása](https://www.seobility.net/en/wiki/ASCII)
 
-Mi, emberek, megértjük, hogy mit **jelent** egy-egy betű, és hogyan állnak össze a karakterek egy mondat szavaivá. A számítógépek azonban önmagukban nem rendelkeznek ilyen megértéssel, és a neurális hálózatnak a tanulás során kell elsajátítania a jelentést.
+Mi, emberek, értjük, hogy az egyes betűk mit **jelentenek**, és hogyan állnak össze a karakterek egy mondat szavaivá. A számítógépek azonban önmagukban nem rendelkeznek ilyen tudással, ezért a neurális hálózatnak a tanítás során kell megtanulnia a jelentést.
 
-Ezért különböző megközelítéseket alkalmazhatunk a szöveg ábrázolására:
+A szöveg reprezentálására ezért különböző módszereket használhatunk:
 
-* **Karakter szintű ábrázolás**, amikor a szöveget úgy ábrázoljuk, hogy minden karaktert egy számként kezelünk. Ha a szövegkorpuszunkban *C* különböző karakter van, akkor a *Hello* szó egy 5x*C* méretű tenzorként lenne ábrázolva. Minden betű egy-egy oszlopnak felelne meg a one-hot kódolásban.
-* **Szó szintű ábrázolás**, amelyben egy **szókincset** hozunk létre a szöveg összes szavából, majd a szavakat one-hot kódolással ábrázoljuk. Ez a megközelítés valamivel jobb, mert egy-egy betű önmagában nem sok jelentéssel bír, így magasabb szintű szemantikai fogalmak - szavak - használatával egyszerűsítjük a neurális hálózat feladatát. Azonban a nagy szótárméret miatt magas dimenziójú ritka tenzorokkal kell dolgoznunk.
+* **Karakteralapú reprezentáció**, amelyben a szöveget úgy reprezentáljuk, hogy minden karaktert egy számként kezelünk. Ha a szövegkorpuszunkban *C* különböző karakter van, akkor a *Hello* szó egy 5×*C* dimenziós tenzorként lenne reprezentálva. Minden betű egy tenzoroszlopnak felelne meg, one-hot kódolással.
+* **Szóalapú reprezentáció**, amelyben létrehozunk egy **szókincset** a szövegünkben előforduló összes szóból, majd a szavakat one-hot kódolással reprezentáljuk. Ez a módszer valamivel jobb, mivel az egyes betűk önmagukban nem sokat jelentenek, így magasabb szintű szemantikai fogalmak — a szavak — használatával leegyszerűsítjük a neurális hálózat feladatát. A szótár nagy mérete miatt azonban nagy dimenziójú, ritka tenzorokkal kell dolgoznunk.
 
-Bármelyik ábrázolást is választjuk, először a szöveget **tokenek** sorozatává kell alakítanunk, ahol egy token lehet egy karakter, egy szó, vagy néha akár egy szó része is. Ezután a tokent egy számmá alakítjuk, általában **szókincs** segítségével, és ezt a számot one-hot kódolással táplálhatjuk be a neurális hálózatba.
+A reprezentációtól függetlenül először a szöveget **tokenek**, sorozatává kell alakítanunk; egy token lehet karakter, szó, sőt néha akár egy szó része is. Ezután a tokent számmá alakítjuk, jellemzően egy **szókincs**, segítségével, és ezt a számot one-hot kódolással adhatjuk a neurális hálózat bemenetére.
 
 ## N-gramok
 
-A természetes nyelvben a szavak pontos jelentése csak a kontextusban határozható meg. Például a *neurális hálózat* és a *halászháló* jelentése teljesen eltérő. Az egyik módja annak, hogy ezt figyelembe vegyük, ha a modellünket szópárokra építjük, és a szópárokat külön szókincsbeli tokenekként kezeljük. Így a *Szeretek horgászni menni* mondat a következő tokenek sorozataként lenne ábrázolva: *Szeretek horgászni*, *horgászni menni*. Az ezzel a megközelítéssel járó probléma az, hogy a szótár mérete jelentősen megnő, és az olyan kombinációk, mint *horgászni menni* és *vásárolni menni* külön tokenekként jelennek meg, amelyek nem osztoznak semmilyen szemantikai hasonlóságon, annak ellenére, hogy ugyanaz az ige szerepel bennük.
+A természetes nyelvben a szavak pontos jelentése csak a szövegkörnyezetben határozható meg. Például a *neurális hálózat* és a *halászháló* jelentése teljesen eltérő. Ennek figyelembevételére az egyik módszer, ha a modellünket szópárokra építjük, és a szópárokat külön szókincsbeli tokenként kezeljük. Így a következő mondat: *Szeretek horgászni menni* a következő tokensorozatként lenne reprezentálva: *Szeretek horgászni*, *horgászni menni*, *menni horgászni*, *horgászni menni*. Ennek a megközelítésnek az a problémája, hogy a szótár mérete jelentősen megnő, és az olyan kombinációkat, mint a *horgászni menni* és a *vásárolni menni* külön tokenek reprezentálják, amelyek szemantikailag nem hasonlítanak egymásra, noha ugyanazt az igét tartalmazzák.  
 
-Bizonyos esetekben érdemes lehet tri-gramokat - három szóból álló kombinációkat - is használni. Ezért ezt a megközelítést gyakran **n-gramoknak** nevezik. Értelme lehet n-gramokat karakter szintű ábrázolással is használni, ebben az esetben az n-gramok nagyjából különböző szótagoknak felelnének meg.
+Bizonyos esetekben három szóból álló kombinációkat, vagyis trigramokat is használhatunk. Ezért ezt a megközelítést gyakran **n-gramoknak**. nevezik. Emellett érdemes n-gramokat használni karakteralapú reprezentációval is; ebben az esetben az n-gramok nagyjából a különböző szótagoknak felelnek meg.
 
-## Bag-of-Words és TF/IDF
+## Szózsák és TF/IDF
 
-Amikor olyan feladatokat oldunk meg, mint a szöveg osztályozása, képesnek kell lennünk a szöveget egy fix méretű vektorral ábrázolni, amelyet bemenetként használunk a végső sűrű osztályozóhoz. Az egyik legegyszerűbb módja ennek az, ha az egyes szavak ábrázolásait kombináljuk, például összeadjuk őket. Ha minden szó one-hot kódolását összeadjuk, egy gyakorisági vektort kapunk, amely megmutatja, hogy egy-egy szó hányszor fordul elő a szövegben. Az ilyen szövegábrázolást **bag-of-words**-nek (BoW) nevezzük.
+Az olyan feladatok megoldásakor, mint a szövegosztályozás, a szöveget egy rögzített méretű vektorral kell reprezentálnunk, amelyet a végső, teljesen összekapcsolt osztályozó bemeneteként használunk. Ennek egyik legegyszerűbb módja az egyes szavak reprezentációinak összevonása, például összeadásuk. Ha összeadjuk az egyes szavak one-hot kódolását, akkor a szövegben előforduló szavak gyakoriságát mutató vektort kapunk. A szöveg ilyen reprezentációját **szózsáknak** (BoW).
 
 <img src="../../../../../translated_images/hu/bow.3811869cff59368d.webp" width="90%"/>
 
-> Kép a szerzőtől
+> A kép szerzője
 
-A BoW lényegében azt mutatja meg, hogy mely szavak jelennek meg a szövegben és milyen mennyiségben, ami valóban jó jelzője lehet annak, hogy miről szól a szöveg. Például egy politikai hírcikk valószínűleg olyan szavakat tartalmaz, mint *elnök* és *ország*, míg egy tudományos publikációban olyan szavak szerepelhetnek, mint *ütköztető*, *felfedezett*, stb. Így a szavak gyakorisága sok esetben jó indikátora lehet a szöveg tartalmának.
+A BoW lényegében azt reprezentálja, hogy mely szavak és milyen mennyiségben fordulnak elő a szövegben, ami valóban jól jelezheti, miről szól a szöveg. Például egy politikai témájú hírcikkben valószínűleg olyan szavak szerepelnek, mint a *elnök* és az *ország*, míg egy tudományos publikációban például ilyen szavak fordulhatnak elő: *ütköztető*, *felfedezett*, stb. A szógyakoriságok tehát sok esetben jól jelzik a szöveg tartalmát.
 
-A BoW problémája, hogy bizonyos gyakori szavak, mint például *és*, *van*, stb. a legtöbb szövegben előfordulnak, és a legmagasabb gyakorisággal rendelkeznek, elnyomva az igazán fontos szavakat. Csökkenthetjük ezeknek a szavaknak a fontosságát, ha figyelembe vesszük, hogy milyen gyakran fordulnak elő az egész dokumentumgyűjteményben. Ez a fő ötlete a TF/IDF megközelítésnek, amelyet részletesebben tárgyalunk az ehhez a leckéhez csatolt jegyzetfüzetekben.
+A BoW problémája, hogy bizonyos gyakori szavak, például az *és*, *van*, stb., a legtöbb szövegben előfordulnak, és ezeknek a legmagasabb a gyakoriságuk, így elfedik az igazán fontos szavakat. Csökkenthetjük ezeknek a szavaknak a jelentőségét, ha figyelembe vesszük, milyen gyakran fordulnak elő a teljes dokumentumgyűjteményben. Ez a fő gondolata a TF/IDF-módszernek, amelyről részletesebben is szó esik az ehhez a leckéhez mellékelt jegyzetfüzetekben.
 
-Azonban egyik megközelítés sem képes teljes mértékben figyelembe venni a szöveg **szemantikáját**. Ehhez erősebb neurális hálózati modellekre van szükségünk, amelyeket később tárgyalunk ebben a szakaszban.
+Ezek a módszerek azonban nem képesek teljes mértékben figyelembe venni a szöveg **szemantikáját** . Ehhez nagyobb teljesítményű neurálishálózat-modellekre van szükség, amelyekről a fejezet későbbi részében lesz szó.
 
-## ✍️ Gyakorlatok: Szöveg ábrázolása
+## ✍️ Gyakorlatok: Szövegreprezentáció
 
-Folytasd a tanulást a következő jegyzetfüzetekben:
+Folytasd a tanulást az alábbi jegyzetfüzetekkel:
 
-* [Szöveg ábrázolása PyTorch segítségével](TextRepresentationPyTorch.ipynb)
-* [Szöveg ábrázolása TensorFlow segítségével](TextRepresentationTF.ipynb)
+* [Szövegreprezentáció PyTorch használatával](TextRepresentationPyTorch.ipynb)
+* [Szövegreprezentáció TensorFlow használatával](TextRepresentationTF.ipynb)
 
-## Összegzés
+## Összefoglalás
 
-Eddig olyan technikákat tanulmányoztunk, amelyek súlyt adnak a különböző szavak gyakoriságának. Ezek azonban nem képesek a jelentést vagy a sorrendet ábrázolni. Ahogy a híres nyelvész, J. R. Firth 1935-ben mondta: "Egy szó teljes jelentése mindig kontextuális, és a jelentés kontextus nélküli tanulmányozása nem vehető komolyan." A kurzus későbbi részében megtanuljuk, hogyan ragadhatjuk meg a szöveg kontextuális információit nyelvi modellezés segítségével.
+Eddig olyan technikákat tanultunk, amelyek gyakorisági súlyokat rendelhetnek a különböző szavakhoz. A jelentést és a szórendet azonban nem képesek reprezentálni. Ahogy a híres nyelvész, J. R. Firth 1935-ben mondta: „Egy szó teljes jelentése mindig a szövegkörnyezettől függ, és a jelentésnek a szövegkörnyezettől független vizsgálata nem vehető komolyan.” A kurzus későbbi részében megtanuljuk, hogyan ragadhatjuk meg a szövegkörnyezeti információkat nyelvimodellezéssel.
 
 ## 🚀 Kihívás
 
-Próbálj ki más gyakorlatokat a bag-of-words és különböző adatmodellek használatával. Inspirációt meríthetsz ebből a [Kaggle versenyből](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words).
+Próbálj ki további gyakorlatokat szózsákkal és különböző adatmodellekkel. Ihletet meríthetsz ebből a [Kaggle-versenyből](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/26)
 
 ## Áttekintés és önálló tanulás
 
-Gyakorold a szövegbeágyazások és a bag-of-words technikák használatát a [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste) oldalon.
+Gyakorold a szövegbeágyazásokkal és a szózsákos módszerekkel kapcsolatos készségeidet a [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
 
 ## [Feladat: Jegyzetfüzetek](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,23 +1,27 @@
-# Klasifikace MNIST s naším vlastním frameworkem
+# Klasifikace MNIST pomocí vlastního frameworku
 
-Laboratorní úkol z [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorní úloha z [kurikula AI pro začátečníky](https://github.com/microsoft/ai-for-beginners).
 
 ## Úkol
 
-Vyřešte problém klasifikace ručně psaných číslic MNIST pomocí perceptronu s 1, 2 a 3 vrstvami. Použijte framework pro neuronové sítě, který jsme vyvinuli během lekce.
+Vyřešte problém klasifikace ručně psaných číslic MNIST pomocí jednovrstvého, dvouvrstvého a třívrstvého perceptronu. Použijte framework neuronové sítě, který jsme vytvořili v lekci.
 
-## Výchozí notebook
+## Úvodní notebook
 
-Začněte laboratoř otevřením [MyFW_MNIST.ipynb](../../../../../../lessons/3-NeuralNetworks/04-OwnFramework/lab/MyFW_MNIST.ipynb)
+Laboratoř zahajte otevřením [MyFW_MNIST.ipynb](MyFW_MNIST.ipynb)
 
 ## Otázky
 
-Na základě této laboratoře se pokuste odpovědět na následující otázky:
+Po dokončení této laboratorní úlohy se pokuste odpovědět na následující otázky:
 
 - Ovlivňuje aktivační funkce mezi vrstvami výkon sítě?
-- Potřebujeme pro tento úkol síť s 2 nebo 3 vrstvami?
-- Narazili jste na nějaké problémy při trénování sítě? Zejména při zvyšování počtu vrstev.
-- Jak se chovají váhy sítě během trénování? Můžete vykreslit maximální absolutní hodnotu vah v závislosti na epoše, abyste pochopili vztah.
+- Potřebujeme pro tento úkol síť se 2 nebo 3 vrstvami?
+- Narazili jste při trénování sítě na nějaké problémy? Zejména když se zvýšil počet vrstev.
+- Jak se během trénování chovají váhy sítě? Pro pochopení této souvislosti můžete vykreslit maximální absolutní hodnotu vah v závislosti na epoše.
 
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

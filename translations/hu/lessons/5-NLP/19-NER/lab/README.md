@@ -1,16 +1,16 @@
 # NER
 
-Laboratóriumi feladat az [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) anyagából.
+Laborfeladat az [MI kezdőknek szóló tantervéből](https://github.com/microsoft/ai-for-beginners).
 
 ## Feladat
 
-Ebben a laborban egy névfelismerő modellt kell betanítanod orvosi kifejezésekre.
+Ebben a laborfeladatban orvosi kifejezésekre vonatkozó névfelismerő modellt kell betanítania.
 
-## Az Adathalmaz
+## Az adatkészlet
 
-Ahhoz, hogy NER modellt tudjunk tanítani, megfelelően címkézett adathalmazra van szükségünk, amely tartalmazza az orvosi entitásokat. A [BC5CDR adathalmaz](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) több mint 1500 tudományos cikkből származó, betegségeket és vegyi anyagokat tartalmazó címkézett entitásokat foglal magában. Az adathalmaz letöltéséhez regisztrálnod kell a weboldalukon.
+A NER-modell betanításához megfelelően címkézett, orvosi entitásokat tartalmazó adatkészletre van szükségünk. [A BC5CDR adatkészlet](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) több mint 1500 tanulmányból származó, címkézett betegségeket és kémiai entitásokat tartalmaz. Az adatkészlet a webhelyükön való regisztráció után tölthető le.
 
-A BC5CDR adathalmaz így néz ki:
+A BC5CDR adatkészlet például így néz ki:
 
 ```
 6794356|t|Tricuspid valve regurgitation and lithium carbonate toxicity in a newborn infant.
@@ -21,30 +21,34 @@ A BC5CDR adathalmaz így néz ki:
 ...
 ```
 
-Ebben az adathalmazban az első két sor a cikk címe és absztraktja, majd az egyes entitások következnek, amelyek kezdő- és végpozícióját a cím+absztrakt blokkban adják meg. Az entitás típusán kívül megkapod az adott entitás ontológiai azonosítóját is egy orvosi ontológiában.
+Ebben az adatkészletben az első két sor a tanulmány címét és absztraktját tartalmazza, utánuk pedig az egyes entitások következnek, a cím+absztrakt blokkon belüli kezdő- és végpozíciójukkal. Az entitás típusán kívül az adott entitás ontológiaazonosítóját is megkapjuk valamely orvosi ontológiában.
 
-Python kódot kell írnod, hogy ezt az adathalmazt BIO kódolású formátumba alakítsd.
+Ehhez Python-kódot kell írnia, amely ezt BIO-kódolásra alakítja.
 
-## A Hálózat
+## A hálózat
 
-Az első próbálkozás a NER modellre egy LSTM hálózat használata lehet, ahogy az órán látott példában is szerepelt. Azonban az NLP feladatokban a [transformer architektúra](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), különösen a [BERT nyelvi modellek](https://en.wikipedia.org/wiki/BERT_(language_model)) sokkal jobb eredményeket mutatnak. Az előre betanított BERT modellek megértik a nyelv általános szerkezetét, és viszonylag kis adathalmazokkal és számítási költségekkel finomhangolhatók specifikus feladatokra.
+A NER első megközelítéseként LSTM-hálózatot használhatunk, ahogyan azt az órán látott példában is tettük. Az NLP-feladatokban azonban [a transzformer-architektúra](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), különösen a [BERT nyelvi modellek](https://en.wikipedia.org/wiki/BERT_(language_model)) sokkal jobb eredményeket mutatnak. Az előre betanított BERT-modellek értik egy nyelv általános szerkezetét, és viszonylag kis adatkészletekkel és számítási költséggel finomhangolhatók konkrét feladatokra.
 
-Mivel az NER modellt orvosi környezetben szeretnénk alkalmazni, érdemes olyan BERT modellt használni, amelyet orvosi szövegeken tanítottak be. A Microsoft Research kiadott egy előre betanított modellt, amelyet [PubMedBERT][PubMedBERT]-nek neveznek ([publikáció][PubMedBERT-Pub]), és amelyet a [PubMed](https://pubmed.ncbi.nlm.nih.gov/) adattár szövegein finomhangoltak.
+Mivel a NER-t orvosi környezetben kívánjuk alkalmazni, érdemes orvosi szövegeken betanított BERT-modellt használni. A Microsoft Research kiadott egy előre betanított modellt, amelynek neve [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (korábbi neve *PubMedBERT*; lásd a [publikációt](https://arxiv.org/abs/2007.15779)). A [PubMed](https://pubmed.ncbi.nlm.nih.gov/) adattárából származó absztraktokon tanították be a semmiből.
 
-A *de facto* szabvány a transformer modellek tanítására a [Hugging Face Transformers](https://huggingface.co/) könyvtár. Ez a könyvtár egy közösség által karbantartott előre betanított modellek gyűjteményét is tartalmazza, beleértve a PubMedBERT-et. A modell betöltéséhez és használatához mindössze néhány sor kódra van szükség:
+A *de facto* szabványa a transzformermodellek betanításához a [Hugging Face Transformers](https://huggingface.co/) könyvtár. Ez egy, a közösség által karbantartott előre betanított modelleket tartalmazó adattárat is kínál, benne a BiomedBERT-tel. A modell betöltéséhez és használatához mindössze néhány sornyi kódra van szükség:
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-Ez biztosítja számunkra a `model` objektumot, amelyet tokenosztályozási feladatra építettek `classes` számú osztállyal, valamint a `tokenizer` objektumot, amely a bemeneti szöveget tokenekre bontja. Az adathalmazt BIO formátumba kell konvertálnod, figyelembe véve a PubMedBERT tokenizálását. [Ez a Python kódrészlet](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) inspirációként szolgálhat.
+Ezzel megkapjuk a `model` modellt, amelyet tokenosztályozási feladatra alakítottak ki, és amely a következő számú osztállyal dolgozik: `classes` osztály, valamint a `tokenizer` objektumot, amely a bemeneti szöveget tokenekre tudja bontani. Az adatkészletet BIO-formátumra kell alakítania, figyelembe véve a BiomedBERT tokenizálását. Inspirációként használhatja [ezt a Python-kódrészletet](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) példaként.
 
-## Összegzés
+## Összefoglalás
 
-Ez a feladat nagyon közel áll ahhoz, amit valószínűleg el kell végezned, ha nagy mennyiségű természetes nyelvű szöveg elemzésével szeretnél mélyebb betekintést nyerni. A mi esetünkben a betanított modellt alkalmazhatjuk a [COVID-hoz kapcsolódó cikkek adathalmazára](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge), és megnézhetjük, milyen következtetéseket tudunk levonni. [Ez a blogbejegyzés](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) és [ez a tanulmány](https://www.mdpi.com/2504-2289/6/1/4) bemutatja, milyen kutatásokat lehet végezni ezen a cikkgyűjteményen NER segítségével.
+Ez a feladat nagyon hasonlít ahhoz, amellyel valószínűleg ténylegesen találkozik, ha mélyebb betekintést szeretne nyerni nagy mennyiségű természetes nyelvű szövegbe. Esetünkben a betanított modellünket alkalmazhatjuk a [COVID-dal kapcsolatos tanulmányok adatkészletére](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) , és megnézhetjük, milyen felismerésekre juthatunk. [Ez a blogbejegyzés](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) és [ez a tanulmány](https://www.mdpi.com/2504-2289/6/1/4) ismerteti azokat a kutatásokat, amelyeket ezen a tanulmánykorpuszon NER segítségével el lehet végezni.
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

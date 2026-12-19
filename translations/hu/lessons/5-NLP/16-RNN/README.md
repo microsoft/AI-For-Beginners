@@ -1,87 +1,91 @@
-# Rekurrens Neurális Hálózatok
+# Rekurens neurális hálózatok
 
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/31)
 
-Az előző szekciókban gazdag szemantikai reprezentációkat használtunk a szövegekhez, és egy egyszerű lineáris osztályozót az embeddingek tetején. Ez az architektúra a mondatokban lévő szavak összesített jelentését ragadja meg, de nem veszi figyelembe a szavak **sorrendjét**, mivel az embeddingek tetején végzett aggregációs művelet eltávolította ezt az információt az eredeti szövegből. Mivel ezek a modellek nem képesek a szavak sorrendjét modellezni, nem tudnak megoldani összetettebb vagy kétértelmű feladatokat, mint például szövegalkotás vagy kérdés-válasz.
+Az előző részekben szövegek gazdag szemantikai reprezentációit és a beágyazásokra épülő egyszerű lineáris osztályozót használtunk. Ez az architektúra megragadja a mondat szavainak összesített jelentését, de nem veszi figyelembe a **szavak sorrendjét** , mivel a beágyazásokra épülő összesítő művelet eltávolította ezt az információt az eredeti szövegből. Mivel ezek a modellek nem képesek a szavak sorrendjét modellezni, nem oldanak meg olyan összetettebb vagy kétértelmű feladatokat, mint a szöveggenerálás vagy a kérdések megválaszolása.
 
-Ahhoz, hogy a szövegszekvencia jelentését megragadjuk, egy másik neurális hálózati architektúrát kell használnunk, amelyet **rekurrens neurális hálózatnak** (RNN) nevezünk. Az RNN-ben mondatunkat egy szimbólumonként adjuk át a hálózaton, és a hálózat egy **állapotot** hoz létre, amelyet aztán a következő szimbólummal együtt újra átadunk a hálózatnak.
+A szövegsorozatok jelentésének megragadásához egy másik neurális hálózati architektúrát kell használnunk, amelyet **rekurens neurális hálózatnak**, vagy RNN-nek nevezünk. Az RNN-ben mondatunkat egyszerre egy szimbólummal vezetjük át a hálózaton, amely valamilyen **állapotot**, állít elő, majd ezt a következő szimbólummal együtt ismét a hálózat bemenetére adjuk.
 
 ![RNN](../../../../../translated_images/hu/rnn.27f5c29c53d727b5.webp)
 
-> Kép a szerzőtől
+> A kép a szerző alkotása
 
-Az X<sub>0</sub>,...,X<sub>n</sub> bemeneti tokenek szekvenciáját tekintve az RNN egy neurális hálózati blokkok sorozatát hozza létre, és ezt a sorozatot végponttól végpontig tanítja visszaterjesztéssel. Minden hálózati blokk egy (X<sub>i</sub>,S<sub>i</sub>) párt fogad bemenetként, és S<sub>i+1</sub>-et állít elő eredményként. A végső állapot S<sub>n</sub> vagy (kimenet Y<sub>n</sub>) egy lineáris osztályozóba kerül, hogy előállítsa az eredményt. Az összes hálózati blokk ugyanazokat a súlyokat osztja meg, és egy visszaterjesztési lépésben végponttól végpontig tanítják.
+A bemeneti X tokenek<sub>0</sub>, ..., X<sub>n</sub>sorozata alapján az RNN neurális hálózati blokkok sorozatát hozza létre, és ezt a sorozatot végponttól végpontig, visszaterjesztéssel tanítja. Minden hálózati blokk egy párt kap bemenetként: (X<sub>i</sub>, S<sub>i</sub>) ; eredményként pedig S<sub>i+1</sub> állapotot állítja elő. Az utolsó, S<sub>n</sub> állapot vagy az (Y kimenet<sub>n</sub>) egy lineáris osztályozóba kerül, amely előállítja az eredményt. A hálózati blokkok ugyanazokat a súlyokat használják, és egyetlen visszaterjesztési menetben, végponttól végpontig tanulnak.
 
-Mivel az állapotvektorok S<sub>0</sub>,...,S<sub>n</sub> átmennek a hálózaton, képes megtanulni a szavak közötti szekvenciális függőségeket. Például, amikor a *nem* szó megjelenik valahol a szekvenciában, megtanulhatja bizonyos elemek tagadását az állapotvektoron belül, ami tagadást eredményez.
+Mivel az S állapotvektorok<sub>0</sub>, ..., S<sub>n</sub> áthaladnak a hálózaton, az képes megtanulni a szavak közötti sorrendi függőségeket. Ha például a sorozat valamely pontján megjelenik a *nem* szó, a hálózat megtanulhatja, hogy az állapotvektor bizonyos elemeit negálja, így kifejezve a tagadást.
 
-> ✅ Mivel a fenti képen látható összes RNN blokk súlyai megosztottak, ugyanaz a kép egyetlen blokként is ábrázolható (a jobb oldalon) egy rekurrens visszacsatolási hurokkal, amely visszaviszi a hálózat kimeneti állapotát a bemenethez.
+> ✅ Mivel a fenti ábrán az összes RNN-blokk ugyanazokat a súlyokat használja, ugyanez a hálózat egyetlen blokkal is ábrázolható (a jobb oldalon) egy visszacsatolási hurokkal, amely a hálózat kimeneti állapotát visszavezeti a bemenetére.
 
-## Az RNN cella anatómiája
+## Egy RNN-sejt felépítése
 
-Nézzük meg, hogyan van felépítve egy egyszerű RNN cella. Elfogadja az előző állapotot S<sub>i-1</sub> és az aktuális szimbólumot X<sub>i</sub> bemenetként, és elő kell állítania a kimeneti állapotot S<sub>i</sub> (és néha érdekel minket egy másik kimenet Y<sub>i</sub> is, mint például generatív hálózatok esetében).
+Nézzük meg, hogyan épül fel egy egyszerű RNN-sejt. Bemenetként megkapja az előző S állapotot<sub>i-1</sub> és az aktuális X szimbólumot<sub>i</sub> ; ezekből előállítja a kimeneti S állapotot<sub>i</sub> (és esetenként egy másik Y kimenetre is szükségünk lehet<sub>i</sub>– például generatív hálózatok esetén.).
 
-Egy egyszerű RNN cellának két súlymátrixa van: az egyik átalakítja a bemeneti szimbólumot (nevezzük W-nek), a másik pedig a bemeneti állapotot (H). Ebben az esetben a hálózat kimenete &sigma;(W&times;X<sub>i</sub>+H&times;S<sub>i-1</sub>+b) formában számítódik ki, ahol &sigma; az aktivációs függvény, és b egy további bias.
+Egy egyszerű RNN-sejt belsejében két súlymátrix található: az egyik a bemeneti szimbólumot alakítja át (nevezzük W-nek), a másik pedig a bemeneti állapotot alakítja át (H). Ebben az esetben a hálózat kimenetét a következőképpen számítjuk ki: &sigma;(W&times;X<sub>i</sub>+H&times;S<sub>i-1</sub>+b), ahol &sigma; az aktivációs függvény, b pedig egy további eltolás.
 
-<img alt="RNN cella anatómiája" src="../../../../../translated_images/hu/rnn-anatomy.79ee3f3920b3294b.webp" width="50%"/>
+<img alt="RNN Cell Anatomy" src="../../../../../translated_images/hu/rnn-anatomy.79ee3f3920b3294b.webp" width="50%"/>
 
-> Kép a szerzőtől
+> A kép a szerző alkotása
 
-Sok esetben a bemeneti tokeneket az embedding rétegen keresztül adják át az RNN-nek, hogy csökkentsék a dimenziót. Ebben az esetben, ha a bemeneti vektorok dimenziója *emb_size*, és az állapotvektor *hid_size* - akkor W mérete *emb_size*&times;*hid_size*, és H mérete *hid_size*&times;*hid_size*.
+Sok esetben a bemeneti tokeneket az RNN-be lépés előtt beágyazási rétegen vezetjük át a dimenziószám csökkentése érdekében. Ebben az esetben, ha a bemeneti vektorok dimenziója *emb_size*, és az állapotvektoré *hid_size* – a W mérete *emb_size*&times;*hid_size*, és a H mérete. *hid_size*&times;*hid_size*.
 
-## Hosszú-rövid távú memória (LSTM)
+## Hosszú rövid távú memória (LSTM)
 
-A klasszikus RNN-ek egyik fő problémája az úgynevezett **eltűnő gradiens** probléma. Mivel az RNN-eket egy visszaterjesztési lépésben végponttól végpontig tanítják, nehézséget okoz a hiba propagálása a hálózat első rétegeihez, így a hálózat nem tudja megtanulni a távoli tokenek közötti kapcsolatokat. Ennek a problémának az elkerülésére az egyik mód az **explicit állapotkezelés** bevezetése úgynevezett **kapuk** segítségével. Két jól ismert architektúra létezik ebben a kategóriában: **Hosszú-rövid távú memória** (LSTM) és **Kapuzott relé egység** (GRU).
+A klasszikus RNN-ek egyik fő problémája az úgynevezett **eltűnő gradiensek** problémája. Mivel az RNN-eket egyetlen visszaterjesztési menetben, végponttól végpontig tanítjuk, nehézséget okoz a hiba visszajuttatása a hálózat első rétegeihez, ezért a hálózat nem képes megtanulni a távoli tokenek közötti kapcsolatokat. A probléma elkerülésének egyik módja a **kifejezett állapotkezelés** bevezetése az úgynevezett **kapuk**. használatával. Két jól ismert ilyen architektúra létezik: **Hosszú rövid távú memória** (LSTM) és **Kapuzott reléegység** (GRU).
 
-![Példa egy hosszú-rövid távú memória cellára](../../../../../lessons/5-NLP/16-RNN/images/long-short-term-memory-cell.svg)
+![Példa egy hosszú rövid távú memória-sejtre](../../../../../lessons/5-NLP/16-RNN/images/long-short-term-memory-cell.svg)
 
-> Kép forrása TBD
+> A kép forrása még meghatározandó
 
-Az LSTM hálózat hasonló módon van szervezve, mint az RNN, de két állapotot ad át rétegről rétegre: az aktuális állapotot C, és a rejtett vektort H. Minden egységnél a rejtett vektor H<sub>i</sub> össze van kapcsolva a bemenettel X<sub>i</sub>, és ezek irányítják, hogy mi történik az állapottal C **kapuk** segítségével. Minden kapu egy neurális hálózat szigmoid aktivációval (kimenet tartománya [0,1]), amely bitmaszkként értelmezhető, amikor az állapotvektorral szorozzuk. Az alábbi kapuk léteznek (balról jobbra a fenti képen):
+Az LSTM-hálózat az RNN-hez hasonló felépítésű, de két állapot halad rétegről rétegre: a tényleges C állapot és a H rejtett vektor. Minden egységnél a H rejtett vektor<sub>i</sub> összefűződik a bemeneti X<sub>i</sub>vektorral, és ezek szabályozzák, mi történik a C állapottal az úgynevezett **kapukon**. keresztül. Minden kapu egy szigmoid aktivációjú neurális hálózat (kimenete, amelynek értéktartománya [0,1]); az állapotvektorral összeszorozva bitenkénti maszkként fogható fel. A következő kapuk találhatók (a fenti képen balról jobbra haladva:):
 
-* A **felejtő kapu** elfogad egy rejtett vektort, és meghatározza, hogy az állapotvektor C mely komponenseit kell elfelejteni, és melyeket kell továbbadni.
-* A **bemeneti kapu** információt vesz a bemeneti és rejtett vektorokból, és beilleszti az állapotba.
-* A **kimeneti kapu** lineáris rétegen keresztül átalakítja az állapotot *tanh* aktivációval, majd kiválasztja annak bizonyos komponenseit a rejtett vektor H<sub>i</sub> segítségével, hogy új állapotot C<sub>i+1</sub> állítson elő.
+* A **felejtőkapu** egy rejtett vektort kap, és meghatározza, hogy a C vektor mely összetevőit kell elfelejtenünk, illetve melyeket kell továbbvinnünk.
+* A **bemeneti kapu** információt vesz át a bemeneti és a rejtett vektorból, majd beilleszti azt az állapotba.
+* A **kimeneti kapu** lineáris rétegen keresztül alakítja át az állapotot, amelynek aktivációja a *tanh* aktiváció, majd a H rejtett vektor segítségével kiválasztja annak egyes összetevőit<sub>i</sub> egy új C állapot létrehozásához<sub>i+1</sub>.
 
-Az állapot C komponensei bizonyos jelzőként értelmezhetők, amelyeket be- és kikapcsolhatunk. Például, amikor egy *Alice* nevű szót találunk a szekvenciában, feltételezhetjük, hogy egy női karakterre utal, és bekapcsolhatjuk az állapotban azt a jelzőt, hogy női főnév van a mondatban. Amikor később találkozunk az *és Tom* kifejezéssel, bekapcsolhatjuk azt a jelzőt, hogy többes számú főnév van. Így az állapot manipulálásával nyomon követhetjük a mondatrészek nyelvtani tulajdonságait.
+A C állapot összetevőire úgy gondolhatunk, mint be- és kikapcsolható jelzőkre. Ha például egy sorozatban találkozunk az *Alice* névvel, feltételezhetjük, hogy női szereplőre utal, és bekapcsolhatjuk az állapotban azt a jelzőt, hogy a mondatban nőnemű főnév szerepel. Ha később olyan kifejezésekkel találkozunk, mint *és Tom*, , bekapcsoljuk azt a jelzőt, hogy többes számú főnév szerepel. Így az állapot módosításával elvileg nyomon követhetjük a mondatrészek nyelvtani tulajdonságait.
 
-> ✅ Egy kiváló forrás az LSTM belső működésének megértéséhez Christopher Olah [Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) című cikke.
+> ✅ Az LSTM belső működésének megértéséhez kiváló forrás ez a nagyszerű cikk: [Az LSTM-hálózatok működésének megértése](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) Christopher Olahtól.
 
-## Irányított és többrétegű RNN-ek
+## Kétirányú és többrétegű RNN-ek
 
-Olyan rekurrens hálózatokat tárgyaltunk, amelyek egy irányban működnek, a szekvencia elejétől a végéig. Ez természetesnek tűnik, mivel hasonlít arra, ahogyan olvasunk és hallgatjuk a beszédet. Azonban mivel sok gyakorlati esetben véletlen hozzáférésünk van a bemeneti szekvenciához, érdemes lehet rekurrens számítást végezni mindkét irányban. Az ilyen hálózatokat **kétirányú** RNN-eknek nevezzük. Kétirányú hálózat esetén két rejtett állapotvektorra van szükségünk, egy-egy irányhoz.
+Az eddigiekben olyan rekurens hálózatokról beszéltünk, amelyek egy irányban, a sorozat elejétől a végéig működnek. Ez természetesnek tűnik, mivel hasonlít arra, ahogyan olvasunk és beszédet hallgatunk. Sok gyakorlati esetben azonban a bemeneti sorozat tetszőleges elemeihez hozzáférhetünk, ezért érdemes lehet mindkét irányban elvégezni a rekurzív számítást. Az ilyen hálózatokat **kétirányú** RNN-eknek nevezzük. Kétirányú hálózat esetén két rejtett állapotvektorra van szükségünk, mindkét irányhoz egyre.
 
-Egy rekurrens hálózat, akár egyirányú, akár kétirányú, bizonyos mintákat ragad meg egy szekvenciában, és ezeket az állapotvektorba menti vagy a kimenetbe továbbítja. Akárcsak a konvolúciós hálózatok esetében, egy másik rekurrens réteget építhetünk az első fölé, hogy magasabb szintű mintákat ragadjunk meg, és az első réteg által kinyert alacsony szintű mintákból építkezzünk. Ez vezet minket a **többrétegű RNN** fogalmához, amely két vagy több rekurrens hálózatból áll, ahol az előző réteg kimenete bemenetként kerül a következő rétegbe.
+A rekurens hálózatok – akár egyirányúak, akár kétirányúak – bizonyos mintázatokat ragadnak meg egy sorozaton belül, és eltárolhatják azokat egy állapotvektorban vagy továbbíthatják a kimenetbe. A konvolúciós hálózatokhoz hasonlóan az első fölé újabb rekurens réteget építhetünk, hogy magasabb szintű mintázatokat ragadjunk meg, az első réteg által kinyert alacsony szintű mintázatokra építve. Ez vezet el minket a következő fogalomhoz: **többrétegű RNN** , amely két vagy több rekurens hálózatból áll; az előző réteg kimenete bemenetként kerül a következő réteghez.
 
-![Többrétegű hosszú-rövid távú memória RNN](../../../../../translated_images/hu/multi-layer-lstm.dd975e29bb2a59fe.webp)
+![Többrétegű, hosszú rövid távú memóriát használó RNN ábrája](../../../../../translated_images/hu/multi-layer-lstm.dd975e29bb2a59fe.webp)
 
-*Kép Fernando López [ezen csodálatos bejegyzéséből](https://towardsdatascience.com/from-a-lstm-cell-to-a-multilayer-lstm-network-with-pytorch-2899eb5696f3)*
+*A kép forrása: [ez a nagyszerű bejegyzés](https://towardsdatascience.com/from-a-lstm-cell-to-a-multilayer-lstm-network-with-pytorch-2899eb5696f3) Fernando Lópeztől*
 
-## ✍️ Gyakorlatok: Embeddingek
+## ✍️ Gyakorlatok: beágyazások
 
-Folytasd a tanulást az alábbi notebookokban:
+Folytasd a tanulást az alábbi jegyzetfüzetekben:
 
-* [RNN-ek PyTorch segítségével](RNNPyTorch.ipynb)
-* [RNN-ek TensorFlow segítségével](RNNTF.ipynb)
+* [RNN-ek PyTorch használatával](RNNPyTorch.ipynb)
+* [RNN-ek TensorFlow használatával](RNNTF.ipynb)
 
 ## Összegzés
 
-Ebben az egységben láttuk, hogy az RNN-ek használhatók szekvencia osztályozásra, de valójában sok más feladatot is képesek kezelni, mint például szövegalkotás, gépi fordítás és még sok más. Ezeket a feladatokat a következő egységben fogjuk megvizsgálni.
+Ebben a leckében láttuk, hogy az RNN-ek sorozatok osztályozására használhatók, de valójában számos más feladatra is alkalmasak, például szöveggenerálásra, gépi fordításra és még sok másra. Ezeket a feladatokat a következő leckében vesszük sorra.
 
 ## 🚀 Kihívás
 
-Olvass el néhány irodalmat az LSTM-ekről, és gondold át az alkalmazásaikat:
+Olvass utána az LSTM-eknek, és gondold át, milyen alkalmazási lehetőségeik vannak:
 
-- [Grid Long Short-Term Memory](https://arxiv.org/pdf/1507.01526v1.pdf)
-- [Show, Attend and Tell: Neural Image Caption
-Generation with Visual Attention](https://arxiv.org/pdf/1502.03044v2.pdf)
+- [Rácsos hosszú rövid távú memória](https://arxiv.org/pdf/1507.01526v1.pdf)
+- [Mutasd, figyelj és mesélj: neurális képfeliratozás
+generálása vizuális figyelemmel](https://arxiv.org/pdf/1502.03044v2.pdf)
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/32)
 
 ## Áttekintés és önálló tanulás
 
-- [Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) Christopher Olah-tól.
+- [Az LSTM-hálózatok működésének megértése](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) Christopher Olahtól.
 
-## [Feladat: Notebookok](assignment.md)
+## [Feladat: jegyzetfüzetek](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

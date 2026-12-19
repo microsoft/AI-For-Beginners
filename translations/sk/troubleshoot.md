@@ -1,60 +1,60 @@
-# AI-For-Beginners Príručka na riešenie problémov
+# Sprievodca riešením problémov s AI-For-Beginners
 
-Táto príručka vám pomôže vyriešiť bežné problémy, ktoré sa môžu vyskytnúť pri používaní alebo prispievaní do [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) repozitára. Každý problém obsahuje pozadie, príznaky, vysvetlenia a postupné riešenia.
+Táto príručka vám pomôže vyriešiť bežné problémy, s ktorými sa môžete stretnúť pri používaní alebo prispievaní do repozitára [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) . Pri každom probléme nájdete jeho pozadie, príznaky, vysvetlenia a podrobné riešenia.
 
 ---
 
 ## Obsah
 
-- [Všeobecné problémy](../..)
-- [Problémy s inštaláciou](../..)
-- [Problémy s konfiguráciou](../..)
-- [Spúšťanie notebookov](../..)
-- [Problémy s výkonom](../..)
-- [Problémy s webovou stránkou učebnice](../..)
-- [Problémy s prispievaním](../..)
-- [FAQ](../..)
-- [Získanie pomoci](../..)
+- [Všeobecné problémy](#general-issues)
+- [Problémy s inštaláciou](#installation-issues)
+- [Problémy s konfiguráciou](#configuration-issues)
+- [Spúšťanie zápisníkov](#running-notebooks)
+- [Problémy s výkonom](#performance-problems)
+- [Problémy s webovou stránkou učebnice](#textbook-website-problems)
+- [Problémy s prispievaním](#contributing-issues)
+- [Časté otázky](#faq)
+- [Získanie pomoci](#getting-help)
 
 ---
 
 ## Všeobecné problémy
 
-### 1. Repozitár sa nedá správne naklonovať
+### 1. Repozitár sa nedarí správne naklonovať
 
-**Pozadie:** Klonovanie vám umožňuje skopírovať repozitár na váš počítač.
+**Pozadie:** Klonovanie vám umožňuje skopírovať repozitár do svojho počítača.
 
 **Príznaky:**
 - Chyba: `fatal: repository not found`
 - Chyba: `Permission denied (publickey)`
 
 **Možné príčiny:**
-- Nesprávna URL adresa repozitára
+- Nesprávna adresa URL repozitára
 - Nedostatočné oprávnenia
-- SSH kľúče nie sú nakonfigurované
+- Nakonfigurované kľúče SSH
 
 **Riešenia:**
-1. **Skontrolujte URL adresu repozitára.**  
-   Použite HTTPS URL:  
+1. **Skontrolujte adresu URL repozitára.**  
+   Použite adresu URL HTTPS:  
    ```
    git clone https://github.com/microsoft/AI-For-Beginners.git
    ```
-2. **Prepnite na HTTPS, ak SSH zlyhá.**  
-   Ak vidíte `Permission denied (publickey)`, použite namiesto SSH vyššie uvedený HTTPS odkaz.
-3. **Nakonfigurujte SSH kľúče (voliteľné).**  
-   Ak chcete používať SSH, postupujte podľa [GitHub SSH príručky](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
+2. **Ak SSH zlyhá, prepnite na HTTPS.**  
+   Ak sa zobrazí `Permission denied (publickey)`, namiesto SSH použite vyššie uvedený odkaz HTTPS.
+3. **Nakonfigurujte kľúče SSH (voliteľné).**  
+   Ak chcete použiť SSH, postupujte podľa [príručky GitHubu pre SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
 
 ---
 
 ## Problémy s inštaláciou
 
-### 2. Problémy s Python prostredím
+### 2. Problémy s prostredím Python
 
-**Pozadie:** Repozitár je závislý na Pythone a rôznych knižniciach.
+**Pozadie:** Repozitár využíva Python a rôzne knižnice.
 
 **Príznaky:**
 - Chyba: `ModuleNotFoundError: No module named '<package>'`
-- Chyby pri importe pri spúšťaní skriptov alebo notebookov
+- Chyby pri importe pri spúšťaní skriptov alebo zápisníkov
 
 **Možné príčiny:**
 - Závislosti nie sú nainštalované
@@ -71,18 +71,18 @@ Táto príručka vám pomôže vyriešiť bežné problémy, ktoré sa môžu vy
    pip install -r requirements.txt
    ```
 3. **Skontrolujte verziu Pythonu.**  
-   Použite Python 3.7 alebo novší.  
+   Používajte Python 3.11 alebo 3.12. Keras 3.15 a Transformers 5.27 vyžadujú Python 3.11 alebo novší. Verzie NumPy 1.26, SciPy 1.13 a pandas 2.2.2 požadované kurzom neposkytujú pripravené balíky pre Python 3.13 ani novší, hoci novšie vydania TensorFlow ho podporujú.
    ```bash
    python --version
    ```
 
 ### 3. Jupyter nie je nainštalovaný
 
-**Pozadie:** Notebooky sú kľúčovým zdrojom učenia.
+**Pozadie:** Zápisníky sú základným zdrojom na učenie.
 
 **Príznaky:**
 - Chyba: `jupyter: command not found`
-- Notebooky sa nedajú spustiť
+- Zápisníky sa nedajú spustiť
 
 **Možné príčiny:**
 - Jupyter nie je nainštalovaný
@@ -103,176 +103,209 @@ Táto príručka vám pomôže vyriešiť bežné problémy, ktoré sa môžu vy
 
 ### 4. Konflikty verzií závislostí
 
-**Pozadie:** Projekty môžu zlyhať, ak sú verzie balíkov nekompatibilné.
+**Pozadie:** Projekty môžu prestať fungovať, ak sa verzie balíkov nezhodujú.
 
 **Príznaky:**
-- Chyby alebo varovania o nekompatibilných verziách
+- Chyby alebo upozornenia na nekompatibilné verzie
 
 **Možné príčiny:**
-- Staré alebo konfliktné Python balíky
+- Zastarané alebo konfliktné balíky Pythonu
 
 **Riešenia:**
-1. **Inštalujte v čistom prostredí.**  
-   Odstráňte staré venv/conda prostredie a vytvorte nové.
+1. **Nainštalujte balíky v čistom prostredí.**  
+   Odstráňte staré virtuálne prostredie/prostredie conda a vytvorte nové.
 2. **Používajte presné verzie.**  
    Vždy spustite:
    ```bash
    pip install -r requirements.txt
    ```
-   Ak to zlyhá, manuálne nainštalujte chýbajúce balíky podľa README.
+   Ak to zlyhá, nainštalujte chýbajúce balíky ručne podľa pokynov v súbore README.
+3. **`No module named 'importlib_resources'` keď zápisník volá `tfds.load`.**
+   `tensorflow-datasets` importuje tento balík, ale uvádza ho ako závislosť iba pre Python starší ako 3.9. Aktualizované požiadavky kurzu aj požiadavky NLP pre TensorFlow ho uvádzajú. Znova nainštalujte tieto požiadavky alebo spustite:
+   ```bash
+   pip install importlib_resources==7.1.0
+   ```
+4. **`cannot import name 'runtime_version' from 'google.protobuf'` keď importujete `tensorflow_datasets`.**
+   Staršie prostredia kurzu používali TensorFlow 2.17, ktorý vyžadoval protobuf starší ako verzia 5 a bol v konflikte s metadátami novších TensorFlow Datasets. Vytvorte nové prostredie s aktualizovaným `requirements.txt`, namiesto toho, aby ste aktualizovali iba protobuf. TensorFlow teraz zostáva vo verzii 2.21, aby zodpovedal verzii v Binderi `tensorflow-text==2.21.1`; samostatné požiadavky NLP tiež ponechávajú `tf-keras` vo verzii 2.21. Neaktualizujte žiadnu z týchto závislostí samostatne na verziu 2.22.
+5. **`ValueError: NoneType copy mode not allowed` pri ukladaní modelu Keras.**
+   Keras 3.16 odovzdáva `copy=None` funkcii NumPy pri ukladaní váh, ale NumPy 1.26 požadovaný kurzom túto hodnotu argumentu nepodporuje. Požiadavky určujú Keras 3.15, ktorý ukladá a znova načítava modely s NumPy 1.26. Namiesto zmeny NumPy v existujúcom prostredí kurzu znova nainštalujte aktualizované požiadavky.
 
 ---
 
 ## Problémy s konfiguráciou
 
-### 5. Environmentálne premenné nie sú nastavené
+### 5. Premenné prostredia nie sú nastavené
 
 **Pozadie:** Niektoré moduly môžu vyžadovať kľúče, tokeny alebo konfiguračné nastavenia.
 
 **Príznaky:**
-- Chyba: `KeyError` alebo varovania o chýbajúcej konfigurácii
+- Chyba: `KeyError` alebo upozornenia na chýbajúcu konfiguráciu
 
 **Možné príčiny:**
-- Požadované environmentálne premenné nie sú nastavené
+- Požadované premenné prostredia nie sú nastavené
 
 **Riešenia:**
-1. **Skontrolujte `.env.example` alebo podobné súbory.**
-2. **Vytvorte `.env` súbor a vyplňte požadované hodnoty.**
-3. **Znovu načítajte terminál alebo IDE po nastavení environmentálnych premenných.**
+1. **Skontrolujte, či existujú súbory ako `.env.example` alebo podobné.**
+2. **Vytvorte súbor `.env` a vyplňte požadované hodnoty.**
+3. **Po nastavení premenných prostredia znova načítajte terminál alebo IDE.**
 
 ---
 
-## Spúšťanie notebookov
+## Spúšťanie zápisníkov
 
-### 6. Notebook sa nedá otvoriť alebo spustiť
+### 6. Zápisník sa nedá otvoriť ani spustiť
 
-**Pozadie:** Jupyter notebooky vyžadujú správne nastavenie.
+**Pozadie:** Zápisníky Jupyter vyžadujú správne nastavenie.
 
 **Príznaky:**
-- Notebook sa nedá spustiť
-- Prehliadač sa neotvára automaticky
+- Zápisník sa nedá spustiť
+- Prehliadač sa neotvorí automaticky
 
 **Možné príčiny:**
 - Jupyter nie je nainštalovaný
 - Problémy s konfiguráciou prehliadača
 
 **Riešenia:**
-1. **Nainštalujte Jupyter (pozrite Problémy s inštaláciou vyššie).**
-2. **Otvorte notebooky manuálne.**
-   - Skopírujte URL z terminálu (napr. `http://localhost:8888/?token=...`) a vložte ho do prehliadača.
+1. **Nainštalujte Jupyter (pozrite si vyššie uvedenú časť Problémy s inštaláciou).**
+2. **Otvorte zápisníky ručne.**
+   - Skopírujte adresu URL z terminálu (napr. `http://localhost:8888/?token=...`) a vložte ju do prehliadača.
 
-### 7. Kernel padá alebo zamŕza
+### 7. Jadro sa zrúti alebo zamrzne
 
-**Pozadie:** Kernel notebooku môže padnúť kvôli limitom zdrojov alebo chybám v kóde.
+**Pozadie:** Jadrá zápisníkov môžu zlyhať pre nedostatok systémových prostriedkov alebo chyby v kóde.
 
 **Príznaky:**
-- Kernel sa opakovane vypína alebo reštartuje
+- Jadro opakovane končí alebo sa reštartuje
 - Chyby nedostatku pamäte
 
 **Možné príčiny:**
-- Veľké datasety
+- Veľké súbory údajov
 - Nekompatibilný kód alebo balíky
 
 **Riešenia:**
-1. **Reštartujte kernel.**  
-   Použite tlačidlo "Restart Kernel" v Jupyteri.
+1. **Reštartujte jadro.**  
+   Použite tlačidlo „Reštartovať jadro“ v Jupyteri.
 2. **Skontrolujte využitie pamäte.**  
    Zatvorte nepoužívané aplikácie.
-3. **Spúšťajte notebooky na cloudových platformách.**  
-   Použite [Google Colab](https://colab.research.google.com/) alebo [Azure Notebooks](https://notebooks.azure.com/).
+3. **Spúšťajte zápisníky na cloudových platformách.**  
+   Použite [Google Colab](https://colab.research.google.com/) alebo [zápisníky v Azure Machine Learning](https://learn.microsoft.com/azure/machine-learning/how-to-run-jupyter-notebooks).
 
 ---
 
 ## Problémy s výkonom
 
-### 8. Notebooky bežia pomaly
+### 8. Zápisníky sa spúšťajú pomaly
 
-**Pozadie:** Niektoré AI úlohy vyžadujú značnú pamäť a CPU.
+**Pozadie:** Niektoré úlohy umelej inteligencie vyžadujú veľa pamäte a výkonu procesora.
 
 **Príznaky:**
 - Pomalé vykonávanie
-- Hlučný ventilátor na notebooku
+- Hlasno bežiaci ventilátor notebooku
 
 **Možné príčiny:**
-- Veľké datasety alebo modely
-- Obmedzené systémové zdroje
+- Veľké súbory údajov alebo modely
+- Obmedzené systémové prostriedky
 
 **Riešenia:**
 1. **Použite cloudovú platformu.**
-   - Nahrajte notebook na Colab alebo Azure Notebooks.
-2. **Zmenšite veľkosť datasetu.**
-   - Použite vzorové dáta na precvičovanie.
+   - Nahrajte zápisník do Colabu alebo ho spustite v zápisníkoch Azure Machine Learning.
+2. **Zmenšite súbor údajov.**
+   - Na precvičovanie používajte vzorové údaje.
 3. **Zatvorte nepotrebné programy.**
-   - Uvoľnite systémovú RAM.
+   - Uvoľnite operačnú pamäť.
+
+### Zdá sa, že zápisník TensorFlow uviazol pri konvolúcii
+
+**Pozadie:** TensorFlow môže na zrýchlenie niektorých operácií na procesore využívať knižnicu oneDNN od spoločnosti Intel. Predvolene je zapnutá a TensorFlow vypíše riadok, ktorý začína na `oneDNN custom operations are on` počas spúšťania.
+
+**Príznaky:**
+- Bunka, ktorá spúšťa konvolučnú sieť na procesore, napríklad prvú predikciu VGG16 v zápisníku `AdversarialCat_TF` z lekcie o transferovom učení, beží mnoho minút a jedno alebo dve jadrá procesora sú vyťažené
+- Tá istá bunka sa na inom počítači dokončí za niekoľko sekúnd
+
+**Možné príčiny:**
+- Na jedinom počítači so systémom Windows, na ktorom sme to merali, trval TensorFlow 2.22.0 pri predvolenom nastavení 281 sekúnd na prvú predikciu VGG16, zatiaľ čo pri vypnutom oneDNN to bolo 0,5 sekundy. Nevieme, ktorých procesorov a verzií TensorFlow sa to týka, preto to berte ako možnosť na vyskúšanie, nie ako pravidlo.
+- Pomalý prvý import alebo model, ktorý sa ešte sťahuje. Ide o iný problém: najskôr počkajte na dokončenie sťahovania.
+
+**Riešenia:**
+1. **Zastavte zápisník a reštartujte jadro.**
+2. **Vypnite oneDNN pred importovaním TensorFlow.** Tieto riadky vložte do prvej bunky, pred prvý `import tensorflow`:
+   ```python
+   import os
+   os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
+   ```
+   Ak už bol TensorFlow v tomto jadre importovaný, najskôr jadro reštartujte, pretože nastavenie sa načíta iba raz.
+3. **Ak zápisníky bežia normálnou rýchlosťou, nič nemeňte.** Tieto dve nastavenia vykonávajú výpočty v odlišnom poradí, takže zobrazené čísla sa môžu mierne líšiť.
 
 ---
 
 ## Problémy s webovou stránkou učebnice
 
-### 9. Kapitola sa nenačítava
+### 10. Kapitola sa nenačítava
 
 **Pozadie:** Online učebnica zobrazuje lekcie a kapitoly.
 
 **Príznaky:**
 - Kapitola (napr. Transformers/BERT) chýba alebo sa nedá otvoriť
 
-**Známý problém:**  
-- [Problém #303](https://github.com/microsoft/AI-For-Beginners/issues/303): „18 Transformers. BERT. sa nedá otvoriť na webovej stránke učebnice.“ Spôsobené chybou názvu súboru (`READMEtransformers.md` namiesto `README.md`).
+**Známy problém:**  
+- [Problém #303](https://github.com/microsoft/AI-For-Beginners/issues/303)(„18 Transformers. BERT.“ sa nedá otvoriť na webovej stránke učebnice.) Príčinou je chyba v názve súboru (`READMEtransformers.md` namiesto `README.md`).
 
 **Riešenia:**
-1. **Skontrolujte chyby v názvoch súborov.**  
-   Ak ste prispievateľ, uistite sa, že kapitoly sú pomenované `README.md`.
+1. **Skontrolujte, či nedošlo k chybe pri premenovaní súboru.**  
+   Ak prispievate, uistite sa, že súbory kapitol majú správne názvy `README.md`.
 2. **Nahláste chýbajúce súbory.**  
-   Otvorte GitHub issue s názvom kapitoly a podrobnosťami o chybe.
+   Otvorte issue na GitHube a uveďte názov kapitoly a podrobnosti o chybe.
 
 ---
 
 ## Problémy s prispievaním
 
-### 10. PR nie je prijatý alebo buildy zlyhávajú
+### 11. PR nebol prijatý alebo zostavenia zlyhávajú
 
-**Pozadie:** Príspevky musia prejsť testami a dodržiavať pokyny.
+**Pozadie:** Príspevky musia prejsť testami a spĺňať pokyny.
 
 **Príznaky:**
-- Pull request zamietnutý
-- Chyby v CI/CD pipeline
+- Žiadosť o stiahnutie (PR) bola zamietnutá
+- Chyby v kanáli/CI/CD
 
 **Možné príčiny:**
-- Zlyhávajúce testy
+- Neúspešné testy
 - Nedodržiavanie štandardov kódovania
 
 **Riešenia:**
 1. **Prečítajte si pokyny na prispievanie.**
-   - Dodržiavajte [CONTRIBUTING.md](https://github.com/microsoft/AI-For-Beginners/blob/main/CONTRIBUTING.md) repozitára.
-2. **Spustite testy lokálne pred odoslaním.**
-3. **Skontrolujte pravidlá lintingu alebo požiadavky na formátovanie.**
+   - Dodržiavajte pokyny v súbore [CONTRIBUTING.md](https://github.com/microsoft/AI-For-Beginners/blob/main/CONTRIBUTING.md).
+2. **Pred odoslaním spustite testy lokálne.**
+3. **Skontrolujte pravidlá lintovania alebo požiadavky na formátovanie.**
 
 ---
 
-## FAQ
+## Časté otázky
 
 ### Kde nájdem pomoc pre konkrétne moduly?
-- Každý modul má zvyčajne vlastný README. Začnite tam pre tipy na nastavenie a používanie.
+- Každý modul má zvyčajne vlastný súbor README. Začnite tam, kde nájdete tipy na nastavenie a používanie.
 
-### Ako nahlásim chybu alebo požiadam o funkciu?
-- [Otvorte GitHub Issue](https://github.com/microsoft/AI-For-Beginners/issues/new) s jasným popisom a krokmi na reprodukciu.
+### Ako nahlásim chybu alebo navrhnem novú funkciu?
+- [Otvorte issue na GitHube](https://github.com/microsoft/AI-For-Beginners/issues/new) s jasným opisom a krokmi na reprodukovanie problému.
 
 ### Môžem požiadať o pomoc, ak môj problém nie je uvedený?
-- Áno! Najskôr vyhľadajte existujúce issues, a ak svoj problém nenájdete, vytvorte nový issue.
+- Áno! Najskôr vyhľadajte existujúce issues. Ak svoj problém nenájdete, vytvorte nové issue.
 
 ---
 
 ## Získanie pomoci
 
-- **Skontrolujte Issues:** [GitHub Issues](https://github.com/microsoft/AI-For-Beginners/issues)
-- **Pýtajte sa otázky:** Použite GitHub Discussions alebo otvorte issue.
-- **Komunita:** Pozrite si odkazy na repozitári pre možnosti chatu/fóra.
+- **Pozrite si issues:** [Issues na GitHube](https://github.com/microsoft/AI-For-Beginners/issues)
+- **Pýtajte sa:** Použite diskusie na GitHube alebo otvorte issue.
+- **Komunita:** Odkazy na chat nájdete v repozitári/a možnosti fóra.
 
 ---
 
-_Posledná aktualizácia: 2025-09-20_
+_Posledná aktualizácia: 2026-12-12_
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

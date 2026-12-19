@@ -1,14 +1,14 @@
 # Detekcia hláv pomocou datasetu Hollywood Heads
 
-Laboratórna úloha z [kurzu AI pre začiatočníkov](https://github.com/microsoft/ai-for-beginners).
+Laboratórna úloha z [učebných osnov AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Úloha
 
-Počítanie počtu ľudí na videozázname z bezpečnostnej kamery je dôležitá úloha, ktorá nám umožňuje odhadnúť počet návštevníkov v obchodoch, vyťažené hodiny v reštauráciách a podobne. Na vyriešenie tejto úlohy musíme byť schopní detegovať ľudské hlavy z rôznych uhlov. Na natrénovanie modelu na detekciu objektov, ktorý dokáže rozpoznať ľudské hlavy, môžeme použiť [dataset Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/).
+Počítanie počtu ľudí na kamerovom zázname z bezpečnostnej kamery je dôležitá úloha, ktorá nám umožní odhadnúť počet návštevníkov v obchode, vyťažené hodiny v reštaurácii a podobne. Na vyriešenie tejto úlohy musíme vedieť detegovať ľudské hlavy z rôznych uhlov. Na trénovanie modelu detekcie objektov na rozpoznávanie ľudských hláv môžeme použiť [dataset Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## Dataset
 
-[Dataset Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) obsahuje 369 846 ľudských hláv anotovaných v 224 740 filmových snímkach z hollywoodskych filmov. Je poskytnutý vo formáte [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC), kde pre každý obrázok existuje aj XML súbor s popisom, ktorý vyzerá takto:
+[Dataset Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) obsahuje 369 846 anotovaných ľudských hláv v 224 740 filmových snímkach z hollywoodskych filmov. Je k dispozícii vo formáte [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) , v ktorom má každý obrázok aj súbor s opisom XML, ktorý vyzerá takto:
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@ Počítanie počtu ľudí na videozázname z bezpečnostnej kamery je dôležit�
 </annotation>
 ```
 
-V tomto datasete existuje iba jedna trieda objektov `head` (hlava) a pre každú hlavu sú uvedené súradnice ohraničujúceho rámčeka. XML súbory môžete spracovať pomocou knižníc v Pythone alebo použiť [túto knižnicu](https://pypi.org/project/pascal-voc/) na prácu priamo s formátom PASCAL VOC.
+V tomto datasete je iba jedna trieda objektov `head`, pričom pre každú hlavu získate súradnice ohraničujúceho rámčeka. XML môžete spracovať pomocou knižníc Pythonu alebo použiť [túto knižnicu](https://pypi.org/project/pascal-voc/) na priamu prácu s formátom PASCAL VOC.
 
-## Tréning detekcie objektov
+## Trénovanie detekcie objektov 
 
-Model na detekciu objektov môžete natrénovať jedným z nasledujúcich spôsobov:
+Model detekcie objektov môžete trénovať jedným z nasledujúcich spôsobov:
 
-* Použitím [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) a jeho Python API na programatické trénovanie modelu v cloude. Custom Vision nedokáže použiť viac ako niekoľko stoviek obrázkov na trénovanie modelu, takže možno budete musieť dataset obmedziť.
-* Použitím príkladu z [Keras tutoriálu](https://keras.io/examples/vision/retinanet/) na natrénovanie modelu RetinaNet.
-* Použitím vstavaného modulu [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) v knižnici torchvision.
+* Použite príklad z [kurzu Keras](https://keras.io/examples/vision/retinanet/) na natrénovanie modelu RetinaNet.
+* Použite model [RetinaNet z torchvision](https://pytorch.org/vision/stable/models/retinanet.html).
+* Dolaďte predtrénovaný detektor z torchvision podľa opisu v návode [na dolaďovanie modelu detekcie objektov v TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Notebook [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) ukazuje, ako načítať a spustiť predtrénovaný detektor.
+
+Ďalšou cloudovou možnosťou bola služba Azure Custom Vision, jej poskytovanie však Microsoft ukončí 25. septembra 2028. Ak ju už používate, pozrite si [pokyny na migráciu](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) . Lokálne riešenia uvedené vyššie nevyžadujú cloudové predplatné.
 
 ## Zhrnutie
 
-Detekcia objektov je úloha, ktorá je často potrebná v priemysle. Aj keď existujú služby, ktoré umožňujú vykonávať detekciu objektov (napríklad [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), je dôležité pochopiť, ako detekcia objektov funguje, a byť schopný natrénovať vlastné modely.
+Detekcia objektov sa často využíva v priemysle. Keď pochopíte, ako funguje, pomôže vám to vyhodnocovať a trénovať modely pre vlastné dáta.
 
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# Skip-Gram Modell Tréningje
+# Skip-Gram modell betanítása
 
-Laborfeladat az [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) anyagából.
+Laborfeladat innen [AI for Beginners tananyag](https://github.com/microsoft/ai-for-beginners).
 
 ## Feladat
 
-Ebben a laborban az a kihívás, hogy Word2Vec modellt taníts Skip-Gram technikával. Taníts egy hálózatot beágyazással, hogy megjósolja a szomszédos szavakat egy $N$ token széles Skip-Gram ablakban. Használhatod a [leckében található kódot](../../../../../../lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb), és kicsit módosíthatod.
+Ebben a laborfeladatban arra kérünk, hogy taníts be egy Word2Vec-modellt a Skip-Gram technikával. Taníts be egy beágyazási réteget tartalmazó hálózatot, amely a szomszédos szavakat jósolja meg egy $N$-tokenes szélességű Skip-Gram-ablakban. Használhatod a [ennek a leckének a kódját](../CBoW-TF.ipynb), és kissé módosíthatod.
 
-## Az Adatkészlet
+## Az adathalmaz
 
-Bármilyen könyvet használhatsz. Rengeteg ingyenes szöveget találhatsz a [Project Gutenberg](https://www.gutenberg.org/) oldalán, például itt van egy közvetlen link Lewis Carroll [Alice Csodaországban](https://www.gutenberg.org/files/11/11-0.txt) című művéhez. Vagy használhatod Shakespeare darabjait, amelyeket az alábbi kóddal szerezhetsz meg:
+Bármilyen könyvet használhatsz. Sok ingyenes szöveget találsz a [Project Gutenberg](https://www.gutenberg.org/)oldalán; például itt közvetlenül elérhető [Alice Csodaországban](https://www.gutenberg.org/files/11/11-0.txt)) című műve Lewis Carrolltól. Vagy használhatod Shakespeare drámáit, amelyeket a következő kóddal szerezhetsz be:
 
 ```python
 path_to_file = tf.keras.utils.get_file(
@@ -19,11 +19,15 @@ text = open(path_to_file, 'rb').read().decode(encoding='utf-8')
 
 ## Fedezd fel!
 
-Ha van időd és szeretnél mélyebben elmerülni a témában, próbálj ki néhány dolgot:
+Ha van időd, és szeretnél mélyebben elmerülni a témában, próbálj meg néhány dolgot megvizsgálni:
 
-* Hogyan befolyásolja a beágyazási méret az eredményeket?
-* Hogyan hatnak a különböző szövegstílusok az eredményre?
-* Vegyél néhány nagyon különböző típusú szót és azok szinonimáit, szerezd meg a vektoriális reprezentációikat, alkalmazz PCA-t a dimenziók 2-re csökkentéséhez, és ábrázold őket 2D térben. Látsz bármilyen mintázatot?
+* Hogyan befolyásolja a beágyazás mérete az eredményeket?
+* Hogyan befolyásolják a különböző szövegstílusok az eredményt?
+* Válassz néhány nagyon különböző típusú szót és azok szinonimáit, készítsd el a vektoros reprezentációikat, használd a PCA-t a dimenziók 2-re csökkentéséhez, majd ábrázold őket egy 2D-s térben. Látsz valamilyen mintázatot?
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,31 @@
-# Hozzájárulás
+# Közreműködés
 
-Ez a projekt örömmel fogadja a hozzájárulásokat és javaslatokat. A legtöbb hozzájárulás esetén szükséges, hogy elfogadj egy Hozzájárulói Licencszerződést (Contributor License Agreement, CLA), amelyben kijelented, hogy jogod van a hozzájárulásod felhasználásának engedélyezésére, és ténylegesen meg is adod nekünk ezt a jogot. Részletekért látogasd meg a https://cla.microsoft.com oldalt.
+A projekt örömmel fogadja a közreműködéseket és javaslatokat. A legtöbb közreműködéshez szükséges, hogy
+elfogadj egy közreműködői licencszerződést (CLA) azzal a nyilatkozattal, hogy jogosult vagy arra, hogy
+és ténylegesen meg is add nekünk a hozzájárulásod felhasználásához szükséges jogokat. További részletekért látogass el ide
+https://cla.microsoft.com.
 
-Amikor benyújtasz egy pull requestet, egy CLA-bot automatikusan ellenőrzi, hogy szükséges-e CLA-t biztosítanod, és ennek megfelelően megjelöli a PR-t (pl. címkével, megjegyzéssel). Egyszerűen kövesd a bot által adott utasításokat. Ezt csak egyszer kell megtenned az összes olyan repó esetében, amely a CLA-nkat használja.
+Pull request benyújtásakor egy CLA-bot automatikusan megállapítja, hogy szükséged van-e
+CLA benyújtására, és ennek megfelelően megjelöli a PR-t (pl. címkével vagy megjegyzéssel). Egyszerűen kövesd a
+bot által megadott utasításokat. Ezt csak egyszer kell megtenned az összes olyan adattárban, amely a CLA-nkat használja.
 
-Ez a projekt a [Microsoft Nyílt Forráskódú Magatartási Kódexét](https://opensource.microsoft.com/codeofconduct/) alkalmazza. További információért lásd a [Magatartási Kódex GYIK](https://opensource.microsoft.com/codeofconduct/faq/) oldalt, vagy lépj kapcsolatba velünk az [opencode@microsoft.com](mailto:opencode@microsoft.com) címen bármilyen további kérdéssel vagy megjegyzéssel.
+A projekt elfogadta a [Microsoft nyílt forráskódú magatartási kódexét](https://opensource.microsoft.com/codeofconduct/).
+További információért tekintsd meg a [Magatartási kódex GYIK-et](https://opensource.microsoft.com/codeofconduct/faq/)
+vagy vedd fel a kapcsolatot a [opencode@microsoft.com](mailto:opencode@microsoft.com) további kérdéseiddel vagy észrevételeiddel.
 
-# Hozzájárulások keresése
+# Közreműködőket keresünk
 
-Jelenleg aktívan keresünk hozzájárulásokat az alábbi témákban:
+Jelenleg aktívan várjuk a közreműködéseket a következő témákban:
 
-- [ ] Írj szekciót a Mélyerősítéses Tanulásról
-- [ ] Fejleszd az Objektumfelismerés szekciót és notebookot
-- [ ] PyTorch Lightning (ehhez a szekcióhoz: [link](https://github.com/microsoft/AI-For-Beginners/blob/main/3-NeuralNetworks/05-Frameworks/README.md))
-- [ ] Írj szekciót és példákat a Nevesített Entitás Felismerésről
-- [ ] Készíts példákat saját embeddingek betanításához ehhez a szekcióhoz: [link](https://github.com/microsoft/AI-For-Beginners/tree/main/5-NLP/15-LanguageModeling)
+- [ ] Szakasz írása a mély megerősítéses tanulásról
+- [ ] Az objektumdetektálási szakasz és jegyzetfüzet továbbfejlesztése
+- [ ] PyTorch Lightning (ehhez [a szakaszhoz](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/3-NeuralNetworks/05-Frameworks/README.md))
+- [x] Szakasz és minták írása a következő témáról: [Névelem-felismerés](../lessons/5-NLP/19-NER/README.md), beleértve a @pravin-python által készített PyTorch-transzformermodell-jegyzetfüzetet is
+- [ ] Minták készítése saját beágyazásaink betanításához a következőhöz: [ehhez a szakaszhoz](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/5-NLP/15-LanguageModeling)
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
