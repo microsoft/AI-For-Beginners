@@ -1,112 +1,116 @@
-# 注意機制與Transformer
+# 注意力機制與 Transformer
 
 ## [課前測驗](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-在自然語言處理（NLP）領域中，**機器翻譯**是最重要的問題之一，這是一項支撐像 Google 翻譯等工具的基本任務。在本節中，我們將重點討論機器翻譯，或者更廣泛地說，任何*序列到序列*的任務（也稱為**句子轉換**）。
+NLP 領域中最重要的問題之一是 <strong>機器翻譯</strong>, 這是 Google 翻譯等工具的基礎任務。在本節中，我們將聚焦於機器翻譯，或更廣泛地說，任何 <em>序列到序列</em> 任務 (也稱為 <strong>句子轉換</strong>).
 
-使用RNN時，序列到序列的實現是通過兩個循環神經網絡完成的，其中一個網絡，即**編碼器**，將輸入序列壓縮成隱藏狀態，而另一個網絡，即**解碼器**，將隱藏狀態展開成翻譯結果。然而，這種方法存在一些問題：
+使用 RNN 時，序列到序列是由兩個循環網路實作，其中一個網路是 <strong>編碼器</strong>, 會將輸入序列壓縮成一個隱藏狀態，另一個網路則是 <strong>解碼器</strong>, 會將此隱藏狀態展開為翻譯結果。這種做法有幾個問題：
 
-* 編碼器網絡的最終狀態難以記住句子的開頭，導致模型在處理長句子時質量下降。
-* 序列中的所有詞對結果的影響相同。然而，實際情況中，輸入序列中的某些詞對輸出序列的影響往往更大。
+* 編碼器網路的最終狀態難以記住句子的開頭，因此模型處理長句子的品質不佳
+* 序列中的所有詞彙對結果的影響都相同。然而，實際上，輸入序列中的特定詞彙往往比其他詞彙更能影響序列輸出。
 
-**注意機制**提供了一種方法，能夠對每個輸入向量對RNN輸出預測的上下文影響進行加權。其實現方式是通過在輸入RNN的中間狀態和輸出RNN之間建立捷徑。在生成輸出符號y<sub>t</sub>時，我們會考慮所有輸入隱藏狀態h<sub>i</sub>，並賦予不同的權重係數&alpha;<sub>t,i</sub>。
+<strong>注意力機制</strong> 提供一種方法，讓我們能為每個輸入向量對 RNN 每個輸出預測的上下文影響加權。實作方式是在輸入 RNN 和輸出 RNN 的中間狀態之間建立捷徑。如此一來，產生輸出符號 y<sub>t</sub>時，我們會將所有輸入隱藏狀態 h<sub>i</sub>納入考量，並為它們設定不同的權重係數 &alpha;<sub>t,i</sub>.
 
-![顯示具有加性注意層的編碼器/解碼器模型的圖片](../../../../../translated_images/zh-TW/encoder-decoder-attention.7a726296894fb567.webp)
+![顯示編碼器/解碼器模型及加法注意力層的圖片](../../../../../translated_images/zh-TW/encoder-decoder-attention.7a726296894fb567.webp)
 
-> [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf)中的加性注意機制編碼器-解碼器模型，引用自[這篇博客文章](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> 採用加法注意力機制的編碼器－解碼器模型，出自 [Bahdanau 等人，2015 年](https://arxiv.org/pdf/1409.0473.pdf)，引自 [這篇部落格文章](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-注意矩陣{&alpha;<sub>i,j</sub>}表示某些輸入詞在生成輸出序列中的某個詞時所起的作用程度。以下是一個這樣的矩陣示例：
+注意力矩陣 {&alpha;<sub>i,j</sub>} 代表特定輸入詞彙在產生輸出序列中某個詞彙時所發揮的影響程度。以下是這類矩陣的一個範例：
 
-![顯示由RNNsearch-50找到的樣本對齊的圖片，取自Bahdanau - arviz.org](../../../../../translated_images/zh-TW/bahdanau-fig3.09ba2d37f202a6af.webp)
+![顯示 RNNsearch-50 找到的範例對齊方式，取自 Bahdanau - arviz.org 的圖片](../../../../../translated_images/zh-TW/bahdanau-fig3.09ba2d37f202a6af.webp)
 
-> 圖片來自[Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf)（圖3）
+> 圖表出自 [Bahdanau 等人，2015 年](https://arxiv.org/pdf/1409.0473.pdf) (圖 3)
 
-注意機制是目前或接近目前NLP領域的最先進技術的核心。然而，添加注意機制會大幅增加模型參數的數量，這導致了RNN的擴展問題。RNN擴展的一個關鍵限制是模型的循環特性使得訓練難以批量化和並行化。在RNN中，序列的每個元素都需要按順序處理，這意味著它不能輕易並行化。
+注意力機制是 NLP 目前或接近目前最先進成果的重要基礎。然而，加入注意力機制會大幅增加模型參數量，導致 RNN 面臨擴展性問題。RNN 擴展的一項主要限制在於，模型的循環特性使訓練難以批次處理及平行化。在 RNN 中，序列的每個元素都必須依序處理，因此不容易平行化。
 
-![具有注意機制的編碼器解碼器](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![編碼器讀取中文字元，解碼器則產生英文詞組「Knowledge is power」。](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
-> 圖片來自[Google的博客](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
+> 圖表出自 [Google 部落格](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-注意機制的採用結合了這一限制，促成了如今我們所知的最先進Transformer模型的誕生，例如BERT和Open-GPT3。
+注意力機制的採用，加上這項限制，促成了我們今日所知並使用的 Transformer 模型，從 BERT (2018) 到 GPT 系列大型語言模型。
 
-## Transformer模型
+## Transformer 模型
 
-Transformer的主要理念之一是避免RNN的序列特性，並創建一個在訓練過程中可並行化的模型。這是通過實現以下兩個想法來完成的：
+Transformer 背後的主要概念之一，是避開 RNN 的序列特性，建立能在訓練期間平行化的模型。這是透過實作以下兩項概念達成的：
 
 * 位置編碼
-* 使用自注意機制來捕捉模式，而不是使用RNN（或CNN）（這也是為什麼介紹Transformer的論文名為*[Attention is all you need](https://arxiv.org/abs/1706.03762)*）
+* 使用自注意力機制擷取模式，而非使用 RNN (或 CNN) (因此，介紹 Transformer 的論文名為 *[Attention is all you need](https://arxiv.org/abs/1706.03762)*
 
 ### 位置編碼/嵌入
 
-位置編碼的理念如下：
-1. 使用RNN時，標記的相對位置由步數表示，因此不需要顯式表示。
-2. 然而，一旦我們切換到注意機制，我們需要知道序列中標記的相對位置。
-3. 為了獲得位置編碼，我們將標記序列與序列中的標記位置序列（即數字序列0,1, ...）進行擴充。
-4. 然後我們將標記位置與標記嵌入向量混合。為了將位置（整數）轉換為向量，我們可以使用不同的方法：
+位置編碼的概念如下。 
+1. 使用 RNN 時，詞元的相對位置由步數表示，因此不需要明確表示。 
+2. 然而，改用注意力機制後，我們就需要知道詞元在序列中的相對位置。 
+3. 若要取得位置編碼，我們會在詞元序列中加入一個代表詞元在序列中位置的序列 (也就是一串數字 0、1、2、……；下圖從 1 開始計數，效果相同).
+4. 接著，我們將詞元位置與詞元嵌入向量混合。若要將位置 (整數) 轉換成向量，可以採用不同的方法：
 
-* 可訓練嵌入，類似於標記嵌入。這是我們在此考慮的方法。我們在標記和它們的位置上應用嵌入層，生成具有相同維度的嵌入向量，然後將它們相加。
-* 固定位置編碼函數，如原始論文中所提出。
+* 可訓練嵌入，做法類似詞元嵌入。本文採用這種方法。我們在詞元和其位置上套用嵌入層，產生維度相同的嵌入向量，再將它們相加。
+* 固定的位置編碼函數，如原始論文所提出。
 
-<img src="../../../../../translated_images/zh-TW/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/zh-TW/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
 > 圖片由作者提供
 
-通過位置嵌入，我們得到的結果既嵌入了原始標記，也嵌入了其在序列中的位置。
+透過位置嵌入，我們得到的結果會同時嵌入原始詞元及其在序列中的位置。
 
-### 多頭自注意機制
+### 多頭自注意力
 
-接下來，我們需要捕捉序列中的一些模式。為此，Transformer使用了**自注意機制**，這本質上是將注意機制應用於相同的輸入和輸出序列。應用自注意機制使我們能夠考慮句子中的**上下文**，並查看哪些詞是相互關聯的。例如，它使我們能夠看到哪些詞是由指代詞（如*它*）指代的，並且能夠考慮上下文：
+接下來，我們需要擷取序列中的一些模式。為此，Transformer 使用 <strong>自注意力</strong> 機制，本質上就是將注意力套用在相同的輸入與輸出序列上。套用自注意力可讓我們納入 <strong>上下文</strong> 的考量，並找出句子中彼此相關的詞彙。例如，它能讓我們看出哪些詞彙是共指關係所指涉的對象，例如 <em>它</em>, 也能將上下文納入考量：
 
-![](../../../../../translated_images/zh-TW/CoreferenceResolution.861924d6d384a7d6.webp)
+![在「The animal didn't cross the street because it was too tired」中，對「it」的注意力最集中在「animal」上。將「tired」改為「wide」後，注意力最集中在「street」上。](../../../../../translated_images/zh-TW/CoreferenceResolution.861924d6d384a7d6.webp)
 
-> 圖片來自[Google的博客](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
+> 圖片取自 [Google 部落格](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-在Transformer中，我們使用**多頭注意機制**，以賦予網絡捕捉多種依賴關係的能力，例如長期與短期詞語關係、指代與其他關係等。
+在 Transformer 中，我們使用 <strong>多頭注意力</strong> 讓網路能夠擷取多種不同類型的依存關係，例如長期與短期詞彙關係、共指關係與其他關係等。
 
-[TensorFlow Notebook](TransformersTF.ipynb)包含有關Transformer層實現的更多細節。
+[TensorFlow Notebook](TransformersTF.ipynb) 包含 Transformer 層實作的更多詳細資訊。
 
-### 編碼器-解碼器注意機制
+### 編碼器－解碼器注意力
 
-在Transformer中，注意機制用於兩個地方：
+在 Transformer 中，注意力機制用於兩個地方：
 
-* 捕捉輸入文本中的模式，使用自注意機制。
-* 執行序列翻譯——這是編碼器和解碼器之間的注意層。
+* 使用自注意力擷取輸入文字中的模式
+* 進行序列翻譯——也就是編碼器與解碼器之間的注意力層。
 
-編碼器-解碼器注意機制與RNN中使用的注意機制非常相似，如本節開頭所述。以下動畫圖解釋了編碼器-解碼器注意機制的作用。
+編碼器－解碼器注意力與本節開頭所述的 RNN 注意力機制非常相似。這張動畫圖解說明了編碼器－解碼器注意力的作用。
 
-![動畫GIF顯示Transformer模型中的評估如何進行。](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![動畫 GIF，展示 Transformer 模型如何進行評估。](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-由於每個輸入位置獨立映射到每個輸出位置，Transformer比RNN更能進行並行化，這使得能夠構建更大、更具表達力的語言模型。每個注意頭可以用於學習詞語之間的不同關係，從而改善下游自然語言處理任務。
+由於每個輸入位置都會獨立對應到每個輸出位置，Transformer 比 RNN 更能平行化，因此能建立規模更大、表現力更強的語言模型。每個注意力頭都能用來學習詞彙間不同的關係，進而改善下游自然語言處理任務。
 
 ## BERT
 
-**BERT**（Bidirectional Encoder Representations from Transformers）是一個非常大的多層Transformer網絡，*BERT-base*有12層，*BERT-large*有24層。該模型首先在大規模文本數據（維基百科+書籍）上進行無監督訓練（預測句子中的被遮蔽詞）。在預訓練過程中，模型吸收了大量的語言理解能力，這些能力可以通過微調其他數據集來利用。這個過程稱為**遷移學習**。
+**BERT** (Transformer 雙向編碼器表示) 是一個非常大型的多層 Transformer 網路，包含 12 層，適用於 *BERT-base*, 以及 24 層，適用於 *BERT-large*. 模型首先會使用大型文字資料集進行預訓練 (維基百科 + 書籍) 採用非監督式訓練 (預測句子中遭遮蔽的詞彙)。在預訓練期間，模型會吸收大量語言理解能力，之後可透過微調，運用於其他資料集。這個過程稱為 <strong>遷移學習</strong>.
 
-![圖片來自http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/zh-TW/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![BERT 接收一個含有遮蔽詞彙的句子，並根據遮蔽位置的輸出預測該詞彙。](../../../../../translated_images/zh-TW/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
-> 圖片[來源](http://jalammar.github.io/illustrated-bert/)
+> 圖片 [來源](http://jalammar.github.io/illustrated-bert/)
 
 ## ✍️ 練習：Transformer
 
-在以下筆記本中繼續學習：
+請透過以下 Notebook 繼續學習：
 
-* [PyTorch中的Transformer](TransformersPyTorch.ipynb)
-* [TensorFlow中的Transformer](TransformersTF.ipynb)
+* [PyTorch 中的 Transformer](TransformersPyTorch.ipynb)
+* [TensorFlow 中的 Transformer](TransformersTF.ipynb)
 
 ## 結論
 
-在本課中，你學習了Transformer和注意機制，這些都是NLP工具箱中的重要工具。Transformer架構有許多變體，包括BERT、DistilBERT、BigBird、OpenGPT3等，可以進行微調。[HuggingFace套件](https://github.com/huggingface/)提供了使用PyTorch和TensorFlow訓練這些架構的資源庫。
+本課程介紹了 Transformer 與注意力機制，這些都是 NLP 工具箱中的重要工具。Transformer 架構有許多變體，包括 BERT、DistilBERT、BigBird、GPT 等，皆可進行微調。 [HuggingFace 套件](https://github.com/huggingface/) 提供用於以 PyTorch 訓練許多此類架構的資源庫。Transformers v5 不再支援 TensorFlow，因此 [TensorFlow Notebook](TransformersTF.ipynb) 使用 Keras 實作 Transformer 區塊，並未使用 Hugging Face 模型。
 
 ## 🚀 挑戰
 
 ## [課後測驗](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## 回顧與自學
+## 複習與自學
 
-* [博客文章](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/)，解釋了Transformer的經典論文[Attention is all you need](https://arxiv.org/abs/1706.03762)。
-* [一系列博客文章](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452)，詳細解釋了Transformer的架構。
+* [部落格文章](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/)，介紹經典的 [Attention is all you need](https://arxiv.org/abs/1706.03762) Transformer 論文。
+* [一系列部落格文章](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) 詳細介紹 Transformer 架構。
 
 ## [作業](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

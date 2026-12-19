@@ -1,14 +1,14 @@
-# ハリウッドヘッズデータセットを使用した頭部検出
+# Hollywood Heads Datasetを使用した頭部検出
 
-[AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) のラボ課題。
+課題： [AI for Beginnersカリキュラム](https://github.com/microsoft/ai-for-beginners).
 
 ## 課題
 
-監視カメラの映像で人の数を数えることは、店舗の訪問者数やレストランの混雑時間を推定するために重要なタスクです。この課題を解決するには、さまざまな角度から人間の頭部を検出できる必要があります。人間の頭部を検出する物体検出モデルをトレーニングするために、[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/) を使用することができます。
+監視カメラの映像ストリームから人物の数を数えることは、店舗への来客数やレストランの混雑する時間帯などを推定するうえで重要なタスクです。このタスクを解決するには、さまざまな角度から人の頭部を検出できる必要があります。人の頭部を検出する物体検出モデルを学習するには、 [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## データセット
 
-[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) には、ハリウッド映画の224,740フレームにわたる369,846の人間の頭部がアノテーションされています。このデータセットは [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC) フォーマットで提供されており、各画像には以下のようなXML記述ファイルが付属しています：
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) には、ハリウッド映画の224,740フレームに注釈付けされた369,846個の人の頭部が含まれています。データは [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) 形式で提供されており、各画像には次のようなXML記述ファイルもあります。
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@
 </annotation>
 ```
 
-このデータセットには `head` という1つのオブジェクトクラスしかなく、各頭部についてバウンディングボックスの座標が提供されています。XMLはPythonライブラリを使用して解析することができますし、[このライブラリ](https://pypi.org/project/pascal-voc/) を使用してPASCAL VOCフォーマットを直接扱うことも可能です。
+このデータセットのオブジェクトクラスは `head`の1種類のみで、各頭部のバウンディングボックスの座標が得られます。XMLはPythonライブラリを使って解析するか、 [このライブラリ](https://pypi.org/project/pascal-voc/) を使ってPASCAL VOC形式を直接扱うことができます。
 
-## 物体検出のトレーニング
+## 物体検出の学習 
 
-物体検出モデルをトレーニングするには、以下の方法のいずれかを使用できます：
+以下のいずれかの方法で物体検出モデルを学習できます。
 
-* [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) とそのPython APIを使用して、クラウド上でプログラム的にモデルをトレーニングする。Custom Visionでは数百枚以上の画像を使用してモデルをトレーニングすることはできないため、データセットを制限する必要があるかもしれません。
-* [Kerasのチュートリアル](https://keras.io/examples/vision/retinanet/) の例を使用してRetinaNetモデルをトレーニングする。
-* [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) のtorchvisionに組み込まれたモジュールを使用する。
+* 次の例を使用して、 [Kerasのチュートリアル](https://keras.io/examples/vision/retinanet/) に従い、RetinaNetモデルを学習する。
+* 次のモデルを使用する： [torchvisionのRetinaNetモデル](https://pytorch.org/vision/stable/models/retinanet.html).
+* Torchvisionの事前学習済み検出器をファインチューニングする方法。詳しくは、 [TorchVisionの物体検出ファインチューニングチュートリアル](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html)を参照してください。次の [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) ノートブックでは、事前学習済み検出器の読み込みと実行方法を示しています。
 
-## 学び
+Azure Custom Visionもクラウドの選択肢でしたが、Microsoftは2028年9月25日にサービスを終了します。 [移行ガイダンス](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) を参照してください。すでに利用している場合は、上記のローカルな方法にクラウドのサブスクリプションは必要ありません。
 
-物体検出は業界で頻繁に必要とされるタスクです。[Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) のようなサービスを使用して物体検出を行うこともできますが、物体検出がどのように機能するかを理解し、自分でモデルをトレーニングできることが重要です。
+## 要点
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された原文が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+物体検出は、産業界で頻繁に必要とされます。その仕組みを理解することで、自分のデータに合わせたモデルの評価や学習ができるようになります。
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

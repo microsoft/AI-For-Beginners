@@ -1,31 +1,31 @@
-# 初學者友善的 AI 範例
+# 適合初學者的 AI 範例
 
-歡迎！此目錄包含簡單且獨立的範例，幫助你開始 AI 與機器學習之旅。每個範例都設計為適合初學者，附有詳細註解與逐步說明。
+歡迎! 此目錄包含簡單、獨立的範例，協助你開始學習 AI 和機器學習。每個範例都適合初學者，並附有詳細註解和逐步說明。
 
 ## 📚 範例總覽
 
 | 範例 | 說明 | 難度 | 先備知識 |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | 你的第一個 AI 程式 - 簡單模式識別 | ⭐ 初學者 | Python 基礎 |
-| [Simple Neural Network](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | 從零開始建立神經網路 | ⭐⭐ 初學者+ | Python，基礎數學 |
-| [Image Classifier](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | 使用預訓練模型分類影像 | ⭐⭐ 初學者+ | Python，numpy |
-| [Text Sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | 分析文字情緒（正面/負面） | ⭐⭐ 初學者+ | Python |
+| [哈囉 AI 世界](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | 你的第一個 AI 程式——簡單的模式辨識 | ⭐ 初學者 | Python 基礎 |
+| [簡單神經網路](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | 從頭開始建構神經網路 | ⭐⭐ 初學者進階 | Python、基礎數學 |
+| [影像分類器](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | 使用預訓練模型分類影像 | ⭐⭐ 初學者進階 | Python、numpy |
+| [文字情緒分析](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | 分析文字情緒 (正向/負向) | ⭐⭐ 初學者進階 | Python |
 
 ## 🚀 開始使用
 
-### 先決條件
+### 先備條件
 
-確認你已安裝 Python（建議版本 3.8 以上）。安裝必要套件：
+請確認已安裝 Python (建議使用 3.8 或更新版本)。安裝所需套件：
 
 ```bash
-# 適用於 Python 腳本
+# For Python scripts
 pip install numpy
 
-# 適用於 Jupyter 筆記本（影像分類器）
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
-或使用主課程中的 conda 環境：
+或使用主要課程中的 conda 環境：
 
 ```bash
 conda env create --name ai4beg --file ../environment.yml
@@ -34,50 +34,50 @@ conda activate ai4beg
 
 ### 執行範例
 
-**對於 Python 腳本（.py 檔案）：**
+**Python 指令碼 (.py 檔案):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**對於 Jupyter 筆記本（.ipynb 檔案）：**
+**Jupyter 筆記本 (.ipynb 檔案):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
 ## 📖 學習路徑
 
-建議依序循序進行範例：
+建議依照順序瀏覽範例：
 
-1. **從「Hello AI World」開始** - 學習模式識別基礎
-2. <strong>建立簡單神經網路</strong> - 了解神經網路如何運作
-3. <strong>嘗試影像分類器</strong> - 觀察 AI 如何處理真實影像
-4. <strong>分析文字情緒</strong> - 探索自然語言處理
+1. **從「哈囉 AI 世界"** 」開始——學習模式辨識的基礎
+2. <strong>建構簡單神經網路</strong> ——了解神經網路的運作方式
+3. <strong>試用影像分類器</strong> ——透過真實影像看看 AI 的實際應用
+4. <strong>分析文字情緒</strong> ——探索自然語言處理
 
-## 💡 初學者技巧
+## 💡 給初學者的提示
 
-- <strong>仔細閱讀程式碼註解</strong> - 解釋每行程式的作用
-- **多多嘗試！** - 改變數值，看看會發生什麼
-- <strong>不必急著全部懂</strong> - 學習需要時間
-- <strong>勇於提問</strong> - 利用 [討論區](https://github.com/microsoft/AI-For-Beginners/discussions)
+- <strong>仔細閱讀程式碼註解</strong> ——註解會說明每一行的作用
+- **動手嘗試!** ！試著更改數值，看看會發生什麼事
+- <strong>不必擔心自己無法理解所有內容</strong> ——學習需要時間
+- <strong>提出問題</strong> ——使用 [討論區](https://github.com/microsoft/AI-For-Beginners/discussions)
 
-## 🔗 下一步
+## 🔗 接下來
 
-完成這些範例後，探索完整課程：
+完成這些範例後，請探索完整課程：
 - [AI 入門](../lessons/1-Intro/README.md)
 - [神經網路](../lessons/3-NeuralNetworks/README.md)
 - [電腦視覺](../lessons/4-ComputerVision/README.md)
 - [自然語言處理](../lessons/5-NLP/README.md)
 
-## 🤝 貢獻
+## 🤝 參與貢獻
 
-覺得這些範例有幫助嗎？來幫助我們改進吧：
+覺得這些範例有幫助嗎？歡迎協助我們改進：
 - 回報問題或提出改進建議
-- 新增更多初學者範例
-- 改善文件與註解
+- 新增更多適合初學者的範例
+- 改善文件和註解
 
 ---
 
-*記得：每位專家都曾是初學者。祝學習愉快！🎓*
+*請記住：每位專家都曾是初學者。祝你學習愉快！! 🎓*
 
 ---
 

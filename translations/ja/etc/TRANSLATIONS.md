@@ -1,36 +1,35 @@
-# レッスンの翻訳で貢献する
+# 翻訳
 
-このカリキュラムのレッスンの翻訳を歓迎します！
+AI for Beginners の翻訳はすべて、英語の原文に基づき [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) が自動的に生成しています。このリポジトリでは、レッスンを手作業で翻訳していません。
 
-## ガイドライン
+## 手動で変更しないでください
 
-各レッスンフォルダーおよびレッスン紹介フォルダーには、翻訳されたMarkdownファイルが含まれています。
+次の場所にあるファイルを作成、編集、名前変更、移動、削除しないでください。
 
-> 注意: コードサンプルファイル内のコードは翻訳しないでください。翻訳するのはREADME、課題、クイズのみです。よろしくお願いします！
+- `translations/` および `translated_images/` リポジトリのルートにある
+- という名前のその他のフォルダー `translations`（ `etc/quiz-app/src/assets/translations/`）も含みます。このフォルダーには、英語版の生成済みクイズデータも格納されています。
+- たとえば `README.ja.md`.
 
-翻訳されたファイルは以下の命名規則に従ってください：
+翻訳ツールは英語の原文からこれらのファイルを再生成するため、手動で編集すると変更が上書きされ、言語間で内容にずれが生じます。これらのファイルを変更するプルリクエストは、このページへの案内を添えてクローズされます。
 
-**README._[language]_.md**
+## 代わりに行うこと
 
-_[language]_はISO 639-1標準に従った2文字の言語略称です（例: スペイン語の場合は`README.es.md`、オランダ語の場合は`README.nl.md`）。
+| 見つけた内容 | 行うこと |
+|---|---|
+| 英語のレッスン、ノートブック、課題、またはクイズの問題の誤り | こちらでプルリクエストを作成して、英語の原文を修正してください。翻訳には自動的に反映されます。詳しくは [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| ある言語での不自然または誤った表現、書式の崩れ、未翻訳のテキスト | 次の場所で issue を作成し [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) 、次のフォームを使用してください： <strong>翻訳に関するフィードバック</strong> フォーム。 |
+| 新しい言語の追加リクエスト | Azure の/で issue を作成し、次のフォームを使用してください： <strong>言語サポートのリクエスト</strong> フォームです。 [サポート対象言語](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) は、そこに一覧表示されています。 |
+| クイズアプリのクイズに誤りがある、または古い情報が表示されている | 英語の原文を編集し `etc/quiz-src/questions-en.txt` 、プルリクエストでその旨を伝えてください。そうすれば、メンテナーがクイズデータを再生成できます。 |
 
-**assignment._[language]_.md**
+## 翻訳なしでコースをダウンロードする
 
-READMEと同様に、課題も翻訳してください。
+このリポジトリのファイルの大半は翻訳版です。翻訳版を含めずにクローンするには、 [README](../README.md).
 
-**クイズ**
+あらゆる言語を学ぶすべての学習者を支援してくださり、ありがとうございます。
 
-1. クイズアプリに翻訳を追加するには、以下の場所にファイルを追加してください: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations。適切な命名規則（例: en.json, fr.json）を守ってください。**ただし、「true」や「false」という単語はローカライズしないでください。よろしくお願いします！**
+---
 
-2. クイズアプリのApp.vueファイルでドロップダウンに言語コードを追加してください。
-
-3. クイズアプリの[translations index.jsファイル](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js)を編集して言語を追加してください。
-
-4. 最後に、翻訳されたREADME.mdファイル内のすべてのクイズリンクを、翻訳されたクイズに直接リンクするよう編集してください: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 を https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id に変更してください。
-
-**ありがとうございます**
-
-皆さんの努力に心から感謝します！
-
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
