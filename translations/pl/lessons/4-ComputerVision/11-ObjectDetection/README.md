@@ -1,34 +1,34 @@
-# Wykrywanie Obiektów
+# Wykrywanie obiektów
 
-Modele klasyfikacji obrazów, które omawialiśmy do tej pory, przyjmowały obraz i zwracały wynik kategoryczny, na przykład klasę 'liczba' w problemie MNIST. Jednak w wielu przypadkach nie wystarczy nam wiedzieć, że na zdjęciu znajdują się obiekty – chcemy również określić ich dokładną lokalizację. Na tym właśnie polega **wykrywanie obiektów**.
+Modele klasyfikacji obrazów, którymi zajmowaliśmy się do tej pory, przyjmowały obraz i zwracały wynik kategoryczny, na przykład klasę „cyfra” w problemie MNIST. W wielu przypadkach nie chcemy jednak tylko wiedzieć, że obraz przedstawia jakieś obiekty — chcemy móc określić ich dokładne położenie. Na tym właśnie polega **wykrywanie obiektów**.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ai/quiz/21)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ai/quiz/21)
 
-![Wykrywanie Obiektów](../../../../../translated_images/pl/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
+![Wykrywanie obiektów](../../../../../translated_images/pl/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
 
-> Obraz z [witryny YOLO v2](https://pjreddie.com/darknet/yolov2/)
+> Obraz z [witryny internetowej YOLO v2](https://pjreddie.com/darknet/yolov2/)
 
 ## Naiwne podejście do wykrywania obiektów
 
-Załóżmy, że chcemy znaleźć kota na zdjęciu. Bardzo naiwne podejście do wykrywania obiektów mogłoby wyglądać następująco:
+Załóżmy, że chcemy znaleźć kota na obrazie. Bardzo naiwne podejście do wykrywania obiektów wyglądałoby następująco:
 
-1. Podziel zdjęcie na wiele kafelków.
-2. Uruchom klasyfikację obrazu na każdym kafelku.
-3. Kafelki, które dają wystarczająco wysoką aktywację, można uznać za zawierające poszukiwany obiekt.
+1. Podziel obraz na kilka kafelków
+2. Przeprowadź klasyfikację obrazu na każdym kafelku.
+3. Można uznać, że kafelki, dla których uzyskano wystarczająco wysoką aktywację, zawierają szukany obiekt.
 
-![Naiwne Wykrywanie Obiektów](../../../../../translated_images/pl/naive-detection.e7f1ba220ccd08c6.webp)
+![Naiwne wykrywanie obiektów](../../../../../translated_images/pl/naive-detection.e7f1ba220ccd08c6.webp)
 
-> *Obraz z [notatnika ćwiczeniowego](ObjectDetection-TF.ipynb)*
+> *Obraz z [zeszytu ćwiczeń](ObjectDetection.ipynb)*
 
-Jednak to podejście jest dalekie od ideału, ponieważ pozwala algorytmowi bardzo niedokładnie określić ramkę ograniczającą obiekt. Aby uzyskać bardziej precyzyjną lokalizację, musimy zastosować pewien rodzaj **regresji**, aby przewidzieć współrzędne ramek ograniczających – a do tego potrzebujemy specjalnych zbiorów danych.
+Takie podejście jest jednak dalekie od ideału, ponieważ pozwala algorytmowi określić ramkę ograniczającą obiekt tylko w bardzo przybliżeniu. Aby precyzyjniej określić położenie, musimy zastosować pewien rodzaj **regresji** do przewidywania współrzędnych ramek ograniczających — a do tego potrzebujemy odpowiednich zbiorów danych.
 
 ## Regresja w wykrywaniu obiektów
 
-[Ten wpis na blogu](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) oferuje świetne wprowadzenie do wykrywania kształtów.
+[Ten wpis na blogu](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) zawiera świetne, przystępne wprowadzenie do wykrywania kształtów.
 
 ## Zbiory danych do wykrywania obiektów
 
-Możesz natknąć się na następujące zbiory danych do tego zadania:
+Do tego zadania możesz natknąć się na następujące zbiory danych:
 
 * [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) – 20 klas
 * [COCO](http://cocodataset.org/#home) – Common Objects in Context. 80 klas, ramki ograniczające i maski segmentacji
@@ -39,141 +39,164 @@ Możesz natknąć się na następujące zbiory danych do tego zadania:
 
 ### Intersection over Union
 
-Podczas gdy w klasyfikacji obrazów łatwo jest zmierzyć, jak dobrze działa algorytm, w wykrywaniu obiektów musimy ocenić zarówno poprawność klasy, jak i precyzję lokalizacji przewidywanej ramki ograniczającej. Do tego ostatniego używamy tzw. **Intersection over Union** (IoU), które mierzy, jak dobrze dwie ramki (lub dwa dowolne obszary) się pokrywają.
+W przypadku klasyfikacji obrazów łatwo zmierzyć skuteczność algorytmu, ale przy wykrywaniu obiektów musimy ocenić zarówno poprawność klasy, jak i dokładność wyznaczonego położenia ramki ograniczającej. Do oceny tej drugiej cechy używamy tak zwanej miary **Intersection over Union** (IoU), która mierzy, jak dobrze na siebie zachodzą dwa obszary (lub dwa dowolne obszary) .
 
 ![IoU](../../../../../translated_images/pl/iou_equation.9a4751d40fff4e11.webp)
 
-> *Rysunek 2 z [tego doskonałego wpisu na blogu o IoU](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
+> *Rysunek 2 z [tego świetnego wpisu na blogu o IoU](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
 
-Idea jest prosta – dzielimy obszar przecięcia dwóch figur przez obszar ich sumy. Dla dwóch identycznych obszarów IoU wynosi 1, natomiast dla całkowicie rozłącznych obszarów wynosi 0. W przeciwnym razie wartość IoU waha się od 0 do 1. Zazwyczaj bierzemy pod uwagę tylko te ramki ograniczające, dla których IoU przekracza określoną wartość.
+Pomysł jest prosty — dzielimy pole części wspólnej dwóch figur przez pole ich sumy. Dla dwóch identycznych obszarów IoU wynosi 1, a dla całkowicie rozłącznych — 0. W pozostałych przypadkach przyjmuje wartości od 0 do 1. Zazwyczaj uwzględniamy tylko te ramki ograniczające, dla których IoU przekracza określoną wartość.
 
-### Średnia precyzja (Average Precision)
+### Średnia precyzja
 
-Załóżmy, że chcemy zmierzyć, jak dobrze rozpoznawana jest dana klasa obiektów $C$. Do tego celu używamy metryki **Average Precision**, która jest obliczana w następujący sposób:
+Załóżmy, że chcemy zmierzyć, jak dobrze rozpoznawana jest dana klasa obiektów $C$ . Do pomiaru używamy metryki **Average Precision** , którą oblicza się w następujący sposób:
 
-1. Rozważ krzywą Precision-Recall, która pokazuje dokładność w zależności od wartości progu detekcji (od 0 do 1).
-2. W zależności od progu wykryjemy więcej lub mniej obiektów na obrazie, co da różne wartości precyzji i czułości.
-3. Krzywa wygląda następująco:
+1. Rozważmy krzywą precyzji i czułości, która pokazuje dokładność w zależności od wartości progu detekcji (od 0 do 1).
+2. W zależności od progu wykryjemy na obrazie więcej lub mniej obiektów, a wartości precyzji i czułości będą różne.
+3. Krzywa będzie wyglądać następująco:
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png" alt="Precision-recall curve for the class Person: precision stays close to 1.0 as recall rises to about 0.8, then drops sharply toward 0.2."/>
 
 > *Obraz z [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-Średnia precyzja dla danej klasy $C$ to pole pod tą krzywą. Dokładniej, oś Recall jest zazwyczaj podzielona na 10 części, a precyzja jest uśredniana dla wszystkich tych punktów:
+Średnia precyzja dla danej klasy $C$ to pole pod tą krzywą. Dokładniej: oś czułości jest zazwyczaj dzielona na 10 części, a precyzję uśrednia się dla wszystkich tych punktów:
 
 $$
-AP = {1\over11}\sum_{i=0}^{10}\mbox{Precision}(\mbox{Recall}={i\over10})
+AP = {1\nad11}\suma_{i=0}^{10}\mbox{Precyzja}(\mbox{Czułość}={i\nad10})
 $$
 
 ### AP i IoU
 
-Rozważamy tylko te detekcje, dla których IoU przekracza określoną wartość. Na przykład w zbiorze danych PASCAL VOC zazwyczaj zakłada się $\mbox{IoU Threshold} = 0.5$, podczas gdy w COCO AP jest mierzona dla różnych wartości $\mbox{IoU Threshold}$.
+Uwzględnimy tylko te detekcje, dla których IoU przekracza określoną wartość. Na przykład w zbiorze danych PASCAL VOC zazwyczaj przyjmuje się $\mbox{Próg IoU} = 0.5$ , natomiast w COCO AP mierzy się dla różnych wartości $\mbox{Progu IoU}$.
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png" alt="Precision-recall curves for the class Person at IoU thresholds from 0.50 to 0.95. The stricter the threshold, the lower the maximum recall: about 1.0 at 0.50, about 0.5 at 0.80 and almost 0 at 0.95."/>
 
 > *Obraz z [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-### Średnia średnia precyzja – mAP
+### Średnia z Average Precision — mAP
 
-Główną metryką dla wykrywania obiektów jest tzw. **Mean Average Precision**, czyli **mAP**. Jest to wartość Average Precision, uśredniona dla wszystkich klas obiektów, a czasami także dla różnych wartości $\mbox{IoU Threshold}$. Szczegółowy opis procesu obliczania **mAP** znajdziesz 
-[w tym wpisie na blogu](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3)), a także [tutaj z przykładami kodu](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
+Główna metryka wykrywania obiektów to **Mean Average Precision**, czyli **mAP**. Jest to wartość Average Precision uśredniona dla wszystkich klas obiektów, a czasem także dla $\mbox{Progu IoU}$. Bardziej szczegółowy opis obliczania **mAP** znajdziesz
+[w tym wpisie na blogu](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3), a także [tutaj, w przykładach kodu](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
+
+## Tłumienie niemaksymalnych wyników
+
+Detektory zwykle przewidują kilka nakładających się ramek dla tego samego obiektu. Aby pozostawić tylko jedną ramkę dla każdego obiektu, prawie każdy detektor kończy działanie etapem **tłumienia niemaksymalnych wyników** (NMS):
+
+1. Posortuj ramki według poziomu pewności i zachowaj tę z najwyższym wynikiem.
+2. Odrzuć wszystkie pozostałe ramki, które nakładają się na zachowaną ramkę przy IoU powyżej ustalonego progu (np. 0,5) — najprawdopodobniej opisują ten sam obiekt.
+3. Powtórz czynność dla pozostałych ramek.
+
+Osobny **próg wyniku** usuwa ramki o niskim poziomie pewności. Te dwa parametry kontrolują łącznie kompromis między pominiętymi obiektami a fałszywymi alarmami. Możesz samodzielnie zaimplementować IoU, NMS i AP w [zeszycie PyTorch](ObjectDetectionPyTorch.ipynb).
 
 ## Różne podejścia do wykrywania obiektów
 
-Istnieją dwie główne klasy algorytmów wykrywania obiektów:
+Istnieją dwie główne grupy algorytmów wykrywania obiektów:
 
-* **Sieci propozycji regionów** (R-CNN, Fast R-CNN, Faster R-CNN). Główna idea polega na generowaniu **regionów zainteresowania** (ROI) i uruchamianiu CNN na nich, szukając maksymalnej aktywacji. Jest to trochę podobne do naiwnego podejścia, z tą różnicą, że ROI są generowane w bardziej inteligentny sposób. Jednym z głównych minusów takich metod jest ich powolność, ponieważ wymagają wielu przejść klasyfikatora CNN przez obraz.
-* Metody **jednoprzebiegowe** (YOLO, SSD, RetinaNet). W tych architekturach projektujemy sieć tak, aby przewidywała zarówno klasy, jak i ROI w jednym przebiegu.
+* **sieci propozycji regionów** (R-CNN, Fast R-CNN, Faster R-CNN). Głównym pomysłem jest generowanie **obszarów zainteresowania** (ROI) i uruchamianie CNN na każdym z nich w poszukiwaniu maksymalnej aktywacji. Przypomina to nieco naiwne podejście, z tą różnicą, że ROI są generowane w bardziej przemyślany sposób. Jedną z głównych wad tych metod jest ich powolność, ponieważ klasyfikator CNN musi wielokrotnie przetwarzać obraz.
+* **jednoprzebiegowe** (YOLO, SSD, RetinaNet) metody. W tych architekturach projektujemy sieć tak, aby w jednym przebiegu przewidywała zarówno klasy, jak i ROI.
 
-### R-CNN: Region-Based CNN
+### R-CNN: konwolucyjna sieć neuronowa oparta na regionach
 
-[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) wykorzystuje [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) do generowania hierarchicznej struktury regionów ROI, które następnie są przetwarzane przez ekstraktory cech CNN i klasyfikatory SVM w celu określenia klasy obiektu oraz regresję liniową w celu określenia współrzędnych *ramki ograniczającej*. [Oficjalny artykuł](https://arxiv.org/pdf/1506.01497v1.pdf)
+[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) wykorzystuje [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) do wygenerowania hierarchicznej struktury regionów ROI, które następnie przechodzą przez ekstraktory cech CNN i klasyfikatory SVM w celu określenia klasy obiektu, a także przez regresję liniową w celu wyznaczenia *współrzędnych ramki ograniczającej* . [Oficjalna praca naukowa](https://arxiv.org/abs/1311.2524)
 
 ![RCNN](../../../../../translated_images/pl/rcnn1.cae407020dfb1d1f.webp)
 
-> *Obraz z van de Sande et al. ICCV’11*
+> *Obraz z pracy van de Sande i in., ICCV’11*
 
 ![RCNN-1](../../../../../translated_images/pl/rcnn2.2d9530bb83516484.webp)
 
 > *Obrazy z [tego bloga](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
 
-### F-RCNN - Fast R-CNN
+### F-RCNN — Fast R-CNN
 
-To podejście jest podobne do R-CNN, ale regiony są definiowane po zastosowaniu warstw konwolucyjnych.
+To podejście jest podobne do R-CNN, ale regiony są wyznaczane po zastosowaniu warstw konwolucyjnych.
 
 ![FRCNN](../../../../../translated_images/pl/f-rcnn.3cda6d9bb4188875.webp)
 
-> Obraz z [oficjalnego artykułu](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
+> Obraz z [oficjalnej pracy naukowej](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
 
 ### Faster R-CNN
 
-Główna idea tego podejścia polega na użyciu sieci neuronowej do przewidywania ROI – tzw. *Region Proposal Network*. [Artykuł](https://arxiv.org/pdf/1506.01497.pdf), 2016
+Głównym pomysłem tego podejścia jest wykorzystanie sieci neuronowej do przewidywania ROI, czyli tak zwanej *sieci propozycji regionów*. [Praca naukowa](https://arxiv.org/pdf/1506.01497.pdf), 2016
 
 ![FasterRCNN](../../../../../translated_images/pl/faster-rcnn.8d46c099b87ef30a.webp)
 
-> Obraz z [oficjalnego artykułu](https://arxiv.org/pdf/1506.01497.pdf)
+> Obraz z [oficjalnej pracy naukowej](https://arxiv.org/pdf/1506.01497.pdf)
 
-### R-FCN: Region-Based Fully Convolutional Network
+### R-FCN: w pełni konwolucyjna sieć oparta na regionach
 
-Ten algorytm jest jeszcze szybszy niż Faster R-CNN. Główna idea jest następująca:
+Ten algorytm jest jeszcze szybszy niż Faster R-CNN. Główny pomysł jest następujący:
 
-1. Wyodrębniamy cechy za pomocą ResNet-101.
-2. Cechy są przetwarzane przez **Position-Sensitive Score Map**. Każdy obiekt z $C$ klas jest dzielony na $k\times k$ regiony, a sieć jest trenowana do przewidywania części obiektów.
-3. Dla każdej części z $k\times k$ regionów wszystkie sieci głosują na klasy obiektów, a klasa z największą liczbą głosów jest wybierana.
+1. Ekstrahujemy cechy za pomocą ResNet-101
+1. Cechy są przetwarzane przez **mapę wyników uwzględniającą położenie**. Każdy obiekt z $C$ klas jest dzielony na $k\razy k$ regionów, a sieć jest trenowana do przewidywania części obiektów.
+1. Dla każdej części z $k\razy k$ regionów wszystkie sieci głosują na klasy obiektów, a wybierana jest klasa z największą liczbą głosów.
 
-![r-fcn image](../../../../../translated_images/pl/r-fcn.13eb88158b99a3da.webp)
+![Obraz r-fcn](../../../../../translated_images/pl/r-fcn.13eb88158b99a3da.webp)
 
-> Obraz z [oficjalnego artykułu](https://arxiv.org/abs/1605.06409)
+> Obraz z [oficjalnej pracy naukowej](https://arxiv.org/abs/1605.06409)
 
-### YOLO - You Only Look Once
+### YOLO — You Only Look Once
 
-YOLO to algorytm jednoprzebiegowy w czasie rzeczywistym. Główna idea jest następująca:
+YOLO to jednoprzebiegowy algorytm działający w czasie rzeczywistym. Główny pomysł jest następujący:
 
- * Obraz jest dzielony na $S\times S$ regiony.
- * Dla każdego regionu **CNN** przewiduje $n$ możliwych obiektów, współrzędne *ramki ograniczającej* oraz *pewność* = *prawdopodobieństwo* * IoU.
+ * Obraz jest dzielony na $S\razy S$ regionów
+ * Dla każdego regionu **CNN** przewiduje $n$ możliwych obiektów, *współrzędne ramek ograniczających oraz* współrzędne ramek ograniczających i *prawdopodobieństwo*=*pewności* * IoU.
 
  ![YOLO](../../../../../translated_images/pl/yolo.a2648ec82ee8bb4e.webp)
 
-> Obraz z [oficjalnego artykułu](https://arxiv.org/abs/1506.02640)
+> Obraz z [oficjalnej pracy naukowej](https://arxiv.org/abs/1506.02640)
 
 ### Inne algorytmy
 
-* RetinaNet: [oficjalny artykuł](https://arxiv.org/abs/1708.02002)
-   - [Implementacja w PyTorch w Torchvision](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
-   - [Implementacja w Keras](https://github.com/fizyr/keras-retinanet)
+* RetinaNet: [oficjalna praca naukowa](https://arxiv.org/abs/1708.02002)
+   - [Implementacja PyTorch w Torchvision](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
+   - [Implementacja Keras](https://github.com/fizyr/keras-retinanet) (historyczna, nieaktualizowana od marca 2023 r.)
    - [Wykrywanie obiektów za pomocą RetinaNet](https://keras.io/examples/vision/retinanet/) w przykładach Keras
-* SSD (Single Shot Detector): [oficjalny artykuł](https://arxiv.org/abs/1512.02325)
+* SSD (detektor Single Shot): [oficjalna praca naukowa](https://arxiv.org/abs/1512.02325)
 
-## ✍️ Ćwiczenia: Wykrywanie Obiektów
+### Nowoczesne detektory
 
-Kontynuuj naukę w następującym notatniku:
+Wykrywanie obiektów to szybko rozwijająca się dziedzina, a opisane wyżej architektury stanowią podstawę współczesnych rozwiązań:
 
-[ObjectDetection.ipynb](ObjectDetection.ipynb)
+* Rodzina **YOLO** była stale rozwijana i znacznie wykracza już poza pierwotną wersję (YOLOv2, v3, ... oraz rozwijane modele [Ultralytics YOLO](https://docs.ultralytics.com/) modele). Są popularne w zastosowaniach działających w czasie rzeczywistym i łatwe w użyciu — wystarczy kilka linijek kodu Python.
+* **DETR** ([praca naukowa](https://arxiv.org/abs/2005.12872)) wykorzystuje transformator do bezpośredniego przewidywania zestawu ramek o stałym rozmiarze *zestawu* , dzięki czemu nie wymaga NMS ani ręcznie projektowanych propozycji regionów. Wstępnie wytrenowane modele DETR są dostępne w bibliotece [Hugging Face Transformers](https://huggingface.co/docs/transformers/tasks/object_detection) .
+* Wstępnie wytrenowane detektory Faster R-CNN, RetinaNet, SSD i inne, trenowane na zbiorze COCO, są dostępne od razu w [torchvision](https://pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection). W praktyce często zaczyna się od takiego modelu i dostraja go do własnych danych.
+
+## ✍️ Ćwiczenia: wykrywanie obiektów
+
+Kontynuuj naukę, korzystając z poniższych zeszytów:
+
+* [ObjectDetection.ipynb](ObjectDetection.ipynb) — naiwne podejście oparte na kafelkach i prosty model regresji ramek ograniczających w Keras.
+* [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) — zaimplementuj od podstaw IoU, tłumienie niemaksymalnych wyników i Average Precision, a następnie uruchom wstępnie wytrenowany detektor obiektów `torchvision` na rzeczywistym obrazie.
 
 ## Podsumowanie
 
-W tej lekcji odbyłeś błyskawiczną podróż po różnych sposobach wykrywania obiektów!
+W tej lekcji zapoznałeś się w ekspresowym tempie z różnymi sposobami wykrywania obiektów!
 
 ## 🚀 Wyzwanie
 
-Przeczytaj te artykuły i notatniki o YOLO i wypróbuj je samodzielnie:
+Przeczytaj te artykuły i zeszyty dotyczące YOLO. Mają one charakter historyczny: omawiają pierwotne YOLO i YOLOv2 oraz wykorzystują kod z czasów Keras 2 i TensorFlow 1, który nie był aktualizowany od 2023 r. Czytaj je, aby zrozumieć koncepcje, a nie po to, by uruchamiać kod. Jeśli chcesz samodzielnie wypróbować detektor, użyj wstępnie wytrenowanych modeli torchvision w zeszycie [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) lub aktualizowanych [modeli Ultralytics YOLO](https://docs.ultralytics.com/models/) .
 
-* [Dobry wpis na blogu](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) opisujący YOLO
- * [Oficjalna strona](https://pjreddie.com/darknet/yolo/)
- * YOLO: [Implementacja w Keras](https://github.com/experiencor/keras-yolo2), [notatnik krok po kroku](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
- * YOLO v2: [Implementacja w Keras](https://github.com/experiencor/keras-yolo2), [notatnik krok po kroku](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
+* [Dobry wpis na blogu](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) opisujący YOLO (2018)
+ * [Oficjalna witryna](https://pjreddie.com/darknet/yolo/)
+ * Yolo: [implementacja Keras](https://github.com/experiencor/keras-yolo2) (historyczna, ostatnia aktualizacja w marcu 2023 r.), [zeszyt z instrukcją krok po kroku](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo v2: [implementacja Keras](https://github.com/experiencor/keras-yolo2) (historyczna), [zeszyt z instrukcją krok po kroku](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ai/quiz/22)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ai/quiz/22)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-* [Wykrywanie Obiektów](https://tjmachinelearning.com/lectures/1718/obj/) autorstwa Nikhila Sardany
+* [Wykrywanie obiektów](https://tjmachinelearning.com/lectures/1718/obj/) autorstwa Nikhila Sardany
 * [Dobre porównanie algorytmów wykrywania obiektów](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
 * [Przegląd algorytmów głębokiego uczenia do wykrywania obiektów](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
 * [Wprowadzenie krok po kroku do podstawowych algorytmów wykrywania obiektów](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
 * [Implementacja Faster R-CNN w Pythonie do wykrywania obiektów](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
 
-## [Zadanie: Wykrywanie Obiektów](lab/README.md)
+## [Zadanie: Wykrywanie obiektów](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

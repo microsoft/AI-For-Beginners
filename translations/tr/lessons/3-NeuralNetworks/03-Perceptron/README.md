@@ -1,52 +1,52 @@
 # Sinir Ağlarına Giriş: Perceptron
 
-## [Ders Öncesi Testi](https://ff-quizzes.netlify.app/en/ai/quiz/5)
+## [Ders öncesi sınav](https://ff-quizzes.netlify.app/en/ai/quiz/5)
 
-Modern sinir ağına benzer bir şeyin ilk uygulama girişimlerinden biri, 1957 yılında Cornell Havacılık Laboratuvarı'ndan Frank Rosenblatt tarafından gerçekleştirildi. Bu, "Mark-1" adı verilen ve üçgen, kare ve daire gibi basit geometrik şekilleri tanımak için tasarlanmış bir donanım uygulamasıydı.
+Modern bir sinir ağına benzer bir şeyi uygulamaya yönelik ilk girişimlerden biri, 1957'de Cornell Havacılık Laboratuvarı'ndan Frank Rosenblatt tarafından gerçekleştirildi. "Mark-1" adı verilen bu donanım uygulaması; üçgen, kare ve daire gibi temel geometrik şekilleri tanımak üzere tasarlanmıştı.
 
 |      |      |
 |--------------|-----------|
-|<img src='../../../../../translated_images/tr/Rosenblatt-wikipedia.294821b285ac796d.webp' alt='Frank Rosenblatt'/> | <img src='../../../../../translated_images/tr/Mark_I_perceptron_wikipedia.1f84eaa2d4b76ec9.webp' alt='Mark 1 Perceptron' />|
+|<img src='../../../../../translated_images/tr/Rosenblatt-wikipedia.294821b285ac796d.webp' alt='Frank Rosenblatt'/> | <img src='../../../../../translated_images/tr/Mark_I_perceptron_wikipedia.1f84eaa2d4b76ec9.webp' alt='The Mark 1 Perceptron' />|
 
-> Görseller [Wikipedia'dan](https://en.wikipedia.org/wiki/Perceptron)
+> Görseller [Vikipedi'den](https://en.wikipedia.org/wiki/Perceptron)
 
-Giriş görüntüsü, 20x20 fotohücre dizisiyle temsil ediliyordu, bu nedenle sinir ağının 400 girişi ve bir ikili çıkışı vardı. Basit bir ağ, **eşik mantık birimi** olarak da adlandırılan bir nöron içeriyordu. Sinir ağı ağırlıkları, eğitim aşamasında manuel ayar gerektiren potansiyometreler gibi çalışıyordu.
+Bir giriş görüntüsü 20x20'lik bir fotosel dizisiyle temsil ediliyordu; dolayısıyla sinir ağının 400 girişi ve bir ikili çıkışı vardı. Basit bir ağda, aynı zamanda bir **eşik mantık birimi**. olarak da adlandırılan tek bir nöron bulunuyordu. Sinir ağı ağırlıkları, eğitim aşamasında elle ayarlama gerektiren potansiyometreler gibi çalışıyordu.
 
-> ✅ Potansiyometre, kullanıcıya bir devrenin direncini ayarlama imkanı veren bir cihazdır.
+> ✅ Potansiyometre, kullanıcının bir devrenin direncini ayarlamasına olanak tanıyan bir aygıttır.
 
-> New York Times o dönemde perceptron hakkında şöyle yazmıştı: *[Donanma'nın] yürüyebilen, konuşabilen, görebilen, yazabilen, kendini çoğaltabilen ve varlığının farkında olabilen bir elektronik bilgisayar embriyosu.*
+> The New York Times o dönemde perceptron hakkında şunları yazmıştı: *... yapabileceği umulan elektronik bir bilgisayarın embriyosu [the Navy] yürümek, konuşmak, görmek, yazmak, kendini kopyalamak ve varlığının bilincinde olmak.*
 
 ## Perceptron Modeli
 
-Modelimizde N özellik olduğunu varsayalım, bu durumda giriş vektörü N boyutunda bir vektör olacaktır. Bir perceptron, **ikili sınıflandırma** modeli olup, giriş verilerini iki sınıf arasında ayırt edebilir. Her bir giriş vektörü x için perceptron çıkışının sınıfa bağlı olarak ya +1 ya da -1 olacağını varsayacağız. Çıkış şu formülle hesaplanır:
+Modelimizde N özellik bulunduğunu varsayalım; bu durumda giriş vektörü, boyutu N olan bir vektör olacaktır. Perceptron bir **ikili sınıflandırma** modelidir; yani iki giriş verisi sınıfını birbirinden ayırt edebilir. Her x giriş vektörü için perceptron çıktısının, sınıfa bağlı olarak +1 ya da -1 olacağını varsayacağız. Çıktı şu formülle hesaplanır:
 
 y(x) = f(w<sup>T</sup>x)
 
-burada f bir adım aktivasyon fonksiyonudur.
+burada f, basamak etkinleştirme fonksiyonudur
 
 <!-- img src="http://www.sciweavers.org/tex2img.php?eq=f%28x%29%20%3D%20%5Cbegin%7Bcases%7D%0A%20%20%20%20%20%20%20%20%20%2B1%20%26%20x%20%5Cgeq%200%20%5C%5C%0A%20%20%20%20%20%20%20%20%20-1%20%26%20x%20%3C%200%0A%20%20%20%20%20%20%20%5Cend%7Bcases%7D%20%5C%5C%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="f(x) = \begin{cases} +1 & x \geq 0 \\ -1 & x < 0 \end{cases} \\" width="154" height="50" / -->
 <img src="../../../../../translated_images/tr/activation-func.b4924007c7ce7764.webp"/>
 
-## Perceptron Eğitimi
+## Perceptronun Eğitilmesi
 
-Bir perceptron eğitmek için, çoğu değeri doğru bir şekilde sınıflandıran, yani en küçük **hata**yı veren bir ağırlık vektörü w bulmamız gerekir. Bu hata E, **perceptron kriteri** ile şu şekilde tanımlanır:
+Bir perceptronu eğitmek için, değerlerin çoğunu doğru sınıflandıran, başka bir deyişle en küçük **hatayı**. veren bir w ağırlık vektörü bulmamız gerekir. Bu E hatası, **perceptron ölçütü** kullanılarak aşağıdaki şekilde tanımlanır:
 
 E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 burada:
 
-* toplam, yanlış sınıflandırmaya neden olan eğitim veri noktaları i üzerinde alınır
-* x<sub>i</sub> giriş verisi, t<sub>i</sub> ise negatif ve pozitif örnekler için sırasıyla -1 veya +1'dir.
+* toplam, yanlış sınıflandırmayla sonuçlanan i eğitim veri noktaları üzerinden alınır
+* x<sub>i</sub> giriş verisidir ve t<sub>i</sub> negatif ve pozitif örnekler için sırasıyla -1 veya +1 değerini alır.
 
-Bu kriter, ağırlıklar w'nin bir fonksiyonu olarak kabul edilir ve bunu minimize etmemiz gerekir. Genellikle, **gradyan inişi** adı verilen bir yöntem kullanılır. Bu yöntemde, başlangıçta bir ağırlık w<sup>(0)</sup> seçilir ve her adımda ağırlıklar şu formüle göre güncellenir:
+Bu ölçüt, w ağırlıklarının bir fonksiyonu olarak ele alınır ve onu en aza indirmemiz gerekir. Sıklıkla **gradyan inişi** adı verilen bir yöntem kullanılır. Bu yöntemde, başlangıç ağırlıkları olarak bir w<sup>(0)</sup>değeriyle başlarız ve ardından her adımda ağırlıkları şu formüle göre güncelleriz:
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Burada &eta; **öğrenme oranı** olarak adlandırılır ve &nabla;E(w) ise E'nin **gradyanı**dır. Gradyanı hesapladıktan sonra şu sonuca ulaşırız:
+Burada &eta; sözde **öğrenme oranıdır**, ve &nabla;E(w) ifadesi, E'nin **gradyanını** belirtir. Gradyanı hesapladıktan sonra elde ettiğimiz ifade şöyledir:
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Python'daki algoritma şu şekildedir:
+Algoritmanın Python'daki görünümü şöyledir:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -70,26 +70,31 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Sonuç
 
-Bu derste, ikili sınıflandırma modeli olan perceptron hakkında bilgi edindiniz ve ağırlık vektörü kullanarak nasıl eğitileceğini öğrendiniz.
+Bu derste, ikili sınıflandırma modeli olan perceptronu ve onu bir ağırlık vektörü kullanarak nasıl eğiteceğinizi öğrendiniz.
 
-## 🚀 Meydan Okuma
+## 🚀 Meydan okuma
 
-Kendi perceptronunuzu oluşturmayı denemek isterseniz, [Microsoft Learn'deki bu laboratuvarı](https://docs.microsoft.com/en-us/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) deneyebilirsiniz. Bu laboratuvar, [Azure ML tasarımcısını](https://docs.microsoft.com/en-us/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste) kullanır.
+Kendi perceptronunuzu oluşturmayı denemek isterseniz, şu [İki Sınıflı Ortalama Perceptron bileşeni başvurusunu](https://learn.microsoft.com/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) şuradaki [Azure ML tasarım aracında](https://learn.microsoft.com/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
 
-## [Ders Sonrası Testi](https://ff-quizzes.netlify.app/en/ai/quiz/6)
+## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ai/quiz/6)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-Perceptronun bir oyuncak problemi ve gerçek hayat problemlerini nasıl çözebileceğini görmek ve öğrenmeye devam etmek için [Perceptron](Perceptron.ipynb) not defterine göz atabilirsiniz.
+Perceptronu hem basit bir problemi hem de gerçek yaşam problemlerini çözmek için nasıl kullanabileceğimizi görmek ve öğrenmeye devam etmek için şu adrese gidin: [Perceptron](Perceptron.ipynb) not defteri.
 
-İlginç bir [perceptron makalesi](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590) de mevcut.
+Ayrıca şu ilginç [perceptronlar hakkındaki makaleye](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590
+) de göz atabilirsiniz.
 
 ## [Ödev](lab/README.md)
 
-Bu derste, ikili sınıflandırma görevi için bir perceptron uyguladık ve bunu iki el yazısı rakamı arasında sınıflandırma yapmak için kullandık. Bu laboratuvarda, rakam sınıflandırma problemini tamamen çözmeniz isteniyor, yani verilen bir görüntünün en olası rakamını belirlemeniz gerekiyor.
+Bu derste, ikili sınıflandırma görevi için bir perceptron uyguladık ve onu iki el yazısı rakamı birbirinden ayırmak için kullandık. Bu laboratuvarda sizden rakam sınıflandırma problemini bütünüyle çözmeniz, yani verilen bir görüntünün hangi rakama karşılık gelme olasılığının en yüksek olduğunu belirlemeniz isteniyor.
 
-* [Talimatlar](lab/README.md)
-* [Not Defteri](lab/PerceptronMultiClass.ipynb)
+* [Yönergeler](lab/README.md)
+* [Not defteri](lab/PerceptronMultiClass.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

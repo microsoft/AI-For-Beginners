@@ -1,36 +1,35 @@
-# Współtwórz, tłumacząc lekcje
+# Tłumaczenia
 
-Zapraszamy do tłumaczenia lekcji w tym programie nauczania!
+Wszystkie tłumaczenia kursu AI for Beginners są automatycznie generowane przez [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) na podstawie angielskiego źródła. W tym repozytorium nikt nie tłumaczy ręcznie lekcji.
 
-## Wytyczne
+## Nie wprowadzaj ręcznych zmian
 
-W każdym folderze lekcji oraz folderze wprowadzenia do lekcji znajdują się pliki markdown z tłumaczeniami.
+Nie twórz, nie edytuj, nie zmieniaj nazw, nie przenoś ani nie usuwaj plików w tych miejscach:
 
-> Uwaga, prosimy nie tłumaczyć żadnego kodu w plikach z przykładami kodu; jedyne rzeczy do przetłumaczenia to README, zadania i quizy. Dziękujemy!
+- `translations/` i `translated_images/` w katalogu głównym repozytorium.
+- Każdy inny folder o nazwie `translations`, w tym `etc/quiz-app/src/assets/translations/`. Ten folder zawiera również wygenerowane dane quizów w języku angielskim.
+- Każdy plik, którego nazwa zawiera kod języka, na przykład `README.ja.md`.
 
-Przetłumaczone pliki powinny być nazwane według następującego schematu:
+Tłumacz ponownie generuje te pliki na podstawie angielskiego źródła, więc ręczna zmiana zostanie nadpisana, a wersje językowe zaczną się od siebie różnić. Pull request wprowadzający takie zmiany zostanie zamknięty z odesłaniem do tej strony.
 
-**README._[language]_.md**
+## Co zrobić zamiast tego
 
-gdzie _[language]_ to dwuliterowy kod języka zgodny ze standardem ISO 639-1 (np. `README.es.md` dla hiszpańskiego i `README.nl.md` dla niderlandzkiego).
+| Znaleziono | Co zrobić |
+|---|---|
+| Błąd w angielskiej lekcji, notatniku, zadaniu lub pytaniu quizowym | Popraw angielskie źródło w pull requeście tutaj. Tłumaczenia zostaną zaktualizowane automatycznie. Zobacz [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Błędne lub nienaturalne sformułowanie, nieprawidłowe formatowanie albo nieprzetłumaczony tekst w jednym z języków | Zgłoś problem w [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) i skorzystaj z formularza **Opinia o tłumaczeniu** . |
+| Prośba o dodanie nowego języka | Zgłoś problem w Azure/co-op-translator i skorzystaj z formularza **Prośba o obsługę języka** . Dostępne [języki](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) są tam wymienione. |
+| Quiz w aplikacji wygląda na błędny lub nieaktualny | Edytuj angielskie źródło `etc/quiz-src/questions-en.txt` i zaznacz to w pull requeście, aby opiekun repozytorium mógł ponownie wygenerować dane quizu. |
 
-**assignment._[language]_.md**
+## Pobierz kurs bez tłumaczeń
 
-Podobnie jak README, prosimy o tłumaczenie również zadań.
+Tłumaczenia stanowią większość plików w tym repozytorium. Aby sklonować repozytorium bez nich, skorzystaj z funkcji sparse checkout opisanej w sekcji „Obsługa wielu języków” w pliku [README](../README.md).
 
-**Quizy**
+Dziękujemy za pomoc wszystkim uczącym się, niezależnie od języka.
 
-1. Dodaj swoje tłumaczenie do aplikacji quizowej, dodając plik tutaj: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, stosując odpowiedni schemat nazewnictwa (en.json, fr.json). **Prosimy, nie lokalizuj słów 'true' ani 'false'. Dziękujemy!**
+---
 
-2. Dodaj kod swojego języka do rozwijanego menu w pliku App.vue aplikacji quizowej.
-
-3. Edytuj [plik index.js tłumaczeń](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) aplikacji quizowej, aby dodać swój język.
-
-4. Na koniec edytuj WSZYSTKIE linki do quizów w przetłumaczonych plikach README.md, aby wskazywały bezpośrednio na przetłumaczony quiz: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 zmienia się na https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**DZIĘKUJEMY**
-
-Naprawdę doceniamy Twój wysiłek!
-
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

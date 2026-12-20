@@ -1,16 +1,16 @@
 # NER
 
-Zadanie laboratoryjne z [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Zadanie laboratoryjne z [programu nauczania AI dla początkujących](https://github.com/microsoft/ai-for-beginners).
 
 ## Zadanie
 
-W tym laboratorium musisz wytrenować model rozpoznawania nazwanych jednostek (NER) dla terminów medycznych.
+W tym laboratorium należy wytrenować model rozpoznawania jednostek nazewniczych dla terminów medycznych.
 
 ## Zbiór danych
 
-Aby wytrenować model NER, potrzebujemy odpowiednio oznaczonego zbioru danych z jednostkami medycznymi. [Zbiór danych BC5CDR](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) zawiera oznaczone jednostki chorób i substancji chemicznych z ponad 1500 publikacji. Możesz pobrać ten zbiór danych po zarejestrowaniu się na ich stronie internetowej.
+Aby wytrenować model NER, potrzebujemy odpowiednio oznaczonego zbioru danych zawierającego jednostki medyczne. [zbiór danych BC5CDR](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) zawiera oznaczone jednostki chorobowe i chemiczne z ponad 1500 artykułów. Zbiór danych można pobrać po zarejestrowaniu się na stronie internetowej.
 
-Zbiór danych BC5CDR wygląda tak:
+Zbiór danych BC5CDR wygląda następująco:
 
 ```
 6794356|t|Tricuspid valve regurgitation and lithium carbonate toxicity in a newborn infant.
@@ -21,30 +21,34 @@ Zbiór danych BC5CDR wygląda tak:
 ...
 ```
 
-W tym zbiorze danych znajdują się tytuł i abstrakt publikacji w pierwszych dwóch liniach, a następnie poszczególne jednostki z określonymi pozycjami początkowymi i końcowymi w bloku tytuł+abstrakt. Oprócz typu jednostki, otrzymujesz identyfikator ontologii tej jednostki w ramach określonej ontologii medycznej.
+W tym zbiorze danych pierwsze dwa wiersze zawierają tytuł i streszczenie artykułu, a następnie wymienione są poszczególne jednostki wraz z pozycjami ich początku i końca w bloku tytułu i streszczenia. Oprócz typu jednostki otrzymujemy identyfikator ontologiczny tej jednostki w ramach wybranej ontologii medycznej.
 
-Będziesz musiał napisać trochę kodu w Pythonie, aby przekonwertować to na kodowanie BIO.
+Trzeba napisać kod w Pythonie, aby przekształcić te dane do kodowania BIO.
 
 ## Sieć
 
-Pierwsze podejście do NER można zrealizować za pomocą sieci LSTM, jak pokazano w naszym przykładzie podczas lekcji. Jednak w zadaniach NLP [architektura transformera](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), a w szczególności [modele językowe BERT](https://en.wikipedia.org/wiki/BERT_(language_model)), osiągają znacznie lepsze wyniki. Wstępnie wytrenowane modele BERT rozumieją ogólną strukturę języka i mogą być dostosowane do konkretnych zadań przy stosunkowo małych zbiorach danych i niskich kosztach obliczeniowych.
+Pierwszą próbę rozpoznawania jednostek nazewniczych można podjąć, używając sieci LSTM, jak w przykładzie z lekcji. Jednak w zadaniach NLP [architektura transformerowa](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), a konkretnie [modele językowe BERT](https://en.wikipedia.org/wiki/BERT_(language_model)) dają znacznie lepsze wyniki. Wstępnie wytrenowane modele BERT rozumieją ogólną strukturę języka i można je dostroić do konkretnych zadań przy użyciu stosunkowo niewielkich zbiorów danych i niewielkich zasobów obliczeniowych.
 
-Ponieważ planujemy zastosować NER w scenariuszu medycznym, warto użyć modelu BERT wytrenowanego na tekstach medycznych. Microsoft Research udostępnił wstępnie wytrenowany model o nazwie [PubMedBERT][PubMedBERT] ([publikacja][PubMedBERT-Pub]), który został dostosowany za pomocą tekstów z repozytorium [PubMed](https://pubmed.ncbi.nlm.nih.gov/).
+Ponieważ planujemy zastosować NER w medycynie, warto użyć modelu BERT wytrenowanego na tekstach medycznych. Microsoft Research udostępnił wstępnie wytrenowany model o nazwie [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (wcześniej nosił nazwę *PubMedBERT*; zobacz [publikację](https://arxiv.org/abs/2007.15779)). Został wstępnie wytrenowany od podstaw na streszczeniach z repozytorium [PubMed](https://pubmed.ncbi.nlm.nih.gov/) .
 
-Standardem w trenowaniu modeli transformera jest biblioteka [Hugging Face Transformers](https://huggingface.co/). Zawiera ona również repozytorium modeli wstępnie wytrenowanych przez społeczność, w tym PubMedBERT. Aby załadować i używać tego modelu, wystarczy kilka linijek kodu:
+De *facto* standardem trenowania modeli transformerowych jest biblioteka [Hugging Face Transformers](https://huggingface.co/) . Zawiera ona również repozytorium wstępnie wytrenowanych modeli utrzymywanych przez społeczność, w tym BiomedBERT. Aby załadować i używać tego modelu, wystarczy kilka linijek kodu:
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-To daje nam sam `model`, zbudowany do zadania klasyfikacji tokenów przy użyciu `classes` liczby klas, oraz obiekt `tokenizer`, który może dzielić tekst wejściowy na tokeny. Będziesz musiał przekonwertować zbiór danych na format BIO, uwzględniając tokenizację PubMedBERT. Możesz skorzystać z [tego fragmentu kodu w Pythonie](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) jako inspiracji.
+Daje nam to `model` sam model, zbudowany do zadania klasyfikacji tokenów z użyciem `classes` liczbę klas, a także `tokenizer` obiekt, który może dzielić tekst wejściowy na tokeny. Należy przekształcić zbiór danych do formatu BIO, uwzględniając tokenizację BiomedBERT. Możesz wykorzystać [ten fragment kodu w Pythonie](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) jako inspirację.
 
 ## Wnioski
 
-To zadanie jest bardzo zbliżone do rzeczywistego zadania, które możesz mieć, jeśli chcesz uzyskać więcej informacji z dużych ilości tekstów w języku naturalnym. W naszym przypadku możemy zastosować wytrenowany model do [zbioru danych dotyczącego publikacji związanych z COVID](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) i sprawdzić, jakie wnioski uda nam się wyciągnąć. [Ten wpis na blogu](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) oraz [ten artykuł](https://www.mdpi.com/2504-2289/6/1/4) opisują badania, które można przeprowadzić na tym korpusie publikacji za pomocą NER.
+To zadanie jest bardzo zbliżone do rzeczywistego zadania, które prawdopodobnie będziesz realizować, jeśli chcesz uzyskać więcej informacji z dużych zbiorów tekstów w języku naturalnym. W naszym przypadku możemy zastosować wytrenowany model do [zbioru danych obejmującego artykuły związane z COVID-19](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) i sprawdzić, jakie wnioski uda nam się wyciągnąć. [Ten wpis na blogu](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) i [ten artykuł naukowy](https://www.mdpi.com/2504-2289/6/1/4) opisują badania, które można przeprowadzić na tym korpusie artykułów z wykorzystaniem NER.
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy mieć na uwadze, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

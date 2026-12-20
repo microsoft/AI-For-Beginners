@@ -1,155 +1,159 @@
-# Çoklu-Ajan Sistemleri
+# Çok Etmenli Sistemler
 
-Zekayı elde etmenin olası yollarından biri, **ortaya çıkan** (veya **sinerjik**) yaklaşımdır. Bu yaklaşım, birçok nispeten basit ajanın birleşik davranışının, sistemin bir bütün olarak daha karmaşık (veya zeki) bir davranış sergilemesine yol açabileceği gerçeğine dayanır. Teorik olarak, bu yaklaşım [Kolektif Zeka](https://en.wikipedia.org/wiki/Collective_intelligence), [Emergentizm](https://en.wikipedia.org/wiki/Global_brain) ve [Evrimsel Sibernetik](https://en.wikipedia.org/wiki/Global_brain) ilkelerine dayanır. Bu ilkeler, üst düzey sistemlerin, alt düzey sistemlerin uygun şekilde birleştirilmesiyle bir tür ek değer kazandığını ifade eder (*metasistem geçişi ilkesi* olarak adlandırılır).
+Zekâya ulaşmanın olası yollarından biri, sözde **ortaya çıkan** (veya **sinerjik**) yaklaşımdır; bu yaklaşım, görece basit birçok etmenin birleşik davranışının genel olarak daha karmaşık (veya akıllı) bir sistem davranışı ortaya çıkarabileceği gerçeğine dayanır. Teorik olarak bu, şu ilkeler üzerine kuruludur: [Kolektif Zekâ](https://en.wikipedia.org/wiki/Collective_intelligence), [Ortaya Çıkışçılık](https://en.wikipedia.org/wiki/Emergentism) ve [Evrimsel Sibernetik](https://en.wikipedia.org/wiki/Global_brain), bu ilkeler, alt düzey sistemlerin uygun biçimde bir araya getirilmesiyle üst düzey sistemlerin bir tür katma değer kazandığını ileri sürer (sözde *metasistem geçişi ilkesi*).
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ai/quiz/45)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ai/quiz/45)
 
-**Çoklu-Ajan Sistemleri** yönelimi, 1990'larda internetin ve dağıtık sistemlerin büyümesine yanıt olarak yapay zekada ortaya çıkmıştır. Klasik yapay zeka ders kitaplarından biri olan [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), klasik yapay zekayı çoklu-ajan sistemleri perspektifinden ele alır.
+Yapay zekâdaki **Çok Etmenli Sistemler** yaklaşımı, İnternet'in ve dağıtık sistemlerin yaygınlaşmasına yanıt olarak 1990'larda ortaya çıktı. Klasik yapay zekâ ders kitaplarından biri olan [Yapay Zekâ: Modern Bir Yaklaşım](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), klasik yapay zekâyı çok etmenli sistemler açısından ele alır.
 
-Çoklu-ajan yaklaşımının merkezinde **Ajan** kavramı yer alır. Ajan, bir **çevrede** yaşayan, bu çevreyi algılayabilen ve üzerinde eylemde bulunabilen bir varlıktır. Bu oldukça geniş bir tanımdır ve birçok farklı türde ve sınıfta ajanlar olabilir:
+Çok etmenli yaklaşımın merkezinde **Etmen** kavramı yer alır: Bir **ortamda**, yaşayan, bu ortamı algılayabilen ve onun üzerinde eylemde bulunabilen bir varlık. Bu çok geniş bir tanımdır ve etmenlerin pek çok farklı türü ve sınıflandırması olabilir:
 
 * Akıl yürütme yeteneklerine göre:
-   - **Tepkisel** ajanlar genellikle basit istek-yanıt türü davranış sergiler
-   - **Düşünsel** ajanlar bir tür mantıksal akıl yürütme ve/veya planlama yetenekleri kullanır
-* Kodun çalıştığı yere göre:
-   - **Statik** ajanlar belirli bir ağ düğümünde çalışır
-   - **Mobil** ajanlar kodlarını ağ düğümleri arasında taşıyabilir
+   - **Tepkisel** etmenler genellikle basit bir istek-yanıt türü davranış sergiler
+   - **Müzakereci** etmenler bir tür mantıksal akıl yürütme ve/veya planlama yeteneklerinden yararlanır
+* Etmenin kodunu çalıştırdığı yere göre:
+   - **Statik** etmenler özel bir ağ düğümünde çalışır
+   - **Gezgin** etmenler kodlarını ağ düğümleri arasında taşıyabilir
 * Davranışlarına göre:
-   - **Pasif ajanlar** belirli hedeflere sahip değildir. Bu tür ajanlar dış uyaranlara tepki verebilir, ancak kendiliğinden eylem başlatmaz.
-   - **Aktif ajanlar** belirli hedeflere ulaşmaya çalışır
-   - **Bilişsel ajanlar** karmaşık planlama ve akıl yürütme içerir
+   - **Pasif etmenler** belirli hedeflere sahip değildir. Bu tür etmenler dış uyaranlara tepki verebilir, ancak kendi başlarına herhangi bir eylem başlatmazlar. 
+   - **Aktif etmenler** peşinden gittikleri bazı hedeflere sahiptir
+   - **Bilişsel etmenler** karmaşık planlama ve akıl yürütme içerir
 
-Günümüzde çoklu-ajan sistemleri birçok uygulamada kullanılmaktadır:
+Çok etmenli sistemler günümüzde birçok uygulamada kullanılıyor:
 
-* Oyunlarda, birçok oyuncu olmayan karakter bir tür yapay zeka kullanır ve zeki ajanlar olarak kabul edilebilir.
-* Video prodüksiyonunda, kalabalıkları içeren karmaşık 3D sahnelerin render edilmesi genellikle çoklu-ajan simülasyonu kullanılarak yapılır.
-* Sistem modellemede, karmaşık bir modelin davranışını simüle etmek için çoklu-ajan yaklaşımı kullanılır. Örneğin, çoklu-ajan yaklaşımı COVID-19 hastalığının dünya çapında yayılmasını tahmin etmek için başarıyla kullanılmıştır. Benzer bir yaklaşım, şehirdeki trafiği modellemek ve trafik kurallarındaki değişikliklere nasıl tepki verdiğini görmek için kullanılabilir.
-* Karmaşık otomasyon sistemlerinde, her cihaz bağımsız bir ajan olarak hareket edebilir, bu da tüm sistemi daha az monolitik ve daha sağlam hale getirir.
+* Oyunlarda, oyuncu olmayan birçok karakter bir tür yapay zekâ kullanır ve akıllı etmenler olarak kabul edilebilir
+* Video prodüksiyonunda, kalabalıkları içeren karmaşık 3B sahnelerin oluşturulması genellikle çok etmenli simülasyon kullanılarak yapılır
+* Sistem modellemede, karmaşık bir modelin davranışını simüle etmek için çok etmenli yaklaşımdan yararlanılır. Örneğin, COVID-19 hastalığının dünya çapında yayılmasını tahmin etmek için çok etmenli yaklaşım başarıyla kullanılmıştır. Benzer bir yaklaşım, kent içi trafiği modellemek ve trafik kurallarındaki değişikliklere nasıl tepki verdiğini görmek için kullanılabilir.
+* Karmaşık otomasyon sistemlerinde her cihaz bağımsız bir etmen gibi davranabilir; bu da sistemin bütününü daha az yekpare ve daha dayanıklı hâle getirir.
 
-Çoklu-ajan sistemlerine derinlemesine dalmayacağız, ancak **Çoklu-Ajan Modelleme** örneğini ele alacağız.
+Çok etmenli sistemleri derinlemesine incelemeye fazla zaman ayırmayacağız; ancak şu örneği ele alalım: **Çok Etmenli Modelleme**.
 
 ## NetLogo
 
-[NetLogo](https://ccl.northwestern.edu/netlogo/), [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) programlama dilinin değiştirilmiş bir versiyonuna dayanan bir çoklu-ajan modelleme ortamıdır. Bu dil, çocuklara programlama kavramlarını öğretmek için geliştirilmiştir ve **kaplumbağa** adlı bir ajanı kontrol etmenize olanak tanır. Kaplumbağa hareket edebilir ve arkasında bir iz bırakabilir. Bu, bir ajanın davranışını anlamak için oldukça görsel bir yol olan karmaşık geometrik şekiller oluşturmayı sağlar.
+[NetLogo](https://ccl.northwestern.edu/netlogo/) değiştirilmiş bir sürümüne dayalı çok etmenli modelleme ortamıdır: [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) programlama dili. Bu dil, çocuklara programlama kavramlarını öğretmek için geliştirilmiştir ve turtle adı verilen bir etmeni kontrol etmenize olanak tanır. **turtle**, hareket ederken arkasında bir iz bırakabilir. Böylece karmaşık geometrik şekiller oluşturulabilir; bu da bir etmenin davranışını anlamanın oldukça görsel bir yoludur.
 
-NetLogo'da `create-turtles` komutunu kullanarak birçok kaplumbağa oluşturabiliriz. Daha sonra tüm kaplumbağalara bazı eylemler yapmalarını emredebiliriz (aşağıdaki örnekte - 10 birim ileri hareket):
+NetLogo'da `create-turtles` komutunu kullanarak çok sayıda turtle oluşturabiliriz. Ardından tüm turtle'lara bazı eylemler yapmalarını söyleyebiliriz (aşağıdaki örnekte her turtle 10 adım ileri gider):
 
-```
+```netlogo
 create-turtles 10
 ask turtles [
   forward 10
 ]
 ```
 
-Tabii ki, tüm kaplumbağaların aynı şeyi yapması ilginç değildir, bu yüzden belirli bir noktanın yakınındaki kaplumbağalar gibi gruplara `ask` komutuyla emir verebiliriz. Ayrıca `breed [cats cat]` komutunu kullanarak farklı *türlerde* kaplumbağalar oluşturabiliriz. Burada `cat` bir türün adıdır ve hem tekil hem de çoğul kelimeyi belirtmemiz gerekir, çünkü farklı komutlar açıklık için farklı formlar kullanır.
+Elbette, tüm turtle'lar aynı şeyi yaptığında bu pek ilgi çekici olmaz; bu nedenle `ask` belirli bir noktanın yakınında bulunanlar gibi turtle grupları oluşturabiliriz. Ayrıca farklı *breeds* komutunu kullanarak farklı türlerde turtle'lar da oluşturabiliriz. Burada `breed [cats cat]` ise `cat` bir breed'in adıdır; farklı komutlarda açıklık sağlamak için farklı biçimler kullanıldığından hem tekil hem de çoğul sözcüğü belirtmemiz gerekir.
 
-> ✅ NetLogo dilini öğrenmeye dalmayacağız - ilgileniyorsanız, harika [Beginner's Interactive NetLogo Dictionary](https://ccl.northwestern.edu/netlogo/bind/) kaynağını ziyaret edebilirsiniz.
+> ✅ NetLogo dilini öğrenmeye burada girmeyeceğiz; daha fazlasını öğrenmek isterseniz şu harika kaynağı ziyaret edebilirsiniz: [Başlangıç Seviyesine Yönelik Etkileşimli NetLogo Sözlüğü](https://ccl.northwestern.edu/netlogo/bind/) kaynağından daha fazlasını öğrenebilirsiniz.
 
-NetLogo'yu [indirip](https://ccl.northwestern.edu/netlogo/download.shtml) kurarak deneyebilirsiniz.
+NetLogo'yu [indirip](https://ccl.northwestern.edu/netlogo/download.shtml) denemek için yükleyebilirsiniz.
 
 ### Modeller Kütüphanesi
 
-NetLogo'nun harika bir özelliği, deneyebileceğiniz çalışan modellerin bulunduğu bir kütüphaneye sahip olmasıdır. **File &rightarrow; Models Library** seçeneğine gidin ve birçok model kategorisi arasından seçim yapabilirsiniz.
+NetLogo'nun harika yanlarından biri, deneyebileceğiniz çalışan modellerden oluşan bir kütüphane içermesidir. Şuraya gidin: **File &rightarrow; Models Library**, ve aralarından seçim yapabileceğiniz pek çok model kategorisi göreceksiniz.
 
 <img alt="NetLogo Models Library" src="../../../../../translated_images/tr/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
 
-> Dmitry Soshnikov tarafından modeller kütüphanesi ekran görüntüsü
+> Dmitry Soshnikov'un modeller kütüphanesinden ekran görüntüsü
 
-Bir modeli açabilirsiniz, örneğin **Biology &rightarrow; Flocking**.
+Örneğin modellerden birini, **Biology &rightarrow; Flocking**.
 
-### Ana İlkeler
+### Temel İlkeler
 
-Modeli açtıktan sonra, ana NetLogo ekranına yönlendirilirsiniz. İşte sınırlı kaynaklar (ot) göz önüne alındığında kurtlar ve koyunların popülasyonunu açıklayan örnek bir model.
+Modeli açtıktan sonra NetLogo ana ekranına yönlendirilirsiniz. Aşağıda, sınırlı kaynaklar olan (otlar).
 
-![NetLogo Ana Ekran](../../../../../translated_images/tr/NetLogo-Main.32653711ec1a01b3.webp)
+![NetLogo Ana Ekranı](../../../../../translated_images/tr/NetLogo-Main.32653711ec1a01b3.webp)
 
-> Dmitry Soshnikov tarafından ekran görüntüsü
+> Dmitry Soshnikov'un ekran görüntüsü
 
 Bu ekranda şunları görebilirsiniz:
 
-* **Arayüz** bölümü, şunları içerir:
-  - Tüm ajanların yaşadığı ana alan
-  - Farklı kontroller: düğmeler, kaydırıcılar vb.
-  - Simülasyon parametrelerini göstermek için kullanabileceğiniz grafikler
-* **Kod** sekmesi, NetLogo programını yazabileceğiniz editörü içerir
+* Arayüz **bölümü** şunları içerir:
+  - Tüm etmenlerin bulunduğu ana alan
+  - Düğmeler, kaydırıcılar vb. çeşitli kontroller
+  - Simülasyon parametrelerini görüntülemek için kullanabileceğiniz grafikler
+* Kod **sekmesi** NetLogo programını yazabileceğiniz düzenleyiciyi içerir
 
-Çoğu durumda, arayüzde simülasyon durumunu başlatan bir **Setup** düğmesi ve yürütmeyi başlatan bir **Go** düğmesi bulunur. Bunlar, kodda aşağıdaki gibi görünen ilgili işleyiciler tarafından yönetilir:
+Çoğu durumda arayüzde bir **Setup** düğmesi bulunur; bu düğme simülasyon durumunu başlatır. Ayrıca yürütmeyi başlatan bir **Go** düğmesi vardır. Bunlar, kodda şöyle görünen ilgili işleyiciler tarafından yönetilir:
 
-```
-to go [
+```netlogo
+to go
 ...
-]
+end
 ```
 
-NetLogo'nun dünyası şu nesnelerden oluşur:
+NetLogo dünyası şu nesnelerden oluşur:
 
-* **Ajanlar** (kaplumbağalar), alan boyunca hareket edebilir ve bir şeyler yapabilir. Ajanlara `ask turtles [...]` sözdizimi kullanarak komut verirsiniz ve köşeli parantez içindeki kod, tüm ajanlar tarafından *kaplumbağa modunda* çalıştırılır.
-* **Yamalar**, ajanların yaşadığı alanın kare bölgeleridir. Aynı yamada bulunan tüm ajanlara başvurabilir veya yama renklerini ve diğer bazı özellikleri değiştirebilirsiniz. Ayrıca `ask patches` komutuyla yamalara bir şeyler yaptırabilirsiniz.
-* **Gözlemci**, dünyayı kontrol eden benzersiz bir ajandır. Tüm düğme işleyicileri *gözlemci modunda* çalıştırılır.
+* **Etmenler** (turtle'lar) alan boyunca hareket edebilen ve bir şeyler yapabilen etmenlerdir. Etmenlere şu sözdizimini kullanarak komut verirsiniz: `ask turtles [...]` sözdizimi; parantez içindeki kod, *turtle kipindeki*.
+* **Yamalar** etmenlerin üzerinde yaşadığı kare biçimli alanlardır. Aynı yama üzerindeki tüm etmenlere başvurabilir veya yama renklerini ve başka bazı özellikleri değiştirebilirsiniz. Ayrıca bir şeyler yapmak için `ask patches` komutunu da kullanabilirsiniz.
+* **Gözlemci** dünyayı kontrol eden benzersiz bir etmendir. Tüm düğme işleyicileri *gözlemci kipinde*.
 
-> ✅ Çoklu-ajan ortamının güzelliği, kaplumbağa modunda veya yama modunda çalışan kodun tüm ajanlar tarafından aynı anda paralel olarak çalıştırılmasıdır. Böylece, az miktarda kod yazarak ve bireysel bir ajanın davranışını programlayarak, simülasyon sisteminin bir bütün olarak karmaşık davranışını oluşturabilirsiniz.
+> **Not:** NetLogo'da, `ask` bir gruptaki her etmen için komutları (örneğin tüm turtle'lar gibi) aynı anda değil, rastgele bir sırayla teker teker yürütür. Sıra sonuçları etkileyebilir (bkz. [NetLogo programlama kılavuzu](https://docs.netlogo.org/programming.html#ask)). Buna rağmen, tek tek etmenler için az miktarda kod yazmak bile simülasyonun genelinde karmaşık davranışlar oluşturmak için yeterlidir.
 
-### Sürü Davranışı
+### Sürü hâlinde uçuş
 
-Çoklu-ajan davranışına bir örnek olarak **[Sürü Davranışı](https://en.wikipedia.org/wiki/Flocking_(behavior))**'nı ele alalım. Sürü davranışı, kuş sürülerinin uçuşuna çok benzeyen karmaşık bir desendir. Onları uçarken izlediğinizde, bir tür kolektif algoritmayı takip ettiklerini veya bir tür *kolektif zekaya* sahip olduklarını düşünebilirsiniz. Ancak, bu karmaşık davranış, her bireysel ajanın (bu durumda bir *kuş*) yalnızca kısa mesafedeki diğer ajanları gözlemlemesi ve üç basit kurala uymasıyla ortaya çıkar:
+Çok etmenli davranışa örnek olarak **[Sürü hâlinde uçuşu](https://en.wikipedia.org/wiki/Flocking_(behavior))**. ele alalım. Bu, kuş sürülerinin uçuş biçimine çok benzeyen karmaşık bir örüntüdür. Uçuşlarını izlerken bir tür kolektif algoritmayı izlediklerini ya da bir tür *kolektif zekâya*. sahip olduklarını düşünebilirsiniz. Ancak bu karmaşık davranış, her bir etmenin (bu örnekte bir *kuşun*) yalnızca yakınındaki bazı etmenleri gözlemlemesi ve üç basit kuralı izlemesiyle ortaya çıkar:
 
-* **Hizalanma** - komşu ajanların ortalama yönüne doğru yönelir
-* **Uyum** - komşuların ortalama konumuna doğru yönelmeye çalışır (*uzun mesafeli çekim*)
-* **Ayrılma** - diğer kuşlara çok yaklaştığında uzaklaşmaya çalışır (*kısa mesafeli itme*)
+* **Hizalanma** - komşu etmenlerin ortalama yönüne doğru yönelir
+* **Bir araya gelme** - komşularının ortalama konumuna doğru yönelmeye çalışır (*uzun menzilli çekim*)
+* **Ayrılma** - diğer kuşlara fazla yaklaştığında onlardan uzaklaşmaya çalışır (*kısa menzilli itme*)
 
-Sürü davranışı örneğini çalıştırabilir ve davranışı gözlemleyebilirsiniz. Ayrıca, her kuşun ne kadar uzağı görebileceğini tanımlayan *görüş mesafesi* veya *ayrılma derecesi* gibi parametreleri ayarlayabilirsiniz. Görüş mesafesini 0'a düşürdüğünüzde, tüm kuşlar kör olur ve sürü davranışı durur. Ayrılmayı 0'a düşürdüğünüzde, tüm kuşlar düz bir çizgide toplanır.
+Sürü hâlinde uçuş örneğini çalıştırıp davranışı gözlemleyebilirsiniz. Ayrıca *ayrılma derecesi*, veya *görüş menzili*, gibi parametreleri ayarlayabilirsiniz; bu parametre, her kuşun ne kadar uzağı görebildiğini belirler. Görüş menzilini 0'a düşürürseniz tüm kuşların körleştiğini ve sürü hâlinde uçuşun durduğunu unutmayın. Ayrılmayı 0'a düşürürseniz tüm kuşlar düz bir çizgide toplanır.
 
-> ✅ **Kod** sekmesine geçin ve sürü davranışının üç kuralının (hizalanma, uyum ve ayrılma) kodda nerede uygulandığını görün. Sadece görüş alanındaki ajanlara nasıl başvurduğumuza dikkat edin.
+> ✅ **Kod** sekmesine geçip sürü hâlinde uçuşun üç kuralının (hizalanma, bir araya gelme ve ayrılmanın) kodda nerede uygulandığını görün. Yalnızca görüş alanındaki etmenlere nasıl başvurduğumuza dikkat edin.
 
-### Görülecek Diğer Modeller
+### İncelenecek Diğer Modeller
 
 Deneyebileceğiniz birkaç ilginç model daha var:
 
-* **Art &rightarrow; Fireworks**, bir havai fişeğin bireysel ateş akışlarının kolektif davranışı olarak nasıl düşünülebileceğini gösterir.
-* **Social Science &rightarrow; Traffic Basic** ve **Social Science &rightarrow; Traffic Grid**, trafik ışıklarıyla veya olmadan 1D ve 2D Grid'deki şehir trafiği modelini gösterir. Simülasyondaki her araba şu kuralları takip eder:
-   - Önündeki alan boşsa - hızlan (belirli bir maksimum hıza kadar)
-   - Önündeki engeli görürse - fren yap (ve bir sürücünün ne kadar uzağı görebileceğini ayarlayabilirsiniz)
-* **Social Science &rightarrow; Party**, bir kokteyl partisinde insanların nasıl gruplar oluşturduğunu gösterir. Grubun mutluluğunun en hızlı artışına yol açan parametre kombinasyonunu bulabilirsiniz.
+* **Sanat &rightarrow; Havai Fişekler** bir havai fişeğin, tek tek ateş akımlarının kolektif davranışı olarak nasıl düşünülebileceğini gösterir
+* **Sosyal Bilimler &rightarrow; Temel Trafik** ve **Sosyal Bilimler &rightarrow; Trafik Izgarası** trafik ışıkları olan veya olmayan 1B ve 2B ızgaralardaki kent trafiği modelini gösterir. Simülasyondaki her araba şu kuralları izler:
+   - Önündeki alan boşsa hızlanır (belirli bir azami hıza kadar)
+   - Önünde engel görürse fren yapar (ve sürücünün ne kadar uzağı görebileceğini ayarlayabilirsiniz)
+* **Sosyal Bilimler &rightarrow; Parti** insanların bir kokteyl partisinde nasıl gruplaştığını gösterir. Grubun mutluluğunun en hızlı artmasını sağlayan parametre bileşimini bulabilirsiniz.
 
-Bu örneklerden de görebileceğiniz gibi, çoklu-ajan simülasyonları, aynı veya benzer mantığı takip eden bireylerden oluşan karmaşık bir sistemin davranışını anlamanın oldukça yararlı bir yolu olabilir. Ayrıca bilgisayar oyunlarındaki [NPC'ler](https://en.wikipedia.org/wiki/NPC) gibi sanal ajanları veya 3D animasyonlu dünyalardaki ajanları kontrol etmek için kullanılabilir.
+Bu örneklerden de görebileceğiniz gibi, çok etmenli simülasyonlar aynı veya benzer mantığı izleyen bireylerden oluşan karmaşık bir sistemin davranışını anlamak için oldukça yararlı olabilir. Ayrıca bilgisayar oyunlarındaki [NPC'ler](https://en.wikipedia.org/wiki/NPC) veya 3B animasyonlu dünyalardaki etmenler gibi sanal etmenleri kontrol etmek için de kullanılabilir.
 
-## Düşünsel Ajanlar
+## Müzakereci Etmenler
 
-Yukarıda açıklanan ajanlar oldukça basittir ve çevredeki değişikliklere bir tür algoritma kullanarak tepki verir. Bu tür ajanlar **tepkisel ajanlar** olarak adlandırılır. Ancak, bazen ajanlar akıl yürütüp eylemlerini planlayabilir, bu durumda **düşünsel** olarak adlandırılırlar.
+Yukarıda açıklanan etmenler oldukça basittir; bir tür algoritma kullanarak ortamdaki değişikliklere tepki verirler. Bu nedenle bunlar **tepkisel etmenlerdir**. Ancak etmenler bazen akıl yürütebilir ve eylemlerini planlayabilir; bu durumda onlara **müzakereci**.
 
-Tipik bir örnek, bir insanın tatil turu rezervasyonu yapmak için bir talimat verdiği kişisel bir ajandır. İnternette yaşayan birçok ajan olduğunu varsayalım, bu ajanlar ona yardımcı olabilir. Bu durumda, diğer ajanlarla iletişim kurarak hangi uçuşların mevcut olduğunu, farklı tarihler için otel fiyatlarını öğrenmeli ve en iyi fiyatı müzakere etmeye çalışmalıdır. Tatil planı tamamlandığında ve sahibi tarafından onaylandığında, rezervasyon işlemini gerçekleştirebilir.
+denir. Varsayımsal bir örnek, bir gezi planlaması istenen kişisel bir etmendir. Kullanmasına izin verilen havayolu ve otel etmenleri gibi diğer etmenlerle iletişime geçerek uygun uçuşları ve otel fiyatlarını bulabilir ve iyi bir fiyat için pazarlık etmeye çalışabilir. Herhangi bir rezervasyon veya ödeme yapmadan önce planı sahibine göstermeli ve açık onayını beklemelidir. Erişimi ve eylemleri, görevin gerektirdikleriyle sınırlı olmalıdır.
 
-Bunu yapmak için ajanların **iletişim kurması** gerekir. Başarılı iletişim için şunlara ihtiyaç duyarlar:
+Bunu yapabilmek için etmenlerin **iletişim kurması**. gerekir. Başarılı bir iletişim için şunlara ihtiyaçları vardır:
 
-* [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) ve [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML) gibi **bilgi alışverişi için standart diller**. Bu diller [Konuşma Eylemi teorisi](https://en.wikipedia.org/wiki/Speech_act) temel alınarak tasarlanmıştır.
-* Bu diller ayrıca farklı **müzayede türlerine** dayalı **müzakere protokollerini** içermelidir.
-* Aynı kavramlara başvurabilmeleri ve anlamlarını bilmeleri için **ortak bir ontoloji** kullanmaları gerekir.
-* Farklı ajanların neler yapabileceğini **keşfetmek** için bir yol, yine bir tür ontolojiye dayalı olmalıdır.
+* Bilgi alışverişi için bazı **standart diller**, örneğin [Bilgi Değişim Biçimi](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) ve [Bilgi Sorgulama ve İşleme Dili](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Bu diller [Söz Edimi kuramı](https://en.wikipedia.org/wiki/Speech_act).
+* temel alınarak tasarlanmıştır. Ayrıca bu dillerde bazı **müzakere protokolleri**, bulunmalı ve bu protokoller farklı **açık artırma türlerine**.
+* dayanmalıdır. Ayrıca kullanılacak **ortak bir ontoloji** bulunmalıdır; böylece etmenler, anlamlarını bilerek aynı kavramlara başvurabilir.
+* Farklı etmenlerin neler yapabildiğini **keşfetmenin** bir yolu da, yine bir tür ontolojiye dayanmalıdır
 
-Düşünsel ajanlar, tepkisel ajanlardan çok daha karmaşıktır çünkü sadece çevredeki değişikliklere tepki vermekle kalmaz, aynı zamanda *eylemleri başlatabilmelidir*. Düşünsel ajanlar için önerilen mimarilerden biri, inanç-arzu-niyet (Belief-Desire-Intention, BDI) ajanıdır:
+Müzakereci etmenler tepkisel etmenlerden çok daha karmaşıktır; çünkü yalnızca ortamdaki değişikliklere tepki vermez, aynı zamanda *eylemler* başlatabilmeleri de gerekir. Müzakereci etmenler için önerilen mimarilerden biri, İnanç-Arzu-Niyet adı verilen (BDI) etmen mimarisidir:
 
-* **İnançlar**, bir ajanın çevresi hakkındaki bilgi setini oluşturur. Bu, bir bilgi tabanı veya bir ajanın çevredeki belirli bir duruma uygulayabileceği kurallar kümesi olarak yapılandırılabilir.
-* **Arzular**, bir ajanın yapmak istediği şeyleri, yani hedeflerini tanımlar. Örneğin, yukarıdaki kişisel asistan ajanın hedefi bir tur rezervasyonu yapmakken, bir otel ajanın hedefi karı maksimize etmektir.
-* **Niyetler**, bir ajanın hedeflerine ulaşmak için planladığı belirli eylemlerdir. Eylemler genellikle çevreyi değiştirir ve diğer ajanlarla iletişim kurmayı sağlar.
+* **İnançlar** etmenin ortamına ilişkin bir bilgi kümesi oluşturur. Bu bilgi, bir bilgi tabanı veya etmenin ortamdaki belirli bir duruma uygulayabileceği kurallar kümesi olarak yapılandırılabilir.
+* **Arzular** etmenin ne yapmak istediğini, yani hedeflerini tanımlar. Örneğin, yukarıda sözü edilen kişisel asistan etmeninin hedefi, sahibinin onaylayacağı bir gezi planlamak; otel etmeninin hedefi ise kârı en üst düzeye çıkarmaktır.
+* **Niyetler** etmenin hedeflerine ulaşmak için planladığı belirli eylemlerdir. Eylemler genellikle ortamı değiştirir ve diğer etmenlerle iletişim kurulmasına yol açar.
 
-Çoklu-ajan sistemleri oluşturmak için kullanılabilecek bazı platformlar mevcuttur, örneğin [JADE](https://jade.tilab.com/). [Bu makale](https://arxiv.org/ftp/arxiv/papers/2007/2007.08961.pdf), çoklu-ajan platformlarının bir incelemesini, çoklu-ajan sistemlerinin kısa bir tarihçesini ve farklı kullanım senaryolarını içermektedir.
+Çok etmenli sistemler oluşturmak için kullanılabilecek bazı platformlar vardır; örneğin [JADE](https://jade.tilab.com/). [Bu makale](https://arxiv.org/pdf/2007.08961) çok etmenli platformları, çok etmenli sistemlerin kısa tarihçesi ve farklı kullanım senaryolarıyla birlikte ele alan bir inceleme sunar.
 
 ## Sonuç
 
-Çoklu-ajan sistemleri çok farklı biçimler alabilir ve birçok farklı uygulamada kullanılabilir. 
-Hepsi bireysel bir ajanın daha basit davranışına odaklanır ve **sinerjik etki** sayesinde genel sistemin daha karmaşık davranışını elde eder.
+Çok etmenli sistemler çok farklı biçimlerde olabilir ve pek çok farklı uygulamada kullanılabilir. 
+Bu sistemlerin tümü, genellikle tek bir etmenin daha basit davranışlarına odaklanır ve genel sistemin daha karmaşık davranışını **sinerjik etki**.
 
 ## 🚀 Meydan Okuma
 
-Bu dersi gerçek dünyaya taşıyın ve bir sorunu çözebilecek bir çoklu-ajan sistemi kavramsallaştırmayı deneyin. Örneğin, bir çoklu-ajan sistemi okul servisi güzergahını optimize etmek için ne yapmalıdır? Bir fırında nasıl çalışabilir?
+Bu dersi gerçek dünyaya taşıyın ve bir problemi çözebilecek çok etmenli bir sistemi kavramsallaştırmaya çalışın. Örneğin, bir okul otobüsü güzergâhını en iyi hâle getirmek için çok etmenli bir sistemin neler yapması gerekir? Bir fırında nasıl çalışabilir?
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ai/quiz/46)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ai/quiz/46)
 
-## İnceleme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-Bu tür sistemlerin endüstride kullanımını inceleyin. Üretim veya video oyun endüstrisi gibi bir alan seçin ve çoklu-ajan sistemlerinin benzersiz sorunları nasıl çözebileceğini keşfedin.
+Bu tür sistemlerin sektördeki kullanımını inceleyin. Üretim veya video oyunu sektörü gibi bir alan seçin ve çok etmenli sistemlerin özgün sorunları çözmek için nasıl kullanılabileceğini araştırın.
 
 ## [NetLogo Ödevi](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,107 +1,107 @@
-# Reprezentacja Wiedzy i Systemy Eksperckie
+# Reprezentacja wiedzy i systemy ekspertowe
 
-![Podsumowanie treści Symbolicznej AI](../../../../translated_images/pl/ai-symbolic.715a30cb610411a6.webp)
+![Podsumowanie treści dotyczących symbolicznej AI](../../../../translated_images/pl/ai-symbolic.715a30cb610411a6.webp)
 
-> Sketchnote autorstwa [Tomomi Imura](https://twitter.com/girlie_mac)
+> Sketchnote autorstwa [Tomomi Imury](https://twitter.com/girlie_mac)
 
-Poszukiwanie sztucznej inteligencji opiera się na dążeniu do wiedzy, aby rozumieć świat podobnie jak ludzie. Ale jak można to osiągnąć?
+Poszukiwanie sztucznej inteligencji opiera się na dążeniu do zdobycia wiedzy, aby rozumieć świat podobnie jak ludzie. Jak jednak można to osiągnąć?
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-Na początku rozwoju AI popularne było podejście odgórne do tworzenia inteligentnych systemów (omówione w poprzedniej lekcji). Chodziło o wydobycie wiedzy od ludzi do formy czytelnej dla maszyn, a następnie użycie jej do automatycznego rozwiązywania problemów. To podejście opierało się na dwóch głównych ideach:
+We wczesnych latach rozwoju AI popularne było podejście odgórne do tworzenia inteligentnych systemów (omówione w poprzedniej lekcji) Polegało ono na wydobyciu wiedzy od ludzi i zapisaniu jej w formie czytelnej maszynowo, a następnie wykorzystaniu jej do automatycznego rozwiązywania problemów. Podejście to opierało się na dwóch głównych założeniach:
 
 * Reprezentacja wiedzy
 * Wnioskowanie
 
 ## Reprezentacja wiedzy
 
-Jednym z ważnych pojęć w Symbolicznej AI jest **wiedza**. Ważne jest, aby odróżnić wiedzę od *informacji* lub *danych*. Na przykład można powiedzieć, że książki zawierają wiedzę, ponieważ można studiować książki i stać się ekspertem. Jednak to, co książki zawierają, to w rzeczywistości *dane*, a przez czytanie książek i integrację tych danych z naszym modelem świata przekształcamy dane w wiedzę.
+Jednym z ważnych pojęć w symbolicznej AI jest **wiedza**. Ważne jest odróżnienie wiedzy od *informacji* lub *danych*. Można na przykład powiedzieć, że książki zawierają wiedzę, ponieważ można je studiować i zostać ekspertem. Jednak to, co zawierają książki, nazywa się w rzeczywistości *danymi*, a czytając książki i włączając te dane do naszego modelu świata, przekształcamy je w wiedzę.
 
-> ✅ **Wiedza** to coś, co jest zawarte w naszej głowie i reprezentuje nasze rozumienie świata. Otrzymujemy ją poprzez aktywny proces **uczenia się**, który integruje kawałki informacji, które otrzymujemy, z naszym aktywnym modelem świata.
+> ✅ **Wiedza** to coś, co znajduje się w naszych głowach i odzwierciedla nasze rozumienie świata. Jest zdobywana w aktywnym procesie **uczenia się** , który włącza otrzymywane przez nas informacje do naszego aktywnego modelu świata.
 
-Najczęściej nie definiujemy wiedzy ściśle, ale wyrównujemy ją z innymi pokrewnymi pojęciami za pomocą [piramidy DIKW](https://en.wikipedia.org/wiki/DIKW_pyramid). Zawiera ona następujące pojęcia:
+Najczęściej nie definiujemy ściśle wiedzy, lecz łączymy ją z innymi pokrewnymi pojęciami za pomocą [piramidy DIKW](https://en.wikipedia.org/wiki/DIKW_pyramid). Obejmuje ona następujące pojęcia:
 
-* **Dane** to coś reprezentowanego w nośnikach fizycznych, takich jak tekst pisany lub słowa mówione. Dane istnieją niezależnie od ludzi i mogą być przekazywane między ludźmi.
-* **Informacja** to sposób, w jaki interpretujemy dane w naszej głowie. Na przykład, kiedy słyszymy słowo *komputer*, mamy pewne pojęcie, czym on jest.
-* **Wiedza** to informacja zintegrowana z naszym modelem świata. Na przykład, gdy nauczymy się, co to jest komputer, zaczynamy mieć pewne wyobrażenia o tym, jak działa, ile kosztuje i do czego można go używać. Ta sieć powiązanych pojęć tworzy naszą wiedzę.
-* **Mądrość** to jeszcze jeden poziom naszego rozumienia świata i reprezentuje *meta-wiedzę*, np. pewne pojęcia o tym, jak i kiedy wiedza powinna być używana.
+* **Dane** to coś, co jest reprezentowane na nośnikach fizycznych, na przykład jako tekst pisany lub słowa mówione. Dane istnieją niezależnie od ludzi i mogą być przekazywane między nimi.
+* **Informacja** to sposób, w jaki interpretujemy dane w naszych głowach. Na przykład, gdy słyszymy słowo *komputer*, , wiemy mniej więcej, co ono oznacza.
+* **Wiedza** to informacje włączone do naszego modelu świata. Na przykład, gdy dowiemy się, czym jest komputer, zaczynamy mieć pewne wyobrażenie o tym, jak działa, ile kosztuje i do czego można go używać. Ta sieć powiązanych ze sobą pojęć tworzy naszą wiedzę.
+* **Mądrość** to kolejny poziom naszego rozumienia świata, który odzwierciedla *metawiedzę*, , np. pewne pojęcie o tym, jak i kiedy należy wykorzystywać wiedzę.
 
-<img src="../../../../translated_images/pl/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/pl/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
-*Obraz [z Wikipedii](https://commons.wikimedia.org/w/index.php?curid=37705247), autor Longlivetheux - własna praca, na licencji CC BY-SA 4.0*
+*Obraz [z Wikipedii](https://commons.wikimedia.org/w/index.php?curid=37705247), autor: Longlivetheux – praca własna, CC BY-SA 4.0*
 
-Problematyka **reprezentacji wiedzy** polega zatem na znalezieniu skutecznego sposobu przedstawienia wiedzy w komputerze w formie danych, aby mogła być automatycznie wykorzystywana. Można to zobaczyć jako spektrum:
+Zatem problem **reprezentacji wiedzy** polega na znalezieniu skutecznego sposobu przedstawienia wiedzy w komputerze w postaci danych, tak aby można ją było automatycznie wykorzystać. Można to przedstawić jako kontinuum:
 
-![Spektrum reprezentacji wiedzy](../../../../translated_images/pl/knowledge-spectrum.b60df631852c0217.webp)
+![Kontinuum reprezentacji wiedzy](../../../../translated_images/pl/knowledge-spectrum.b60df631852c0217.webp)
 
-> Obraz autorstwa [Dmitry Soshnikov](http://soshnikov.com)
+> Obraz autorstwa [Dmitrija Soshnikova](http://soshnikov.com)
 
-* Po lewej stronie znajdują się bardzo proste typy reprezentacji wiedzy, które mogą być efektywnie używane przez komputery. Najprostszy to algorytmiczny, gdy wiedza jest reprezentowana przez program komputerowy. Nie jest to jednak najlepszy sposób reprezentacji wiedzy, ponieważ nie jest elastyczny. Wiedza w naszej głowie często nie jest algorytmiczna.
-* Po prawej stronie są reprezentacje takie jak tekst naturalny. Jest on najsilniejszy, ale nie może być używany do automatycznego wnioskowania.
+* Po lewej stronie znajdują się bardzo proste typy reprezentacji wiedzy, które komputery mogą skutecznie wykorzystywać. Najprostszą z nich jest reprezentacja algorytmiczna, w której wiedza jest zapisana jako program komputerowy. Nie jest to jednak najlepszy sposób reprezentowania wiedzy, ponieważ jest mało elastyczny. Wiedza w naszych głowach często nie ma postaci algorytmicznej.
+* Po prawej stronie znajdują się reprezentacje takie jak tekst w języku naturalnym. Są one najpotężniejsze, ale nie można ich używać do automatycznego wnioskowania.
 
-> ✅ Pomyśl przez moment o tym, jak reprezentujesz wiedzę w swojej głowie i przekształcasz ją w notatki. Czy istnieje jakiś konkretny format, który dobrze Ci służy, pomagając w zapamiętywaniu?
+> ✅ Zastanów się przez chwilę, jak reprezentujesz wiedzę w swojej głowie i przekształcasz ją w notatki. Czy istnieje jakiś format, który pomaga ci ją zapamiętywać?
 
-## Klasyfikacja reprezentacji wiedzy w komputerach
+## Klasyfikacja komputerowych reprezentacji wiedzy
 
-Możemy klasyfikować różne metody komputerowej reprezentacji wiedzy w następujące kategorie:
+Różne metody komputerowej reprezentacji wiedzy możemy podzielić na następujące kategorie:
 
-* **Reprezentacje sieciowe** opierają się na fakcie, że mamy sieć powiązanych ze sobą pojęć w naszej głowie. Możemy spróbować odtworzyć takie same sieci jako graf w komputerze - tzw. **sieć semantyczną**.
+* **Reprezentacje sieciowe** opierają się na fakcie, że w naszych głowach istnieje sieć powiązanych ze sobą pojęć. Możemy spróbować odtworzyć takie sieci w komputerze w postaci grafu, czyli tak zwanej **sieci semantycznej**.
 
-1. **Trójki obiekt-atrybut-wartość** lub **pary atrybut-wartość**. Ponieważ graf może być reprezentowany w komputerze jako lista węzłów i krawędzi, możemy przedstawić sieć semantyczną jako listę trójek, zawierających obiekty, atrybuty i wartości. Na przykład budujemy następujące trójki dotyczące języków programowania:
+1. **trójki obiekt–atrybut–wartość** lub **pary atrybut–wartość**. Ponieważ graf można przedstawić w komputerze jako listę węzłów i krawędzi, sieć semantyczną możemy zapisać jako listę trójek zawierających obiekty, atrybuty i wartości. Na przykład utwórzmy następujące trójki dotyczące języków programowania:
 
 Obiekt | Atrybut | Wartość
--------|---------|--------
-Python | jest | językiem nie typowanym
-Python | wynalazł | Guido van Rossum
-Python | składnia bloku | wcięcia
-język nie typowany | nie ma | definicji typów
+-------|-----------|------
+Python | jest | językiem o typowaniu dynamicznym
+Python | został stworzony przez | Guido van Rossuma
+Python | składnia bloków | wcięcia
+język o typowaniu dynamicznym | wiąże | typy z wartościami w czasie wykonywania
 
-> ✅ Pomyśl, jak trójki mogą być użyte do reprezentacji innych typów wiedzy.
+> ✅ Zastanów się, jak można wykorzystać trójki do reprezentowania innych rodzajów wiedzy.
 
-2. **Reprezentacje hierarchiczne** podkreślają fakt, że często tworzymy w hierarchię obiektów w naszej głowie. Na przykład wiemy, że kanarek to ptak, a wszystkie ptaki mają skrzydła. Mamy także pewne pojęcie o kolorze kanarka i prędkości jego lotu.
+2. **Reprezentacje hierarchiczne** podkreślają fakt, że często tworzymy w głowach hierarchię obiektów. Na przykład wiemy, że kanarek jest ptakiem, a wszystkie ptaki mają skrzydła. Mamy też pewne wyobrażenie o tym, jakiego koloru zwykle jest kanarek i z jaką prędkością lata.
 
-   - **Reprezentacja ramowa** opiera się na reprezentowaniu każdego obiektu lub klasy obiektów jako **ramki**, która zawiera **sloty**. Sloty mają możliwe domyślne wartości, ograniczenia wartości lub przechowywane procedury, które można wywołać, by uzyskać wartość slotu. Wszystkie ramki tworzą hierarchię podobną do hierarchii obiektów w programowaniu obiektowym.
-   - **Scenariusze** to specjalny rodzaj ramek, które reprezentują złożone sytuacje rozwijające się w czasie.
+   - **Reprezentacja ramowa** opiera się na przedstawieniu każdego obiektu lub klasy obiektów jako **ramy** zawierającej **pola**. Pola mogą mieć możliwe wartości domyślne, ograniczenia wartości lub zapisane procedury, które można wywołać, aby uzyskać wartość pola. Wszystkie ramy tworzą hierarchię podobną do hierarchii obiektów w językach programowania obiektowego.
+   - **Scenariusze** to szczególny rodzaj ram reprezentujących złożone sytuacje, które mogą rozwijać się w czasie.
 
 **Python**
 
-Slot | Wartość | Wartość domyślna | Przedział |
------|---------|------------------|-----------|
+Pole | Wartość | Wartość domyślna | Zakres |
+-----|-------|---------------|----------|
 Nazwa | Python | | |
-Jest | Język nie typowany | | |
-Styl zapisu zmiennych | | CamelCase | |
-Długość programu | | | 5-5000 linii |
-Składnia bloku | Wcięcie | | |
+Jest rodzajem | języka o typowaniu dynamicznym | | |
+Wielkość liter w nazwach zmiennych | | CamelCase | |
+Długość programu | | | 5–5000 wierszy |
+Składnia bloków | Wcięcia | | |
 
-3. **Reprezentacje proceduralne** opierają się na reprezentowaniu wiedzy jako listy działań, które mogą zostać wykonane, gdy zajdzie określony warunek.
-   - Reguły produkcji to instrukcje typu jeśli-to, które pozwalają nam wyciągać wnioski. Na przykład lekarz może mieć regułę mówiącą, że **JEŚLI** pacjent ma wysoką gorączkę **LUB** wysoki poziom białka C-reaktywnego w badaniu krwi, **TO** ma zapalenie. Po spełnieniu jednego z warunków możemy wyciągnąć wniosek o zapaleniu i wykorzystać go w dalszym wnioskowaniu.
-   - Algorytmy można również uznać za formę reprezentacji proceduralnej, chociaż prawie nigdy nie są one używane bezpośrednio w systemach opartych na wiedzy.
+3. **Reprezentacje proceduralne** opierają się na przedstawieniu wiedzy jako listy działań, które można wykonać po wystąpieniu określonego warunku.
+   - Reguły produkcyjne to instrukcje „jeśli–to”, które pozwalają nam wyciągać wnioski. Przykładowa reguła mogłaby brzmieć: **JEŚLI** zwierzę ma pióra **TO** zaklasyfikuj je jako ptaka. Reguły stosowane w rzeczywistych sytuacjach mają zwykle wyjątki, dlatego eksperci muszą je sprawdzić, zanim system zacznie na nich polegać.
+   - Algorytmy można uznać za inną formę reprezentacji proceduralnej, choć w systemach opartych na wiedzy prawie nigdy nie są używane bezpośrednio.
 
-4. **Logika** została pierwotnie zaproponowana przez Arystotelesa jako sposób reprezentacji uniwersalnej wiedzy ludzkiej.
-   - Logika predykatów jako teoria matematyczna jest zbyt bogata, by była obliczalna, dlatego zwykle używa się jej podzbioru, jak np. klauzule Horna używane w Prologu.
-   - Logika opisowa (Descriptive Logic) to rodzina systemów logicznych używanych do reprezentacji i wnioskowania o hierarchiach obiektów oraz rozproszonych reprezentacjach wiedzy, takich jak *semantyczny web*.
+4. **Logika** została pierwotnie zaproponowana przez Arystotelesa jako sposób reprezentowania uniwersalnej wiedzy ludzkiej.
+   - Logika predykatów jako teoria matematyczna jest zbyt bogata, by można ją było obliczeniowo wykorzystać, dlatego zwykle stosuje się jej podzbiór, na przykład klauzule Horna używane w Prologu.
+   - Logika opisowa to rodzina systemów logicznych służących do reprezentowania i wnioskowania o hierarchiach obiektów oraz rozproszonych reprezentacjach wiedzy, takich jak *semantyczna sieć WWW*.
 
-## Systemy eksperckie
+## Systemy ekspertowe
 
-Jednym z wczesnych sukcesów symbolicznej AI były tzw. **systemy eksperckie** - systemy komputerowe zaprojektowane do działania jako ekspert w ograniczonym obszarze problemowym. Opierały się na **bazie wiedzy** wydobytej od jednego lub więcej ekspertów oraz zawierały **silnik wnioskowania**, który wykonywał pewne rozumowania na jej podstawie.
+Jednym z wczesnych sukcesów symbolicznej AI były tak zwane **systemy ekspertowe** – systemy komputerowe zaprojektowane tak, aby działać jak ekspert w ograniczonej dziedzinie problemowej. Opierały się na **bazie wiedzy** pozyskanej od jednego lub większej liczby ekspertów, i zawierały **silnik wnioskowania** który przeprowadzał na jej podstawie wnioskowanie.
 
-![Architektura ludzka](../../../../translated_images/pl/arch-human.5d4d35f1bba3ab1c.webp) | ![System oparty na wiedzy](../../../../translated_images/pl/arch-kbs.3ec5c150b09fa8da.webp)
+![Architektura człowieka](../../../../translated_images/pl/arch-human.5d4d35f1bba3ab1c.webp) | ![System oparty na wiedzy](../../../../translated_images/pl/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Uproszczona struktura ludzkiego systemu nerwowego | Architektura systemu opartego na wiedzy
+Uproszczona struktura ludzkiego układu nerwowego | Architektura systemu opartego na wiedzy
 
-Systemy eksperckie są budowane na wzór ludzkiego systemu rozumowania, który zawiera **pamięć krótkotrwałą** oraz **pamięć długotrwałą**. Podobnie w systemach opartych na wiedzy wyróżniamy następujące komponenty:
+Systemy ekspertowe są zbudowane na wzór ludzkiego systemu rozumowania, który obejmuje **pamięć krótkotrwałą** oraz **pamięć długotrwałą**. Podobnie w systemach opartych na wiedzy wyróżniamy następujące składniki:
 
-* **Pamięć problemu**: zawiera wiedzę o problemie aktualnie rozwiązywanym, np. temperaturę lub ciśnienie krwi pacjenta, czy ma zapalenie czy nie itd. Ta wiedza jest również nazywana **wiedzą statyczną**, ponieważ zawiera migawkę tego, co aktualnie wiemy o problemie – tzw. *stan problemu*.
-* **Baza wiedzy**: reprezentuje wiedzę długotrwałą o dziedzinie problemu. Jest ręcznie wydobywana od ekspertów i nie zmienia się podczas kolejnych konsultacji. Ponieważ umożliwia przejście z jednego stanu problemu do drugiego, nazywana jest także **wiedzą dynamiczną**.
-* **Silnik wnioskowania**: koordynuje cały proces przeszukiwania przestrzeni stanów problemu, zadaje pytania użytkownikowi w razie potrzeby. Odpowiada również za wybór odpowiednich reguł, które zostaną zastosowane w każdym stanie.
+* **Pamięć problemu**: zawiera wiedzę o aktualnie rozwiązywanym problemie, np. temperaturę lub ciśnienie krwi pacjenta, informację o tym, czy ma stan zapalny itd. Wiedzę tę nazywa się również **wiedzą statyczną**, ponieważ zawiera migawkę tego, co obecnie wiemy o problemie, czyli tak zwany *stan problemu*.
+* **Baza wiedzy**: reprezentuje długoterminową wiedzę o danej dziedzinie problemowej. Jest ona ręcznie pozyskiwana od ekspertów i nie zmienia się między konsultacjami. Ponieważ pozwala przechodzić z jednego stanu problemu do drugiego, nazywa się ją również **wiedzą dynamiczną**.
+* **Silnik wnioskowania**: koordynuje cały proces przeszukiwania przestrzeni stanów problemu, zadając w razie potrzeby pytania użytkownikowi. Odpowiada również za znajdowanie reguł właściwych dla każdego stanu.
 
-Na przykład rozważmy system ekspercki do identyfikacji zwierzęcia na podstawie jego cech fizycznych:
+Jako przykład rozważmy następujący system ekspertowy, który określa zwierzę na podstawie jego cech fizycznych:
 
 ![Drzewo AND-OR](../../../../translated_images/pl/AND-OR-Tree.5592d2c70187f283.webp)
 
-> Obraz autorstwa [Dmitry Soshnikov](http://soshnikov.com)
+> Obraz autorstwa [Dmitrija Soshnikova](http://soshnikov.com)
 
-Ten diagram nazywa się **drzewem AND-OR** i jest graficzna reprezentacją zestawu reguł produkcji. Rysowanie drzewa jest przydatne na początku wydobywania wiedzy od eksperta. Do reprezentacji wiedzy wewnątrz komputera wygodniej jest używać reguł:
+Ten diagram nazywa się **drzewem AND-OR**, i stanowi graficzną reprezentację zbioru reguł produkcyjnych. Narysowanie drzewa jest przydatne na początku pozyskiwania wiedzy od eksperta. Do przedstawienia wiedzy w komputerze wygodniej jest użyć reguł:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-Możesz zauważyć, że każdy warunek po lewej stronie reguły oraz akcja to właściwie trójki obiekt-atrybut-wartość (OAV). **Pamięć robocza** zawiera zestaw trójek OAV odpowiadających aktualnie rozwiązywanemu problemowi. **Silnik reguł** szuka reguł, których warunek jest spełniony i je stosuje, dodając kolejną trójkę do pamięci roboczej.
+Można zauważyć, że każdy warunek po lewej stronie reguły i działanie to w istocie trójki obiekt–atrybut–wartość (OAV) . **Pamięć robocza** zawiera zbiór trójek OAV odpowiadających aktualnie rozwiązywanemu problemowi. Silnik **reguł** wyszukuje reguły, których warunek jest spełniony, i stosuje je, dodając kolejną trójkę do pamięci roboczej.
 
-> ✅ Napisz swoje własne drzewo AND-OR na dowolny temat, który lubisz!
+> ✅ Narysuj własne drzewo AND-OR na wybrany temat!
 
-### Wnioskowanie w przód vs. wnioskowanie w tył
+### Wnioskowanie w przód i wstecz
 
-Opisany powyżej proces nazywa się **wnioskowaniem w przód**. Zaczyna się od pewnych danych początkowych o problemie dostępnych w pamięci roboczej, a następnie wykonuje następującą pętlę rozumowania:
+Opisany powyżej proces nazywa się **wnioskowaniem w przód**. . Rozpoczyna się od danych początkowych dotyczących problemu, dostępnych w pamięci roboczej, a następnie wykonuje następującą pętlę wnioskowania:
 
-1. Jeśli atrybut docelowy jest obecny w pamięci roboczej – zatrzymaj się i podaj wynik
-2. Szukaj wszystkich reguł, których warunek jest obecnie spełniony – otrzymaj **zbiór konfliktu** reguł
-3. Wykonaj **rozstrzyganie konfliktów** – wybierz jedną regułę, która zostanie wykonana na tym kroku. Mogą być różne strategie rozstrzygania konfliktów:
-   - Wybierz pierwszą pasującą regułę w bazie wiedzy
+1. Jeśli atrybut docelowy znajduje się w pamięci roboczej, zakończ i podaj wynik
+2. Znajdź wszystkie reguły, których warunek jest obecnie spełniony – utwórz **zbiór konfliktowy** reguł.
+3. Przeprowadź **rozstrzyganie konfliktów** – wybierz jedną regułę, która zostanie wykonana w tym kroku. Istnieją różne strategie rozstrzygania konfliktów:
+   - Wybierz pierwszą pasującą regułę z bazy wiedzy
    - Wybierz losową regułę
-   - Wybierz *bardziej specyficzną* regułę, czyli tę, która spełnia najwięcej warunków po lewej stronie (LHS)
-4. Zastosuj wybraną regułę i wstaw nowy element wiedzy do stanu problemu
-5. Powtarzaj od kroku 1.
+   - Wybierz regułę *bardziej szczegółową* , czyli taką, która spełnia najwięcej warunków po „lewej stronie” (LHS)
+4. Zastosuj wybraną regułę i dodaj nowy fragment wiedzy do stanu problemu
+5. Powtórz od kroku 1.
 
-W niektórych przypadkach możemy chcieć zacząć z pustą wiedzą o problemie i zadawać pytania, które pomogą nam dojść do wniosku. Na przykład podczas diagnozy medycznej zwykle nie wykonujemy wszystkich badań przed rozpoczęciem diagnozy pacjenta. Raczej chcemy wykonać badania, gdy decyzja musi zostać podjęta.
+Czasami jednak możemy chcieć rozpocząć bez żadnej wiedzy o problemie i zadawać pytania, które pomogą nam dojść do wniosku. Na przykład podczas diagnozy medycznej zwykle nie wykonujemy wszystkich badań z wyprzedzeniem, zanim zaczniemy diagnozować pacjenta. Wolimy raczej przeprowadzać badania wtedy, gdy trzeba podjąć decyzję.
 
-Proces ten można modelować za pomocą **wnioskowania w tył**. Jest on napędzany przez **cel** – wartość atrybutu, której szukamy:
+Proces ten można zamodelować za pomocą **wnioskowania wstecz**. Jest ono kierowane przez **cel** – wartość atrybutu, którą chcemy znaleźć:
 
-1. Wybierz wszystkie reguły, które mogą nam dać wartość celu (czyli z celem po prawej stronie ("right-hand-side")) – zbiór konfliktu
-1. Jeśli nie ma reguł dla tego atrybutu albo jest reguła mówiąca, że powinniśmy zapytać użytkownika o tę wartość – zapytaj, w przeciwnym razie:
-1. Użyj strategii rozstrzygania konfliktów, aby wybrać jedną regułę, której użyjemy jako *hipotezy* – spróbujemy ją udowodnić
-1. Rekurencyjnie powtarzaj proces dla wszystkich atrybutów po lewej stronie reguły, próbując udowodnić je jako cele
-1. Jeśli w dowolnym momencie proces zawiedzie – użyj innej reguły w kroku 3.
+1. Wybierz wszystkie reguły, które mogą dostarczyć wartość celu (czyli takie, w których cel znajduje się po stronie RHS („po prawej stronie”)) – to zbiór konfliktowy
+1. Jeśli dla tego atrybutu nie ma żadnych reguł albo istnieje reguła mówiąca, że należy zapytać użytkownika o wartość, zadaj mu pytanie; w przeciwnym razie:
+1. Użyj strategii rozstrzygania konfliktów, aby wybrać regułę, którą wykorzystamy jako *hipotezę* – spróbujemy ją udowodnić
+1. Powtarzaj ten proces dla wszystkich atrybutów po stronie LHS reguły, próbując udowodnić je jako cele
+1. Jeśli proces nie powiedzie się w którymkolwiek momencie, użyj innej reguły z kroku 3.
 
-> ✅ W jakich sytuacjach wnioskowanie w przód jest bardziej odpowiednie? A kiedy wnioskowanie w tył?
+> ✅ W jakich sytuacjach wnioskowanie w przód jest bardziej odpowiednie? A w jakich wnioskowanie wstecz?
 
-### Implementacja systemów eksperckich
+### Implementacja systemów ekspertowych
 
-Systemy eksperckie można implementować przy użyciu różnych narzędzi:
+Systemy ekspertowe można zaimplementować przy użyciu różnych narzędzi:
 
-* Programowanie ich bezpośrednio w wysokopoziomowym języku programowania. Nie jest to najlepszy pomysł, ponieważ główną zaletą systemu opartego na wiedzy jest oddzielenie wiedzy od wnioskowania, i potencjalnie ekspert z danej dziedziny powinien móc pisać reguły bez rozumienia szczegółów procesu wnioskowania.
-* Używanie **powłoki systemu eksperckiego**, czyli systemu specjalnie zaprojektowanego do wypełniania wiedzą przy użyciu jakiegoś języka reprezentacji wiedzy.
+* Programując je bezpośrednio w języku programowania wysokiego poziomu. Nie jest to najlepszy pomysł, ponieważ główną zaletą systemu opartego na wiedzy jest oddzielenie wiedzy od wnioskowania, a ekspert z danej dziedziny powinien potencjalnie móc zapisywać reguły bez rozumienia szczegółów procesu wnioskowania
+* Używając **szkieletu systemu ekspertowego**, , czyli systemu zaprojektowanego specjalnie do uzupełniania wiedzą za pomocą języka reprezentacji wiedzy.
 
 ## ✍️ Ćwiczenie: wnioskowanie o zwierzętach
 
-Zobacz [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) jako przykład implementacji systemu ekspertowego wnioskowania w przód i w tył.
+Zobacz [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) , aby poznać przykład implementacji systemu ekspertowego wykorzystującego wnioskowanie w przód i wstecz.
 
-> **Uwaga**: Ten przykład jest dość prosty i jedynie pokazuje, jak wygląda system ekspercki. Gdy zaczniesz tworzyć taki system, zauważysz *inteligentne* zachowanie dopiero po osiągnięciu pewnej liczby reguł, około 200+. W pewnym momencie reguły stają się zbyt skomplikowane, by pamiętać je wszystkie, i wtedy możesz zacząć się zastanawiać, dlaczego system podejmuje określone decyzje. Jednak ważną cechą systemów opartych na wiedzy jest to, że zawsze możesz *wyjaśnić* dokładnie, jak podjęto jakąkolwiek decyzję.
+> **Uwaga**: Ten przykład jest dość prosty i ma jedynie pokazać, jak wygląda system ekspertowy. Gdy zaczniesz tworzyć taki system, zauważysz jego *inteligentne* zachowanie dopiero po osiągnięciu pewnej liczby reguł, około 200 lub więcej. W pewnym momencie reguły stają się zbyt złożone, by pamiętać je wszystkie, i wtedy możesz zacząć się zastanawiać, dlaczego system podejmuje określone decyzje. Ważną cechą systemów opartych na wiedzy jest jednak to, że zawsze możesz *wyjaśnić* dokładnie, w jaki sposób podjęto każdą z tych decyzji.
 
-## Ontologie i Semantyczny Web
+## Ontologie i semantyczna sieć WWW
 
-Pod koniec XX wieku zainicjowano inicjatywę wykorzystania reprezentacji wiedzy do oznaczania zasobów internetowych, tak aby można było łatwo znaleźć zasoby odpowiadające bardzo specyficznym zapytaniom. Ruch ten nazwano **Semantycznym Webem** i opierał się na kilku koncepcjach:
+Pod koniec XX wieku pojawiła się inicjatywa wykorzystania reprezentacji wiedzy do opisywania zasobów internetowych, tak aby można było znajdować zasoby odpowiadające bardzo szczegółowym zapytaniom. Inicjatywę tę nazwano **semantyczną siecią WWW**, i oparto na kilku koncepcjach:
 
-- Specjalna reprezentacja wiedzy bazująca na **[logikach opisowych](https://en.wikipedia.org/wiki/Description_logic)** (DL). Jest podobna do reprezentacji ramowej, ponieważ buduje hierarchię obiektów z właściwościami, ale ma formalną semantykę logiczną i wnioskowanie. Istnieje cała rodzina DL, które wyważają ekspresywność i algorytmiczną złożoność wnioskowania.
-- Rozproszona reprezentacja wiedzy, gdzie wszystkie pojęcia są reprezentowane przez globalne identyfikatory URI, co umożliwia tworzenie hierarchii wiedzy obejmującej cały internet.
-- Rodzina języków opartych na XML do opisu wiedzy: RDF (Resource Description Framework), RDFS (RDF Schema), OWL (Ontology Web Language).
+- Specjalna reprezentacja wiedzy oparta na **[logikach opisowych](https://en.wikipedia.org/wiki/Description_logic)** (DL). Jest podobna do reprezentacji ramowej, ponieważ tworzy hierarchię obiektów z właściwościami, ale ma formalną semantykę logiczną i umożliwia wnioskowanie. Istnieje cała rodzina logik opisowych, które zapewniają równowagę między ekspresywnością a złożonością obliczeniową wnioskowania.
+- Rozproszona reprezentacja wiedzy, w której wszystkie pojęcia są przedstawione za pomocą globalnego identyfikatora zwanego IRI, co umożliwia tworzenie hierarchii wiedzy obejmujących cały Internet.
+- Rodzina standardów opisu wiedzy: RDF (Ramy opisu zasobów), RDFS (Schemat RDF), oraz OWL (Język ontologii sieciowych). RDF można zapisywać w kilku formatach tekstowych, takich jak Turtle i RDF/XML, więc nie jest ograniczony do XML.
 
-Kluczowym pojęciem w Semantic Web jest pojęcie **Ontologii**. Odnosi się ono do jednoznacznej specyfikacji dziedziny problemowej z użyciem formalnej reprezentacji wiedzy. Najprostsza ontologia może być tylko hierarchią obiektów w dziedzinie problemu, ale bardziej złożone ontologie będą zawierać reguły, które mogą być używane do wnioskowania.
+Podstawowym pojęciem w sieci semantycznej jest pojęcie **ontologii**. Oznacza ono jawny opis dziedziny problemowej za pomocą formalnej reprezentacji wiedzy. Najprostsza ontologia może być po prostu hierarchią obiektów z danej dziedziny problemowej, natomiast bardziej złożone ontologie obejmują reguły, których można używać do wnioskowania.
 
-W semantic web wszystkie reprezentacje oparte są na trójkach. Każdy obiekt i każda relacja są jednoznacznie identyfikowane przez URI. Na przykład, jeśli chcemy stwierdzić fakt, że ten AI Curriculum został opracowany przez Dmitry'ego Soshnikova 1 stycznia 2022 - oto trójki, które możemy użyć:
+RDF przechowuje każdy fakt jako **trójkę**: podmiot, predykat, obiekt. Podmioty i predykaty są zwykle identyfikowane za pomocą IRI, które przypominają adresy internetowe. Obiekt może być IRI lub zwykłą wartością, na przykład datą. Oto przykładowe trójki określające datę utworzenia i twórcę:
 
-<img src="../../../../translated_images/pl/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/pl/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Tutaj `http://www.example.com/terms/creation-date` i `http://purl.org/dc/elements/1.1/creator` to dobrze znane i powszechnie akceptowane URI do wyrażenia pojęć *twórca* i *data utworzenia*.
+> ✅ Identyfikator `example.com` daty utworzenia ma charakter przykładowy, a nie jest terminem standaryzowanym. Identyfikator twórcy to termin ze słownika Dublin Core.
 
-W bardziej skomplikowanym przypadku, jeśli chcemy zdefiniować listę twórców, możemy użyć struktur danych zdefiniowanych w RDF.
+Trójki RDF przypominają omawiane wcześniej w tej lekcji trójki obiekt-atrybut-wartość, ale mają inne nazwy. Podmiot RDF pełni rolę wcześniejszego obiektu, predykat — atrybutu, a obiekt RDF — wartości.
 
-<img src="../../../../translated_images/pl/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+W bardziej złożonym przypadku, jeśli chcemy zdefiniować listę twórców, możemy użyć struktur danych zdefiniowanych w RDF.
 
-> Diagramy powyżej autorstwa [Dmitry Soshnikov](http://soshnikov.com)
+<img src="../../../../translated_images/pl/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-Postęp w budowie Semantic Web został częściowo spowolniony przez sukces wyszukiwarek i technik przetwarzania języka naturalnego, które pozwalają wydobywać ustrukturyzowane dane z tekstu. Jednak w niektórych obszarach nadal podejmuje się znaczne wysiłki w utrzymaniu ontologii i baz wiedzy. Kilka projektów wartych uwagi:
+> Powyższe diagramy: [Dmitry Soshnikov](http://soshnikov.com)
 
-* [WikiData](https://wikidata.org/) to zbiór maszynowo odczytywalnych baz wiedzy powiązanych z Wikipedią. Większość danych pozyskiwana jest z Wikipedia *InfoBoxes*, fragmentów ustrukturyzowanej zawartości na stronach Wikipedii. Można [zapytaniać](https://query.wikidata.org/) wikidatę w SPARQL, specjalnym języku zapytań dla Semantic Web. Oto przykładowe zapytanie wyświetlające najpopularniejsze kolory oczu wśród ludzi:
+Postęp w budowie sieci semantycznej został w pewnym stopniu spowolniony przez sukces wyszukiwarek i technik przetwarzania języka naturalnego, które pozwalają wydobywać dane strukturalne z tekstu. Mimo to w niektórych obszarach nadal podejmuje się znaczące wysiłki na rzecz utrzymywania ontologii i baz wiedzy. Warto wspomnieć o kilku projektach:
+
+* [WikiData](https://wikidata.org/) to zbiór baz wiedzy czytelnych maszynowo, powiązanych z Wikipedią. Większość danych pozyskuje się z Wikipedii *infoboksy*, — fragmenty uporządkowanej treści na stronach Wikipedii. Możesz [odpytywać](https://query.wikidata.org/) Wikidane w języku SPARQL, specjalnym języku zapytań dla sieci semantycznej. Oto przykładowe zapytanie wyświetlające najpopularniejsze kolory oczu wśród ludzi:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,51 +199,52 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) to kolejny podobny projekt do WikiData.
+* [DBpedia](https://www.dbpedia.org/) to kolejna inicjatywa podobna do WikiData.
 
-> ✅ Jeśli chcesz eksperymentować z tworzeniem własnych ontologii lub otwieraniem istniejących, jest świetny wizualny edytor ontologii o nazwie [Protégé](https://protege.stanford.edu/). Pobierz go lub użyj online.
+> ✅ Jeśli chcesz poeksperymentować z tworzeniem własnych ontologii lub otwieraniem istniejących, dostępny jest świetny, wizualny edytor ontologii o nazwie [Protégé](https://protege.stanford.edu/). Pobierz go lub użyj w przeglądarce.
 
-<img src="../../../../translated_images/pl/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/pl/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Edytor Web Protégé otwarty na ontologii Rodziny Romanowów. Zrzut ekranu Dmitry Soshnikov*
+*Edytor Web Protégé z otwartą ontologią rodziny Romanowów. Zrzut ekranu: Dmitry Soshnikov*
 
-## ✍️ Ćwiczenie: Ontologia Rodziny
+## ✍️ Ćwiczenie: ontologia rodziny
 
-Zobacz [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) jako przykład wykorzystania technik Semantic Web do rozumowania o relacjach rodzinnych. Weźmiemy drzewo genealogiczne reprezentowane w popularnym formacie GEDCOM oraz ontologię relacji rodzinnych i zbudujemy graf wszystkich relacji rodzinnych dla wskazanego zestawu osób.
 
-## Microsoft Concept Graph
+Zobacz [notatnik z ontologią rodziny](FamilyOntology.ipynb) zawierający przykład wykorzystania technik sieci semantycznej do wnioskowania o relacjach rodzinnych. Weźmiemy drzewo genealogiczne zapisane w popularnym formacie GEDCOM oraz ontologię relacji rodzinnych i zbudujemy graf wszystkich relacji rodzinnych dla podanego zbioru osób.
 
-W większości przypadków ontologie są starannie tworzone ręcznie. Możliwe jest jednak także **wydobywanie** ontologii z danych nieustrukturyzowanych, na przykład z tekstów w języku naturalnym.
+## Graf pojęć Microsoftu
 
-Jednym z takich przedsięwzięć było Microsoft Research, które zaowocowało [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+W większości przypadków ontologie są starannie tworzone ręcznie. Można je jednak również **wydobywać** z nieustrukturyzowanych danych, na przykład z tekstów w języku naturalnym.
 
-Jest to duży zbiór bytów pogrupowanych za pomocą relacji dziedziczenia `is-a`. Pozwala na odpowiadanie na pytania takie jak „Czym jest Microsoft?” – odpowiedzią może być coś w stylu „firma z prawdopodobieństwem 0.87 oraz marka z prawdopodobieństwem 0.75”.
+Jedną z takich prób podjęła firma Microsoft Research, czego wynikiem był [Microsoft Concept Graph](https://www.microsoft.com/en-us/research/project/probase/) (projekt badawczy Probase).
 
-Graf jest dostępny albo jako REST API, albo jako duży plik tekstowy do pobrania, który wymienia wszystkie pary bytów.
+To duży zbiór jednostek pogrupowanych z wykorzystaniem relacji `is-a` dziedziczenia. Pozwala odpowiadać na pytania takie jak „Czym jest Microsoft?” — na przykład: „firmą z prawdopodobieństwem 0,87 i marką z prawdopodobieństwem 0,75”.
 
-## ✍️ Ćwiczenie: Graf Pojęć
+W ramach pierwotnego projektu udostępniono również plik tekstowy z parami jednostek do pobrania. W poniższym ćwiczeniu użyjemy ConceptNet zamiast pierwotnego API Microsoft Concept Graph.
 
-Wypróbuj notatnik [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb), aby zobaczyć, jak możemy wykorzystać Microsoft Concept Graph do grupowania artykułów informacyjnych na kilka kategorii.
+## ✍️ Ćwiczenie: graf pojęć
+
+Wypróbuj [notatnik z grafem pojęć](MSConceptGraph.ipynb) i sprawdź, jak relacje ConceptNet mogą pomóc w grupowaniu artykułów prasowych w kilka kategorii.
 
 ## Podsumowanie
 
-W dzisiejszych czasach AI często jest uważana za synonim *uczenia maszynowego* lub *sieci neuronowych*. Jednak człowiek wykazuje także jawne rozumowanie, czego obecnie sieci neuronowe nie potrafią obsłużyć. W projektach rzeczywistych jawne rozumowanie jest nadal używane do wykonywania zadań wymagających wyjaśnień lub do możliwość kontrolowanego modyfikowania zachowania systemu.
+Obecnie AI często uważa się za synonim *uczenia maszynowego* lub *sieci neuronowych*. Jednak człowiek potrafi również jawnie wnioskować, a sieci neuronowe obecnie sobie z tym nie radzą. W rzeczywistych projektach jawne wnioskowanie nadal stosuje się do zadań wymagających wyjaśnień lub możliwości kontrolowanej modyfikacji działania systemu.
 
 ## 🚀 Wyzwanie
 
-W notatniku Ontologii Rodziny powiązanym z tą lekcją jest możliwość eksperymentowania z innymi relacjami rodzinnymi. Spróbuj odkryć nowe powiązania między osobami w drzewie genealogicznym.
+W notatniku Ontologia rodziny, powiązanym z tą lekcją, możesz poeksperymentować z innymi relacjami rodzinnymi. Spróbuj odkryć nowe powiązania między osobami z drzewa genealogicznego.
 
 ## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Zrób trochę badań w internecie, aby odkryć obszary, w których ludzie próbowali kwantyfikować i kodyfikować wiedzę. Spójrz na taksonomię Blooma oraz cofnij się w historii, aby poznać, jak ludzie próbowali zrozumieć świat. Zbadaj pracę Linneusza tworzącego taksonomię organizmów i obserwuj, jak Dmitrij Mendelejew stworzył system opisu i grupowania pierwiastków chemicznych. Jakie inne ciekawe przykłady możesz znaleźć?
+Poszukaj w internecie dziedzin, w których ludzie próbowali kwantyfikować i kodyfikować wiedzę. Przyjrzyj się taksonomii Blooma, a następnie cofnij się w historii, by poznać próby zrozumienia świata przez ludzi. Zapoznaj się z pracami Linneusza nad stworzeniem taksonomii organizmów oraz zobacz, jak Dmitrij Mendelejew opracował sposób opisywania i grupowania pierwiastków chemicznych. Jakie inne ciekawe przykłady możesz znaleźć?
 
-**Zadanie**: [Zbuduj Ontologię](assignment.md)
+**Zadanie**: [Zbuduj ontologię](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Zastrzeżenie**:
-Niniejszy dokument został przetłumaczony przy użyciu usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w języku źródłowym należy traktować jako źródło wiążące. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

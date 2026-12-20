@@ -1,317 +1,245 @@
 # AGENTS.md
 
-## Proje Genel Bakış
+Yapay zekâ kodlama ajanları ve onlarla çalışan kişiler için **Yapay Zekâya Giriş**. Herhangi bir değişiklik yapmadan önce bu dosyayı okuyun. Elle katkıda bulunanlar da [CONTRIBUTING.md](./CONTRIBUTING.md) dosyasını okumalıdır.
 
-AI for Beginners, Yapay Zeka temellerini kapsayan 12 haftalık, 24 derslik kapsamlı bir müfredattır. Bu eğitim deposu, Jupyter Notebooks, testler ve uygulamalı laboratuvarlar kullanarak pratik dersler içerir. Müfredat şunları kapsar:
+Son inceleme: 2026-12-12. Daha yeni tarihli bir kaynak ((bir sağlayıcının yaşam döngüsü sayfası, bir kütüphanenin sürüm notları)) bu dosyayla çelişirse daha yeni olan kaynak geçerlidir. Ardından bu dosyayı güncelleyin.
 
-- Bilgi Temsili ve Uzman Sistemleri ile Sembolik AI
-- TensorFlow ve PyTorch ile Sinir Ağları ve Derin Öğrenme
-- Bilgisayarlı Görü teknikleri ve mimarileri
-- Doğal Dil İşleme (NLP), transformerlar ve BERT dahil
-- Uzmanlaşmış konular: Genetik Algoritmalar, Pekiştirmeli Öğrenme, Çoklu Ajan Sistemleri
-- AI Etiği ve Sorumlu AI ilkeleri
+## Her zaman geçerli kurallar
 
-**Anahtar Teknolojiler:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (test uygulaması için)
+1. **Yalnızca İngilizce. Çevirileri asla düzenlemeyin.** Tüm çeviriler otomatik olarak [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). tarafından üretilir. Çevrilmiş bir dosya oluşturmayın, düzenlemeyin, yeniden adlandırmayın, taşımayın veya silmeyin. Bir dil hakkındaki geri bildiriminizi bu depoya değil, Co-op Translator projesine iletin. Bkz. [Çeviriler otomatik olarak oluşturulur](#translations-are-generated-automatically).
+2. **Kullanımdan kaldırılmış model yok.** Hiçbir örnekte, alıştırmada, laboratuvarda veya yönergede kullanımdan kaldırılmış, desteği sona ermiş, eski ya da önizleme aşamasında bir model bulunamaz. Her modelin yayımlanmış kullanılabilirlik süresinin ideal olarak en az altı ay daha devam etmesi gerekir. Kullanımdan kaldırılmış bir model bulduğunuzda onu değiştirin, ardından kullanılan tüm kod örneklerini ve alıştırmaları yeniden çalıştırıp düzeltin. Bkz. [Modeller güncel ve destekleniyor olmalı](#models-must-be-current-and-supported).
+3. **Neleri çalıştırdığınızı belirtin.** Değiştirdiğiniz şeyi çalıştırın. Her kontrolü `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` veya `NOT RUN`olarak etiketleyin ve birini asla diğerinin yerine göstermeyin. Bkz. [Kanıt](#evidence-what-ran-and-what-did-not).
+4. **Yeni başlayanlara yönelik yazın.** Sade kelimeler ve küçük adımlar kullanın; her terimi ilk geçtiği yerde açıklayın.
+5. **Gizli bilgileri ve özel kaynakları depodan uzak tutun.** Kodlarda, not defterlerinde, kaydedilmiş çıktılarda veya belgelerde anahtar, belirteç, uç nokta, kişisel veri ya da özel paket kaynağı URL'si bulundurmayın.
+6. **Önce izin alın** bir bağımlılık eklemeden, bir dersi veya not defterini silmeden, kurs yapısını değiştirmeden ya da `.github/`.
+7. **altındaki herhangi bir şeyi düzenlemeden önce. GitHub'da** çalıştığınız kişi sizden istemedikçe gönderim yapmayın, birleştirmeyin, kapatmayın veya yorum yazmayın.
 
-**Mimari:** Konu alanlarına göre düzenlenmiş Jupyter Notebooks ile eğitim içeriği deposu, Vue.js tabanlı bir test uygulaması ve geniş çoklu dil desteği ile desteklenmiştir.
+## Projeye genel bakış
 
-## Kurulum Komutları
+AI for Beginners, ücretsiz ve 12 haftalık, 24 derslik bir müfredattır. Her ders; okuma materyallerini, Jupyter not defterlerini (birçoğu hem PyTorch hem TensorFlow ile/Keras), bazı konular için laboratuvarları ve bir kısa sınavı bir araya getirir. Öğrenciler yeni başlayanlardan oluşur ve birçoğu ilk projesi üzerinde çalışmaktadır.
 
-### Birincil Geliştirme Ortamı (Python/Jupyter)
+Konular: sembolik yapay zekâ ve uzman sistemler, sinir ağları, bilgisayarlı görü, doğal dil işleme, genetik algoritmalar, pekiştirmeli öğrenme, çok etmenli sistemler ve yapay zekâ etiği. Barındırılan modelleri kullanan isteğe bağlı ek özellikler dersin başında belirtilir; çünkü ücretli olabilirler.
 
-Müfredat, Python ve Jupyter Notebooks ile çalışacak şekilde tasarlanmıştır. Önerilen yöntem miniconda kullanmaktır:
+Başlıca teknolojiler: Python, Jupyter, PyTorch, TensorFlow ve Keras, OpenCV, scikit-learn, Gensim ve Hugging Face Transformers. Kısa sınav uygulaması Vue 3, Vite ve Playwright kullanır. Belgeler sitesi Docsify ile oluşturulur: `index.html` ve şu adreste yayımlanır: <https://microsoft.github.io/AI-For-Beginners/>.
 
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
+## Depo haritası
 
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Alternatif: devcontainer kullanımı
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Test Uygulaması Kurulumu
-
-Test uygulaması, `etc/quiz-app/` konumunda bulunan ayrı bir Vue.js uygulamasıdır:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Geliştirme İş Akışı
-
-### Jupyter Notebooks ile Çalışma
-
-1. **Yerel Geliştirme:**
-   - Conda ortamını etkinleştirin: `conda activate ai4beg`
-   - Jupyter'i başlatın: `jupyter notebook` veya `jupyter lab`
-   - Ders klasörlerine gidin ve `.ipynb` dosyalarını açın
-   - Dersleri takip etmek için hücreleri etkileşimli olarak çalıştırın
-
-2. **VS Code ile Python Uzantısı:**
-   - Depoyu VS Code'da açın
-   - Python uzantısını yükleyin
-   - VS Code, conda ortamını otomatik olarak algılar ve kullanır
-   - `.ipynb` dosyalarını doğrudan VS Code'da açın
-
-3. **Bulut Geliştirme:**
-   - **GitHub Codespaces:** "Code" → "Codespaces" → "Create codespace on main" seçeneğine tıklayın
-   - **Binder:** README'deki Binder rozetini kullanarak tarayıcıda başlatın
-   - Not: Binder sınırlı kaynaklara sahiptir ve bazı web erişim kısıtlamaları vardır
-
-### İleri Düzey Dersler için GPU Desteği
-
-Sonraki dersler GPU hızlandırmasından önemli ölçüde faydalanır:
-
-- **Azure Data Science VM:** GPU desteği olan NC serisi VM'leri kullanın
-- **Azure Machine Learning:** GPU hesaplama özellikleriyle not defteri özelliklerini kullanın
-- **Google Colab:** Not defterlerini tek tek yükleyin (ücretsiz GPU desteği vardır)
-
-### Test Uygulaması Geliştirme
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Test Talimatları
-
-Bu, yazılım testi yerine öğrenme içeriğine odaklanan bir eğitim deposudur. Geleneksel bir test paketi yoktur.
-
-### Doğrulama Yaklaşımları:
-
-1. **Jupyter Notebooks:** Kod örneklerinin çalıştığını doğrulamak için hücreleri sırasıyla çalıştırın
-2. **Test Uygulaması Testi:** Geliştirme sunucusu üzerinden manuel test
-3. **Çeviri Doğrulama:** `translations/` klasöründeki çevrilmiş içeriği kontrol edin
-4. **Test Uygulaması Linting:** `npm run lint` komutunu `etc/quiz-app/` içinde çalıştırın
-
-### Kod Örneklerini Çalıştırma:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Kod Stili
-
-### Python Kod Stili
-
-- Eğitim kodu için standart Python kuralları
-- Öğrenmeyi optimizasyondan önceleyen açık, okunabilir kod
-- Temel kavramları açıklayan yorumlar
-- Jupyter Notebook dostu: hücreler mümkün olduğunca bağımsız olmalı
-- Ders içeriği için katı linting gereksinimleri yok
-
-### JavaScript/Vue.js (Test Uygulaması)
-
-- `etc/quiz-app/package.json` içinde ESLint yapılandırması
-- Sorunları kontrol etmek ve otomatik düzeltmek için `npm run lint` çalıştırın
-- Vue 2.x kuralları
-- Bileşen tabanlı mimari
-
-### Dosya Organizasyonu
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Derleme ve Dağıtım
+| Bölüm | Klasör | Dersler |
+|---|---|---|
+| Kurulum | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Giriş | `lessons/1-Intro/` | 01 Yapay zekâya giriş ve tarihçesi |
+| II. Sembolik yapay zekâ | `lessons/2-Symbolic/` | 02 Bilgi temsili ve uzman sistemler |
+| III. Sinir ağları | `lessons/3-NeuralNetworks/` | 03 Perceptron, 04 Kendi çatınızı oluşturun, 05 PyTorch, Keras ve aşırı uyum |
+| IV. Bilgisayarlı görü | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN'ler, 08 Aktarım öğrenmesi, 09 Otomatik kodlayıcılar ve VAE'ler, 10 GAN'ler ve stil aktarımı, 11 Nesne algılama, 12 Segmentasyon, 12a isteğe bağlı MAI görüntü laboratuvarı (`X1-MAIVision`, barındırılır ve ücretlidir) |
+| V. Doğal dil işleme | `lessons/5-NLP/` | 13 Metin temsili, 14 Gömülü temsiller, 15 Dil modelleme, 16 RNN'ler, 17 Üretici ağlar, 18 Transformers ve BERT, 19 Adlandırılmış varlık tanıma, 20 Büyük dil modelleri |
+| VI. Diğer teknikler | `lessons/6-Other/` | 21 Genetik algoritmalar, 22 Derin pekiştirmeli öğrenme, 23 Çok etmenli sistemler |
+| VII. Etik | `lessons/7-Ethics/` | 24 Yapay zekâ etiği ve sorumlu yapay zekâ |
+| VIII. Ek içerikler | `lessons/X-Extras/` | 25 Çok modlu ağlar, CLIP ve VQGAN (`X1-MultiModal`). İsteğe bağlı laboratuvarlar: Foundry Local (`X2-FoundryLocal`, kendi bilgisayarınızda çalışır), Microsoft Foundry (`X3-Foundry`, barındırılır ve ücretlidir) ve yerel bir modelle gömülü temsiller (`X4-Embeddings`) |
 
-### Jupyter İçeriği
+Bir ders klasöründe genellikle bir `README.md`, bir veya daha fazla not defteri (`*.ipynb`)ve bazen kendi `lab/` klasörü ve kendine ait `README.md`dosyası bulunur. Kök dizindeki [README.md](./README.md) bağlantıları içeren yetkili ders tablosunu barındırır.
 
-Derleme süreci gerekmez - Jupyter Notebooks doğrudan çalıştırılır.
+## Çeviriler otomatik olarak oluşturulur
 
-### Test Uygulaması
+Bu kursun tüm çevirileri otomatik olarak [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) tarafından İngilizce kaynaktan üretilir. Çevrilmiş her dosyayı oluşturulmuş çıktı olarak değerlendirin.
+
+**Çevirilerde elle değişiklik yapmayın.** Aşağıdakileri asla oluşturmayın, düzenlemeyin, yeniden adlandırmayın, taşımayın, yeniden biçimlendirmeyin veya silmeyin:
+
+- `translations/` ve `translated_images/` depo kök dizinindeki klasörleri.
+- Adı `translations`olan başka herhangi bir klasörü; örneğin `lessons/1-Intro/translations/` ve `etc/quiz-app/src/assets/translations/`. Sonuncusu ayrıca `en/` klasöründe oluşturulmuş İngilizce kısa sınav verilerini de barındırır.
+- Adında dil kodu bulunan herhangi bir dosyayı; örneğin `README.ja.md`.
+
+Çevirmen bir sonraki çalıştırıldığında elle yapılan değişikliklerin üzerine yazılır ve bu değişiklikler dillerin birbirinden uzaklaşmasına neden olur.
+
+| Şunu buldunuz | Ne yapmalı |
+|---|---|
+| İngilizce bir ders, not defteri veya kısa sınav sorusundaki hata | Burada bir çekme isteğinde İngilizce kaynağı düzeltin. Çeviriler otomatik olarak güncellenir. |
+| Bir dildeki yanlış veya doğal olmayan ifade, bozuk biçimlendirme ya da çevrilmemiş metin | Çevrilmiş dosyayı düzeltmeyin. Şurada bir sorun kaydı açın: [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). **Çeviri geri bildirimi** formunu kullanın. |
+| Yeni bir dil isteği | Azure/co-op-translator'da bir sorun kaydı açıp **Dil desteği isteği** formunu kullanın. Desteklenen [diller](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) orada listelenmiştir. |
+| Oluşturulan kısa sınav JSON'u yanlış veya güncel değil | İngilizce kaynağı düzenleyin `etc/quiz-src/questions-en.txt`. Çekme isteğinde, bir bakım sorumlusunun JSON'u `etc/quiz-src/qzmkjson.py`kullanarak yeniden oluşturması gerektiğini belirtin. JSON'u düzenlemeyin. |
+
+Ajanlar için kurallar:
+
+- Bu klasörleri tüm arama, değiştirme, biçimlendirme, bağlantı denetimi, not defteri çalıştırma ve anlık görüntü işlemlerinin dışında bırakın. İzlenen dosyaların %90'ından fazlası bu klasörlerde bulunur; bu nedenle filtrelenmemiş depo genelinde arama yavaştır ve çok fazla gereksiz sonuç verir.
+- Birisi sizden çevrilmiş bir dosyayı düzenlemenizi isterse bu politikayı açıklayın ve onu Co-op Translator sorun kayıtlarına yönlendirin.
+- İşinizi bitirmeden önce `git diff --name-only origin/main...HEAD` komutunu çalıştırın ve hiçbir yolun `translations` veya `translated_images`.
+- içermediğini doğrulayın. Çevirileri klonlamadan almak için kök README'de gösterilen seyrek ödeme yöntemini kullanın.
+
+## Modeller güncel ve destekleniyor olmalı
+
+Bu kurs gerçek modellerle eğitim verir; dolayısıyla kullanım dışı kalmış bir modelden söz eden ders kusurludur. Bu kurallar, **kod örneği, alıştırma, laboratuvar, ödev veya "deneyin" yönergesinin** öğrenciden kullanmasını istediği her model için geçerlidir; modelin barındırılıyor veya yerel olarak çalışıyor olması fark etmez.
+
+### Gereksinimler
+
+1. **Kullanımdan kaldırılmamış olmalı.** Bir model, sağlayıcısının kendi yaşam döngüsü belgelerine göre kullanımdan kaldırılmış, kullanımdan kaldırılma sürecinde, desteği sona ermiş, eski ya da önizleme aşamasında olmamalıdır. Yalnızca genel kullanıma sunulmuş modeller uygundur.
+2. **İdeal olarak en az altı aylık kullanılabilirlik.** Sağlayıcı, modeli kontrol ettiğiniz tarihten sonra en az altı ay boyunca kullanılabilir tutacağını yayımlamış olmalıdır. Kontrol tarihine altı takvim ayı eklenerek son tarih belirlenir; modelin kullanımdan kaldırılma ve desteğinin sona erme tarihleri bu tarihten sonra olmalıdır. 2026-12-11 tarihinde yapılan bir kontrol için son tarih 2027-06-11'dir. Modelin kullanılabilirlik süresi daha kısaysa başka bir model seçin. Yalnızca bir bakım sorumlusu çekme isteğinde kabul ederse ve derste modelin ne zaman kullanımdan kaldırılacağı belirtilirse modeli kullanmaya devam edin.
+3. **Belleğe değil, kanıta dayanın.** Model adları, sürümleri ve kullanım dışı kalma tarihleri hakkındaki kişisel bilginiz güncel değildir. Sağlayıcının güncel yaşam döngüsü sayfasını okuyun ve modelin tam adını ve sürümünü, gerektiğinde bölgeyi ve dağıtım türünü, kaynak bağlantısını, kontrol tarihini, aşamasını ve kullanımdan kaldırılma ile desteğin sona erme tarihlerini kaydedin. Sağlayıcı tarih yayımlamıyorsa modeli `UNVERIFIED` olarak işaretleyin ve tarih yayımlayan bir modeli tercih edin.
+4. **Kesin tanımlayıcılar.** Tam model adını ve sürümünü belirtin. Şunlara güvenmeyin: `latest`, `default` ya da `auto` gibi takma adlar veya sessizce başka bir modele yönlendirebilen dağıtım adları.
+5. **Kodda modeller, metinde yetenekler.** Açıklayıcı metinlerde model türlerinin ne yaptığını anlatın ve sağlayıcının model kataloğuna bağlantı verin. Dersin bir modelden söz etmesi gerekiyorsa yanına "kontrol tarihi: <date>" ekleyin.
+6. **Açık ağırlıklı modeller ve kütüphaneler de dahildir.** Bir kontrol noktası, yalnızca sabitlenmiş sürümü hâlâ indirebiliyor ve sabitlenmiş kütüphane sürümüyle yükleyebiliyorsanız kullanılabilir sayılır. Desteği bırakılmış bir kütüphane, kaldırılmış bir indirme bağlantısı veya bakımı yapılmayan bir paket, kullanımdan kaldırılmış bir bağımlılıktır. Ağırlıkları yüklemek için kütüphanenin güncel API'sini kullanın.
+
+### Tarihsel değinmeler örnek değildir
+
+Bir cümle tarihsel bilgi veriyorsa ("GPT-3, 2020'de ortaya çıktı"), özgün adı koruyun. Okuyucunun bunu bugün kullanılabilecek bir şey sanma olasılığı varsa tarihsel olduğunu veya kullanım dışı kaldığını belirtin. Bir ders, öğrencinin çalıştırabileceği ya da kopyalayabileceği bir örnek olarak modelden söz ediyorsa modeli güncelleyin ve örneği doğrulayın.
+
+### Kullanımdan kaldırılmış bir model bulduğunuzda
+
+1. **Her kullanımını bulun** İngilizce içerikte: not defteri kodu ve kaydedilmiş çıktılar, betikler, ders metni, laboratuvarlar ve ödevler, `etc/quiz-src/questions-en.txt`içindeki kısa sınav soruları, diyagramlar ve açıklamaları, gereksinim dosyaları, yapılandırma ve bir kütüphane çağrısının içinde gizlenmiş varsayılanlar. Çevrilmiş klasörleri atlayın.
+2. **Yerine kullanılacak bir model seçin** sağlayıcının kendi belgelerinden: genel kullanıma sunulmuş, ideal olarak en az altı ay daha kullanılabilir ve mümkünse aynı erişim yoluna ve maliyet profiline sahip bir model. Erişim yolu veya maliyet değişirse bunu derste belirtin.
+3. **Modelden söz eden her şeyi güncelleyin:** kodu, metni, beklenen çıktıları, ekran görüntülerini, diyagramları ve alternatif metinlerini, kısa sınav sorularını ve yanıtlarını, sabit kodlanmış adları, sınırları ve fiyatları.
+4. **Çalışana kadar yeniden doğrulayın.** Yeni modeli kullanan her kod örneğini, not defterini, alıştırmayı ve laboratuvarı temiz bir ortamda baştan sona çalıştırın. Hiçbir hücreyi atlamayın ve eski kaydedilmiş çıktıları bırakmayın. Çıktıların metinde anlatılanlarla eşleştiğini, alıştırmaların başlangıç kodunun ve çözümlerinin çalıştığını ve laboratuvarın hedefine hâlâ ulaşılabildiğini kontrol edin. Bir örnek ancak tamamen çalışıyorsa tamamlanmış sayılır. Bir örneği çalıştıramıyorsanız (ücretli veya erişim kısıtlamalı olduğu için)olarak etiketleyin `NOT RUN`, nedenini belirtin ve bir bakım sorumlusundan birleştirme öncesinde çalıştırmasını isteyin. Asla "çalışması gerekir" diye yazmayın.
+5. **Ön kontrolü çalıştırın** ve inceleme kaydını çekme isteğine ekleyin.
+6. **Değişikliği kaydedin** dosyasındaki [changelog.md](./changelog.md) ve "kontrol tarihi" bilgilerini yenileyin.
+
+### Ön kontrol araçları
+
+içindeki araçlar [vb./model-preflight](./etc/model-preflight/README.md) yalnızca Python standart kütüphanesini kullanır ve ağ bağlantısı kurmaz. Yaşam döngüsü ön kontrolüne iki JSON dosyası verirsiniz: örneklerin envanteri ve sağlayıcının belgelerinden kopyaladığınız yaşam döngüsü kayıtları:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Dokümantasyon Sitesi
+Referans tarihi bugündür (UTC). Önceki bir kontrolü tekrarlamak için `--reference-date YYYY-MM-DD` ekleyin. 0 çıkış kodu KABUL EDİLDİ, 1 REDDEDİLDİ ve 2 ÇALIŞTIRILMADI anlamına gelir (hiçbir şey kanıtlanmadı; bu bir onay değildir). Araç, kullanımdan kaldırılma veya desteğin sona erme tarihi son tarihte ya da daha önce olan modelleri reddeder ve yalnızca genel kullanıma sunulmuş modelleri kabul eder. `etc/model-preflight/foundry_local_preflight.py` bir Foundry Local takma adının derste kullanılıp kullanılamayacağını kontrol eder. Kabul edilen sonuç tarihli bir kayıttır, garanti değildir: birleştirmeden önce, her ay ve sağlayıcıdan herhangi bir bildirim gelir gelmez yeniden çalıştırın. Onaylanmış modellerin listesi kasıtlı olarak yoktur.
 
-Depo, Docsify kullanarak belgeler sağlar:
-- `index.html` giriş noktası olarak hizmet verir
-- Derleme gerekmez - doğrudan GitHub Pages üzerinden sunulur
-- Erişim: https://microsoft.github.io/AI-For-Beginners/
+## Kurulum ve çalıştırma
 
-## Katkı Sağlama Kuralları
+- Python 3.11 veya 3.12 kullanın. Sabitlenmiş TensorFlow, Keras ve Gensim sürümleri diğer sürümlere yüklenmez (bkz. [troubleshoot.md](./troubleshoot.md)). Ortamı oluşturmak için şu yönergeleri izleyin: [how-to-run.md](./lessons/0-course-setup/how-to-run.md) ders ortamını şuradan oluşturmak için `environment.yml` ve `requirements.txt`. Codespaces için `.devcontainer/` Codespaces için, `binder/` kaynakları sınırlı olan Binder için kullanın.
+- Örneğin TensorFlow ve Keras dersleri ile PyTorch NLP dersleri gibi, birbiriyle uyumlu olmayan her bağımlılık yığını için ayrı bir ortam kullanın. Hepsini tek bir komutla çalıştırmak için bu ortamları bir araya getirmeyin.
+- Derslerin kendilerine ait `requirements.txt`olabilir. Dersi çalıştırmadan önce yükleyin.
+- Not defterleri ilk çalıştırmada veri ve modelleri indirir, ders klasörüne dosyalar yazabilir ve CPU'da uzun sürebilir. Önce kodu okuyun, aynı anda yalnızca bir ağır not defteri çalıştırın ve her hücre için süre sınırı belirleyin. İndirilen verileri kaydetmeyin.
+- GPU yardımı: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` ve `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow, yerel Windows ortamında GPU'yu kullanmaz. GPU ile çalışmak için WSL2, Azure Machine Learning veya Google Colab kullanın.
+- Daha fazla çözüm için [troubleshoot.md](./troubleshoot.md).
 
-### Pull Request Süreci
+## Testler ve CI
 
-1. **Başlık Formatı:** Değişikliği açıklayan açık, açıklayıcı başlıklar
-2. **CLA Gerekliliği:** Microsoft CLA imzalanmış olmalı (otomatik kontrol)
-3. **İçerik Kuralları:**
-   - Eğitim odaklı ve başlangıç seviyesine uygun yaklaşımı koruyun
-   - Not defterlerindeki tüm kod örneklerini test edin
-   - Not defterlerinin baştan sona çalıştığından emin olun
-   - İngilizce içeriği değiştiriyorsanız çevirileri güncelleyin
-4. **Test Uygulaması Değişiklikleri:** Commit yapmadan önce `npm run lint` çalıştırın
+Komutları depo kök dizininden çalıştırın.
 
-### Çeviri Katkıları
+| Test | Komut | Gereksinimler |
+|---|---|---|
+| Not defteri altyapı testleri | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Model ön kontrol testleri | `python -m unittest discover -s etc/model-preflight/tests -v` | Yalnızca standart kitaplık. Python 3.10–3.15 sürümlerinde başarılı olur. |
+| NLP yardımcı testleri | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. İsteğe bağlı bir uyumluluk testi, torchtext yüklenmediği sürece atlanır. |
+| Uyumluluk denetleyicisi testleri | `python -m unittest discover -s etc/compat-check/tests -v` | Yalnızca standart kitaplık. Denetleyicinin kendisi paket dizinine ağ erişimi gerektirir. Bkz. [etc/compat-check/README.md](./etc/compat-check/README.md). |
+| MAI görüntü laboratuvarı testleri | `cd lessons/4-ComputerVision/X1-MAIVision`, ardından `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` bu klasörde. Testler çevrimdışıdır ve sahte bir sunucu kullanır. |
+| Foundry Local laboratuvarı testleri | `cd lessons/X-Extras/X2-FoundryLocal`, ardından `python -W error -m unittest discover -s tests -v` | Yalnızca standart kitaplık. Testler çevrimdışıdır ve sahte bir model kullanır. |
+| Microsoft Foundry laboratuvarı testleri | `cd lessons/X-Extras/X3-Foundry`, ardından `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` bu klasörde, Python 3.11–3.14 sürümlerinde. Testler çevrimdışıdır: Azure hesabı, oturum açma veya ağ gerekmez. |
+| Gömme laboratuvarı testleri | `cd lessons/X-Extras/X4-Embeddings`, ardından `python -W error -m unittest discover -s tests -v` | Yalnızca standart kitaplık. Testler çevrimdışıdır ve sahte bir SDK kullanır. |
+| Bilgi yarışması uygulaması | `cd etc/quiz-app`, ardından `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Çeviriler, GitHub Actions aracılığıyla co-op-translator kullanılarak otomatikleştirilir
-- Manuel çeviriler `translations/<language-code>/` içine gider
-- Test çevirileri `etc/quiz-app/src/assets/translations/` içine gider
-- Desteklenen diller: 40+ dil (tam liste için README'ye bakın)
-
-### Aktif Katkı Alanları
-
-Mevcut ihtiyaçlar için `etc/CONTRIBUTING.md` dosyasına bakın:
-- Derin Pekiştirmeli Öğrenme bölümleri
-- Nesne Algılama iyileştirmeleri
-- Adlandırılmış Varlık Tanıma örnekleri
-- Özel gömme eğitimi örnekleri
-
-## Ortam Yapılandırması
-
-### Gerekli Bağımlılıklar
+Altyapıyı kullanarak bir not defterini çalıştırın ve kanıtları kaydedin. Altyapı, onu başlatan Python'ı kullanır; çalıştırılmış kopyaları ve bir JSON raporunu kaydeder ve korumalı bir ortam değildir, bu nedenle önce not defterini okuyun. Şu konumda bir `--output` ödeme alınmış depo dışındaki klasör seçin:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Ortam Değişkenleri
+Hızlı bir içe aktarma denetimi için `--mode smoke --max-cells 2` ekleyin ve `--timeout <seconds>` her hücreye süre sınırı koymak için kullanın. Bkz. [etc/notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Temel kullanım için özel ortam değişkenleri gerekmez.
+Şuradaki GitHub Actions `.github/workflows/`: `codeql.yml` (CodeQL for Actions, JavaScript/TypeScript ve Python), `notebook-security.yml` (not defterlerinin Ruff güvenlik taraması), `quiz-security.yml` (bilgi yarışması uygulaması için yükleme, denetim ve Playwright testleri) ve `scorecard.yml` (OpenSSF Scorecard). Dependabot, GitHub Actions, npm ve pip için güncelleme önerileri sunar. Kontrolleri başarılı olmayan bir bağımlılık güncellemesini birleştirmeyin; büyük sürüm güncellemelerinde bir bakım sorumlusuna danışın.
 
-Azure dağıtımları (test uygulaması) için:
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (Azure tarafından otomatik olarak ayarlanır)
+## Kanıt: ne çalıştırıldı, ne çalıştırılmadı
 
-## Hata Ayıklama ve Sorun Giderme
+Bildirdiğiniz her denetimi tam olarak şu etiketlerden biriyle belirtin:
 
-### Yaygın Sorunlar
+| Etiket | Anlamı |
+|---|---|
+| `EXECUTED-FULL` | Belirttiğiniz ortamdaki her kod hücresi veya betik baştan sona, hiçbir hücre atlanmadan çalıştırıldı ve sonuçları okudunuz. |
+| `EXECUTED-SMOKE` | Yalnızca ilk hücreler ya da azaltılmış bir veri kümesi veya dönem sayısı çalıştırıldı. Bu, içe aktarma ve kurulumun çalıştığını gösterir. Eğitimin veya değerlendirmenin çalıştığını göstermez. |
+| `STATIC-ONLY` | Kodu okudunuz, lint denetiminden geçirdiniz veya içinde arama yaptınız, ancak çalıştırmadınız. |
+| `NOT RUN` | Çalıştırılmadı. Nedenini belirtin. |
 
-**Sorun:** Conda ortamı oluşturma başarısız
-- **Çözüm:** Önce conda'yı güncelleyin: `conda update conda -y`
-- Yeterli disk alanı olduğundan emin olun (50GB önerilir)
+Kurallar:
 
-**Sorun:** Jupyter çekirdeği bulunamadı
-- **Çözüm:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Komutu, işletim sistemini, Python sürümünü ve önemli paketlerin sürümlerini belirtin. Bir ortamda başarılı olması, başka bir ortamda da başarılı olacağını kanıtlamaz.
+- Bir not defterinin çalışması, modelin iyi olduğunu kanıtlamaz. Ölçümleri ve grafikleri inceleyin.
+- Rastgele sayıları sabitleyin, böylece sonraki çalıştırmalarda aynı sonuç elde edilsin; aksi durumda bunun mümkün olmayacağını belirtin.
+- Kaydedilmiş not defteri çıktıları, mevcut kodun gerçek bir çalıştırmasından elde edilmiş olmalıdır. Çıktıları elle düzenlemeyin. Bir not defterini yeniden çalıştıramıyorsanız çıktılara dokunmayın ve bunu belirtin.
+- İki kaynak çeliştiğinde, tarihi daha yeni olan kaynak geçerlidir. Kaynağın tarihini belirtin.
 
-**Sorun:** Not defterlerinde GPU algılanmıyor
-- **Çözüm:** 
-  - CUDA kurulumunu doğrulayın: `nvidia-smi`
-  - PyTorch GPU kontrolü: `python -c "import torch; print(torch.cuda.is_available())"`
-  - TensorFlow GPU kontrolü: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Stil ve kurallar
 
-**Sorun:** Test uygulaması başlamıyor
-- **Çözüm:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Üslup.** Samimi ve doğrudan olun. Kısa cümleler kullanın. Her terimi ilk geçtiği yerde tanımlayın. Soyut açıklamadan önce somut bir örnek vermeyi tercih edin.
+- **Kod.** Açık ve okunabilir kod, zekice veya hızlı koddan iyidir. Sözdizimini değil, fikri açıklayan yorumlar ekleyin. Mümkün olduğunda not defteri hücrelerini kendi başına çalışabilir tutun. Mutlak yollar kullanmayın. Kodun Windows, macOS ve Linux'ta çalışmasını sağlayın: Python'ı tercih edin (`urllib`, `zipfile`) şu tür kabuk komutları yerine: `!wget`.
+- **Not defterleri.** Mevcut `nbformat` yapıyı ve hücre sırasını koruyun. Değişiklikleri küçük tutun; tek bir hücreyi değiştirmek için not defterinin tamamını yeniden kaydetmeyin. Jupyter dışında bir not defterini düzenledikten sonra, şu komutla geçerli olduğunu denetleyin: `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Depo içindeki bağlantılarda göreli yollar ve açıklayıcı bağlantı metinleri kullanın; asla "buraya tıklayın" demeyin. Her görüntüde ne gösterdiğini açıklayan alternatif metin bulunmalıdır. Başlık sırasını koruyun. LF satır sonları kullanın.
+- **Bilgi yarışması uygulaması.** ESLint şu konumda yapılandırılmıştır: `etc/quiz-app`. Şunu çalıştırın: `npm run lint` göndermeden önce.
+- **Bağlantılar.** Bir bağlantıyı eklemeden veya bırakmadan önce hâlâ çalıştığını denetleyin. Bozuk bağlantıları çalışan bir kaynakla değiştirin ya da kaldırıp nedenini açıklayın.
 
-**Sorun:** Binder zaman aşımına uğruyor veya indirmeleri engelliyor
-- **Çözüm:** Daha iyi kaynak erişimi için GitHub Codespaces veya yerel kurulum kullanın
+## Eski bir not defterini güncellerken sık karşılaşılan tuzaklar
 
-### Bellek Sorunları
+- **Kabuk komutları.** `!wget`, `!tar` ve `!ls` Windows'ta çalışmaz.
+- **Çalışmayan veri sunucuları.** Birçok veri kümesinin ve ağırlık dosyasının yeri değişti. İndirme işlemini temiz bir klasörden deneyin.
+- **Sabitlenmemiş sonuçlar.** Her çalıştırmada değişen doğruluk oranı yeni başlayanların kafasını karıştırır ve incelemeyi imkânsız kılar.
+- **Keras 3.** modülü kaldırıldı. Şunları kullanın: `keras.layers.experimental.preprocessing` şu modül `keras.layers.TextVectorization` ve güncel diğer katmanlar.
+- **Gym'den Gymnasium'a.** `reset()` döndürür `(observation, info)` ve `step()` beş değer döndürür, `terminated` ve `truncated` yerine `done`.
+- **NumPy.** `np.int`, `np.float` ve `np.bool` kaldırıldı. Şunları kullanın: `int`, `float` ve `bool`.
+- **TorchVision.** Kullanımdan kaldırılmış `weights=...` yerine kullanın `pretrained=True`.
+- **Gensim 4.** `size` şuna dönüştü `vector_size`, `iter` şuna dönüştü `epochs` şuna dönüştü `wv.vocab` şuna dönüştü `wv.key_to_index`.
+- **torchtext.** Artık bakımı yapılmıyor ve güncel PyTorch sürümleri için derlemeleri yok. 13. ders bunun yerine standart kitaplık yardımcısını `lessons/5-NLP/13-TextRep/nlpdata.py` kullanıyor.
+- **Eski çıktılar.** Eski bir sonucu açıklayan metin veya önceki bir çalıştırmadan kalma grafik bir hatadır.
 
-Bazı dersler önemli miktarda RAM gerektirir (8GB+ önerilir):
-- Kaynak yoğun dersler için bulut VM'leri kullanın
-- Modelleri eğitirken diğer uygulamaları kapatın
-- Bellek tükeniyorsa not defterlerinde toplu işlem boyutlarını azaltın
+## Çekme istekleri
 
-## Ek Notlar
+- Çekme isteklerini şuraya açın: `main`. Her birini tek bir mantıksal değişiklikle sınırlayın ve neden yaptığınızı açıklayın. İlgili soruna bağlantı verin. Değişiklik sorunu tamamen çözmüyorsa "İlişkilidir: #123" yazın.
+- Açıklamada, ön kontrol kaydıyla birlikte hangi modelleri denetlediğinizi ve kanıt etiketleriyle hangi kontrolleri çalıştırdığınızı belirtin.
+- Yalnızca İngilizce dosyalarda değişiklik yapın. Çevrilmiş dosyalarda değişiklik yapan bir çekme isteği, çeviri politikasına yönlendirilerek kapatılır.
+- Bağımlılıkları tam sürümlere sabitleyin. Şunları `requirements.txt` ve `.devcontainer/requirements.txt` aynı tutun. Binder'ın kendine ait bir `binder/requirements.txt`dosyası vardır. Herkese açık kayıt depoları olan (PyPI ve npm'yi) gereksinim ve kilit dosyalarında kullanın. Kimlik bilgilerini veya özel paket kaynağı URL'lerini asla kaydetmeyin.
+- Oluşturulan bilgi yarışması JSON dosyasını düzenlemeyin. Şunu düzenleyin: `etc/quiz-src/questions-en.txt` ve bunu çekme isteğinde belirtin.
+- Şunun altındaki her şey `.github/`ve `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` ve `CODE_OF_CONDUCT.md`, bir bakım sorumlusunun incelemesini gerektirir. Bu tür değişiklikleri asla kendi başınıza birleştirmeyin.
+- Şuraya bir satır ekleyin: [changelog.md](./changelog.md) değişiklik öğrencilerin fark edeceği türdense.
+- Büyük değişiklikler için önce bir sorun kaydı açın: yeni bir ders veya proje, yeni bir bağımlılık ya da araç, sitede veya derleme sürecinde değişiklikler ve birden fazla derse yayılan yeniden yazımlar.
 
-### Kurs Eğitmenleri İçin
+## Bakım belgeleri
 
-- Öğretim rehberi için `lessons/0-course-setup/for-teachers.md` dosyasına bakın
-- Dersler bağımsızdır ve sırayla veya tek tek seçilerek öğretilebilir
-- Tahmini süre: Haftada 2 dersle 12 hafta
+| Dosya | Amaç |
+|---|---|
+| [changelog.md](./changelog.md) | En yeniden başlayarak yapılan değişiklikler ve derslere bağlantılar. |
+| [study_guide.md](./study_guide.md) | Yolları, planlama sürelerini ve sık karşılaşılan sorunları içeren bir öğrenci kılavuzu. Dersler, ek içerikler veya kurulum adımları değiştiğinde güncelleyin. |
+| [troubleshoot.md](./troubleshoot.md) | Öğrencilere yönelik kurulum ve çalışma zamanı çözümleri. |
+| [etc/CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Katkıların özellikle hoş karşılandığı konular. |
+| [etc/TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Çeviri politikası. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Yardım alma, güvenlik açığı bildirme ve topluluk beklentileri hakkında bilgi. |
 
-### Bulut Kaynakları
+## Bitirmeden önce
 
-- **Azure for Students:** Öğrenciler için ücretsiz krediler mevcut
-- **Microsoft Learn:** Müfredat boyunca bağlantılı ek öğrenme yolları
-- **Binder:** Ücretsiz ancak sınırlı kaynaklar ve bazı ağ kısıtlamaları
+- [ ] Yalnızca İngilizce dosyalar değişti ve hiçbir yol şu ifadeyi içermiyor: `translations` veya `translated_images`.
+- [ ] Değiştirilen örneklerdeki tüm modeller güncel ve kanıtları mevcut. Değiştirilen bir model yeniden doğrulandı ve onu kullanan her örnek ile alıştırma çalıştırıldı.
+- [ ] Her kontrol kanıt etiketiyle bildirildi.
+- [ ] `git diff --check` temiz ve eklenen tüm bağlantılar çalışıyor.
+- [ ] Kodda, not defterlerinde veya kaydedilmiş çıktılarda gizli bilgi, uç nokta ya da kişisel veri yok.
+- [ ] Değişiklik öğrencilerin fark edeceği türdense değişiklik günlüğü güncellendi.
 
-### Kod Çalıştırma Seçenekleri
+## Yardım ve yönetişim
 
-1. **Yerel (Önerilen):** Tam kontrol, en iyi performans, GPU desteği
-2. **GitHub Codespaces:** Bulut tabanlı VS Code, hızlı erişim için iyi
-3. **Binder:** Tarayıcı tabanlı Jupyter, ücretsiz ancak sınırlı
-4. **Azure ML Notebooks:** GPU desteği ile kurumsal seçenek
-5. **Google Colab:** Not defterlerini tek tek yükleyin, ücretsiz GPU katmanı mevcut
-
-### Not Defterleri ile Çalışma
-
-- Not defterleri öğrenme için hücre hücre çalıştırılacak şekilde tasarlanmıştır
-- Birçok not defteri ilk çalıştırmada veri setlerini indirir (zaman alabilir)
-- Bazı modeller makul eğitim süreleri için GPU gerektirir
-- Hesaplama gereksinimlerini azaltmak için önceden eğitilmiş modeller kullanılır
-
-### Performans Düşünceleri
-
-- Bilgisayarlı görme derslerinin (CNN'ler, GAN'lar) GPU'dan faydası büyük
-- NLP transformer dersleri önemli miktarda RAM gerektirebilir
-- Sıfırdan eğitim öğretici ancak zaman alıcıdır
-- Transfer öğrenme örnekleri eğitim süresini minimize eder
+Hataları ve istekleri GitHub Issues üzerinden bildirin, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) ve [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) üzerinden soru sorun; güvenlik açıklarını özel olarak bildirmek için [SECURITY.md](./SECURITY.md) dosyasını kullanın. Bu proje şu kurallara uyar: [Microsoft Açık Kaynak Davranış Kuralları](./CODE_OF_CONDUCT.md). Katkıda bulunmak için Microsoft Katkıda Bulunan Lisans Sözleşmesi gerekir.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

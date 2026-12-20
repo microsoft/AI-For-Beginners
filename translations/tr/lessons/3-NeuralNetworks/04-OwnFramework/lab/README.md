@@ -1,23 +1,27 @@
-# MNIST Sınıflandırması Kendi Çerçevemizle
+# Kendi Çerçevemizle MNIST Sınıflandırması
 
-[AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) içindeki Lab Görevi.
+Laboratuvar Ödevi: [Yapay Zekâya Giriş Müfredatı](https://github.com/microsoft/ai-for-beginners).
 
 ## Görev
 
-1-, 2- ve 3 katmanlı perceptron kullanarak MNIST el yazısı rakam sınıflandırma problemini çözün. Derste geliştirdiğimiz sinir ağı çerçevesini kullanın.
+1, 2 ve 3 katmanlı algılayıcılar kullanarak el yazısı rakamları sınıflandırma MNIST problemini çözün. Derste geliştirdiğimiz sinir ağı çerçevesini kullanın.
 
 ## Başlangıç Not Defteri
 
-Lab çalışmasına [MyFW_MNIST.ipynb](../../../../../../lessons/3-NeuralNetworks/04-OwnFramework/lab/MyFW_MNIST.ipynb) dosyasını açarak başlayın.
+Laboratuvara şu dosyayı açarak başlayın: [MyFW_MNIST.ipynb](MyFW_MNIST.ipynb)
 
 ## Sorular
 
-Bu laboratuvar çalışmasının sonucunda aşağıdaki soruları yanıtlamaya çalışın:
+Bu laboratuvarın sonunda aşağıdaki soruları yanıtlamaya çalışın:
 
-- Katmanlar arası aktivasyon fonksiyonu ağın performansını etkiliyor mu?
-- Bu görev için 2 veya 3 katmanlı bir ağa ihtiyaç var mı?
-- Ağı eğitirken herhangi bir sorun yaşadınız mı? Özellikle katman sayısı arttıkça.
-- Ağırlıklar eğitim sırasında nasıl bir davranış sergiliyor? İlişkiyi anlamak için ağırlıkların maksimum mutlak değerini epoch'a karşı çizdirebilirsiniz.
+- Katmanlar arası aktivasyon işlevi ağ performansını etkiliyor mu?
+- Bu görev için 2 ya da 3 katmanlı bir ağa ihtiyacımız var mı?
+- Ağı eğitirken herhangi bir sorunla karşılaştınız mı? Özellikle katman sayısı arttıkça.
+- Eğitim sırasında ağın ağırlıkları nasıl davranıyor? İlişkiyi anlamak için ağırlıkların maksimum mutlak değerini epoch'a göre grafiğe dökebilirsiniz.
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

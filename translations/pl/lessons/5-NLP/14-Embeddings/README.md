@@ -1,68 +1,76 @@
 # Osadzenia
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ai/quiz/27)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ai/quiz/27)
 
-Podczas trenowania klasyfikatorów opartych na BoW lub TF/IDF operowaliśmy na wysokowymiarowych wektorach bag-of-words o długości `vocab_size`, a także jawnie konwertowaliśmy niskowymiarowe wektory reprezentacji pozycyjnej na rzadkie wektory one-hot. Jednakże reprezentacja one-hot nie jest efektywna pod względem pamięci. Dodatkowo, każde słowo jest traktowane niezależnie od innych, tj. zakodowane wektory one-hot nie wyrażają żadnego semantycznego podobieństwa między słowami.
+Podczas trenowania klasyfikatorów opartych na BoW lub TF/IDF pracowaliśmy na wysokowymiarowych wektorach worka słów o długości `vocab_size`, jawnie przekształcając wektory reprezentacji pozycyjnej o niskim wymiarze w rzadką reprezentację jednokodową. Reprezentacja jednokodowa nie jest jednak oszczędna pod względem pamięci. Ponadto każde słowo jest traktowane niezależnie, tzn. wektory zakodowane jednokodowo nie wyrażają podobieństwa semantycznego między słowami.
 
-Pomysł **osadzenia** polega na reprezentowaniu słów za pomocą niskowymiarowych, gęstych wektorów, które w pewien sposób odzwierciedlają semantyczne znaczenie słowa. Później omówimy, jak budować znaczące osadzenia słów, ale na razie pomyślmy o osadzeniach jako o sposobie na zmniejszenie wymiarowości wektora słowa.
+Celem **osadzania** jest reprezentowanie słów za pomocą gęstych wektorów o niższym wymiarze, które w pewien sposób odzwierciedlają znaczenie semantyczne słowa. Później omówimy, jak tworzyć znaczące osadzenia słów, ale na razie potraktujmy osadzenia po prostu jako sposób na zmniejszenie wymiarowości wektora słowa.
 
-Warstwa osadzenia przyjmuje słowo jako wejście i generuje wektor wyjściowy o określonym `embedding_size`. W pewnym sensie jest bardzo podobna do warstwy `Linear`, ale zamiast przyjmować zakodowany wektor one-hot, może przyjmować numer słowa jako wejście, co pozwala nam uniknąć tworzenia dużych wektorów zakodowanych one-hot.
+Warstwa osadzająca przyjmuje więc słowo jako dane wejściowe i zwraca wektor wyjściowy o określonym `embedding_size`. Pod pewnym względem jest bardzo podobna do warstwy `Linear` , ale zamiast przyjmować wektor zakodowany jednokodowo, może przyjmować jako dane wejściowe numer słowa, dzięki czemu unikamy tworzenia dużych wektorów zakodowanych jednokodowo.
 
-Używając warstwy osadzenia jako pierwszej warstwy w naszej sieci klasyfikatora, możemy przejść od modelu bag-of-words do modelu **embedding bag**, gdzie najpierw konwertujemy każde słowo w naszym tekście na odpowiadające mu osadzenie, a następnie obliczamy pewną funkcję agregującą dla wszystkich tych osadzeń, taką jak `sum`, `average` lub `max`.
+Używając warstwy osadzającej jako pierwszej warstwy w sieci klasyfikatora, możemy przejść od worka słów do modelu **worka osadzeń** , w którym najpierw przekształcamy każde słowo w tekście w odpowiadające mu osadzenie, a następnie obliczamy pewną funkcję agregującą dla wszystkich tych osadzeń, na przykład `sum`, `average` lub `max`.  
 
-![Obraz przedstawiający klasyfikator osadzeń dla pięciu słów w sekwencji.](../../../../../translated_images/pl/embedding-classifier-example.b77f021a7ee67eee.webp)
+![Ilustracja przedstawia klasyfikator z warstwą osadzającą dla pięciu słów w sekwencji.](../../../../../translated_images/pl/embedding-classifier-example.b77f021a7ee67eee.webp)
 
-> Obraz autorstwa autora
+> Ilustracja autorstwa autora
 
-## ✍️ Ćwiczenia: Osadzenia
+## ✍️ Ćwiczenia: osadzenia
 
-Kontynuuj naukę w poniższych notatnikach:
-* [Osadzenia z PyTorch](EmbeddingsPyTorch.ipynb)
-* [Osadzenia TensorFlow](EmbeddingsTF.ipynb)
+Kontynuuj naukę, korzystając z następujących notatników:
+* [Osadzenia w PyTorch](EmbeddingsPyTorch.ipynb)
+* [Osadzenia w TensorFlow](EmbeddingsTF.ipynb)
 
-## Semantyczne osadzenia: Word2Vec
+## Osadzenia semantyczne: Word2Vec
 
-Chociaż warstwa osadzenia nauczyła się mapować słowa na reprezentację wektorową, ta reprezentacja niekoniecznie miała wiele semantycznego znaczenia. Byłoby dobrze nauczyć się reprezentacji wektorowej, w której podobne słowa lub synonimy odpowiadają wektorom bliskim sobie pod względem pewnej odległości wektorowej (np. odległości euklidesowej).
+Warstwa osadzająca uczyła się mapować słowa na reprezentacje wektorowe, jednak ta reprezentacja nie musiała mieć dużego znaczenia semantycznego. Warto byłoby nauczyć się takiej reprezentacji wektorowej, w której podobne słowa lub synonimy odpowiadają wektorom położonym blisko siebie pod względem pewnej odległości wektorowej (np. odległości euklidesowej).
 
-Aby to osiągnąć, musimy wstępnie wytrenować nasz model osadzenia na dużym zbiorze tekstów w określony sposób. Jednym ze sposobów trenowania semantycznych osadzeń jest [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Opiera się on na dwóch głównych architekturach używanych do tworzenia rozproszonej reprezentacji słów:
+Aby to osiągnąć, musimy w określony sposób wstępnie wytrenować model osadzania na dużym zbiorze tekstów. Jedna z metod trenowania osadzeń semantycznych nazywa się [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Opiera się ona na dwóch głównych architekturach służących do tworzenia rozproszonych reprezentacji słów:
 
- - **Continuous bag-of-words** (CBoW) — w tej architekturze uczymy model przewidywania słowa na podstawie otaczającego kontekstu. Mając ngram $(W_{-2},W_{-1},W_0,W_1,W_2)$, celem modelu jest przewidzenie $W_0$ na podstawie $(W_{-2},W_{-1},W_1,W_2)$.
- - **Continuous skip-gram** — jest przeciwieństwem CBoW. Model używa otaczającego okna słów kontekstowych do przewidywania bieżącego słowa.
+ - **Ciągły worek słów** (CBoW) — w tej architekturze trenujemy model tak, aby przewidywał słowo na podstawie otaczającego je kontekstu. Dla n-gramu $(W_{-2},W_{-1},W_0,W_1,W_2)$celem modelu jest przewidzenie $W_0$ na podstawie $(W_{-2},W_{-1},W_1,W_2)$.
+ - **Skip-gram** odwraca zadanie CBoW: wykorzystuje bieżące słowo do przewidywania słów w otaczającym je kontekście.
 
-CBoW działa szybciej, podczas gdy skip-gram jest wolniejszy, ale lepiej reprezentuje rzadkie słowa.
+CBoW działa szybciej, natomiast skip-gram działa wolniej, ale lepiej reprezentuje rzadko występujące słowa.
 
-![Obraz przedstawiający algorytmy CBoW i Skip-Gram do konwersji słów na wektory.](../../../../../translated_images/pl/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
+![Ilustracja przedstawia algorytmy CBoW i Skip-Gram przekształcające słowa w wektory.](../../../../../translated_images/pl/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
-> Obraz z [tego artykułu](https://arxiv.org/pdf/1301.3781.pdf)
+> Ilustracja pochodzi z [tego artykułu](https://arxiv.org/pdf/1301.3781.pdf)
 
-Wstępnie wytrenowane osadzenia Word2Vec (oraz inne podobne modele, takie jak GloVe) mogą być również używane zamiast warstwy osadzenia w sieciach neuronowych. Jednak musimy poradzić sobie ze słownikami, ponieważ słownik używany do wstępnego trenowania Word2Vec/GloVe prawdopodobnie różni się od słownika w naszym korpusie tekstowym. Zajrzyj do powyższych notatników, aby zobaczyć, jak można rozwiązać ten problem.
+Wstępnie wytrenowane osadzenia Word2Vec (oraz inne podobne modele, takie jak GloVe,) mogą również zastąpić warstwę osadzającą w sieciach neuronowych. Musimy jednak uwzględnić słownictwo, ponieważ słownictwo użyte do wstępnego trenowania Word2Vec/GloVe prawdopodobnie różni się od słownictwa w naszym korpusie tekstowym. Zajrzyj do powyższych notatników, aby zobaczyć, jak rozwiązać ten problem.
 
-## Kontekstowe osadzenia
+## Osadzenia kontekstowe
 
-Jednym z kluczowych ograniczeń tradycyjnych wstępnie wytrenowanych reprezentacji osadzeń, takich jak Word2Vec, jest problem rozróżniania znaczeń słów. Chociaż wstępnie wytrenowane osadzenia mogą uchwycić część znaczenia słów w kontekście, każde możliwe znaczenie słowa jest kodowane w tym samym osadzeniu. Może to powodować problemy w modelach downstream, ponieważ wiele słów, takich jak słowo 'play', ma różne znaczenia w zależności od kontekstu, w którym są używane.
+Jednym z głównych ograniczeń tradycyjnych, wstępnie wytrenowanych reprezentacji osadzeń, takich jak Word2Vec, jest problem rozróżniania znaczeń słów. Wstępnie wytrenowane osadzenia mogą uchwycić część znaczenia słów w kontekście, ale każde możliwe znaczenie danego słowa jest zakodowane w tym samym osadzeniu. Może to powodować problemy w modelach wykorzystujących te osadzenia, ponieważ wiele słów, takich jak „play”, ma różne znaczenia w zależności od kontekstu, w którym są używane.
 
-Na przykład słowo 'play' w tych dwóch różnych zdaniach ma zupełnie inne znaczenie:
+Na przykład słowo „play” ma zupełnie inne znaczenie w tych dwóch zdaniach:
 
-- Poszedłem na **sztukę** do teatru.
-- John chce się **bawić** ze swoimi przyjaciółmi.
+- Poszedłem na **spektakl** do teatru.
+- John chce **pobawić się** z przyjaciółmi.
 
-Wstępnie wytrenowane osadzenia powyżej reprezentują oba te znaczenia słowa 'play' w tym samym osadzeniu. Aby przezwyciężyć to ograniczenie, musimy budować osadzenia oparte na **modelu językowym**, który jest trenowany na dużym korpusie tekstów i *wie*, jak słowa mogą być używane w różnych kontekstach. Omówienie kontekstowych osadzeń wykracza poza zakres tego tutorialu, ale wrócimy do nich, gdy będziemy omawiać modele językowe później w kursie.
+Powyższe wstępnie wytrenowane osadzenia reprezentują oba te znaczenia słowa „play” za pomocą tego samego osadzenia. Aby przezwyciężyć to ograniczenie, musimy tworzyć osadzenia na podstawie **modelu językowego**, , który jest trenowany na dużym korpusie tekstów i *wie* , jak łączyć słowa w różnych kontekstach. Omówienie osadzeń kontekstowych wykracza poza zakres tego samouczka, ale wrócimy do nich, gdy później na kursie będziemy omawiać modele językowe.
 
 ## Podsumowanie
 
-W tej lekcji odkryłeś, jak budować i używać warstw osadzeń w TensorFlow i Pytorch, aby lepiej odzwierciedlać semantyczne znaczenia słów.
+W tej lekcji dowiedziałeś się, jak tworzyć i wykorzystywać warstwy osadzające w TensorFlow i PyTorch, aby lepiej odzwierciedlać znaczenie semantyczne słów.
 
 ## 🚀 Wyzwanie
 
-Word2Vec był używany w ciekawych aplikacjach, w tym do generowania tekstów piosenek i poezji. Zajrzyj do [tego artykułu](https://www.politetype.com/blog/word2vec-color-poems), który opisuje, jak autor użył Word2Vec do generowania poezji. Obejrzyj również [ten film Dana Shiffmanna](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain), aby odkryć inne wyjaśnienie tej techniki. Następnie spróbuj zastosować te techniki do własnego korpusu tekstowego, być może pochodzącego z Kaggle.
+Word2Vec wykorzystano w ciekawych zastosowaniach, między innymi do generowania tekstów piosenek i poezji. Zajrzyj do [tego artykułu](https://www.politetype.com/blog/word2vec-color-poems) , w którym autor wyjaśnia, jak wykorzystał Word2Vec do generowania poezji. Obejrzyj też [ten film Dana Shiffmanna](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) , aby poznać inne wyjaśnienie tej techniki. Następnie spróbuj zastosować te techniki do własnego korpusu tekstowego, być może pobranego z Kaggle.
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ai/quiz/28)
+## Dodatkowe zadanie (opcjonalne): porównaj osadzenia na własnym komputerze
 
-## Przegląd i samodzielna nauka
+Jeśli chcesz zestawić nowoczesny model osadzania ze zwykłym workiem słów, wypróbuj opcjonalne laboratorium [Porównywanie osadzeń za pomocą modelu lokalnego](../../X-Extras/X4-Embeddings/README.md) . Uruchamia ono mały model Foundry Local na Twoim komputerze, nie wymaga konta ani klucza i pobiera około 495 MB danych tylko wtedy, gdy wyrazisz zgodę. Żadna inna część kursu od niego nie zależy.
 
-Przeczytaj ten artykuł o Word2Vec: [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/pdf/1301.3781.pdf)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ai/quiz/28)
 
-## [Zadanie: Notatniki](assignment.md)
+## Powtórka i samodzielna nauka
+
+Przeczytaj ten artykuł o Word2Vec: [Efektywne szacowanie reprezentacji słów w przestrzeni wektorowej](https://arxiv.org/pdf/1301.3781.pdf)
+
+## [Zadanie: notatniki](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

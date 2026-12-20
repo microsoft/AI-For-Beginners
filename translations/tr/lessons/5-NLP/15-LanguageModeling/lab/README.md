@@ -1,14 +1,14 @@
 # Skip-Gram Modelini Eğitme
 
-[AI for Beginners Müfredatı](https://github.com/microsoft/ai-for-beginners) tarafından hazırlanan laboratuvar ödevi.
+Şu programdan laboratuvar ödevi: [Yapay Zekâya Giriş Müfredatı](https://github.com/microsoft/ai-for-beginners).
 
 ## Görev
 
-Bu laboratuvarda, sizden Skip-Gram tekniğini kullanarak Word2Vec modelini eğitmeniz isteniyor. $N$-token genişliğindeki Skip-Gram penceresinde komşu kelimeleri tahmin etmek için gömme (embedding) içeren bir ağ eğitin. [Bu dersteki kodu](../../../../../../lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb) kullanabilir ve biraz değiştirebilirsiniz.
+Bu laboratuvarda, Skip-Gram tekniğini kullanarak bir Word2Vec modeli eğitmeniz isteniyor. N genişliğindeki Skip-Gram penceresinde komşu sözcükleri tahmin etmek üzere gömme katmanına sahip bir ağı eğitin $N$-token genişliğindeki Skip-Gram penceresinde. Bu dersteki [kodu](../CBoW-TF.ipynb)kullanabilir ve biraz değiştirebilirsiniz.
 
-## Veri Seti
+## Veri Kümesi
 
-Herhangi bir kitabı kullanabilirsiniz. [Project Gutenberg](https://www.gutenberg.org/) sitesinde birçok ücretsiz metin bulabilirsiniz. Örneğin, Lewis Carroll tarafından yazılan [Alice Harikalar Diyarında](https://www.gutenberg.org/files/11/11-0.txt) kitabına doğrudan buradan ulaşabilirsiniz. Alternatif olarak, Shakespeare'in oyunlarını kullanabilirsiniz. Aşağıdaki kodu kullanarak bu oyunlara erişebilirsiniz:
+İstediğiniz herhangi bir kitabı kullanabilirsiniz. Ücretsiz birçok metni şu adreste bulabilirsiniz: [Project Gutenberg](https://www.gutenberg.org/); örneğin, doğrudan şu bağlantıdan [Alice Harikalar Diyarında](https://www.gutenberg.org/files/11/11-0.txt)) kitabına ulaşabilirsiniz; eser Lewis Carroll'a aittir. Alternatif olarak, aşağıdaki kodu kullanarak edinebileceğiniz Shakespeare oyunlarını da kullanabilirsiniz:
 
 ```python
 path_to_file = tf.keras.utils.get_file(
@@ -17,13 +17,17 @@ path_to_file = tf.keras.utils.get_file(
 text = open(path_to_file, 'rb').read().decode(encoding='utf-8')
 ```
 
-## Keşfet!
+## Keşfedin!
 
-Eğer zamanınız varsa ve konuyu daha derinlemesine incelemek istiyorsanız, birkaç şeyi keşfetmeyi deneyin:
+Vaktiniz varsa ve konuya daha derinlemesine girmek istiyorsanız, birkaç şeyi keşfetmeye çalışın:
 
-* Gömme boyutunun sonuçları nasıl etkilediğini inceleyin.
-* Farklı metin stillerinin sonucu nasıl etkilediğini araştırın.
-* Çok farklı türdeki kelimeler ve onların eş anlamlılarını seçin, bu kelimelerin vektör temsillerini elde edin, boyutları 2'ye düşürmek için PCA uygulayın ve bunları 2D uzayda çizin. Herhangi bir desen görüyor musunuz?
+* Gömme boyutu sonuçları nasıl etkiler?
+* Farklı metin tarzları sonucu nasıl etkiler?
+* Birbirinden çok farklı birkaç sözcük türü ve bunların eş anlamlılarını seçin, vektör temsillerini elde edin, boyutları 2'ye indirmek için PCA uygulayın ve bunları 2 boyutlu uzayda görselleştirin. Herhangi bir örüntü görüyor musunuz?
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

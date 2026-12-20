@@ -1,6 +1,10 @@
 # Ödev: Not Defterleri
 
-Bu derse ait not defterlerini (PyTorch veya TensorFlow versiyonlarından birini) kullanarak, kendi veri setinizle yeniden çalıştırın. Örneğin, Kaggle'dan bir veri seti alabilir ve uygun şekilde kaynak belirterek kullanabilirsiniz. Kendi bulgularınızı vurgulamak için not defterini yeniden yazın. Sürpriz olabilecek yenilikçi veri setlerini denemeyi düşünün, örneğin NUFORC'un [UFO gözlemleri hakkında olan bu veri seti](https://www.kaggle.com/datasets/NUFORC/ufo-sightings).
+Bu dersle ilişkili not defterlerini kullanarak (PyTorch veya TensorFlow sürümünü), bunları kendi veri kümenizle yeniden çalıştırın; belki Kaggle'dan alınmış ve kaynak gösterilerek kullanılan bir veri kümesiyle. Kendi bulgularınızı vurgulamak için not defterini yeniden yazın. UFO gözlemleriyle ilgili şu veri kümesi gibi şaşırtıcı sonuçlar verebilecek yenilikçi veri kümelerini deneyin [UFO gözlemleriyle ilgili şu veri kümesi](https://www.kaggle.com/datasets/NUFORC/ufo-sightings) NUFORC'dan.
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

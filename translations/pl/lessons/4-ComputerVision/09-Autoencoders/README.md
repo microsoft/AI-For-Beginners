@@ -1,100 +1,106 @@
 # Autoenkodery
 
-Podczas trenowania CNN jednym z problemów jest potrzeba dużej ilości danych oznaczonych. W przypadku klasyfikacji obrazów musimy podzielić obrazy na różne klasy, co wymaga ręcznego wysiłku.
+Podczas trenowania CNN jednym z problemów jest to, że potrzebujemy wielu oznaczonych danych. W przypadku klasyfikacji obrazów musimy przypisywać obrazy do różnych klas, co wymaga ręcznej pracy.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ai/quiz/17)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ai/quiz/17)
 
-Możemy jednak chcieć wykorzystać surowe (nieoznaczone) dane do trenowania ekstraktorów cech CNN, co nazywa się **uczeniem samonadzorowanym**. Zamiast etykiet, użyjemy obrazów treningowych zarówno jako wejścia, jak i wyjścia sieci. Główna idea **autoenkodera** polega na tym, że będziemy mieć **sieć enkodera**, która przekształca obraz wejściowy w pewną **przestrzeń latentną** (zwykle jest to wektor o mniejszym rozmiarze), a następnie **sieć dekodera**, której celem będzie odtworzenie oryginalnego obrazu.
+Możemy jednak chcieć używać surowych (nieoznaczonych) danych do trenowania ekstraktorów cech CNN, co nazywa się **uczeniem samonadzorowanym**. Zamiast etykiet będziemy używać obrazów treningowych zarówno jako wejścia, jak i wyjścia sieci. Główna idea **autoenkodera** polega na tym, że będziemy mieć sieć **enkodera** która przekształca obraz wejściowy w pewną **przestrzeń ukrytą** (zwykle jest to po prostu wektor o mniejszym rozmiarze), a następnie **sieć dekodera**, której celem będzie odtworzenie oryginalnego obrazu.
 
-> ✅ [Autoenkoder](https://wikipedia.org/wiki/Autoencoder) to "rodzaj sztucznej sieci neuronowej używanej do nauki efektywnego kodowania nieoznaczonych danych."
+> ✅ [Autoenkoder](https://wikipedia.org/wiki/Autoencoder) to „rodzaj sztucznej sieci neuronowej używanej do uczenia się wydajnych kodowań nieoznaczonych danych”.
 
-Ponieważ trenujemy autoenkoder, aby uchwycić jak najwięcej informacji z oryginalnego obrazu w celu dokładnej rekonstrukcji, sieć stara się znaleźć najlepsze **osadzenie** obrazów wejściowych, aby uchwycić ich znaczenie.
+Ponieważ trenujemy autoenkoder tak, aby przechwytywał jak najwięcej informacji z oryginalnego obrazu, by umożliwić jego dokładne odtworzenie, sieć stara się znaleźć najlepsze **osadzenie** obrazów wejściowych, które oddaje ich znaczenie.
 
-![Schemat Autoenkodera](../../../../../translated_images/pl/autoencoder_schema.5e6fc9ad98a5eb61.webp)
+![Schemat autoenkodera](../../../../../translated_images/pl/autoencoder_schema.5e6fc9ad98a5eb61.webp)
 
-> Obraz z [blogu Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
+> Obraz z [bloga Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
 
-## Scenariusze użycia Autoenkoderów
+## Zastosowania autoenkoderów
 
-Chociaż samo odtwarzanie oryginalnych obrazów może wydawać się mało użyteczne, istnieje kilka scenariuszy, w których autoenkodery są szczególnie przydatne:
+Choć odtwarzanie oryginalnych obrazów samo w sobie nie wydaje się przydatne, istnieje kilka zastosowań, w których autoenkodery są szczególnie użyteczne:
 
-* **Obniżanie wymiaru obrazów do wizualizacji** lub **trenowanie osadzeń obrazów**. Zwykle autoenkodery dają lepsze wyniki niż PCA, ponieważ uwzględniają przestrzenną naturę obrazów i hierarchiczne cechy.
-* **Usuwanie szumów**, czyli eliminowanie zakłóceń z obrazu. Ponieważ szum zawiera wiele niepotrzebnych informacji, autoenkoder nie jest w stanie zmieścić ich wszystkich w stosunkowo małej przestrzeni latentnej, dzięki czemu uchwyca tylko istotne części obrazu. Podczas trenowania usuwania szumów zaczynamy od oryginalnych obrazów i używamy obrazów z sztucznie dodanym szumem jako wejścia dla autoenkodera.
-* **Super-rozdzielczość**, czyli zwiększanie rozdzielczości obrazu. Zaczynamy od obrazów o wysokiej rozdzielczości i używamy obrazu o niższej rozdzielczości jako wejścia dla autoenkodera.
-* **Modele generatywne**. Po przeszkoleniu autoenkodera, część dekodera może być używana do tworzenia nowych obiektów, zaczynając od losowych wektorów latentnych.
+* **Zmniejszanie wymiarowości obrazów na potrzeby wizualizacji** lub **trenowania osadzeń obrazów**. Autoenkodery zazwyczaj dają lepsze wyniki niż PCA, ponieważ uwzględniają przestrzenną naturę obrazów i cechy hierarchiczne.
+* **Usuwanie szumu**, czyli usuwanie szumu z obrazu. Szum zawiera wiele nieprzydatnych informacji, których autoenkoder nie może w całości odwzorować w stosunkowo małej przestrzeni ukrytej, dlatego przechwytuje tylko ważne elementy obrazu. Podczas trenowania modeli odszumiających zaczynamy od oryginalnych obrazów, a jako dane wejściowe autoenkodera wykorzystujemy obrazy ze sztucznie dodanym szumem.
+* **Zwiększanie rozdzielczości**, czyli zwiększanie rozdzielczości obrazu. Zaczynamy od obrazów o wysokiej rozdzielczości, a jako dane wejściowe autoenkodera wykorzystujemy obrazy o niższej rozdzielczości.
+* **Modele generatywne**. Po wytrenowaniu autoenkodera jego część dekodera można wykorzystać do tworzenia nowych obiektów na podstawie losowych wektorów przestrzeni ukrytej.
 
-## Wariacyjne Autoenkodery (VAE)
+## Wariacyjne autoenkodery (VAE)
 
-Tradycyjne autoenkodery redukują wymiar danych wejściowych, identyfikując ważne cechy obrazów wejściowych. Jednak wektory latentne często nie mają większego sensu. Innymi słowy, biorąc za przykład zbiór danych MNIST, ustalenie, które cyfry odpowiadają różnym wektorom latentnym, nie jest łatwym zadaniem, ponieważ bliskie wektory latentne niekoniecznie odpowiadają tym samym cyfrom.
+Tradycyjne autoenkodery w jakiś sposób zmniejszają wymiarowość danych wejściowych, określając ważne cechy obrazów wejściowych. Wektory przestrzeni ukrytej często jednak nie mają większego sensu. Innymi słowy, jeśli jako przykład weźmiemy zbiór danych MNIST, ustalenie, którym cyfrom odpowiadają poszczególne wektory przestrzeni ukrytej, nie jest łatwe, ponieważ bliskie sobie wektory niekoniecznie odpowiadają tym samym cyfrom.
 
-Z drugiej strony, aby trenować modele *generatywne*, lepiej mieć pewne zrozumienie przestrzeni latentnej. Ta idea prowadzi nas do **wariacyjnego autoenkodera** (VAE).
+Z drugiej strony, aby trenować *generatywne* modele, warto rozumieć przestrzeń ukrytą. Ta idea prowadzi nas do **wariacyjnego autoenkodera** (VAE).
 
-VAE to autoenkoder, który uczy się przewidywać *rozkład statystyczny* parametrów latentnych, tzw. **rozkład latentny**. Na przykład możemy chcieć, aby wektory latentne były rozłożone normalnie z pewną średnią z<sub>mean</sub> i odchyleniem standardowym z<sub>sigma</sub> (zarówno średnia, jak i odchylenie standardowe są wektorami o pewnej wymiarowości d). Enkoder w VAE uczy się przewidywać te parametry, a następnie dekoder bierze losowy wektor z tego rozkładu, aby odtworzyć obiekt.
+VAE to autoenkoder, który uczy się przewidywać *rozkład statystyczny* parametrów przestrzeni ukrytej, tak zwany **rozkład przestrzeni ukrytej**. Na przykład możemy chcieć, aby wektory przestrzeni ukrytej miały rozkład normalny o określonej średniej z<sub>średnia</sub> i odchyleniu standardowym z<sub>sigma</sub> (zarówno średnia, jak i odchylenie standardowe są wektorami o pewnym wymiarze d). Enkoder w VAE uczy się przewidywać te parametry, a następnie dekoder pobiera losowy wektor z tego rozkładu, aby odtworzyć obiekt.
 
 Podsumowując:
 
- * Z wektora wejściowego przewidujemy `z_mean` i `z_log_sigma` (zamiast przewidywać samo odchylenie standardowe, przewidujemy jego logarytm)
- * Pobieramy próbkę wektora `sample` z rozkładu N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
+ * Na podstawie wektora wejściowego przewidujemy `z_mean` oraz `z_log_sigma` (zamiast przewidywać samo odchylenie standardowe, przewidujemy jego logarytm)
+ * Losujemy wektor `sample` z rozkładu N(z<sub>średnia</sub>,exp(z<sub>log\_sigma</sub>))
  * Dekoder próbuje odtworzyć oryginalny obraz, używając `sample` jako wektora wejściowego
 
- <img src="../../../../../translated_images/pl/vae.464c465a5b6a9e25.webp" width="50%">
+ <img src="../../../../../translated_images/pl/vae.464c465a5b6a9e25.webp" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
 > Obraz z [tego wpisu na blogu](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) autorstwa Isaaka Dykemana
 
-Wariacyjne autoenkodery używają złożonej funkcji strat, która składa się z dwóch części:
+Wariacyjne autoenkodery wykorzystują złożoną funkcję straty składającą się z dwóch części:
 
-* **Strata rekonstrukcji** to funkcja strat, która pokazuje, jak blisko odtworzony obraz jest do celu (może to być Mean Squared Error, czyli MSE). Jest to ta sama funkcja strat, co w zwykłych autoenkoderach.
-* **Strata KL**, która zapewnia, że rozkłady zmiennych latentnych pozostają bliskie rozkładowi normalnemu. Opiera się na pojęciu [dywergencji Kullbacka-Leiblera](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) - metryki do oszacowania, jak podobne są dwa rozkłady statystyczne.
+* **Strata rekonstrukcji** to funkcja straty określająca, jak bardzo odtworzony obraz jest zbliżony do obrazu docelowego (może to być błąd średniokwadratowy, czyli MSE). Jest to ta sama funkcja straty co w zwykłych autoenkoderach.
+* **Strata KL**, która sprawia, że rozkłady zmiennych ukrytych pozostają zbliżone do rozkładu normalnego. Opiera się na pojęciu [dywergencji Kullbacka-Leiblera](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) — miary służącej do określania podobieństwa dwóch rozkładów statystycznych.
 
-Jedną z ważnych zalet VAE jest to, że pozwalają na stosunkowo łatwe generowanie nowych obrazów, ponieważ wiemy, z jakiego rozkładu pobierać wektory latentne. Na przykład, jeśli przeszkolimy VAE z 2-wymiarowym wektorem latentnym na MNIST, możemy następnie zmieniać komponenty wektora latentnego, aby uzyskać różne cyfry:
+Jedną z ważnych zalet VAE jest to, że pozwalają stosunkowo łatwo generować nowe obrazy, ponieważ wiemy, z jakiego rozkładu losować wektory przestrzeni ukrytej. Na przykład, jeśli wytrenujemy VAE z dwuwymiarowym wektorem przestrzeni ukrytej na zbiorze MNIST, możemy następnie zmieniać składowe wektora, aby uzyskać różne cyfry:
 
 <img alt="vaemnist" src="../../../../../translated_images/pl/vaemnist.cab9e602dc08dc50.webp" width="50%"/>
 
 > Obraz autorstwa [Dmitrija Soshnikova](http://soshnikov.com)
 
-Zauważ, jak obrazy płynnie przechodzą jeden w drugi, gdy zaczynamy pobierać wektory latentne z różnych części przestrzeni parametrów latentnych. Możemy również zwizualizować tę przestrzeń w 2D:
+Zwróć uwagę, jak obrazy płynnie przechodzą jeden w drugi, gdy zaczynamy pobierać wektory przestrzeni ukrytej z różnych obszarów przestrzeni parametrów ukrytych. Możemy też zwizualizować tę przestrzeń w 2D:
 
 <img alt="vaemnist cluster" src="../../../../../translated_images/pl/vaemnist-diag.694315f775d5d666.webp" width="50%"/> 
 
 > Obraz autorstwa [Dmitrija Soshnikova](http://soshnikov.com)
 
-## ✍️ Ćwiczenia: Autoenkodery
+## ✍️ Ćwiczenia: autoenkodery
 
-Dowiedz się więcej o autoenkoderach w tych odpowiednich notatnikach:
+Dowiedz się więcej o autoenkoderach, korzystając z tych notebooków:
 
 * [Autoenkodery w TensorFlow](AutoencodersTF.ipynb)
 * [Autoenkodery w PyTorch](AutoEncodersPyTorch.ipynb)
 
-## Właściwości Autoenkoderów
+Sekcja VAE w notebooku TensorFlow korzysta ze starszych interfejsów API trybu grafowego i nie jest zgodna z Keras 3. Aktualną implementację znajdziesz w przykładzie [VAE w Keras](https://keras.io/examples/generative/vae/).
 
-* **Specyficzne dla danych** - działają dobrze tylko na typie obrazów, na których zostały przeszkolone. Na przykład, jeśli przeszkolimy sieć super-rozdzielczości na kwiatach, nie będzie dobrze działać na portretach. Dzieje się tak, ponieważ sieć może tworzyć obrazy o wyższej rozdzielczości, wykorzystując szczegóły z cech wyuczonych na zbiorze danych treningowych.
-* **Stratne** - odtworzony obraz nie jest identyczny z oryginalnym obrazem. Charakter strat jest definiowany przez *funkcję strat* używaną podczas treningu.
-* Działa na **danych nieoznaczonych**
+## Właściwości autoenkoderów
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ai/quiz/18)
+* **Zależne od danych** — działają dobrze tylko z typami obrazów, na których zostały wytrenowane. Na przykład sieć zwiększająca rozdzielczość, wytrenowana na obrazach kwiatów, nie będzie dobrze działać w przypadku portretów. Dzieje się tak, ponieważ sieć może zwiększyć rozdzielczość obrazu, wykorzystując drobne szczegóły wyuczone na podstawie cech ze zbioru treningowego.
+* **Stratne** — odtworzony obraz nie jest taki sam jak oryginalny. Charakter straty określa *funkcja straty* użyta podczas trenowania
+* Działają na **nieoznaczonych danych**
+
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ai/quiz/18)
 
 ## Podsumowanie
 
-W tej lekcji dowiedziałeś się o różnych typach autoenkoderów dostępnych dla naukowca AI. Nauczyłeś się, jak je budować i jak używać ich do odtwarzania obrazów. Dowiedziałeś się również o VAE i jak używać go do generowania nowych obrazów.
+Podczas tej lekcji poznano różne rodzaje autoenkoderów dostępne dla specjalistów AI. Pokazano, jak je budować i wykorzystywać do odtwarzania obrazów. Omówiono również VAE i jego zastosowanie do generowania nowych obrazów.
 
 ## 🚀 Wyzwanie
 
-W tej lekcji dowiedziałeś się o używaniu autoenkoderów do obrazów. Ale mogą być również używane do muzyki! Sprawdź projekt Magenta [MusicVAE](https://magenta.tensorflow.org/music-vae), który wykorzystuje autoenkodery do nauki odtwarzania muzyki. Przeprowadź kilka [eksperymentów](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) z tą biblioteką, aby zobaczyć, co możesz stworzyć.
+Podczas tej lekcji omówiono wykorzystanie autoenkoderów do przetwarzania obrazów. Można ich jednak używać również do muzyki! Zapoznaj się z projektem Magenta [MusicVAE](https://magenta.tensorflow.org/music-vae) — projektem wykorzystującym autoenkodery do uczenia się odtwarzania muzyki. Przeprowadź kilka [eksperymentów](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) z tą biblioteką, aby sprawdzić, co możesz stworzyć.
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Dla odniesienia, przeczytaj więcej o autoenkoderach w tych zasobach:
+Więcej informacji o autoenkoderach znajdziesz w następujących materiałach:
 
-* [Budowanie Autoenkoderów w Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
+* [Budowanie autoenkoderów w Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
 * [Wpis na blogu NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
-* [Wariacyjne Autoenkodery Wyjaśnione](https://kvfrans.com/variational-autoencoders-explained/)
-* [Wariacyjne Autoenkodery Warunkowe](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
+* [Wyjaśnienie wariacyjnych autoenkoderów](https://kvfrans.com/variational-autoencoders-explained/)
+* [Warunkowe wariacyjne autoenkodery](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
 
 ## Zadanie
 
-Na końcu [tego notatnika używającego TensorFlow](AutoencodersTF.ipynb) znajdziesz 'zadanie' - użyj tego jako swojego zadania.
+Na końcu [tego notebooka korzystającego z TensorFlow](AutoencodersTF.ipynb)znajdziesz „zadanie” — wykorzystaj je jako swoją pracę domową.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

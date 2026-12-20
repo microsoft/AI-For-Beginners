@@ -1,123 +1,129 @@
-# Frameworky Sieci Neuronowych
+# Frameworki sieci neuronowych
 
-Jak już się nauczyliśmy, aby efektywnie trenować sieci neuronowe, musimy zrobić dwie rzeczy:
+Jak już się dowiedzieliśmy, aby móc wydajnie trenować sieci neuronowe, musimy zrobić dwie rzeczy:
 
-* Operować na tensorach, np. mnożyć, dodawać i obliczać funkcje takie jak sigmoid czy softmax
-* Obliczać gradienty wszystkich wyrażeń, aby przeprowadzać optymalizację metodą gradientu prostego
+* Wykonywać operacje na tensorach, np. mnożyć, dodawać i obliczać wartości funkcji takich jak sigmoid lub softmax
+* Obliczać gradienty wszystkich wyrażeń, aby przeprowadzać optymalizację metodą spadku gradientowego
 
 ## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ai/quiz/9)
 
-Biblioteka `numpy` może zrealizować pierwszy punkt, ale potrzebujemy mechanizmu do obliczania gradientów. W [naszym frameworku](../04-OwnFramework/OwnFramework.ipynb), który opracowaliśmy w poprzedniej sekcji, musieliśmy ręcznie programować wszystkie funkcje pochodne w metodzie `backward`, która wykonuje propagację wsteczną. Idealnie byłoby, gdyby framework umożliwiał obliczanie gradientów *dowolnego wyrażenia*, które możemy zdefiniować.
+Chociaż `numpy` biblioteka potrafi wykonać pierwszą część, potrzebujemy mechanizmu do obliczania gradientów. W [naszym frameworku](../04-OwnFramework/OwnFramework.ipynb) opracowanym w poprzedniej sekcji musieliśmy ręcznie zaprogramować wszystkie funkcje pochodnych wewnątrz metody `backward` wykonującej propagację wsteczną. W idealnej sytuacji framework powinien umożliwiać obliczanie gradientów *dowolnego wyrażenia* które potrafimy zdefiniować.
 
-Kolejną ważną rzeczą jest możliwość wykonywania obliczeń na GPU lub innych wyspecjalizowanych jednostkach obliczeniowych, takich jak [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Trenowanie głębokich sieci neuronowych wymaga *bardzo dużej* ilości obliczeń, a możliwość ich równoległego wykonywania na GPU jest niezwykle istotna.
+Kolejną ważną kwestią jest możliwość wykonywania obliczeń na GPU lub innych wyspecjalizowanych jednostkach obliczeniowych, takich jak [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Trenowanie głębokich sieci neuronowych wymaga *wielu* obliczeń, a możliwość ich równoległego wykonywania na GPU jest bardzo ważna.
 
-> ✅ Termin 'równoległość' oznacza rozdzielenie obliczeń na wiele urządzeń.
+> ✅ **Równoleglenie** obliczeń polega na jednoczesnym wykonywaniu niezależnych ich części, na przykład na wielu jednostkach obliczeniowych w ramach jednego GPU lub na wielu urządzeniach.
 
-Obecnie dwa najpopularniejsze frameworki sieci neuronowych to: [TensorFlow](http://TensorFlow.org) i [PyTorch](https://pytorch.org/). Oba oferują niskopoziomowe API do operowania na tensorach zarówno na CPU, jak i GPU. Na bazie niskopoziomowego API istnieje również wyższy poziom API, zwany odpowiednio [Keras](https://keras.io/) i [PyTorch Lightning](https://pytorchlightning.ai/).
+Dwa powszechnie używane frameworki sieci neuronowych to [TensorFlow](https://www.tensorflow.org/) i [PyTorch](https://pytorch.org/). Oba oferują operacje na tensorach i automatyczne różniczkowanie. [Keras](https://keras.io/keras_3/) oferuje interfejsy API wyższego poziomu do tworzenia i trenowania modeli; Keras 3 może korzystać z TensorFlow, PyTorch lub JAX jako zaplecza. [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/) oferuje narzędzia wyższego poziomu do trenowania modeli w PyTorch.
 
-Niskopoziomowe API | [TensorFlow](http://TensorFlow.org) | [PyTorch](https://pytorch.org/)
--------------------|-------------------------------------|--------------------------------
-Wysokopoziomowe API| [Keras](https://keras.io/) | [PyTorch Lightning](https://pytorchlightning.ai/)
+API niskiego poziomu | [TensorFlow](https://www.tensorflow.org/) | [PyTorch](https://pytorch.org/)
+--------------|-------------------------------------|--------------------------------
+API wysokiego poziomu| [Keras](https://keras.io/) | [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/)
 
-**Niskopoziomowe API** w obu frameworkach pozwala na budowanie tzw. **grafów obliczeniowych**. Graf ten definiuje, jak obliczyć wynik (zazwyczaj funkcję straty) dla danych wejściowych i może być przesłany do obliczeń na GPU, jeśli jest dostępne. Istnieją funkcje do różniczkowania tego grafu obliczeniowego i obliczania gradientów, które mogą być następnie użyte do optymalizacji parametrów modelu.
+> Keras 3 może również działać z PyTorch lub JAX, więc tabela przedstawia typowe połączenia, a nie jedyne możliwe.
 
-**Wysokopoziomowe API** traktuje sieci neuronowe jako **sekwencję warstw**, co znacznie ułatwia konstruowanie większości sieci neuronowych. Trenowanie modelu zazwyczaj wymaga przygotowania danych, a następnie wywołania funkcji `fit`, która wykonuje całą pracę.
+**API niskiego poziomu** w obu frameworkach pozwalają tworzyć tak zwane **grafy obliczeniowe**. Ten graf określa sposób obliczania wyniku (zwykle funkcji straty) dla podanych parametrów wejściowych. Można go przekazać do obliczeń na GPU, jeśli jest dostępne. Istnieją funkcje, które różniczkują ten graf obliczeniowy i obliczają gradienty, których można następnie użyć do optymalizacji parametrów modelu.
 
-Wysokopoziomowe API pozwala na szybkie konstruowanie typowych sieci neuronowych bez konieczności martwienia się o wiele szczegółów. Z kolei niskopoziomowe API daje dużo większą kontrolę nad procesem trenowania, dlatego jest często używane w badaniach, gdy pracujemy z nowymi architekturami sieci neuronowych.
+**API wysokiego poziomu** ułatwiają tworzenie i trenowanie sieci neuronowych. Prosty model może być sekwencją warstw, natomiast bardziej złożone modele mogą mieć rozgałęzienia lub współdzielone warstwy. Keras udostępnia metodę `fit` ; inne biblioteki mogą organizować swoje interfejsy do trenowania w odmienny sposób.
 
-Warto również zrozumieć, że oba API można używać razem, np. można opracować własną architekturę warstwy sieci za pomocą niskopoziomowego API, a następnie użyć jej w większej sieci skonstruowanej i trenowanej za pomocą wysokopoziomowego API. Można też zdefiniować sieć za pomocą wysokopoziomowego API jako sekwencję warstw, a następnie użyć własnej pętli trenowania na niskim poziomie do optymalizacji. Oba API opierają się na tych samych podstawowych koncepcjach i są zaprojektowane tak, aby dobrze ze sobą współpracować.
+API wysokiego poziomu umożliwia bardzo szybkie tworzenie typowych sieci neuronowych bez martwienia się o wiele szczegółów. Jednocześnie API niskiego poziomu zapewnia znacznie większą kontrolę nad procesem trenowania, dlatego jest często używane w badaniach, gdy pracuje się nad nowymi architekturami sieci neuronowych.
+
+Warto również zrozumieć, że można używać obu API jednocześnie. Można na przykład opracować własną architekturę warstwy sieci, korzystając z API niskiego poziomu, a następnie użyć jej w większej sieci utworzonej i trenowanej za pomocą API wysokiego poziomu. Można też zdefiniować sieć za pomocą API wysokiego poziomu jako sekwencję warstw, a następnie użyć własnej pętli trenowania niskiego poziomu do przeprowadzenia optymalizacji. Oba API opierają się na tych samych podstawowych pojęciach i zaprojektowano je tak, aby dobrze ze sobą współpracowały.
 
 ## Nauka
 
-W tym kursie oferujemy większość treści zarówno dla PyTorch, jak i TensorFlow. Możesz wybrać preferowany framework i przejść tylko przez odpowiednie notatniki. Jeśli nie jesteś pewien, który framework wybrać, przeczytaj dyskusje w internecie na temat **PyTorch vs. TensorFlow**. Możesz również zapoznać się z oboma frameworkami, aby lepiej je zrozumieć.
+W tym kursie większość materiałów udostępniamy zarówno dla PyTorch, jak i TensorFlow. Możesz wybrać preferowany framework i przerobić tylko odpowiadające mu notatniki. Jeśli nie masz pewności, który framework wybrać, przeczytaj dyskusje w internecie na temat **PyTorch a TensorFlow**. Możesz też przyjrzeć się obu frameworkom, aby lepiej je zrozumieć.
 
-Tam, gdzie to możliwe, będziemy używać wysokopoziomowych API dla uproszczenia. Jednak uważamy, że ważne jest zrozumienie, jak działają sieci neuronowe od podstaw, dlatego na początku pracujemy z niskopoziomowym API i tensorami. Jeśli jednak chcesz szybko zacząć i nie chcesz poświęcać dużo czasu na naukę tych szczegółów, możesz je pominąć i przejść od razu do notatników z wysokopoziomowym API.
+Tam, gdzie to możliwe, dla uproszczenia będziemy korzystać z API wysokiego poziomu. Uważamy jednak, że ważne jest zrozumienie działania sieci neuronowych od podstaw, dlatego na początku będziemy pracować z API niskiego poziomu i tensorami. Jeśli jednak chcesz szybko przejść do działania i nie chcesz poświęcać dużo czasu na poznawanie tych szczegółów, możesz je pominąć i od razu przejść do notatników poświęconych API wysokiego poziomu.
 
-## ✍️ Ćwiczenia: Frameworki
+## ✍️ Ćwiczenia: frameworki
 
-Kontynuuj naukę w następujących notatnikach:
+Kontynuuj naukę, korzystając z poniższych notatników:
 
-Niskopoziomowe API | [TensorFlow+Keras Notebook](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
--------------------|-------------------------------------|--------------------------------
-Wysokopoziomowe API| [Keras](IntroKeras.ipynb) | *PyTorch Lightning*
+API niskiego poziomu | [Notatnik TensorFlow+Keras](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
+--------------|-------------------------------------|--------------------------------
+API wysokiego poziomu| [Keras](IntroKeras.ipynb) | [PyTorch Lightning](IntroPyTorchLightning.ipynb)
 
-Po opanowaniu frameworków, przypomnijmy sobie pojęcie nadmiernego dopasowania.
+Po opanowaniu frameworków przypomnijmy sobie pojęcie przeuczenia.
 
-# Nadmierne dopasowanie (Overfitting)
+# Przeuczenie
 
-Nadmierne dopasowanie to niezwykle ważne pojęcie w uczeniu maszynowym i bardzo ważne jest, aby je dobrze zrozumieć!
+Przeuczenie to niezwykle ważne pojęcie w uczeniu maszynowym i bardzo ważne jest, aby dobrze je zrozumieć!
 
-Rozważmy następujący problem aproksymacji 5 punktów (reprezentowanych przez `x` na poniższych wykresach):
+Rozważmy następujący problem aproksymacji 5 punktów (oznaczonych przez `x` na poniższych wykresach):
 
-![linear](../../../../../translated_images/pl/overfit1.f24b71c6f652e59e.webp) | ![overfit](../../../../../translated_images/pl/overfit2.131f5800ae10ca5e.webp)
+![liniowy](../../../../../translated_images/pl/overfit1.f24b71c6f652e59e.webp) | ![przeuczony](../../../../../translated_images/pl/overfit2.131f5800ae10ca5e.webp)
 -------------------------|--------------------------
 **Model liniowy, 2 parametry** | **Model nieliniowy, 7 parametrów**
-Błąd treningowy = 5.3 | Błąd treningowy = 0
+Błąd na zbiorze treningowym = 5.3 | Błąd na zbiorze treningowym = 0
 Błąd walidacyjny = 5.1 | Błąd walidacyjny = 20
 
-* Po lewej widzimy dobrą aproksymację prostą linią. Ponieważ liczba parametrów jest odpowiednia, model dobrze oddaje rozkład punktów.
-* Po prawej model jest zbyt potężny. Ponieważ mamy tylko 5 punktów, a model ma 7 parametrów, może dostosować się tak, aby przechodzić przez wszystkie punkty, co sprawia, że błąd treningowy wynosi 0. Jednak uniemożliwia to modelowi zrozumienie właściwego wzorca w danych, przez co błąd walidacyjny jest bardzo wysoki.
+* Po lewej stronie widzimy dobre przybliżenie w postaci prostej. Ponieważ liczba parametrów jest odpowiednia, model poprawnie wychwytuje charakter rozkładu punktów.
+* Po prawej stronie model jest zbyt złożony. Ponieważ mamy tylko 5 punktów, a model ma 7 parametrów, może dopasować się tak, by przechodzić przez wszystkie punkty, co daje błąd na zbiorze treningowym równy 0. Uniemożliwia to jednak modelowi zrozumienie prawidłowego wzorca w danych, dlatego błąd walidacyjny jest bardzo wysoki.
 
-Bardzo ważne jest znalezienie odpowiedniej równowagi między złożonością modelu (liczbą parametrów) a liczbą próbek treningowych.
+Bardzo ważne jest znalezienie właściwej równowagi między złożonością modelu (liczbą parametrów) a liczbą próbek treningowych.
 
-## Dlaczego występuje nadmierne dopasowanie
+## Dlaczego dochodzi do przeuczenia
 
-  * Zbyt mało danych treningowych
-  * Zbyt potężny model
-  * Zbyt dużo szumu w danych wejściowych
+  * Za mało danych treningowych
+  * Zbyt złożony model
+  * Za dużo szumu w danych wejściowych
 
-## Jak wykryć nadmierne dopasowanie
+## Jak wykryć przeuczenie
 
-Jak widać na powyższym wykresie, nadmierne dopasowanie można wykryć po bardzo niskim błędzie treningowym i wysokim błędzie walidacyjnym. Zazwyczaj podczas treningu widzimy, że zarówno błędy treningowe, jak i walidacyjne zaczynają się zmniejszać, a następnie w pewnym momencie błąd walidacyjny może przestać się zmniejszać i zacząć rosnąć. To będzie oznaka nadmiernego dopasowania i wskazówka, że powinniśmy prawdopodobnie zatrzymać trening w tym momencie (lub przynajmniej zrobić migawkę modelu).
+Jak widać na powyższym wykresie, przeuczenie można wykryć na podstawie bardzo małego błędu treningowego i dużego błędu walidacyjnego. Zwykle podczas trenowania zarówno błąd treningowy, jak i walidacyjny zaczynają maleć, a następnie w pewnym momencie błąd walidacyjny może przestać maleć i zacząć rosnąć. Będzie to oznaką przeuczenia i sygnałem, że prawdopodobnie należy w tym momencie przerwać trenowanie (lub przynajmniej zapisać migawkę modelu).
 
-![overfitting](../../../../../translated_images/pl/Overfitting.408ad91cd90b4371.webp)
+![przeuczenie](../../../../../translated_images/pl/Overfitting.408ad91cd90b4371.webp)
 
-## Jak zapobiegać nadmiernemu dopasowaniu
+## Jak zapobiegać przeuczeniu
 
-Jeśli zauważysz, że występuje nadmierne dopasowanie, możesz zrobić jedno z poniższych:
+Jeśli zauważysz, że dochodzi do przeuczenia, możesz zrobić jedną z następujących rzeczy:
 
  * Zwiększyć ilość danych treningowych
  * Zmniejszyć złożoność modelu
- * Zastosować technikę [regularizacji](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), taką jak [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#Dropout), którą omówimy później.
+ * Zastosować pewną [technikę regularyzacji](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), taką jak [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#dropout), którą omówimy później.
 
-## Nadmierne dopasowanie a kompromis między błędem uprzedzenia a błędem wariancji
+## Przeuczenie a kompromis między obciążeniem a wariancją
 
-Nadmierne dopasowanie jest w rzeczywistości przypadkiem bardziej ogólnego problemu w statystyce, zwanego [kompromisem między błędem uprzedzenia a błędem wariancji](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Jeśli rozważymy możliwe źródła błędu w naszym modelu, możemy wyróżnić dwa typy błędów:
+Przeuczenie jest w rzeczywistości przypadkiem bardziej ogólnego problemu w statystyce, nazywanego [kompromisem między obciążeniem a wariancją](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Jeśli rozważymy możliwe źródła błędu w naszym modelu, możemy wyróżnić dwa rodzaje błędów:
 
-* **Błędy uprzedzenia** wynikają z tego, że nasz algorytm nie jest w stanie poprawnie uchwycić relacji między danymi treningowymi. Może to wynikać z faktu, że nasz model nie jest wystarczająco potężny (**niedopasowanie**).
-* **Błędy wariancji**, które wynikają z tego, że model aproksymuje szum w danych wejściowych zamiast znaczącej relacji (**nadmierne dopasowanie**).
+* **Błędy obciążenia** wynikają z tego, że nasz algorytm nie potrafi poprawnie uchwycić zależności w danych treningowych. Mogą być skutkiem tego, że model nie jest wystarczająco złożony (**niedouczenie**).
+* **Błędy wariancji**, wynikają z tego, że model dopasowuje się do szumu w danych wejściowych zamiast do istotnych zależności (**przeuczenie**).
 
-Podczas treningu błąd uprzedzenia maleje (gdy nasz model uczy się aproksymować dane), a błąd wariancji rośnie. Ważne jest, aby zatrzymać trening - albo ręcznie (gdy wykryjemy nadmierne dopasowanie), albo automatycznie (poprzez wprowadzenie regularizacji) - aby zapobiec nadmiernemu dopasowaniu.
+W ujęciu obciążenia i wariancji model o dużej wariancji dopasowuje się do szumu w danych treningowych, więc błąd treningowy może nadal maleć, podczas gdy błąd walidacyjny zaczyna rosnąć. **Wczesne zatrzymanie** oznacza zakończenie trenowania, gdy błąd walidacyjny przestaje się poprawiać. Innym sposobem ograniczenia przeuczenia jest regularyzacja. Żadna z tych metod nie gwarantuje, że model będzie dobrze uogólniał.
 
 ## Podsumowanie
 
-W tej lekcji dowiedziałeś się o różnicach między różnymi API dla dwóch najpopularniejszych frameworków AI, TensorFlow i PyTorch. Ponadto dowiedziałeś się o bardzo ważnym temacie, jakim jest nadmierne dopasowanie.
+W tej lekcji poznano różnice między różnymi interfejsami API dwóch najpopularniejszych frameworków AI: TensorFlow i PyTorch. Ponadto omówiono bardzo ważne zagadnienie, jakim jest przeuczenie.
 
 ## 🚀 Wyzwanie
 
-W dołączonych notatnikach znajdziesz 'zadania' na końcu; przejdź przez notatniki i wykonaj zadania.
+W dołączonych notatnikach na końcu znajdziesz „zadania”; przerób notatniki i wykonaj te zadania.
 
 ## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ai/quiz/10)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Zrób badania na następujące tematy:
+Poszukaj informacji na następujące tematy:
 
 - TensorFlow
 - PyTorch
-- Nadmierne dopasowanie
+- Przeuczenie
 
 Zadaj sobie następujące pytania:
 
-- Jaka jest różnica między TensorFlow a PyTorch?
-- Jaka jest różnica między nadmiernym dopasowaniem a niedopasowaniem?
+- Czym różnią się TensorFlow i PyTorch?
+- Czym różnią się przeuczenie i niedouczenie?
 
 ## [Zadanie](lab/README.md)
 
-W tym laboratorium masz za zadanie rozwiązać dwa problemy klasyfikacyjne za pomocą jedno- i wielowarstwowych sieci w pełni połączonych, używając PyTorch lub TensorFlow.
+W tym ćwiczeniu masz rozwiązać dwa problemy klasyfikacji za pomocą jedno- i wielowarstwowych sieci w pełni połączonych, korzystając z PyTorch lub TensorFlow.
 
 * [Instrukcje](lab/README.md)
 * [Notatnik](lab/LabFrameworks.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

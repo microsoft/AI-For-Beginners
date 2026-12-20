@@ -1,69 +1,73 @@
 # Segmentacja
 
-Wcześniej nauczyliśmy się o Detekcji Obiektów, która pozwala na lokalizację obiektów na obrazie poprzez przewidywanie ich *ramki ograniczającej*. Jednak w niektórych zadaniach potrzebujemy nie tylko ramek ograniczających, ale także bardziej precyzyjnej lokalizacji obiektów. To zadanie nazywa się **segmentacją**.
+Wcześniej poznaliśmy wykrywanie obiektów, które pozwala lokalizować obiekty na obrazie poprzez przewidywanie ich *ramek ograniczających*. Jednak w niektórych zadaniach potrzebujemy nie tylko ramek ograniczających, lecz także dokładniejszej lokalizacji obiektów. To zadanie nazywa się  **segmentacją**.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ai/quiz/23)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ai/quiz/23)
 
-Segmentację można postrzegać jako **klasyfikację pikseli**, gdzie dla **każdego** piksela obrazu musimy przewidzieć jego klasę (*tło* jest jedną z klas). Istnieją dwa główne algorytmy segmentacji:
+Segmentację można postrzegać jako **klasyfikację pikseli**, podczas gdy dla **każdego** piksela obrazu musimy przewidzieć jego klasę (*tło* będące jedną z klas). Istnieją dwa główne algorytmy segmentacji:
 
-* **Segmentacja semantyczna** określa jedynie klasę piksela, nie rozróżniając różnych obiektów tej samej klasy.
-* **Segmentacja instancji** dzieli klasy na różne instancje.
+* **Segmentacja semantyczna** określa jedynie klasę piksela i nie rozróżnia różnych obiektów należących do tej samej klasy
+* **Segmentacja instancji** dzieli klasy na poszczególne instancje.
 
-W przypadku segmentacji instancji te owce są różnymi obiektami, ale w segmentacji semantycznej wszystkie owce są reprezentowane jako jedna klasa.
+Na przykład na ilustracji owce są różnymi obiektami w przypadku segmentacji instancji, ale w segmentacji semantycznej wszystkie owce są reprezentowane przez jedną klasę.
 
-<img src="../../../../../translated_images/pl/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="../../../../../translated_images/pl/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
 
-> Obraz z [tego wpisu na blogu](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
+> Obraz pochodzi z [tego wpisu na blogu](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
-Istnieją różne architektury neuronowe do segmentacji, ale wszystkie mają podobną strukturę. W pewnym sensie przypomina to autoenkoder, o którym wcześniej się uczyliście, ale zamiast dekonstrukcji oryginalnego obrazu, naszym celem jest dekonstrukcja **maski**. Zatem sieć segmentacyjna składa się z następujących części:
+Istnieją różne architektury sieci neuronowych do segmentacji, ale wszystkie mają tę samą strukturę. Pod pewnymi względami przypomina ona poznany wcześniej autoenkoder, jednak zamiast rekonstruować oryginalny obraz, chcemy odtworzyć **maskę**. Sieć do segmentacji składa się zatem z następujących części:
 
-* **Enkoder** wyodrębnia cechy z obrazu wejściowego.
-* **Dekoder** przekształca te cechy w **obraz maski**, o tym samym rozmiarze i liczbie kanałów odpowiadających liczbie klas.
+* **Koder** wyodrębnia cechy z obrazu wejściowego
+* **Dekoder** przekształca te cechy w **obraz maski**, o takim samym rozmiarze i liczbie kanałów odpowiadającej liczbie klas.
 
-<img src="../../../../../translated_images/pl/segm.92442f2cb42ff4fa.webp" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="../../../../../translated_images/pl/segm.92442f2cb42ff4fa.webp" width="80%">
 
-> Obraz z [tej publikacji](https://arxiv.org/pdf/2001.05566.pdf)
+> Obraz pochodzi z [tej publikacji](https://arxiv.org/pdf/2001.05566.pdf)
 
-Szczególną uwagę należy zwrócić na funkcję straty używaną w segmentacji. W przypadku klasycznych autoenkoderów musimy zmierzyć podobieństwo między dwoma obrazami, i możemy do tego użyć średniego błędu kwadratowego (MSE). W segmentacji każdy piksel w docelowym obrazie maski reprezentuje numer klasy (zakodowany w formacie one-hot wzdłuż trzeciego wymiaru), więc musimy używać funkcji straty specyficznych dla klasyfikacji - straty krzyżowej entropii, uśrednionej dla wszystkich pikseli. Jeśli maska jest binarna - używa się **straty krzyżowej entropii binarnej** (BCE).
+Warto wspomnieć zwłaszcza o funkcji straty stosowanej w segmentacji. W przypadku klasycznych autoenkoderów musimy zmierzyć podobieństwo dwóch obrazów i możemy w tym celu użyć błędu średniokwadratowego (MSE) . W segmentacji każdy piksel docelowego obrazu maski reprezentuje numer klasy (zakodowany one-hot wzdłuż trzeciego wymiaru), dlatego musimy używać funkcji straty przeznaczonych do klasyfikacji — entropii krzyżowej uśrednionej po wszystkich pikselach. Jeśli maska jest binarna, stosuje się **binarną funkcję straty entropii krzyżowej** (BCE) .
 
-> ✅ Kodowanie one-hot to sposób kodowania etykiety klasy w wektorze o długości równej liczbie klas. Zobacz [ten artykuł](https://datagy.io/sklearn-one-hot-encode/) na temat tej techniki.
+> ✅ Kodowanie one-hot to sposób przedstawienia etykiety klasy za pomocą wektora o długości równej liczbie klas. Zobacz [ten artykuł](https://datagy.io/sklearn-one-hot-encode/) na temat tej techniki.
 
 ## Segmentacja w obrazowaniu medycznym
 
-W tej lekcji zobaczymy segmentację w praktyce, trenując sieć do rozpoznawania ludzkich znamion (znanych również jako pieprzyki) na obrazach medycznych. Będziemy korzystać z <a href="https://www.fc.up.pt/addi/ph2%20database.html">Bazy Danych PH<sup>2</sup></a> obrazów dermoskopowych jako źródła obrazów. Ten zbiór danych zawiera 200 obrazów trzech klas: typowe znamię, atypowe znamię i czerniak. Wszystkie obrazy zawierają również odpowiadającą im **maskę**, która obrysowuje znamię.
+W tej lekcji zobaczymy segmentację w praktyce, trenując sieć do rozpoznawania znamion barwnikowych (znanych również jako pieprzyki) na obrazach medycznych. Obrazy pochodzą z bazy dermoskopowych obrazów PH², opisanej w [pracy Mendonçy i współpracowników z 2013 roku](https://doi.org/10.1109/EMBC.2013.6610779). Poprzedni odnośnik do archiwum jest niedostępny, a aktualny autoryzowany sposób pobrania danych i jego warunki nie zostały zweryfikowane. Przed kontynuowaniem zapoznaj się z informacją o konfiguracji zbioru danych w jednym z notatników. Zbiór zawiera 200 obrazów przedstawiających trzy klasy: typowe znamię, atypowe znamię i czerniaka. Wszystkie obrazy zawierają również odpowiadającą im **maskę** wyznaczającą obrys znamienia.
 
-> ✅ Ta technika jest szczególnie odpowiednia dla tego typu obrazowania medycznego, ale jakie inne zastosowania w rzeczywistym świecie możesz sobie wyobrazić?
+> ✅ Ta technika szczególnie dobrze sprawdza się w tego typu obrazowaniu medycznym. Jakie inne zastosowania w świecie rzeczywistym przychodzą Ci do głowy?
 
 <img alt="navi" src="../../../../../translated_images/pl/navi.2f20b727910110ea.webp"/>
 
-> Obraz z Bazy Danych PH<sup>2</sup>
+> Obraz z bazy PH<sup>2</sup> (baza danych)
 
-Nauczymy model segmentować każde znamię z jego tła.
+Wytrenujemy model do segmentowania dowolnego znamienia na tle otoczenia.
 
-## ✍️ Ćwiczenia: Segmentacja semantyczna
+## ✍️ Ćwiczenia: segmentacja semantyczna
 
-Otwórz poniższe notatniki, aby dowiedzieć się więcej o różnych architekturach segmentacji semantycznej, poćwiczyć pracę z nimi i zobaczyć je w działaniu.
+Otwórz poniższe notatniki, aby poznać różne architektury segmentacji semantycznej, poćwiczyć ich użycie i zobaczyć je w praktyce.
 
-* [Segmentacja semantyczna Pytorch](SemanticSegmentationPytorch.ipynb)
-* [Segmentacja semantyczna TensorFlow](SemanticSegmentationTF.ipynb)
+* [Segmentacja semantyczna w PyTorch](SemanticSegmentationPytorch.ipynb)
+* [Segmentacja semantyczna w TensorFlow](SemanticSegmentationTF.ipynb)
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ai/quiz/24)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ai/quiz/24)
 
 ## Podsumowanie
 
-Segmentacja to bardzo potężna technika klasyfikacji obrazów, która wykracza poza ramki ograniczające, przechodząc do klasyfikacji na poziomie pikseli. Jest to technika stosowana w obrazowaniu medycznym, a także w innych zastosowaniach.
+Segmentacja to bardzo skuteczna technika klasyfikacji obrazów, która wykracza poza ramki ograniczające i umożliwia klasyfikację na poziomie pikseli. Jest stosowana między innymi w obrazowaniu medycznym.
 
 ## 🚀 Wyzwanie
 
-Segmentacja ciała to tylko jedno z powszechnych zadań, które możemy wykonywać z obrazami ludzi. Inne ważne zadania obejmują **detekcję szkieletu** i **detekcję pozycji**. Wypróbuj bibliotekę [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose), aby zobaczyć, jak można wykorzystać detekcję pozycji.
+Segmentacja ciała to tylko jedno z typowych zadań, które możemy wykonywać na obrazach ludzi. Do innych ważnych zadań należą **wykrywanie szkieletu** i **wykrywanie pozy**. Wypróbuj bibliotekę [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) i sprawdź, jak można wykorzystać wykrywanie pozy.
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Ten [artykuł na Wikipedii](https://wikipedia.org/wiki/Image_segmentation) oferuje dobre podsumowanie różnych zastosowań tej techniki. Dowiedz się więcej na własną rękę o poddziedzinach segmentacji instancji i segmentacji panoptycznej w tej dziedzinie badań.
+Ten [artykuł w Wikipedii](https://wikipedia.org/wiki/Image_segmentation) przedstawia dobry przegląd różnych zastosowań tej techniki. Dowiedz się samodzielnie więcej o poddziedzinach segmentacji instancji i segmentacji panoptycznej.
 
 ## [Zadanie](lab/README.md)
 
-W tym laboratorium spróbuj **segmentacji ciała ludzkiego** używając [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) z Kaggle.
+W tym laboratorium spróbuj wykonać **segmentację ludzkiego ciała** z użyciem [zbioru danych Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) z Kaggle.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
