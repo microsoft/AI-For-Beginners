@@ -1,81 +1,84 @@
-# Rangkaian Pra-latih dan Pembelajaran Pemindahan
+# Rangkaian Pralatih dan Pembelajaran Pemindahan
 
-Melatih CNN boleh mengambil masa yang lama, dan memerlukan banyak data untuk tugas tersebut. Walau bagaimanapun, sebahagian besar masa dihabiskan untuk mempelajari penapis tahap rendah terbaik yang boleh digunakan oleh rangkaian untuk mengekstrak corak daripada imej. Satu persoalan semula jadi timbul - bolehkah kita menggunakan rangkaian neural yang telah dilatih pada satu dataset dan menyesuaikannya untuk mengklasifikasikan imej yang berbeza tanpa memerlukan proses latihan penuh?
+Melatih CNN boleh mengambil masa yang lama, dan tugas ini memerlukan banyak data. Walau bagaimanapun, sebahagian besar masa digunakan untuk mempelajari penapis peringkat rendah terbaik yang boleh digunakan oleh rangkaian untuk mengekstrak corak daripada imej. Timbul persoalan semula jadi — bolehkah kita menggunakan rangkaian neural yang dilatih pada satu set data dan menyesuaikannya untuk mengelaskan imej yang berbeza tanpa memerlukan proses latihan penuh?
 
-## [Kuiz pra-kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/15)
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/15)
 
-Pendekatan ini dipanggil **pembelajaran pemindahan**, kerana kita memindahkan sebahagian pengetahuan daripada satu model rangkaian neural kepada yang lain. Dalam pembelajaran pemindahan, kita biasanya bermula dengan model pra-latih, yang telah dilatih pada dataset imej yang besar, seperti **ImageNet**. Model-model ini sudah mampu melakukan tugas yang baik dalam mengekstrak ciri-ciri daripada imej generik, dan dalam banyak kes, hanya dengan membina pengklasifikasi di atas ciri-ciri yang diekstrak tersebut boleh memberikan hasil yang baik.
+Pendekatan ini dipanggil **pembelajaran pemindahan**, kerana kita memindahkan sebahagian pengetahuan daripada satu model rangkaian neural kepada model yang lain. Dalam pembelajaran pemindahan, kita biasanya bermula dengan model pralatih, yang telah dilatih menggunakan set data imej yang besar seperti **ImageNet**. Model-model tersebut sudah mampu mengekstrak pelbagai ciri daripada imej umum dengan baik, dan dalam banyak keadaan, membina pengelas di atas ciri yang diekstrak itu sahaja sudah boleh memberikan hasil yang baik.
 
-> ✅ Pembelajaran Pemindahan adalah istilah yang juga ditemui dalam bidang akademik lain, seperti Pendidikan. Ia merujuk kepada proses mengambil pengetahuan daripada satu domain dan menerapkannya kepada domain lain.
+> ✅ Pembelajaran Pemindahan ialah istilah yang ditemui dalam bidang akademik lain, seperti Pendidikan. Istilah ini merujuk kepada proses mengambil pengetahuan daripada satu bidang dan menerapkannya pada bidang yang lain.
 
-## Model Pra-latih sebagai Pengekstrak Ciri
+## Model Pralatih sebagai Pengekstrak Ciri
 
-Rangkaian konvolusi yang telah kita bincangkan dalam bahagian sebelumnya mengandungi beberapa lapisan, setiap satunya bertujuan untuk mengekstrak ciri-ciri daripada imej, bermula daripada gabungan piksel tahap rendah (seperti garis mendatar/menegak atau strok), sehingga gabungan ciri-ciri tahap tinggi, yang berkaitan dengan perkara seperti mata api. Jika kita melatih CNN pada dataset imej yang cukup besar dan pelbagai, rangkaian tersebut sepatutnya dapat belajar untuk mengekstrak ciri-ciri umum tersebut.
+Rangkaian konvolusi yang telah kita bincangkan dalam bahagian sebelumnya mengandungi beberapa lapisan, yang setiap satunya sepatutnya mengekstrak ciri tertentu daripada imej, bermula dengan gabungan piksel peringkat rendah (seperti garisan mendatar/garisan atau coretan menegak), hinggalah gabungan ciri peringkat lebih tinggi yang sepadan dengan perkara seperti mata atau nyalaan api. Jika kita melatih CNN dengan set data imej umum dan pelbagai yang cukup besar, rangkaian itu sepatutnya dapat mempelajari cara mengekstrak ciri umum tersebut.
 
-Kedua-dua Keras dan PyTorch mengandungi fungsi untuk memuatkan berat rangkaian neural pra-latih dengan mudah untuk beberapa seni bina biasa, kebanyakannya telah dilatih pada imej ImageNet. Model yang paling kerap digunakan diterangkan pada halaman [Seni Bina CNN](../07-ConvNets/CNN_Architectures.md) daripada pelajaran sebelumnya. Secara khusus, anda mungkin ingin mempertimbangkan untuk menggunakan salah satu daripada berikut:
+Keras dan PyTorch kedua-duanya mempunyai fungsi untuk memuatkan pemberat rangkaian neural pralatih bagi beberapa seni bina umum dengan mudah; kebanyakannya dilatih menggunakan imej ImageNet. Seni bina yang paling kerap digunakan diterangkan pada halaman [Seni Bina CNN](../07-ConvNets/CNN_Architectures.md) daripada pelajaran sebelumnya. Khususnya, anda mungkin ingin mempertimbangkan untuk menggunakan salah satu daripada yang berikut:
 
-* **VGG-16/VGG-19** yang merupakan model yang agak mudah tetapi masih memberikan ketepatan yang baik. Selalunya menggunakan VGG sebagai percubaan pertama adalah pilihan yang baik untuk melihat bagaimana pembelajaran pemindahan berfungsi.
-* **ResNet** adalah keluarga model yang dicadangkan oleh Microsoft Research pada tahun 2015. Model ini mempunyai lebih banyak lapisan, dan oleh itu memerlukan lebih banyak sumber.
-* **MobileNet** adalah keluarga model dengan saiz yang dikurangkan, sesuai untuk peranti mudah alih. Gunakan model ini jika anda kekurangan sumber dan boleh mengorbankan sedikit ketepatan.
+* **VGG-16/VGG-19** merupakan model yang agak ringkas tetapi masih memberikan ketepatan yang baik, jadi model ini sesuai sebagai percubaan pertama untuk melihat cara pembelajaran pemindahan berfungsi. Namun, saiznya besar (pemberat VGG-16 berukuran kira-kira 500 MB), jadi untuk projek sebenar, anda selalunya akan mendapat ketepatan yang lebih baik bagi saiz model yang sama dengan menggunakan model lebih baharu seperti ResNet.
+* **ResNet** ialah keluarga model yang dicadangkan oleh Microsoft Research pada tahun 2015. Model-model ini mempunyai lebih banyak lapisan berbanding VGG, tetapi biasanya lebih tepat dan memerlukan lebih sedikit parameter.
+* **MobileNet** ialah keluarga model bersaiz lebih kecil yang sesuai untuk peranti mudah alih. Gunakannya jika sumber anda terhad dan anda sanggup mengorbankan sedikit ketepatan.
 
-Berikut adalah contoh ciri-ciri yang diekstrak daripada gambar kucing oleh rangkaian VGG-16:
+Berikut ialah contoh ciri yang diekstrak daripada gambar kucing oleh rangkaian VGG-16:
 
-![Ciri-ciri yang diekstrak oleh VGG-16](../../../../../translated_images/ms/features.6291f9c7ba3a0b95.webp)
+![Ciri yang diekstrak oleh VGG-16](../../../../../translated_images/ms/features.6291f9c7ba3a0b95.webp)
 
-## Dataset Kucing vs. Anjing
+## Set Data Kucing lawan Anjing
 
-Dalam contoh ini, kita akan menggunakan dataset [Kucing dan Anjing](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), yang sangat hampir dengan senario klasifikasi imej kehidupan sebenar.
+Dalam contoh ini, kita akan menggunakan set data [Cats and Dogs](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), yang hampir menyerupai senario pengelasan imej dunia sebenar.
 
 ## ✍️ Latihan: Pembelajaran Pemindahan
 
-Mari kita lihat pembelajaran pemindahan dalam tindakan dalam buku nota yang berkaitan:
+Mari lihat pembelajaran pemindahan dalam tindakan melalui buku nota yang berkaitan:
 
 * [Pembelajaran Pemindahan - PyTorch](TransferLearningPyTorch.ipynb)
 * [Pembelajaran Pemindahan - TensorFlow](TransferLearningTF.ipynb)
 
-## Memvisualkan Kucing Adversarial
+## Memvisualisasikan Kucing Adversarial
 
-Rangkaian neural pra-latih mengandungi pelbagai corak dalam "otaknya", termasuk konsep **kucing ideal** (serta anjing ideal, zebra ideal, dll.). Ia akan menarik untuk **memvisualkan imej ini**. Walau bagaimanapun, ia tidak mudah, kerana corak-corak tersebut tersebar di seluruh berat rangkaian, dan juga disusun dalam struktur hierarki.
+Rangkaian neural pralatih mengandungi pelbagai corak di dalam *otaknya*, termasuk gambaran tentang **kucing ideal** (serta anjing ideal, zebra ideal dan sebagainya.)Menarik juga jika kita dapat **memvisualisasikan imej ini**. Namun begitu, hal ini tidak mudah kerana corak tersebar di seluruh pemberat rangkaian dan juga tersusun dalam struktur hierarki.
 
-Satu pendekatan yang boleh kita ambil adalah bermula dengan imej rawak, dan kemudian cuba menggunakan teknik **pengoptimuman penurunan kecerunan** untuk menyesuaikan imej tersebut sedemikian rupa sehingga rangkaian mula berfikir bahawa ia adalah kucing.
+Satu pendekatan yang boleh kita ambil ialah bermula dengan imej rawak, kemudian cuba menggunakan teknik **pengoptimuman penurunan kecerunan** untuk melaraskan imej itu supaya rangkaian mula menganggapnya sebagai kucing. 
 
 ![Gelung Pengoptimuman Imej](../../../../../translated_images/ms/ideal-cat-loop.999fbb8ff306e044.webp)
 
-Walau bagaimanapun, jika kita melakukan ini, kita akan mendapat sesuatu yang sangat mirip dengan bunyi rawak. Ini kerana *terdapat banyak cara untuk membuat rangkaian berfikir imej input adalah kucing*, termasuk beberapa yang tidak masuk akal secara visual. Walaupun imej-imej tersebut mengandungi banyak corak yang tipikal untuk kucing, tiada apa yang menghalang mereka daripada menjadi jelas secara visual.
+Namun, jika kita berbuat demikian, kita akan mendapat sesuatu yang sangat menyerupai hingar rawak. Hal ini kerana *terdapat banyak cara untuk membuatkan rangkaian menganggap imej input sebagai kucing*, termasuk cara yang tidak masuk akal dari segi visual. Walaupun imej-imej ini mengandungi banyak corak lazim bagi kucing, tiada apa-apa yang memastikan imej itu kelihatan tersendiri.
 
-Untuk memperbaiki hasilnya, kita boleh menambah satu lagi istilah ke dalam fungsi kehilangan, yang dipanggil **kehilangan variasi**. Ia adalah metrik yang menunjukkan betapa serupa piksel-piksel yang bersebelahan dalam imej. Meminimumkan kehilangan variasi menjadikan imej lebih licin, dan menghilangkan bunyi - dengan itu mendedahkan corak yang lebih menarik secara visual. Berikut adalah contoh imej "ideal" seperti itu, yang diklasifikasikan sebagai kucing dan zebra dengan kebarangkalian tinggi:
+Untuk menambah baik hasilnya, kita boleh menambah satu lagi sebutan pada fungsi kehilangan, yang dipanggil **kehilangan variasi**. Ini ialah metrik yang menunjukkan sejauh mana piksel yang berjiran dalam imej adalah serupa. Meminimumkan kehilangan variasi menjadikan imej lebih licin dan menghilangkan hingar — lalu menonjolkan corak yang lebih menarik dari segi visual. Berikut ialah contoh imej “ideal” seperti itu, yang dikelaskan sebagai kucing dan zebra dengan kebarangkalian yang tinggi:
 
 ![Kucing Ideal](../../../../../translated_images/ms/ideal-cat.203dd4597643d6b0.webp) | ![Zebra Ideal](../../../../../translated_images/ms/ideal-zebra.7f70e8b54ee15a7a.webp)
 -----|-----
  *Kucing Ideal* | *Zebra Ideal*
 
-Pendekatan serupa boleh digunakan untuk melakukan apa yang dipanggil **serangan adversarial** pada rangkaian neural. Katakan kita ingin mengelirukan rangkaian neural dan membuat anjing kelihatan seperti kucing. Jika kita mengambil imej anjing, yang dikenali oleh rangkaian sebagai anjing, kita kemudian boleh mengubahnya sedikit menggunakan pengoptimuman penurunan kecerunan, sehingga rangkaian mula mengklasifikasikannya sebagai kucing:
+Pendekatan serupa boleh digunakan untuk melakukan apa yang dipanggil **serangan adversarial** terhadap rangkaian neural. Katakan kita mahu memperdaya rangkaian neural dan membuatkan anjing kelihatan seperti kucing. Jika kita mengambil imej anjing yang dikenal pasti oleh rangkaian sebagai anjing, kita boleh mengubah suainya sedikit menggunakan pengoptimuman penurunan kecerunan sehingga rangkaian mula mengelaskannya sebagai kucing:
 
-![Gambar Anjing](../../../../../translated_images/ms/original-dog.8f68a67d2fe0911f.webp) | ![Gambar anjing yang diklasifikasikan sebagai kucing](../../../../../translated_images/ms/adversarial-dog.d9fc7773b0142b89.webp)
+![Gambar Anjing](../../../../../translated_images/ms/original-dog.8f68a67d2fe0911f.webp) | ![Gambar anjing yang dikelaskan sebagai kucing](../../../../../translated_images/ms/adversarial-dog.d9fc7773b0142b89.webp)
 -----|-----
-*Gambar asal anjing* | *Gambar anjing yang diklasifikasikan sebagai kucing*
+*Gambar asal seekor anjing* | *Gambar anjing yang dikelaskan sebagai kucing*
 
 Lihat kod untuk menghasilkan semula hasil di atas dalam buku nota berikut:
 
 * [Kucing Ideal dan Adversarial - TensorFlow](AdversarialCat_TF.ipynb)
-
 ## Kesimpulan
 
-Dengan menggunakan pembelajaran pemindahan, anda boleh dengan cepat membina pengklasifikasi untuk tugas klasifikasi objek tersuai dan mencapai ketepatan yang tinggi. Anda boleh melihat bahawa tugas yang lebih kompleks yang kita selesaikan sekarang memerlukan kuasa pengkomputeran yang lebih tinggi, dan tidak boleh diselesaikan dengan mudah pada CPU. Dalam unit seterusnya, kita akan cuba menggunakan pelaksanaan yang lebih ringan untuk melatih model yang sama menggunakan sumber pengkomputeran yang lebih rendah, yang menghasilkan ketepatan yang hanya sedikit lebih rendah.
+Dengan menggunakan pembelajaran pemindahan, anda dapat membina pengelas dengan cepat untuk tugas pengelasan objek tersuai dan mencapai ketepatan yang tinggi. Anda dapat melihat bahawa tugas yang lebih kompleks yang sedang kita selesaikan kini memerlukan kuasa pengkomputeran yang lebih tinggi dan tidak dapat diselesaikan dengan mudah menggunakan CPU. Dalam unit seterusnya, kita akan cuba menggunakan pelaksanaan yang lebih ringan untuk melatih model yang sama dengan sumber pengkomputeran yang lebih rendah, dengan hasil ketepatan yang hanya sedikit lebih rendah.
 
 ## 🚀 Cabaran
 
-Dalam buku nota yang disertakan, terdapat nota di bahagian bawah tentang bagaimana pengetahuan pemindahan berfungsi dengan baik dengan data latihan yang agak serupa (jenis haiwan baru, mungkin). Lakukan beberapa eksperimen dengan jenis imej yang benar-benar baru untuk melihat sejauh mana atau buruknya model pengetahuan pemindahan anda berfungsi.
+Dalam buku nota yang disertakan, terdapat nota di bahagian bawah tentang cara pemindahan pengetahuan berfungsi paling baik dengan data latihan yang agak serupa (jenis haiwan baharu, barangkali). Lakukan beberapa eksperimen dengan jenis imej yang benar-benar baharu untuk melihat sejauh mana model pemindahan pengetahuan anda berfungsi.
 
-## [Kuiz pasca-kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Kajian & Pembelajaran Kendiri
+## Ulasan & Pembelajaran Kendiri
 
-Baca melalui [TrainingTricks.md](TrainingTricks.md) untuk mendalami pengetahuan anda tentang beberapa cara lain untuk melatih model anda.
+Baca [TrainingTricks.md](TrainingTricks.md) untuk mendalami pengetahuan anda tentang beberapa cara lain untuk melatih model anda.
 
 ## [Tugasan](lab/README.md)
 
-Dalam makmal ini, kita akan menggunakan dataset haiwan peliharaan [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) kehidupan sebenar dengan 35 baka kucing dan anjing, dan kita akan membina pengklasifikasi pembelajaran pemindahan.
+Dalam makmal ini, kita akan menggunakan set data sebenar [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets yang mengandungi 37 baka kucing dan anjing, lalu membina pengelas pembelajaran pemindahan.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

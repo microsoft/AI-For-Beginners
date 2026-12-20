@@ -1,24 +1,26 @@
-# Paghiwa-hiwalay ng Katawan ng Tao
+# Pagse-segment ng Katawan ng Tao
 
-Gawain sa Lab mula sa [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Takdang-aralin sa laboratoryo mula sa [Kurikulum ng AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Gawain
 
-Sa paggawa ng video, halimbawa, sa mga ulat ng panahon, madalas nating kailangang alisin ang imahe ng tao mula sa kamera at ilagay ito sa ibabaw ng ibang footage. Karaniwan itong ginagawa gamit ang mga teknik ng **chroma key**, kung saan ang tao ay kinukunan sa harap ng isang pare-parehong kulay na background na pagkatapos ay tinatanggal. Sa lab na ito, magtetrain tayo ng neural network model upang alisin ang silweta ng tao.
+Sa produksyon ng video, halimbawa, sa mga pagtataya ng panahon, madalas nating kailangang alisin ang larawan ng tao mula sa kamera at ilagay ito sa ibabaw ng ibang kuha. Karaniwan itong ginagawa gamit ang **chroma key** na mga teknik, kung saan kinukunan ang tao sa harap ng likuran na may iisang kulay, na pagkatapos ay inaalis. Sa lab na ito, magsasanay tayo ng modelo ng neural network upang alisin ang silweta ng tao.
 
 ## Ang Dataset
 
-Gagamitin natin ang [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) mula sa Kaggle. I-download ang dataset nang manu-mano mula sa Kaggle.
+Gagamitin natin ang [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) mula sa Kaggle. Manu-manong i-download ang dataset mula sa Kaggle.
 
-## Simula ng Notebook
+## Panimulang Notebook
 
-Simulan ang lab sa pamamagitan ng pagbukas ng [BodySegmentation.ipynb](BodySegmentation.ipynb)
+Simulan ang lab sa pamamagitan ng pagbukas sa [BodySegmentation.ipynb](BodySegmentation.ipynb)
 
-## Mahalagang Aral
+## Pangunahing Aral
 
-Ang paghiwa-hiwalay ng katawan ng tao ay isa lamang sa mga karaniwang gawain na maaari nating gawin gamit ang mga imahe ng tao. Ang iba pang mahahalagang gawain ay kinabibilangan ng **skeleton detection** at **pose detection**. Tingnan ang [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) library upang makita kung paano maisasagawa ang mga gawain na ito.
+Isa lamang ang pagse-segment ng katawan sa mga karaniwang gawaing maaari nating gawin gamit ang mga larawan ng tao. Kabilang sa iba pang mahahalagang gawain ang **pagtukoy ng kalansay** at **pagtukoy ng pose**. Tingnan ang [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) librarya upang makita kung paano maipapatupad ang mga gawaing ito.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

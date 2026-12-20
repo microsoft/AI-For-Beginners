@@ -1,8 +1,10 @@
-# Asaynment: Transformers
+# Takdang-Aralin: Transformers
 
-Subukan ang Transformers sa HuggingFace! Gumamit ng ilan sa mga script na kanilang ibinibigay upang magamit ang iba't ibang modelo na makikita sa kanilang site: https://huggingface.co/docs/transformers/run_scripts. Subukan ang isa sa kanilang mga dataset, pagkatapos ay mag-import ng isa mula sa kurikulum na ito o mula sa Kaggle at tingnan kung makakagawa ka ng mga kawili-wiling teksto. Gumawa ng notebook na naglalaman ng iyong mga natuklasan.
+Mag-eksperimento gamit ang Transformers sa HuggingFace! Subukan ang ilan sa mga script na ibinibigay nila para magamit ang iba't ibang modelong available sa kanilang site: https://huggingface.co/docs/transformers/run_scripts. Subukan ang isa sa kanilang mga dataset, pagkatapos ay mag-import ng sarili mong dataset mula sa kurikulum na ito o sa Kaggle at tingnan kung makakabuo ka ng mga kawili-wiling teksto. Gumawa ng notebook na naglalaman ng mga natuklasan mo.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang orihinal na wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

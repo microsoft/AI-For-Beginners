@@ -1,69 +1,73 @@
-# Ugawaji
+# Ugawaji wa Picha
 
-Tumejifunza awali kuhusu Utambuzi wa Vitu, ambao hutuwezesha kutambua vitu kwenye picha kwa kutabiri *maboksi ya mipaka*. Hata hivyo, kwa baadhi ya kazi hatuhitaji tu maboksi ya mipaka, bali pia utambuzi wa vitu kwa usahihi zaidi. Kazi hii inaitwa **ugawaji**.
+Tumejifunza hapo awali kuhusu Utambuzi wa Vitu, unaotuwezesha kupata vitu kwenye picha kwa kutabiri *visanduku vyake vya mipaka*. Hata hivyo, kwa baadhi ya kazi hatuhitaji tu visanduku vya mipaka, bali pia tunahitaji mahali halisi zaidi pa vitu. Kazi hii huitwa  **ugawaji**.
 
-## [Maswali ya awali ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/23)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/23)
 
-Ugawaji unaweza kuonekana kama **uainishaji wa pikseli**, ambapo kwa **kila** pikseli ya picha tunapaswa kutabiri darasa lake (*mandharinyuma* ikiwa mojawapo ya madarasa). Kuna mbinu kuu mbili za ugawaji:
+Ugawaji unaweza kutazamwa kama **uainishaji wa pikseli**, ilhali kwa **kila** pikseli ya picha tunapaswa kutabiri darasa lake (*mandharinyuma* ikiwa mojawapo ya madarasa). Kuna algoriti kuu mbili za ugawaji:
 
-* **Ugawaji wa kisemantiki** huonyesha tu darasa la pikseli, na haifanyi tofauti kati ya vitu tofauti vya darasa moja.
-* **Ugawaji wa mfano** hugawanya madarasa katika mifano tofauti.
+* **Ugawaji wa Kisemantiki** huonyesha tu darasa la pikseli, na hautofautishi vitu mbalimbali vya darasa moja
+* **Ugawaji wa Matukio** hugawa madarasa katika matukio mbalimbali.
 
-Kwa ugawaji wa mfano, kondoo hawa ni vitu tofauti, lakini kwa ugawaji wa kisemantiki kondoo wote wanawakilishwa na darasa moja.
+Kwa mfano, katika ugawaji wa matukio, kondoo hawa ni vitu tofauti, lakini katika ugawaji wa kisemantiki kondoo wote huwakilishwa na darasa moja.
 
-<img src="../../../../../translated_images/sw/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="../../../../../translated_images/sw/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
 
-> Picha kutoka [makala hii ya blogu](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
+> Picha kutoka [chapisho hili la blogu](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
-Kuna usanifu tofauti wa neva kwa ugawaji, lakini zote zina muundo sawa. Kwa namna fulani, ni sawa na autoencoder uliyojifunza awali, lakini badala ya kuvunja picha ya asili, lengo letu ni kuvunja **maski**. Kwa hivyo, mtandao wa ugawaji una sehemu zifuatazo:
+Kuna usanifu mbalimbali wa neva kwa ajili ya ugawaji, lakini wote wana muundo sawa. Kwa namna fulani, unafanana na kisimbuaji kiotomatiki ulichojifunza hapo awali, lakini badala ya kubomoa picha asili, lengo letu ni kubomoa **maski**. Kwa hivyo, mtandao wa ugawaji una sehemu zifuatazo:
 
-* **Encoder** huchukua vipengele kutoka kwenye picha ya ingizo.
-* **Decoder** hubadilisha vipengele hivyo kuwa **picha ya maski**, yenye ukubwa sawa na idadi ya njia zinazolingana na idadi ya madarasa.
+* **Kisimbaji** huchota vipengele kutoka kwenye picha ya ingizo
+* **Kisimbuaji** hubadilisha vipengele hivyo kuwa **picha ya maski**, yenye ukubwa sawa na idadi ya chaneli inayolingana na idadi ya madarasa.
 
-<img src="../../../../../translated_images/sw/segm.92442f2cb42ff4fa.webp" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="../../../../../translated_images/sw/segm.92442f2cb42ff4fa.webp" width="80%">
 
 > Picha kutoka [chapisho hili](https://arxiv.org/pdf/2001.05566.pdf)
 
-Tunapaswa kutaja hasa kazi ya hasara inayotumika kwa ugawaji. Tunapotumia autoencoders za kawaida, tunahitaji kupima kufanana kati ya picha mbili, na tunaweza kutumia kosa la mraba wa wastani (MSE) kufanya hivyo. Katika ugawaji, kila pikseli kwenye picha ya maski ya lengo inawakilisha namba ya darasa (imekodwa kwa njia moja kwenye kipimo cha tatu), kwa hivyo tunahitaji kutumia kazi za hasara maalum kwa uainishaji - hasara ya msalaba-entropy, iliyowekwa wastani kwa pikseli zote. Ikiwa maski ni ya binary - **binary cross-entropy loss** (BCE) hutumika.
+Tunapaswa kutaja hasa kitendakazi cha hasara kinachotumika kwa ugawaji. Tunapotumia visimbuaji otomatiki vya kawaida, tunahitaji kupima ufanano kati ya picha mbili, na tunaweza kutumia wastani wa kosa la mraba (MSE) kwa kufanya hivyo. Katika ugawaji, kila pikseli kwenye picha ya maski lengwa huwakilisha nambari ya darasa (iliyowekwa usimbaji wa one-hot kwenye mwelekeo wa tatu), kwa hiyo tunapaswa kutumia vitendakazi vya hasara mahususi kwa uainishaji—hasara ya entropia mtambuka, inayokokotolewa kwa wastani wa pikseli zote. Ikiwa maski ni ya mfumo wa jozi— **hasara ya entropia mtambuka ya mfumo wa jozi** (BCE) hutumika.
 
-> ✅ Ukodaji wa njia moja ni njia ya kuweka lebo ya darasa kwenye vekta yenye urefu sawa na idadi ya madarasa. Angalia [makala hii](https://datagy.io/sklearn-one-hot-encode/) kuhusu mbinu hii.
+> ✅ Usimbaji wa one-hot ni njia ya kusimba lebo ya darasa katika vekta yenye urefu unaolingana na idadi ya madarasa. Tazama [makala haya](https://datagy.io/sklearn-one-hot-encode/) kuhusu mbinu hii.
 
-## Ugawaji kwa Picha za Matibabu
+## Ugawaji kwa Picha za Kimatibabu
 
-Katika somo hili, tutaona ugawaji ukifanya kazi kwa kufundisha mtandao kutambua nevi za binadamu (pia zinajulikana kama moles) kwenye picha za matibabu. Tutatumia <a href="https://www.fc.up.pt/addi/ph2%20database.html">Hifadhidata ya PH<sup>2</sup></a> ya picha za dermoscopy kama chanzo cha picha. Hifadhidata hii ina picha 200 za madarasa matatu: nevus ya kawaida, nevus isiyo ya kawaida, na melanoma. Picha zote pia zina **maski** inayotambulisha nevus.
+Katika somo hili, tutaona ugawaji ukitekelezwa kwa kufunza mtandao kutambua nevi za binadamu (zinazojulikana pia kama fuko) kwenye picha za kimatibabu. Chanzo cha picha ni hifadhidata ya picha za dermatoskopi ya PH², iliyoelezwa katika [makala ya Mendonça na wenzake ya mwaka 2013](https://doi.org/10.1109/EMBC.2013.6610779). Kiungo cha awali cha kumbukumbu ya faili hakipatikani, na upakuaji wa sasa ulioidhinishwa pamoja na masharti yake havijathibitishwa. Kabla ya kuendelea, angalia dokezo la usanidi wa hifadhidata katika mojawapo ya daftari. Hifadhidata hii ina picha 200 za madarasa matatu: nevusi ya kawaida, nevusi isiyo ya kawaida, na melanoma. Picha zote pia zina maski inayolingana **ya** kuonyesha mipaka ya nevusi.
 
-> ✅ Mbinu hii inafaa hasa kwa aina hii ya picha za matibabu, lakini ni matumizi gani mengine ya ulimwengu halisi unayoweza kufikiria?
+> ✅ Mbinu hii inafaa hasa kwa aina hii ya picha za kimatibabu, lakini unaweza kufikiria matumizi gani mengine katika ulimwengu halisi?
 
 <img alt="navi" src="../../../../../translated_images/sw/navi.2f20b727910110ea.webp"/>
 
-> Picha kutoka Hifadhidata ya PH<sup>2</sup>
+> Picha kutoka kwenye hifadhidata ya PH<sup>2</sup> Hifadhidata
 
-Tutafundisha mfano wa kugawa nevus yoyote kutoka kwenye mandharinyuma yake.
+Tutafunza modeli ili kutenganisha nevusi yoyote na mandharinyuma yake.
 
 ## ✍️ Mazoezi: Ugawaji wa Kisemantiki
 
-Fungua daftari zilizo hapa chini ili ujifunze zaidi kuhusu usanifu tofauti wa ugawaji wa kisemantiki, ufanye mazoezi ya kufanya kazi nao, na uone jinsi wanavyofanya kazi.
+Fungua daftari hapa chini ili ujifunze zaidi kuhusu usanifu mbalimbali wa ugawaji wa kisemantiki, ujizoeze kuzitumia, na uzione zikitekelezwa.
 
-* [Ugawaji wa Kisemantiki Pytorch](SemanticSegmentationPytorch.ipynb)
-* [Ugawaji wa Kisemantiki TensorFlow](SemanticSegmentationTF.ipynb)
+* [Ugawaji wa Kisemantiki wa Pytorch](SemanticSegmentationPytorch.ipynb)
+* [Ugawaji wa Kisemantiki wa TensorFlow](SemanticSegmentationTF.ipynb)
 
-## [Maswali ya baada ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/24)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/24)
 
 ## Hitimisho
 
-Ugawaji ni mbinu yenye nguvu sana kwa uainishaji wa picha, ikihama kutoka maboksi ya mipaka hadi uainishaji wa kiwango cha pikseli. Ni mbinu inayotumika katika picha za matibabu, miongoni mwa matumizi mengine.
+Ugawaji ni mbinu yenye nguvu sana ya uainishaji wa picha, inayovuka visanduku vya mipaka na kufikia uainishaji wa kiwango cha pikseli. Ni mbinu inayotumika katika picha za kimatibabu, miongoni mwa matumizi mengine.
 
 ## 🚀 Changamoto
 
-Ugawaji wa mwili ni mojawapo ya kazi za kawaida tunazoweza kufanya na picha za watu. Kazi nyingine muhimu ni pamoja na **utambuzi wa mifupa** na **utambuzi wa mkao**. Jaribu maktaba ya [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) ili uone jinsi utambuzi wa mkao unavyoweza kutumika.
+Ugawaji wa mwili ni mojawapo tu ya kazi za kawaida tunazoweza kufanya kwa picha za watu. Kazi nyingine muhimu ni pamoja na **utambuzi wa mifupa** na **utambuzi wa mkao**. Jaribu [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) ili kuona jinsi maktaba inavyoweza kutumika katika utambuzi wa mkao.
 
-## Mapitio na Kujifunza Binafsi
+## Mapitio na Kujisomea
 
-Makala hii ya [Wikipedia](https://wikipedia.org/wiki/Image_segmentation) inatoa muhtasari mzuri wa matumizi mbalimbali ya mbinu hii. Jifunze zaidi peke yako kuhusu matawi madogo ya Ugawaji wa Mfano na Ugawaji wa Panoptiki katika uwanja huu wa uchunguzi.
+Hii [makala ya Wikipedia](https://wikipedia.org/wiki/Image_segmentation) inatoa muhtasari mzuri wa matumizi mbalimbali ya mbinu hii. Jifunze zaidi mwenyewe kuhusu matawi madogo ya ugawaji wa matukio na ugawaji wa panoptiki katika uwanja huu wa utafiti.
 
-## [Kazi ya nyumbani](lab/README.md)
+## [Zoezi la Nyumbani](lab/README.md)
 
-Katika maabara hii, jaribu **ugawaji wa mwili wa binadamu** ukitumia [Hifadhidata ya Segmentation Full Body MADS](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) kutoka Kaggle.
+Katika maabara hii, jaribu **ugawaji wa mwili wa binadamu** ukitumia [Seti ya Data ya Segmentation Full Body MADS](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) kutoka Kaggle.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

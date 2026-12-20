@@ -1,89 +1,93 @@
-# Utangulizi wa Mitandao ya Neural. Multi-Layered Perceptron
+# Utangulizi wa Mitandao ya Neva. Perceptron ya Tabaka Nyingi
 
-Katika sehemu iliyopita, ulijifunza kuhusu mfano rahisi wa mtandao wa neural - perceptron ya tabaka moja, mfano wa uainishaji wa tabaka mbili wa mstari.
+Katika sehemu iliyotangulia, ulijifunza kuhusu modeli rahisi zaidi ya mtandao wa neva - perceptron ya tabaka moja, modeli ya uainishaji wa madarasa mawili ya mstari.
 
-Katika sehemu hii tutapanua mfano huu kuwa mfumo wenye kubadilika zaidi, ambao utatuwezesha:
+Katika sehemu hii tutapanua modeli hii na kuifanya mfumo unaoweza kubadilika zaidi, unaotuwezesha:
 
-* kufanya **uainishaji wa tabaka nyingi** badala ya tabaka mbili tu
-* kutatua **matatizo ya regression** badala ya uainishaji pekee
-* kutenganisha tabaka ambazo hazitenganishwi kwa mstari
+* kufanya **uainishaji wa madarasa mengi** pamoja na uainishaji wa madarasa mawili
+* kutatua **matatizo ya urejeleaji** pamoja na uainishaji
+* kutenganisha madarasa yasiyotenganishika kwa mstari
 
-Pia tutatengeneza mfumo wetu wa modular kwa kutumia Python ambao utatuwezesha kujenga usanifu tofauti wa mitandao ya neural.
+Pia tutaunda mfumo wetu wenyewe wa moduli katika Python, utakaotuwezesha kujenga usanifu tofauti wa mitandao ya neva.
 
-## [Maswali ya awali ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/7)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
 ## Urasimishaji wa Kujifunza kwa Mashine
 
-Tuanzie kwa kurasimisha tatizo la Kujifunza kwa Mashine. Tuseme tuna seti ya mafunzo **X** yenye lebo **Y**, na tunahitaji kujenga mfano *f* ambao utatoa utabiri sahihi zaidi. Ubora wa utabiri hupimwa kwa kutumia **Loss function** &lagran;. Kazi za hasara zifuatazo hutumika mara nyingi:
+Hebu tuanze kwa kurasimisha tatizo la Kujifunza kwa Mashine. Tuseme tuna mkusanyiko wa data wa mafunzo **X** wenye lebo **Y**, na tunahitaji kujenga modeli *f* itakayotoa utabiri sahihi zaidi. Ubora wa utabiri hupimwa kwa kutumia **Kazi ya Hasara** &lagran;. Kazi zifuatazo za hasara hutumiwa mara nyingi:
 
-* Kwa tatizo la regression, ambapo tunahitaji kutabiri namba, tunaweza kutumia **absolute error** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, au **squared error** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Kwa uainishaji, tunatumia **0-1 loss** (ambayo kimsingi ni sawa na **usahihi** wa mfano), au **logistic loss**.
+* Kwa tatizo la urejeleaji, ambapo tunahitaji kutabiri nambari, tunaweza kutumia **kosa kamili** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, au **kosa la mraba** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Kwa uainishaji, tunaweza kupima **hasara ya 0-1**, sehemu ya utabiri usio sahihi. Kwa uainishaji wa kawaida wenye lebo moja, ni sawa na 1 ukiondoa usahihi. Ili kufanya mafunzo kwa kutumia mteremko wa gradient, badala yake hutumiwa kwa kawaida hasara inayoweza kutofautishwa, kama vile **hasara ya lojistiki** .
 
-Kwa perceptron ya tabaka moja, kazi *f* ilifafanuliwa kama kazi ya mstari *f(x)=wx+b* (hapa *w* ni matriki ya uzito, *x* ni vekta ya vipengele vya ingizo, na *b* ni vekta ya upendeleo). Kwa usanifu tofauti wa mitandao ya neural, kazi hii inaweza kuchukua umbo tata zaidi.
+Kwa perceptron ya tabaka moja, kazi *f* ilifafanuliwa kama kazi ya mstari *f(x)=wx+b* (hapa *w* ni matriki ya uzani, *x* ni vekta ya vipengele vya ingizo, na *b* ni vekta ya upendeleo). Kwa usanifu tofauti wa mitandao ya neva, kazi hii inaweza kuwa na umbo changamano zaidi.
 
-> Katika hali ya uainishaji, mara nyingi ni muhimu kupata uwezekano wa tabaka husika kama matokeo ya mtandao. Ili kubadilisha namba za kawaida kuwa uwezekano (mfano, kuhalalisha matokeo), mara nyingi tunatumia kazi ya **softmax** &sigma;, na kazi *f* inakuwa *f(x)=&sigma;(wx+b)*
+> Katika uainishaji, mara nyingi tunataka kupata uwezekano wa madarasa husika kama matokeo ya mtandao. Ili kubadilisha nambari za kiholela kuwa uwezekano (kwa mfano, ili kurekebisha matokeo), mara nyingi tunatumia **softmax** kazi &sigma;, na kazi *f* inakuwa *f(x)=&sigma;(wx+b)*
 
-Katika ufafanuzi wa *f* hapo juu, *w* na *b* huitwa **vigezo** &theta;=⟨*w,b*⟩. Tukizingatia seti ya data ⟨**X**,**Y**⟩, tunaweza kuhesabu makosa ya jumla kwenye seti nzima ya data kama kazi ya vigezo &theta;.
+Katika ufafanuzi wa *f* hapo juu, *w* na *b* huitwa **vigezo** &theta;=⟨*w,b*⟩. Kwa kuzingatia mkusanyiko wa data ⟨**X**,**Y**⟩, tunaweza kukokotoa kosa la jumla katika mkusanyiko mzima wa data kama kazi ya vigezo &theta;.
 
-> ✅ **Lengo la mafunzo ya mtandao wa neural ni kupunguza makosa kwa kubadilisha vigezo &theta;**
+> ✅ **Lengo la kufunza mtandao wa neva ni kupunguza kosa kwa kubadilisha vigezo &theta;**
 
-## Uboreshaji wa Gradient Descent
+## Uboreshaji kwa Mteremko wa Gradient
 
-Kuna mbinu inayojulikana ya uboreshaji wa kazi inayoitwa **gradient descent**. Wazo ni kwamba tunaweza kuhesabu derivative (katika hali ya vipimo vingi inayoitwa **gradient**) ya kazi ya hasara kwa kuzingatia vigezo, na kubadilisha vigezo kwa njia ambayo makosa yatapungua. Hii inaweza kurasimishwa kama ifuatavyo:
+Kuna mbinu inayojulikana ya uboreshaji wa kazi inayoitwa **mteremko wa gradient**. Wazo ni kwamba tunaweza kukokotoa kitohozi (kinachoitwa katika hali ya vipimo vingi **gradient**) ya kazi ya hasara kuhusiana na vigezo, na kubadilisha vigezo ili kosa lipungue. Hili linaweza kurasimishwa kama ifuatavyo:
 
-* Anzisha vigezo kwa thamani za nasibu w<sup>(0)</sup>, b<sup>(0)</sup>
+* Anzisha vigezo kwa thamani fulani za nasibu w<sup>(0)</sup>, b<sup>(0)</sup>
 * Rudia hatua ifuatayo mara nyingi:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Wakati wa mafunzo, hatua za uboreshaji zinapaswa kuhesabiwa kwa kuzingatia seti nzima ya data (kumbuka kwamba hasara inahesabiwa kama jumla kupitia sampuli zote za mafunzo). Hata hivyo, katika maisha halisi tunachukua sehemu ndogo za seti ya data inayoitwa **minibatches**, na kuhesabu gradients kwa kuzingatia sehemu ndogo ya data. Kwa sababu sehemu ndogo huchukuliwa kwa nasibu kila wakati, mbinu hii inaitwa **stochastic gradient descent** (SGD).
+Wakati wa mafunzo, hatua za uboreshaji zinapaswa kukokotolewa kwa kuzingatia mkusanyiko mzima wa data (kumbuka kwamba hasara hukokotolewa kama jumla katika sampuli zote za mafunzo). Hata hivyo, katika hali halisi tunachukua sehemu ndogo za mkusanyiko wa data zinazoitwa **vijikundi vidogo**, na kukokotoa gradienti kwa kutumia sehemu ndogo ya data. Kwa kuwa sehemu hiyo huchukuliwa bila mpangilio kila mara, mbinu hii huitwa **mteremko wa gradient wa stakastiki** (SGD).
 
-## Multi-Layered Perceptrons na Backpropagation
+## Perceptron za Tabaka Nyingi na Uenezaji wa Kinyume
 
-Mtandao wa tabaka moja, kama tulivyoona hapo juu, una uwezo wa kuainisha tabaka zinazotenganishwa kwa mstari. Ili kujenga mfano tajiri zaidi, tunaweza kuunganisha tabaka kadhaa za mtandao. Kihisabati, hii ingemaanisha kwamba kazi *f* ingekuwa na umbo tata zaidi, na itahesabiwa kwa hatua kadhaa:
+Mtandao wa tabaka moja, kama tulivyoona hapo juu, unaweza kuainisha madarasa yanayotenganishika kwa mstari. Ili kujenga modeli tajiri zaidi, tunaweza kuunganisha tabaka kadhaa za mtandao. Kihisabati, hii ingemaanisha kwamba kazi *f* ingekuwa na umbo changamano zaidi, na ingekokotolewa kwa hatua kadhaa:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Hapa, &alpha; ni **kazi ya uanzishaji isiyo ya mstari**, &sigma; ni kazi ya softmax, na vigezo &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Hapa, &alpha; ni **kazi ya kuwezesha isiyo ya mstari**, &sigma; ni kazi ya softmax, na vigezo &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Algorithimu ya gradient descent ingesalia ile ile, lakini ingekuwa ngumu zaidi kuhesabu gradients. Kwa kuzingatia kanuni ya mnyororo wa differentiation, tunaweza kuhesabu derivatives kama:
+Algoriti ya mteremko wa gradient ingebaki ileile, lakini ingekuwa vigumu zaidi kukokotoa gradienti. Kwa kutumia kanuni ya uenezaji wa kitohozi kwa mnyororo, tunaweza kukokotoa vitohozi kama ifuatavyo:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Kanuni ya mnyororo wa differentiation hutumika kuhesabu derivatives za kazi ya hasara kwa kuzingatia vigezo.
+> ✅ Kanuni ya uenezaji wa kitohozi kwa mnyororo hutumiwa kukokotoa vitohozi vya kazi ya hasara kuhusiana na vigezo.
 
-Kumbuka kwamba sehemu ya kushoto kabisa ya maelezo haya yote ni sawa, na hivyo tunaweza kuhesabu derivatives kwa ufanisi kuanzia kazi ya hasara na kwenda "nyuma" kupitia grafu ya hesabu. Hivyo mbinu ya kufundisha perceptron ya tabaka nyingi inaitwa **backpropagation**, au 'backprop'.
+Kumbuka kwamba sehemu iliyo kushoto kabisa ya misemo hii yote ni ileile, kwa hiyo tunaweza kukokotoa vitohozi kwa ufanisi kuanzia kwenye kazi ya hasara na kwenda "kinyume" kupitia grafu ya ukokotozi. Ukokotozi huu wa gradient huitwa **uenezaji wa kinyume**, au 'backprop'; kisha kiboreshaji kama vile mteremko wa gradient hutumia gradienti kusasisha vigezo.
 
 <img alt="compute graph" src="../../../../../translated_images/sw/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Picha na [Dmitry Soshnikov](http://soshnikov.com)
 
-> ✅ Tutashughulikia backprop kwa undani zaidi katika mfano wetu wa notebook.  
+> ✅ Tutachunguza backprop kwa undani zaidi katika mfano wa daftari letu.  
 
 ## Hitimisho
 
-Katika somo hili, tumetengeneza maktaba yetu ya mtandao wa neural, na tumeitumia kwa kazi rahisi ya uainishaji wa vipimo viwili.
+Katika somo hili, tumeunda maktaba yetu wenyewe ya mtandao wa neva, na tumeitumia kwa kazi rahisi ya uainishaji wa pande mbili.
 
 ## 🚀 Changamoto
 
-Katika notebook inayotolewa, utatekeleza mfumo wako mwenyewe wa kujenga na kufundisha perceptron za tabaka nyingi. Utaweza kuona kwa undani jinsi mitandao ya neural ya kisasa inavyofanya kazi.
+Katika daftari linaloandamana na somo hili, utatekeleza mfumo wako mwenyewe wa kujenga na kufunza perceptron za tabaka nyingi. Utaweza kuona kwa undani jinsi mitandao ya kisasa ya neva inavyofanya kazi.
 
-Endelea na notebook ya [OwnFramework](OwnFramework.ipynb) na fanya kazi nayo.
+Nenda kwenye daftari la [OwnFramework](OwnFramework.ipynb) na ulifanyie kazi.
 
-## [Maswali ya baada ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/8)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
 ## Mapitio na Kujisomea
 
-Backpropagation ni algorithimu ya kawaida inayotumika katika AI na ML, inafaa kujifunza [kwa undani zaidi](https://wikipedia.org/wiki/Backpropagation)
+Uenezaji wa kinyume ni algoriti inayotumiwa sana katika AI na ML, na inafaa kujifunza [kwa undani zaidi](https://wikipedia.org/wiki/Backpropagation)
 
 ## [Kazi ya Nyumbani](lab/README.md)
 
-Katika maabara hii, unatakiwa kutumia mfumo uliotengeneza katika somo hili kutatua uainishaji wa namba za mkono za MNIST.
+Katika maabara hii, unatakiwa kutumia mfumo uliouunda katika somo hili kutatua uainishaji wa tarakimu zilizoandikwa kwa mkono wa MNIST.
 
 * [Maelekezo](lab/README.md)
-* [Notebook](lab/MyFW_MNIST.ipynb)
+* [Daftari](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

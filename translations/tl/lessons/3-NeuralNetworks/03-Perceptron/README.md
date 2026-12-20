@@ -1,8 +1,8 @@
-# Panimula sa Neural Networks: Perceptron
+# Panimula sa mga Neural Network: Perceptron
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/5)
+## [Pagsusulit bago ang lektura](https://ff-quizzes.netlify.app/en/ai/quiz/5)
 
-Isa sa mga unang pagsubok na lumikha ng isang bagay na katulad ng modernong neural network ay ginawa ni Frank Rosenblatt mula sa Cornell Aeronautical Laboratory noong 1957. Ito ay isang hardware implementation na tinawag na "Mark-1", na idinisenyo upang makilala ang mga simpleng geometric na hugis tulad ng tatsulok, parisukat, at bilog.
+Isa sa mga unang pagtatangkang magpatupad ng isang bagay na katulad ng modernong neural network ay ginawa ni Frank Rosenblatt mula sa Cornell Aeronautical Laboratory noong 1957. Isa itong implementasyong hardware na tinawag na "Mark-1", na idinisenyo upang kumilala ng mga payak na heometrikong hugis, gaya ng mga tatsulok, parisukat, at bilog.
 
 |      |      |
 |--------------|-----------|
@@ -10,42 +10,43 @@ Isa sa mga unang pagsubok na lumikha ng isang bagay na katulad ng modernong neur
 
 > Mga larawan [mula sa Wikipedia](https://en.wikipedia.org/wiki/Perceptron)
 
-Ang input na imahe ay kinakatawan ng 20x20 photocell array, kaya't ang neural network ay mayroong 400 inputs at isang binary output. Ang simpleng network ay naglalaman ng isang neuron, na tinatawag ding **threshold logic unit**. Ang mga weights ng neural network ay kumilos tulad ng mga potentiometer na kailangang manu-manong ayusin sa panahon ng training phase.
+Kinakatawan ang isang input na larawan gamit ang hanay ng 20x20 na photocell, kaya 400 ang input ng neural network at mayroon itong isang binary output. Binubuo ang isang payak na network ng isang neuron, na tinatawag ding **threshold logic unit**. Gumagana ang mga weight ng neural network na parang mga potentiometer na kailangang manu-manong isaayos habang nagsasanay.
 
-> ✅ Ang potentiometer ay isang device na nagbibigay-daan sa user na ayusin ang resistance ng isang circuit.
+> ✅ Ang potentiometer ay isang aparatong nagbibigay-daan sa gumagamit na isaayos ang resistance ng isang circuit.
 
-> Sinulat ng New York Times tungkol sa perceptron noong panahong iyon: *ang embryo ng isang electronic computer na [ang Navy] inaasahan na makakalakad, makakapagsalita, makakakita, makakasulat, makakapagparami ng sarili, at magiging malay sa kanyang pag-iral.*
+> Isinulat ng The New York Times noon ang tungkol sa perceptron: *ang embryo ng isang elektronikong computer na [the Navy] inaasahang makalalakad, makapagsasalita, makakakita, makasusulat, makapagpaparami, at magkakaroon ng kamalayan sa sarili nitong pag-iral.*
 
 ## Modelo ng Perceptron
 
-Ipagpalagay natin na mayroon tayong N features sa ating modelo, kung saan ang input vector ay magiging isang vector na may sukat na N. Ang perceptron ay isang modelo ng **binary classification**, ibig sabihin, kaya nitong makilala ang dalawang klase ng input data. Ipagpalagay natin na para sa bawat input vector x, ang output ng ating perceptron ay magiging +1 o -1, depende sa klase. Ang output ay kakalkulahin gamit ang formula:
+Ipagpalagay nating mayroon tayong N feature sa ating modelo; kung gayon, magiging vector na may sukat na N ang input vector. Ang perceptron ay isang **binary classification** na modelo, ibig sabihin, kaya nitong pag-ibahin ang dalawang klase ng input data. Ipagpapalagay natin na para sa bawat input vector na x, magiging +1 o -1 ang output ng ating perceptron, depende sa klase. Kakalkulahin ang output gamit ang pormulang:
 
 y(x) = f(w<sup>T</sup>x)
 
 kung saan ang f ay isang step activation function
 
+<!-- img src="http://www.sciweavers.org/tex2img.php?eq=f%28x%29%20%3D%20%5Cbegin%7Bcases%7D%0A%20%20%20%20%20%20%20%20%20%2B1%20%26%20x%20%5Cgeq%200%20%5C%5C%0A%20%20%20%20%20%20%20%20%20-1%20%26%20x%20%3C%200%0A%20%20%20%20%20%20%20%5Cend%7Bcases%7D%20%5C%5C%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="f(x) = \begin{cases} +1 & x \geq 0 \\ -1 & x < 0 \end{cases} \\" width="154" height="50" / -->
 <img src="../../../../../translated_images/tl/activation-func.b4924007c7ce7764.webp"/>
 
-## Pagsasanay ng Perceptron
+## Pagsasanay sa Perceptron
 
-Upang sanayin ang isang perceptron, kailangan nating hanapin ang weights vector w na nagkaklasipika ng karamihan sa mga values nang tama, ibig sabihin, nagreresulta sa pinakamaliit na **error**. Ang error na E ay tinutukoy ng **perceptron criterion** sa ganitong paraan:
+Upang sanayin ang isang perceptron, kailangan nating maghanap ng weight vector na w na wastong nag-uuri sa pinakamaraming value, ibig sabihin, nagreresulta sa pinakamaliit na **error**. Itinatakda ang error na E na ito ayon sa **pamantayan ng perceptron** sa sumusunod na paraan:
 
 E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 kung saan:
 
-* ang sum ay kinukuha sa mga training data points i na nagreresulta sa maling classification
-* x<sub>i</sub> ay ang input data, at t<sub>i</sub> ay alinman sa -1 o +1 para sa negative at positive examples ayon sa pagkakabanggit.
+* kinukuha ang kabuuan para sa mga punto ng training data na i na nagresulta sa maling pag-uuri
+* x<sub>i</sub> ang input data, at ang t<sub>i</sub> ay alinman sa -1 o +1 para sa mga negatibo at positibong halimbawa, ayon sa pagkakasunod.
 
-Ang criterion na ito ay itinuturing bilang isang function ng weights w, at kailangan natin itong i-minimize. Madalas, ginagamit ang isang method na tinatawag na **gradient descent**, kung saan nagsisimula tayo sa ilang initial weights w<sup>(0)</sup>, at pagkatapos sa bawat hakbang ay ina-update ang weights ayon sa formula:
+Itinuturing na function ng mga weight na w ang pamantayang ito, at kailangan natin itong i-minimize. Kadalasang ginagamit ang paraang tinatawag na **gradient descent** na sinisimulan sa ilang panimulang weight na w<sup>(0)</sup>, at pagkatapos ay ina-update ang mga weight sa bawat hakbang ayon sa pormula:
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Dito, ang &eta; ay tinatawag na **learning rate**, at ang &nabla;E(w) ay tumutukoy sa **gradient** ng E. Pagkatapos kalkulahin ang gradient, makakakuha tayo ng:
+Dito, &eta; ang tinatawag na **learning rate**, at &nabla;E(w) ay tumutukoy sa **gradient** ng E. Pagkatapos nating kalkulahin ang gradient, makukuha natin ang
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Ang algorithm sa Python ay ganito:
+Ganito ang hitsura ng algorithm sa Python:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -67,29 +68,33 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
     return weights
 ```
 
-
 ## Konklusyon
 
-Sa araling ito, natutunan mo ang tungkol sa perceptron, na isang binary classification model, at kung paano ito sanayin gamit ang weights vector.
+Sa araling ito, natutuhan mo ang tungkol sa perceptron, isang modelo ng binary classification, at kung paano ito sanayin gamit ang weight vector.
 
 ## 🚀 Hamon
 
-Kung nais mong subukang gumawa ng sarili mong perceptron, subukan ang [lab na ito sa Microsoft Learn](https://docs.microsoft.com/en-us/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) na gumagamit ng [Azure ML designer](https://docs.microsoft.com/en-us/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
+Kung gusto mong subukang bumuo ng sarili mong perceptron, subukan ang [sanggunian ng Two-Class Averaged Perceptron component](https://learn.microsoft.com/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) sa [Azure ML designer](https://learn.microsoft.com/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/6)
+## [Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ai/quiz/6)
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Upang makita kung paano natin magagamit ang perceptron upang lutasin ang isang simpleng problema pati na rin ang mga totoong problema, at upang ipagpatuloy ang pag-aaral - pumunta sa [Perceptron](Perceptron.ipynb) notebook.
+Para makita kung paano natin magagamit ang perceptron sa paglutas ng isang payak na problema pati na rin ng mga problema sa tunay na buhay, at upang magpatuloy sa pag-aaral, pumunta sa [Perceptron](Perceptron.ipynb) notebook.
 
-Narito ang isang kawili-wiling [artikulo tungkol sa perceptrons](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590).
+Narito ang isang kawili-wiling [artikulo tungkol sa mga perceptron](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590
+) rin.
 
-## [Takdang Aralin](lab/README.md)
+## [Takdang-aralin](lab/README.md)
 
-Sa araling ito, nag-implement tayo ng perceptron para sa binary classification task, at ginamit natin ito upang magklasipika sa pagitan ng dalawang handwritten digits. Sa lab na ito, hinihiling sa iyo na lutasin ang problema ng digit classification nang buo, ibig sabihin, tukuyin kung aling digit ang pinaka-malamang na tumutugma sa isang ibinigay na imahe.
+Sa araling ito, nagpatupad tayo ng perceptron para sa binary classification task, at ginamit natin ito upang pag-ibahin ang dalawang sulat-kamay na digit. Sa lab na ito, hinihiling sa iyo na lutasin nang buo ang problema ng pag-uuri ng digit, ibig sabihin, tukuyin kung aling digit ang pinakamalamang na kinakatawan ng isang ibinigay na larawan.
 
-* [Mga Instruksyon](lab/README.md)
+* [Mga tagubilin](lab/README.md)
 * [Notebook](lab/PerceptronMultiClass.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

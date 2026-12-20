@@ -1,23 +1,27 @@
-# Uainishaji wa MNIST kwa Mfumo Wetu
+# Uainishaji wa MNIST kwa Kutumia Mfumo Wetu Wenyewe
 
-Kazi ya Maabara kutoka [Mtaala wa AI kwa Kompyuta](https://github.com/microsoft/ai-for-beginners).
+Kazi ya Maabara kutoka [Mtaala wa AI kwa Wanaoanza](https://github.com/microsoft/ai-for-beginners).
 
 ## Kazi
 
-Tatua tatizo la uainishaji wa namba zilizoandikwa kwa mkono za MNIST kwa kutumia perceptron ya tabaka 1, 2, na 3. Tumia mfumo wa mtandao wa neva ambao tumeunda katika somo.
+Tatua tatizo la kuainisha tarakimu zilizoandikwa kwa mkono za MNIST kwa kutumia perceptron yenye tabaka 1, 2 na 3. Tumia mfumo wa mtandao wa neva tulioutengeneza katika somo.
 
 ## Daftari la Kuanza
 
-Anza maabara kwa kufungua [MyFW_MNIST.ipynb](../../../../../../lessons/3-NeuralNetworks/04-OwnFramework/lab/MyFW_MNIST.ipynb)
+Anza maabara kwa kufungua [MyFW_MNIST.ipynb](MyFW_MNIST.ipynb)
 
 ## Maswali
 
-Kama matokeo ya maabara hii, jaribu kujibu maswali yafuatayo:
+Baada ya kufanya maabara hii, jaribu kujibu maswali yafuatayo:
 
-- Je, kazi ya uanzishaji kati ya tabaka inaathiri utendaji wa mtandao?
-- Je, tunahitaji mtandao wa tabaka 2 au 3 kwa kazi hii?
-- Je, ulipata changamoto zozote wakati wa kufundisha mtandao? Hasa idadi ya tabaka ilipoongezeka.
-- Je, uzito wa mtandao unabadilika vipi wakati wa mafunzo? Unaweza kuchora thamani ya juu kabisa ya uzito dhidi ya enzi ili kuelewa uhusiano.
+- Je, chaguo la kukokotoa la uamilisho kati ya tabaka huathiri utendaji wa mtandao?
+- Je, tunahitaji mtandao wenye tabaka 2 au 3 kwa kazi hii?
+- Je, ulikumbana na matatizo yoyote ulipokuwa ukifundisha mtandao? Hasa idadi ya tabaka ilipoongezeka.
+- Uzito wa mtandao hubadilikaje wakati wa mafunzo? Unaweza kuchora grafu ya thamani ya juu zaidi ya uzito kwa thamani kamili dhidi ya epoch ili kuelewa uhusiano huo.
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

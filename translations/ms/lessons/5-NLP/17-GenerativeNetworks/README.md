@@ -1,35 +1,35 @@
 # Rangkaian Generatif
 
-## [Kuiz Pra-Kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/33)
+## [Kuiz prakuliah](https://ff-quizzes.netlify.app/en/ai/quiz/33)
 
-Rangkaian Neural Berulang (RNN) dan varian sel berpintunya seperti Sel Memori Jangka Panjang (LSTM) dan Unit Berulang Berpintu (GRU) menyediakan mekanisme untuk pemodelan bahasa kerana ia dapat mempelajari susunan perkataan dan memberikan ramalan untuk perkataan seterusnya dalam satu urutan. Ini membolehkan kita menggunakan RNN untuk **tugas generatif**, seperti penjanaan teks biasa, terjemahan mesin, dan bahkan kapsyen imej.
+Rangkaian Neural Berulang (RNN) dan varian sel berpagar seperti Sel Memori Jangka Pendek Panjang (LSTM) dan Unit Berulang Berpagar (GRU) menyediakan mekanisme untuk pemodelan bahasa kerana rangkaian ini boleh mempelajari susunan perkataan dan memberikan ramalan bagi perkataan seterusnya dalam jujukan. Ini membolehkan kita menggunakan RNN untuk **tugas generatif**, seperti penjanaan teks biasa, terjemahan mesin malah penerangan imej.
 
-> ✅ Fikirkan tentang semua masa anda mendapat manfaat daripada tugas generatif seperti pelengkapan teks semasa menaip. Lakukan penyelidikan tentang aplikasi kegemaran anda untuk melihat sama ada ia menggunakan RNN.
+> ✅ Fikirkan semua keadaan anda mendapat manfaat daripada tugas generatif seperti pelengkapan teks semasa menaip. Buat kajian tentang aplikasi kegemaran anda untuk mengetahui sama ada aplikasi itu menggunakan RNN.
 
-Dalam seni bina RNN yang kita bincangkan dalam unit sebelumnya, setiap unit RNN menghasilkan keadaan tersembunyi seterusnya sebagai output. Walau bagaimanapun, kita juga boleh menambah output lain kepada setiap unit berulang, yang membolehkan kita menghasilkan **urutan** (yang sama panjang dengan urutan asal). Selain itu, kita boleh menggunakan unit RNN yang tidak menerima input pada setiap langkah, dan hanya mengambil beberapa vektor keadaan awal, dan kemudian menghasilkan urutan output.
+Dalam seni bina RNN yang kita bincangkan dalam unit sebelumnya, setiap unit RNN menghasilkan keadaan tersembunyi seterusnya sebagai output. Walau bagaimanapun, kita juga boleh menambahkan satu lagi output kepada setiap unit berulang, yang membolehkan kita mengeluarkan satu **jujukan** (yang sama panjang dengan jujukan asal). Selain itu, kita boleh menggunakan unit RNN yang tidak menerima input pada setiap langkah, sebaliknya hanya mengambil vektor keadaan awal, kemudian menghasilkan jujukan output.
 
-Ini membolehkan pelbagai seni bina neural yang ditunjukkan dalam gambar di bawah:
+Ini membolehkan pelbagai seni bina neural seperti yang ditunjukkan dalam gambar di bawah:
 
-![Imej menunjukkan corak rangkaian neural berulang yang biasa.](../../../../../translated_images/ms/unreasonable-effectiveness-of-rnn.541ead816778f42d.webp)
+![Imej yang menunjukkan corak rangkaian neural berulang yang lazim.](../../../../../translated_images/ms/unreasonable-effectiveness-of-rnn.541ead816778f42d.webp)
 
-> Imej daripada blog post [Unreasonable Effectiveness of Recurrent Neural Networks](http://karpathy.github.io/2015/05/21/rnn-effectiveness/) oleh [Andrej Karpaty](http://karpathy.github.io/)
+> Imej daripada catatan blog [Keberkesanan Rangkaian Neural Berulang yang Luar Biasa](http://karpathy.github.io/2015/05/21/rnn-effectiveness/) oleh [Andrej Karpaty](http://karpathy.github.io/)
 
 * **Satu-ke-satu** ialah rangkaian neural tradisional dengan satu input dan satu output
-* **Satu-ke-banyak** ialah seni bina generatif yang menerima satu nilai input, dan menghasilkan urutan nilai output. Sebagai contoh, jika kita ingin melatih rangkaian **kapsyen imej** yang akan menghasilkan penerangan teks untuk gambar, kita boleh mengambil gambar sebagai input, melaluinya melalui CNN untuk mendapatkan keadaan tersembunyinya, dan kemudian mempunyai rantai berulang menghasilkan kapsyen perkataan demi perkataan
-* **Banyak-ke-satu** sepadan dengan seni bina RNN yang kita terangkan dalam unit sebelumnya, seperti klasifikasi teks
-* **Banyak-ke-banyak**, atau **urutan-ke-urutan** sepadan dengan tugas seperti **terjemahan mesin**, di mana kita mempunyai RNN pertama mengumpulkan semua maklumat daripada urutan input ke dalam keadaan tersembunyi, dan rantai RNN lain mengembangkan keadaan ini ke dalam urutan output.
+* **Satu-ke-banyak** ialah seni bina generatif yang menerima satu nilai input dan menjana jujukan nilai output. Contohnya, jika kita mahu melatih rangkaian **penerangan imej** yang menghasilkan penerangan teks bagi sesuatu gambar, kita boleh menggunakan gambar sebagai input, memprosesnya melalui CNN untuk mendapatkan keadaan tersembunyinya, kemudian membiarkan rantaian berulang menjana kapsyen perkataan demi perkataan
+* **Banyak-ke-satu** sepadan dengan seni bina RNN yang kita huraikan dalam unit sebelumnya, seperti pengelasan teks
+* **Banyak-ke-banyak**, atau **jujukan-ke-jujukan** sepadan dengan tugas seperti **terjemahan mesin**, yang menggunakan RNN pertama untuk mengumpulkan semua maklumat daripada jujukan input ke dalam keadaan tersembunyi, manakala rantaian RNN lain membuka lipatan keadaan ini menjadi jujukan output.
 
-Dalam unit ini, kita akan memberi tumpuan kepada model generatif mudah yang membantu kita menjana teks. Untuk kesederhanaan, kita akan menggunakan tokenisasi peringkat aksara.
+Dalam unit ini, kita akan menumpukan perhatian pada model generatif ringkas yang membantu kita menjana teks. Untuk memudahkan penerangan, kita akan menggunakan tokenisasi pada aras aksara.
 
-Kita akan melatih RNN ini untuk menjana teks langkah demi langkah. Pada setiap langkah, kita akan mengambil urutan aksara sepanjang `nchars`, dan meminta rangkaian untuk menghasilkan aksara output seterusnya untuk setiap aksara input:
+Kita akan melatih RNN ini untuk menjana teks langkah demi langkah. Pada setiap langkah, kita akan mengambil jujukan aksara sepanjang `nchars`, lalu meminta rangkaian menjana aksara output seterusnya bagi setiap aksara input:
 
-![Imej menunjukkan contoh penjanaan RNN untuk perkataan 'HELLO'.](../../../../../translated_images/ms/rnn-generate.56c54afb52f9781d.webp)
+![Imej yang menunjukkan contoh penjanaan RNN bagi perkataan 'HELLO'.](../../../../../translated_images/ms/rnn-generate.56c54afb52f9781d.webp)
 
-Semasa menjana teks (semasa inferens), kita bermula dengan beberapa **prompt**, yang dilalui melalui sel RNN untuk menghasilkan keadaan perantaraannya, dan kemudian daripada keadaan ini penjanaan bermula. Kita menjana satu aksara pada satu masa, dan menghantar keadaan dan aksara yang dijana kepada sel RNN lain untuk menjana aksara seterusnya, sehingga kita menjana aksara yang mencukupi.
+Apabila menjana teks (semasa inferens), kita bermula dengan **prompt**, yang diproses melalui sel RNN untuk menjana keadaan perantaranya, kemudian penjanaan bermula daripada keadaan ini. Kita menjana satu aksara pada satu masa, lalu menghantar keadaan dan aksara yang dijana kepada sel RNN yang lain untuk menjana aksara seterusnya, sehingga bilangan aksara yang mencukupi dijana.
 
 <img src="../../../../../translated_images/ms/rnn-generate-inf.5168dc65e0370eea.webp" width="60%"/>
 
-> Imej oleh penulis
+> Imej oleh pengarang
 
 ## ✍️ Latihan: Rangkaian Generatif
 
@@ -38,42 +38,46 @@ Teruskan pembelajaran anda dalam buku nota berikut:
 * [Rangkaian Generatif dengan PyTorch](GenerativePyTorch.ipynb)
 * [Rangkaian Generatif dengan TensorFlow](GenerativeTF.ipynb)
 
-## Penjanaan Teks Lembut dan Suhu
+## Penjanaan teks lembut dan suhu
 
-Output setiap sel RNN ialah taburan kebarangkalian aksara. Jika kita sentiasa mengambil aksara dengan kebarangkalian tertinggi sebagai aksara seterusnya dalam teks yang dijana, teks sering boleh menjadi "berulang" antara urutan aksara yang sama berulang kali, seperti dalam contoh ini:
+Output setiap sel RNN ialah taburan kebarangkalian aksara. Jika kita sentiasa memilih aksara yang mempunyai kebarangkalian tertinggi sebagai aksara seterusnya dalam teks yang dijana, teks itu sering boleh menjadi "berulang-ulang" antara jujukan aksara yang sama, seperti dalam contoh ini:
 
 ```
 today of the second the company and a second the company ...
 ```
 
-Walau bagaimanapun, jika kita melihat taburan kebarangkalian untuk aksara seterusnya, mungkin perbezaan antara beberapa kebarangkalian tertinggi tidak besar, contohnya satu aksara boleh mempunyai kebarangkalian 0.2, yang lain - 0.19, dll. Sebagai contoh, apabila mencari aksara seterusnya dalam urutan '*play*', aksara seterusnya boleh sama ada ruang, atau **e** (seperti dalam perkataan *player*).
+Walau bagaimanapun, jika kita melihat taburan kebarangkalian bagi aksara seterusnya, perbezaan antara beberapa kebarangkalian tertinggi mungkin tidak besar, contohnya satu aksara mungkin mempunyai kebarangkalian 0.2, manakala satu lagi 0.19 dan sebagainya. Sebagai contoh, apabila mencari aksara seterusnya dalam jujukan '*play*', aksara seterusnya boleh jadi sama ada ruang, atau **e** (seperti dalam perkataan *player*).
 
-Ini membawa kita kepada kesimpulan bahawa tidak selalu "adil" untuk memilih aksara dengan kebarangkalian lebih tinggi, kerana memilih yang kedua tertinggi masih boleh membawa kita kepada teks yang bermakna. Lebih bijak untuk **sampel** aksara daripada taburan kebarangkalian yang diberikan oleh output rangkaian. Kita juga boleh menggunakan parameter, **suhu**, yang akan meratakan taburan kebarangkalian, jika kita ingin menambah lebih banyak keacakan, atau menjadikannya lebih curam, jika kita ingin lebih berpegang kepada aksara kebarangkalian tertinggi.
+Ini membawa kita kepada kesimpulan bahawa memilih aksara yang mempunyai kebarangkalian lebih tinggi tidak semestinya "adil", kerana pilihan kedua tertinggi mungkin masih menghasilkan teks yang bermakna. Lebih baik kita **membuat pensampelan** aksara daripada taburan kebarangkalian yang diberikan oleh output rangkaian. Kita juga boleh menggunakan parameter **suhu**, yang akan meratakan taburan kebarangkalian jika kita mahu menambahkan unsur rawak, atau menjadikannya lebih curam jika kita mahu lebih mengutamakan aksara yang mempunyai kebarangkalian tertinggi.
 
-Terokai bagaimana penjanaan teks lembut ini dilaksanakan dalam buku nota yang dipautkan di atas.
+Terokai cara penjanaan teks lembut ini dilaksanakan dalam buku nota yang dipautkan di atas.
 
 ## Kesimpulan
 
-Walaupun penjanaan teks mungkin berguna dengan sendirinya, manfaat utama datang daripada keupayaan untuk menjana teks menggunakan RNN daripada beberapa vektor ciri awal. Sebagai contoh, penjanaan teks digunakan sebagai sebahagian daripada terjemahan mesin (urutan-ke-urutan, dalam kes ini vektor keadaan daripada *penyandi* digunakan untuk menjana atau *menyahkod* mesej yang diterjemahkan), atau menjana penerangan teks untuk imej (dalam kes ini vektor ciri akan datang daripada pengekstrak CNN).
+Walaupun penjanaan teks berguna dengan sendirinya, manfaat utamanya ialah keupayaan menjana teks menggunakan RNN daripada vektor ciri awal. Contohnya, penjanaan teks digunakan sebagai sebahagian daripada terjemahan mesin (jujukan-ke-jujukan; dalam kes ini, vektor keadaan daripada *pengekod* digunakan untuk menjana atau *menyahkod* mesej yang diterjemahkan), atau untuk menjana penerangan teks bagi imej (yang menggunakan vektor ciri daripada pengekstrak CNN).
 
 ## 🚀 Cabaran
 
-Ambil beberapa pelajaran di Microsoft Learn mengenai topik ini
+Ikuti beberapa pelajaran di Microsoft Learn tentang topik ini
 
 * Penjanaan Teks dengan [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/6-generative-networks/?WT.mc_id=academic-77998-cacaste)/[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/5-generative-networks/?WT.mc_id=academic-77998-cacaste)
 
-## [Kuiz Pasca-Kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/34)
+## [Kuiz pascakelas](https://ff-quizzes.netlify.app/en/ai/quiz/34)
 
-## Ulasan & Kajian Kendiri
+## Ulasan & Pembelajaran Kendiri
 
-Berikut adalah beberapa artikel untuk mengembangkan pengetahuan anda
+Berikut ialah beberapa artikel untuk menambah pengetahuan anda
 
-* Pendekatan berbeza untuk penjanaan teks dengan Rantaian Markov, LSTM dan GPT-2: [blog post](https://towardsdatascience.com/text-generation-gpt-2-lstm-markov-chain-9ea371820e1e)
+* Pelbagai pendekatan penjanaan teks menggunakan Rantaian Markov, LSTM dan GPT-2: [catatan blog](https://towardsdatascience.com/text-generation-gpt-2-lstm-markov-chain-9ea371820e1e)
 * Contoh penjanaan teks dalam [dokumentasi Keras](https://keras.io/examples/generative/lstm_character_level_text_generation/)
 
 ## [Tugasan](lab/README.md)
 
-Kita telah melihat bagaimana untuk menjana teks aksara demi aksara. Dalam makmal, anda akan meneroka penjanaan teks peringkat perkataan.
+Kita telah melihat cara menjana teks aksara demi aksara. Dalam makmal, anda akan meneroka penjanaan teks pada aras perkataan.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

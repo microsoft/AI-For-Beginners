@@ -1,107 +1,107 @@
-# Knowledge Representation and Expert Systems
+# Representasyon ng Kaalaman at mga Expert System
 
-![Summary of Symbolic AI content](../../../../translated_images/tl/ai-symbolic.715a30cb610411a6.webp)
+![Buod ng nilalaman tungkol sa Symbolic AI](../../../../translated_images/tl/ai-symbolic.715a30cb610411a6.webp)
 
-> Sketchnote by [Tomomi Imura](https://twitter.com/girlie_mac)
+> Sketchnote ni [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Ang paghahanap para sa artificial intelligence ay batay sa paghahanap ng kaalaman, upang maintindihan ang mundo na katulad ng tao. Pero paano mo ito gagawin?
+Nakabatay ang paghahanap ng artificial intelligence sa paghahanap ng kaalaman upang maunawaan ang mundo gaya ng mga tao. Pero paano ito gagawin?
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Pagsusulit bago ang leksiyon](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-Noong mga unang araw ng AI, ang top-down approach sa paglikha ng mga matatalinong sistema (tinalakay sa nakaraang leksiyon) ay popular. Ang ideya ay kunin ang kaalaman mula sa mga tao sa isang anyo na mababasa ng makina, at gamitin ito upang awtomatikong malutas ang mga problema. Ang approach na ito ay nakabatay sa dalawang malalaking ideya:
+Noong mga unang taon ng AI, popular ang top-down na pamamaraan sa paglikha ng mga intelligent system na (tinalakay sa nakaraang aralin) . Ang ideya ay kunin ang kaalaman mula sa mga tao at ilagay ito sa anyong nababasa ng makina, at pagkatapos ay gamitin ito para awtomatikong lumutas ng mga problema. Nakabatay ang paraang ito sa dalawang pangunahing ideya:
 
-* Knowledge Representation
-* Reasoning
+* Representasyon ng Kaalaman
+* Pangangatwiran
 
-## Knowledge Representation
+## Representasyon ng Kaalaman
 
-Isa sa mga mahalagang konsepto sa Symbolic AI ay ang **kaalaman**. Mahalaga na pag-ibahin ang kaalaman mula sa *impormasyon* o *data*. Halimbawa, masasabi na ang mga libro ay naglalaman ng kaalaman, dahil maaari kang mag-aral mula sa mga libro at maging eksperto. Gayunpaman, ang laman ng mga libro ay tinatawag na *data*, at sa pagbasa ng mga libro at pagsasama ng data na ito sa ating modelo ng mundo, binabago natin ang data na ito sa kaalaman.
+Isa sa mahahalagang konsepto sa Symbolic AI ang **kaalaman**. Mahalagang ibukod ang kaalaman sa *impormasyon* o *datos*. Halimbawa, masasabi nating naglalaman ng kaalaman ang mga aklat dahil maaaring pag-aralan ang mga ito upang maging eksperto. Gayunman, ang talagang laman ng mga aklat ay tinatawag na *datos*, at sa pagbabasa ng mga aklat at pagsasama ng datos na ito sa ating modelo ng mundo, ginagawa nating kaalaman ang datos.
 
-> ✅ **Kaalaman** ay isang bagay na nasa ating isip at nagrerepresenta ng ating pagkaunawa sa mundo. Nakukuha ito sa isang aktibong proseso ng **pagkatuto**, na nagsasama ng mga piraso ng impormasyon na natatanggap natin sa ating aktibong modelo ng mundo.
+> ✅ **Ang kaalaman** ay nasa isip natin at kumakatawan sa pagkaunawa natin sa mundo. Nakukuha ito sa pamamagitan ng aktibong proseso ng **pagkatuto** , na nagsasama ng mga impormasyong natatanggap natin sa aktibo nating modelo ng mundo.
 
-Kadalasan, hindi natin mahigpit na tinutukoy ang kaalaman, ngunit nirerespeto ito kasabay ng mga kaugnay na konsepto gamit ang [DIKW Pyramid](https://en.wikipedia.org/wiki/DIKW_pyramid). Nilalaman nito ang mga sumusunod na konsepto:
+Kadalasan, hindi natin mahigpit na binibigyang-kahulugan ang kaalaman, sa halip ay iniuugnay natin ito sa iba pang kaugnay na konsepto gamit ang [Piramideng DIKW](https://en.wikipedia.org/wiki/DIKW_pyramid). Nilalaman nito ang mga sumusunod na konsepto:
 
-* **Data** ay isang bagay na ginawang representasyon sa pisikal na media, gaya ng nakasulat na teksto o mga salitang binigkas. Ang data ay umiiral nang hiwalay sa mga tao at maaaring ipasa sa pagitan ng mga tao.
-* **Information** ay kung paano natin iniintindi ang data sa ating isip. Halimbawa, kapag narinig natin ang salitang *computer*, may ideya tayo kung ano ito.
-* **Knowledge** ay ang impormasyon na isinama sa ating modelo ng mundo. Halimbawa, kapag natutunan natin ang tungkol sa computer, nagsisimula tayong magkaroon ng mga ideya kung paano ito gumagana, magkano ito, at para saan ito ginagamit. Ang network ng magkakaugnay na mga konseptong ito ang bumubuo ng ating kaalaman.
-* **Wisdom** ay isa pang antas ng ating pagkaunawa sa mundo, at ito ay nagrerepresenta ng *meta-knowledge*, hal. isang ideya kung paano at kailan dapat gamitin ang kaalaman.
+* **Datos** ay impormasyong kinakatawan sa pisikal na midyum, gaya ng nakasulat na teksto o binigkas na mga salita. Umiiral ang datos nang hiwalay sa mga tao at maaaring ipasa sa iba.
+* **Impormasyon** ang tawag sa paraan ng pagpapakahulugan natin sa datos sa ating isip. Halimbawa, kapag narinig natin ang salitang *computer*, may nauunawaan tayo tungkol dito.
+* **Kaalaman** ang impormasyong naisama na sa modelo natin ng mundo. Halimbawa, kapag natutuhan na natin kung ano ang computer, nagsisimula tayong magkaroon ng mga ideya kung paano ito gumagana, magkano ang halaga nito, at para saan ito magagamit. Binubuo ng magkakaugnay na konseptong ito ang ating kaalaman.
+* **Karunungan** ay isa pang antas ng pagkaunawa natin sa mundo, at kinakatawan nito ang *meta-kaalaman*, hal., ilang pagkaunawa kung paano at kailan dapat gamitin ang kaalaman.
 
-<img src="../../../../translated_images/tl/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/tl/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
-*Larawan [mula sa Wikipedia](https://commons.wikimedia.org/w/index.php?curid=37705247), Ni Longlivetheux - Own work, CC BY-SA 4.0*
+*Larawan [mula sa Wikipedia](https://commons.wikimedia.org/w/index.php?curid=37705247), Ni Longlivetheux - Sariling gawa, CC BY-SA 4.0*
 
-Kaya, ang problema ng **knowledge representation** ay ang paghahanap ng epektibong paraan upang ipakita ang kaalaman sa loob ng computer sa anyo ng data, upang magamit ito nang awtomatiko. Makikita ito bilang isang spectrum:
+Samakatuwid, ang suliranin sa **representasyon ng kaalaman** ay ang paghahanap ng mabisang paraan upang katawanin ang kaalaman sa loob ng computer bilang datos para awtomatiko itong magamit. Maaari itong ilarawan bilang isang hanay:
 
-![Knowledge representation spectrum](../../../../translated_images/tl/knowledge-spectrum.b60df631852c0217.webp)
+![Saklaw ng mga paraan ng representasyon ng kaalaman](../../../../translated_images/tl/knowledge-spectrum.b60df631852c0217.webp)
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Larawan ni [Dmitry Soshnikov](http://soshnikov.com)
 
-* Sa kaliwa, may mga napakasimpleng uri ng representasyon ng kaalaman na maaaring gamitin nang epektibo ng mga computer. Ang pinakasimple ay algorithmic, kung saan ang kaalaman ay kinakatawan ng isang programa sa computer. Ngunit ito ay hindi ang pinakamahusay na paraan upang ipakita ang kaalaman, dahil hindi ito flexible. Ang kaalaman sa ating isip ay madalas na hindi algorithmic.
-* Sa kanan, may mga representasyon gaya ng natural na teksto. Ito ang pinakamakapangyarihan, ngunit hindi maaaring gamitin sa awtomatikong pangangatwiran.
+* Sa kaliwa, naroon ang mga payak na uri ng representasyon ng kaalaman na mabisang magagamit ng mga computer. Ang pinakapayak ay ang pamamaraang algoritmiko, kung saan kinakatawan ang kaalaman sa pamamagitan ng programang pangcomputer. Gayunman, hindi ito ang pinakamahusay na paraan ng pagkatawan sa kaalaman dahil hindi ito nababago-bago. Kadalasan, hindi algoritmiko ang kaalaman sa isip natin.
+* Sa kanan, naroon ang mga representasyon gaya ng likas na teksto. Pinakamakapangyarihan ito, ngunit hindi magagamit sa awtomatikong pangangatwiran.
 
-> ✅ Mag-isip nang sandali kung paano mo nirerepresenta ang kaalaman sa iyong isip at kino-convert ito sa mga tala. Mayroon bang partikular na format na epektibo sa'yo para makatulong sa pag-alala?
+> ✅ Pag-isipan sandali kung paano mo kinakatawan sa isip ang kaalaman at ginagawa itong mga tala. May partikular bang format na nakatutulong sa iyo para mas matandaan ang mga ito?
 
-## Pag-uuri ng Mga Representasyon ng Kaalaman sa Computer
+## Pag-uuri sa mga Representasyon ng Kaalaman sa Computer
 
-Maaari nating uriin ang iba't ibang paraan ng representasyon ng kaalaman sa computer sa mga sumusunod na kategorya:
+Maaaring uriin sa mga sumusunod na kategorya ang iba't ibang paraan ng pagkatawan sa kaalaman sa computer:
 
-* **Network representations** ay nakabatay sa katotohanan na mayroon tayong network ng magkakaugnay na konsepto sa ating isip. Maaari nating subukang ulitin ang parehong mga network bilang isang grap sa loob ng computer - isang tinatawag na **semantic network**.
+* **Mga representasyong network** ay nakabatay sa katotohanang may magkakaugnay na konsepto sa isip natin. Maaari nating subukang buuin muli ang gayong mga network bilang graph sa computer—ang tinatawag na **semantikong network**.
 
-1. **Object-Attribute-Value triplets** o **attribute-value pairs**. Dahil ang isang graph ay maaaring ipakita sa loob ng computer bilang listahan ng mga nodes at edges, maaari nating ipakita ang isang semantic network gamit ang listahan ng tatlong bahagi, na naglalaman ng mga bagay, katangian, at mga halaga. Halimbawa, ginagawa natin ang mga sumusunod na triplets tungkol sa mga programming language:
+1. **Mga triplet na Bagay-Katangian-Halaga** o **mga pares na katangian-halaga**. Dahil maaaring katawanin ang graph sa computer bilang listahan ng mga node at edge, maaari nating katawanin ang semantikong network sa pamamagitan ng listahan ng mga triplet na naglalaman ng mga bagay, katangian, at halaga. Halimbawa, bubuo tayo ng mga sumusunod na triplet tungkol sa mga programming language:
 
-Object | Attribute | Value
+Bagay | Katangian | Halaga
 -------|-----------|------
-Python | is | Untyped-Language
-Python | invented-by | Guido van Rossum
-Python | block-syntax | indentation
-Untyped-Language | doesn't have | type definitions
+Python | ay | Dynamically-Typed-Language
+Python | nilikha ni | Guido van Rossum
+Python | sintaks ng bloke | indentation
+Dynamically-Typed-Language | iniuugnay ang | mga uri sa mga halaga sa runtime
 
-> ✅ Isipin kung paano magagamit ang mga triplet upang ipakita ang ibang uri ng kaalaman.
+> ✅ Pag-isipan kung paano magagamit ang mga triplet sa pagkatawan sa iba pang uri ng kaalaman.
 
-2. **Hierarchical representations** ay binibigyang-diin ang katotohanan na madalas tayong lumikha ng hierarchy ng mga bagay sa ating isip. Halimbawa, alam natin na ang kanaryo ay isang ibon, at lahat ng mga ibon ay may mga pakpak. Mayroon din tayong ideya kung anong kulay karaniwang kanaryo at kung ano ang bilis ng kanilang paglipad.
+2. **Mga herarkikal na representasyon** binibigyang-diin na madalas tayong bumubuo ng herarkiya ng mga bagay sa isip natin. Halimbawa, alam nating ibon ang kanaryo at may mga pakpak ang lahat ng ibon. May ideya rin tayo kung anong kulay karaniwan ang kanaryo at kung gaano ito kabilis lumipad.
 
-   - **Frame representation** ay nakabatay sa pagrepresenta ng bawat bagay o klase ng mga bagay bilang isang **frame** na naglalaman ng mga **slots**. Ang mga slot ay may mga posibleng default values, mga limitasyon sa halaga, o mga nakaimbak na pamamaraan na maaaring tawagin upang makuha ang halaga ng isang slot. Ang lahat ng frame ay bumubuo ng isang hierarchy na katulad ng object hierarchy sa object-oriented programming languages.
-   - **Scenarios** ay espesyal na uri ng frames na nagrerepresenta ng mga kumplikadong sitwasyon na maaaring maganap sa paglipas ng panahon.
+   - **Representasyong frame** ay nakabatay sa pagkatawan sa bawat bagay o klase ng mga bagay bilang isang **frame** na naglalaman ng mga **slot**. Maaaring may mga posibleng default na halaga, paghihigpit sa halaga, o nakaimbak na prosedur ang mga slot na maaaring tawagin upang makuha ang halaga ng isang slot. Bumubuo ang lahat ng frame ng herarkiyang katulad ng herarkiya ng mga object sa mga object-oriented na programming language.
+   - **Mga senaryo** ay mga espesyal na uri ng frame na kumakatawan sa masalimuot na sitwasyong maaaring maganap sa paglipas ng panahon.
 
 **Python**
 
-Slot | Value | Default value | Interval |
+Slot | Halaga | Default na halaga | Saklaw |
 -----|-------|---------------|----------|
-Name | Python | | |
-Is-A | Untyped-Language | | |
-Variable Case | | CamelCase | |
-Program Length | | | 5-5000 lines |
-Block Syntax | Indent | | |
+Pangalan | Python | | |
+Ay-isang | Dynamically-Typed-Language | | |
+Malaki at maliit na titik ng variable | | CamelCase | |
+Haba ng programa | | | 5-5000 linya |
+Sintaks ng bloke | Indent | | |
 
-3. **Procedural representations** ay nakabatay sa pagrepresenta ng kaalaman gamit ang listahan ng mga aksyon na maaaring isagawa kapag may isang partikular na kondisyon.
-   - Ang production rules ay mga if-then na pahayag na nagbibigay-daan sa atin upang makabuo ng mga konklusyon. Halimbawa, ang doktor ay maaaring magkaroon ng panuntunan na nagsasabing **KUNG** ang pasyente ay may mataas na lagnat **O** mataas na antas ng C-reactive protein sa pagsusuri ng dugo **KAYON** siya ay may pamamaga. Kapag naranasan natin ang isa sa mga kondisyong ito, maaari tayong gumawa ng konklusyon tungkol sa pamamaga, at gamitin ito sa karagdagang pangangatwiran.
-   - Ang mga algorithm ay maaaring ituring na isa pang anyo ng procedural representation, bagaman halos hindi ito direktang ginagamit sa mga knowledge-based systems.
+3. **Mga prosedural na representasyon** ay nakabatay sa pagkatawan sa kaalaman bilang listahan ng mga aksiyong maaaring isagawa kapag may naganap na partikular na kondisyon.
+   - Ang mga production rule ay mga pahayag na kung-pagkatapos na nagbibigay-daan sa atin na makabuo ng mga konklusyon. Halimbawa, maaaring ganito ang isang payak na tuntunin: **KUNG** may balahibo ang isang hayop **KUNG GAYON** uriin ito bilang ibon. Karaniwang may mga eksepsiyon ang mga tuntunin sa totoong mundo, kaya kailangang suriin ng mga eksperto ang mga ito bago umasa rito ang isang sistema.
+   - Maaaring ituring na isa pang anyo ng prosedural na representasyon ang mga algorithm, bagaman halos hindi kailanman direktang ginagamit ang mga ito sa mga sistemang nakabatay sa kaalaman.
 
-4. **Logic** ay unang iminungkahi ni Aristotle bilang isang paraan upang ipakita ang unibersal na kaalaman ng tao.
-   - Ang Predicate Logic bilang isang teoryang matematikal ay masyadong masagana upang maging computable, kaya ginagamit ang ilang bahagi lamang nito, tulad ng mga Horn clauses na ginagamit sa Prolog.
-   - Ang Descriptive Logic ay isang pamilya ng mga sistemang lohikal na ginagamit upang ipakita at mangangatwiran tungkol sa hierarchies ng mga bagay na nakakalat sa mga knowledge representations tulad ng *semantic web*.
+4. **Lohika** ay unang iminungkahi ni Aristotle bilang paraan ng pagkatawan sa pangkalahatang kaalaman ng tao.
+   - Napakayaman ng Predicate Logic bilang teoryang matematika kaya hindi ito maisasagawa sa pamamagitan ng pagkukuwenta; samakatuwid, karaniwang ginagamit ang isang bahagi lamang nito, gaya ng mga Horn clause na ginagamit sa Prolog.
+   - Ang Description Logic ay isang pamilya ng mga lohikal na sistema na ginagamit upang katawanin at mangatwiran tungkol sa mga herarkiya ng bagay at mga ipinamahaging representasyon ng kaalaman gaya ng *semantikong web*.
 
-## Expert Systems
+## Mga Expert System
 
-Isa sa mga unang tagumpay ng symbolic AI ay ang tinatawag na **expert systems** - mga computer system na idinisenyo upang kumilos bilang eksperto sa isang limitado na domain ng problema. Nakabatay ito sa isang **knowledge base** na nakuha mula sa isa o higit pang mga human expert, at naglalaman ng isang **inference engine** na nagsasagawa ng pangangatwiran dito.
+Isa sa mga unang tagumpay ng symbolic AI ang tinatawag na **mga expert system** —mga sistemang pangcomputer na idinisenyong kumilos bilang eksperto sa isang limitadong larangan ng problema. Nakabatay ang mga ito sa **batayang kaalaman** na kinuha mula sa isa o higit pang eksperto, at naglalaman ang mga ito ng **makina ng panghihinuha** na nagsasagawa ng pangangatwiran batay rito.
 
-![Human Architecture](../../../../translated_images/tl/arch-human.5d4d35f1bba3ab1c.webp) | ![Knowledge-Based System](../../../../translated_images/tl/arch-kbs.3ec5c150b09fa8da.webp)
+![Arkitektura ng Tao](../../../../translated_images/tl/arch-human.5d4d35f1bba3ab1c.webp) | ![Sistemang Nakabatay sa Kaalaman](../../../../translated_images/tl/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Pinadaling istruktura ng neural system ng tao | Arkitektura ng knowledge-based system
+Pinasimpleng estruktura ng sistemang neural ng tao | Arkitektura ng sistemang nakabatay sa kaalaman
 
-Ang mga expert system ay ginawa katulad ng sistema ng pag-iisip ng tao, na naglalaman ng **short-term memory** at **long-term memory**. Katulad nito, sa knowledge-based systems ay tinutukoy natin ang mga sumusunod na bahagi:
+Ginagaya sa pagkakabuo ng mga expert system ang sistema ng pangangatwiran ng tao, na naglalaman ng **panandaliang memorya** at **pangmatagalang memorya**. Gayundin, ibinubukod natin ang mga sumusunod na bahagi sa mga sistemang nakabatay sa kaalaman:
 
-* **Problem memory**: naglalaman ng kaalaman tungkol sa problemang kasalukuyang nilulutas, hal. ang temperatura o presyon ng dugo ng pasyente, kung siya ay may pamamaga o wala, atbp. Ang kaalamang ito ay tinatawag ding **static knowledge**, dahil naglalaman ito ng isang snapshot ng kung ano ang kasalukuyan nating alam tungkol sa problema - ang tinatawag na *problem state*.
-* **Knowledge base**: nagrerepresenta ng pangmatagalang kaalaman tungkol sa domain ng problema. Kinukuha ito nang manu-mano mula sa mga human expert, at hindi nagbabago mula sa konsultasyon sa konsultasyon. Dahil pinapayagan nito tayo na mag-navigate mula sa isang problem state patungo sa iba pa, tinatawag din itong **dynamic knowledge**.
-* **Inference engine**: pinamamahalaan ang buong proseso ng paghahanap sa problem state space, nagtatanong sa gumagamit kung kinakailangan. Responsable rin ito sa paghahanap ng tamang mga panuntunan na dapat ilapat sa bawat estado.
+* **Memorya ng problema**: naglalaman ng kaalaman tungkol sa problemang kasalukuyang nilulutas, gaya ng temperatura o presyon ng dugo ng pasyente, kung may pamamaga siya o wala, at iba pa. Tinatawag din ang kaalamang ito na **estatikong kaalaman**, dahil naglalaman ito ng snapshot ng kasalukuyan nating nalalaman tungkol sa problema—ang tinatawag na *kalagayan ng problema*.
+* **Batayang kaalaman**: kumakatawan sa pangmatagalang kaalaman tungkol sa isang larangan ng problema. Kinukuha ito nang manu-mano mula sa mga eksperto at hindi nagbabago sa bawat konsultasyon. Dahil nagbibigay-daan ito sa atin na lumipat mula sa isang kalagayan ng problema tungo sa iba, tinatawag din itong **dinamikong kaalaman**.
+* **Makina ng panghihinuha**: ang nangangasiwa sa buong proseso ng paghahanap sa espasyo ng mga kalagayan ng problema at nagtatanong sa user kung kinakailangan. Responsable rin ito sa paghahanap ng mga angkop na tuntuning ilalapat sa bawat kalagayan.
 
-Bilang halimbawa, isaalang-alang natin ang sumusunod na expert system para matukoy ang isang hayop base sa mga pisikal na katangian nito:
+Bilang halimbawa, tingnan natin ang sumusunod na expert system na tumutukoy sa isang hayop batay sa mga pisikal na katangian nito:
 
-![AND-OR Tree](../../../../translated_images/tl/AND-OR-Tree.5592d2c70187f283.webp)
+![Puno ng AND-OR](../../../../translated_images/tl/AND-OR-Tree.5592d2c70187f283.webp)
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Larawan ni [Dmitry Soshnikov](http://soshnikov.com)
 
-Ang diagram na ito ay tinatawag na **AND-OR tree**, at ito ay isang grapikal na representasyon ng isang set ng mga production rules. Ang pagguhit ng puno ay kapaki-pakinabang sa simula ng pagkuha ng kaalaman mula sa eksperto. Upang ipakita ang kaalaman sa loob ng computer, mas praktikal na gamitin ang mga panuntunan:
+Tinatawag ang diagram na ito na **puno ng AND-OR**, at isa itong grapikong representasyon ng hanay ng mga production rule. Kapaki-pakinabang ang pagguhit ng puno sa simula ng pagkuha ng kaalaman mula sa eksperto. Mas maginhawang gumamit ng mga tuntunin upang katawanin ang kaalaman sa loob ng computer:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-Mapapansin mo na bawat kondisyon sa kaliwang bahagi ng panuntunan at ang aksyon ay mga object-attribute-value (OAV) triplets. Ang **working memory** ay naglalaman ng set ng OAV triplets na tumutugma sa problemang kasalukuyang nilulutas. Ang isang **rules engine** ay naghahanap ng mga panuntunan kung saan ang isang kondisyon ay nasusunod at inilalapat ang mga ito, nagdaragdag ng isa pang triplet sa working memory.
+Mapapansin mong ang bawat kondisyon sa kaliwang panig ng tuntunin at ang aksiyon ay mga triplet na bagay-katangian-halaga sa esensiya (OAV) na mga triplet. **Gumaganang memorya** naglalaman ng hanay ng mga triplet na OAV na tumutugma sa problemang kasalukuyang nilulutas. Ang **makina ng mga tuntunin** ay naghahanap ng mga tuntuning natutugunan ang kondisyon at inilalapat ang mga ito, habang nagdaragdag ng isa pang triplet sa gumaganang memorya.
 
-> ✅ Gumawa ng sarili mong AND-OR tree sa isang paksang gusto mo!
+> ✅ Gumuhit ng sarili mong puno ng AND-OR tungkol sa paksang gusto mo!
 
-### Forward vs. Backward Inference
+### Pasulong laban sa Paurong na Panghihinuha
 
-Ang prosesong inilarawan sa itaas ay tinatawag na **forward inference**. Nagsisimula ito sa ilang panimulang data tungkol sa problema na nasa working memory, at pagkatapos ay isinasagawa ang sumusunod na reasoning loop:
+Tinatawag na **pasulong na panghihinuha**. ang prosesong inilarawan sa itaas. Nagsisimula ito sa paunang datos tungkol sa problemang nasa gumaganang memorya, at pagkatapos ay isinasagawa ang sumusunod na siklo ng pangangatwiran:
 
-1. Kung ang target attribute ay naroroon sa working memory - huminto at ibigay ang resulta
-2. Hanapin ang lahat ng panuntunan na ang kondisyon ay kasalukuyang nasusunod - kunin ang **conflict set** ng panuntunan.
-3. Isagawa ang **conflict resolution** - piliin ang isang panuntunan na isasakatuparan sa hakbang na ito. Maaaring may iba't ibang estratehiya sa conflict resolution:
-   - Piliin ang unang naaangkop na panuntunan sa knowledge base
-   - Piliin ang isang random na panuntunan
-   - Piliin ang *mas partikular* na panuntunan, ibig sabihin ang sumasapat sa pinakamaraming kondisyon sa "kaliwang bahagi" (LHS)
-4. Ipatupad ang piniling panuntunan at ipasok ang bagong piraso ng kaalaman sa problem state
+1. Kung nasa gumaganang memorya ang target na katangian, huminto at ibigay ang resulta
+2. Hanapin ang lahat ng tuntuning kasalukuyang natutugunan ang kondisyon—kunin ang **hanay ng salungatan** ng mga tuntunin.
+3. Magsagawa ng **paglutas sa salungatan** —pumili ng isang tuntuning isasagawa sa hakbang na ito. May iba't ibang estratehiya sa paglutas ng salungatan:
+   - Piliin ang unang naaangkop na tuntunin sa batayang kaalaman
+   - Pumili ng tuntunin nang sapalaran
+   - Pumili ng tuntuning *mas tiyak* ibig sabihin, ang tumutugon sa pinakamaraming kondisyon sa “kaliwang panig” (LHS)
+4. Ilapat ang napiling tuntunin at magdagdag ng bagong piraso ng kaalaman sa kalagayan ng problema
 5. Ulitin mula sa hakbang 1.
 
-Gayunpaman, sa ilang mga kaso nais nating magsimula nang walang kaalaman tungkol sa problema, at magtanong ng mga katanungan na makakatulong sa atin na makabuo ng konklusyon. Halimbawa, kapag gumagawa ng medikal na diagnosis, karaniwang hindi natin ginagawa lahat ng medikal na pagsusuri bago simulan ang pagsusuri sa pasyente. Mas gusto nating gawin ang pagsusuri kapag kailangan na magpasya.
+Gayunman, sa ilang pagkakataon, maaaring gusto nating magsimula nang walang anumang kaalaman tungkol sa problema at magtanong upang makarating sa konklusyon. Halimbawa, sa pagsusuring medikal, karaniwan ay hindi muna natin isinasagawa ang lahat ng pagsusuring medikal bago simulang suriin ang pasyente. Sa halip, nais nating magsagawa ng mga pagsusuri kapag kailangang magpasya.
 
-Ang prosesong ito ay maaaring imodelo gamit ang **backward inference**. Pinapatakbo ito ng **layunin** - ang halaga ng attribute na nais nating matuklasan:
+Maaaring imodelo ang prosesong ito gamit ang **paurong na panghihinuha**. Ginagabayan ito ng **layunin** —ang halaga ng katangiang nais nating malaman:
 
-1. Piliin ang lahat ng panuntunan na makapagbibigay sa atin ng halaga ng layunin (ibig sabihin na ang layunin ay nasa RHS ("right-hand-side")) - isang conflict set
-1. Kung walang panuntunan para sa attributeang ito, o may panuntunan na nagsasabing tanungin ang gumagamit para sa halaga - itanong ito, kung hindi:
-1. Gamitin ang conflict resolution strategy para pumili ng isang panuntunan na gagamitin bilang *hypothesis* - susubukan nating patunayan ito
-1. Ulitin ang proseso para sa lahat ng attribute sa LHS ng panuntunan, sinusubukang patunayan ito bilang mga layunin
-1. Kung sa anumang punto nabigo ang proseso - gamitin ang ibang panuntunan sa hakbang 3.
+1. Piliin ang lahat ng tuntuning makapagbibigay sa atin ng halaga ng isang layunin (ibig sabihin, yaong may layunin sa RHS (“kanang panig”)) —isang hanay ng salungatan
+1. Kung walang tuntunin para sa katangiang ito, o may tuntuning nagsasabing dapat nating itanong ang halaga sa user, itanong ito; kung hindi, gawin ang sumusunod:
+1. Gamitin ang estratehiya sa paglutas ng salungatan upang pumili ng isang tuntuning gagamitin bilang *haypotesis* —susubukan nating patunayan ito
+1. Paulit-ulit na isagawa ang proseso para sa lahat ng katangian sa LHS ng tuntunin, at subukang patunayan ang mga ito bilang mga layunin
+1. Kung mabigo ang proseso sa anumang punto, gumamit ng ibang tuntunin sa hakbang 3.
 
-> ✅ Saang mga sitwasyon mas angkop ang forward inference? Paano naman ang backward inference?
+> ✅ Sa anong mga sitwasyon mas angkop ang pasulong na panghihinuha? Paano naman ang paurong na panghihinuha?
 
-### Pagsasagawa ng Expert Systems
+### Pagpapatupad ng mga Expert System
 
-Maaaring ipatupad ang mga expert system gamit ang iba't ibang mga kagamitan:
+Maaaring ipatupad ang mga expert system gamit ang iba't ibang kasangkapan:
 
-* Direktang pagprograma gamit ang ilang mataas na antas na wika sa programming. Hindi ito ang pinakamahusay na ideya, dahil ang pangunahing bentahe ng isang knowledge-based system ay naihihiwalay ang kaalaman mula sa inference, at posibleng ang isang eksperto sa domain ng problema ay dapat makapag-sulat ng mga panuntunan nang hindi naiintindihan ang mga detalye ng proseso ng inference
-* Paggamit ng **expert systems shell**, ibig sabihin isang sistema na partikular na dinisenyo upang mapunuan ng kaalaman gamit ang isang wika sa representasyon ng kaalaman.
+* Direktang iprograma ang mga ito gamit ang isang high-level na programming language. Hindi ito ang pinakamagandang ideya dahil ang pangunahing bentahe ng sistemang nakabatay sa kaalaman ay na hiwalay ang kaalaman sa panghihinuha, at dapat sana ay makapagsulat ng mga tuntunin ang eksperto sa larangan ng problema nang hindi nauunawaan ang mga detalye ng proseso ng panghihinuha
+* Paggamit ng **shell para sa mga expert system**, ibig sabihin, sistemang sadyang idinisenyo upang lagyan ng kaalaman gamit ang isang wika para sa representasyon ng kaalaman.
 
-## ✍️ Exercise: Animal Inference
+## ✍️ Ehersisyo: Panghihinuha tungkol sa Hayop
 
-Tingnan ang [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) para sa halimbawa ng pagsasagawa ng forward at backward inference expert system.
+Tingnan ang [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) para sa halimbawa ng pagpapatupad ng expert system na gumagamit ng pasulong at paurong na panghihinuha.
 
-> **Note**: Ang halimbawang ito ay medyo simple lamang, at nagbibigay lang ng ideya kung paano ang hitsura ng isang expert system. Kapag nagsimula kang gumawa ng ganitong sistema, mapapansin mo ang ilang *matalinong* pag-uugali mula rito kapag umabot ka sa isang tiyak na bilang ng mga panuntunan, mga 200+. Sa isang punto, nagiging komplikado na ang mga panuntunan upang maalala lahat ito, at sa puntong ito, maaaring matagpuan mo ang iyong sarili na nagtatanong kung bakit ang isang sistema ay gumawa ng ilang mga desisyon. Gayunpaman, ang mahalagang katangian ng mga knowledge-based system ay palagi mong maaaring *ipaliwanag* nang eksakto kung paano ginawa ang alinman sa mga desisyon.
+> **Paalala**: Payak lamang ang halimbawang ito at ipinakikita lang nito kung ano ang hitsura ng isang expert system. Kapag nagsimula ka nang gumawa ng gayong sistema, mapapansin mo lamang ang ilang *matalinong* pag-uugali nito kapag umabot na sa tiyak na dami ng mga tuntunin—mga 200 o higit pa. Sa kalaunan, nagiging masyadong masalimuot ang mga tuntunin upang matandaan ang lahat ng ito, at maaari ka nang magtanong kung bakit may mga partikular na desisyong ginagawa ang sistema. Gayunman, ang mahalagang katangian ng mga sistemang nakabatay sa kaalaman ay lagi mong *maipapaliwanag* nang eksakto kung paano ginawa ang alinman sa mga desisyon.
 
-## Ontologies and the Semantic Web
+## Mga Ontolohiya at ang Semantikong Web
 
-Sa huling bahagi ng ika-20 siglo, may inisyatibo upang gamitin ang representasyon ng kaalaman upang lagyan ng anote ang mga mapagkukunan sa Internet, upang posible na makahanap ng mga mapagkukunan na tumutugma sa napaka-partikular na mga query. Ang kilusang ito ay tinawag na **Semantic Web**, at ito ay nakasalalay sa ilang mga konsepto:
+Sa pagtatapos ng ika-20 siglo, nagkaroon ng inisyatiba na gumamit ng representasyon ng kaalaman upang lagyan ng anotasyon ang mga mapagkukunan sa Internet, nang sa gayon ay mahanap ang mga mapagkukunang tumutugma sa napakatiyak na mga query. Tinawag ang hakbang na ito na **Semantikong Web**, at umasa ito sa ilang konsepto:
 
-- Isang espesyal na representasyon ng kaalaman batay sa **[description logics](https://en.wikipedia.org/wiki/Description_logic)** (DL). Katulad ito ng frame knowledge representation, dahil bumubuo ito ng hierarchy ng mga bagay na may mga katangian, ngunit mayroon itong pormal na lohikal na semantika at inference. May buong pamilya ng DLs na nagpapanatili ng balanse sa pagitan ng pagka-makapangyarihan at algorithmic na kumplikadong inference.
-- Distributed knowledge representation, kung saan lahat ng konsepto ay kinakatawan ng isang global URI identifier, na nagpapahintulot na lumikha ng mga hierarchy ng kaalaman na sumasaklaw sa internet.
-- Isang pamilya ng mga lengguwaheng nakabase sa XML para sa paglalarawan ng kaalaman: RDF (Resource Description Framework), RDFS (RDF Schema), OWL (Ontology Web Language).
+- Isang espesyal na representasyon ng kaalaman na nakabatay sa **[mga lohika ng paglalarawan](https://en.wikipedia.org/wiki/Description_logic)** (DL). Katulad ito ng representasyong kaalaman na gumagamit ng frame dahil bumubuo ito ng herarkiya ng mga bagay na may mga katangian, ngunit mayroon itong pormal na lohikal na semantika at panghihinuha. May buong pamilya ng mga DL na nagbabalanse sa pagitan ng lawak ng pagpapahayag at pagiging masalimuot ng panghihinuha sa aspektong algoritmiko.
+- Ipinamahaging representasyon ng kaalaman, kung saan kinakatawan ang lahat ng konsepto ng isang pandaigdigang identifier na tinatawag na IRI, kaya nagiging posible ang paglikha ng mga herarkiya ng kaalamang sumasaklaw sa Internet.
+- Isang pamilya ng mga pamantayan para sa paglalarawan ng kaalaman: RDF (Resource Description Framework), RDFS (RDF Schema), at OWL (Web Ontology Language). Maaaring isulat ang RDF sa ilang format ng teksto, gaya ng Turtle at RDF/XML, kaya hindi lamang ito para sa XML.
 
-Isang pangunahing konsepto sa Semantic Web ay ang konsepto ng **Ontology**. Ito ay tumutukoy sa isang tiyak na pagtutukoy ng isang larangan ng problema gamit ang isang pormal na representasyon ng kaalaman. Ang pinakasimpleng ontology ay maaaring isang hierarkiya lamang ng mga bagay sa larangan ng problema, ngunit ang mas kumplikadong mga ontology ay maglalaman ng mga patakaran na maaaring gamitin para sa pangangatwiran.
+Isang pangunahing konsepto sa Semantic Web ang konsepto ng **Ontolohiya**. Tumutukoy ito sa isang tahasang espesipikasyon ng isang problemang saklaw gamit ang ilang pormal na representasyon ng kaalaman. Ang pinakasimpleng ontolohiya ay maaaring isang herarkiya lamang ng mga bagay sa isang problemang saklaw, ngunit maaaring maglaman ang mas masalimuot na mga ontolohiya ng mga tuntuning magagamit sa paghihinuha.
 
-Sa semantic web, lahat ng representasyon ay nakabase sa mga triplet. Bawat bagay at bawat relasyon ay natatanging kinikilala gamit ang URI. Halimbawa, kung nais nating ipahayag ang katotohanang ang AI Curriculum na ito ay ginawa ni Dmitry Soshnikov noong Enero 1, 2022 - narito ang mga triplet na maaari nating gamitin:
+Iniimbak ng RDF ang bawat katotohanan bilang isang **triple**: paksa, panaguri, bagay. Karaniwang tinutukoy ang mga paksa at panaguri gamit ang mga IRI, na kahawig ng mga web address. Maaaring IRI o payak na halaga ang bagay, gaya ng petsa. Halimbawa, ipinapakita ng mga halimbawang triple na ito ang petsa ng paglikha at isang lumikha:
 
-<img src="../../../../translated_images/tl/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/tl/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Dito ang `http://www.example.com/terms/creation-date` at `http://purl.org/dc/elements/1.1/creator` ay ilang kilala at unibersal na tinatanggap na mga URI upang ipahayag ang mga konsepto ng *creator* at *creation date*.
+> ✅ Ang `example.com` identifier ng petsa ng paglikha ay halimbawa lamang, hindi isang estandardisadong termino. Ang identifier ng lumikha ay isang termino mula sa bokabularyong Dublin Core.
 
-Sa mas kumplikadong kaso, kung nais nating tukuyin ang isang listahan ng mga tagalikha, maaari tayong gumamit ng ilang mga estruktura ng datos na nilikha sa RDF.
+Kahawig ng mga triple ng RDF ang mga triplet na bagay-katangian-halaga sa naunang bahagi ng araling ito, ngunit iba ang mga katawagan. Katumbas ng naunang bagay ang paksa ng RDF, katumbas ng katangian ang panaguri, at katumbas ng halaga ang bagay ng RDF.
 
-<img src="../../../../translated_images/tl/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+Sa mas masalimuot na sitwasyon, kung nais nating tumukoy ng listahan ng mga lumikha, maaari nating gamitin ang ilang istruktura ng datos na tinukoy sa RDF.
 
-> Mga diagram sa itaas ni [Dmitry Soshnikov](http://soshnikov.com)
+<img src="../../../../translated_images/tl/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-Ang pag-unlad ng Semantic Web ay medyo naantala dahil sa tagumpay ng mga search engine at mga teknik sa natural language processing, na nagpapahintulot ng pagkuha ng istrukturadong datos mula sa teksto. Gayunpaman, sa ilang mga larangan ay may mga makabuluhang pagsisikap pa rin upang mapanatili ang mga ontology at mga base ng kaalaman. Ilang proyekto na karapat-dapat pansinin:
+> Ang mga diagram sa itaas ay mula kay [Dmitry Soshnikov](http://soshnikov.com)
 
-* [WikiData](https://wikidata.org/) ay isang koleksyon ng machine readable knowledge bases na kaugnay ng Wikipedia. Karamihan ng datos ay hinango mula sa Wikipedia *InfoBoxes*, mga piraso ng istrukturadong nilalaman sa loob ng mga pahina ng Wikipedia. Maaari mong [itanong](https://query.wikidata.org/) ang wikidata gamit ang SPARQL, isang espesyal na wika ng query para sa Semantic Web. Narito ang isang halimbawa ng query na nagpapakita ng mga pinakasikat na kulay ng mata ng mga tao:
+Medyo bumagal ang pag-usad ng pagbuo ng Semantic Web dahil sa tagumpay ng mga search engine at mga teknik sa pagproseso ng natural na wika, na nagbibigay-daan sa pagkuha ng nakaayos na datos mula sa teksto. Gayunman, sa ilang larangan ay may malalaking pagsisikap pa rin upang mapanatili ang mga ontolohiya at knowledge base. Narito ang ilang proyektong dapat bigyang-pansin:
+
+* [WikiData](https://wikidata.org/) ay isang koleksiyon ng mga nababasang makina na knowledge base na kaugnay ng Wikipedia. Karamihan sa datos ay hinango mula sa Wikipedia *mga InfoBox*, na mga bahagi ng nakaayos na nilalaman sa loob ng mga pahina ng Wikipedia. Maaari mong [itanong sa](https://query.wikidata.org/) wikidata gamit ang SPARQL, isang espesyal na wika sa pagtatanong para sa Semantic Web. Narito ang halimbawang query na nagpapakita ng pinakakaraniwang kulay ng mata ng mga tao:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,51 +199,52 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) ay isa pang pagsisikap na katulad ng WikiData.
+* [DBpedia](https://www.dbpedia.org/) ay isa pang katulad na pagsisikap sa WikiData.
 
-> ✅ Kung nais mong mag-eksperimento sa paggawa ng sarili mong mga ontology, o buksan ang mga umiiral na, mayroong isang mahusay na visual ontology editor na tinatawag na [Protégé](https://protege.stanford.edu/). I-download ito, o gamitin ito online.
+> ✅ Kung nais mong mag-eksperimento sa pagbuo ng sarili mong mga ontolohiya o pagbubukas ng mga umiiral na, may mahusay na biswal na editor ng ontolohiya na tinatawag na [Protégé](https://protege.stanford.edu/). I-download ito o gamitin ito online.
 
-<img src="../../../../translated_images/tl/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/tl/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Web Protégé editor na bukas gamit ang Romanov Family ontology. Screenshot ni Dmitry Soshnikov*
+*Bukas ang Web Protégé editor sa ontolohiya ng Pamilyang Romanov. Screenshot ni Dmitry Soshnikov*
 
-## ✍️ Ehersisyo: Isang Ontology ng Pamilya
+## ✍️ Ehersisyo: Isang Ontolohiya ng Pamilya
 
-Tingnan ang [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) para sa isang halimbawa ng paggamit ng mga teknik ng Semantic Web upang magpaliwanag tungkol sa mga relasyon sa pamilya. Gagamitin natin ang isang family tree na kinakatawan sa karaniwang format na GEDCOM at isang ontology ng mga relasyon sa pamilya at gagawa ng isang graph ng lahat ng relasyon ng pamilya para sa isang ibinigay na set ng mga indibidwal.
+
+Tingnan ang [notebook ng ontolohiya ng pamilya](FamilyOntology.ipynb) para sa isang halimbawa ng paggamit ng mga teknik ng Semantic Web upang mangatwiran tungkol sa mga ugnayang pampamilya. Gagamit tayo ng puno ng pamilya na kinakatawan sa karaniwang format na GEDCOM at ng ontolohiya ng mga ugnayang pampamilya, at bubuo tayo ng grap ng lahat ng ugnayang pampamilya para sa isang ibinigay na pangkat ng mga indibidwal.
 
 ## Microsoft Concept Graph
 
-Sa karamihan ng mga kaso, ang mga ontology ay maingat na nilikha ng kamay. Gayunpaman, posible rin na **mahukay** ang mga ontology mula sa hindi istrukturadong datos, halimbawa, mula sa mga teksto sa natural na wika.
+Sa karamihan ng mga kaso, maingat na binubuo ng mga tao ang mga ontolohiya. Gayunman, posible ring **magmina ng** mga ontolohiya mula sa di-nakaayos na datos, halimbawa, mula sa mga tekstong nasa natural na wika.
 
-Isang ganitong pagtatangka ay ginawa ng Microsoft Research, at nagresulta sa [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+Isinagawa ng Microsoft Research ang isang gayong pagtatangka, na nagbunga ng [Microsoft Concept Graph](https://www.microsoft.com/en-us/research/project/probase/) (ang proyektong pananaliksik na Probase).
 
-Ito ay isang malaking koleksyon ng mga entity na pinagsama gamit ang relasyon ng `is-a` na inhinyeriya. Pinapayagan nitong sagutin ang mga tanong tulad ng "Ano ang Microsoft?" - ang sagot ay tulad ng "isang kumpanya na may probabilidad na 0.87, at isang tatak na may probabilidad na 0.75".
+Isa itong malaking koleksiyon ng mga entidad na pinagsama-sama gamit ang `is-a` ugnayang pamana. Nagbibigay-daan ito sa pagsagot sa mga tanong gaya ng “Ano ang Microsoft?”—na ang sagot ay maaaring “isang kompanya na may posibilidad na 0.87, at isang tatak na may posibilidad na 0.75.”
 
-Ang Graph ay available bilang REST API, o bilang isang malaking downloadable na text file na naglalaman ng lahat ng pares ng entity.
+Naglabas din ang orihinal na proyekto ng nada-download na tekstong file ng mga pares ng entidad. Sa ehersisyo sa ibaba, ConceptNet ang ginagamit sa halip na ang orihinal na Microsoft Concept Graph API.
 
-## ✍️ Ehersisyo: Isang Concept Graph
+## ✍️ Ehersisyo: Isang Grap ng mga Konsepto
 
-Subukan ang [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) notebook upang makita kung paano natin magagamit ang Microsoft Concept Graph upang pangkatin ang mga balita sa ilang mga kategorya.
+Subukan ang [notebook ng Concept Graph](MSConceptGraph.ipynb) upang tuklasin kung paano makatutulong ang mga ugnayan ng ConceptNet sa pagpapangkat ng mga artikulo ng balita sa ilang kategorya.
 
 ## Konklusyon
 
-Sa kasalukuyan, madalas na itinuturing ang AI bilang sinalitang para sa *Machine Learning* o *Neural Networks*. Gayunpaman, nagpapakita rin ang tao ng tahasang pangangatwiran, na isang bagay na kasalukuyang hindi nalalampasan ng neural networks. Sa mga totoong proyekto, ang tahasang pangangatwiran ay ginagamit pa rin upang magawa ang mga gawain na nangangailangan ng mga paliwanag, o upang mabago ang kilos ng sistema sa kontroladong paraan.
+Sa kasalukuyan, madalas ituring ang AI bilang kasingkahulugan ng *Machine Learning* o *Neural Networks*. Gayunman, nagpapakita rin ang tao ng tahasang pangangatwiran, na hindi pa kayang pangasiwaan ng mga neural network sa kasalukuyan. Sa mga totoong proyekto, ginagamit pa rin ang tahasang pangangatwiran upang isagawa ang mga gawaing nangangailangan ng mga paliwanag o ng kakayahang baguhin ang asal ng sistema sa kontroladong paraan.
 
 ## 🚀 Hamon
 
-Sa Family Ontology notebook na kaugnay ng leksyong ito, may pagkakataon upang mag-eksperimento sa iba pang mga relasyon sa pamilya. Subukang tuklasin ang mga bagong koneksyon sa pagitan ng mga tao sa family tree.
+Sa notebook ng Family Ontology na kaugnay ng araling ito, may pagkakataong mag-eksperimento sa iba pang ugnayang pampamilya. Subukang tumuklas ng mga bagong ugnayan sa pagitan ng mga tao sa puno ng pamilya.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/4)
+## [Pagsusulit pagkatapos ng leksiyon](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Review & Self Study
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Magsaliksik sa internet upang tuklasin ang mga larangan kung saan sinubukan ng mga tao na kwantipikahin at kodigo ang kaalaman. Tingnan ang Bloom's Taxonomy, at balikan ang kasaysayan upang matutunan kung paano sinubukang unawain ng mga tao ang kanilang mundo. Suriin ang gawa ni Linnaeus sa paglikha ng isang taxonomy ng mga organismo, at obserbahan ang paraan kung paano nilikha ni Dmitri Mendeleev ang isang paraan upang ilarawan at pangkatin ang mga elementong kemikal. Anong iba pang mga kawili-wiling halimbawa ang maaari mong makita?
+Magsaliksik sa internet upang matuklasan ang mga larangang sinikap ng mga tao na sukatin at gawing kodipikado ang kaalaman. Suriin ang Taksonomiya ni Bloom, at balikan ang kasaysayan upang malaman kung paano sinikap ng mga tao na unawain ang kanilang daigdig. Pag-aralan ang ginawa ni Linnaeus sa paglikha ng taksonomiya ng mga organismo, at tingnan kung paano gumawa si Dmitri Mendeleev ng paraan upang mailarawan at mapangkat ang mga elementong kemikal. Ano pang kawili-wiling mga halimbawa ang mahahanap mo?
 
-**Assignment**: [Build an Ontology](assignment.md)
+**Takdang-aralin**: [Bumuo ng Ontolohiya](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Paunawa**:
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat aming pinagsisikapang maging tumpak ang pagsasalin, pakatandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,26 @@
-# Uainishaji wa Darasa Nyingi kwa Kutumia Perceptron
+# Uainishaji wa Madarasa Mengi kwa Perceptron
 
-Kazi ya Maabara kutoka [Mtaala wa AI kwa Kompyuta](https://github.com/microsoft/ai-for-beginners).
+Kazi ya Maabara kutoka [Mtaala wa AI kwa Wanaoanza](https://github.com/microsoft/ai-for-beginners).
 
 ## Kazi
 
-Kutumia msimbo tuliotengeneza katika somo hili kwa uainishaji wa binary wa nambari za mkono za MNIST, tengeneza uainishaji wa darasa nyingi ambao utaweza kutambua nambari yoyote. Hesabu usahihi wa uainishaji kwenye seti ya mafunzo na majaribio, na uchapishe matriki ya mkanganyiko.
+Kwa kutumia msimbo tuliotengeneza katika somo hili kwa ajili ya uainishaji wa jozi wa tarakimu zilizoandikwa kwa mkono za MNIST, tengeneza kiainishaji cha madarasa mengi kinachoweza kutambua tarakimu yoyote. Kokotoa usahihi wa uainishaji kwenye seti za data za mafunzo na majaribio, kisha uchapishe matriki ya mkanganyiko.
 
 ## Vidokezo
 
-1. Kwa kila nambari, tengeneza seti ya data kwa uainishaji wa binary wa "nambari hii dhidi ya nambari zingine zote"
-1. Funza perceptrons 10 tofauti kwa uainishaji wa binary (moja kwa kila nambari)
-1. Fafanua kazi ambayo itatambua nambari ya pembejeo
+1. Kwa kila tarakimu, tengeneza seti ya data ya kiainishaji cha jozi cha “tarakimu hii dhidi ya tarakimu nyingine zote”
+1. Funza perceptron 10 tofauti kwa uainishaji wa jozi (moja kwa kila tarakimu)
+1. Fafanua kitendaji kitakachoweka uainishaji wa tarakimu ya ingizo
 
-> **Kidokezo**: Tukijumuisha uzito wa perceptrons zote 10 katika matriki moja, tunaweza kutumia perceptrons zote 10 kwa nambari za pembejeo kwa kuzidisha matriki moja. Nambari inayowezekana zaidi inaweza kupatikana kwa kutumia operesheni ya `argmax` kwenye matokeo.
+> **Kidokezo**: Tukichanganya uzani wa perceptron zote 10 katika matriki moja, tunapaswa kuweza kutumia perceptron zote 10 kwenye tarakimu za ingizo kwa kuzidisha matriki mara moja. Tarakimu yenye uwezekano mkubwa zaidi inaweza kupatikana kwa kutumia tu `argmax` operesheni kwenye matokeo.
 
-## Daftari la Kuanza
+## Kuanzisha Daftari
 
 Anza maabara kwa kufungua [PerceptronMultiClass.ipynb](PerceptronMultiClass.ipynb)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya tafsiri ya kitaalamu ya binadamu. Hatutawajibika kwa maelewano mabaya au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,36 +1,38 @@
 [![Leseni ya GitHub](https://img.shields.io/github/license/microsoft/AI-For-Beginners.svg)](https://github.com/microsoft/AI-For-Beginners/blob/main/LICENSE)
-[![Wahifadhi wa GitHub](https://img.shields.io/github/contributors/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/graphs/contributors/)
+[![Wachangiaji wa GitHub](https://img.shields.io/github/contributors/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/graphs/contributors/)
 [![Masuala ya GitHub](https://img.shields.io/github/issues/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/issues/)
 [![Maombi ya kuvuta ya GitHub](https://img.shields.io/github/issues-pr/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/pulls/)
-[![Karibishwa PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![Tunakaribisha maombi ya kuvuta](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
 [![Watazamaji wa GitHub](https://img.shields.io/github/watchers/microsoft/AI-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/AI-For-Beginners/watchers/)
-[![Viepuko vya GitHub](https://img.shields.io/github/forks/microsoft/AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/AI-For-Beginners/network/)
+[![Fork za GitHub](https://img.shields.io/github/forks/microsoft/AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/AI-For-Beginners/network/)
 [![Nyota za GitHub](https://img.shields.io/github/stars/microsoft/AI-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/AI-For-Beginners/stargazers/)
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)
 [![Gitter](https://badges.gitter.im/Microsoft/ai-for-beginners.svg)](https://gitter.im/Microsoft/ai-for-beginners?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord ya Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-# Akili Bandia kwa Waanziaji - Mtaala
+# Akili Bandia kwa Wanaoanza - Mtaala
 
-|![Sketchnote na @girlie_mac https://twitter.com/girlie_mac](https://github.com/microsoft/AI-For-Beginners/raw/main/lessons/sketchnotes/ai-overview.png)|
+|![Mchoro wa kumbukumbu wagirlie_mac https://twitter.com/girlie_mac](https://github.com/microsoft/AI-For-Beginners/raw/main/lessons/sketchnotes/ai-overview.png)|
 |:---:|
-| AI Kwa Waanziaji - _Sketchnote na [@girlie_mac](https://twitter.com/girlie_mac)_ |
+| Akili Bandia kwa Wanaoanza - _Mchoro wa kumbukumbu wa [@girlie_mac](https://twitter.com/girlie_mac)_ |
 
-Gundua dunia ya **Akili Bandia** (AI) kupitia mtaala wetu wa wiki 12, masomo 24! Inajumuisha masomo ya vitendo, maswali ya kujitathmini, na maabara. Mtaala huu ni rafiki kwa wanaoanza na unafunika zana kama TensorFlow na PyTorch, pamoja na maadili katika AI
+Chunguza ulimwengu wa **Akili Bandia** (AI) kwa mtaala wetu wa wiki 12, masomo 24!  Unajumuisha masomo ya vitendo, maswali ya kujipima na maabara. Mtaala huu ni rafiki kwa wanaoanza na unashughulikia zana kama TensorFlow na PyTorch, pamoja na maadili katika AI
+
+Hujui pa kuanzia? [Mwongozo wa masomo](./study_guide.md) unakusaidia kuchagua njia (mgeni katika AI, njia ya haraka, bila GPU, TensorFlow au PyTorch), unaonyesha muda wa kupanga kwa kila hatua na kuorodhesha matatizo ya kawaida.
 
 
-### 🌐 Msaada wa Lugha Nyingi
+### 🌐 Usaidizi wa Lugha Nyingi
 
-#### Tafsiri zinahifadhiwa kwa kutumia [Co-op Translator](https://github.com/Azure/co-op-translator)
+#### Tafsiri zinazodumishwa kwa kutumia [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Kiarabu](../ar/README.md) | [Kibengali](../bn/README.md) | [Kibulgaria](../bg/README.md) | [Kiburma (Myama)](../my/README.md) | [Kichina (Rahisi)](../zh-CN/README.md) | [Kichina (Kawaida, Hong Kong)](../zh-HK/README.md) | [Kichina (Kawaida, Makao)](../zh-MO/README.md) | [Kichina (Kawaida, Taiwani)](../zh-TW/README.md) | [Kikroashia](../hr/README.md) | [Kicheki](../cs/README.md) | [Kidenmaki](../da/README.md) | [Kiholanzi](../nl/README.md) | [Kiestoni](../et/README.md) | [Kifini](../fi/README.md) | [Kifaransa](../fr/README.md) | [Kijerumani](../de/README.md) | [Kigiriki](../el/README.md) | [Kiebrania](../he/README.md) | [Kihindi](../hi/README.md) | [Kihungari](../hu/README.md) | [Kiindonezia](../id/README.md) | [Kiitaliano](../it/README.md) | [Kijapani](../ja/README.md) | [Kikannada](../kn/README.md) | [Kikhmer](../km/README.md) | [Kikorea](../ko/README.md) | [Kilitwania](../lt/README.md) | [Kimalay](../ms/README.md) | [Kimalayalamu](../ml/README.md) | [Kimanipuri (Meitei Mayek)](../mni/README.md) | [Kimarathi](../mr/README.md) | [Kinepali](../ne/README.md) | [Pidgin ya Nigeria](../pcm/README.md) | [Kinonwe](../no/README.md) | [Kiajemi (Farsi)](../fa/README.md) | [Kipolandi](../pl/README.md) | [Kireno (Brazil)](../pt-BR/README.md) | [Kireno (Portugal)](../pt-PT/README.md) | [Kipunja (Gurmukhi)](../pa/README.md) | [Kiromania](../ro/README.md) | [Kirusi](../ru/README.md) | [Kiserbia (Kiriliki)](../sr/README.md) | [Kislovakia](../sk/README.md) | [Kislovenia](../sl/README.md) | [Kihispania](../es/README.md) | [Kiswahili](./README.md) | [Kiswidi](../sv/README.md) | [Kitagalog (Kifilipino)](../tl/README.md) | [Kitamili](../ta/README.md) | [Kitelugu](../te/README.md) | [Kithai](../th/README.md) | [Kituruki](../tr/README.md) | [Kiukraini](../uk/README.md) | [Kiurdu](../ur/README.md) | [Kivietinamu](../vi/README.md)
+[Kiarabu](../ar/README.md) | [Kibengali](../bn/README.md) | [Kibulgaria](../bg/README.md) | [Kiburma (Myanmar)](../my/README.md) | [Kichina (Rahisi)](../zh-CN/README.md) | [Kichina (Jadi, Hong Kong)](../zh-HK/README.md) | [Kichina (Jadi, Macau)](../zh-MO/README.md) | [Kichina (Jadi, Taiwan)](../zh-TW/README.md) | [Kikroatia](../hr/README.md) | [Kicheki](../cs/README.md) | [Kidenmaki](../da/README.md) | [Kiholanzi](../nl/README.md) | [Kiestonia](../et/README.md) | [Kifini](../fi/README.md) | [Kifaransa](../fr/README.md) | [Kijerumani](../de/README.md) | [Kigiriki](../el/README.md) | [Kiebrania](../he/README.md) | [Kihindi](../hi/README.md) | [Kihungaria](../hu/README.md) | [Kiindonesia](../id/README.md) | [Kiitalia](../it/README.md) | [Kijapani](../ja/README.md) | [Kikannada](../kn/README.md) | [Kikambodia](../km/README.md) | [Kikorea](../ko/README.md) | [Kilithuania](../lt/README.md) | [Kimalesia](../ms/README.md) | [Kimalayalam](../ml/README.md) | [Kimarathi](../mr/README.md) | [Kinepali](../ne/README.md) | [Pidgin ya Nigeria](../pcm/README.md) | [Kinorwe](../no/README.md) | [Kiajemi (Kiajemi)](../fa/README.md) | [Kipolandi](../pl/README.md) | [Kireno (Brazili)](../pt-BR/README.md) | [Kireno (Ureno)](../pt-PT/README.md) | [Kipunjabi (Gurmukhi)](../pa/README.md) | [Kiromania](../ro/README.md) | [Kirusi](../ru/README.md) | [Kiserbia (Kiriliki)](../sr/README.md) | [Kislovakia](../sk/README.md) | [Kislovenia](../sl/README.md) | [Kihispania](../es/README.md) | [Kiswahili](./README.md) | [Kiswidi](../sv/README.md) | [Kitagalogi (Kifilipino)](../tl/README.md) | [Kitamil](../ta/README.md) | [Kitelugu](../te/README.md) | [Kithai](../th/README.md) | [Kituruki](../tr/README.md) | [Kiukreni](../uk/README.md) | [Kiurdu](../ur/README.md) | [Kivietinamu](../vi/README.md)
 
-> **Unapendelea Kufanya Nakala Moja kwa Moja Nyumbani?**
+> **Pendelea Kusanidi Nakala Kwenye Kompyuta Yako?**
 >
-> Hifadhidata hii ina tafsiri zaidi ya 50 za lugha ambazo huongeza kiasi cha kupakua sana. Ili kunakili bila tafsiri, tumia sparse checkout:
+> Hazina hii ina tafsiri za lugha zaidi ya 50, ambazo huongeza kwa kiasi kikubwa ukubwa wa upakuaji. Ili kunakili bila tafsiri, tumia uchukuaji fiche:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -46,189 +48,205 @@ Gundua dunia ya **Akili Bandia** (AI) kupitia mtaala wetu wa wiki 12, masomo 24!
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Hii inakupa kila kitu unachohitaji kumaliza kozi kwa upakuaji wa haraka zaidi.
+> Hii inakupa kila kitu unachohitaji ili kukamilisha kozi kwa upakuaji wa haraka zaidi.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Ikiwa unahitaji msaada wa lugha zingine za tafsiri zimetajwa [hapa](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
+**Ikiwa ungependa kuungwa mkono kwa tafsiri za lugha za ziada, zimeorodheshwa [hapa](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
 
-## Jiunge na Jamii
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+Tafsiri zinakamilishwa kiotomatiki na Microsoft Co-op Translator, kwa hivyo tafadhali usizihariri wewe mwenyewe. Ukipata tatizo katika lugha fulani, [fungua suala katika Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Ikiwa kosa liko kwenye maandishi ya Kiingereza, lirekebishe hapa na tafsiri zitafuatia.
+
+## Jiunge na Jumuiya
+[![Discord ya Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ## 🤝 Kuchangia
 
-Tunakaribisha michango kutoka kwa jamii! Iwe unarekebisha makosa ya tahajia, kuboresha nyaraka, au kuongeza mifano mipya, msaada wako hufanya mtaala huu kuwa bora kwa kila mtu. Angalia mwongozo wetu [CONTRIBUTING.md](CONTRIBUTING.md) kuanza.
+Tunakaribisha michango kutoka kwa jumuiya! Iwe unarekebisha makosa ya uchapaji, unaboresha nyaraka au unaongeza mifano mipya, msaada wako unaufanya mtaala huu uwe bora kwa kila mtu. Tazama [CONTRIBUTING.md](CONTRIBUTING.md) mwongozo wa kuanza.
 
-## Utajifunza Nini
+## Utajifunza nini
 
-**[Ramani ya Mawazo ya Kozi](http://soshnikov.com/courses/ai-for-beginners/mindmap.html)**
+**[Ramani ya Akili ya Kozi](http://soshnikov.com/courses/ai-for-beginners/mindmap.html)**
 
 Katika mtaala huu, utajifunza:
 
-* Mbinu tofauti za Akili Bandia, ikiwa ni pamoja na mbinu ya "kawaida" ishara na **Uwasilishaji wa Maarifa** na uelewa ([GOFAI](https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence)).
-* **Mitandao ya Neva** na **Kujifunza kwa Kina**, ambayo ni msingi wa AI ya kisasa. Tutaonyesha dhana za mada hizi muhimu kwa kutumia msimbo katika mifumo miwili maarufu - [TensorFlow](http://Tensorflow.org) na [PyTorch](http://pytorch.org).
-* **Miamilio ya Neva** kwa kazi na picha na maandishi. Tutafunika mifano ya hivi karibuni lakini inaweza kuwa haijajumuisha masuala ya hali ya juu kabisa.
-* Mbinu nyingine za AI zisizopendwa sana, kama **Algorithimu za Kijenetiki** na **Mifumo ya Wakala Nyingi**.
+* Mbinu mbalimbali za Akili Bandia, ikiwemo mbinu ya kawaida ya alama za kimantiki yenye **Uwakilishaji wa Maarifa** na hoja za kimantiki ([GOFAI](https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence)).
+* **Mitandao ya Neuroni** na **Kujifunza kwa Kina**, ambavyo viko kiini cha AI ya kisasa. Tutaonyesha dhana zilizo nyuma ya mada hizi muhimu kwa kutumia msimbo katika mifumo miwili maarufu zaidi - [TensorFlow](http://Tensorflow.org) na [PyTorch](http://pytorch.org).
+* **Miundo ya Mitandao ya Neuroni** ya kufanya kazi na picha na maandishi. Tutashughulikia miundo ya hivi karibuni, lakini huenda tusiwe na maelezo ya kutosha kuhusu teknolojia za kisasa zaidi.
+* Mbinu zisizo maarufu sana za AI, kama vile **Algoriti za Kijenetiki** na **Mifumo ya Mawakala Wengi**.
 
-Kile ambacho hatutakishughulikia katika mtaala huu:
+Mambo ambayo hatutashughulikia katika mtaala huu:
 
-> [Pata rasilimali zote za ziada za kozi hii kwenye mkusanyiko wetu wa Microsoft Learn](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)
+> [Pata nyenzo zote za ziada za kozi hii katika mkusanyiko wetu wa Microsoft Learn](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)
 
-* Mambo ya biashara ya kutumia **AI katika Biashara**. Fikiria kuchukua njia ya kujifunza [Utangulizi wa AI kwa watumiaji wa biashara](https://docs.microsoft.com/learn/paths/introduction-ai-for-business-users/?WT.mc_id=academic-77998-bethanycheum) kwenye Microsoft Learn, au [Shule ya AI Biashara](https://www.microsoft.com/ai/ai-business-school/?WT.mc_id=academic-77998-bethanycheum), iliyoandaliwa kwa ushirikiano na [INSEAD](https://www.insead.edu/).
-* **Kujifunza Mashine Kawaida**, ambayo imeelezewa vizuri katika [Mtaala wa Kujifunza Mashine kwa Waanziaji](http://github.com/Microsoft/ML-for-Beginners).
-* Programu za vitendo za AI zilizojengwa kwa kutumia **[Huduma za Akili za Kiasi](https://azure.microsoft.com/services/cognitive-services/?WT.mc_id=academic-77998-bethanycheum)**. Kwa hili, tunapendekeza uanze na moduli za Microsoft Learn kwa [macho](https://docs.microsoft.com/learn/paths/create-computer-vision-solutions-azure-cognitive-services/?WT.mc_id=academic-77998-bethanycheum), [usindikaji wa lugha ya asili](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77998-bethanycheum), **[AI ya Kuanzisha kwa Huduma ya Azure OpenAI](https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-openai/?WT.mc_id=academic-77998-bethanycheum)** na zingine.
-* Miundo maalum ya ML **Cloud**, kama [Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-bethanycheum), [Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/get-started-fabric/?WT.mc_id=academic-77998-bethanycheum), au [Azure Databricks](https://docs.microsoft.com/learn/paths/data-engineer-azure-databricks?WT.mc_id=academic-77998-bethanycheum). Fikiria kutumia njia za kujifunza [Jenga na Endesha Suluhisho za Kujifunza Mashine kwa Azure Machine Learning](https://docs.microsoft.com/learn/paths/build-ai-solutions-with-azure-ml-service/?WT.mc_id=academic-77998-bethanycheum) na [Jenga na Endesha Suluhisho za Kujifunza Mashine kwa Azure Databricks](https://docs.microsoft.com/learn/paths/build-operate-machine-learning-solutions-azure-databricks/?WT.mc_id=academic-77998-bethanycheum).
-* **AI ya Mazungumzo** na **Bots za Chat**. Kuna njia ya kujifunza tofauti [Tengeneza suluhisho za AI za mazungumzo](https://docs.microsoft.com/learn/paths/create-conversational-ai-solutions/?WT.mc_id=academic-77998-bethanycheum), na pia unaweza rejea [chapisho la blogu hili](https://soshnikov.com/azure/hello-bot-conversational-ai-on-microsoft-platform/) kwa maelezo zaidi.
-* **Hisabati Zaidi** nyuma ya kujifunza kwa kina. Kwa hili, tunapendekeza [Kujifunza kwa Kina](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618) na Ian Goodfellow, Yoshua Bengio na Aaron Courville, ambayo pia inapatikana mtandaoni kwa [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/).
+* Matumizi ya **AI katika Biashara**. Fikiria kuchukua [Utangulizi wa AI kwa watumiaji wa biashara](https://docs.microsoft.com/learn/paths/introduction-ai-for-business-users/?WT.mc_id=academic-77998-bethanycheum) njia ya kujifunza kwenye Microsoft Learn, au [Shule ya Biashara ya AI](https://www.microsoft.com/en-us/ai/ai-business-school/?WT.mc_id=academic-77998-bethanycheum), iliyotengenezwa kwa ushirikiano na [INSEAD](https://www.insead.edu/).
+* **Kujifunza kwa Mashine kwa Kawaida**, ambako kumeelezwa vizuri katika [Mtaala wetu wa Kujifunza kwa Mashine kwa Wanaoanza](http://github.com/Microsoft/ML-for-Beginners).
+* Matumizi ya AI ya vitendo yaliyoundwa kwa kutumia **[Zana za Foundry](https://azure.microsoft.com/en-us/products/ai-foundry/tools?WT.mc_id=academic-77998-bethanycheum)** (zamani ziliitwa Azure Cognitive Services). Kwa hili, tunapendekeza uanze na moduli za Microsoft Learn kuhusu [uoni wa kompyuta](https://learn.microsoft.com/en-us/training/paths/insight-visual-data/?WT.mc_id=academic-77998-bethanycheum), [uchakataji wa lugha asilia](https://learn.microsoft.com/en-us/training/paths/develop-language-solutions-azure-ai/?WT.mc_id=academic-77998-bethanycheum), **[programu za AI zalishi katika Microsoft Foundry](https://learn.microsoft.com/en-us/training/paths/develop-generative-ai-apps/?WT.mc_id=academic-77998-bethanycheum)** na nyinginezo.
+* Mifumo Mahususi ya ML ya **Wingu**, kama vile [Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-bethanycheum), [Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/get-started-fabric/?WT.mc_id=academic-77998-bethanycheum), au [Azure Databricks](https://docs.microsoft.com/learn/paths/data-engineer-azure-databricks?WT.mc_id=academic-77998-bethanycheum). Fikiria kutumia [Jenga na uendeshe suluhisho za kujifunza kwa mashine kwa kutumia Azure Machine Learning](https://docs.microsoft.com/learn/paths/build-ai-solutions-with-azure-ml-service/?WT.mc_id=academic-77998-bethanycheum) na [Jenga na Uendeshe Suluhisho za Kujifunza kwa Mashine kwa Kutumia Azure Databricks](https://docs.microsoft.com/learn/paths/build-operate-machine-learning-solutions-azure-databricks/?WT.mc_id=academic-77998-bethanycheum) njia za kujifunza.
+* **AI ya Mazungumzo** na **Roboti za Mazungumzo**. Kuna njia tofauti ya kujifunza ya [Unda suluhisho za AI ya mazungumzo](https://docs.microsoft.com/learn/paths/create-conversational-ai-solutions/?WT.mc_id=academic-77998-bethanycheum) , na pia unaweza kurejelea [makala hii ya blogu](https://soshnikov.com/azure/hello-bot-conversational-ai-on-microsoft-platform/) kwa maelezo zaidi.
+* **Hisabati ya Kina** inayohusu kujifunza kwa kina. Kwa hili, tunapendekeza [Deep Learning](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618) kilichoandikwa na Ian Goodfellow, Yoshua Bengio na Aaron Courville, ambacho pia kinapatikana mtandaoni katika [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/).
 
-Kwa utangulizi mpole wa mada za _AI katika Wingu_ unaweza kufikiria kuchukua Njia ya Kujifunza [Anza na akili bandia kwenye Azure](https://docs.microsoft.com/learn/paths/get-started-with-artificial-intelligence-on-azure/?WT.mc_id=academic-77998-bethanycheum).
+Kwa utangulizi rahisi wa _AI katika Wingu_ mada, unaweza kufuata [Anza kutumia programu na mawakala wa AI kwenye Azure](https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/?WT.mc_id=academic-77998-bethanycheum) Njia ya Kujifunza.
+
+### Chagua njia yako: miundo ya AI ya ndani au inayopangishwa
+
+Masomo yameundwa ili yaendeshwe kwenye kompyuta yako mwenyewe kwa kutumia zana zisizolipishwa zilizo katika [Jinsi ya kuendesha msimbo](./lessons/0-course-setup/how-to-run.md). **Njia hiyo haihitaji akaunti ya Azure, usajili au ufunguo wa API wa modeli.** Ikiwa ungependa pia kujaribu modeli ya lugha sambamba na masomo, kuna njia mbili za hiari:
+
+| Tofauti ni zipi | Njia ya ndani (anza hapa) | Njia inayopangishwa (hiari) |
+| -- | -- | -- |
+| Mahali modeli inapoendeshwa | Kwenye kompyuta yako mwenyewe | Katika mradi wako wa Microsoft Foundry, kama *usambazaji* (mwishopeo wa modeli wenye jina unaouunda na kuuita kwa jina) |
+| Unachohitaji | Hakuna akaunti ya Azure, usajili au ufunguo wa API | Usajili wa Azure na kuingia kwa kutumia Microsoft Entra ID (Huduma ya utambulisho ya Azure); matumizi yanaweza kugharimu pesa |
+| Nani anayetunza modeli | Wewe | Huduma ndiyo huitunza, na huondoa modeli kulingana na [ratiba iliyochapishwa ya kuondoa modeli](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) |
+| Mahali pa kuanzia | [Nyongeza ya Foundry Local](./lessons/X-Extras/X2-FoundryLocal/README.md) | [Nyongeza ya Microsoft Foundry](./lessons/X-Extras/X3-Foundry/README.md) |
+
+Tofauti kwa sentensi moja: modeli ya ndani huendeshwa kwenye maunzi unayodhibiti, ilhali modeli inayopangishwa huendeshwa kwenye huduma ya wingu inayosimamia maunzi na mzunguko wa maisha wa modeli na inaweza kutoza usajili wako. Masomo hayategemei nyongeza zozote kati ya hizo. Modeli za zamani zinazotajwa kwenye masomo ni mifano ya kihistoria inayoonyesha jinsi nyanja hii ilivyokua, wala si mapendekezo ya modeli ya kutumia leo.
 
 # Yaliyomo
 
 |     |                                                                 Kiungo cha Somo                                                                  |                                           PyTorch/Keras/TensorFlow                                          | Maabara                                                            |
 | :-: | :------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------ |
-| 0  |                                 [Mipangilio ya Kozi](./lessons/0-course-setup/setup.md)                                 |                      [Andaa Mazingira Yako ya Maendeleo](./lessons/0-course-setup/how-to-run.md)                       |   |
+| 0  |                                 [Usanidi wa Kozi](./lessons/0-course-setup/setup.md)                                 |                      [Sanidi Mazingira Yako ya Uendelezaji](./lessons/0-course-setup/how-to-run.md)                       |   |
 | I  |               [**Utangulizi wa AI**](./lessons/1-Intro/README.md)      | | |
 | 01  |       [Utangulizi na Historia ya AI](./lessons/1-Intro/README.md)       |           -                            | -  |
-| II |              **AI ya Ishara**              |
-| 02  |       [Uwasilishaji wa Maarifa na Mifumo ya Wataalamu](./lessons/2-Symbolic/README.md)       |            [Mifumo ya Wataalamu](./lessons/2-Symbolic/Animals.ipynb) /  [Ontolojia](./lessons/2-Symbolic/FamilyOntology.ipynb) /[Mchoro wa Dhana](./lessons/2-Symbolic/MSConceptGraph.ipynb)                             |  |
-| III |                        [**Utangulizi wa Mitandao ya Neva**](./lessons/3-NeuralNetworks/README.md) |||
+| II |              **AI ya Alama za Kimantiki**              | | |
+| 02  |       [Uwakilishaji wa Maarifa na Mifumo ya Kitaalamu](./lessons/2-Symbolic/README.md)       |            [Mifumo ya Kitaalamu](./lessons/2-Symbolic/Animals.ipynb) /  [Ontolojia](./lessons/2-Symbolic/FamilyOntology.ipynb) /[Grafu ya Dhana](./lessons/2-Symbolic/MSConceptGraph.ipynb)                             |  |
+| III |                        [**Utangulizi wa Mitandao ya Neuroni**](./lessons/3-NeuralNetworks/README.md) |||
 | 03  |                [Perceptron](./lessons/3-NeuralNetworks/03-Perceptron/README.md)                 |                       [Daftari](./lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb)                      | [Maabara](./lessons/3-NeuralNetworks/03-Perceptron/lab/README.md) |
-| 04  |                   [Multi-Layered Perceptron na Kuunda Mfumo wetu](./lessons/3-NeuralNetworks/04-OwnFramework/README.md)                   |        [Daftari](./lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb)        | [Maabara](./lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md) |
-| 05  |            [Utangulizi wa Mifumo (PyTorch/TensorFlow) na Overfitting](./lessons/3-NeuralNetworks/05-Frameworks/README.md)             |           [PyTorch](./lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb) / [Keras](./lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Maabara](./lessons/3-NeuralNetworks/05-Frameworks/lab/README.md) |
-| IV  |            [**Uchunguzi wa Kompyuta**](./lessons/4-ComputerVision/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-computer-vision-pytorch/?WT.mc_id=academic-77998-cacaste) / [TensorFlow](https://docs.microsoft.com/learn/modules/intro-computer-vision-TensorFlow/?WT.mc_id=academic-77998-cacaste)| [Chunguza Uchunguzi wa Kompyuta kwenye Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) |
-| 06  |            [Utangulizi wa Uchunguzi wa Kompyuta. OpenCV](./lessons/4-ComputerVision/06-IntroCV/README.md)             |           [Daftari](./lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb)         | [Maabara](./lessons/4-ComputerVision/06-IntroCV/lab/README.md) |
-| 07  |            [Mitandao ya Neva ya Convolutional](./lessons/4-ComputerVision/07-ConvNets/README.md) &  [Miamilio ya CNN](./lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md)             |           [PyTorch](./lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb) /[TensorFlow](./lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb)             | [Maabara](./lessons/4-ComputerVision/07-ConvNets/lab/README.md) |
-| 08  |            [Mitandao Iliyopangwa awali na Kujifunza kwa Kuhamisha](./lessons/4-ComputerVision/08-TransferLearning/README.md) na [Mbinu za Mafunzo](./lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)             |           [PyTorch](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Maabara](./lessons/4-ComputerVision/08-TransferLearning/lab/README.md) |
-| 09  |            [Autoencoders na VAEs](./lessons/4-ComputerVision/09-Autoencoders/README.md)             |           [PyTorch](./lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb)             |  |
-| 10  |            [Mitandao ya Kupigana ya Kizazi & Uhamishaji wa Mtindo wa Sanaa](./lessons/4-ComputerVision/10-GANs/README.md)             |           [PyTorch](./lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/10-GANs/GANTF.ipynb)             |  |
-| 11  |            [Uchunguzi wa Vitu](./lessons/4-ComputerVision/11-ObjectDetection/README.md)             |         [TensorFlow](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb)             | [Lab](./lessons/4-ComputerVision/11-ObjectDetection/lab/README.md) |
-| 12  |            [Ugawaji wa Kimaana. U-Net](./lessons/4-ComputerVision/12-Segmentation/README.md)             |           [PyTorch](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb)             |  |
-| V  |            [**Usindikaji wa Lugha ya Asili**](./lessons/5-NLP/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste) /[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-TensorFlow/?WT.mc_id=academic-77998-cacaste) | [Chunguza Usindikaji wa Lugha ya Asili kwenye Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)|
-| 13  |            [Uwakilishi wa Maandishi. Bow/TF-IDF](./lessons/5-NLP/13-TextRep/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb)             | |
-| 14  |            [Embedding za Maneno za Kimaana. Word2Vec na GloVe](./lessons/5-NLP/14-Embeddings/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb)             |  |
-| 15  |            [Uundaji wa Lugha. Kufundisha embeddings zako mwenyewe](./lessons/5-NLP/15-LanguageModeling/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb)             | [Lab](./lessons/5-NLP/15-LanguageModeling/lab/README.md) |
-| 16  |            [Mitandao ya Neva ya Marudio](./lessons/5-NLP/16-RNN/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNTF.ipynb)             |  |
-| 17  |            [Mitandao ya Marudio ya Kizazi](./lessons/5-NLP/17-GenerativeNetworks/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativePyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativeTF.ipynb)             | [Lab](./lessons/5-NLP/17-GenerativeNetworks/lab/README.md) |
+| 04  |                   [Perceptron ya Tabaka Nyingi na Kuunda Mfumo Wetu Wenyewe](./lessons/3-NeuralNetworks/04-OwnFramework/README.md)                   |        [Daftari](./lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb)        | [Zoezi la vitendo](./lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md) |
+| 05  |            [Utangulizi wa Mifumo ya Uundaji (PyTorch/TensorFlow) na Kujifunza Kupita Kiasi](./lessons/3-NeuralNetworks/05-Frameworks/README.md)             |           [PyTorch](./lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb) / [Keras](./lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Zoezi la vitendo](./lessons/3-NeuralNetworks/05-Frameworks/lab/README.md) |
+| IV  |            [**Maono ya Kompyuta**](./lessons/4-ComputerVision/README.md)             | [TensorFlow](https://learn.microsoft.com/training/modules/intro-computer-vision-tensorflow/?WT.mc_id=academic-77998-cacaste) | [Gundua Maono ya Kompyuta kwenye Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) |
+| 06  |            [Utangulizi wa Maono ya Kompyuta. OpenCV](./lessons/4-ComputerVision/06-IntroCV/README.md)             |           [Daftari](./lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb)         | [Zoezi la vitendo](./lessons/4-ComputerVision/06-IntroCV/lab/README.md) |
+| 07  |            [Mitandao ya Neva ya Usambazaji](./lessons/4-ComputerVision/07-ConvNets/README.md) &  [Miundo ya CNN](./lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md)             |           [PyTorch](./lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb) /[TensorFlow](./lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb)             | [Zoezi la vitendo](./lessons/4-ComputerVision/07-ConvNets/lab/README.md) |
+| 08  |            [Mitandao Iliyofunzwa Awali na Uhamishaji wa Mafunzo](./lessons/4-ComputerVision/08-TransferLearning/README.md) na [Mbinu za Mafunzo](./lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)             |           [PyTorch](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningTF.ipynb)             | [Zoezi la vitendo](./lessons/4-ComputerVision/08-TransferLearning/lab/README.md) |
+| 09  |            [Visimbuaji Otomatiki na VAE](./lessons/4-ComputerVision/09-Autoencoders/README.md)             |           [PyTorch](./lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb)             |  |
+| 10  |            [Mitandao Zalishi ya Kikinzani na Uhamishaji wa Mtindo wa Kisanaa](./lessons/4-ComputerVision/10-GANs/README.md)             |           [PyTorch](./lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/10-GANs/GANTF.ipynb)             |  |
+| 11  |            [Utambuzi wa Vitu](./lessons/4-ComputerVision/11-ObjectDetection/README.md)             |         [PyTorch](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetectionPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb)             | [Zoezi la vitendo](./lessons/4-ComputerVision/11-ObjectDetection/lab/README.md) |
+| 12  |            [Ugawaji wa Kisemantiki. U-Net](./lessons/4-ComputerVision/12-Segmentation/README.md)             |           [PyTorch](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb)             | [Zoezi la vitendo](./lessons/4-ComputerVision/12-Segmentation/lab/README.md) |
+| 12a |            [Hiari: zalisha na uhariri picha kwa kutumia modeli ya picha ya MAI (inayopangishwa, inagharimu pesa)](./lessons/4-ComputerVision/X1-MAIVision/README.md)             |           [Daftari](./lessons/4-ComputerVision/X1-MAIVision/MAIImageFoundry.ipynb)    | |
+| V  |            [**Uchakataji wa Lugha Asilia**](./lessons/5-NLP/README.md)             | [TensorFlow](https://learn.microsoft.com/training/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste) | [Gundua Uchakataji wa Lugha Asilia kwenye Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)|
+| 13  |            [Uwakilishaji wa Maandishi. Bow/TF-IDF](./lessons/5-NLP/13-TextRep/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb)             | |
+| 14  |            [Uwakilishaji wa Kisemantiki wa Maneno. Word2Vec na GloVe](./lessons/5-NLP/14-Embeddings/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb)             |  |
+| 15  |            [Uundaji wa Lugha. Kufunza uwakilishaji wako mwenyewe](./lessons/5-NLP/15-LanguageModeling/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb)             | [Zoezi la vitendo](./lessons/5-NLP/15-LanguageModeling/lab/README.md) |
+| 16  |            [Mitandao ya Neva Rejeshi](./lessons/5-NLP/16-RNN/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNTF.ipynb)             |  |
+| 17  |            [Mitandao Rejeshi Zalishi](./lessons/5-NLP/17-GenerativeNetworks/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativePyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativeTF.ipynb)             | [Zoezi la vitendo](./lessons/5-NLP/17-GenerativeNetworks/lab/README.md) |
 | 18  |            [Transformers. BERT.](./lessons/5-NLP/18-Transformers/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersPyTorch.ipynb) /[TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersTF.ipynb)             |  |
-| 19  |            [Utambuzi wa Entity Zilizojulikana](./lessons/5-NLP/19-NER/README.md)             |           [TensorFlow](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/19-NER/NER-TF.ipynb)             | [Lab](./lessons/5-NLP/19-NER/lab/README.md) |
-| 20  |            [Modeli Kubwa za Lugha, Uandishi wa Prompt na Kazi za Few-Shot](./lessons/5-NLP/20-LangModels/README.md)             |           [PyTorch](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb) | |
+| 19  |            [Utambuzi wa Huluki Zenye Majina](./lessons/5-NLP/19-NER/README.md)             |           [TensorFlow](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/19-NER/NER-TF.ipynb)             | [Zoezi la vitendo](./lessons/5-NLP/19-NER/lab/README.md) |
+| 20  |            [Miundo Mikubwa ya Lugha, Upangaji wa Maagizo na Kazi za Mifano Michache](./lessons/5-NLP/20-LangModels/README.md)             |           [PyTorch](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb) | |
 | VI |            **Mbinu Nyingine za AI** || |
-| 21  |            [Algoriti za Kijenetiki](./lessons/6-Other/21-GeneticAlgorithms/README.md)             |           [Notebook](./lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb) | |
-| 22  |            [Kujifunza kwa Kina kwa Kuimarishwa](./lessons/6-Other/22-DeepRL/README.md)             |           [PyTorch](./lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb) /[TensorFlow](./lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb)             | [Lab](./lessons/6-Other/22-DeepRL/lab/README.md) |
-| 23  |            [Mifumo ya Wakala Wengi](./lessons/6-Other/23-MultiagentSystems/README.md)             |  | |
+| 21  |            [Algoriti za Kijenetiki](./lessons/6-Other/21-GeneticAlgorithms/README.md)             |           [Daftari](./lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb) | |
+| 22  |            [Mafunzo ya Kina ya Uimarishaji](./lessons/6-Other/22-DeepRL/README.md)             |           [PyTorch](./lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb) /[TensorFlow](./lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb)             | [Zoezi la vitendo](./lessons/6-Other/22-DeepRL/lab/README.md) |
+| 23  |            [Mifumo ya Mawakala Wengi](./lessons/6-Other/23-MultiagentSystems/README.md)             |  | |
 | VII |            **Maadili ya AI** | | |
-| 24  |            [Maadili ya AI na AI Inayowajibika](./lessons/7-Ethics/README.md)             |           [Microsoft Learn: Kanuni za AI Inayowajibika](https://docs.microsoft.com/learn/paths/responsible-ai-business-principles/?WT.mc_id=academic-77998-cacaste) | |
-| IX  |            **Misingi ya Ziada** | | |
-| 25  |            [Mitandao Mbalimbali ya Modal, CLIP na VQGAN](./lessons/X-Extras/X1-MultiModal/README.md)             |           [Notebook](./lessons/X-Extras/X1-MultiModal/Clip.ipynb)    | |
+| 24  |            [Maadili ya AI na AI Inayowajibika](./lessons/7-Ethics/README.md)             |           [Microsoft Learn: Zingatia kanuni na mazoea ya AI inayowajibika](https://learn.microsoft.com/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) | |
+| VIII |            **Ziada** | | |
+| 25  |            [Mitandao ya Aina Nyingi, CLIP na VQGAN](./lessons/X-Extras/X1-MultiModal/README.md)             |           [Daftari](./lessons/X-Extras/X1-MultiModal/Clip.ipynb)    | |
 
-## Kila somo linajumuisha
+## Kila somo lina
 
-* Vifaa vya kusoma kabla
-* Vitabu vya Jupyter vinavyoweza kutekelezwa, ambavyo mara nyingi ni maalum kwa mfumo (**PyTorch** au **TensorFlow**). Kitabu kinachotekelezwa pia kina mengi ya nadharia, hivyo kuelewa mada unahitaji kupitia angalau toleo moja la kitabu (iwe PyTorch au TensorFlow).
-* **Maabara** zinapatikana kwa baadhi ya mada, zinazokupa fursa ya kujaribu kutumia nyenzo ulizojifunza kwa shida mahususi.
-* Sehemu zingine zina viungo vya moduli za [**MS Learn**](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) zinazohusiana na mada.
+* Nyenzo za kusoma kabla ya somo
+* Daftari za Jupyter zinazoweza kutekelezwa, ambazo mara nyingi hulenga mfumo mahususi (**PyTorch** au **TensorFlow**). Daftari linaloweza kutekelezwa pia lina nyenzo nyingi za kinadharia, kwa hivyo ili kuelewa mada unahitaji kupitia angalau toleo moja la daftari (la PyTorch au TensorFlow).
+* **Mazoezi ya vitendo** yanapatikana kwa baadhi ya mada, na hukupa fursa ya kujaribu kutumia ulichojifunza kutatua tatizo mahususi.
+* Baadhi ya sehemu zina viungo vya [**MS Learn**](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) moduli zinazohusu mada zinazohusiana.
 
-## Kuanzia
+## Kuanza
 
-### 🎯 Mpya kwa AI? Anza Hapa!
+### 🎯 Hujui AI? Anzia hapa!
 
-Ikiwa wewe ni mpya kabisa kwa AI na unataka mifano ya haraka, za vitendo, angalia [**Mifano Rafiki kwa Waanzilishi**](./examples/README.md)! Hii ni pamoja na:
+Ikiwa ndio kwanza unaanza kujifunza AI na ungependa mifano ya haraka na ya vitendo, angalia [**Mifano Rahisi kwa Wanaoanza**](./examples/README.md)! Mifano hii inajumuisha:
 
-- 🌟 **Hello AI World** - Programu yako ya kwanza ya AI (utambuzi wa mifumo)
-- 🧠 **Mitandao Rahisi ya Neva** - Jenga mtandao wa neva kutoka mwanzo  
-- 🖼️ **Kichanganuzi Picha** - Tangaza picha kwa maelezo kamili
-- 💬 **Hisia za Maandishi** - Changanua maandishi ya chanya/negativi
+- 🌟 **Hujambo, Ulimwengu wa AI** - Programu yako ya kwanza ya AI (utambuzi wa ruwaza)
+- 🧠 **Mtandao Rahisi wa Neva** - Unda mtandao wa neva kuanzia mwanzo  
+- 🖼️ **Kiainishaji cha Picha** - Ainisha picha kwa maoni ya kina
+- 💬 **Hisia za Maandishi** - Changanua maandishi chanya/na hasi
 
-Mifano hii imeandaliwa kusaidia kuelewa dhana za AI kabla ya kuingia kwenye kozi kamili.
+Mifano hii imeundwa kukusaidia kuelewa dhana za AI kabla ya kuanza mtaala mzima.
 
-### 📚 Mipangilio Kamili ya Mtaala
+### Usanidi wa Mtaala Kamili
 
-- Tumeunda [somo la kuweka mazingira](./lessons/0-course-setup/setup.md) kusaidia kuweka mazingira ya maendeleo yako. - Kwa Walimu, pia tumeandaa [somo la kupanga mitaala](./lessons/0-course-setup/for-teachers.md)!
+- Tumeunda [somo la usanidi](./lessons/0-course-setup/setup.md) ili kukusaidia kusanidi mazingira yako ya usanidi. - Kwa waelimishaji, tumeunda [somo la usanidi wa mitaala](./lessons/0-course-setup/for-teachers.md) kwa ajili yenu pia!
 - Jinsi ya [Kuendesha msimbo katika VSCode au Codespace](./lessons/0-course-setup/how-to-run.md)
 
 Fuata hatua hizi:
 
-Toa Nakala ya Hazina: Bofya kitufe cha "Fork" upande wa juu kulia wa ukurasa huu.
+Fanya Fork ya Hifadhi: Bofya kitufe cha "Fork" kilicho kwenye kona ya juu kulia ya ukurasa huu.
 
-Nakili Hazina: `git clone https://github.com/microsoft/AI-For-Beginners.git`
+Nakili Hifadhi: `git clone https://github.com/microsoft/AI-For-Beginners.git`
 
-Usisahau kuweka nyota (🌟) kwenye hazina hii ili kuipata kwa urahisi baadaye.
+Usisahau kuweka nyota kwenye (🌟) hifadhi hii ili iwe rahisi kuipata baadaye.
 
-## Kutambua Wanafunzi Wengine
+## Kutana na Wanafunzi Wengine
 
-Jiunge na [seva rasmi ya AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-bethanycheum) ili kukutana na kuungana na wanafunzi wengine wanaochukua kozi hii na kupata msaada.
+Jiunge na [seva rasmi ya Microsoft Foundry kwenye Discord](https://discord.gg/nTYy5BXMWG) ili kukutana na kuwasiliana na wanafunzi wengine wanaosoma kozi hii na kupata usaidizi.
 
-Ikiwa una maoni kuhusu bidhaa au maswali wakati wa kujenga tembelea [Azure AI Foundry Developer Forum](https://aka.ms/foundry/forum)
+Ikiwa una maoni kuhusu bidhaa au maswali unapojenga, tembelea [Jukwaa la Wasanidi Programu la Microsoft Foundry](https://aka.ms/foundry/forum)
 
-## Jaribio 
+## Maswali ya Kujipima 
 
-> **Kumbuka kuhusu jaribio**: Jaribio zote zipo katika folda ya Quiz-app katika etc\quiz-app, au [Mtandaoni Hapa](https://ff-quizzes.netlify.app/) Zinahusishwa ndani ya masomo, programu ya jaribio inaweza kuendeshwa kwa ndani au kuwekwa Azure; fuata maelekezo katika folda ya `quiz-app`. Zinatafsiriwa taratibu.
+> **Maelezo kuhusu maswali ya kujipima**: Maswali yote ya kujipima yako kwenye folda ya Quiz-app katika `etc/quiz-app`, au [mtandaoni hapa](https://ff-quizzes.netlify.app/). Yameunganishwa ndani ya masomo. Programu ya maswali inaweza kuendeshwa kwenye kompyuta yako au kutumwa Azure; fuata maelekezo kwenye `quiz-app` folda. Yanatafsiriwa hatua kwa hatua.
 
-## Msaada Unahitajika
+## Tunahitaji Msaada
 
-Je, una mapendekezo au umeona makosa ya tahajia au msimbo? Tengeneza tatizo au omba rufaa.
+Una mapendekezo au umepata makosa ya tahajia au ya msimbo? Ripoti tatizo au unda ombi la kuvuta mabadiliko.
 
-## Shukrani Maalum
+## Shukrani za Pekee
 
 * **✍️ Mwandishi Mkuu:** [Dmitry Soshnikov](http://soshnikov.com), PhD
 * **🔥 Mhariri:** [Jen Looper](https://twitter.com/jenlooper), PhD
-* **🎨 Mchoraji wa Sketchnote:** [Tomomi Imura](https://twitter.com/girlie_mac)
-* **✅ Muundaji wa Jaribio:** [Lateefah Bello](https://github.com/CinnamonXI), [MLSA](https://studentambassadors.microsoft.com/)
-* **🙏 Washiriki Wakuu:** [Evgenii Pishchik](https://github.com/Pe4enIks)
+* **🎨 Mchoraji wa sketchnote:** [Tomomi Imura](https://twitter.com/girlie_mac)
+* **✅ Mtayarishaji wa Maswali ya Kujipima:** [Lateefah Bello](https://github.com/CinnamonXI), [MLSA](https://studentambassadors.microsoft.com/)
+* **🙏 Wachangiaji Wakuu:** [Evgenii Pishchik](https://github.com/epishchik)
 
-## Mitaala Nyingine
+## Mitaala Mingine
 
-Timu yetu hutengeneza mitaala mingine! Tazama:
+Timu yetu hutengeneza mitaala mingine! Angalia:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j kwa Waanzilishi](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js kwa Waanzilishi](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain kwa Waanzilishi](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain4j kwa Wanaoanza](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain.js kwa Wanaoanza](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain kwa Wanaoanza](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Wakala
-[![AZD kwa Waanzilishi](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI kwa Waanzilishi](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![MCP kwa Waanzilishi](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Wakala wa AI kwa Waanzilishi](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
-
----
- 
-### Mfululizo wa AI ya Kizazi
-[![AI ya Kizazi kwa Waanzilishi](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI ya Kizazi (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![AI ya Kizazi (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![AI ya Kizazi (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Azure / Edge / MCP / Mawakala
+[![AZD kwa Wanaoanza](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI ya Edge kwa Wanaoanza](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![MCP kwa Wanaoanza](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Mawakala wa AI kwa Wanaoanza](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Kujifunza Msingi
-[![ML kwa Waanzilishi](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Sayansi ya Data kwa Waanzilishi](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI kwa Waanzilishi](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![Usalama wa Mtandao kwa Waanzilishi](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Ufundi wa Mtandao kwa Waanzilishi](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT kwa Waanzilishi](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![Maendeleo ya XR kwa Waanzilishi](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Mfululizo wa AI Zalishi
+[![AI Zalishi kwa Wanaoanza](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI Zalishi (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![AI Zalishi (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![AI Zalishi (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+
+---
+ 
+### Mafunzo ya Msingi
+[![ML kwa Wanaoanza](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Sayansi ya Data kwa Wanaoanza](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI kwa Wanaoanza](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![Usalama wa Mtandao kwa Wanaoanza](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![Utengenezaji wa Wavuti kwa Wanaoanza](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![IoT kwa Wanaoanza](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![Uendelezaji wa XR kwa Wanaoanza](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Mfululizo wa Copilot
-[![Copilot kwa Uandishi wa Pamoja wa AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot kwa Upangaji Programu Shirikishi na AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot kwa C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Safari ya Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## Kupata Msaada
+## Kupata Usaidizi
 
-Ikiwa umekwama au una maswali yoyote kuhusu kujenga programu za AI. Jiunge na wanafunzi wenzao na waendelezaji wenye uzoefu katika mijadala kuhusu MCP. Ni jamii yenye msaada ambapo maswali yanakaribishwa na maarifa yanashirikiwa kwa uhuru.
+Ukikwama au una maswali yoyote kuhusu kutengeneza programu za AI, jiunge na wanafunzi wenzako na wasanidi programu wenye uzoefu katika majadiliano kuhusu MCP. Hili ni jumuiya inayosaidiana ambapo maswali yanakaribishwa na maarifa hushirikishwa kwa uhuru.
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord ya Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Ikiwa una maoni kuhusu bidhaa au makosa wakati wa kujenga tembelea:
+Ikiwa una maoni kuhusu bidhaa au ukikumbana na hitilafu unapoitengeneza, tembelea:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Jukwaa la Wasanidi Programu la Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 

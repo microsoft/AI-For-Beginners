@@ -1,31 +1,31 @@
-# Mifano Rahisi ya AI Kwa Waanzilishi
+# Mifano ya AI Inayofaa kwa Wanaoanza
 
-Karibu! Saraka hii ina mifano rahisi, huru inayokusaidia kuanza na AI na mashine kujifunza. Kila mfano umeundwa kwa urafiki kwa wanaoanza ikiwa na maelezo ya kina na ufafanuzi hatua kwa hatua.
+Karibu! Saraka hii ina mifano rahisi inayojitegemea ili kukusaidia kuanza kutumia AI na ujifunzaji wa mashine. Kila mfano umeandaliwa ili uwe rahisi kwa wanaoanza, ukiwa na maelezo ya kina kwenye msimbo na ufafanuzi wa hatua kwa hatua.
 
 ## 📚 Muhtasari wa Mifano
 
-| Mfano | Maelezo | Ugumu | Masharti |
+| Mfano | Maelezo | Ugumu | Mahitaji ya awali |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Programu yako ya kwanza ya AI - utambuzi rahisi wa mifumo | ⭐ Maanzilishi | Misingi ya Python |
-| [Simple Neural Network](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Tengeneza mtandao wa neva kutoka mwanzo | ⭐⭐ Maanzilishi+ | Python, hisabati ya msingi |
-| [Image Classifier](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Tengeneza waainishi wa picha kwa kutumia mfano uliobobea | ⭐⭐ Maanzilishi+ | Python, numpy |
-| [Text Sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Changanua hisia za maandishi (zaki/ hasi) | ⭐⭐ Maanzilishi+ | Python |
+| [Habari, Dunia ya AI](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Programu yako ya kwanza ya AI - utambuzi rahisi wa ruwaza | ⭐ Mwanzo | Misingi ya Python |
+| [Mtandao Rahisi wa Neva](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Unda mtandao wa neva kuanzia mwanzo | ⭐⭐ Mwanzo+ | Python, hesabu za msingi |
+| [Kiainishi cha Picha](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | ainisha picha kwa kutumia modeli iliyofunzwa awali | ⭐⭐ Mwanzo+ | Python, numpy |
+| [Hisia za Maandishi](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Changanua hisia za maandishi (chanya/hasi) | ⭐⭐ Mwanzo+ | Python |
 
-## 🚀 Kuanzisha
+## 🚀 Kuanza
 
-### Masharti
+### Mahitaji ya awali
 
-Hakikisha umeweka Python (3.8 au juu zaidi inapendekezwa). Toshea vifurushi vinavyohitajika:
+Hakikisha umesakinisha Python (inapendekezwa toleo la 3.8 au la juu zaidi). Sakinisha vifurushi vinavyohitajika:
 
 ```bash
-# Kwa maandishi ya Python
+# For Python scripts
 pip install numpy
 
-# Kwa daftari za Jupyter (kipanga picha)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
-Au tumia mazingira ya conda kutoka mtaala mkuu:
+Au tumia mazingira ya conda kutoka kwenye mtaala mkuu:
 
 ```bash
 conda env create --name ai4beg --file ../environment.yml
@@ -34,50 +34,50 @@ conda activate ai4beg
 
 ### Kuendesha Mifano
 
-**Kwa ajili ya faili za Python (.py):**
+**Kwa hati za Python (faili za .py):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**Kwa ajili ya daftari za Jupyter (.ipynb):**
+**Kwa daftari za Jupyter (faili za .ipynb):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
-## 📖 Njia ya Kujifunza
+## 📖 Mwelekeo wa Kujifunza
 
-Tunapendekeza kufuata mifano kwa mpangilio:
+Tunapendekeza ufuate mifano kwa mpangilio huu:
 
-1. **Anza na "Hello AI World"** - Jifunze misingi ya utambuzi wa mifumo
-2. **Jenga Mtandao Rahisi wa Neva** - Elewa jinsi mitandao ya neva inavyofanya kazi
-3. **Jaribu Waainishi wa Picha** - Tazama AI ikifanya kazi kwa picha halisi
-4. **Changanua Hisia za Maandishi** - Gundua usindikaji wa lugha asilia
+1. **Anza na "Habari, Dunia ya AI"** - Jifunze misingi ya utambuzi wa ruwaza
+2. **Unda Mtandao Rahisi wa Neva** - Elewa jinsi mitandao ya neva inavyofanya kazi
+3. **Jaribu Kiainishi cha Picha** - Tazama AI ikifanya kazi kwa kutumia picha halisi
+4. **Changanua Hisia za Maandishi** - Chunguza uchakataji wa lugha asilia
 
-## 💡 Vidokezo kwa Waanzilishi
+## 💡 Vidokezo kwa Wanaoanza
 
-- **Soma maelezo ya msimbo kwa makini** - Yanaeleza kila mstari hutenda nini
-- **Jaribu mabadiliko!** - Badilisha thamani na uone kinachotokea
-- **Usijali kuelewa kila kitu** - Kujifunza kunachukua muda
-- **Uliza maswali** - Tumia [Bodi ya Majadiliano](https://github.com/microsoft/AI-For-Beginners/discussions)
+- **Soma maoni kwenye msimbo kwa makini** - Yanafafanua kazi ya kila mstari
+- **Fanya majaribio!** - Jaribu kubadilisha thamani na uone kitakachotokea
+- **Usijali kuhusu kuelewa kila kitu** - Kujifunza huchukua muda
+- **Uliza maswali** - Tumia [jukwaa la majadiliano](https://github.com/microsoft/AI-For-Beginners/discussions)
 
-## 🔗 Hatua Zifuatazo
+## 🔗 Hatua Zinazofuata
 
 Baada ya kukamilisha mifano hii, chunguza mtaala mzima:
 - [Utangulizi wa AI](../lessons/1-Intro/README.md)
 - [Mitandao ya Neva](../lessons/3-NeuralNetworks/README.md)
-- [Utambuzi wa Kompyuta](../lessons/4-ComputerVision/README.md)
-- [Usindikaji wa Lugha Asilia](../lessons/5-NLP/README.md)
+- [Uoni wa Kompyuta](../lessons/4-ComputerVision/README.md)
+- [Uchakataji wa Lugha Asilia](../lessons/5-NLP/README.md)
 
 ## 🤝 Kuchangia
 
-Umeona mifano hii ni msaada? Tusaidie kuiboresha:
-- Ripoti matatizo au mapendekezo ya maboresho
-- Ongeza mifano zaidi kwa waanzilishi
-- Boresheni nyaraka na maelezo
+Umeona mifano hii kuwa na manufaa? Tusaidie kuiboresha:
+- Ripoti matatizo au pendekeza maboresho
+- Ongeza mifano zaidi kwa wanaoanza
+- Boresha nyaraka na maoni kwenye msimbo
 
 ---
 
-*Kumbuka: Kila mtaalamu alikuwa mwanzo. Furahia kujifunza! 🎓*
+*Kumbuka: Kila mtaalamu aliwahi kuwa mwanzilishi. Furahia kujifunza!! 🎓*
 
 ---
 

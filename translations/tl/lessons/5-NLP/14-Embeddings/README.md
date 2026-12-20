@@ -1,68 +1,76 @@
-# Embeddings
+# Mga Embedding
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/27)
+## [Pagsusulit bago ang lektura](https://ff-quizzes.netlify.app/en/ai/quiz/27)
 
-Kapag nagsasanay ng mga classifier gamit ang BoW o TF/IDF, gumagamit tayo ng high-dimensional bag-of-words vectors na may habang `vocab_size`, at tahasang kino-convert ang low-dimensional positional representation vectors sa sparse one-hot representation. Gayunpaman, ang one-hot representation na ito ay hindi memory-efficient. Bukod dito, ang bawat salita ay itinuturing na hiwalay sa isa't isa, ibig sabihin, ang one-hot encoded vectors ay hindi nagpapakita ng anumang semantikong pagkakatulad sa pagitan ng mga salita.
+Noong nagsasanay tayo ng mga classifier batay sa BoW o TF/IDF, gumamit tayo ng mga high-dimensional na bag-of-words vector na may habang `vocab_size`, at tahasan tayong nagko-convert mula sa mga low-dimensional na positional representation vector tungo sa sparse na one-hot representation. Gayunman, hindi matipid sa memory ang one-hot na representasyong ito. Bukod dito, itinuturing na magkakahiwalay ang bawat salita; ibig sabihin, hindi naipapakita ng mga one-hot encoded vector ang pagkakahawig ng kahulugan ng mga salita.
 
-Ang ideya ng **embedding** ay ang pagrepresenta ng mga salita gamit ang mas mababang dimensional na dense vectors, na sa isang paraan ay sumasalamin sa semantikong kahulugan ng isang salita. Tatalakayin natin sa susunod kung paano bumuo ng makabuluhang word embeddings, ngunit sa ngayon, isipin muna natin ang embeddings bilang isang paraan upang bawasan ang dimensionality ng word vector.
+Ang ideya ng **embedding** ay katawanin ang mga salita gamit ang mas mababang-dimensional at dense na mga vector na kahit paano ay nagpapakita ng kahulugan ng isang salita. Tatalakayin natin sa susunod kung paano bumuo ng mga makabuluhang word embedding, pero sa ngayon, isipin na lang ang mga embedding bilang paraan para bawasan ang dimensionality ng vector ng isang salita.
 
-Ang embedding layer ay kukuha ng isang salita bilang input, at magbibigay ng output vector na may tinukoy na `embedding_size`. Sa isang banda, ito ay halos katulad ng isang `Linear` layer, ngunit sa halip na kumuha ng one-hot encoded vector, maaari itong kumuha ng word number bilang input, na nagpapahintulot sa atin na maiwasan ang paggawa ng malalaking one-hot-encoded vectors.
+Kaya, tatanggap ang embedding layer ng isang salita bilang input at maglalabas ng output vector na may tinukoy na sukat `embedding_size`. Sa isang banda, kahawig na kahawig ito ng isang `Linear` layer, pero sa halip na tumanggap ng one-hot encoded vector, maaari itong tumanggap ng numero ng salita bilang input, kaya naiiwasan nating gumawa ng malalaking one-hot-encoded vector.
 
-Sa paggamit ng embedding layer bilang unang layer sa ating classifier network, maaari tayong lumipat mula sa bag-of-words patungo sa **embedding bag** model, kung saan una nating kino-convert ang bawat salita sa ating teksto sa kaukulang embedding, at pagkatapos ay kinakalkula ang ilang aggregate function sa lahat ng mga embedding na iyon, tulad ng `sum`, `average`, o `max`.
+Sa paggamit ng embedding layer bilang unang layer sa classifier network natin, maaari tayong lumipat mula sa bag-of-words tungo sa **embedding bag** na modelo, kung saan iko-convert muna natin ang bawat salita sa teksto natin tungo sa katumbas nitong embedding, at pagkatapos ay kakalkulahin ang pinagsama-samang halaga ng lahat ng embedding na iyon, gaya ng `sum`, `average` o `max`.  
 
-![Larawan na nagpapakita ng isang embedding classifier para sa limang sequence words.](../../../../../translated_images/tl/embedding-classifier-example.b77f021a7ee67eee.webp)
+![Larawan ng isang embedding classifier para sa limang salita sa isang sequence.](../../../../../translated_images/tl/embedding-classifier-example.b77f021a7ee67eee.webp)
 
-> Larawan mula sa may-akda
+> Larawan ng may-akda
 
-## ✍️ Mga Ehersisyo: Embeddings
+## ✍️ Mga Ehersisyo: Mga Embedding
 
-Ipagpatuloy ang iyong pag-aaral sa mga sumusunod na notebooks:
-* [Embeddings with PyTorch](EmbeddingsPyTorch.ipynb)
-* [Embeddings TensorFlow](EmbeddingsTF.ipynb)
+Ipagpatuloy ang pag-aaral mo sa mga sumusunod na notebook:
+* [Mga Embedding gamit ang PyTorch](EmbeddingsPyTorch.ipynb)
+* [Mga Embedding gamit ang TensorFlow](EmbeddingsTF.ipynb)
 
-## Semantic Embeddings: Word2Vec
+## Mga Semantic Embedding: Word2Vec
 
-Habang ang embedding layer ay natututo kung paano i-map ang mga salita sa vector representation, ang representation na ito ay hindi kinakailangang may malalim na semantikong kahulugan. Magiging maganda kung makakabuo tayo ng vector representation kung saan ang magkatulad na salita o mga kasingkahulugan ay tumutugma sa mga vectors na malapit sa isa't isa batay sa ilang vector distance (hal. Euclidean distance).
+Bagaman natutunan ng embedding layer na imapa ang mga salita sa representasyong vector, hindi naman nangangahulugang may gaanong semantikong kahulugan ang representasyong ito. Mainam sanang matuto ng representasyong vector kung saan magkalapit ang mga vector ng magkakatulad na salita o kasingkahulugan batay sa ilang distansya ng vector (hal., distansyang Euclidean).
 
-Upang magawa ito, kailangan nating i-pre-train ang ating embedding model sa isang malaking koleksyon ng teksto sa isang partikular na paraan. Ang isang paraan upang magsanay ng semantic embeddings ay tinatawag na [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Ito ay batay sa dalawang pangunahing arkitektura na ginagamit upang makabuo ng distributed representation ng mga salita:
+Para magawa iyon, kailangan nating paunang sanayin ang embedding model natin sa isang malaking koleksiyon ng teksto sa isang partikular na paraan. Ang isang paraan ng pagsasanay ng mga semantic embedding ay tinatawag na [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Nakabatay ito sa dalawang pangunahing arkitektura na ginagamit upang makagawa ng distributed na representasyon ng mga salita:
 
- - **Continuous bag-of-words** (CBoW) — sa arkitekturang ito, sinasanay natin ang modelo upang hulaan ang isang salita mula sa nakapaligid na konteksto. Ibinigay ang ngram $(W_{-2},W_{-1},W_0,W_1,W_2)$, ang layunin ng modelo ay hulaan ang $W_0$ mula sa $(W_{-2},W_{-1},W_1,W_2)$.
- - **Continuous skip-gram** — kabaligtaran ng CBoW. Ang modelo ay gumagamit ng nakapaligid na window ng mga context words upang hulaan ang kasalukuyang salita.
+ - **Continuous bag-of-words** (CBoW) — sa arkitekturang ito, sinasanay natin ang modelo na hulaan ang isang salita batay sa kontekstong nakapaligid dito. Kung ibinigay ang ngram $(W_{-2},W_{-1},W_0,W_1,W_2)$, layunin ng modelo na hulaan ang $W_0$ mula sa $(W_{-2},W_{-1},W_1,W_2)$.
+ - **Skip-gram** binabaligtad ang gawain ng CBoW: ginagamit nito ang kasalukuyang salita upang hulaan ang mga salitang nasa nakapaligid na konteksto nito.
 
-Mas mabilis ang CBoW, habang ang skip-gram ay mas mabagal, ngunit mas mahusay sa pagrepresenta ng mga bihirang salita.
+Mas mabilis ang CBoW, samantalang mas mabagal ang skip-gram, pero mas mahusay itong kumatawan sa mga salitang hindi madalas gamitin.
 
-![Larawan na nagpapakita ng parehong CBoW at Skip-Gram algorithms upang i-convert ang mga salita sa vectors.](../../../../../translated_images/tl/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
+![Larawan ng mga algorithm na CBoW at Skip-Gram na nagko-convert ng mga salita tungo sa mga vector.](../../../../../translated_images/tl/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
-> Larawan mula sa [papel na ito](https://arxiv.org/pdf/1301.3781.pdf)
+> Larawan mula sa [artikulong ito](https://arxiv.org/pdf/1301.3781.pdf)
 
-Ang Word2Vec pre-trained embeddings (pati na rin ang iba pang katulad na mga modelo, tulad ng GloVe) ay maaari ring gamitin bilang kapalit ng embedding layer sa mga neural networks. Gayunpaman, kailangan nating harapin ang mga bokabularyo, dahil ang bokabularyo na ginamit upang i-pre-train ang Word2Vec/GloVe ay malamang na naiiba sa bokabularyo sa ating text corpus. Tingnan ang mga Notebook sa itaas upang makita kung paano malulutas ang problemang ito.
+Maaari ring gamitin ang mga paunang sinanay na embedding ng Word2Vec (kasama ng iba pang katulad na modelo, gaya ng GloVe,) bilang pamalit sa embedding layer sa mga neural network. Gayunman, kailangan nating asikasuhin ang mga bokabularyo, dahil malamang na iba ang bokabularyong ginamit sa paunang pagsasanay ng Word2Vec/at GloVe sa bokabularyo ng corpus ng teksto natin. Tingnan ang mga Notebook sa itaas para malaman kung paano malulutas ang problemang ito.
 
-## Contextual Embeddings
+## Mga Contextual Embedding
 
-Ang isang pangunahing limitasyon ng tradisyunal na pretrained embedding representations tulad ng Word2Vec ay ang problema ng word sense disambiguation. Habang ang pretrained embeddings ay maaaring makuha ang ilang kahulugan ng mga salita sa konteksto, ang bawat posibleng kahulugan ng isang salita ay naka-encode sa parehong embedding. Maaari itong magdulot ng mga problema sa downstream models, dahil maraming salita tulad ng salitang 'play' ay may iba't ibang kahulugan depende sa konteksto kung saan ito ginagamit.
+Isang pangunahing limitasyon ng mga tradisyonal na paunang sinanay na embedding representation gaya ng Word2Vec ay ang problema sa pagtukoy sa kahulugan ng salita batay sa konteksto. Bagaman nakakakuha ng ilang kahulugan ng mga salita sa konteksto ang mga paunang sinanay na embedding, isinasama sa iisang embedding ang lahat ng posibleng kahulugan ng isang salita. Maaari itong magdulot ng mga problema sa mga susunod na modelo, dahil maraming salita, gaya ng 'play', ang may iba't ibang kahulugan depende sa kontekstong pinaggagamitan ng mga ito.
 
-Halimbawa, ang salitang 'play' sa dalawang magkaibang pangungusap na ito ay may magkaibang kahulugan:
+Halimbawa, magkaiba ang kahulugan ng salitang 'play' sa dalawang pangungusap na ito:
 
-- Pumunta ako sa isang **play** sa teatro.
-- Gusto ni John na **maglaro** kasama ang kanyang mga kaibigan.
+- Nanood ako ng isang **dula** sa teatro.
+- Gustong **makipaglaro** ni John sa mga kaibigan niya.
 
-Ang pretrained embeddings sa itaas ay kumakatawan sa parehong mga kahulugan ng salitang 'play' sa parehong embedding. Upang malampasan ang limitasyong ito, kailangan nating bumuo ng embeddings batay sa **language model**, na sinanay sa isang malaking corpus ng teksto, at *alam* kung paano maaaring pagsama-samahin ang mga salita sa iba't ibang konteksto. Ang pagtalakay sa contextual embeddings ay labas sa saklaw ng tutorial na ito, ngunit babalikan natin ito kapag pinag-usapan na ang mga language models sa susunod na bahagi ng kurso.
+Kinakatawan ng mga paunang sinanay na embedding sa itaas ang dalawang kahulugang ito ng salitang 'play' gamit ang iisang embedding. Para malampasan ang limitasyong ito, kailangan nating bumuo ng mga embedding batay sa **language model**, na sinanay sa malaking corpus ng teksto at *nakaaalam* kung paano pagsamahin ang mga salita sa iba't ibang konteksto. Hindi saklaw ng tutorial na ito ang pagtalakay sa mga contextual embedding, pero babalikan natin ang mga ito kapag pinag-uusapan na natin ang mga language model sa bandang huli ng kurso.
 
 ## Konklusyon
 
-Sa araling ito, natutunan mo kung paano bumuo at gumamit ng embedding layers sa TensorFlow at Pytorch upang mas mahusay na maipakita ang semantikong kahulugan ng mga salita.
+Sa araling ito, natuklasan mo kung paano bumuo at gumamit ng mga embedding layer sa TensorFlow at Pytorch upang mas maipakita ang mga kahulugang semantiko ng mga salita.
 
 ## 🚀 Hamon
 
-Ang Word2Vec ay ginamit sa ilang mga kawili-wiling aplikasyon, kabilang ang paggawa ng mga liriko ng kanta at tula. Tingnan ang [artikulong ito](https://www.politetype.com/blog/word2vec-color-poems) na nagpapaliwanag kung paano ginamit ng may-akda ang Word2Vec upang makabuo ng tula. Panoorin din ang [video na ito ni Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) upang matuklasan ang ibang paliwanag ng teknik na ito. Pagkatapos, subukang ilapat ang mga teknik na ito sa sarili mong text corpus, marahil mula sa Kaggle.
+Ginamit ang Word2Vec sa ilang kawili-wiling aplikasyon, kabilang ang pagbuo ng mga liriko ng kanta at tula. Tingnan ang [artikulong ito](https://www.politetype.com/blog/word2vec-color-poems) na nagpapaliwanag kung paano ginamit ng may-akda ang Word2Vec upang bumuo ng tula. Panoorin din ang [video na ito ni Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) para malaman ang ibang paliwanag sa paraang ito. Pagkatapos, subukang gamitin ang mga paraang ito sa sarili mong corpus ng teksto, marahil mula sa Kaggle.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/28)
+## Opsyonal na Karagdagang Gawain: Ihambing ang mga Embedding sa Sarili Mong Computer
 
-## Review at Pag-aaral sa Sarili
+Kung gusto mong makita ang isang modernong embedding model na katabi ng karaniwang bag of words, subukan ang opsyonal na [Paghahambing ng mga Embedding gamit ang Lokal na Modelo](../../X-Extras/X4-Embeddings/README.md) lab. Nagpapatakbo ito ng maliit na modelo gamit ang Foundry Local sa sarili mong computer, hindi nangangailangan ng account o key, at nagda-download ng humigit-kumulang 495 MB kung sasang-ayon ka. Walang ibang bahagi ng kurso ang nakadepende rito.
 
-Basahin ang papel na ito tungkol sa Word2Vec: [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/pdf/1301.3781.pdf)
+## [Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ai/quiz/28)
 
-## [Takdang-Aralin: Notebooks](assignment.md)
+## Pagbabalik-aral at Sariling Pag-aaral
+
+Basahin ang artikulong ito tungkol sa Word2Vec: [Mahusay na Pagtatantiya ng mga Representasyon ng Salita sa Vector Space](https://arxiv.org/pdf/1301.3781.pdf)
+
+## [Takdang-aralin: Mga Notebook](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

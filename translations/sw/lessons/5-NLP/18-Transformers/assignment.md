@@ -1,6 +1,10 @@
-# Kazi: Transformers
+# Zoezi: Transformers
 
-Fanya majaribio na Transformers kwenye HuggingFace! Jaribu baadhi ya skripti wanazotoa ili kufanya kazi na mifano mbalimbali inayopatikana kwenye tovuti yao: https://huggingface.co/docs/transformers/run_scripts. Jaribu mojawapo ya seti zao za data, kisha leta moja yako kutoka kwenye mtaala huu au kutoka Kaggle na uone kama unaweza kuzalisha maandishi ya kuvutia. Tengeneza daftari la maelezo na matokeo yako.
+Fanya majaribio na Transformers kwenye HuggingFace! Jaribu baadhi ya hati wanazotoa ili kufanya kazi na miundo mbalimbali inayopatikana kwenye tovuti yao: https://huggingface.co/docs/transformers/run_scripts. Jaribu mojawapo ya seti zao za data, kisha leta yako mwenyewe kutoka kwenye mtaala huu au Kaggle na uone kama unaweza kuzalisha maandishi ya kuvutia. Tengeneza daftari lenye matokeo yako.
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

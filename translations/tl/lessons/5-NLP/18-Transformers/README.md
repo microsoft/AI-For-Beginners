@@ -1,112 +1,116 @@
-# Mga Mekanismo ng Atensyon at Transformers
+# Mga Mekanismo ng Atensyon at mga Transformer
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/35)
+## [Pagsusulit bago ang leksiyon](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-Isa sa pinakamahalagang problema sa larangan ng NLP ay ang **machine translation**, isang mahalagang gawain na nasa likod ng mga tool tulad ng Google Translate. Sa seksyong ito, magtutuon tayo sa machine translation, o, sa mas pangkalahatan, sa anumang *sequence-to-sequence* na gawain (na tinatawag ding **sentence transduction**).
+Isa sa pinakamahahalagang problema sa larangan ng NLP ay **pagsasalin ng makina**, isang mahalagang gawaing pinagbabatayan ng mga tool gaya ng Google Translate. Sa bahaging ito, pagtutuunan natin ng pansin ang pagsasalin ng makina o, sa mas pangkalahatan, ang anumang *sequence-to-sequence* gawain (na tinatawag ding **sentence transduction**).
 
-Sa RNNs, ang sequence-to-sequence ay ipinatutupad gamit ang dalawang recurrent networks, kung saan ang isang network, ang **encoder**, ay nagko-collapse ng input sequence sa isang hidden state, habang ang isa pang network, ang **decoder**, ay nag-u-unroll ng hidden state na ito sa isang isinaling resulta. May ilang problema sa ganitong paraan:
+Sa mga RNN, ipinapatupad ang sequence-to-sequence gamit ang dalawang recurrent network, kung saan ang isang network, ang **encoder**, ay nagko-compress ng input sequence bilang isang hidden state, samantalang ang isa pang network, ang **decoder**, ay naglaladlad sa hidden state na ito upang maging isinaling resulta. May ilang problema sa paraang ito:
 
-* Ang huling estado ng encoder network ay nahihirapang alalahanin ang simula ng isang pangungusap, na nagdudulot ng mababang kalidad ng modelo para sa mahahabang pangungusap.
-* Ang lahat ng salita sa isang sequence ay may parehong epekto sa resulta. Sa realidad, gayunpaman, may mga partikular na salita sa input sequence na mas may epekto sa mga sequential outputs kaysa sa iba.
+* Nahihirapang tandaan ng huling state ng encoder network ang simula ng pangungusap, kaya hindi maganda ang kalidad ng modelo para sa mahahabang pangungusap
+* Pare-pareho ang epekto ng lahat ng salita sa isang sequence sa resulta. Gayunman, sa aktuwal, kadalasang mas malaki ang epekto ng ilang partikular na salita sa input sequence sa mga sunod-sunod na output kaysa sa iba.
 
-Ang **Attention Mechanisms** ay nagbibigay ng paraan upang timbangin ang contextual na epekto ng bawat input vector sa bawat output prediction ng RNN. Ang paraan ng pagpapatupad nito ay sa pamamagitan ng paglikha ng mga shortcut sa pagitan ng mga intermediate states ng input RNN at output RNN. Sa ganitong paraan, kapag gumagawa ng output symbol y<sub>t</sub>, isasaalang-alang natin ang lahat ng input hidden states h<sub>i</sub>, na may iba't ibang weight coefficients &alpha;<sub>t,i</sub>.
+**Nagbibigay ang mga mekanismo ng atensyon** ng paraan para timbangin ang kontekstuwal na epekto ng bawat input vector sa bawat hula ng output ng RNN. Ipinapatupad ito sa pamamagitan ng paggawa ng mga shortcut sa pagitan ng mga intermediate state ng input RNN at output RNN. Sa ganitong paraan, kapag bumubuo ng output symbol na y<sub>t</sub>, isasaalang-alang natin ang lahat ng input hidden state na h<sub>i</sub>, na may magkakaibang weight coefficient &alpha;<sub>t,i</sub>.
 
-![Larawan na nagpapakita ng encoder/decoder model na may additive attention layer](../../../../../translated_images/tl/encoder-decoder-attention.7a726296894fb567.webp)
+![Larawang nagpapakita ng encoder/decoder model na may additive attention layer](../../../../../translated_images/tl/encoder-decoder-attention.7a726296894fb567.webp)
 
-> Ang encoder-decoder model na may additive attention mechanism sa [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), mula sa [blog post na ito](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> Ang encoder-decoder model na may additive attention mechanism mula sa [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), na sinipi mula sa [blog post na ito](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-Ang attention matrix {&alpha;<sub>i,j</sub>} ay kumakatawan sa antas kung paano ang ilang input words ay may papel sa pagbuo ng isang partikular na salita sa output sequence. Narito ang isang halimbawa ng ganitong matrix:
+Ang attention matrix {&alpha;<sub>i,j</sub>} ay kakatawan sa antas ng papel ng ilang input na salita sa pagbuo ng isang partikular na salita sa output sequence. Narito sa ibaba ang isang halimbawa ng ganitong matrix:
 
-![Larawan na nagpapakita ng sample alignment na natagpuan ng RNNsearch-50, mula sa Bahdanau - arviz.org](../../../../../translated_images/tl/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Larawan ng halimbawang alignment na natagpuan ng RNNsearch-50, mula sa Bahdanau - arviz.org](../../../../../translated_images/tl/bahdanau-fig3.09ba2d37f202a6af.webp)
 
 > Larawan mula sa [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Fig.3)
 
-Ang mga mekanismo ng atensyon ay responsable para sa karamihan ng kasalukuyan o malapit sa kasalukuyang state-of-the-art sa NLP. Gayunpaman, ang pagdaragdag ng atensyon ay lubos na nagpapataas ng bilang ng mga parameter ng modelo na nagdulot ng mga isyu sa scaling sa RNNs. Ang isang pangunahing limitasyon ng scaling RNNs ay ang recurrent na kalikasan ng mga modelo na nagpapahirap sa pag-batch at pag-parallelize ng training. Sa isang RNN, ang bawat elemento ng isang sequence ay kailangang iproseso sa sunud-sunod na pagkakasunod-sunod na nangangahulugan na hindi ito madaling ma-parallelize.
+Malaki ang naging ambag ng mga mekanismo ng atensyon sa kasalukuyan o halos kasalukuyang state of the art sa NLP. Gayunman, lubhang pinapataas ng pagdaragdag ng atensyon ang bilang ng mga parameter ng modelo, na nagdulot ng mga problema sa pag-scale ng mga RNN. Isang pangunahing limitasyon sa pag-scale ng mga RNN ay dahil sa recurrent na katangian ng mga modelo, mahirap i-batch at i-parallelize ang pagsasanay. Sa isang RNN, kailangang iproseso nang sunod-sunod ang bawat elemento ng sequence, kaya hindi ito madaling ma-parallelize.
 
-![Encoder Decoder na may Atensyon](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Binabasa ng encoder ang mga karakter na Tsino habang inilalabas ng decoder ang pariralang Ingles na “Knowledge is power.”](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
-> Larawan mula sa [Google's Blog](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
+> Larawan mula sa [Blog ng Google](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-Ang paggamit ng mga mekanismo ng atensyon na sinamahan ng limitasyong ito ay humantong sa paglikha ng mga State-of-the-Art Transformer Models na kilala at ginagamit natin ngayon tulad ng BERT at Open-GPT3.
+Ang pagsasama ng mga mekanismo ng atensyon sa limitasyong ito ang humantong sa paglikha ng mga Transformer model na alam at ginagamit natin ngayon, mula sa BERT (2018) hanggang sa pamilya ng malalaking language model na GPT.
 
-## Mga Transformer Models
+## Mga Transformer model
 
-Isa sa mga pangunahing ideya sa likod ng transformers ay ang pag-iwas sa sunud-sunod na kalikasan ng RNNs at ang paglikha ng isang modelong maaaring ma-parallelize sa panahon ng training. Ito ay nakamit sa pamamagitan ng pagpapatupad ng dalawang ideya:
+Isa sa mga pangunahing ideya sa likod ng mga transformer ay iwasan ang sunod-sunod na katangian ng mga RNN at gumawa ng modelong maaaring i-parallelize habang sinasanay. Nakakamit ito sa pamamagitan ng pagpapatupad ng dalawang ideya:
 
 * positional encoding
-* paggamit ng self-attention mechanism upang makuha ang mga pattern sa halip na RNNs (o CNNs) (kaya't ang papel na nagpapakilala sa transformers ay tinatawag na *[Attention is all you need](https://arxiv.org/abs/1706.03762)*)
+* paggamit ng self-attention mechanism para makuha ang mga pattern sa halip na mga RNN (o mga CNN) (kaya pinamagatan ang papel na nagpapakilala sa mga transformer na *[Attention is all you need](https://arxiv.org/abs/1706.03762)*
 
 ### Positional Encoding/Embedding
 
-Ang ideya ng positional encoding ay ang mga sumusunod. 
-1. Kapag gumagamit ng RNNs, ang relatibong posisyon ng mga token ay kinakatawan ng bilang ng mga hakbang, at sa gayon ay hindi kailangang tahasang kinakatawan. 
-2. Gayunpaman, kapag lumipat tayo sa atensyon, kailangan nating malaman ang relatibong posisyon ng mga token sa loob ng isang sequence. 
-3. Upang makuha ang positional encoding, dinaragdagan natin ang ating sequence ng mga token ng isang sequence ng mga posisyon ng token sa sequence (hal., isang sequence ng mga numero 0,1, ...).
-4. Pagkatapos ay pinaghahalo natin ang posisyon ng token sa isang token embedding vector. Upang i-transform ang posisyon (integer) sa isang vector, maaari tayong gumamit ng iba't ibang mga pamamaraan:
+Ganito ang ideya ng positional encoding. 
+1. Kapag gumagamit ng mga RNN, kinakatawan ang relatibong posisyon ng mga token sa bilang ng mga hakbang, kaya hindi na kailangang katawanin ito nang tahasan. 
+2. Gayunman, kapag lumipat tayo sa atensyon, kailangan nating malaman ang relatibong posisyon ng mga token sa loob ng isang sequence. 
+3. Para makuha ang positional encoding, dinaragdagan natin ang sequence ng mga token ng sequence ng mga posisyon ng mga token sa sequence (ibig sabihin, isang sequence ng mga numerong 0, 1, 2, ...; nagsisimulang magbilang sa 1 ang larawan sa ibaba, at pareho lang ang bisa nito).
+4. Pagkatapos, pinagsasama natin ang posisyon ng token at ang vector embedding ng token. Para gawing vector ang posisyon (integer) , maaari tayong gumamit ng iba't ibang paraan:
 
-* Trainable embedding, katulad ng token embedding. Ito ang pamamaraang isinasaalang-alang natin dito. Nag-a-apply tayo ng embedding layers sa parehong mga token at kanilang mga posisyon, na nagreresulta sa embedding vectors na may parehong dimensyon, na pagkatapos ay pinagsasama natin.
-* Fixed position encoding function, tulad ng iminungkahi sa orihinal na papel.
+* Trainable embedding, na katulad ng token embedding. Ito ang paraang isasaalang-alang natin dito. Naglalapat tayo ng mga embedding layer sa mga token at sa mga posisyon ng mga ito, na nagreresulta sa mga embedding vector na magkakapareho ang dimensyon at saka natin pinagsasama sa pamamagitan ng pagdaragdag.
+* Fixed position encoding function, gaya ng iminungkahi sa orihinal na papel.
 
-<img src="../../../../../translated_images/tl/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/tl/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
 > Larawan ng may-akda
 
-Ang resulta na nakukuha natin sa positional embedding ay nag-e-embed sa parehong orihinal na token at ang posisyon nito sa loob ng isang sequence.
+Sa pamamagitan ng positional embedding, parehong na-e-embed ang orihinal na token at ang posisyon nito sa loob ng sequence.
 
 ### Multi-Head Self-Attention
 
-Susunod, kailangan nating makuha ang ilang mga pattern sa loob ng ating sequence. Upang gawin ito, gumagamit ang transformers ng **self-attention** mechanism, na mahalagang atensyon na inilapat sa parehong sequence bilang input at output. Ang pag-aapply ng self-attention ay nagbibigay-daan sa atin na isaalang-alang ang **context** sa loob ng pangungusap, at makita kung aling mga salita ang magkakaugnay. Halimbawa, pinapayagan tayo nitong makita kung aling mga salita ang tinutukoy ng mga coreferences, tulad ng *it*, at isaalang-alang din ang konteksto:
+Sunod, kailangan nating makuha ang ilang pattern sa loob ng ating sequence. Para magawa ito, gumagamit ang mga transformer ng **self-attention** mechanism, na sa esensiya ay atensyong inilalapat sa parehong sequence bilang input at output. Sa paggamit ng self-attention, naisasama natin sa pagsasaalang-alang ang **konteksto** sa loob ng pangungusap, at nakikita natin kung aling mga salita ang magkakaugnay. Halimbawa, nakikita nito kung aling mga salita ang tinutukoy ng mga coreference, gaya ng *it*, at naisasama rin sa pagsasaalang-alang ang konteksto:
 
-![](../../../../../translated_images/tl/CoreferenceResolution.861924d6d384a7d6.webp)
+![Sa “The animal didn't cross the street because it was too tired,” pinakamalakas ang atensyon mula sa “it” sa “animal.” Kapag pinalitan ang “tired” ng “wide,” pinakamalakas naman ito sa “street.”](../../../../../translated_images/tl/CoreferenceResolution.861924d6d384a7d6.webp)
 
 > Larawan mula sa [Google Blog](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-Sa transformers, gumagamit tayo ng **Multi-Head Attention** upang bigyan ang network ng kakayahang makuha ang iba't ibang uri ng dependencies, hal. long-term vs. short-term word relations, co-reference vs. iba pa, atbp.
+Sa mga transformer, ginagamit natin ang **Multi-Head Attention** para mabigyan ang network ng kakayahang makakuha ng ilang magkakaibang uri ng dependency, halimbawa, ugnayan ng mga salita sa maikli at mahabang panahon, co-reference o iba pa, atbp.
 
-[TensorFlow Notebook](TransformersTF.ipynb) ay naglalaman ng higit pang detalye sa pagpapatupad ng transformer layers.
+[TensorFlow Notebook](TransformersTF.ipynb) ay naglalaman ng mas marami pang detalye tungkol sa pagpapatupad ng mga transformer layer.
 
 ### Encoder-Decoder Attention
 
-Sa transformers, ginagamit ang atensyon sa dalawang lugar:
+Sa mga transformer, ginagamit ang atensyon sa dalawang lugar:
 
-* Upang makuha ang mga pattern sa loob ng input text gamit ang self-attention
-* Upang magsagawa ng sequence translation - ito ang attention layer sa pagitan ng encoder at decoder.
+* Para makuha ang mga pattern sa loob ng input text gamit ang self-attention
+* Para magsagawa ng pagsasalin ng sequence—ito ang attention layer sa pagitan ng encoder at decoder.
 
-Ang encoder-decoder attention ay halos katulad ng attention mechanism na ginagamit sa RNNs, tulad ng inilarawan sa simula ng seksyong ito. Ang animated na diagram na ito ay nagpapaliwanag ng papel ng encoder-decoder attention.
+Halos kapareho ng attention mechanism na ginagamit sa mga RNN ang encoder-decoder attention, gaya ng inilarawan sa simula ng bahaging ito. Ipinapaliwanag ng animated na diagram na ito ang papel ng encoder-decoder attention.
 
-![Animated GIF na nagpapakita kung paano isinasagawa ang mga evaluations sa transformer models.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![Animated GIF na nagpapakita kung paano isinasagawa ang mga pagsusuri sa mga transformer model.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Dahil ang bawat input position ay na-map nang independyente sa bawat output position, mas mahusay na ma-parallelize ng transformers kaysa sa RNNs, na nagbibigay-daan sa mas malalaking at mas expressive na language models. Ang bawat attention head ay maaaring gamitin upang matutunan ang iba't ibang relasyon sa pagitan ng mga salita na nagpapabuti sa mga downstream Natural Language Processing tasks.
+Dahil hiwalay na minamapa ang bawat posisyon ng input sa bawat posisyon ng output, mas mahusay mag-parallelize ang mga transformer kaysa sa mga RNN, kaya nakakagawa ng mas malalaki at mas malawak ang kakayahang mga language model. Magagamit ang bawat attention head para matutuhan ang iba't ibang ugnayan ng mga salita na nagpapahusay sa mga kasunod na gawain sa Natural Language Processing.
 
 ## BERT
 
-Ang **BERT** (Bidirectional Encoder Representations from Transformers) ay isang napakalaking multi-layer transformer network na may 12 layers para sa *BERT-base*, at 24 para sa *BERT-large*. Ang modelo ay unang pre-trained sa isang malaking corpus ng text data (WikiPedia + mga libro) gamit ang unsupervised training (pagpredikta ng mga masked words sa isang pangungusap). Sa panahon ng pre-training, ang modelo ay sumisipsip ng makabuluhang antas ng pag-unawa sa wika na maaaring magamit sa iba pang mga dataset gamit ang fine tuning. Ang prosesong ito ay tinatawag na **transfer learning**.
+**Ang BERT** (Bidirectional Encoder Representations from Transformers) ay isang napakalaking multi-layer transformer network na may 12 layer para sa *BERT-base*, at 24 para sa *BERT-large*. Paunang sinasanay ang modelo gamit ang malaking korpus ng tekstong datos (WikiPedia + mga aklat) sa pamamagitan ng unsupervised training (sa paghula sa mga nakamaskarang salita sa isang pangungusap). Sa paunang pagsasanay, nakakakuha ang modelo ng malawak na pag-unawa sa wika, na maaari nang gamitin sa iba pang dataset sa pamamagitan ng fine-tuning. Tinatawag ang prosesong ito na **transfer learning**.
 
-![larawan mula sa http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/tl/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![Tumatanggap ang BERT ng pangungusap na may nakamaskarang salita at hinuhulaan ang salita mula sa output sa nakamaskarang posisyon.](../../../../../translated_images/tl/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
-> Larawan [source](http://jalammar.github.io/illustrated-bert/)
+> Larawan [pinagmulan](http://jalammar.github.io/illustrated-bert/)
 
-## ✍️ Mga Ehersisyo: Transformers
+## ✍️ Mga ehersisyo: Transformers
 
-Ipagpatuloy ang iyong pag-aaral sa mga sumusunod na notebooks:
+Ipagpatuloy ang pag-aaral gamit ang mga sumusunod na notebook:
 
 * [Transformers sa PyTorch](TransformersPyTorch.ipynb)
 * [Transformers sa TensorFlow](TransformersTF.ipynb)
 
 ## Konklusyon
 
-Sa araling ito, natutunan mo ang tungkol sa Transformers at Attention Mechanisms, mga mahahalagang tool sa NLP toolbox. Maraming mga variation ng Transformer architectures kabilang ang BERT, DistilBERT, BigBird, OpenGPT3, at iba pa na maaaring i-fine tune. Ang [HuggingFace package](https://github.com/huggingface/) ay nagbibigay ng repository para sa pag-train ng marami sa mga architecture na ito gamit ang parehong PyTorch at TensorFlow.
+Sa araling ito, natutuhan mo ang tungkol sa mga Transformer at mekanismo ng atensyon, na pawang mahahalagang tool sa toolbox ng NLP. Maraming baryasyon ng mga arkitektura ng Transformer, kabilang ang BERT, DistilBERT, BigBird, GPT at iba pa, na maaaring i-fine-tune. Ang [HuggingFace package](https://github.com/huggingface/) ay nagbibigay ng repository para sa pagsasanay ng marami sa mga arkitekturang ito gamit ang PyTorch. Hindi na sinusuportahan ng Transformers v5 ang TensorFlow, kaya ang [TensorFlow notebook](TransformersTF.ipynb) ay nagpapatupad ng transformer block gamit ang Keras at hindi gumagamit ng mga modelo ng Hugging Face.
 
 ## 🚀 Hamon
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/36)
+## [Pagsusulit pagkatapos ng leksiyon](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-* [Blog post](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), na nagpapaliwanag sa klasikong [Attention is all you need](https://arxiv.org/abs/1706.03762) na papel tungkol sa transformers.
-* [Isang serye ng mga blog post](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) tungkol sa transformers, na nagpapaliwanag sa architecture nang detalyado.
+* [Blog post](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), na nagpapaliwanag sa klasikong papel na [Attention is all you need](https://arxiv.org/abs/1706.03762) tungkol sa mga transformer.
+* [Serye ng mga blog post](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) tungkol sa mga transformer, na nagpapaliwanag nang detalyado sa arkitektura.
 
-## [Assignment](assignment.md)
+## [Takdang-aralin](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

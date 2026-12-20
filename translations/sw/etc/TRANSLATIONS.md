@@ -1,36 +1,35 @@
-# Changia kwa kutafsiri masomo
+# Tafsiri
 
-Tunakaribisha tafsiri za masomo katika mtaala huu!
+Tafsiri zote za AI for Beginners hukamilishwa kiotomatiki na [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) kutoka kwenye chanzo cha Kiingereza. Watu hawatafsiri masomo kwa mkono katika hazina hii.
 
-## Miongozo
+## Tafadhali usifanye mabadiliko ya mikono
 
-Kuna folda katika kila folda ya somo na folda ya utangulizi wa somo ambazo zina faili za markdown zilizotafsiriwa.
+Usitengeneze, kuhariri, kubadilisha jina, kuhamisha au kufuta faili katika maeneo haya:
 
-> Kumbuka, tafadhali usitafsiri msimbo wowote katika faili za sampuli za msimbo; vitu pekee vya kutafsiri ni README, kazi, na maswali ya majaribio. Asante!
+- `translations/` na `translated_images/` kwenye mzizi wa hazina.
+- Folda nyingine yoyote inayoitwa `translations`, ikijumuisha `etc/quiz-app/src/assets/translations/`. Folda hiyo pia ina data ya maswali ya jaribio iliyotengenezwa kwa Kiingereza.
+- Faili yoyote ambayo jina lake lina msimbo wa lugha, kama vile `README.ja.md`.
 
-Faili zilizotafsiriwa zinapaswa kufuata muundo huu wa majina:
+Mtafsiri hutengeneza upya faili hizi kutoka kwenye chanzo cha Kiingereza, kwa hivyo mabadiliko ya mkono hubatilishwa na lugha hizo hutofautiana. Ombi la kuvuta linalozibadilisha hufungwa pamoja na kiungo cha ukurasa huu.
 
-**README._[language]_.md**
+## Badala yake cha kufanya
 
-ambapo _[language]_ ni kifupi cha herufi mbili cha lugha kinachofuata kiwango cha ISO 639-1 (mfano `README.es.md` kwa Kihispania na `README.nl.md` kwa Kiholanzi).
+| Umepata | Cha kufanya |
+|---|---|
+| Hitilafu katika somo la Kiingereza, daftari, kazi au swali la jaribio | Sahihisha chanzo cha Kiingereza katika ombi la kuvuta hapa. Tafsiri zitasasishwa kiotomatiki. Tazama [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Maneno yasiyo sahihi au yasiyo ya kawaida, umbizo lililoharibika au maandishi ambayo hayajatafsiriwa katika lugha moja | Fungua suala katika [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) na utumie fomu ya **Maoni kuhusu tafsiri** . |
+| Ombi la lugha mpya | Fungua suala katika Azure/co-op-translator na utumie fomu ya **Ombi la usaidizi wa lugha** . Orodha ya [lugha zinazotumika](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) imeorodheshwa hapo. |
+| Jaribio katika programu ya jaribio linaonekana kuwa na hitilafu au limepitwa na wakati | Hariri chanzo cha Kiingereza `etc/quiz-src/questions-en.txt` na utaje hilo katika ombi la kuvuta, ili msimamizi aweze kutengeneza upya data ya jaribio. |
 
-**assignment._[language]_.md**
+## Pakua kozi bila tafsiri
 
-Sawa na README, tafadhali tafsiri pia kazi.
+Tafsiri zinajumuisha faili nyingi katika hazina hii. Ili ku-clone bila hizo, tumia sparse checkout katika sehemu ya "Multi-Language Support" ya [README](../README.md).
 
-**Maswali ya Majaribio**
+Asante kwa kuwasaidia wanafunzi wote, katika kila lugha.
 
-1. Ongeza tafsiri yako kwenye programu ya maswali ya majaribio kwa kuongeza faili hapa: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, kwa kufuata muundo sahihi wa majina (en.json, fr.json). **Tafadhali usibadilisha maneno 'true' au 'false' hata hivyo. Asante!**
+---
 
-2. Ongeza msimbo wa lugha yako kwenye menyu kunjuzi katika faili ya App.vue ya programu ya maswali ya majaribio.
-
-3. Hariri [faili ya index.js ya tafsiri za programu ya maswali ya majaribio](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) ili kuongeza lugha yako.
-
-4. Hatimaye, hariri VIUNGO VYOTE vya maswali ya majaribio katika faili zako za README.md zilizotafsiriwa ili kuelekeza moja kwa moja kwenye jaribio lako lililotafsiriwa: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 inakuwa https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**ASANTE**
-
-Tunathamini sana juhudi zako!
-
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

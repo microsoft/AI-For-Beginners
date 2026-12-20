@@ -1,49 +1,49 @@
-# Kuanza na Mtaala huu
+# Kuanza kutumia Mtaala huu
 
 ## Je, wewe ni mwanafunzi?
 
-Anza na rasilimali zifuatazo:
+Anza kwa kutumia nyenzo zifuatazo:
 
-* [Ukurasa wa Student Hub](https://docs.microsoft.com/learn/student-hub?WT.mc_id=academic-77998-cacaste) Kwenye ukurasa huu, utapata rasilimali za wanaoanza, vifurushi vya wanafunzi, na hata njia za kupata vocha ya cheti bila malipo. Huu ni ukurasa ambao unapaswa kuhifadhi na kuangalia mara kwa mara kwani tunabadilisha maudhui angalau kila mwezi.
-* [Microsoft Student Learn ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Jiunge na jamii ya kimataifa ya mabalozi wa wanafunzi, hii inaweza kuwa njia yako ya kuingia Microsoft.
+* [Ukurasa wa Student Hub](https://learn.microsoft.com/training/student-hub/?WT.mc_id=academic-77998-cacaste) Chunguza nyenzo za kujifunzia na fursa kwa wanafunzi. Matoleo na vigezo vya kustahiki vinaweza kubadilika, kwa hivyo angalia maelezo kwenye tovuti.
+* [Microsoft Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Jifunze kuhusu jumuiya ya wanafunzi wanaoshiriki maarifa ya kiufundi na kuwasaidia wengine kujifunza.
 
-**Wanafunzi**, kuna njia kadhaa za kutumia mtaala huu. Kwanza kabisa, unaweza kusoma maandishi na kuangalia moja kwa moja msimbo kwenye GitHub. Ikiwa unataka kuendesha msimbo katika mojawapo ya daftari - [soma maelekezo yetu](./how-to-run.md), na pata ushauri zaidi kuhusu jinsi ya kufanya hivyo [katika chapisho hili la blogu](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+**Wanafunzi**, kuna njia kadhaa za kutumia mtaala. Kwanza, unaweza kusoma tu maandishi na kuangalia msimbo moja kwa moja kwenye GitHub. Ikiwa ungependa kuendesha msimbo katika daftari zozote - [soma maagizo yetu](./how-to-run.md), na upate ushauri zaidi kuhusu jinsi ya kufanya hivyo [katika chapisho hili la blogu](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-> **Note**: [Maelekezo ya jinsi ya kuendesha msimbo katika mtaala huu](./how-to-run.md)
+> **Kumbuka**: [Maagizo ya jinsi ya kuendesha msimbo katika mtaala huu](./how-to-run.md)
 
 ## Kujisomea
 
-Hata hivyo, ikiwa ungependa kuchukua kozi kama mradi wa kujisomea, tunapendekeza uweke nakala ya repo nzima kwenye akaunti yako ya GitHub na ukamilishe mazoezi peke yako au na kikundi:
+Hata hivyo, ikiwa ungependa kusoma kozi hii kama mradi wa kujisomea, tunapendekeza utengeneze fork ya hazina nzima kwenye akaunti yako ya GitHub na ukamilishe mazoezi mwenyewe au pamoja na kikundi:
 
-* Anza na jaribio la awali la somo.
+* Anza kwa kujibu chemsha bongo ya kabla ya somo.
 * Soma maandishi ya utangulizi ya somo.
-* Ikiwa somo lina daftari za ziada, pitia, ukisoma na kuendesha msimbo. Ikiwa daftari za TensorFlow na PyTorch zinapatikana, unaweza kuzingatia moja kati yao - chagua mfumo unaoupenda.
-* Daftari mara nyingi zina changamoto ambazo zinahitaji ubadilishe msimbo kidogo ili kujaribu.
-* Fanya jaribio la baada ya somo.
-* Ikiwa kuna maabara iliyounganishwa na moduli - kamilisha kazi hiyo.
-* Tembelea [Bodi ya Majadiliano](https://github.com/microsoft/AI-For-Beginners/discussions) ili "kujifunza kwa sauti".
+* Ikiwa somo lina madaftari ya ziada, yapitie huku ukisoma na kutekeleza msimbo. Ikiwa madaftari ya TensorFlow na PyTorch yametolewa, unaweza kuzingatia mojawapo - chagua mfumo unaoupenda.
+* Mara nyingi madaftari huwa na baadhi ya changamoto zinazohitaji ubadilishe msimbo kidogo ili kufanya majaribio.
+* Jibu chemsha bongo ya baada ya somo.
+* Ikiwa moduli ina zoezi la vitendo - kamilisha kazi hiyo.
+* Tembelea [Jukwaa la majadiliano](https://github.com/microsoft/AI-For-Beginners/discussions) ili "ujifunze kwa sauti".
 
-> Kwa masomo zaidi, tunapendekeza kufuata moduli na njia za kujifunza za [Microsoft Learn](https://docs.microsoft.com/en-us/users/dmitrysoshnikov-9132/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste).
+> Kwa masomo zaidi, tunapendekeza ufuate hizi [Microsoft Learn](https://learn.microsoft.com/en-us/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste) moduli na njia za kujifunza.
 
-**Walimu**, tumetoa [mapendekezo kadhaa](./for-teachers.md) kuhusu jinsi ya kutumia mtaala huu.
+**Walimu**, tume [jumuisha baadhi ya mapendekezo](./for-teachers.md) kuhusu jinsi ya kutumia mtaala huu.
 
 ---
 
-## Pedagogia
+## Mbinu za ufundishaji
 
-Tumechagua kanuni mbili za kipedagogia wakati wa kuunda mtaala huu: kuhakikisha kuwa ni wa vitendo **unaotegemea miradi** na kwamba unajumuisha **majaribio ya mara kwa mara**.
+Tumechagua misingi miwili ya ufundishaji tulipokuwa tukitengeneza mtaala huu: kuhakikisha kuwa una matumizi ya vitendo **unaotegemea miradi** na kwamba unajumuisha **chemsha bongo za mara kwa mara.**.
 
-Kwa kuhakikisha kuwa maudhui yanalingana na miradi, mchakato unakuwa wa kuvutia zaidi kwa wanafunzi na uhifadhi wa dhana utaongezeka. Aidha, jaribio la hatari ndogo kabla ya darasa linaweka nia ya mwanafunzi kuelekea kujifunza mada, wakati jaribio la pili baada ya darasa linahakikisha uhifadhi zaidi. Mtaala huu uliundwa kuwa rahisi na wa kufurahisha na unaweza kuchukuliwa kwa ukamilifu au kwa sehemu. Miradi huanza kidogo na kuwa ngumu zaidi mwishoni mwa mzunguko wa wiki 12.
+Kwa kuhakikisha kuwa maudhui yanaendana na miradi, mchakato unakuwa wa kuvutia zaidi kwa wanafunzi na uhifadhi wa dhana unaimarishwa. Aidha, chemsha bongo isiyo na shinikizo kubwa kabla ya darasa humwelekeza mwanafunzi katika kujifunza mada, huku chemsha bongo ya pili baada ya darasa ikihakikisha uhifadhi zaidi. Mtaala huu uliundwa uwe rahisi kubadilika na wa kufurahisha na unaweza kufuatwa wote au kwa sehemu. Miradi huanza ikiwa midogo na kuwa changamano zaidi hatua kwa hatua kufikia mwisho wa mzunguko wa wiki 12.
 
-> **Maelezo kuhusu majaribio**: Majaribio yote yamejumuishwa [katika programu hii](https://red-field-0a6ddfd03.1.azurestaticapps.net/), kwa jumla ya majaribio 50 yenye maswali matatu kila moja. Yameunganishwa kutoka ndani ya masomo lakini programu ya jaribio inaweza kuendeshwa kwa ndani; fuata maelekezo katika folda ya `etc/quiz-app`.
+> **Dokezo kuhusu chemsha bongo**: Chemsha bongo zote ziko kwenye [programu ya chemsha bongo](https://ff-quizzes.netlify.app/en/ai/), mbili kwa kila moja ya masomo 24. Zimeunganishwa kutoka ndani ya masomo, lakini unaweza pia kuendesha programu ya chemsha bongo ndani ya kompyuta yako; fuata maagizo katika `etc/quiz-app` folda.
 
-## Ufikiaji wa nje ya mtandao
+## Ufikiaji bila mtandao
 
-Unaweza kuendesha nyaraka hizi nje ya mtandao kwa kutumia [Docsify](https://docsify.js.org/#/). Weka nakala ya repo hii, [sakinisha Docsify](https://docsify.js.org/#/quickstart) kwenye mashine yako ya ndani, kisha katika folda ya mizizi ya repo hii, andika `docsify serve`. Tovuti itahudumiwa kwenye bandari 3000 kwenye localhost yako: `localhost:3000`. Pdf ya mtaala inapatikana [katika kiungo hiki](../../../../../../../../../etc/pdf/readme.pdf).
+Unaweza kuendesha nyaraka hizi bila mtandao kwa kutumia [Docsify](https://docsify.js.org/#/). Tengeneza fork ya hazina hii, [sakinisha Docsify](https://docsify.js.org/#/quickstart) kwenye kompyuta yako, kisha kwenye folda ya msingi ya hazina hii, andika `docsify serve`. Tovuti itatolewa kwenye porti 3000 kwenye localhost yako: `localhost:3000`. PDF ya mtaala huu, iliyotolewa mwezi Mei 2022 na ambayo haijasasishwa tangu wakati huo, inapatikana [kwenye kiungo hiki](../../../../etc/pdf/readme.pdf). Kurasa za masomo katika hazina hii ndizo toleo la sasa.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya kiasili inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

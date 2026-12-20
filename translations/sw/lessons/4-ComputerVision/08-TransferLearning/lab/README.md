@@ -1,16 +1,16 @@
-# Uainishaji wa Wanyama wa Oxford kwa Kutumia Kujifunza kwa Uhamisho
+# Uainishaji wa Wanyama Kipenzi wa Oxford kwa Kutumia Ujifunzaji wa Uhamisho
 
-Kazi ya Maabara kutoka [Mtaala wa AI kwa Kompyuta](https://github.com/microsoft/ai-for-beginners).
+Zoezi la Maabara kutoka kwenye [Mtaala wa AI kwa Wanaoanza](https://github.com/microsoft/ai-for-beginners).
 
 ## Kazi
 
-Fikiria unahitaji kuunda programu kwa ajili ya malezi ya wanyama ili kuorodhesha wanyama wote. Mojawapo ya vipengele bora vya programu kama hiyo itakuwa kugundua moja kwa moja aina ya mnyama kutoka kwenye picha. Katika kazi hii, tutatumia kujifunza kwa uhamisho kuainisha picha halisi za wanyama kutoka kwenye hifadhidata ya wanyama ya [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/).
+Fikiria unahitaji kutengeneza programu ya kituo cha kulelea wanyama vipenzi ili kuorodhesha wanyama wote. Mojawapo ya vipengele bora vya programu kama hiyo itakuwa kutambua kiotomatiki aina ya mnyama kutokana na picha. Katika zoezi hili, tutatumia ujifunzaji wa uhamisho kuainisha picha halisi za wanyama vipenzi kutoka kwenye [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) mkusanyiko wa data wa wanyama vipenzi.
 
-## Hifadhidata
+## Mkusanyiko wa Data
 
-Tutatumia hifadhidata ya awali ya [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/), ambayo ina aina 35 tofauti za mbwa na paka.
+Tutatumia mkusanyiko asilia wa data wa [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) wanyama vipenzi, ambao una aina 37 tofauti za mbwa na paka.
 
-Ili kupakua hifadhidata, tumia kipande hiki cha msimbo:
+Ili kupakua mkusanyiko wa data, tumia kipande hiki cha msimbo:
 
 ```python
 !wget https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
@@ -18,13 +18,17 @@ Ili kupakua hifadhidata, tumia kipande hiki cha msimbo:
 !rm images.tar.gz
 ```
 
-## Kuanzisha Daftari
+## Daftari la Kuanza
 
-Anza maabara kwa kufungua [OxfordPets.ipynb](../../../../../../lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb)
+Anza maabara kwa kufungua [OxfordPets.ipynb](OxfordPets.ipynb)
 
-## Ujumbe wa Kujifunza
+## Jambo la Kukumbuka
 
-Kujifunza kwa uhamisho na mitandao iliyokwisha kufundishwa hutuwezesha kutatua matatizo halisi ya uainishaji wa picha kwa urahisi. Hata hivyo, mitandao iliyokwisha kufundishwa hufanya kazi vizuri kwenye picha za aina zinazofanana, na tukianza kuainisha picha tofauti sana (mfano, picha za matibabu), kuna uwezekano mkubwa wa kupata matokeo mabaya zaidi.
+Ujifunzaji wa uhamisho na mitandao iliyofunzwa awali hutuwezesha kutatua matatizo halisi ya uainishaji wa picha kwa urahisi kiasi. Hata hivyo, mitandao iliyofunzwa awali hufanya kazi vizuri kwenye picha za aina zinazofanana, na tukianza kuainisha picha tofauti sana ((kwa mfano, picha za kimatibabu)), kuna uwezekano wa kupata matokeo mabaya zaidi.
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asilia katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

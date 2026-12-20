@@ -1,6 +1,10 @@
-# Kazi: Daftari
+# Zoezi: Madaftari
 
-Kutumia daftari zinazohusiana na somo hili (iwe ni toleo la PyTorch au TensorFlow), ziendeshe tena ukitumia seti yako ya data, labda moja kutoka Kaggle, ukitumia kwa kutaja chanzo. Andika upya daftari ili kuonyesha matokeo yako mwenyewe. Jaribu seti za data za ubunifu ambazo zinaweza kushangaza, kama [hii kuhusu matukio ya UFO](https://www.kaggle.com/datasets/NUFORC/ufo-sightings) kutoka NUFORC.
+Kutumia madaftari yanayohusishwa na somo hili (toleo la PyTorch au TensorFlow), yaendeshe tena kwa kutumia seti yako ya data, labda moja kutoka Kaggle, huku ukitoa sifa kwa chanzo. Andika upya daftari ili kusisitiza matokeo yako mwenyewe. Jaribu seti bunifu za data zinazoweza kushangaza, kama vile [hii kuhusu kuonekana kwa UFO](https://www.kaggle.com/datasets/NUFORC/ufo-sightings) kutoka NUFORC.
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

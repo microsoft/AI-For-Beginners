@@ -1,8 +1,8 @@
 # Utangulizi wa Mitandao ya Neva: Perceptron
 
-## [Jaribio la awali ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/5)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/5)
 
-Moja ya majaribio ya kwanza ya kutekeleza kitu kinachofanana na mtandao wa neva wa kisasa yalifanywa na Frank Rosenblatt kutoka Cornell Aeronautical Laboratory mwaka 1957. Ilikuwa ni utekelezaji wa vifaa vilivyoitwa "Mark-1", iliyoundwa kutambua maumbo ya kijiometri rahisi, kama vile pembetatu, mraba, na duara.
+Mojawapo ya majaribio ya kwanza ya kutekeleza kitu kinachofanana na mtandao wa kisasa wa neva yalifanywa na Frank Rosenblatt wa Cornell Aeronautical Laboratory mwaka wa 1957. Utekelezaji huo wa maunzi uliitwa "Mark-1", na uliundwa kutambua maumbo ya msingi ya kijiometri, kama vile pembetatu, miraba na duara.
 
 |      |      |
 |--------------|-----------|
@@ -10,43 +10,43 @@ Moja ya majaribio ya kwanza ya kutekeleza kitu kinachofanana na mtandao wa neva 
 
 > Picha [kutoka Wikipedia](https://en.wikipedia.org/wiki/Perceptron)
 
-Picha ya pembejeo iliwakilishwa na safu ya seli za picha 20x20, hivyo mtandao wa neva ulikuwa na pembejeo 400 na moja ya matokeo ya binary. Mtandao rahisi ulikuwa na neuron moja, pia inayoitwa **threshold logic unit**. Uzito wa mtandao wa neva ulifanya kazi kama potentiometers ambazo zilihitaji kurekebishwa kwa mikono wakati wa awamu ya mafunzo.
+Picha ya ingizo iliwakilishwa na safu ya seli za kupokea mwanga yenye ukubwa wa 20x20, kwa hiyo mtandao wa neva ulikuwa na ingizo 400 na towe moja la mfumo wa jozi. Mtandao rahisi ulikuwa na neuroni moja, inayoitwa pia **kitengo cha mantiki cha kizingiti**. Uzani wa mtandao wa neva ulifanya kazi kama vidhibiti vya upinzani vilivyohitaji kurekebishwa kwa mikono wakati wa awamu ya mafunzo.
 
-> ✅ Potentiometer ni kifaa kinachoruhusu mtumiaji kurekebisha upinzani wa mzunguko.
+> ✅ Kidhibiti cha upinzani ni kifaa kinachomwezesha mtumiaji kurekebisha upinzani wa saketi.
 
-> New York Times iliandika kuhusu perceptron wakati huo: *kiinitete cha kompyuta ya kielektroniki ambayo [Jeshi la Majini] linatarajia itaweza kutembea, kuzungumza, kuona, kuandika, kujizalisha yenyewe na kufahamu uwepo wake.*
+> Gazeti la The New York Times liliandika kuhusu perceptron wakati huo: *kiinitete cha kompyuta ya kielektroniki ambacho [the Navy] kinatarajiwa kuwa na uwezo wa kutembea, kuzungumza, kuona, kuandika, kujizalisha na kutambua uwepo wake.*
 
-## Mfano wa Perceptron
+## Muundo wa Perceptron
 
-Tuseme tuna vipengele N katika mfano wetu, ambapo vector ya pembejeo itakuwa vector ya ukubwa N. Perceptron ni mfano wa **uainishaji wa binary**, yaani inaweza kutofautisha kati ya madarasa mawili ya data ya pembejeo. Tutadhani kwamba kwa kila vector ya pembejeo x, matokeo ya perceptron yetu yatakuwa aidha +1 au -1, kulingana na darasa. Matokeo yatakokotolewa kwa kutumia fomula:
+Tuseme tuna vipengele N katika muundo wetu; katika hali hiyo, vekta ya ingizo itakuwa vekta yenye ukubwa wa N. Perceptron ni muundo wa **uainishaji wa binari** yaani, inaweza kutofautisha kati ya makundi mawili ya data ya ingizo. Tutadhania kwamba kwa kila vekta ya ingizo x, towe la perceptron yetu litakuwa +1 au -1, kutegemea kundi. Towe litakokotolewa kwa kutumia fomula:
 
 y(x) = f(w<sup>T</sup>x)
 
-ambapo f ni kazi ya hatua ya uanzishaji
+ambapo f ni kitendakazi cha kuwezesha cha hatua
 
 <!-- img src="http://www.sciweavers.org/tex2img.php?eq=f%28x%29%20%3D%20%5Cbegin%7Bcases%7D%0A%20%20%20%20%20%20%20%20%20%2B1%20%26%20x%20%5Cgeq%200%20%5C%5C%0A%20%20%20%20%20%20%20%20%20-1%20%26%20x%20%3C%200%0A%20%20%20%20%20%20%20%5Cend%7Bcases%7D%20%5C%5C%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="f(x) = \begin{cases} +1 & x \geq 0 \\ -1 & x < 0 \end{cases} \\" width="154" height="50" / -->
 <img src="../../../../../translated_images/sw/activation-func.b4924007c7ce7764.webp"/>
 
-## Mafunzo ya Perceptron
+## Kufunza Perceptron
 
-Ili kufundisha perceptron tunahitaji kupata vector ya uzito w ambayo inatofautisha kwa usahihi data nyingi, yaani inasababisha **kosa** ndogo zaidi. Kosa hili E linafafanuliwa na **kigezo cha perceptron** kwa njia ifuatayo:
+Ili kufunza perceptron tunahitaji kupata vekta ya uzani w inayoweka thamani nyingi katika makundi sahihi, yaani, inayotoa **kosa**. ndogo zaidi. Kosa hili E hufafanuliwa kwa kigezo cha **perceptron** kama ifuatavyo:
 
 E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 ambapo:
 
-* jumla inachukuliwa kwa pointi za data za mafunzo i ambazo zinasababisha uainishaji usio sahihi
-* x<sub>i</sub> ni data ya pembejeo, na t<sub>i</sub> ni aidha -1 au +1 kwa mifano hasi na chanya ipasavyo.
+* jumla huchukuliwa kwa pointi zile za data ya mafunzo i ambazo huwekwa katika kundi lisilo sahihi
+* x<sub>i</sub> ni data ya ingizo, na t<sub>i</sub> ni -1 au +1 kwa mifano hasi na chanya, mtawalia.
 
-Kigezo hiki kinachukuliwa kama kazi ya uzito w, na tunahitaji kuipunguza. Mara nyingi, njia inayoitwa **gradient descent** hutumika, ambapo tunaanza na uzito wa awali w<sup>(0)</sup>, na kisha katika kila hatua tunasasisha uzito kulingana na fomula:
+Kigezo hiki huchukuliwa kuwa kitendakazi cha uzani w, na tunahitaji kukipunguza. Mara nyingi, mbinu inayoitwa **mteremko wa gradient** hutumika; tunaanza na uzani wa awali w<sup>(0)</sup>, kisha katika kila hatua tunasasisha uzani kulingana na fomula:
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Hapa &eta; ni kinachoitwa **kiwango cha kujifunza**, na &nabla;E(w) inaonyesha **gradient** ya E. Baada ya kukokotoa gradient, tunapata:
+Hapa &eta; ni kile kinachoitwa **kiwango cha ujifunzaji**, na &nabla;E(w) huashiria **gradient** ya E. Baada ya kukokotoa gradient, tunapata
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Algoriti katika Python inaonekana kama hii:
+Algoriti katika Python inaonekana hivi:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -70,27 +70,31 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Hitimisho
 
-Katika somo hili, umejifunza kuhusu perceptron, ambayo ni mfano wa uainishaji wa binary, na jinsi ya kuifundisha kwa kutumia vector ya uzito.
+Katika somo hili, umejifunza kuhusu perceptron, ambao ni muundo wa uainishaji wa binari, na jinsi ya kuufunza kwa kutumia vekta ya uzani.
 
 ## 🚀 Changamoto
 
-Ikiwa ungependa kujaribu kujenga perceptron yako mwenyewe, jaribu [maabara hii kwenye Microsoft Learn](https://docs.microsoft.com/en-us/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) ambayo inatumia [Azure ML designer](https://docs.microsoft.com/en-us/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
+Ikiwa ungependa kujaribu kujenga perceptron yako mwenyewe, jaribu [marejeleo ya kijenzi cha Perceptron ya Wastani ya Madarasa Mawili](https://learn.microsoft.com/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) katika [muundaji wa Azure ML](https://learn.microsoft.com/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
 
 ## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/6)
 
 ## Mapitio na Kujisomea
 
-Ili kuona jinsi tunavyoweza kutumia perceptron kutatua tatizo la mfano pamoja na matatizo ya maisha halisi, na kuendelea kujifunza - nenda kwenye daftari la [Perceptron](Perceptron.ipynb).
+Ili kuona jinsi tunavyoweza kutumia perceptron kutatua tatizo rahisi pamoja na matatizo ya maisha halisi, na kuendelea kujifunza, nenda kwenye [daftari la Perceptron](Perceptron.ipynb) .
 
-Hapa kuna [makala ya kuvutia kuhusu perceptrons](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590
+Hii hapa [makala ya kuvutia kuhusu perceptron](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590
 ) pia.
 
-## [Kazi ya Nyumbani](lab/README.md)
+## [Kazi ya kufanya](lab/README.md)
 
-Katika somo hili, tumetekeleza perceptron kwa kazi ya uainishaji wa binary, na tumeitumia kutofautisha kati ya tarakimu mbili za maandishi ya mkono. Katika maabara hii, unahitajika kutatua tatizo la uainishaji wa tarakimu kikamilifu, yaani kuamua ni tarakimu gani inayowezekana kuendana na picha fulani.
+Katika somo hili, tumetekeleza perceptron kwa kazi ya uainishaji wa binari, na tumeitumia kutofautisha tarakimu mbili zilizoandikwa kwa mkono. Katika zoezi hili la maabara, unatakiwa kutatua tatizo la uainishaji wa tarakimu kikamilifu, yaani, kubaini ni tarakimu ipi inayowezekana zaidi kuwakilishwa na picha fulani.
 
 * [Maelekezo](lab/README.md)
 * [Daftari](lab/PerceptronMultiClass.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

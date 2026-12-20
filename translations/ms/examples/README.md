@@ -1,27 +1,27 @@
 # Contoh AI Mesra Pemula
 
-Selamat datang! Direktori ini mengandungi contoh mudah dan berdiri sendiri untuk membantu anda memulakan dengan AI dan pembelajaran mesin. Setiap contoh direka untuk mesra pemula dengan komen terperinci dan penerangan langkah demi langkah.
+Selamat datang! Direktori ini mengandungi contoh ringkas dan kendiri untuk membantu anda bermula dengan AI dan pembelajaran mesin. Setiap contoh direka agar mudah diikuti oleh pemula, dengan ulasan terperinci dan penerangan langkah demi langkah.
 
 ## 📚 Gambaran Keseluruhan Contoh
 
-| Contoh | Penerangan | Kesukaran | Prasyarat |
+| Contoh | Penerangan | Tahap Kesukaran | Prasyarat |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Program AI pertama anda - pengenalan corak mudah | ⭐ Pemula | Asas Python |
-| [Simple Neural Network](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Membangunkan rangkaian neural dari asas | ⭐⭐ Pemula+ | Python, matematik asas |
-| [Image Classifier](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Klasifikasi imej dengan model pra-latih | ⭐⭐ Pemula+ | Python, numpy |
-| [Text Sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analisis sentimen teks (positif/negatif) | ⭐⭐ Pemula+ | Python |
+| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Program AI pertama anda — pengecaman corak ringkas | ⭐ Pemula | Asas Python |
+| [Rangkaian Neural Ringkas](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Bina rangkaian neural dari awal | ⭐⭐ Pemula+ | Python, matematik asas |
+| [Pengelas Imej](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Klasifikasikan imej dengan model terlatih | ⭐⭐ Pemula+ | Python, numpy |
+| [Sentimen Teks](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analisis sentimen teks (positif/negatif) | ⭐⭐ Pemula+ | Python |
 
-## 🚀 Memulakan
+## 🚀 Bermula
 
 ### Prasyarat
 
-Pastikan anda memasang Python (disyorkan 3.8 atau lebih tinggi). Pasang pakej yang diperlukan:
+Pastikan Python telah dipasang (versi 3.8 atau lebih baharu disyorkan). Pasang pakej yang diperlukan:
 
 ```bash
-# Untuk skrip Python
+# For Python scripts
 pip install numpy
 
-# Untuk buku nota Jupyter (pengelasan imej)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
@@ -34,35 +34,35 @@ conda activate ai4beg
 
 ### Menjalankan Contoh
 
-**Untuk skrip Python (.py):**
+**Untuk skrip Python (fail .py):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**Untuk nota Jupyter (.ipynb):**
+**Untuk buku nota Jupyter (fail .ipynb):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
 ## 📖 Laluan Pembelajaran
 
-Kami mengesyorkan mengikuti contoh mengikut urutan:
+Kami mengesyorkan anda mengikuti contoh mengikut urutan:
 
-1. **Mulakan dengan "Hello AI World"** - Pelajari asas pengenalan corak
-2. **Bina Rangkaian Neural Mudah** - Fahami bagaimana rangkaian neural berfungsi
+1. **Mulakan dengan "Hello AI World"** - Pelajari asas pengecaman corak
+2. **Bina Rangkaian Neural Ringkas** - Fahami cara rangkaian neural berfungsi
 3. **Cuba Pengelas Imej** - Lihat AI beraksi dengan imej sebenar
 4. **Analisis Sentimen Teks** - Terokai pemprosesan bahasa semula jadi
 
 ## 💡 Petua untuk Pemula
 
-- **Baca komen kod dengan teliti** - Ia menerangkan apa yang dilakukan setiap baris
-- **Eksperimen!** - Cuba ubah nilai dan lihat apa yang berlaku
-- **Jangan risau jika tidak memahami semuanya** - Pembelajaran mengambil masa
-- **Tanya soalan** - Gunakan [Papan Perbincangan](https://github.com/microsoft/AI-For-Beginners/discussions)
+- **Baca ulasan kod dengan teliti** - Ulasan tersebut menerangkan fungsi setiap baris
+- **Bereksperimen!** - Cuba ubah nilai dan lihat apa yang berlaku
+- **Jangan risau jika anda belum memahami semuanya** - Pembelajaran memerlukan masa
+- **Ajukan soalan** - Gunakan [papan perbincangan](https://github.com/microsoft/AI-For-Beginners/discussions)
 
 ## 🔗 Langkah Seterusnya
 
-Selepas menyiapkan contoh ini, terokai kurikulum penuh:
+Selepas melengkapkan contoh ini, terokai kurikulum penuh:
 - [Pengenalan kepada AI](../lessons/1-Intro/README.md)
 - [Rangkaian Neural](../lessons/3-NeuralNetworks/README.md)
 - [Penglihatan Komputer](../lessons/4-ComputerVision/README.md)
@@ -70,10 +70,10 @@ Selepas menyiapkan contoh ini, terokai kurikulum penuh:
 
 ## 🤝 Menyumbang
 
-Mendapati contoh ini berguna? Bantu kami memperbaikinya:
+Mendapati contoh ini bermanfaat? Bantu kami memperbaiknya:
 - Laporkan isu atau cadangkan penambahbaikan
-- Tambah lebih banyak contoh untuk pemula
-- Perbaiki dokumentasi dan komen
+- Tambahkan lebih banyak contoh untuk pemula
+- Perbaik dokumentasi dan ulasan
 
 ---
 

@@ -1,21 +1,25 @@
 # Jinsi ya Kuendesha Msimbo
 
-Mtaala huu una mifano mingi inayotekelezeka na maabara ambazo ungependa kuendesha. Ili kufanya hivyo, unahitaji uwezo wa kutekeleza msimbo wa Python katika Jupyter Notebooks zinazotolewa kama sehemu ya mtaala huu. Una chaguzi kadhaa za kuendesha msimbo:
+Mtaala huu una mifano mingi inayoweza kutekelezwa na mazoezi ya vitendo ambayo huenda ukataka kuyaendesha. Ili kufanya hivyo, unahitaji kuwa na uwezo wa kutekeleza msimbo wa Python katika Jupyter Notebooks zinazotolewa kama sehemu ya mtaala huu. Una chaguo kadhaa za kuendesha msimbo:
 
-## Endesha kwa ndani kwenye kompyuta yako
+## Kuendesha kwenye kompyuta yako
 
-Ili kuendesha msimbo kwa ndani kwenye kompyuta yako, unahitaji usakinishaji wa Python. Pendekezo moja ni kusakinisha **[miniconda](https://conda.io/en/latest/miniconda.html)** - ni usakinishaji mwepesi unaounga mkono meneja wa kifurushi wa `conda` kwa mazingira tofauti ya Python **virtual environments**.
+Ili kuendesha msimbo kwenye kompyuta yako, unahitaji kusakinisha Python. Pendekezo moja ni kusakinisha **[miniconda](https://conda.io/en/latest/miniconda.html)** — ni usakinishaji mwepesi kiasi unaotumia `conda` kidhibiti vifurushi kwa ajili ya mazingira tofauti ya **Python**.
 
-Baada ya kusakinisha miniconda, nakili (clone) hazina na unda mazingira ya virtual yatakayotumika kwa kozi hii:
+Baada ya kusakinisha miniconda, nakili hazina na uunde mazingira pepe ya kutumia katika kozi hii:
 
 ```bash
-git clone http://github.com/microsoft/ai-for-beginners
+git clone https://github.com/microsoft/ai-for-beginners
 cd ai-for-beginners
 conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-> **Kumbuka kwa Windows**: Ikiwa kuunda mazingira kunashindwa wakati wa kusakinisha `gdk-pixbuf` na `UnicodeDecodeError` inayotaja codec ya `gbk`, wwezeshaji hali ya UTF-8 ya Python kwenye terminal yako na jaribu tena. Tumia sarufi kwa terminal unayotumia:
+Kozi hii hutumia TensorFlow 2.21 pamoja na NumPy 1.26, SciPy 1.13 na pandas 2.2.2. Faili ya `environment.yml` hufunga Python 3.12, huku mazingira ya Binder yakitumia 3.11. Ukiamua kuunda mazingira yako mwenyewe, tumia Python 3.11 au 3.12 ili seti nzima ya vifurushi vilivyofungwa iweze kusakinishwa pamoja.
+
+Baadhi ya masomo yaliandikwa kwa matoleo mengine ya TensorFlow au PyTorch, na machache yanaeleza hivyo kwenye README au daftari lake. Soma maelezo yoyote kama hayo kabla ya kusakinisha vifurushi vya ziada. Ikiwa somo linahitaji matoleo tofauti, liundie mazingira tofauti badala ya kuboresha vifurushi katika `ai4beg`.
+
+> **Dokezo kuhusu Windows**: Ikiwa uundaji wa mazingira utashindwa wakati wa kusakinisha `gdk-pixbuf` kwa kutumia `UnicodeDecodeError` inayotaja `gbk` kodeki, washa hali ya UTF-8 ya Python kwenye terminal yako kisha ujaribu tena. Tumia sintaksia ya terminal unayotumia:
 >
 > **PowerShell:**
 >
@@ -31,67 +35,85 @@ conda activate ai4beg
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> **Bash, ikiwa ni pamoja na Git Bash:**
+> **Bash, ikijumuisha Git Bash:**
 >
 > ```bash
 > export PYTHONUTF8=1
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> Ikiwa jaribio lililoshindwa liliacha mazingira ya `ai4beg`, zima mazingira hayo na uondoe kabla ya kujaribu tena. Tumia `conda deactivate` kwanza wakati mazingira yakiwa yanafanya kazi:
+> Ikiwa jaribio lililoshindwa liliacha mazingira ya `ai4beg` yakiwa bado yapo, yatoe kwenye matumizi kisha ufute mazingira hayo kabla ya kujaribu tena. Tumia `conda deactivate` kwanza wakati mazingira yanatumika:
 >
 > ```text
 > conda deactivate
 > conda env remove --name ai4beg
 > ```
 
-### Kutumia Visual Studio Code na Ugani wa Python
+### Kutumia Visual Studio Code pamoja na Kiendelezi cha Python
 
-Mtaala huu unatumika vyema zaidi unapoufungua katika [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) ukiwa na [Python Extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste).
+Fungua mtaala katika [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) pamoja na [kiendelezi cha Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) na [kiendelezi cha Jupyter](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-> **Kumbuka**: Mara tu unapofanya clone na ufungue saraka ndani ya VS Code, itapendekeza moja kwa moja kusakinisha ugani wa Python. Pia utalazimika kusakinisha miniconda kama ilivyoelezwa hapo juu.
+Fungua daftari kisha utumie **Chagua Kernel** kwenye kona yake ya juu kulia ili kuchagua
+mazingira yako ya `ai4beg` Python. Kernel ni mchakato wa Python unaoendesha
+visanduku vya msimbo; kuchagua kernel sahihi hufanya vifurushi ulivyosakinisha vipatikane.
+Tazama [mwongozo wa daftari wa VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) ikiwa mazingira hayaonekani.
 
-> **Kumbuka**: Ikiwa VS Code itapendekeza kufungua tena hazina ndani ya kontena, unapaswa kukataa ili utumie usakinishaji wa Python wa ndani.
+> **Dokezo**: Ikiwa VS Code itakupendekezea kufungua tena hazina ndani ya kontena, kataa ili utumie usakinishaji wa Python wa kompyuta yako. 
 
 ### Kutumia Jupyter kwenye Kivinjari
 
-Unaweza pia kutumia mazingira ya Jupyter kutoka kwenye kivinjari cha kompyuta yako binafsi. Jupyter ya kawaida na JupyterHub hutoa mazingira rahisi ya maendeleo yenye kukamilisha kiotomatiki, kuangazia msimbo, n.k.
+Unaweza pia kutumia Jupyter Notebook au JupyterLab kwenye kivinjari kwenye kompyuta yako mwenyewe.
+Vyote viwili vinatoa mazingira shirikishi ya kuhariri na kuendesha visanduku vya msimbo vya daftari.
 
-Ili kuanzisha Jupyter kwa ndani, nenda kwenye saraka ya kozi, kisha tekeleza:
+Ili kuanzisha Jupyter kwenye kompyuta yako, washa mazingira yako kwa kutumia `conda activate ai4beg`, nenda kwenye saraka ya kozi, kisha endesha:
 
 ```bash
 jupyter notebook
 ```
 au
 ```bash
-jupyterhub
+jupyter lab
 ```
-Kisha unaweza vinjari hadi faili yoyote ya `.ipynb`, ufungue na kuanza kufanya kazi.
+Kisha unaweza kwenda kwenye faili zozote za `.ipynb` , kuzifungua na kuanza kufanya kazi.
 
-### Kuendesha ndani ya kontena
+Unapokagua mfano, endesha visanduku vya msimbo kuanzia juu hadi chini kwenye kernel mpya. Matokeo ya zamani hayaonyeshi kama msimbo wa sasa unafanya kazi. Kagua msimbo kabla ya kuuendesha, na usifungue madaftari au modeli zilizopakuliwa kutoka kwenye vyanzo usivyoviamini.
 
-Chaguo jingine badala ya usakinishaji wa Python ni kuendesha msimbo ndani ya kontena. Kwa kuwa hazina yetu inatoa folda maalum ya `.devcontainer` inayotoa maagizo ya jinsi ya kujenga kontena kwa hazina hii, VS Code inatoa fursa ya kufungua tena msimbo ndani ya kontena. Hii itahitaji usakinishaji wa Docker, pia itakuwa ngumu zaidi, hivyo tunapendekeza hii kwa watumiaji wenye uzoefu zaidi.
+> **Kwa wachangiaji**: Ili kujaribu madaftari na kurekodi matokeo, tazama [mwongozo wa kutekeleza madaftari](../../etc/notebook-tests/README.md).
+
+### Kuendesha kwenye kontena
+
+Njia nyingine badala ya kusakinisha Python ni kuendesha msimbo kwenye kontena. Kwa kuwa hazina yetu ina folda maalum ya `.devcontainer` inayoelekeza jinsi ya kuunda kontena la hazina hii, VS Code inatoa fursa ya kufungua tena msimbo ndani ya kontena. Hili linahitaji usakinishaji wa Docker, na pia ni changamano zaidi, kwa hivyo tunapendekeza njia hii kwa watumiaji wenye uzoefu zaidi.
 
 ## Kuendesha kwenye Wingu
 
-Ikiwa hutaki kusakinisha Python kwa ndani, na unayo fursa ya kutumia rasilimali za wingu - chaguo nzuri ni kuendesha msimbo kwenye wingu. Kuna njia kadhaa za kufanya hivyo:
+Ikiwa hutaki kusakinisha Python kwenye kompyuta yako, na unaweza kutumia baadhi ya rasilimali za wingu, njia mbadala nzuri ni kuendesha msimbo kwenye wingu. Kuna njia kadhaa za kufanya hivyo:
 
-* Kutumia **[GitHub Codespaces](https://github.com/features/codespaces)**, ambayo ni mazingira ya virtual yaliyotengenezwa kwa ajili yako kwenye GitHub, yanayopatikana kupitia kiolesura cha kivinjari cha VS Code. Ikiwa una ufikiaji wa Codespaces, unaweza tu kubofya kitufe cha **Code** kwenye hazina, anzisha codespace, na kuanza haraka.
-* Kutumia **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) hutoa rasilimali za kompyuta bure zinazotolewa kwenye wingu kwa watu kama wewe kujaribu msimbo fulani kwenye GitHub. Kuna kitufe kwenye ukurasa wa mbele cha kufungua hazina kwenye Binder - hii itakupeleka haraka kwenye tovuti ya binder, ambayo itajenga kontena la msingi na kuanzisha kiolesura cha mtandao cha Jupyter kwako bila matatizo.
+* Kutumia **[GitHub Codespaces](https://github.com/features/codespaces)**, ambayo ni mazingira pepe unayoundiwa kwenye GitHub, yanayopatikana kupitia kiolesura cha kivinjari cha VS Code. Ikiwa unaweza kutumia Codespaces, bofya tu kitufe cha **Msimbo** kwenye hazina, anzisha codespace, kisha uanze kutumia mara moja.
+* Kutumia **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) hutoa rasilimali za kompyuta za bure kwenye wingu ili watu kama wewe wajaribu baadhi ya msimbo kwenye GitHub. Kuna kitufe kwenye ukurasa wa mwanzo cha kufungua hazina katika Binder — kitakupeleka haraka kwenye tovuti ya Binder, ambayo itaunda kontena la msingi na kukuanzishia kiolesura cha wavuti cha Jupyter bila usumbufu.
 
-> **Kumbuka**: Ili kuzuia matumizi mabaya, Binder ina vizuizi kwenye baadhi ya rasilimali za mtandao. Hii inaweza kuzuia baadhi ya msimbo kufanya kazi, ambao hupakua mifano na/au seti za data kutoka mtandao wa umma. Huenda utahitaji kupata mbinu mbadala. Pia, rasilimali za kompyuta zinazotolewa na Binder ni za msingi kabisa, hivyo mafunzo yatakuwa polepole, hasa katika masomo ya baadaye, zaidi yenye ugumu.
+> **Dokezo**: Binder huzuia ufikiaji wa baadhi ya rasilimali za wavuti, kwa hivyo madaftari yanayopakua modeli au seti za data huenda yasifanye kazi humo. Tumia mazingira ya ndani yanayooana au huduma ya wingu unayoweza kufikia badala ya kujaribu kukwepa vizuizi. Binder pia ina rasilimali chache za kompyuta, kwa hivyo mafunzo ya modeli yanaweza kuwa ya polepole katika masomo ya baadaye.
 
-## Kuendesha kwenye Wingu kwa GPU
+## Kuendesha kwenye Wingu kwa kutumia GPU
 
-Baadhi ya masomo ya baadaye katika mtaala huu yangepata faida kubwa kutoka kwa msaada wa GPU. Mafunzo ya modeli, kwa mfano, yanaweza kuwa polepole mno vinginevyo. Kuna chaguzi chache unaweza kufuata, hasa ikiwa una ufikiaji wa wingu kupitia [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), au kupitia taasisi yako:
+Baadhi ya masomo ya baadaye katika mtaala huu yatanufaika sana na usaidizi wa GPU. Kwa mfano, mafunzo ya modeli yanaweza kuwa ya polepole sana bila GPU. Kuna chaguo kadhaa unazoweza kutumia, hasa ikiwa unaweza kufikia wingu kupitia [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), au kupitia taasisi yako:
 
-* Unda [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) na uungane nayo kupitia Jupyter. Basi unaweza nakili hazina moja kwa moja kwenye mashine hiyo, na kuanza kujifunza. NC-series VMs zina msaada wa GPU.
+* Unda [Data Science Virtual Machine](https://azure.microsoft.com/products/virtual-machines/data-science-virtual-machines/?WT.mc_id=academic-77998-cacaste) kisha uunganishe nayo kupitia Jupyter. Kisha unaweza kunakili hazina moja kwa moja kwenye mashine hiyo na kuanza kujifunza. VM za mfululizo wa NC zina usaidizi wa GPU.
 
-> **Kumbuka**: Baadhi ya usajili, ikiwa ni pamoja na Azure for Students, hazitoi msaada wa GPU moja kwa moja. Huenda utahitaji kuomba cores za ziada za GPU kwa ombi la msaada wa kiufundi.
+> **Dokezo**: Baadhi ya usajili, ikiwemo Azure for Students, hautoi usaidizi wa GPU moja kwa moja. Huenda ukahitaji kuomba viini vya ziada vya GPU kupitia ombi la usaidizi wa kiufundi.
 
-* Unda [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) kisha tumia kipengele cha Notebook huko. [Video hii](https://azure-for-academics.github.io/quickstart/azureml-papers/) inaonyesha jinsi ya kufanya clone ya hazina ndani ya daftari la Azure ML na kuanza kuitumia.
+* Unda [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) kisha utumie kipengele cha Notebook humo. [Video hii](https://azure-for-academics.github.io/quickstart/azureml-papers/) inaonyesha jinsi ya kunakili hazina kwenye daftari la Azure ML na kuanza kulitumia.
 
-Unaweza pia kutumia Google Colab, ambayo inakuja na msaada wa GPU wa bure, na kupakia Jupyter Notebooks huko na kuziendesha moja moja.
+Unaweza pia kutumia Google Colab, ambayo hutoa usaidizi wa GPU bila malipo kwa kiasi fulani, na kupakia Jupyter Notebooks humo ili kuzitekeleza moja baada ya jingine.
+
+**Kabla ya kutegemea GPU**
+
+* Upatikanaji wa GPU hutegemea maunzi yako, viwango vya matumizi ya huduma na usajili wako. Kagua bei, na usitishe matumizi ya rasilimali za kompyuta za wingu ukimaliza.
+* TensorFlow 2.11 na matoleo ya baadaye hayawezi kutumia GPU ya CUDA kwenye Windows ya kawaida. Tumia WSL2 au Linux, au endesha kwenye CPU.
+* Fuata [mwongozo wa usakinishaji wa TensorFlow](https://www.tensorflow.org/install/pip) au [kichagua usakinishaji wa PyTorch](https://pytorch.org/get-started/locally/) kwa ajili ya mfumo wako. Usichanganye matoleo ya vifurushi vya CUDA.
+
+## Hiari: Vifurushi vya ziada vya modeli za lugha
+
+Mahali Jupyter inapoendeshwa na mahali modeli ya lugha inapoendeshwa ni chaguo tofauti. Unaweza kufuata kozi kuu kwenye kompyuta yako bila akaunti ya Azure, usajili au ufunguo wa API wa modeli. Ikiwa ungependa kujaribu modeli ya lugha sambamba na masomo, kuna vifurushi viwili vya ziada vya hiari: [Foundry Local](../X-Extras/X2-FoundryLocal/README.md) huendesha modeli kwenye kompyuta yako, na [Microsoft Foundry](../X-Extras/X3-Foundry/README.md) hutumia uwekaji wa modeli katika usajili wako wa Azure, ambao unaweza kugharimu pesa.
 
 ---
 
