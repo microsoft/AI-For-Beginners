@@ -1,25 +1,25 @@
-Attribution-ShareAlike 4.0 Nemzetközi
+Nevezd meg&#33; – Így add tovább 4&#46;0 Nemzetközi
 
 =======================================================================
 
-A Creative Commons Corporation ("Creative Commons") nem jogi iroda és
-nem nyújt jogi szolgáltatásokat vagy jogi tanácsadást. A Creative Commons
-nyilvános licencek terjesztése nem hoz létre ügyvéd-ügyfél vagy
-más jogviszonyt. A Creative Commons a licenceit és a kapcsolódó
-információkat "ahogy vannak" alapon teszi elérhetővé. A Creative Commons
-nem vállal semmiféle garanciát a licenceivel, a hivatkozott anyagokkal,
-valamint a kapcsolódó információkkal kapcsolatban. A Creative Commons
-minden, a használatból eredő károkért való felelősséget a lehető legteljesebb
-mértékben kizár.
+Creative Commons Corporation („Creative Commons”) nem ügyvédi iroda, és
+nem nyújt jogi szolgáltatásokat vagy jogi tanácsadást&#46; A
+Creative Commons nyilvános licencek terjesztése nem hoz létre ügyvéd&#45;ügyfél vagy
+egyéb kapcsolatot&#46; A Creative Commons licenceit és a kapcsolódó
+információkat „adott állapotban” teszi elérhetővé&#46; A Creative Commons nem vállal
+garanciát licenceire, az azok feltételei szerint licencelt bármely anyagra
+vagy bármely kapcsolódó információra&#46; A Creative Commons
+a használatukból eredő károkért való minden felelősséget a lehető legteljesebb
+mértékben kizár&#46;
 
-A Creative Commons Nyilvános Licencek használata
+A Creative Commons nyilvános licencek használata
 
-A Creative Commons nyilvános licencek egy szabványos feltételrendszert
-biztosítanak alkotók és egyéb jogtulajdonosok számára, amelyeket eredeti
-szerzői művek és más, szerzői jog alá eső, valamint az alábbi nyilvános licenc
-által meghatározott egyéb jogok tárgyát képező anyagok megosztására
-használhatnak. Az alábbi megfontolások tájékoztatásul szolgálnak, nem
-teljes körűek, és nem képezik licenceink részét.
+A Creative Commons nyilvános licencek olyan egységes feltételeket
+biztosítanak, amelyeket az alkotók és más jogosultak felhasználhatnak
+eredeti szerzői művek és más, szerzői jogi védelem alá eső
+anyagok, valamint az alábbi nyilvános licencben meghatározott egyes más jogok megosztására&#46; Az
+alábbi szempontok kizárólag tájékoztatási célokat szolgálnak, nem
+teljes körűek, és nem képezik licenceink részét&#46;
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,95 +54,95 @@ teljes körűek, és nem képezik licenceink részét.
 
 =======================================================================
 
-Creative Commons Nevezd Meg-Így Add Tovább 4.0 Nemzetközi Nyilvános
+Creative Commons Nevezd meg&#33; – Így add tovább 4&#46;0 Nemzetközi Nyilvános
 Licenc
 
-A Licencelt Jogok gyakorlásával (alább definiálva) Ön elfogadja és egyetért
-azzal, hogy kötődik a jelen Creative Commons Nevezd Meg-Így Add Tovább 4.0
-Nemzetközi Nyilvános Licenc ("Nyilvános Licenc") feltételeihez. Amennyiben a
-jelen Nyilvános Licenc szerződésként értelmezhető, Ön a Licencelt Jogokat a
-jelen feltételek elfogadásával kapja meg, és a Licencadó az ilyen jogokat azzal
-a céllal biztosítja Önnek, hogy előnyöket szerezzen abból, hogy a Licencelt Anyagot
-jelen feltételek mellett elérhetővé teszi.
+A Licencelt Jogok gyakorlásával (az alábbiakban meghatározottak szerint)Ön elfogadja, és vállalja, hogy betartja
+a jelen Creative Commons
+Nevezd meg&#33; – Így add tovább 4&#46;0 Nemzetközi Nyilvános Licenc („Nyilvános
+Licenc”)feltételeit&#46; Amennyiben a jelen Nyilvános Licenc szerződésként értelmezhető,
+Ön e feltételek elfogadásáért cserébe kapja meg a Licencelt Jogokat, a Licencbeadó pedig
+azért biztosítja Önnek ezeket a jogokat, mert Ön elfogadja e feltételeket, és a Licencbeadó
+azért biztosítja Önnek e jogokat, mert számára előnyökkel jár, hogy
+a Licencelt Anyagot e feltételek szerint teszi elérhetővé
+&#46;
 
 
+1&#46; szakasz – Fogalommeghatározások&#46;
+
+  a&#46; Az Átdolgozott Anyag olyan, szerzői jogi és ahhoz hasonló
+     jogok hatálya alá tartozó anyag, amely a Licencelt Anyagból származik, vagy azon
+     alapul, és amelyben a Licencelt Anyagot lefordítják, átalakítják,
+     elrendezik, átdolgozzák vagy más módon módosítják, olyan módon, amelyhez
+     a Licencbeadó szerzői jogi és ahhoz hasonló jogai alapján engedély
+     szükséges&#46; A jelen Nyilvános Licenc alkalmazásában, ha a Licencelt
+     Anyag zenemű, előadás vagy hangfelvétel,
+     Átdolgozott Anyag jön létre minden olyan esetben, amikor a Licencelt Anyagot
+     mozgóképpel időben összehangolják&#46;
+
+  b&#46; Az Átdolgozói Licenc az a licenc, amelyet Ön a szerzői jogaira
+     és az Átdolgozott Anyaghoz való hozzájárulásai tekintetében fennálló ahhoz hasonló jogaira alkalmaz
+     a jelen Nyilvános Licenc feltételeinek megfelelően&#46;
+
+  c&#46; A BY&#45;SA&#45;kompatibilis licenc az a licenc, amely szerepel a következő oldalon&#58;
+     creativecommons.org/compatiblelicenses, és amelyet a Creative
+     Commons a jelen Nyilvános Licenccel lényegében egyenértékűnek hagyott jóvá&#46;
+
+  d&#46; A szerzői jogi és ahhoz hasonló jogok a szerzői jogot/és az ahhoz hasonló jogokat jelentik,
+     ideértve a szerzői joggal szorosan összefüggő, korlátozás nélkül
+     az előadásokra, sugárzásra, hangfelvételekre és az egyedi adatbázisjogokra
+     vonatkozó jogokat, függetlenül azok elnevezésétől vagy
+     besorolásától&#46; A jelen Nyilvános Licenc alkalmazásában a 2&#46;
+     szakasz(b)(1)-(2) pontjában meghatározott jogok nem minősülnek szerzői jogi és ahhoz hasonló
+     jogoknak&#46;
+
+  e&#46; A hatékony technológiai intézkedések olyan intézkedéseket jelentenek, amelyeket
+     megfelelő felhatalmazás hiányában nem lehet megkerülni azon törvények szerint,
+     amelyek eleget tesznek az 1996&#46; december 20&#45;án elfogadott WIPO szerzői jogi szerződés
+     11&#46; cikke szerinti kötelezettségeknek, valamint/az ahhoz hasonló nemzetközi
+     megállapodásoknak&#46;
+
+  f&#46; A kivételek és korlátozások a tisztességes felhasználást, a tisztességes kereskedelmi felhasználást,/és/vagy
+     a szerzői jogi és ahhoz hasonló jogokra vonatkozó bármely egyéb kivételt vagy korlátozást jelentik,
+     amely az Ön Licencelt Anyagra vonatkozó felhasználására alkalmazandó&#46;
+
+  g&#46; A licencelési elemek a Creative Commons nyilvános licenc elnevezésében
+     felsorolt licencfeltételeket jelentik&#46; A jelen
+     Nyilvános Licenc licencelési elemei a Nevezd meg&#33; és az Így add tovább&#46;
+
+  h&#46; A Licencelt Anyag azt a művészeti vagy irodalmi művet, adatbázist
+     vagy egyéb anyagot jelenti, amelyre a Licencbeadó a jelen Nyilvános
+     Licencet alkalmazta&#46;
+
+  i&#46; A Licencelt Jogok azokat a jogokat jelentik, amelyeket Ön a jelen Nyilvános Licenc
+     feltételeinek megfelelően kap meg, és amelyek az Ön Licencelt Anyagra vonatkozó felhasználására alkalmazandó
+     valamennyi szerzői jogi és ahhoz hasonló jogra korlátozódnak, amelyekre
+     a Licencbeadónak jogában áll engedélyt adni&#46;
+
+  j&#46; A Licencbeadó az a természetes(személy) vagy jogi(személy) , aki jogokat biztosít
+     a jelen Nyilvános Licenc alapján&#46;
+
+  k&#46; A Megosztás azt jelenti, hogy az anyagot bármely olyan eszközzel vagy
+     eljárással a nyilvánosság számára hozzáférhetővé teszik, amelyhez a Licencelt Jogok alapján engedély szükséges, így például
+     többszörözéssel, nyilvános bemutatással, nyilvános előadással, terjesztéssel,
+     közzététellel, közléssel vagy importálással, továbbá az anyagot
+     a nyilvánosság számára elérhetővé teszik, többek között oly módon, hogy a nyilvánosság tagjai
+     az anyaghoz az általuk egyénileg kiválasztott helyről és időpontban
+     hozzáférhessenek&#46;
+
+  l&#46; Az egyedi adatbázisjogok az adatbázisok jogi védelméről szóló,
+     96/9/EK európai parlamenti és tanácsi irányelvből
+     eredő, szerzői jogtól eltérő jogokat jelentik,
+     a módosított és/vagy felváltott változat szerint, valamint a világ bármely részén fennálló más, lényegében
+     egyenértékű jogokat&#46;
+
+  m&#46; Ön az a természetes vagy jogi személy, aki a Licencelt Jogokat
+     a jelen Nyilvános Licenc alapján gyakorolja&#46; Az Önre vonatkozó birtokos alak megfelelő jelentése&#58; az Ön&#46;
 
 
-  a. Átdolgozott Anyag azt az anyagot jelenti, amely szerzői jogi vagy hasonló
+2&#46; szakasz – Hatály&#46;
 
-     és amelyben a Licencelt Anyag le van fordítva, módosítva, átrendezve,
-     átalakítva vagy más módon megváltoztatva van, oly módon, hogy a
-     Licencadó szerzői jogi vagy hasonló jogaiban előírt engedély szükséges.
-     A jelen Nyilvános Licenc céljából, amennyiben a Licencelt Anyag zenei mű,
-     előadás vagy hangfelvétel, Átdolgozott Anyagnak minősül, ha a Licencelt Anyag
-     időzített módon össze van kapcsolva mozgóképpel.
-
-  b. Átdolgozó Licenc azt a licencet jelenti, amelyet Ön alkalmaz a szerzői
-     jogaira és hasonló jogaira az Átdolgozott Anyagban végzett hozzájárulásai
-
-
-  c. BY-SA kompatibilis licenc azt a licencet jelenti, amely szerepel a
-     creativecommons.org/compatiblelicenses oldalon, és amelyet a Creative Commons
-
-
-  d. Szerzői jog és hasonló jogok alatt értendők a szerzői jog és/vagy a szerzői
-     joghoz szorosan kapcsolódó hasonló jogok, beleértve, de nem kizárólagosan,
-
-     adatbázisjogokat, függetlenül attól, hogy hogyan vannak megnevezve vagy
-     besorolva. A jelen Nyilvános Licenc értelmében az 2(b)(1)-(2) szakaszban megjelölt
-     jogok nem minősülnek szerzői joggal vagy hasonló jogoknak.
-
-  e. Hatékony technológiai intézkedések azok az intézkedések, amelyeket megfelelő
-     hatósági engedély hiányában jogszabályok tiltják megkerülni, amelyek az 1996.
-     december 20-án elfogadott, a WIPO szerzői jogi szerződése 11. cikkében
-
-     megállapodásoknak felelnek meg.
-
-  f. Kivételi és korlátozási rendelkezések alatt értendők a tisztességes használat,
-     tisztességes eljárás és/vagy bármilyen más kivétel vagy korlátozás a szerzői
-     jogok és hasonló jogok alól, amely az Ön Licencelt Anyag használatára vonatkozik.
-
-  g. Licenc Elemei a Creative Commons Nyilvános Licenc nevében szereplő licenc
-     jellemzők. Jelen Nyilvános Licenc Licenc Elemei a Nevezd Meg és az Így Add
-     Tovább.
-
-  h. Licencelt Anyag az a művészeti vagy irodalmi alkotás, adatbázis vagy más olyan
-     anyag, amelyre a Licencadó a jelen Nyilvános Licencet alkalmazta.
-
-
-     feltételei szerint, és amelyek kizárólag minden olyan szerzői jogot és hasonló
-     jogot magukban foglalnak, amelyek az Ön Licencelt Anyag használatára vonatkoznak,
-     és amelyeket a Licencadó jogosult engedélyezni.
-
-  j. Licencadó az a személy vagy szervezet, amely a jelen Nyilvános Licenc
-     keretében jogokat biztosít.
-
-  k. Megosztás azt jelenti, hogy anyagot a nyilvánosság számára bármilyen módon vagy
-
-     például reprodukció, nyilvános bemutatás, nyilvános előadás, terjesztés,
-     közvetítés vagy behozatal, valamint az anyag nyilvános hozzáférhetővé tétele
-
-     anyagot helytől és időtől függően saját választásuk szerint elérjék.
-
-  l. Egyedi adatbázisjogok azok a jogok, amelyek nem szerzői jogok, és amelyek a
-     96/9/EK irányelv által szabályozottak az Európai Parlament és a Tanács 1996.
-     március 11-i határozata alapján a jogi védelmet biztosítják az adatbázisoknak,
-     továbbá az azt követő módosítások és/vagy ezek helyettesítő szabályozásai,
-     valamint világviszonylatban minden egyéb lényegileg egyenértékű jog.
-
-
-     az Európai Parlament és a Tanács 1996. március 11-i 96/9/EK irányelve alapján,
-     az adatbázisok jogi védelméről, módosítva és/vagy hatályt váltva,
-     valamint más, lényegében egyenértékű jogok bármely másutt a világon.
-     
-
-  m. Ön jelenti azt a személyt vagy szervezetet, aki a Licencdíjas Jogokat gyakorolja
-     ezen Nyilvános Licenc alapján. Az Önének megfelelő jelentése van.
-
-
-2. szakasz – Hatály.
-
-  a. Licenc megadása.
+  a&#46; A licenc megadása&#46;
 
        1. Subject to the terms and conditions of this Public License,
           the Licensor hereby grants You a worldwide, royalty-free,
@@ -202,7 +202,7 @@ jelen feltételek mellett elérhetővé teszi.
           the Licensor or others designated to receive attribution as
           provided in Section 3(a)(1)(A)(i).
 
-  b. Egyéb jogok.
+  b&#46; Egyéb jogok&#46;
 
        1. Moral rights, such as the right of integrity, are not
           licensed under this Public License, nor are publicity,
@@ -223,12 +223,12 @@ jelen feltételek mellett elérhetővé teszi.
           reserves any right to collect such royalties.
 
 
-3. szakasz – Licenc feltételei.
+3&#46; szakasz – A licenc feltételei&#46;
 
-A Licencdíjas Jogok gyakorlása kifejezetten a következő feltételekhez kötött.
+A Licencelt Jogok Ön általi gyakorlása kifejezetten az alábbi
+feltételekhez kötött&#46;
 
-
-  a. Megjelölés.
+  a&#46; Nevezd meg&#33;
 
        1. If You Share the Licensed Material (including in modified
           form), You must:
@@ -270,7 +270,7 @@ A Licencdíjas Jogok gyakorlása kifejezetten a következő feltételekhez köt�
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. ShareAlike.
+  b&#46; Így add tovább&#46;
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ A Licencdíjas Jogok gyakorlása kifejezetten a következő feltételekhez köt�
           rights granted under the Adapter's License You apply.
 
 
-4. szakasz -- Sui Generis adatbázisjogok.
+4&#46; szakasz – Egyedi adatbázisjogok&#46;
 
-Amennyiben a Licencelt jogok között szerepelnek a Sui Generis adatbázisjogok, amelyek 
-a Licencelt anyag használatára vonatkoznak:
+Ha a Licencelt Jogok az Ön Licencelt Anyagra vonatkozó felhasználására alkalmazandó
+egyedi adatbázisjogokat is magukban foglalnak&#58;
 
-  a. kétségtelenül, a 2(a)(1) szakasz jogot biztosít Önnek arra, hogy
-     kivonja, újrahasznosítsa, sokszorosítsa és megossza az adatbázisban található összes vagy
-     jelentős részét;
+  a&#46; a kétségek elkerülése érdekében a 2&#46;(a)(1) pontja biztosítja Önnek a jogot arra, hogy
+     az adatbázis tartalmának egészét vagy jelentős részét kinyerje, újra felhasználja, többszörözze és megossza;
+     b&#46; ha az adatbázis tartalmának egészét vagy jelentős részét olyan adatbázisban foglalja bele, amelyben Önt egyedi adatbázisjogok illetik meg, akkor az az adatbázis, amelyben Önt egyedi adatbázisjogok illetik meg
 
-  b. ha az adatbázis tartalmának egészét vagy jelentős részét olyan adatbázisba foglalja,
-     amelyre Önnek Sui Generis adatbázisjoga van, akkor az az adatbázis, amelyre Önnek
-     Sui Generis adatbázisjoga van (de nem annak egyedi tartalma), Adaptált anyagnak minősül,
-
+  az adatbázis tartalmának egészét vagy jelentős részét olyan adatbázisban foglalja bele, amelyben Önt egyedi adatbázisjogok illetik meg, akkor az az adatbázis, amelyben Önt egyedi adatbázisjogok illetik meg
+     az adatbázis tartalmának egészét vagy jelentős részét olyan adatbázisban foglalja bele, amelyben Önt egyedi adatbázisjogok illetik meg, akkor az az adatbázis, amelyben Önt egyedi adatbázisjogok illetik meg
+     az adatbázis, amelyben Önt egyedi adatbázisjogok illetik meg,
+     az adatbázis, amelyben Önt egyedi adatbázisjogok illetik meg, (de annak egyes tartalmi elemei nem) minősül Átdolgozott Anyagnak,
 
      including for purposes of Section 3(b); and
-  c. Önnek meg kell felelnie a 3(a) szakasz feltételeinek, ha az adatbázis
-     tartalmának egészét vagy jelentős részét megosztja.
+  c&#46; Önnek be kell tartania a 3&#46;(a) pontjában foglalt feltételeket, ha megosztja
+     az adatbázis tartalmának egészét vagy jelentős részét&#46;
 
-Kétségtelenül, ez a 4. szakasz kiegészíti, és nem helyettesíti az Ön kötelezettségeit a jelen
-Nyilvános Licenc alapján, ha a Licencelt jogok más szerzői jogi és hasonló jogokat is
-magukban foglalnak.
-
-
-5. szakasz -- Jótállások kizárása és felelősségkorlátozás.
-
-  a. KIVÉVE, HA A LICENCKEZELŐ MÁS KÜLÖN MEGÁLLAPODÁST TESZ, A LEHETŐSÉGEKHEZ
-     MÉRTEN A LICENCKEZELŐ A LICENCELT ANYAGOT ÚGY AJÁNLJA, AHOGY VAN ÉS AHOGY
-     ELÉRHETŐ, ÉS SEMMILYEN KIFEJEZETT VAGY HALLGATÓLAGOS KÉPVISELÉST VAGY
-     JÓTÁLLÁST NEM TESZ A LICENCELT ANYAGGAL KAPCSOLATBAN, LEGYEN AZ SZERZŐI,
-     IMPLIKÁLT, TÖRVÉNYES VAGY EGYÉB. EZ TARTALMAZZA, KORLÁTOZÁS NÉLKÜL,
-     A TULAJDONJOGI, PIACKÉPTELENSÉGI, KÜLÖNÖS CÉLRA VALÓ ALKALMASSÁGI,
-     NEM SÉRTÉSRE VONATKOZÓ, REJTETT VAGY EGYÉB HIBÁK HIÁNYÁRA, PONTOSSÁGRA VAGY
-     HIBÁK MEGJELENÉSÉRE VAGY HIÁNYÁRA VONATKOZÓ JÓTÁLLÁSOKAT, FÜGGETLENÜL ATTÓL,
-     HOGY AZOK ISMERTEK VAGY FELDERÍTHETŐK-E. AHOL A JÓTÁLLÁSOK KIZÁRÁSA NEM
-     ENGEDÉLYEZETT TELJES MÉRTÉKBEN VAGY RÉSZBEN, AKKOR EZ A KIZÁRÁS NEM ÉRVÉNYES AZ
+A kétségek elkerülése érdekében a jelen 4&#46; szakasz kiegészíti, és nem
+helyettesíti az Ön jelen Nyilvános Licenc szerinti kötelezettségeit, ha a Licencelt
+Jogok más szerzői jogi és ahhoz hasonló jogokat is magukban foglalnak&#46;
 
 
-  b. A LEHETŐSÉGEKHEZ MÉRTEN A LICENCKEZELŐ SEMMILYEN JOGI ALAPON (IDEÉRTVE,
-     KORLÁTOZÁS NÉLKÜL, HANYAGSÁG) SEM LESZ FELELŐS ÖNNEK SEMMILYEN KÖZVETLEN,
-     KÜLÖNLEGES, KÖZVETETT, ELŐRE NEM LÁTHATÓ, PUNITÍV, PÉLDASZERŰ VAGY EGYÉB
-     KÁRÉRT, KÖLTSÉGÉRT, KIADÁSÉRT VAGY KÁRTÉRÍTÉSÉRT, AMELY A JELEN NYILVÁNOS LICENCBŐL
-     VAGY A LICENCELT ANYAG HASZNÁLATÁBÓL ERED, MÉG AKKOR SEM, HA A LICENCKEZELŐT
-     TÁJÉKOZTATTÁK AZ ILYEN KÁROK LEHETŐSÉGÉRŐL. AHOL A FELELŐSSÉG KORLÁTOZÁSA NEM
-     ENGEDÉLYEZETT TELJES MÉRTÉKBEN VAGY RÉSZBEN, AKKOR EZ A KORLÁTOZÁS NEM ÉRVÉNYES
-     AZ ÖNRE.
+5&#46; szakasz – A garanciák kizárása és a felelősség korlátozása&#46;
 
-  c. A fentiekben kifejtett jótállás kizárása és felelősségkorlátozás úgy értelmezendő,
-     hogy a lehető leginkább megközelítse az abszolút jótállás kizárását és a felelősség
-     teljes elengedését, amennyiben lehetséges.
+  HA A LICENCBEADÓ KÜLÖN NEM VÁLLALTA, A LICENCBEADÓ A LEHETŐ
+     LEGNAGYOBB MÉRTÉKBEN „ADOTT ÁLLAPOTBAN” ÉS „ELÉRHETŐSÉGE SZERINT” KÍNÁLJA A LICENCELT ANYAGOT,
+     ÉS NEM TESZ SEMMILYEN NYILATKOZATOT, ILLETVE NEM VÁLLAL SEMMILYEN GARANCIÁT
+     A LICENCELT ANYAGGAL KAPCSOLATBAN, LEGYEN AZ KIFEJEZETT,
+     VÉLELMEZETT, JOGSZABÁLYON ALAPULÓ VAGY EGYÉB&#46; IDE TARTOZIK KORLÁTOZÁS NÉLKÜL
+     A JOGCÍMRE, FORGALOMKÉPESSÉGRE, VALAMELY MEGHATÁROZOTT
+     CÉLRA VALÓ ALKALMASSÁGRA, JOGSÉRTÉS&#45;MENTESSÉGRE, REJTETT VAGY MÁS HIBÁK HIÁNYÁRA,
+     PONTOSSÁGRA, VALAMINT A HIBÁK FENNÁLLÁSÁRA VAGY HIÁNYÁRA VONATKOZÓ GARANCIA, FÜGGETLENÜL ATTÓL, HOGY A HIBÁK
+     ISMERTEK VAGY FELTÁRHATÓK&#45;E&#46; HA A GARANCIÁK KIZÁRÁSA TELJESEN VAGY
+     RÉSZBEN NEM MEGENGEDETT, EZ A KIZÁRÁS ÖNRE NEM FELTÉTLENÜL ALKALMAZHATÓ&#46;
+
+  b&#46; A LEHETŐ LEGNAGYOBB MÉRTÉKBEN A LICENCBEADÓ SEMMILYEN ESETBEN NEM FELEL
+     ÖNNEL SZEMBEN SEMMILYEN JOGALAPON, (IDEÉRTVE KORLÁTOZÁS NÉLKÜL
+     A GONDATLANSÁGOT) VAGY BÁRMELY MÁS JOGALAPOT, SEMMILYEN KÖZVETLEN, KÜLÖNLEGES, KÖZVETETT,
+     JÁRULÉKOS, KÖVETKEZMÉNYES, BÜNTETŐ, PÉLDÁT STATUÁLÓ VAGY EGYÉB VESZTESÉGÉRT,
+     KÖLTSÉGÉRT, RÁFORDÍTÁSÉRT VAGY KÁRÉRT, AMELY A JELEN NYILVÁNOS LICENCBŐL VAGY
+     A LICENCELT ANYAG HASZNÁLATÁBÓL ERED, MÉG AKKOR SEM, HA A LICENCBEADÓT
+     TÁJÉKOZTATTÁK AZ ILYEN VESZTESÉG, KÖLTSÉG, RÁFORDÍTÁS VAGY KÁR LEHETŐSÉGÉRŐL&#46; HA A FELELŐSSÉG KORLÁTOZÁSA TELJESEN VAGY
+     RÉSZBEN NEM MEGENGEDETT, EZ A KORLÁTOZÁS ÖNRE NEM FELTÉTLENÜL ALKALMAZHATÓ&#46;
+     RÉSZBEN NEM MEGENGEDETT, EZ A KORLÁTOZÁS ÖNRE NEM FELTÉTLENÜL ALKALMAZHATÓ&#46;
+
+  c&#46; A fent meghatározott garanciakizárást és felelősségkorlátozást
+     úgy kell értelmezni, hogy a lehető legnagyobb
+     mértékben megközelítse az összes felelősség teljes kizárását és
+     az arról való lemondást&#46;
 
 
+6&#46; szakasz – Időtartam és megszűnés&#46;
 
+  a&#46; A jelen Nyilvános Licenc az itt licencelt szerzői jogok és
+     ahhoz hasonló jogok védelmi idejére alkalmazandó&#46; Ha azonban Ön nem tartja be
+     a jelen Nyilvános Licencet, akkor a jelen Nyilvános Licenc szerinti jogai
+     automatikusan megszűnnek&#46;
 
-
-     érvényes. Ha azonban Ön nem teljesíti a Nyilvános Licenc feltételeit, akkor az Ön
-     jogai a Nyilvános Licenc alapján automatikusan megszűnnek.
-
-
-
-  b. Amennyiben az Ön Recht a Licencelt anyag használatára a 6(a) szakasz alapján megszűnik,
-     akkor az újraindítja:
+  b&#46; Ha a Licencelt Anyag használatára vonatkozó joga a
+     6&#46;(a)pontja alapján megszűnt, a jog újra hatályba lép&#58;
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ magukban foglalnak.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Kétségtelenül, a Licencadó akár külön feltételek vagy kikötések mellett is felajánlhatja a Licencelt anyagot,
-     vagy bármikor megszüntetheti a Licencelt anyag terjesztését; azonban ez nem szünteti meg a jelen Nyilvános Licencet.
+  c&#46; A kétségek elkerülése érdekében a Licencbeadó a Licencelt Anyagot külön feltételek mellett is kínálhatja, vagy bármikor leállíthatja a
+     Licencelt Anyag terjesztését; ez azonban
+     nem szünteti meg
+     a jelen Nyilvános Licencet&#46;
+
+  d&#46; A jelen Nyilvános Licenc megszűnése után is hatályban marad az 1&#46;, 5&#46;, 6&#46;, 7&#46; és 8&#46; szakasz&#46;
+     a jelen Nyilvános Licenc&#46;
 
 
+7&#46; szakasz – Egyéb feltételek&#46;
+
+  a&#46; A Licencbeadót nem kötik az Ön által közölt további vagy eltérő
+     feltételek, kivéve, ha azokhoz kifejezetten hozzájárul&#46;
+
+  b&#46; A Licencelt Anyagra vonatkozó, itt nem említett megállapodások, egyeztetések vagy szerződések
+     elkülönülnek a jelen Nyilvános Licenc feltételeitől, és
+     azoktól függetlenek&#46;
 
 
+8&#46; szakasz – Értelmezés&#46;
 
+  a&#46; A kétségek elkerülése érdekében a jelen Nyilvános Licenc nem csökkenti,
+     nem korlátozza, nem szűkíti, és nem szab feltételeket
+     a Licencelt Anyag olyan felhasználására, amely jogszerűen
+     engedély nélkül is megvalósítható&#46;
 
+  b&#46; Amennyiben lehetséges, ha a jelen Nyilvános Licenc valamely rendelkezése
+     érvényesíthetetlennek minősül, azt automatikusan úgy kell módosítani, hogy a
+     legkisebb szükséges mértékben érvényesíthetővé váljon&#46; Ha a rendelkezés
+     nem módosítható, azt el kell választani a jelen Nyilvános Licenctől
+     anélkül, hogy ez befolyásolná a fennmaradó feltételek
+     érvényesíthetőségét&#46;
 
+  c&#46; A jelen Nyilvános Licenc egyetlen feltételéről sem lehet lemondani, és a be nem tartáshoz sem lehet hozzájárulni, kivéve, ha ehhez kifejezetten hozzájárul a
+     Licencbeadó&#46;
+     Licencbeadó&#46;
 
-
-     kivéve, ha azt kifejezetten elfogadja.
-
-
-     amelyet nem tartalmaz ez a dokumentum, különálló és független a jelen Nyilvános Licenc
-     feltételeitől.
-
-
-
-
-
-     feltételeket és nem szankcionálja a Licencelt anyag bármely olyan felhasználását, amely
-     jogszerű lehet engedély nélkül is a jelen Licenc alapján.
-
-
-
-  b. Amennyire csak lehet, ha a jelen Nyilvános Licenc valamely rendelkezése végrehajthatatlannak minősül,
-     úgy kell automatikusan módosítani azt a minimális mértékig, amely szükséges a végrehajthatóság eléréséhez.
-     Ha a rendelkezést nem lehet módosítani, akkor azt el kell távolítani a Licencből anélkül,
-     hogy a többi feltétel végrehajthatóságát befolyásolná.
-
-
-
-     hacsak azt a Licencadó kifejezetten nem fogadja el.
-
-
-
-     mentességről vagy kiváltságról, amely a Licencadót vagy Önt megillet, ideértve bármely jogi hatóság vagy eljáró szerv eljárásait.
+  d&#46; A jelen Nyilvános Licenc egyetlen rendelkezése sem minősül, és nem értelmezhető úgy,
+     hogy korlátozná vagy megszüntetné azokat a kiváltságokat és mentességeket,
+     amelyek a Licencbeadót vagy Önt megilletik, ideértve bármely joghatóság vagy hatóság
+     jogi eljárásaival szembeni kiváltságokat és mentességeket&#46;
 
 
 =======================================================================
 
-
-Ettől függetlenül a Creative Commons dönthet úgy, hogy valamely nyilvános licencét alkalmazza az általa közzétett anyagokra,
-
-a közös közösségi tulajdonba került. A korlátozott céltól eltekintve, hogy megmutassák, hogy anyag
-Creative Commons nyilvános licenc alatt osztották meg, vagy ahogyan azt a Creative Commons creativecommons.org/policies címen
-közzétett irányelvei lehetővé teszik, a Creative Commons nem engedélyezi a „Creative Commons” védjegy vagy bármely más védjegy
-vagy logó használatát előzetes írásos hozzájárulás nélkül, többek között engedély nélküli módosítások esetén
-bármely nyilvános licencén vagy bármely más megállapodás, megértés vagy egyezség esetén a licencelt anyag használatáról.
-Kétségtelenül ez a bekezdés nem része a nyilvános licenceknek.
-
-Creative Commons elérhető a creativecommons.org címen.
+A Creative Commons nem részes fele nyilvános
+licenceinek&#46; Ennek ellenére a Creative Commons dönthet úgy, hogy nyilvános licenceinek egyikét alkalmazza az általa közzétett anyagra, és ilyen esetekben
+„Licencbeadónak” minősül&#46; A Creative Commons
+nyilvános licenceinek szövege a CC0 közkincs&#45;nyilatkozat alapján közkincsnek minősül&#46;
+nyilvános licenceinek szövege a CC0 közkincs&#45;nyilatkozat alapján közkincsnek minősül&#46;
+Kivéve azt a korlátozott célt, hogy jelezzék&#58; az
+anyagot Creative Commons nyilvános licenc alapján osztják meg, illetve
+a Creative Commons irányelvei által egyébként megengedett eseteket, amelyek a következő oldalon találhatók&#58;
 creativecommons.org/policies, a Creative Commons nem engedélyezi a
-"Creative Commons" védjegy vagy bármilyen más Creative Commons védjegy vagy logó
-használatát előzetes írásos beleegyezése nélkül, beleértve,
-korlátozás nélkül, bármilyen jogosulatlan módosítást
-bármely nyilvános licencén vagy bármilyen más megállapodás,
-megértés vagy egyezmény tekintetében a licencelt anyag használatára vonatkozóan.
-A félreértések elkerülése végett, ez a bekezdés nem része a
-nyilvános licenszeknek.
+„Creative Commons” védjegy vagy a Creative Commons bármely más védjegyének vagy logójának használatát
+előzetes írásbeli hozzájárulása nélkül, ideértve
+korlátozás nélkül nyilvános licenceinek bármely engedély nélküli módosításával
+vagy a licencelt anyagok használatára vonatkozó bármely más megállapodással,
+egyeztetéssel vagy szerződéssel összefüggő használatot&#46; A
+kétségek elkerülése érdekében ez a bekezdés nem képezi a
+nyilvános licencek részét&#46;
 
-A Creative Commons elérhető a creativecommons.org címen.
+A Creative Commons a creativecommons&#46;org címen érhető el&#46;
 
 ---
 

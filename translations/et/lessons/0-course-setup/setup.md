@@ -1,49 +1,49 @@
-# Alustamine selle õppekavaga
+# Selle õppekavaga alustamine
 
 ## Kas oled õpilane?
 
-Alusta järgmiste ressurssidega:
+Alusta järgmiste materjalidega:
 
-* [Õpilaste keskuse leht](https://docs.microsoft.com/learn/student-hub?WT.mc_id=academic-77998-cacaste) Sellelt lehelt leiad algajatele mõeldud ressursid, õpilaste paketid ja isegi võimalusi saada tasuta sertifikaadi vautšer. See on leht, mida tasub järjehoidjatesse lisada ja aeg-ajalt kontrollida, kuna vahetame sisu vähemalt kord kuus.
-* [Microsofti õpilaste saadikud](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Liitu ülemaailmse õpilaste saadikute kogukonnaga, see võib olla sinu tee Microsofti.
+* [Õpilaste keskuse leht](https://learn.microsoft.com/training/student-hub/?WT.mc_id=academic-77998-cacaste) Tutvu õppematerjalide ja õpilastele mõeldud võimalustega. Pakkumised ja tingimustele vastavus võivad muutuda, seega kontrolli üksikasju veebisaidilt.
+* [Microsofti üliõpilassaadikud](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Tutvu õpilaste kogukonnaga, kus jagatakse tehnilisi teadmisi ja aidatakse teistel õppida.
 
-**Õpilased**, õppekava kasutamiseks on mitu võimalust. Esiteks võid lihtsalt lugeda teksti ja vaadata koodi otse GitHubis. Kui soovid koodi mõnes märkmikus käivitada - [loe meie juhiseid](./how-to-run.md) ja leia rohkem nõuandeid, kuidas seda teha, [sellest blogipostitusest](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+**Õpilased**, õppekava kasutamiseks on paar võimalust. Esiteks võid lihtsalt lugeda teksti ja vaadata koodi otse GitHubis. Kui soovid käivitada koodi mõnes märkmikus – [loe meie juhiseid](./how-to-run.md), ning leia lisateavet selle kohta, [sellest blogipostitusest](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-> **Märkus**: [Juhised, kuidas käivitada koodi selles õppekavas](./how-to-run.md)
+> **Märkus**: [Juhised koodi käivitamiseks selles õppekavas](./how-to-run.md)
 
-## Iseõpe
+## Iseseisev õpe
 
-Kui soovid kursust läbida iseseisva õppe projektina, soovitame sul kogu repo oma GitHubi kontole fork'ida ja harjutused iseseisvalt või grupiga läbi teha:
+Kui soovid aga läbida kursuse iseseisva õppe projektina, soovitame teha kogu hoidlast oma GitHubi kontole forki ning sooritada harjutused iseseisvalt või rühmaga:
 
-* Alusta loengu-eelse viktoriiniga.
+* Alusta loengueelse viktoriiniga.
 * Loe loengu sissejuhatavat teksti.
-* Kui loengul on lisamärkmikud, vaata need läbi, lugedes ja käivitades koodi. Kui on olemas nii TensorFlow kui ka PyTorch märkmikud, võid keskenduda ühele neist - vali oma lemmik raamistik.
-* Märkmikud sisaldavad sageli väljakutseid, mis nõuavad koodi veidi kohandamist, et katsetada.
-* Tee loengu-järgne viktoriin.
-* Kui mooduliga on seotud labor, täida ülesanne.
-* Külasta [arutelufoorumit](https://github.com/microsoft/AI-For-Beginners/discussions), et "õppida valjult".
+* Kui loengul on lisamärkmikke, tutvu nendega, lugedes ja käivitades koodi. Kui saadaval on nii TensorFlow kui ka PyTorchi märkmikud, võid keskenduda ühele neist – vali oma lemmikraamistik.
+* Märkmikud sisaldavad sageli ülesandeid, mille lahendamiseks tuleb koodi veidi muuta ja katsetada.
+* Soorita loengujärgne viktoriin.
+* Kui mooduliga kaasneb laboritöö, täida ülesanne.
+* Külasta [arutelutahvlit](https://github.com/microsoft/AI-For-Beginners/discussions) ja „õpi avalikult“.
 
-> Edasiseks õppimiseks soovitame järgida neid [Microsoft Learn](https://docs.microsoft.com/en-us/users/dmitrysoshnikov-9132/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste) mooduleid ja õpiradu.
+> Edasiõppimiseks soovitame läbida järgmised [Microsoft Learn](https://learn.microsoft.com/en-us/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste) moodulid ja õpperajad.
 
-**Õpetajad**, oleme [lisanud mõned soovitused](./for-teachers.md), kuidas seda õppekava kasutada.
+**Õpetajad**, oleme [lisanud mõned soovitused](./for-teachers.md) selle kohta, kuidas seda õppekava kasutada.
 
 ---
 
 ## Pedagoogika
 
-Selle õppekava loomisel oleme valinud kaks pedagoogilist põhimõtet: tagada, et see on praktiline **projektipõhine** ja et see sisaldab **sagedasi viktoriine**.
+Selle õppekava koostamisel lähtusime kahest pedagoogilisest põhimõttest: et õpe oleks praktiline ja **projektipõhine** ning sisaldaks **sagedasi viktoriine**.
 
-Tagades, et sisu on seotud projektidega, muutub protsess õpilaste jaoks kaasahaaravamaks ja kontseptsioonide meeldejätmine paraneb. Lisaks seab madala panusega viktoriin enne tundi õpilase fookuse teema õppimisele, samas kui teine viktoriin pärast tundi tagab edasise kinnistumise. See õppekava on loodud paindlikuks ja lõbusaks ning seda saab läbida tervikuna või osaliselt. Projektid algavad väikestest ja muutuvad 12-nädalase tsükli lõpuks järjest keerukamaks.
+Sisu projektidega sidumine muudab õppeprotsessi õpilaste jaoks kaasahaaravamaks ja aitab mõisteid paremini meelde jätta. Lisaks suunab enne tundi tehtav väikese kaaluga viktoriin õpilase vastavat teemat õppima, samas kui teine viktoriin pärast tundi aitab õpitut paremini meelde jätta. See õppekava on koostatud paindlikuks ja lõbusaks ning selle võib läbida tervikuna või osaliselt. Projektid algavad lihtsatena ja muutuvad 12-nädalase tsükli lõpuks üha keerukamaks.
 
-> **Märkus viktoriinide kohta**: Kõik viktoriinid on saadaval [selles rakenduses](https://red-field-0a6ddfd03.1.azurestaticapps.net/), kokku 50 viktoriini, millest igaüks sisaldab kolme küsimust. Need on seotud õppetundidega, kuid viktoriinirakendust saab käivitada ka lokaalselt; järgige juhiseid kaustas `etc/quiz-app`.
+> **Märkus viktoriinide kohta**: Kõik viktoriinid asuvad [viktoriinirakenduses](https://ff-quizzes.netlify.app/en/ai/), igale 24 õppetunnile kaks. Nende lingid on õppetundides, kuid viktoriinirakendust saab käitada ka kohalikult; järgi juhiseid kaustas `etc/quiz-app` .
 
-## Võimalus kasutada võrguühenduseta
+## Võrguühenduseta kasutamine
 
-Saad seda dokumentatsiooni kasutada võrguühenduseta, kasutades [Docsify](https://docsify.js.org/#/). Fork'i see repo, [paigalda Docsify](https://docsify.js.org/#/quickstart) oma arvutisse ja seejärel kirjuta selle repo juurkaustas `docsify serve`. Veebisait avaneb pordil 3000 sinu localhost'is: `localhost:3000`. Õppekava PDF on saadaval [sellel lingil](../../../../../../../../../etc/pdf/readme.pdf).
+Seda dokumentatsiooni saab võrguühenduseta kasutada [Docsify](https://docsify.js.org/#/). Tee sellest hoidlast fork, [paigalda Docsify](https://docsify.js.org/#/quickstart) oma arvutisse ja sisesta seejärel selle hoidla juurkaustas käsk `docsify serve`. Veebisait on kättesaadav localhosti pordil 3000: `localhost:3000`. Õppekava PDF-fail, mis eksporditi 2022. aasta mais ja mida pole sellest ajast alates uuendatud, on saadaval [sellel lingil](../../../../etc/pdf/readme.pdf). Selle hoidla õppetunnilehed sisaldavad praegust versiooni.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

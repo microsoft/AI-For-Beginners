@@ -1,14 +1,14 @@
-# Head Detection using Hollywood Heads Dataset
+# Hollywood Heads Dataset ကို အသုံးပြု၍ ဦးခေါင်းများကို ရှာဖွေခြင်း
 
-[AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) မှ Lab Assignment။
+ဓာတ်ခွဲခန်းတာဝန် [AI for Beginners Curriculum မှ](https://github.com/microsoft/ai-for-beginners).
 
-## Task
+## လုပ်ဆောင်ရမည့်တာဝန်
 
-ဗီဒီယိုစောင့်ကြည့်မှုကင်မရာစီးရီးတွင် လူဦးရေကိုရေတွက်ခြင်းသည် ဆိုင်များတွင်လာရောက်သူဦးရေ၊ စားသောက်ဆိုင်များတွင် လူအများစုစုဝေးသောအချိန်များကို ခန့်မှန်းနိုင်ရန်အရေးကြီးသောအလုပ်တစ်ခုဖြစ်သည်။ ဤအလုပ်ကို ဖြေရှင်းရန်အတွက် လူ့ခေါင်းများကို အမျိုးမျိုးသောထောင့်မှရှာဖွေနိုင်ရမည်။ လူ့ခေါင်းများကို ရှာဖွေနိုင်ရန် Object Detection မော်ဒယ်ကို သင်ကြားရန်အတွက် [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/) ကို အသုံးပြုနိုင်သည်။
+စောင့်ကြည့်ရေးကင်မရာမှ ရရှိသော ဗီဒီယိုထဲရှိ လူအရေအတွက်ကို ရေတွက်ခြင်းသည် ဆိုင်တစ်ဆိုင်သို့ လာရောက်သူအရေအတွက်၊ စားသောက်ဆိုင်တစ်ဆိုင်တွင် လူအများဆုံးလာရောက်သည့်အချိန်များ စသည်တို့ကို ခန့်မှန်းနိုင်စေမည့် အရေးကြီးသော လုပ်ငန်းတာဝန်တစ်ခုဖြစ်သည်။ ဤလုပ်ငန်းတာဝန်ကို ဖြေရှင်းရန် မတူညီသော ထောင့်များမှ လူ့ဦးခေါင်းများကို ရှာဖွေဖော်ထုတ်နိုင်ရန် လိုအပ်သည်။ လူ့ဦးခေါင်းများကို ရှာဖွေဖော်ထုတ်ရန် အရာဝတ္ထုရှာဖွေမှုမော်ဒယ်တစ်ခုကို လေ့ကျင့်ရန်အတွက် ကျွန်ုပ်တို့ အသုံးပြုနိုင်သည့် [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
-## The Dataset
+## ဒေတာအစု
 
-[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) တွင် ဟောလီဝုဒ်ရုပ်ရှင်များမှ ရုပ်ရှင်ဖရိမ်များ 224,740 ခုတွင် လူ့ခေါင်းများ 369,846 ခုကို အမှတ်အသားပြုထားသည်။ ၎င်းကို [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC) ဖော်မတ်ဖြင့် ပေးထားပြီး၊ ရုပ်ပုံတစ်ပုံစီအတွက် XML ဖိုင်တစ်ခုပါရှိသည်။ ၎င်းသည် အောက်ပါအတိုင်းဖြစ်သည်-
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) တွင် ဟောလိဝုဒ်ရုပ်ရှင်များမှ ရုပ်ရှင်ဖရိမ် ၂၂၄,၇၄၀ ခုအတွင်း မှတ်သားအညွှန်းတပ်ထားသော လူ့ဦးခေါင်း ၃၆၉,၈၄၆ ခု ပါဝင်သည်။ ၎င်းကို [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) ဖော်မတ်ဖြင့် ပေးထားပြီး ပုံတစ်ပုံစီအတွက် အောက်ပါကဲ့သို့သော XML ဖော်ပြချက်ဖိုင်တစ်ခုလည်း ပါရှိသည်။
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@
 </annotation>
 ```
 
-ဤဒေတာစဉ်တွင် `head` ဟူသော အတန်းတစ်ခုသာပါရှိပြီး၊ ခေါင်းတစ်ခုစီအတွက် bounding box ၏ ကိုဩဒိနိတ်များကို ရရှိနိုင်သည်။ XML ကို Python libraries အသုံးပြု၍ parse လုပ်နိုင်သကဲ့သို့၊ [ဤစာကြည့်တိုက်](https://pypi.org/project/pascal-voc/) ကို အသုံးပြု၍ PASCAL VOC ဖော်မတ်ကို တိုက်ရိုက်ကိုင်တွယ်နိုင်သည်။
+ဤဒေတာအစုတွင် အရာဝတ္ထုအမျိုးအစား `head`တစ်မျိုးတည်းသာ ရှိပြီး၊ ဦးခေါင်းတစ်ခုစီအတွက် ဘောင်ကွက်၏ ကိုဩဒိနိတ်များကို ရရှိနိုင်သည်။ XML ကို Python စာကြည့်တိုက်များဖြင့် ဖတ်ယူနိုင်သလို [ဤစာကြည့်တိုက်](https://pypi.org/project/pascal-voc/) ကို အသုံးပြု၍ PASCAL VOC ဖော်မတ်ကို တိုက်ရိုက် ကိုင်တွယ်နိုင်သည်။
 
-## Training Object Detection 
+## အရာဝတ္ထုရှာဖွေမှုကို လေ့ကျင့်ခြင်း 
 
-Object Detection မော်ဒယ်ကို အောက်ပါနည်းလမ်းများမှတစ်ခုဖြင့် သင်ကြားနိုင်သည်-
+အောက်ပါနည်းလမ်းများထဲမှ တစ်ခုကို အသုံးပြု၍ အရာဝတ္ထုရှာဖွေမှုမော်ဒယ်တစ်ခုကို လေ့ကျင့်နိုင်သည်။
 
-* [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) နှင့် ၎င်း၏ Python API ကို အသုံးပြု၍ မော်ဒယ်ကို cloud တွင် programmatically သင်ကြားနိုင်သည်။ Custom Vision သည် မော်ဒယ်ကို သင်ကြားရန် ရုပ်ပုံအချို့သာ အသုံးပြုနိုင်မည်ဖြစ်သောကြောင့် ဒေတာစဉ်ကို ကန့်သတ်ရန်လိုအပ်နိုင်သည်။
-* [Keras tutorial](https://keras.io/examples/vision/retinanet/) မှ ဥပမာကို အသုံးပြု၍ RetunaNet မော်ဒယ်ကို သင်ကြားနိုင်သည်။
-* [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) ၏ torchvision တွင်ပါရှိသော build-in module ကို အသုံးပြုနိုင်သည်။
+* ဥပမာကို အသုံးပြု၍ [Keras tutorial](https://keras.io/examples/vision/retinanet/) မှ RetinaNet မော်ဒယ်ကို လေ့ကျင့်ခြင်း။
+* အောက်ပါ [torchvision RetinaNet model](https://pytorch.org/vision/stable/models/retinanet.html).
+* ကို အသုံးပြုပြီး ကြိုတင်လေ့ကျင့်ထားသော detector တစ်ခုကို ညှိနှိုင်းလေ့ကျင့်ရန်။ ဤနည်းလမ်းကို [TorchVision Object Detection Finetuning tutorial](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html)တွင် ဖော်ပြထားသည်။ [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) notebook တွင် ကြိုတင်လေ့ကျင့်ထားသော detector တစ်ခုကို မည်သို့ ဖွင့်၍ လုပ်ဆောင်ရမည်ကို ပြသထားသည်။
 
-## Takeaway
+Azure Custom Vision သည် ယခင်က အခြား cloud ရွေးချယ်စရာတစ်ခုဖြစ်ခဲ့သော်လည်း Microsoft သည် ၎င်းကို 2028 ခုနှစ်၊ စက်တင်ဘာလ 25 ရက်နေ့တွင် ရပ်ဆိုင်းမည်ဖြစ်သည်။ အောက်ပါ [ပြောင်းရွှေ့အသုံးပြုရန် လမ်းညွှန်ချက်](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) ကို ကြည့်ပါ။ ၎င်းကို အသုံးပြုနေပြီးသားဖြစ်ပါက အထက်ပါ ဒေသတွင်းနည်းလမ်းများအတွက် cloud စာရင်းသွင်းမှု မလိုအပ်ပါ။
 
-Object Detection သည် စက်မှုလုပ်ငန်းတွင် မကြာခဏလိုအပ်သောအလုပ်တစ်ခုဖြစ်သည်။ [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) ကဲ့သို့သော ဝန်ဆောင်မှုများကို အသုံးပြု၍ Object Detection ကို ပြုလုပ်နိုင်သော်လည်း၊ Object Detection ၏ လုပ်ဆောင်ပုံကို နားလည်ရန်နှင့် မိမိ၏ မော်ဒယ်များကို သင်ကြားနိုင်ရန် အရေးကြီးသည်။
+## အဓိကအချက်
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါရှိနိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် ရှုယူသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+စက်မှုလုပ်ငန်းများတွင် အရာဝတ္ထုရှာဖွေခြင်းကို မကြာခဏ လိုအပ်သည်။ ၎င်း၏လုပ်ဆောင်ပုံကို နားလည်ထားခြင်းက သင့်ကိုယ်ပိုင်ဒေတာအတွက် မော်ဒယ်များကို အကဲဖြတ်ပြီး လေ့ကျင့်ရာတွင် အထောက်အကူဖြစ်စေသည်။
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,36 +1,35 @@
-# Járulj hozzá az órák fordításával
+# Fordítások
 
-Szívesen fogadjuk az órák fordítását ebben a tananyagban!
+Az AI for Beginners összes fordítását automatikusan készíti a [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) az angol forrásból. Ebben a tárolóban senki sem fordítja kézzel a leckéket.
 
-## Útmutató
+## Kérjük, ne végezz kézi módosításokat
 
-Minden óramappában és órabevezető mappában találhatók a lefordított markdown fájlok.
+Ne hozz létre, ne szerkessz, ne nevezz át, ne helyezz át és ne törölj fájlokat az alábbi helyeken:
 
-> Megjegyzés: Kérjük, ne fordítsd le a kódminták fájljaiban található kódot; csak a README, a feladatok és a kvízek fordítása szükséges. Köszönjük!
+- `translations/` és `translated_images/` a tároló gyökerében.
+- Bármely más, `translations`nevű mappa, beleértve a `etc/quiz-app/src/assets/translations/`mappát is. Ez a mappa az angol nyelvű, generált kvízadatokat is tartalmazza.
+- Bármely olyan fájl, amelynek nevében nyelvkód szerepel, például `README.ja.md`.
 
-A lefordított fájloknak az alábbi elnevezési konvenciót kell követniük:
+A fordító ezeket a fájlokat az angol forrásból generálja újra, ezért a kézi módosításokat felülírja, a nyelvek pedig eltávolodnak egymástól. Az ilyen módosításokat tartalmazó pull requestet lezárjuk, és erre az oldalra irányítunk.
 
-**README._[nyelv]_.md**
+## Mit tegyél helyette
 
-ahol _[nyelv]_ egy kétbetűs nyelvi rövidítés az ISO 639-1 szabvány szerint (pl. `README.es.md` spanyolhoz és `README.nl.md` hollandhoz).
+| Amit találtál | Teendő |
+|---|---|
+| Hiba egy angol nyelvű leckében, jegyzetfüzetben, feladatban vagy kvízkérdésben | Javítsd az angol forrást egy itt benyújtott pull requestben. A fordítások automatikusan követik a módosításokat. Lásd: [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Hibás vagy természetellenes megfogalmazás, elromlott formázás vagy le nem fordított szöveg valamelyik nyelven | Nyiss hibajegyet a [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) projektben, és használd a **Fordítási visszajelzés** űrlapot. |
+| Új nyelv támogatására vonatkozó kérés | Nyiss hibajegyet az Azure/co-op-translator projektben, és használd a **Nyelvi támogatás igénylése** űrlapot. A [támogatott nyelvek](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) listája ott található. |
+| A kvízalkalmazásban egy kvíz hibásnak vagy elavultnak tűnik | Szerkeszd az angol forrást `etc/quiz-src/questions-en.txt` és jelezd ezt a pull requestben, hogy egy karbantartó újra tudja generálni a kvízadatokat. |
 
-**assignment._[nyelv]_.md**
+## A kurzus letöltése fordítások nélkül
 
-A README fájlokhoz hasonlóan kérjük, fordítsd le a feladatokat is.
+A tárolóban lévő fájlok többsége a fordításokhoz tartozik. Ha ezek nélkül szeretnéd klónozni a tárolót, használd a „Multi-Language Support” szakaszban ismertetett sparse checkoutot a [README](../README.md).
 
-**Kvízek**
+Köszönjük, hogy minden nyelven segíted a tanulókat.
 
-1. Add hozzá a fordításodat a quiz-app-hoz úgy, hogy létrehozol egy fájlt itt: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, a megfelelő elnevezési konvencióval (pl. en.json, fr.json). **Kérjük, ne lokalizáld a 'true' vagy 'false' szavakat. Köszönjük!**
+---
 
-2. Add hozzá a nyelvkódodat a quiz-app legördülő menüjéhez az App.vue fájlban.
-
-3. Szerkeszd a quiz-app [translations index.js fájlját](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js), hogy hozzáadd a nyelvedet.
-
-4. Végül szerkeszd az ÖSSZES kvíz linket a lefordított README.md fájljaidban, hogy közvetlenül a lefordított kvízre mutassanak: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 helyett https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**KÖSZÖNJÜK**
-
-Nagyon értékeljük az erőfeszítéseidet!
-
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

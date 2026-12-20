@@ -1,22 +1,28 @@
-# Detekce pohybů pomocí optického toku
+# Detekce pohybu pomocí optického toku
 
-Laboratorní úkol z [kurikula AI pro začátečníky](https://aka.ms/ai-beginners).
+Laboratorní úloha z [kurikula AI for Beginners](https://aka.ms/ai-beginners).
 
-## Úkol
+## Úloha
 
-Podívejte se na [toto video](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/palm-movement.mp4), ve kterém se dlaň osoby pohybuje doleva/doprava/nahoru/dolů na stabilním pozadí.
+Zvažte [toto video](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/palm-movement.mp4), ve kterém se dlaň člověka pohybuje doleva/doprava/nahoru/a dolů na stabilním pozadí.
 
-**Vaším cílem** bude použít optický tok k určení, které části videa obsahují pohyby nahoru/dolů/doleva/doprava.
+<img src="../../../../../../translated_images/cs/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Palm Movement Frame"/>
 
-**Rozšířený cíl** by byl skutečně sledovat pohyb dlaně/prstu pomocí tónu pleti, jak je popsáno [v tomto blogovém příspěvku](https://dev.to/amarlearning/finger-detection-and-tracking-using-opencv-and-python-586m) nebo [zde](http://www.benmeline.com/finger-tracking-with-opencv-and-python/).
+**Vaším cílem** by bylo pomocí optického toku určit, které části videa obsahují pohyby nahoru/dolů/doleva/doprava.
 
-## Výchozí notebook
+**Náročnějším cílem** by bylo skutečně sledovat dlaň/a pohyb prstů pomocí odstínu pleti, jak je popsáno [v tomto blogovém příspěvku](https://dev.to/amarlearning/finger-detection-and-tracking-using-opencv-and-python-586m) nebo [zde.](http://www.benmeline.com/finger-tracking-with-opencv-and-python/).
 
-Začněte laboratoř otevřením [MovementDetection.ipynb](../../../../../../lessons/4-ComputerVision/06-IntroCV/lab/MovementDetection.ipynb)
+## Úvodní notebook
 
-## Závěr
+Laboratorní úlohu začněte otevřením [MovementDetection.ipynb](MovementDetection.ipynb)
 
-Někdy lze relativně složité úkoly, jako je detekce pohybu nebo detekce špičky prstu, vyřešit čistě pomocí počítačového vidění. Proto je velmi užitečné vědět, co knihovny jako OpenCV dokážou.
+## Shrnutí
 
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+Někdy lze i poměrně složité úlohy, jako je detekce pohybu nebo konečků prstů, vyřešit čistě pomocí počítačového vidění. Proto je velmi užitečné vědět, co dokážou knihovny jako OpenCV.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

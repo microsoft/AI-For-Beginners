@@ -2,29 +2,29 @@
 
 You wan use dis curriculum for your classroom? Abeg feel free!
 
-In fact, you fit use am inside GitHub sef by using GitHub Classroom.
+In fact, you fit use am inside GitHub itself by using GitHub Classroom.
 
-To do am, fork dis repo. You go need create repo for each lesson, so you go need carry each folder put for separate repo. Like dat, [GitHub Classroom](https://classroom.github.com/classrooms) go fit pick each lesson one by one.
+To do am, fork dis repo. You go need create one repo for each lesson, so you go need extract each folder enter separate repo. That way, [GitHub Classroom](https://classroom.github.com/classrooms) fit pick each lesson one by one. 
 
-Dis [full instructions](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) go show you how you fit set up your classroom.
+Dis [full instructions](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) go give you idea of how to set up your classroom.
 
-## How to use dis repo as e dey
+## Using the repo as e be
 
-If you wan use dis repo as e dey now, without GitHub Classroom, e still dey possible. You go need tell your students which lesson una go work on together.
+If you wan use dis repo as e dey now, without using GitHub Classroom, you fit do am too. You go need tell your students which lesson make una work through together.
 
-For online format (Zoom, Teams, or any other one), you fit divide students into breakout rooms for the quizzes, and mentor dem to prepare dem to learn. Then you fit invite students to do the quizzes and submit dia answers as 'issues' for one particular time. You fit do the same thing for assignments, if you wan make students work together openly.
+For online format (Zoom, Teams, or any other one) you fit form breakout rooms for the quizzes, and mentor students to help dem prepare to learn. Then invite students to do the quizzes and submit their answers as 'issues' for one particular time. You fit do the same thing with assignments, if you want students to work together openly.
 
-If you prefer private format, tell your students make dem fork the curriculum, lesson by lesson, to dia own GitHub repos as private repos, and give you access. Then dem fit do quizzes and assignments privately and submit am to you through issues for your classroom repo.
+If you prefer more private format, ask your students to fork the curriculum, lesson by lesson, into their own GitHub repos as private repos, and give you access. Then dem fit do quizzes and assignments privately and submit dem to you through issues for your classroom repo.
 
-Plenty ways dey to make dis thing work for online classroom format. Abeg let us know which one work best for you!
+Plenty ways dey to make dis work for online classroom format. Abeg let us know wetin work best for you!
 
-## Abeg share your thoughts
+## Abeg tell us wetin you think
 
-We wan make dis curriculum work well for you and your students. Abeg give us feedback for the discussion boards!
+We want make dis curriculum work for you and your students. Abeg give us feedback for the discussion boards!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translet service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translet. Even as we dey try make am correct, abeg sabi say AI translet fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di main source wey you go fit trust. For important mata, e good make you use professional human translet. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translet.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

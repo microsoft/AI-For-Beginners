@@ -1,84 +1,84 @@
 # Genetic Algorithms
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/41)
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ai/quiz/41)
 
-**Genetic Algorithms** (GA) na method wey dey use **evolutionary approach** for AI, wey dey use how population dey evolve to find better solution for one problem. Na [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland) propose am for 1975.
+**Genetic Algorithms** (GA) dey base on one **evolutionary approach** to AI, wey population of possible solutions dey change to find good solution. Genetic algorithms no dey guarantee say dem go get the best result. Dem propose dis method for 1975 by [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland).
 
 Genetic Algorithms dey base on dis ideas:
 
-* Correct solutions for di problem fit dey represent as **genes**
-* **Crossover** dey allow us join two solutions together to get new correct solution
-* **Selection** dey help us choose better solutions using one **fitness function**
-* **Mutations** dey help scatter optimization small so we fit comot from di local minimum
+* We fit represent correct solutions to the problem as **genes**
+* **Crossover** dey allow us join two solutions together to get one new correct solution
+* **Selection** dey help us choose better solutions using some **fitness function**
+* **Mutations** dey enter to disturb optimization and help us comot from local minimum
 
-If you wan do Genetic Algorithm, you go need dis things:
+If you wan implement Genetic Algorithm, you need dis things:
 
- * Find way to code di problem solutions using **genes** g&in;&Gamma;
- * For di set of genes &Gamma;, you go need define **fitness function** fit: &Gamma;&rightarrow;**R**. Di smaller di function value, di better di solution.
- * Define **crossover** method to join two genes together to get new correct solution crossover: &Gamma;<sup>2</sub>&rightarrow;&Gamma;.
- * Define **mutation** method mutate: &Gamma;&rightarrow;&Gamma;.
+ * Find one way to code our problem solutions using **genes** g&in;&Gamma;
+ * For di set of genes &Gamma; we need define **fitness function** fit: &Gamma;&rightarrow;**R**. Smaller function values mean say di solutions better.
+ * Define **crossover** mechanism to join two genes together make we get one new correct solution crossover: &Gamma;<sup>2</sup>&rightarrow;&Gamma;.
+ * Define **mutation** mechanism mutate: &Gamma;&rightarrow;&Gamma;.
 
-Most times, crossover and mutation na simple algorithms wey dey manipulate genes as number sequence or bit vectors.
+For plenty cases, crossover and mutation na simple algorithms wey dey change genes as number sequences or bit vectors.
 
-Di way wey Genetic Algorithm dey work fit change from one case to another, but di general structure be like dis:
+Di way dem implement genetic algorithm fit change from one case to another, but di general structure be dis:
 
-1. Choose one initial population G&subset;&Gamma;
-2. Randomly choose one operation wey go happen for dis step: crossover or mutation
+1. Choose one starting population G&subset;&Gamma;
+2. Randomly choose one of di operations wey go happen for dis step: crossover or mutation
 3. **Crossover**:
   * Randomly choose two genes g<sub>1</sub>, g<sub>2</sub> &in; G
   * Calculate crossover g=crossover(g<sub>1</sub>,g<sub>2</sub>)
-  * If fit(g)<fit(g<sub>1</sub>) or fit(g)<fit(g<sub>2</sub>) - replace di gene for di population with g.
+  * If fit(g)<fit(g<sub>1</sub>) or fit(g)<fit(g<sub>2</sub>) - replace di matching gene for di population with g.
 4. **Mutation** - choose random gene g&in;G and replace am with mutate(g)
-5. Repeat from step 2, until we get one small value of fit, or until di limit for di number of steps don reach.
+5. Repeat from step 2 until we get fit value wey small enough, or reach di limit for number of steps.
 
-## Typical Tasks
+## Wetin Dem Dey Use Am Do
 
-Di kind tasks wey Genetic Algorithms dey solve na:
+Tasks wey Genetic Algorithms dey solve usually include:
 
 1. Schedule optimization
-1. Better packing
-1. Better cutting
-1. Make exhaustive search fast
+1. Best way to pack things
+1. Best way to cut things
+1. Make exhaustive search faster
 
 ## ✍️ Exercises: Genetic Algorithms
 
-Continue your learning for di notebooks wey dey here:
+Continue your learning for dis notebooks:
 
-Check [dis notebook](Genetic.ipynb) to see two examples of how Genetic Algorithms dey work:
+Go [dis notebook](Genetic.ipynb) to see two examples of how to use Genetic Algorithms:
 
-1. How to share treasure well
+1. Fair division of treasure
 1. 8 Queens Problem
 
 ## Conclusion
 
-Genetic Algorithms dey solve plenty problems, like logistics and search problems. Di field dey inspired by research wey join Psychology and Computer Science together.
+Dem dey use Genetic Algorithms to solve plenty problems, including logistics and search problems. Research wey join Psychology and Computer Science inspire dis field. 
 
 ## 🚀 Challenge
 
-"Genetic algorithms dey easy to do, but how dem dey behave dey hard to understand." [source](https://wikipedia.org/wiki/Genetic_algorithm) Do small research to find one Genetic Algorithm wey dey solve something like Sudoku puzzle, and explain how e dey work as sketch or flowchart.
+"Genetic algorithms easy to implement, but e hard to understand how dem dey behave." [source](https://wikipedia.org/wiki/Genetic_algorithm) Do some research find one implementation of genetic algorithm, like one wey solve Sudoku puzzle, then explain how e work with sketch or flowchart.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/42)
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ai/quiz/42)
 
 ## Review & Self Study
 
-Watch [dis better video](https://www.youtube.com/watch?v=qv6UVOQ0F44) wey dey talk about how computer fit learn to play Super Mario using neural networks wey Genetic Algorithms train. We go learn more about how computer dey learn to play games like dat [for di next section](../22-DeepRL/README.md).
+Watch [dis fine video](https://www.youtube.com/watch?v=qv6UVOQ0F44) wey dey talk about how computer fit learn to play Super Mario using neural networks wey genetic algorithms train. We go learn more about how computer fit learn to play games like dat [for di next section](../22-DeepRL/README.md).
 
 ## [Assignment: Diophantine Equation](Diophantine.ipynb)
 
-Your goal na to solve di **Diophantine equation** - equation wey get integer roots. For example, check di equation a+2b+3c+4d=30. You go need find di integer roots wey go make di equation correct.
+Your goal na to solve wetin dem dey call **Diophantine equation** - equation wey get integer roots. For example, consider equation a+2b+3c+4d=30. You need find integer roots wey satisfy dis equation.
 
-*Dis assignment dey inspired by [dis post](https://habr.com/post/128704/).*
+*Dis assignment get inspiration from [dis post](https://habr.com/post/128704/).*
 
 Hints:
 
-1. You fit think say di roots dey for di interval [0;30]
-1. As gene, you fit use di list of root values
+1. You fit assume say di roots dey inside di interval [0;30]
+1. For gene, try use di list of root values
 
-Use [Diophantine.ipynb](Diophantine.ipynb) as your starting point.
+Use [Diophantine.ipynb](Diophantine.ipynb) as starting point.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu wey you dey see don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say machine translation fit get mistake or no too accurate. Di original docu for di language wey dem first write am na di main correct one. If na important matter, e go better make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

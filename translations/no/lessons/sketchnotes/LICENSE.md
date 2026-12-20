@@ -1,25 +1,25 @@
-Attribution-ShareAlike 4.0 International
+Navngivelse-Del på samme vilkår 4.0 Internasjonal
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") er ikke et advokatfirma og
+Creative Commons Corporation («Creative Commons») er ikke et advokatfirma og
 tilbyr ikke juridiske tjenester eller juridisk rådgivning. Distribusjon av
-Creative Commons offentlige lisenser skaper ikke et advokat-klient-forhold eller
-annet forhold. Creative Commons gjør sine lisenser og relatert
-informasjon tilgjengelig på en "som den er"-basis. Creative Commons gir ingen
-garantier angående sine lisenser, noe materiale lisensiert under deres
-vilkår og betingelser, eller relatert informasjon. Creative Commons
-fraskriver seg alt ansvar for skader som følge av bruk av disse, i
-størst mulig grad.
+Creative Commons offentlige lisenser oppretter ikke et advokat-klient-forhold eller
+et annet forhold. Creative Commons gjør sine lisenser og tilhørende
+informasjon tilgjengelig «som den er». Creative Commons gir ingen
+garantier for lisensene sine, materiale som er lisensiert i henhold til deres
+vilkår og betingelser, eller tilknyttet informasjon. Creative Commons
+fraskriver seg alt ansvar for skader som følge av bruken av dem, i den
+grad det er mulig.
 
 Bruk av Creative Commons offentlige lisenser
 
-Creative Commons offentlige lisenser gir et standard sett av vilkår og
-betingelser som skapere og andre rettighetshavere kan bruke for å dele
-originale verk av forfatterskap og annet materiale som er underlagt opphavsrett
-og visse andre rettigheter spesifisert i den offentlige lisensen nedenfor. De
-følgende betraktningene er kun for informasjonsformål, er ikke
-uttømmende, og utgjør ikke en del av våre lisenser.
+Creative Commons offentlige lisenser gir et standardsett med vilkår og
+betingelser som opphavspersoner og andre rettighetshavere kan bruke til å dele
+originale åndsverk og annet materiale som er underlagt opphavsrett
+og visse andre rettigheter angitt i den offentlige lisensen nedenfor. De
+følgende betraktningene er kun ment som informasjon, er ikke
+uttømmende og utgjør ikke en del av lisensene våre.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,95 +54,95 @@ uttømmende, og utgjør ikke en del av våre lisenser.
 
 =======================================================================
 
-Creative Commons Attribution-ShareAlike 4.0 International offentlig
+Creative Commons Navngivelse-Del på samme vilkår 4.0 Internasjonal offentlig
 lisens
 
-Ved å utøve de Lisensierte Rettighetene (definert nedenfor) godtar og samtykker
-du til å være bundet av vilkårene og betingelsene i denne Creative Commons
-Attribution-ShareAlike 4.0 International offentlige lisensen ("Offentlig
-lisens"). I den grad denne Offentlige lisensen kan tolkes som en kontrakt,
-gis du de Lisensierte Rettighetene som vederlag for ditt
-aksept av disse vilkårene og betingelsene, og Lisensgiveren gir deg
-slike rettigheter som vederlag for fordeler Lisensgiveren mottar fra
-å gjøre det Lisensierte Materialet tilgjengelig under disse vilkår og
-betingelser.
+Ved å utøve de lisensierte rettighetene (som definert nedenfor), godtar du og samtykker
+i å være bundet av vilkårene og betingelsene i denne offentlige lisensen fra Creative Commons
+Navngivelse-Del på samme vilkår 4.0 Internasjonal offentlig lisens («Offentlig
+lisens»). I den grad denne offentlige lisensen kan tolkes som en
+kontrakt, får du de lisensierte rettighetene mot at du
+godtar disse vilkårene og betingelsene, og lisensgiveren gir deg
+slike rettigheter mot de fordelene lisensgiveren mottar ved å
+gjøre det lisensierte materialet tilgjengelig under disse vilkårene og
+betingelsene.
 
 
-Seksjon 1 -- Definisjoner.
+Avsnitt 1 – Definisjoner.
 
-  a. Tilpasset Materiale betyr materiale som er underlagt Opphavsrett og lignende
-     rettigheter som er avledet fra eller basert på det Lisensierte Materialet
-     og hvor det Lisensierte Materialet er oversatt, endret,
-     omarbeidet, transformert, eller på annen måte modifisert på en måte som krever
-     tillatelse i henhold til Opphavsrett og lignende rettigheter holdt av
-     Lisensgiveren. For formålene med denne Offentlige lisensen, der det Lisensierte
-     Materialet er et musikalsk verk, fremføring, eller lydopptak,
-     produseres Tilpasset Materiale alltid der det Lisensierte Materialet blir
-     synkronisert i tidsrelasjon med et bevegelig bilde.
+  a. Bearbeidet materiale betyr materiale som er underlagt opphavsrett og lignende
+     rettigheter, og som er utledet fra eller basert på det lisensierte materialet
+     og hvor det lisensierte materialet er oversatt, endret,
+     arrangert, omformet eller på annen måte modifisert på en måte som krever
+     tillatelse i henhold til opphavsretten og lignende rettigheter som
+     lisensgiveren innehar. I denne offentlige lisensen, når det lisensierte
+     materialet er et musikalsk verk, en fremføring eller et lydopptak,
+     blir det alltid produsert bearbeidet materiale når det lisensierte materialet
+     synkroniseres tidsmessig med levende bilder.
 
-  b. Tilpassers lisens betyr lisensen du anvender på dine opphavsrettigheter og
-     lignende rettigheter i dine bidrag til Tilpasset Materiale i
-     samsvar med vilkårene i denne Offentlige lisensen.
+  b. Bearbeiderens lisens betyr lisensen du anvender på din opphavsrett
+     og lignende rettigheter til dine bidrag til bearbeidet materiale i
+     samsvar med vilkårene og betingelsene i denne offentlige lisensen.
 
-  c. BY-SA kompatibel lisens betyr en lisens oppført på
-     creativecommons.org/compatiblelicenses, godkjent av Creative
-     Commons som i hovedsak ekvivalent med denne Offentlige lisensen.
+  c. BY-SA-kompatibel lisens betyr en lisens som er oppført på
+     creativecommons.org/compatiblelicenses, og godkjent av Creative
+     Commons som i alt vesentlig tilsvarer denne offentlige lisensen.
 
   d. Opphavsrett og lignende rettigheter betyr opphavsrett og/eller lignende rettigheter
-     nært knyttet til opphavsrett inkludert, uten begrensning,
-     fremføring, kringkasting, lydopptak, og Sui Generis database-
-     rettigheter, uavhengig av hvordan rettighetene er merket eller
-     kategorisert. For formålene med denne Offentlige lisensen er rettighetene
-     spesifisert i Seksjon 2(b)(1)-(2) ikke Opphavsrett og lignende
+     som er nært knyttet til opphavsrett, herunder, uten begrensning,
+     rettigheter til fremføring, kringkasting, lydopptak og sui generis-databaser,
+     uavhengig av hvordan rettighetene betegnes eller
+     kategoriseres. I denne offentlige lisensen er rettighetene
+     angitt i avsnitt 2(b)(1)-(2) ikke opphavsrett eller lignende
      rettigheter.
 
-  e. Effektive teknologiske tiltak betyr de tiltak som, uten riktig myndighet,
-     ikke kan omgås under lover som oppfyller forpliktelser under Artikkel 11 i WIPO
-     Copyright Treaty vedtatt 20. desember 1996, og/eller lignende internasjonale
+  e. Effektive teknologiske beskyttelsestiltak betyr tiltak som, uten
+     behørig fullmakt, ikke kan omgås i henhold til lover som
+     oppfyller forpliktelsene i artikkel 11 i WIPOs opphavsrettstraktat,
+     vedtatt 20. desember 1996, og/eller lignende internasjonale
      avtaler.
 
+  f. Unntak og begrensninger betyr rimelig bruk, rimelig handel og/eller
+     ethvert annet unntak fra eller enhver annen begrensning av opphavsrett og lignende rettigheter
+     som gjelder for din bruk av det lisensierte materialet.
 
-     andre unntak eller begrensninger til Opphavsrett og lignende rettigheter
-     som gjelder din bruk av det Lisensierte Materialet.
-
-
-     Lisenselementene i denne Offentlige lisensen er Attribution og ShareAlike.
+  g. Lisenselementer betyr lisensegenskapene som er angitt i navnet
+     på en offentlig Creative Commons-lisens. Lisenselementene i denne
+     offentlige lisensen er Navngivelse og Del på samme vilkår.
 
   h. Lisensiert materiale betyr det kunstneriske eller litterære verket, databasen,
+     eller annet materiale som lisensgiveren har gjort underlagt denne offentlige
+     lisensen.
 
-     lisensen på.
+  i. Lisensierte rettigheter betyr rettighetene som gis til deg underlagt
+     vilkårene og betingelsene i denne offentlige lisensen, og som er begrenset til
+     all opphavsrett og lignende rettigheter som gjelder for din bruk av det
+     lisensierte materialet, og som lisensgiveren har myndighet til å lisensiere.
 
-  i. Lisensierte rettigheter betyr de rettighetene som gis til deg underlagt
+  j. Lisensgiver betyr den eller de(person) eller(ene) som gir rettigheter
+     i henhold til denne offentlige lisensen.
 
-     alle Opphavsrett og lignende rettigheter som gjelder din bruk av det
-     Lisensierte Materialet og som Lisensgiveren har myndighet til å lisensiere.
-
-  j. Lisensgiver betyr individet eller enheten som gir rettigheter
-
-
-  k. Dele betyr å gjøre materiale tilgjengelig for offentligheten med
-
+  k. Dele betyr å gjøre materiale tilgjengelig for allmennheten på enhver måte eller gjennom enhver
+     prosess som krever tillatelse i henhold til de lisensierte rettighetene, slik
      som reproduksjon, offentlig visning, offentlig fremføring, distribusjon,
-     spredning, kommunikasjon, eller import, og å gjøre materiale
-     tilgjengelig for offentligheten, inkludert på måter som medlemmer av
-     allmennheten kan få tilgang til materialet fra et sted og til et tidspunkt
-     individuelt valgt av dem.
+     spredning, kommunikasjon eller import, og å gjøre materiale
+     tilgjengelig for allmennheten, også på måter som gjør at medlemmer av
+     allmennheten kan få tilgang til materialet fra et sted og på et tidspunkt
+     de selv velger.
 
-  l. Sui Generis database-rettigheter betyr rettigheter utenom opphavsrett
-
-     rettslig vern av databaser,
-     slik det er endret og/eller erstattet, samt andre i hovedsak
+  l. Sui generis-databaserettigheter betyr andre rettigheter enn opphavsrett
+     som følger av direktiv 96/9/EF fra Europaparlamentet og
+     Rådet av 11. mars 1996 om rettslig vern av databaser,
+     med senere endringer og/eller etterfølgende direktiver, samt andre rettigheter som i alt vesentlig er
      tilsvarende rettigheter hvor som helst i verden.
 
-  m. Du betyr individet eller enheten som utøver de Lisensierte Rettighetene
+  m. Du betyr den fysiske eller juridiske personen som utøver de lisensierte rettighetene
+     i henhold til denne offentlige lisensen. Din har en tilsvarende betydning.
 
 
+Avsnitt 2 – Omfang.
 
-
-
-  a. Lisensgir.
-
-  a. Lisensbevilgning.
+  a. Tildeling av lisens.
 
        1. Subject to the terms and conditions of this Public License,
           the Licensor hereby grants You a worldwide, royalty-free,
@@ -223,12 +223,12 @@ Seksjon 1 -- Definisjoner.
           reserves any right to collect such royalties.
 
 
-Seksjon 3 -- lisensbetingelser.
+Avsnitt 3 – Lisensvilkår.
 
-Din utøvelse av de lisensierte rettighetene er uttrykkelig underlagt
-følgende betingelser.
+Din utøvelse av de lisensierte rettighetene er uttrykkelig underlagt følgende
+vilkår.
 
-  a. Kreditering.
+  a. Navngivelse.
 
        1. If You Share the Licensed Material (including in modified
           form), You must:
@@ -270,7 +270,7 @@ følgende betingelser.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. Del på samme måte.
+  b. Del på samme vilkår.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ følgende betingelser.
           rights granted under the Adapter's License You apply.
 
 
-Seksjon 4 -- Sui Generis databasrettigheter.
+Avsnitt 4 – Sui generis-databaserettigheter.
 
-Når de lisensierte rettighetene inkluderer Sui Generis databasrettigheter
-som gjelder din bruk av det lisensierte materialet:
+Når de lisensierte rettighetene omfatter sui generis-databaserettigheter som
+gjelder for din bruk av det lisensierte materialet:
 
-  a. for å unngå tvil gir Seksjon 2(a)(1) deg rett til å trekke ut,
-     gjenbruke, reprodusere og dele hele eller en betydelig del av
-     innholdet i databasen;
+  a. for å unngå tvil gir avsnitt 2(a)(1) deg rett til
+     å hente ut, gjenbruke, reprodusere og dele hele eller en vesentlig
+     del av databasens innhold;
 
-  b. hvis du inkluderer hele eller en betydelig del av databasens
-     innhold i en database hvor du har Sui Generis databasrettigheter,
-     da er databasen hvor du har Sui Generis databasrettigheter
-     (men ikke det individuelle innholdet) tilpasningsmateriale,
+  b. hvis du inkluderer hele eller en vesentlig del av databasens
+     innhold i en database der du har sui generis-databaserettigheter,
+     blir databasen der du har sui generis-databaserettigheter,
+     men ikke det enkelte innholdet i den, (bearbeidet materiale,) ;
 
      including for purposes of Section 3(b); and
-  c. Du må overholde vilkårene i Seksjon 3(a) hvis du deler
-     hele eller en betydelig del av innholdet i databasen.
+  c. du må overholde vilkårene i avsnitt 3(a) hvis du deler
+     hele eller en vesentlig del av databasens innhold.
 
-For å unngå tvil, supplerer denne Seksjon 4 og erstatter ikke
-dine forpliktelser under denne offentlige lisensen når de lisensierte
-rettighetene inkluderer andre opphavsrettigheter og lignende rettigheter.
+For å unngå tvil supplerer dette avsnitt 4, og erstatter ikke,
+forpliktelsene dine i henhold til denne offentlige lisensen når de lisensierte
+rettighetene omfatter andre opphavsrettigheter og lignende rettigheter.
 
 
-Seksjon 5 -- Fraskrivelse av garantier og ansvarsbegrensning.
+Avsnitt 5 – Fraskrivelse av garantier og ansvarsbegrensning.
 
-  a. MED MINDRE ANNEN SKRIFTLIG TILTAK ER TATT AV LISENSGIVER, TIL
-     DEN GRAD DET ER MULIG, TILBYR LISENSGIVER DET LISENSIERTE MATERIALET "SOM DET ER"
-     OG "SOM TILGJENGELIG", OG AVGIR INGEN UTSAGN ELLER GARANTI ANGÅENDE
-     DET LISENSIERTE MATERIALET, HVERT FALL IKKE UTTRYKT,
-     UNDERFORSTÅTT, LOVFESTET ELLER ANNET. DETTE INKLUDERER, UANSETT BEGRENSNING,
-     GARANTIER FOR EIERSKAP, SALGBARHET, EGNETHET FOR ET SPESIELT FORMÅL,
-     IKKE-BRUDD, FRAVÆR AV LATENTE ELLER ANDRE FEIL,
-     NØYAKTIGHET, ELLER TILSTEDEVÆRELSE ELLER FRAVÆR AV FEIL, ENTEN DE ER
-     KJENTE ELLER OPPDAGBARE. HVOR GARANTIFRASKRIVELSER IKKE
-     ER TILLATT HELT ELLER DELVIS, KAN DENNE FRAFRIHETEN IKKE GJELDE FOR DEG.
+  a. MED MINDRE LISENSGIVEREN HAR PÅTATT SEG ANNET ANSVAR SEPARAT, GIR
+     LISENSGIVEREN, I DEN GRAD DET ER MULIG, DET LISENSIERTE MATERIALET «SOM DET ER»
+     OG «SOM DET ER TILGJENGELIG», OG GIR INGEN ERKLÆRINGER ELLER GARANTIER AV
+     NOE SLAG VEDRØRENDE DET LISENSIERTE MATERIALET, VERKEN UTTRYKKELIGE,
+     UNDERFORSTÅTTE, LOVBESTEMTE ELLER ANDRE. DETTE OMFATTER, UTEN BEGRENSNING,
+     GARANTIER OM EIENDOMSRETT, SALGBARHET, EGNETHET FOR ET BESTEMT
+     FORMÅL, IKKE-KRENKELSE, FRAVÆR AV SKJULTE ELLER ANDRE MANGLER,
+     NØYAKTIGHET ELLER TILSTEDEVÆRELSE ELLER FRAVÆR AV FEIL, UAVHENGIG AV OM DE ER
+     KJENT ELLER KAN OPPDAGES. DER GARANTIFRASKRIVELSER IKKE ER
+     TILLATT HELT ELLER DELVIS, GJELDER DENNE FRASKRIVELSEN KANSKJE IKKE FOR DEG.
 
-  b. TIL DEN GRAD DET ER MULIG, VIL LISENSGIVER UNDER INGEN OMSTENDIGHETER VÆRE ANSVARLIG
-     OVERFOR DEG ETTER NOEN JURIDISK TEORI (INKLUDERT, UANSETT BEGRENSNING,
-     UAKTSOMHET) ELLER PÅ ANDRE MÅTER FOR NOEN DIREKTE, SPESIELLE, INDIREKTE,
-     TILFELDIGE, FØLGESKADER, STRAFFE- ELLER EKSEMPELIGE TAP,
+  b. I DEN GRAD DET ER MULIG, SKAL LISENSGIVEREN IKKE UNDER NOEN OMSTENDIGHETER
+     VÆRE ANSVARLIG OVERFOR DEG PÅ NOEN RETTSLIG GRUNNLAG, (HERUNDER, UTEN BEGRENSNING,
+     UAKTSOMHET,) ELLER PÅ ANNEN MÅTE, FOR DIREKTE, SÆRSKILTE, INDIREKTE,
+     TILFELDIGE, FØLGESMESSIGE, STRAFFENDE, EKSEMPLARISKE ELLER ANDRE TAP,
      KOSTNADER, UTGIFTER ELLER SKADER SOM OPPSTÅR SOM FØLGE AV DENNE OFFENTLIGE LISENSEN ELLER
-     BRUKEN AV DET LISENSIERTE MATERIALET, SELV OM LISENSGIVER HAR BLITT
-     RÅDGITT OM MULIGHETEN FOR SLIKE TAP, KOSTNADER, UTGIFTER ELLER
-     SKADER. HVIS ANSVARSBEGRENSNING IKKE ER TILLATT HELT ELLER DELVIS,
-     KAN DENNE BEGRENSNINGEN IKKE GJELDE FOR DEG.
+     BRUKEN AV DET LISENSIERTE MATERIALET, SELV OM LISENSGIVEREN ER
+     GJORT OPPMERKSOM PÅ MULIGHETEN FOR SLIKE TAP, KOSTNADER, UTGIFTER ELLER
+     SKADER. DER ANSVARSBEGRENSNINGER IKKE ER TILLATT HELT ELLER
+     DELVIS, GJELDER DENNE BEGRENSNINGEN KANSKJE IKKE FOR DEG.
 
-  c. Fraskrivelsen av garantier og ansvarsbegrensningen gitt
-     ovenfor skal tolkes på en måte som, så langt
-     det er mulig, kommer nærmest en absolutt fraskrivelse og
-     frafall av alt ansvar.
+  c. Fraskrivelsen av garantier og ansvarsbegrensningen som er angitt
+     ovenfor, skal tolkes på en måte som i den grad det er
+     mulig, ligger nærmest en fullstendig fraskrivelse og
+     fritakelse for alt ansvar.
 
 
-Seksjon 6 -- Varighet og opphør.
+Avsnitt 6 – Varighet og opphør.
 
-  a. Denne offentlige lisensen gjelder i hele varigheten av opphavsretten og
-     lignende rettigheter som lisensieres her. Hvis du imidlertid ikke overholder
-     denne offentlige lisensen, opphører dine rettigheter i henhold til denne lisensen
+  a. Denne offentlige lisensen gjelder så lenge opphavsretten og
+     de lignende rettighetene som lisensieres her, varer. Hvis du imidlertid ikke overholder
+     denne offentlige lisensen, opphører rettighetene dine i henhold til denne offentlige lisensen
      automatisk.
 
   b. Når din rett til å bruke det lisensierte materialet har opphørt i henhold til
-     Seksjon 6(a), gjenopprettes den:
+     avsnitt 6(a), gjenopprettes den:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,67 +362,67 @@ Seksjon 6 -- Varighet og opphør.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. For å unngå tvil kan lisensgiver også tilby
-     det lisensierte materialet under separate vilkår eller betingelser, eller slutte
-     å distribuere det lisensierte materialet når som helst; det
-     vil imidlertid ikke oppheve denne offentlige lisensen.
+  c. For å unngå tvil kan lisensgiveren også tilby det
+     lisensierte materialet på separate vilkår eller betingelser, eller slutte å
+     distribuere det lisensierte materialet når som helst. Dette
+     medfører imidlertid ikke at denne offentlige lisensen opphører.
 
-  d. Seksjonene 1, 5, 6, 7 og 8 overlever opphøret av denne offentlige lisensen.
-
-
-
+  d. Avsnitt 1, 5, 6, 7 og 8 gjelder også etter at denne offentlige
+     lisensen har opphørt.
 
 
-     formidlet av deg med mindre det uttrykkelig er avtalt.
+Avsnitt 7 – Andre vilkår og betingelser.
+
+  a. Lisensgiveren er ikke bundet av eventuelle ytterligere eller avvikende
+     vilkår eller betingelser som du meddeler, med mindre det er uttrykkelig avtalt.
+
+  b. Eventuelle ordninger, forståelser eller avtaler vedrørende det
+     lisensierte materialet som ikke er angitt her, er separate fra og
+     uavhengige av vilkårene og betingelsene i denne offentlige lisensen.
 
 
-     som ikke er oppgitt her, er separate fra og
-     uavhengige av vilkårene i denne offentlige lisensen.
+Avsnitt 8 – Tolkning.
 
+  a. For å unngå tvil reduserer, begrenser eller innskrenker ikke denne offentlige lisensen, og
+     skal heller ikke tolkes slik at den reduserer, begrenser, innskrenker eller pålegger
+     vilkår for noen bruk av det lisensierte materialet som lovlig kan
+     gjøres uten tillatelse i henhold til denne offentlige lisensen.
 
+  b. I den grad det er mulig skal enhver bestemmelse i denne offentlige lisensen som
+     anses som ikke håndhevbar, automatisk endres i det
+     minste nødvendige omfang for å gjøre den håndhevbar. Hvis bestemmelsen
+     ikke kan endres, skal den skilles ut fra denne offentlige lisensen
+     uten at dette påvirker håndhevbarheten til de gjenværende vilkårene og
+     betingelsene.
 
-
-
-     eller skal tolkes til å begrense, redusere eller pålegge
-     vilkår på bruk av det lisensierte materialet som lovlig
-     kan gjøres uten tillatelse etter denne offentlige lisensen.
-
-
-     ikke kan håndheves, skal den automatisk endres i
-     nødvendig minste grad for at den skal kunne håndheves. Hvis bestemmelsen
-     ikke kan endres, skal den skilles fra denne offentlige lisensen
-     uten å påvirke håndhevbarheten av de gjenværende vilkårene.
-
-  c. Ingen vilkår i denne offentlige lisensen vil bli frafalt og ingen
-
-     lisensgiver.
+  c. Ingen vilkår eller betingelser i denne offentlige lisensen frafalles, og ingen
+     manglende overholdelse godtas, med mindre lisensgiveren uttrykkelig har samtykket
+     til det.
 
   d. Ingenting i denne offentlige lisensen utgjør eller kan tolkes
+     som en begrensning av eller et avkall på privilegier og immuniteter
+     som gjelder for lisensgiveren eller deg, herunder med hensyn til
+     rettslige prosesser i enhver jurisdiksjon eller hos enhver myndighet.
 
-     som gjelder for lisensgiver eller deg, inkludert de som følger
-     fra rettslige prosesser i enhver jurisdiksjon eller myndighet.
 
-
-
+=======================================================================
 
 Creative Commons er ikke part i sine offentlige
-
-sine offentlige lisenser på materiale det publiserer, og i disse tilfellene
-vil bli betraktet som "Lisensgiver." Teksten til Creative Commons
-offentlige lisenser er dedikert til det offentlige domenet under CC0 Public
-Domain Dedication. Bortsett fra det begrensede formål å indikere at
-materiale deles under en Creative Commons offentlig lisens eller som
-ellers tillatt av policyene til Creative Commons publisert på
-creativecommons.org/policies, gir ikke Creative Commons tillatelse til
-bruk av varemerket "Creative Commons" eller noe annet varemerke eller logo
-til Creative Commons uten forhåndsskriftlig samtykke inkludert,
-uten begrensning, i forbindelse med uautoriserte modifikasjoner
-til noen av sine offentlige lisenser eller andre ordninger,
-forståelser eller avtaler vedrørende bruk av lisensiert materiale. For
-å unngå tvil inngår ikke dette avsnittet som en del av
-de offentlige lisensene.
-
-Creative Commons kan kontaktes på creativecommons.org.
+lisenser. Creative Commons kan likevel velge å anvende en av
+sine offentlige lisenser på materiale som organisasjonen publiserer, og i slike tilfeller
+anses organisasjonen som «lisensgiveren». Teksten i Creative Commons
+offentlige lisenser er viet til offentligheten under CC0 Public
+Domain Dedication. Med unntak av det begrensede formålet å angi at
+materiale deles under en offentlig Creative Commons-lisens, eller som
+ellers tillatt i Creative Commons-policyene publisert på
+creativecommons.org/policies, gir Creative Commons ikke tillatelse til å
+bruke varemerket «Creative Commons» eller andre varemerker eller logoer
+fra Creative Commons uten skriftlig forhåndssamtykke, herunder,
+uten begrensning, i forbindelse med uautoriserte endringer
+av noen av organisasjonens offentlige lisenser eller andre ordninger,
+forståelser eller avtaler om bruk av lisensiert materiale. For
+å unngå tvil utgjør dette avsnittet ikke en del av de
+offentlige lisensene.
 
 Creative Commons kan kontaktes på creativecommons.org.
 

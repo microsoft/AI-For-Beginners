@@ -1,28 +1,30 @@
 # Opettajille
 
-Haluaisitko käyttää tätä opetusohjelmaa luokassasi? Ole hyvä ja käytä vapaasti!
+Haluaisitko käyttää tätä opetuskokonaisuutta luokassasi? Käytä sitä ihmeessä!
 
-Itse asiassa voit käyttää sitä suoraan GitHubissa hyödyntämällä GitHub Classroomia.
+Itse asiassa voit käyttää sitä suoraan GitHubissa GitHub Classroomin avulla.
 
-Tätä varten haaroita tämä repo. Sinun täytyy luoda repo jokaiselle oppitunnille, joten sinun täytyy erottaa jokainen kansio omaksi repokseen. Näin [GitHub Classroom](https://classroom.github.com/classrooms) voi käsitellä jokaisen oppitunnin erikseen.
+Tee sitä varten tästä repositoriosta fork. Sinun on luotava oma repositorio jokaista oppituntia varten, joten sinun täytyy siirtää kukin kansio omaan erilliseen repositorioonsa. Näin [GitHub Classroom](https://classroom.github.com/classrooms) voi ottaa kunkin oppitunnin erikseen käyttöön. 
 
-Nämä [täydelliset ohjeet](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) antavat sinulle käsityksen siitä, miten luokkahuoneesi voi olla järjestetty.
+Nämä [täydelliset ohjeet](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) auttavat sinua hahmottamaan, miten luokkahuoneesi otetaan käyttöön.
 
-## Repon käyttäminen sellaisenaan
+## Repositorion käyttäminen sellaisenaan
 
-Jos haluat käyttää tätä repoja sellaisena kuin se on, ilman GitHub Classroomia, sekin onnistuu. Sinun täytyy vain viestiä opiskelijoillesi, minkä oppitunnin läpi käydään yhdessä.
+Jos haluat käyttää tätä repositoriota sellaisenaan ilman GitHub Classroomia, sekin onnistuu. Sinun täytyy kertoa oppilaillesi, mikä oppitunti käydään yhdessä läpi.
 
-Verkkoympäristössä (Zoom, Teams tai muu) voit muodostaa pienryhmiä kyselyitä varten ja ohjata opiskelijoita valmistautumaan oppimiseen. Sitten voit kutsua opiskelijat tekemään kyselyitä ja lähettämään vastauksensa 'issueina' tiettyyn aikaan. Voit tehdä samoin tehtävien kanssa, jos haluat opiskelijoiden työskentelevän yhteistyössä avoimesti.
+Verkko-opetuksessa (Zoomissa, Teamsissa tai muussa palvelussa) voit muodostaa pienryhmähuoneita tietovisoja varten ja auttaa oppilaita valmistautumaan oppimiseen. Pyydä sitten oppilaita vastaamaan tietovisoihin ja lähettämään vastauksensa issueina tiettyyn aikaan. Voit tehdä samoin tehtävien kanssa, jos haluat oppilaiden työskentelevän yhteistyössä avoimesti.
 
-Jos haluat mieluummin yksityisemmän lähestymistavan, pyydä opiskelijoita haaroittamaan opetusohjelma, oppitunti kerrallaan, omiin GitHub-repoihinsa yksityisinä repoina ja antamaan sinulle pääsyn. Tällöin he voivat suorittaa kyselyt ja tehtävät yksityisesti ja lähettää ne sinulle issueina luokkahuoneesi repoon.
+Jos haluat yksityisemmän toimintatavan, pyydä oppilaitasi forkaamaan opetuskokonaisuus oppitunti kerrallaan omiin GitHub-repositorioihinsa yksityisinä repositorioina ja antamaan sinulle niihin käyttöoikeus. Sen jälkeen he voivat tehdä tietovisat ja tehtävät yksityisesti ja lähettää ne sinulle issueina luokkahuoneesi repositoriossa.
 
-On monia tapoja saada tämä toimimaan verkkoluokkahuoneessa. Kerro meille, mikä toimii parhaiten sinulle!
+Verkkoluokassa tämän voi toteuttaa monella tavalla. Kerro meille, mikä toimii parhaiten sinulle!
 
-## Kerro meille ajatuksesi
+## Kerro meille ajatuksistasi
 
-Haluamme tehdä tästä opetusohjelmasta toimivan sinulle ja opiskelijoillesi. Jätä palautetta keskustelupalstoille!
+Haluamme tehdä tästä opetuskokonaisuudesta toimivan sinulle ja oppilaillesi. Anna palautetta keskustelualueilla!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

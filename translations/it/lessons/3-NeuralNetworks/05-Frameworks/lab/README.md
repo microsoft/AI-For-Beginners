@@ -1,19 +1,23 @@
 # Classificazione con PyTorch/TensorFlow
 
-Compito del laboratorio tratto dal [Curriculum AI for Beginners](https://github.com/microsoft/ai-for-beginners).
+Esercitazione di laboratorio dal [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
 
-## Compito
+## Attività
 
-Risolvi due problemi di classificazione utilizzando reti completamente connesse a uno o più strati con PyTorch o TensorFlow:
+Risolvi due problemi di classificazione usando reti completamente connesse, a uno o più livelli, con PyTorch o TensorFlow:
 
-1. Problema di **[classificazione dell'Iris](https://en.wikipedia.org/wiki/Iris_flower_data_set)** - un esempio di problema con dati di input tabellari, che può essere gestito con il machine learning classico. Il tuo obiettivo sarà classificare i fiori di iris in 3 classi, basandoti su 4 parametri numerici.
-2. Problema di classificazione delle cifre scritte a mano **MNIST**, che abbiamo già visto in precedenza.
+1. **[Classificazione delle iris](https://en.wikipedia.org/wiki/Iris_flower_data_set)** : un esempio di problema con dati tabellari, che può essere affrontato con l'apprendimento automatico classico. Il tuo obiettivo è classificare le iris in 3 classi sulla base di 4 parametri numerici.
+1. **MNIST** : il problema di classificazione delle cifre scritte a mano che abbiamo già visto.
 
 Prova diverse architetture di rete per ottenere la migliore accuratezza possibile.
 
-## Notebook di Partenza
+## Avvio del notebook
 
-Inizia il laboratorio aprendo [LabFrameworks.ipynb](../../../../../../lessons/3-NeuralNetworks/05-Frameworks/lab/LabFrameworks.ipynb)
+Inizia il laboratorio aprendo [LabFrameworks.ipynb](LabFrameworks.ipynb)
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche potrebbero contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

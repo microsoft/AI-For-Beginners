@@ -1,69 +1,73 @@
 # Segmentacija
 
-Ranije smo učili o Detekciji objekata, koja nam omogućuje lociranje objekata na slici predviđanjem njihovih *bounding boxova*. Međutim, za neke zadatke ne trebamo samo bounding boxove, već i precizniju lokalizaciju objekata. Taj zadatak zove se **segmentacija**.
+Prethodno smo učili o detekciji objekata, koja nam omogućuje da pronađemo objekte na slici predviđanjem njihovih *graničnih okvira*. Međutim, za neke zadatke nisu nam potrebni samo granični okviri, već i preciznija lokalizacija objekata. Taj se zadatak naziva  **segmentacija**.
 
-## [Pre-lecture kviz](https://ff-quizzes.netlify.app/en/ai/quiz/23)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/23)
 
-Segmentacija se može promatrati kao **klasifikacija piksela**, gdje za **svaki** piksel slike moramo predvidjeti njegovu klasu (*pozadina* je jedna od klasa). Postoje dva glavna algoritma za segmentaciju:
+Segmentaciju možemo promatrati kao **klasifikaciju piksela**, dok za **svaki** piksel slike moramo predvidjeti njegovu klasu (*pozadina* jedna od klasa). Postoje dva glavna algoritma za segmentaciju:
 
-* **Semantička segmentacija** samo određuje klasu piksela, bez razlikovanja između različitih objekata iste klase.
+* **Semantička segmentacija** određuje samo klasu piksela i ne razlikuje različite objekte iste klase
 * **Segmentacija instanci** dijeli klase na različite instance.
 
-Kod segmentacije instanci, ove ovce su različiti objekti, dok kod semantičke segmentacije sve ovce pripadaju jednoj klasi.
+Primjerice, ove su ovce različiti objekti u segmentaciji instanci, ali u semantičkoj segmentaciji sve su ovce prikazane jednom klasom.
 
-<img src="../../../../../translated_images/hr/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="../../../../../translated_images/hr/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
 
-> Slika iz [ovog blog posta](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
+> Slika iz [ovog bloga](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
-Postoje različite neuronske arhitekture za segmentaciju, ali sve imaju istu strukturu. Na neki način, slične su autoenkoderu o kojem ste ranije učili, ali umjesto rekonstrukcije originalne slike, naš cilj je rekonstrukcija **maske**. Dakle, mreža za segmentaciju ima sljedeće dijelove:
+Postoje različite neuronske arhitekture za segmentaciju, ali sve imaju istu strukturu. Na neki je način slična autoenkoderu o kojem ste prije učili, no umjesto da rastavimo izvornu sliku, cilj nam je rastaviti **masku**. Dakle, mreža za segmentaciju sastoji se od sljedećih dijelova:
 
-* **Encoder** izvlači značajke iz ulazne slike.
-* **Decoder** transformira te značajke u **masku slike**, iste veličine i s brojem kanala koji odgovara broju klasa.
+* **Enkoder** izdvaja značajke iz ulazne slike
+* **Dekoder** pretvara te značajke u **sliku maske**, iste veličine, s brojem kanala koji odgovara broju klasa.
 
-<img src="../../../../../translated_images/hr/segm.92442f2cb42ff4fa.webp" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="../../../../../translated_images/hr/segm.92442f2cb42ff4fa.webp" width="80%">
 
 > Slika iz [ove publikacije](https://arxiv.org/pdf/2001.05566.pdf)
 
-Posebno treba spomenuti funkciju gubitka koja se koristi za segmentaciju. Kod klasičnih autoenkodera, potrebno je izmjeriti sličnost između dvije slike, za što se može koristiti srednja kvadratna pogreška (MSE). Kod segmentacije, svaki piksel u ciljnoj maski slike predstavlja broj klase (one-hot kodiran u trećoj dimenziji), pa se koriste funkcije gubitka specifične za klasifikaciju - gubitak unakrsne entropije, prosječen preko svih piksela. Ako je maska binarna, koristi se **gubitak binarne unakrsne entropije** (BCE).
+Posebno valja spomenuti funkciju gubitka koja se upotrebljava za segmentaciju. Pri uporabi klasičnih autoenkodera potrebno je mjeriti sličnost između dviju slika, a za to možemo upotrijebiti srednju kvadratnu pogrešku (MSE) U tu svrhu. U segmentaciji svaki piksel ciljne slike maske predstavlja broj klase (kodiran one-hot kodiranjem duž treće dimenzije), pa trebamo upotrijebiti funkcije gubitka namijenjene klasifikaciji — gubitak unakrsne entropije, izračunan kao prosjek za sve piksele. Ako je maska binarna, upotrebljava se **gubitak binarne unakrsne entropije** (BCE) .
 
-> ✅ One-hot kodiranje je način kodiranja oznake klase u vektor čija duljina odgovara broju klasa. Pogledajte [ovaj članak](https://datagy.io/sklearn-one-hot-encode/) o ovoj tehnici.
+> ✅ One-hot kodiranje način je kodiranja oznake klase u vektor čija je duljina jednaka broju klasa. Pogledajte [ovaj članak](https://datagy.io/sklearn-one-hot-encode/) o toj tehnici.
 
-## Segmentacija u medicinskom snimanju
+## Segmentacija medicinskih snimki
 
-U ovoj lekciji vidjet ćemo segmentaciju u praksi treniranjem mreže za prepoznavanje ljudskih nevusa (poznatih i kao madeži) na medicinskim slikama. Koristit ćemo <a href="https://www.fc.up.pt/addi/ph2%20database.html">PH<sup>2</sup> bazu podataka</a> dermoskopskih slika kao izvor slika. Ovaj skup podataka sadrži 200 slika tri klase: tipični nevus, atipični nevus i melanom. Sve slike također sadrže odgovarajuću **masku** koja ocrtava nevus.
+U ovoj ćemo lekciji vidjeti segmentaciju na djelu tako što ćemo istrenirati mrežu da prepoznaje ljudske nevuse (poznate i kao madeži) na medicinskim snimkama. Izvor slika je baza dermoskopskih snimaka PH², opisana u radu [Mendonçe i suradnika iz 2013.](https://doi.org/10.1109/EMBC.2013.6610779). Prethodna poveznica na arhivu više nije dostupna, a trenutačna ovlaštena mogućnost preuzimanja i njezini uvjeti nisu provjereni. Prije nastavka pogledajte napomenu o postavljanju skupa podataka u jednoj od bilježnica. Ovaj skup podataka sadrži 200 slika triju klasa: tipični nevus, atipični nevus i melanom. Sve slike sadrže i pripadajuću **masku** koja ocrtava nevus.
 
-> ✅ Ova tehnika je posebno prikladna za ovu vrstu medicinskog snimanja, ali koje druge stvarne primjene možete zamisliti?
+> ✅ Ova je tehnika osobito prikladna za ovu vrstu medicinskog snimanja, ali koje biste druge primjene u stvarnom svijetu mogli zamisliti?
 
 <img alt="navi" src="../../../../../translated_images/hr/navi.2f20b727910110ea.webp"/>
 
-> Slika iz PH<sup>2</sup> baze podataka
+> Slika iz baze podataka PH<sup>2</sup> Database
 
-Trenirat ćemo model za segmentaciju bilo kojeg nevusa iz pozadine.
+Istrenirat ćemo model za segmentaciju bilo kojeg nevusa od pozadine.
 
-## ✍️ Vježbe: Semantička segmentacija
+## ✍️ Vježbe: semantička segmentacija
 
-Otvorite dolje navedene bilježnice kako biste saznali više o različitim arhitekturama za semantičku segmentaciju, vježbali rad s njima i vidjeli ih u akciji.
+Otvorite bilježnice u nastavku kako biste saznali više o različitim arhitekturama za semantičku segmentaciju, uvježbali njihov rad i vidjeli ih na djelu.
 
-* [Semantička segmentacija Pytorch](SemanticSegmentationPytorch.ipynb)
-* [Semantička segmentacija TensorFlow](SemanticSegmentationTF.ipynb)
+* [Semantička segmentacija u Pytorchu](SemanticSegmentationPytorch.ipynb)
+* [Semantička segmentacija u TensorFlowu](SemanticSegmentationTF.ipynb)
 
-## [Post-lecture kviz](https://ff-quizzes.netlify.app/en/ai/quiz/24)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/24)
 
 ## Zaključak
 
-Segmentacija je vrlo moćna tehnika za klasifikaciju slika, koja ide dalje od bounding boxova do klasifikacije na razini piksela. To je tehnika koja se koristi u medicinskom snimanju, među ostalim primjenama.
+Segmentacija je vrlo moćna tehnika za klasifikaciju slika koja nadilazi granične okvire i omogućuje klasifikaciju na razini piksela. Upotrebljava se u medicinskom snimanju, među ostalim područjima.
 
 ## 🚀 Izazov
 
-Segmentacija tijela samo je jedan od uobičajenih zadataka koje možemo raditi sa slikama ljudi. Drugi važni zadaci uključuju **detekciju kostura** i **detekciju poza**. Isprobajte [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) biblioteku kako biste vidjeli kako se detekcija poza može koristiti.
+Segmentacija tijela samo je jedan od uobičajenih zadataka koje možemo obavljati na slikama ljudi. Među ostalim važnim zadacima su **detekcija kostura** i **detekcija poze**. Isprobajte [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) biblioteku da biste vidjeli kako se detekcija poze može upotrebljavati.
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Ovaj [Wikipedia članak](https://wikipedia.org/wiki/Image_segmentation) nudi dobar pregled različitih primjena ove tehnike. Saznajte više o poddomenama segmentacije instanci i panoptičke segmentacije u ovom području istraživanja.
+Ovaj [članak na Wikipediji](https://wikipedia.org/wiki/Image_segmentation) pruža dobar pregled različitih primjena ove tehnike. Samostalno saznajte više o podpodručjima segmentacije instanci i panoptičke segmentacije u ovom području istraživanja.
 
 ## [Zadatak](lab/README.md)
 
-U ovom laboratorijskom zadatku pokušajte **segmentaciju ljudskog tijela** koristeći [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) s Kagglea.
+U ovoj laboratorijskoj vježbi isprobajte **segmentaciju ljudskog tijela** pomoću skupa podataka [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) s Kagglea.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,49 +1,49 @@
-# Az oktatási anyag kezdő lépései
+# Ismerkedés ezzel a tananyaggal
 
 ## Diák vagy?
 
-Kezdd az alábbi forrásokkal:
+Kezdésként használd a következő forrásokat:
 
-* [Diákok központi oldala](https://docs.microsoft.com/learn/student-hub?WT.mc_id=academic-77998-cacaste) Ezen az oldalon kezdő forrásokat, diákcsomagokat és akár ingyenes tanúsítvány-voucher megszerzésének lehetőségeit találod. Ez egy olyan oldal, amit érdemes könyvjelzőzni és időnként ellenőrizni, mivel havonta legalább egyszer frissítjük a tartalmat.
-* [Microsoft Student Learn nagykövetek](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Csatlakozz egy globális diák nagyköveti közösséghez, ez lehet a belépőd a Microsoft világába.
+* [Diákközpont oldal](https://learn.microsoft.com/training/student-hub/?WT.mc_id=academic-77998-cacaste) Fedezd fel a tanulási forrásokat és a diákoknak szóló lehetőségeket. Az ajánlatok és a jogosultsági feltételek változhatnak, ezért ellenőrizd a webhelyen található részleteket.
+* [Microsoft Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Ismerd meg azt a diákokból álló közösséget, amely megosztja a technikai tudását, és segít másoknak tanulni.
 
-**Diákok**, többféleképpen használhatjátok az oktatási anyagot. Először is, egyszerűen olvashatjátok a szöveget és böngészhetitek a kódot közvetlenül a GitHubon. Ha futtatni szeretnétek a kódot bármelyik notebookban - [olvassátok el az útmutatónkat](./how-to-run.md), és találjatok további tanácsokat arról, hogyan tegyétek ezt [ebben a blogbejegyzésben](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+**Diákok**, a tananyagot többféleképpen is használhatjátok. Először is egyszerűen elolvashatjátok a szöveget, és közvetlenül a GitHubon is átnézhetitek a kódot. Ha a jegyzetfüzetek valamelyikében futtatni szeretnétek a kódot – [olvassátok el az útmutatónkat](./how-to-run.md), és további tanácsokat is találtok arról, hogyan tehetitek ezt meg [ebben a blogbejegyzésben](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-> **Note**: [Útmutató a kód futtatásához ebben az oktatási anyagban](./how-to-run.md)
+> **Megjegyzés**: [Útmutató a tananyagban található kód futtatásához](./how-to-run.md)
 
 ## Önálló tanulás
 
-Ha önálló tanulási projektként szeretnéd elvégezni a kurzust, javasoljuk, hogy forkold az egész repót a saját GitHub fiókodba, és végezd el a gyakorlatokat egyedül vagy csoportban:
+Ha azonban önálló tanulási projektként szeretnétek elvégezni a kurzust, azt javasoljuk, hogy forkold le a teljes repót a saját GitHub-fiókodba, és oldd meg a feladatokat önállóan vagy egy csoporttal:
 
 * Kezdd egy előadás előtti kvízzel.
 * Olvasd el az előadás bevezető szövegét.
-* Ha az előadáshoz további notebookok tartoznak, nézd át őket, olvasd el és futtasd a kódot. Ha mind TensorFlow, mind PyTorch notebookok elérhetők, koncentrálj az egyikre - válaszd ki a kedvenc keretrendszeredet.
-* A notebookok gyakran tartalmaznak kihívásokat, amelyek során kicsit módosítanod kell a kódot, hogy kísérletezz.
-* Végezze el az előadás utáni kvízt.
-* Ha a modulhoz labor is tartozik - teljesítsd a feladatot.
-* Látogass el a [Vita fórumra](https://github.com/microsoft/AI-For-Beginners/discussions), hogy "hangosan tanulj".
+* Ha az előadáshoz további jegyzetfüzetek is tartoznak, haladj végig rajtuk, olvasd el és futtasd a kódot. Ha TensorFlow- és PyTorch-jegyzetfüzet is rendelkezésre áll, összpontosíthatsz az egyikre – válaszd a kedvenc keretrendszeredet.
+* A jegyzetfüzetekben gyakran vannak olyan kihívások, amelyek megoldásához kissé módosítanod kell a kódot, hogy kísérletezhess vele.
+* Töltsd ki az előadás utáni kvízt.
+* Ha a modulhoz laborfeladat is tartozik, végezd el a feladatot.
+* Látogass el a [vitafórumra](https://github.com/microsoft/AI-For-Beginners/discussions) hogy „hangosan tanulj”.
 
-> További tanulmányokhoz javasoljuk, hogy kövesd ezeket a [Microsoft Learn](https://docs.microsoft.com/en-us/users/dmitrysoshnikov-9132/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste) modulokat és tanulási útvonalakat.
+> A további tanuláshoz javasoljuk, hogy végezd el ezeket a [Microsoft Learn](https://learn.microsoft.com/en-us/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste) modulokat és tanulási útvonalakat.
 
-**Tanárok**, [néhány javaslatot is mellékeltünk](./for-teachers.md) arról, hogyan használhatjátok ezt az oktatási anyagot.
+**Tanárok**, néhány javaslatot is [mellékeltünk](./for-teachers.md) a tananyag használatához.
 
 ---
 
 ## Pedagógia
 
-Két pedagógiai alapelvet választottunk az oktatási anyag kidolgozása során: biztosítani, hogy **projektalapú** és **gyakori kvízeket** tartalmazzon.
+A tananyag összeállításakor két pedagógiai alapelvet követtünk: gondoskodtunk arról, hogy gyakorlatorientált **projektalapú** legyen, valamint hogy tartalmazzon **gyakori kvízeket**.
 
-Azáltal, hogy a tartalom projektekhez igazodik, a folyamat érdekesebbé válik a diákok számára, és a fogalmak megértése is fokozódik. Ezenkívül egy alacsony tétű kvíz az óra előtt segít a diákoknak a téma iránti érdeklődés felkeltésében, míg egy második kvíz az óra után tovább erősíti a megértést. Ez az oktatási anyag rugalmas és szórakoztató, és teljes egészében vagy részleteiben is elvégezhető. A projektek kicsiben kezdődnek, és a 12 hetes ciklus végére egyre összetettebbé válnak.
+Ha a tartalmat projektekhez kapcsoljuk, a tanulás érdekesebbé válik a diákok számára, és javul az elsajátított fogalmak megőrzése is. Emellett az óra előtti, kis tétű kvíz kijelöli a diák számára a téma tanulásának célját, az óra utáni második kvíz pedig tovább erősíti a tanultak megőrzését. Ezt a tananyagot rugalmasnak és szórakoztatónak terveztük, és részben vagy egészben is elvégezhető. A projektek egyszerűek, majd a 12 hetes időszak végére egyre összetettebbé válnak.
 
-> **Megjegyzés a kvízekről**: Minden kvíz [ebben az alkalmazásban](https://red-field-0a6ddfd03.1.azurestaticapps.net/) található, összesen 50 darab három kérdéses kvíz. Az órákon belül hivatkozva vannak, de a kvíz alkalmazás helyben is futtatható; kövesd az `etc/quiz-app` mappában található utasításokat.
+> **Megjegyzés a kvízekről**: Az összes kvíz a [kvízalkalmazásban található](https://ff-quizzes.netlify.app/en/ai/), a 24 lecke mindegyikéhez kettő tartozik. A leckéken belül hivatkozás mutat rájuk, de a kvízalkalmazást helyben is futtathatod; kövesd a `etc/quiz-app` mappában található útmutatót.
 
 ## Offline hozzáférés
 
-Az oktatási anyagot offline is futtathatod a [Docsify](https://docsify.js.org/#/) segítségével. Forkold ezt a repót, [telepítsd a Docsify-t](https://docsify.js.org/#/quickstart) a helyi gépedre, majd a repó gyökérmappájában írd be, hogy `docsify serve`. A weboldal a localhost 3000-es portján lesz elérhető: `localhost:3000`. Az oktatási anyag pdf formátumban elérhető [ezen a linken](../../../../../../../../../etc/pdf/readme.pdf).
+A dokumentáció offline is használható a [Docsify](https://docsify.js.org/#/). Forkold le ezt a repót, [telepítsd a Docsifyt](https://docsify.js.org/#/quickstart) a saját gépedre, majd a repo gyökérmappájában írd be a következőt `docsify serve`. A webhely a localhost 3000-es portján lesz elérhető: `localhost:3000`. A tananyag 2022 májusában exportált, azóta nem frissített PDF-változata elérhető [ezen a hivatkozáson](../../../../etc/pdf/readme.pdf). A repóban található leckék aktuális verziójúak.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

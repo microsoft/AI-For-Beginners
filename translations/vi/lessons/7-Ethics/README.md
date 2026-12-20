@@ -1,45 +1,47 @@
-# AI Đạo Đức và Trách Nhiệm
+# AI có đạo đức và có trách nhiệm
 
-Bạn đã gần hoàn thành khóa học này, và tôi hy vọng rằng đến thời điểm này bạn đã thấy rõ rằng AI dựa trên một số phương pháp toán học chính thức cho phép chúng ta tìm ra mối quan hệ trong dữ liệu và huấn luyện các mô hình để tái tạo một số khía cạnh của hành vi con người. Tại thời điểm lịch sử này, chúng ta coi AI là một công cụ rất mạnh mẽ để trích xuất các mẫu từ dữ liệu và áp dụng các mẫu đó để giải quyết các vấn đề mới.
+Bạn sắp hoàn thành khóa học này, và tôi hy vọng đến giờ bạn đã thấy rõ rằng AI dựa trên một số phương pháp toán học hình thức, cho phép chúng ta tìm ra các mối quan hệ trong dữ liệu và huấn luyện mô hình để tái tạo một số khía cạnh trong hành vi của con người. Ở thời điểm này trong lịch sử, chúng ta xem AI là một công cụ rất mạnh để trích xuất các mẫu từ dữ liệu và áp dụng những mẫu đó để giải quyết các vấn đề mới.
 
-## [Câu hỏi trước bài giảng](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Bài kiểm tra trước bài giảng](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-Tuy nhiên, trong khoa học viễn tưởng, chúng ta thường thấy những câu chuyện mà AI gây nguy hiểm cho nhân loại. Thông thường, những câu chuyện này xoay quanh một loại "cuộc nổi loạn của AI", khi AI quyết định đối đầu với con người. Điều này ngụ ý rằng AI có một loại cảm xúc hoặc có thể đưa ra các quyết định không lường trước được bởi các nhà phát triển.
+Tuy nhiên, trong khoa học viễn tưởng, chúng ta thường thấy những câu chuyện trong đó AI gây nguy hiểm cho nhân loại. Thông thường, những câu chuyện đó xoay quanh một cuộc nổi loạn nào đó của AI, khi AI quyết định đối đầu với con người. Điều này hàm ý rằng AI có một dạng cảm xúc nào đó hoặc có thể đưa ra những quyết định mà các nhà phát triển không lường trước được.
 
-Loại AI mà chúng ta đã học trong khóa học này không gì khác ngoài các phép toán ma trận lớn. Đây là một công cụ rất mạnh mẽ để giúp chúng ta giải quyết các vấn đề, và giống như bất kỳ công cụ mạnh mẽ nào khác - nó có thể được sử dụng cho mục đích tốt và xấu. Quan trọng hơn, nó có thể bị *lạm dụng*.
+Những rủi ro thực tế thường bình thường hơn. Nhiều mô hình trong khóa học này sử dụng phép tính số để học các mẫu, trong khi những hệ thống AI khác sử dụng các quy tắc ký hiệu. Cả hai loại đều có thể gây hại do bị sử dụng sai mục đích, hoặc do sai sót và lựa chọn thiết kế, ngay cả khi không ai có ý định gây hại.
 
-## Nguyên tắc AI Trách Nhiệm
+## Các nguyên tắc về AI có trách nhiệm
 
-Để tránh việc lạm dụng AI một cách vô tình hoặc có chủ đích, Microsoft đã đưa ra các [Nguyên tắc AI Trách Nhiệm](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Các khái niệm sau đây là nền tảng của các nguyên tắc này:
+Để tránh việc sử dụng AI sai mục đích một cách vô ý hoặc cố ý, Microsoft nêu ra những [Nguyên tắc về AI có trách nhiệm](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste)quan trọng. Sáu nguyên tắc là:
 
-* **Công bằng** liên quan đến vấn đề quan trọng về *thiên vị mô hình*, có thể xảy ra khi sử dụng dữ liệu thiên vị để huấn luyện. Ví dụ, khi chúng ta cố gắng dự đoán khả năng một người nhận được công việc lập trình viên, mô hình có thể ưu tiên nam giới hơn - chỉ vì tập dữ liệu huấn luyện có thể đã thiên về đối tượng nam giới. Chúng ta cần cân bằng dữ liệu huấn luyện một cách cẩn thận và điều tra mô hình để tránh thiên vị, đồng thời đảm bảo rằng mô hình xem xét các đặc điểm liên quan hơn.
-* **Độ tin cậy và an toàn**. Theo bản chất, các mô hình AI có thể mắc sai lầm. Một mạng nơ-ron trả về các xác suất, và chúng ta cần tính đến điều này khi đưa ra quyết định. Mỗi mô hình đều có độ chính xác và độ hồi tưởng nhất định, và chúng ta cần hiểu điều đó để ngăn chặn những tổn hại mà lời khuyên sai lầm có thể gây ra.
-* **Quyền riêng tư và bảo mật** có một số tác động cụ thể đối với AI. Ví dụ, khi chúng ta sử dụng một số dữ liệu để huấn luyện mô hình, dữ liệu này bằng cách nào đó trở thành "tích hợp" vào mô hình. Một mặt, điều này tăng cường bảo mật và quyền riêng tư, mặt khác - chúng ta cần nhớ dữ liệu nào đã được sử dụng để huấn luyện mô hình.
-* **Tính bao gồm** có nghĩa là chúng ta không xây dựng AI để thay thế con người, mà là để hỗ trợ con người và làm cho công việc của chúng ta sáng tạo hơn. Điều này cũng liên quan đến tính công bằng, bởi vì khi xử lý các cộng đồng ít được đại diện, hầu hết các tập dữ liệu chúng ta thu thập có khả năng bị thiên vị, và chúng ta cần đảm bảo rằng các cộng đồng đó được bao gồm và xử lý đúng cách bởi AI.
-* **Tính minh bạch**. Điều này bao gồm việc đảm bảo rằng chúng ta luôn rõ ràng về việc AI đang được sử dụng. Ngoài ra, bất cứ khi nào có thể, chúng ta muốn sử dụng các hệ thống AI có thể *giải thích được*.
-* **Trách nhiệm**. Khi các mô hình AI đưa ra một số quyết định, không phải lúc nào cũng rõ ai chịu trách nhiệm cho những quyết định đó. Chúng ta cần đảm bảo rằng chúng ta hiểu trách nhiệm của các quyết định AI nằm ở đâu. Trong hầu hết các trường hợp, chúng ta muốn đưa con người vào quy trình đưa ra các quyết định quan trọng, để những người thực sự chịu trách nhiệm.
+* **Công bằng**: Các hệ thống AI cần đối xử công bằng với mọi người. Một mô hình tuyển dụng được huấn luyện bằng các quyết định tuyển dụng trong quá khứ có thể lặp lại sự phân biệt đối xử trước đây. Hãy kiểm tra dữ liệu huấn luyện và kết quả đối với các nhóm người khác nhau, đồng thời trao đổi với những người chịu ảnh hưởng. Chỉ cân bằng dữ liệu thôi không khiến một hệ thống trở nên công bằng.
+* **Độ tin cậy và an toàn**: Các hệ thống AI cần hoạt động đáng tin cậy và an toàn. Mô hình có thể mắc lỗi và có thể hoạt động khác đi với những dữ liệu không giống dữ liệu mà chúng đã được kiểm thử. Hãy kiểm thử mô hình trong môi trường mà nó sẽ được sử dụng. Hãy cân nhắc cách mô hình có thể thất bại và bổ sung các biện pháp bảo vệ phù hợp với mức độ tác hại có thể xảy ra. Điểm số của mô hình không phải lúc nào cũng là xác suất thực sự: mô hình nói rằng “chắc chắn 90%” có thể đúng ít hơn 90% số lần.
+* **Quyền riêng tư và bảo mật**: Các hệ thống AI cần được bảo mật và tôn trọng quyền riêng tư. Mô hình có thể ghi nhớ một phần dữ liệu huấn luyện rồi tiết lộ chúng sau này. Chỉ thu thập dữ liệu nhạy cảm mà bạn cần, kiểm soát những ai có thể truy cập dữ liệu và xem xét rủi ro trong toàn bộ vòng đời của hệ thống. Việc huấn luyện mô hình bằng dữ liệu không khiến dữ liệu đó trở nên riêng tư.
+* **Tính toàn diện**: Các hệ thống AI cần trao quyền cho mọi người và thu hút sự tham gia của tất cả mọi người, bất kể xuất thân của họ. Hãy mời những người có nhu cầu và xuất thân khác nhau tham gia thiết kế và kiểm thử hệ thống, bao gồm cả người khuyết tật. Hãy kiểm tra khả năng tiếp cận của hệ thống và xem hệ thống có hoạt động tốt với những nhóm ít xuất hiện trong dữ liệu hay không.
+* **Tính minh bạch**: Các hệ thống AI cần dễ hiểu. Hãy cho mọi người biết khi nào AI được sử dụng, AI được dùng để làm gì và những hạn chế của AI. Mô hình có thể diễn giải là mô hình có các quyết định mà mọi người có thể giải thích. Điều đó hữu ích, nhưng tự nó không chứng minh rằng hệ thống an toàn hoặc công bằng.
+* **Trách nhiệm giải trình**: Con người cần chịu trách nhiệm về các hệ thống AI. Hãy xác định những cá nhân và tổ chức chịu trách nhiệm về các quyết định, việc giám sát và khắc phục sự cố. Việc giám sát của con người chỉ có tác dụng khi những người đó có thẩm quyền chất vấn hoặc sửa chữa kết quả. Chỉ thêm một người vào quy trình là chưa đủ.
 
-## Công cụ cho AI Trách Nhiệm
+## Công cụ hỗ trợ AI có trách nhiệm
 
-Microsoft đã phát triển [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) bao gồm một bộ công cụ:
+Microsoft đã phát triển [Bộ công cụ AI có trách nhiệm](https://github.com/microsoft/responsible-ai-toolbox) bao gồm một tập hợp các công cụ:
 
-* Bảng điều khiển Giải thích (InterpretML)
-* Bảng điều khiển Công bằng (FairLearn)
-* Bảng điều khiển Phân tích Lỗi
-* Bảng điều khiển AI Trách Nhiệm bao gồm:
+* Bảng điều khiển khả năng diễn giải (InterpretML)
+* Bảng điều khiển công bằng (FairLearn)
+* Bảng điều khiển phân tích lỗi
+* Bảng điều khiển AI có trách nhiệm, bao gồm
 
-   - EconML - công cụ Phân tích Nhân quả, tập trung vào các câu hỏi "nếu như"
-   - DiCE - công cụ Phân tích Phản thực cho phép bạn thấy những đặc điểm nào cần thay đổi để ảnh hưởng đến quyết định của mô hình
+   - EconML - công cụ phân tích nhân quả, tập trung vào các câu hỏi giả định “điều gì sẽ xảy ra nếu”
+   - DiCE - công cụ phân tích phản thực tế, cho phép bạn xem cần thay đổi những đặc trưng nào để tác động đến quyết định của mô hình
 
-Để biết thêm thông tin về Đạo Đức AI, vui lòng truy cập [bài học này](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) trong Giáo trình Học máy, bao gồm các bài tập.
+Để biết thêm thông tin về đạo đức AI, hãy truy cập [bài học này](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) trong Chương trình học Máy học, có kèm các bài tập.
 
-## Ôn tập & Tự học
+## Ôn tập và tự học
 
-Tham gia [Lộ trình học tập này](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste) để tìm hiểu thêm về AI trách nhiệm.
+Hãy tham gia [mô-đun Learn này](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) để tìm hiểu thêm về AI có trách nhiệm.
 
-## [Câu hỏi sau bài giảng](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Bài kiểm tra sau bài giảng](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

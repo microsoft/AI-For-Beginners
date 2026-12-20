@@ -1,26 +1,30 @@
 # Für Lehrkräfte
 
-Möchten Sie dieses Curriculum in Ihrem Unterricht verwenden? Fühlen Sie sich frei, es zu nutzen!
+Möchten Sie diesen Lehrplan in Ihrem Unterricht verwenden? Fühlen Sie sich gern!
 
-Tatsächlich können Sie es direkt auf GitHub verwenden, indem Sie GitHub Classroom nutzen.
+Tatsächlich können Sie ihn direkt auf GitHub verwenden, indem Sie GitHub Classroom nutzen.
 
-Dazu müssen Sie dieses Repository forken. Sie müssen für jede Lektion ein eigenes Repository erstellen, indem Sie jeden Ordner in ein separates Repository extrahieren. Auf diese Weise kann [GitHub Classroom](https://classroom.github.com/classrooms) jede Lektion einzeln erfassen.
+Forken Sie dazu dieses Repository. Sie müssen für jede Lektion ein Repository erstellen, also müssen Sie jeden Ordner in ein separates Repository extrahieren. Auf diese Weise, [GitHub Classroom](https://classroom.github.com/classrooms) kann jede Lektion separat bereitstellen. 
 
-Diese [vollständigen Anweisungen](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) geben Ihnen eine Vorstellung davon, wie Sie Ihr Klassenzimmer einrichten können.
+Diese [ausführlichen Anleitungen](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) geben Ihnen eine Vorstellung davon, wie Sie Ihren Kurs einrichten können.
 
-## Nutzung des Repos wie es ist
+## Das Repository unverändert verwenden
 
-Wenn Sie dieses Repository in seiner aktuellen Form verwenden möchten, ohne GitHub Classroom zu nutzen, ist das ebenfalls möglich. Sie müssten Ihren Schülern mitteilen, welche Lektion Sie gemeinsam durcharbeiten möchten.
+Wenn Sie dieses Repository so verwenden möchten, wie es derzeit vorliegt, ohne GitHub Classroom zu nutzen, ist das ebenfalls möglich. Sie müssten Ihren Studierenden mitteilen, welche Lektion Sie gemeinsam bearbeiten sollen.
 
-In einem Online-Format (Zoom, Teams oder andere) könnten Sie Breakout-Räume für die Quizfragen einrichten und die Schüler unterstützen, damit sie bereit sind zu lernen. Anschließend können Sie die Schüler einladen, die Quizfragen zu bearbeiten und ihre Antworten zu einem bestimmten Zeitpunkt als 'Issues' einzureichen. Dasselbe könnten Sie mit Aufgaben machen, wenn Sie möchten, dass die Schüler offen und kollaborativ arbeiten.
+In einem Online-Format (Zoom, Teams oder Ähnlichem) könnten Sie für die Quizze Breakout-Räume einrichten und die Studierenden betreuen, damit sie sich auf das Lernen vorbereiten können. Laden Sie die Studierenden dann zu den Quizzen ein und lassen Sie sie ihre Antworten zu einem bestimmten Zeitpunkt als „Issues“ einreichen. Dasselbe könnten Sie mit Aufgaben machen, wenn die Studierenden gemeinsam und öffentlich daran arbeiten sollen.
 
-Wenn Sie ein privateres Format bevorzugen, bitten Sie Ihre Schüler, das Curriculum Lektion für Lektion in ihre eigenen privaten GitHub-Repositories zu forken und Ihnen Zugriff zu gewähren. So können sie Quizfragen und Aufgaben privat bearbeiten und diese über Issues in Ihrem Klassen-Repository einreichen.
+Wenn Sie ein privateres Format bevorzugen, bitten Sie Ihre Studierenden, den Lehrplan Lektion für Lektion in ihre eigenen GitHub-Repositories als private Repositories zu forken und Ihnen Zugriff zu gewähren. Dann können sie Quizze und Aufgaben privat erledigen und sie Ihnen über Issues in Ihrem Classroom-Repository einreichen.
 
-Es gibt viele Möglichkeiten, dies in einem Online-Klassenzimmer-Format umzusetzen. Lassen Sie uns wissen, was für Sie am besten funktioniert!
+Es gibt viele Möglichkeiten, das in einem Online-Unterricht umzusetzen. Bitte lassen Sie uns wissen, was für Sie am besten funktioniert!
 
-## Bitte teilen Sie uns Ihre Meinung mit
+## Teilen Sie uns Ihre Gedanken mit
 
-Wir möchten, dass dieses Curriculum für Sie und Ihre Schüler funktioniert. Bitte geben Sie uns Feedback in den Diskussionsforen!
+Wir möchten diesen Lehrplan so gestalten, dass er für Sie und Ihre Studierenden funktioniert. Geben Sie uns bitte in den Diskussionsforen Feedback!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

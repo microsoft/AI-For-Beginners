@@ -1,76 +1,80 @@
 # Representera text som tensorer
 
-## [Förhandsquiz](https://ff-quizzes.netlify.app/en/ai/quiz/25)
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/25)
 
 ## Textklassificering
 
-I den första delen av detta avsnitt kommer vi att fokusera på uppgiften **textklassificering**. Vi kommer att använda [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset)-datasetet, som innehåller nyhetsartiklar som följande:
+Under den första delen av det här avsnittet fokuserar vi på **textklassificerings** uppgiften. Vi använder [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) datasetet, som innehåller nyhetsartiklar som följande:
 
-* Kategori: Vetenskap/Teknik  
-* Titel: Ky. Företag vinner bidrag för att studera peptider (AP)  
-* Brödtext: AP - Ett företag grundat av en kemiforskare vid University of Louisville vann ett bidrag för att utveckla...
+* Kategori: Sci/Tech
+* Rubrik: Företag i Kentucky får bidrag för att studera peptider (AP)
+* Brödtext: AP – Ett företag som grundades av en kemiforskare vid University of Louisville fick ett bidrag för att utveckla...
 
-Vårt mål kommer att vara att klassificera nyhetsartikeln i en av kategorierna baserat på texten.
+Vårt mål är att klassificera nyheten i en av kategorierna utifrån texten.
 
-## Att representera text
+## Representera text
 
-Om vi vill lösa uppgifter inom Natural Language Processing (NLP) med neurala nätverk behöver vi ett sätt att representera text som tensorer. Datorer representerar redan texttecken som siffror som mappas till typsnitt på din skärm med hjälp av kodningar som ASCII eller UTF-8.
+Om vi vill lösa uppgifter inom behandling av naturligt språk (NLP) med neurala nätverk behöver vi något sätt att representera text som tensorer. Datorer representerar redan texttecken som tal som kopplas till teckensnitt på skärmen med hjälp av kodningar som ASCII eller UTF-8.
 
-<img alt="Bild som visar ett diagram som mappar ett tecken till en ASCII- och binär representation" src="../../../../../translated_images/sv/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
+<img alt="Image showing diagram mapping a character to an ASCII and binary representation" src="../../../../../translated_images/sv/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
 
 > [Bildkälla](https://www.seobility.net/en/wiki/ASCII)
 
-Som människor förstår vi vad varje bokstav **representerar** och hur alla tecken tillsammans bildar orden i en mening. Datorer har dock inte en sådan förståelse på egen hand, och det neurala nätverket måste lära sig betydelsen under träningen.
+Som människor förstår vi vad varje bokstav **representerar**, och hur alla tecken tillsammans bildar orden i en mening. Datorer har däremot ingen sådan förståelse i sig, och det neurala nätverket måste lära sig betydelsen under träningen.
 
 Därför kan vi använda olika metoder för att representera text:
 
-* **Teckennivårepresentation**, där vi representerar text genom att behandla varje tecken som ett nummer. Givet att vi har *C* olika tecken i vår textkorpus, skulle ordet *Hello* representeras av en 5x*C*-tensor. Varje bokstav skulle motsvara en tensor-kolumn i en one-hot-kodning.  
-* **Ordnivårepresentation**, där vi skapar ett **ordförråd** av alla ord i vår text och sedan representerar ord med hjälp av one-hot-kodning. Denna metod är något bättre eftersom varje bokstav i sig inte har mycket betydelse, och genom att använda högre semantiska koncept - ord - förenklar vi uppgiften för det neurala nätverket. Dock, med tanke på den stora ordbokens storlek, måste vi hantera högdimensionella glesa tensorer.
+* **Teckenbaserad representation**, där vi representerar text genom att behandla varje tecken som ett tal. Om det finns *C* olika tecken i vår textkorpus, skulle ordet *Hello* representeras av en tensor med storleken 5 ×*C* . Varje bokstav skulle motsvara en tensor-kolumn i one-hot-kodning.
+* **Ordnivåbaserad representation**, där vi skapar ett **ordförråd** med alla ord i texten och sedan representerar orden med one-hot-kodning. Den här metoden är på sätt och vis bättre, eftersom varje bokstav för sig inte har särskilt mycket betydelse. Genom att använda semantiska begrepp på en högre nivå – ord – förenklar vi därför uppgiften för det neurala nätverket. Men eftersom ordförrådet är stort måste vi hantera glesa tensorer med hög dimensionalitet.
 
-Oavsett representation måste vi först konvertera texten till en sekvens av **token**, där en token kan vara ett tecken, ett ord eller ibland till och med en del av ett ord. Sedan konverterar vi token till ett nummer, vanligtvis med hjälp av ett **ordförråd**, och detta nummer kan matas in i ett neuralt nätverk med hjälp av one-hot-kodning.
+Oavsett representation behöver vi först omvandla texten till en sekvens av **token**, där varje token kan vara ett tecken, ett ord eller ibland till och med en del av ett ord. Sedan omvandlar vi tokenen till ett tal, vanligtvis med hjälp av ett **ordförråd**, och det här talet kan matas in i ett neuralt nätverk med one-hot-kodning.
 
-## N-Gram
+## N-gram
 
-I naturligt språk kan den exakta betydelsen av ord endast bestämmas i sitt sammanhang. Till exempel har *neuralt nätverk* och *fisknätverk* helt olika betydelser. Ett sätt att ta hänsyn till detta är att bygga vår modell på par av ord och betrakta ordpar som separata ordförrådstoken. På detta sätt kommer meningen *I like to go fishing* att representeras av följande sekvens av token: *I like*, *like to*, *to go*, *go fishing*. Problemet med denna metod är att ordförrådets storlek ökar avsevärt, och kombinationer som *go fishing* och *go shopping* representeras av olika token, som inte delar någon semantisk likhet trots samma verb.
+I naturligt språk kan ords exakta betydelse bara avgöras utifrån sammanhanget. Till exempel är betydelserna av *neuralt nätverk* och *fiskenät* helt olika. Ett sätt att ta hänsyn till detta är att bygga modellen på ordpar och behandla ordpar som separata token i ordförrådet. På så sätt representeras meningen *Jag gillar att fiska* av följande sekvens av token: *Jag gillar*, *gillar att*, *att fiska*, *fiska*. Problemet med den här metoden är att ordförrådets storlek ökar avsevärt, och kombinationer som *att fiska* och *att shoppa* representeras av olika token, som inte delar någon semantisk likhet trots att verbet är detsamma.  
 
-I vissa fall kan vi överväga att använda tri-gram – kombinationer av tre ord – också. Därför kallas denna metod ofta för **n-gram**. Det kan också vara vettigt att använda n-gram med teckennivårepresentation, där n-gram ungefär motsvarar olika stavelser.
+I vissa fall kan vi även överväga att använda tri-gram – kombinationer av tre ord. Därför kallas metoden ofta **n-gram**. Det är också meningsfullt att använda n-gram med teckenbaserad representation. Då motsvarar n-gram ungefär olika stavelser.
 
-## Bag-of-Words och TF/IDF
+## Påse med ord och TF/IDF
 
-När vi löser uppgifter som textklassificering behöver vi kunna representera text med en fast storlek på vektorn, som vi kommer att använda som indata till den slutliga täta klassificeraren. Ett av de enklaste sätten att göra detta är att kombinera alla individuella ordrepresentationer, t.ex. genom att addera dem. Om vi adderar one-hot-kodningar av varje ord kommer vi att få en frekvensvektor som visar hur många gånger varje ord förekommer i texten. En sådan representation av text kallas **bag of words** (BoW).
+När vi löser uppgifter som textklassificering behöver vi kunna representera text med en enda vektor av fast storlek, som vi använder som indata till den slutliga täta klassificeraren. Ett av de enklaste sätten att göra det är att kombinera representationerna för alla enskilda ord, till exempel genom att addera dem. Om vi adderar one-hot-kodningarna för varje ord får vi en frekvensvektor som visar hur många gånger varje ord förekommer i texten. En sådan textrepresentation kallas **påse med ord** (BoW).
 
 <img src="../../../../../translated_images/sv/bow.3811869cff59368d.webp" width="90%"/>
 
 > Bild av författaren
 
-En BoW representerar i huvudsak vilka ord som förekommer i texten och i vilka mängder, vilket verkligen kan vara en bra indikation på vad texten handlar om. Till exempel är det troligt att en nyhetsartikel om politik innehåller ord som *president* och *land*, medan en vetenskaplig publikation skulle ha något som *kolliderare*, *upptäckt*, etc. Således kan ordfrekvenser i många fall vara en bra indikator på textens innehåll.
+En BoW-representation visar i princip vilka ord som förekommer i texten och i vilka mängder, vilket faktiskt kan ge en bra indikation på vad texten handlar om. En nyhetsartikel om politik innehåller till exempel sannolikt ord som *president* och *land*, medan en vetenskaplig publikation kan innehålla ord som *kolliderare*, *upptäckt*, och så vidare. Därför kan ordfrekvenser i många fall vara en bra indikator på textens innehåll.
 
-Problemet med BoW är att vissa vanliga ord, som *och*, *är*, etc., förekommer i de flesta texter och har de högsta frekvenserna, vilket döljer de ord som verkligen är viktiga. Vi kan minska vikten av dessa ord genom att ta hänsyn till frekvensen med vilken ord förekommer i hela dokumentkollektionen. Detta är huvudidén bakom TF/IDF-metoden, som behandlas mer i detalj i de bifogade anteckningsböckerna till denna lektion.
+Problemet med BoW är att vissa vanliga ord, som *och*, *är*, och så vidare, förekommer i de flesta texter och har de högsta frekvenserna, vilket döljer orden som verkligen är viktiga. Vi kan minska betydelsen av dessa ord genom att ta hänsyn till hur ofta orden förekommer i hela dokumentsamlingen. Det är huvudidén bakom TF/IDF-metoden, som behandlas mer ingående i anteckningsböckerna som hör till den här lektionen.
 
-Dock kan ingen av dessa metoder fullt ut ta hänsyn till textens **semantik**. Vi behöver kraftfullare neurala nätverksmodeller för att göra detta, vilket vi kommer att diskutera senare i detta avsnitt.
+Ingen av dessa metoder kan dock fullt ut ta hänsyn till textens **semantik** . För att göra det behöver vi kraftfullare modeller med neurala nätverk, som vi diskuterar senare i det här avsnittet.
 
 ## ✍️ Övningar: Textrepresentation
 
-Fortsätt ditt lärande i följande anteckningsböcker:
+Fortsätt lära dig i följande anteckningsböcker:
 
-* [Textrepresentation med PyTorch](TextRepresentationPyTorch.ipynb)  
-* [Textrepresentation med TensorFlow](TextRepresentationTF.ipynb)  
+* [Textrepresentation med PyTorch](TextRepresentationPyTorch.ipynb)
+* [Textrepresentation med TensorFlow](TextRepresentationTF.ipynb)
 
 ## Slutsats
 
-Hittills har vi studerat tekniker som kan lägga till frekvensvikt till olika ord. De kan dock inte representera betydelse eller ordning. Som den berömda lingvisten J. R. Firth sa 1935: "Den fullständiga betydelsen av ett ord är alltid kontextuell, och ingen studie av betydelse utanför kontext kan tas på allvar." Vi kommer senare i kursen att lära oss hur man fångar kontextuell information från text med hjälp av språkmodellering.
+Hittills har vi studerat tekniker som kan ge olika ord en frekvensvikt. De kan däremot inte representera betydelse eller ordningsföljd. Som den berömde lingvisten J. R. Firth sa 1935: ”Den fullständiga betydelsen av ett ord är alltid beroende av sammanhanget, och ingen studie av betydelse utan sammanhang kan tas på allvar.” Senare i kursen lär vi oss hur man fångar kontextuell information från text med hjälp av språkmodellering.
 
 ## 🚀 Utmaning
 
-Prova några andra övningar med bag-of-words och olika datamodeller. Du kanske blir inspirerad av denna [tävling på Kaggle](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
+Prova några andra övningar med påse-med-ord-metoden och olika datamodeller. Du kan få inspiration från den här [tävlingen på Kaggle](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
 
-## [Efterföreläsningsquiz](https://ff-quizzes.netlify.app/en/ai/quiz/26)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/26)
 
-## Granskning och självstudier
+## Repetition och självstudier
 
-Öva dina färdigheter med textinbäddningar och bag-of-words-tekniker på [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
+Öva på dina färdigheter med textinbäddningar och tekniker med påse med ord på [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
 
 ## [Uppgift: Anteckningsböcker](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

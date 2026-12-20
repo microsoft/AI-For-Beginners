@@ -1,58 +1,58 @@
-# Autoencoders
+# Autoencoder dem
 
-Wen we dey train CNNs, one wahala wey dey be say we need plenty labeled data. For image classification, we go need separate images into different classes, and na manual work.
+Wetaim dem dey train CNNs, wan problem na say we need plenty data wey get label. For image classification, we need divide images into different classes, and na manual work be dat.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/17)
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ai/quiz/17)
 
-But, we fit wan use raw (unlabeled) data to train CNN feature extractors, wey dem dey call **self-supervised learning**. Instead of labels, we go use training images as both network input and output. The main idea of **autoencoder** be say we go get **encoder network** wey go change input image into some **latent space** (normally na just vector wey small pass the original image), then **decoder network**, wey go try reconstruct the original image.
+But we fit wan use raw (wey no get label) data to train CNN feature extractors, wey dem dey call **self-supervised learning**. Instead of labels, we go use training images as both network input and output. The main idea for **autoencoder** na say we go get an **encoder network** wey dey turn input image into some **latent space** (wey normally na just one vector wey get smaller size), then the **decoder network**, wey go try build back the original image.
 
-> ✅ An [autoencoder](https://wikipedia.org/wiki/Autoencoder) na "one type of artificial neural network wey dem dey use learn efficient codings of unlabeled data."
+> ✅ Wan [autoencoder](https://wikipedia.org/wiki/Autoencoder) na “one kind artificial neural network wey dem dey use learn how to code data wey no get label well.”
 
-Since we dey train autoencoder to capture as much information from the original image as e fit for accurate reconstruction, the network go try find the best **embedding** of input images to capture the meaning.
+As we dey train autoencoder to capture as much information from the original image as e fit, so e go rebuild am well, the network dey try find the best **embedding** of input images to capture wetin dem mean.
 
-![AutoEncoder Diagram](../../../../../translated_images/pcm/autoencoder_schema.5e6fc9ad98a5eb61.webp)
+![Autoencoder diagram](../../../../../translated_images/pcm/autoencoder_schema.5e6fc9ad98a5eb61.webp)
 
 > Image from [Keras blog](https://blog.keras.io/building-autoencoders-in-keras.html)
 
-## Scenarios wey Autoencoders dey useful
+## Where dem dey use Autoencoders
 
-Even though reconstructing original images no dey useful on e own, some scenarios dey wey autoencoders dey make sense:
+Even though rebuilding original images no look useful by itself, some situations dey wey autoencoders dey especially useful:
 
-* **To reduce image dimension for visualization** or **to train image embeddings**. Autoencoders dey usually give better results than PCA, because e dey consider the spatial nature of images and hierarchical features.
-* **Denoising**, wey mean to remove noise from image. Since noise dey carry plenty useless information, autoencoder no fit pack all the noise inside the small latent space, so e go only capture the important part of the image. For denoisers, we go start with original images, then use images wey we don add artificial noise as input for autoencoder.
-* **Super-resolution**, wey mean to increase image resolution. We go start with high-resolution images, then use the image wey get lower resolution as autoencoder input.
-* **Generative models**. Once we don train the autoencoder, the decoder part fit dey used to create new objects starting from random latent vectors.
+* **To reduce image dimension so dem fit visualize am** or **to train image embeddings**. Most times, autoencoders dey give better results pass PCA, because dem dey consider the spatial nature of images and hierarchical features.
+* **To remove noise**, that is, to remove noise from the image. Noise carry plenty useless information, so autoencoder no fit squeeze all of am inside small latent space, and so e go capture only the important part of the image. When we dey train denoisers, we start with original images, then use images wey we don add artificial noise to as autoencoder input.
+* **Super-resolution**, to increase image resolution. We start with high-resolution images, then use the lower-resolution image as autoencoder input.
+* **Generative models**. Once we don train the autoencoder, we fit use the decoder part create new objects from random latent vectors.
 
 ## Variational Autoencoders (VAE)
 
-Traditional autoencoders dey reduce the dimension of input data somehow, dey figure out the important features of input images. But, latent vectors no dey make much sense. For example, if we use MNIST dataset, e go hard to know which digits dey correspond to different latent vectors, because close latent vectors no go necessarily mean the same digits.
+Traditional autoencoders dey somehow reduce the dimension of input data, as dem dey figure out the important features of input images. But latent vectors plenty times no make sense. In other words, if we use MNIST dataset as example, e no easy to figure out which digits match different latent vectors, because latent vectors wey dey close to each other no necessarily match the same digits.
 
-But, for *generative* models, e better make we understand the latent space. This idea na wetin lead us to **variational auto-encoder** (VAE).
+But on the other hand, to train *generative* models, e better make we understand the latent space small. This idea lead us to **variational auto-encoder** (VAE).
 
-VAE na autoencoder wey dey learn to predict *statistical distribution* of the latent parameters, wey dem dey call **latent distribution**. For example, we fit wan make latent vectors dey normally distributed with some mean z<sub>mean</sub> and standard deviation z<sub>sigma</sub> (both mean and standard deviation na vectors of some dimensionality d). Encoder for VAE go learn to predict those parameters, then decoder go take random vector from this distribution to reconstruct the object.
+VAE na the autoencoder wey dey learn to predict *statistical distribution* of the latent parameters, wey dem dey call **latent distribution**. For example, we fit want make latent vectors follow normal distribution with some mean z<sub>mean</sub> and standard deviation z<sub>sigma</sub> (both mean and standard deviation na vectors wey get some dimension d). Encoder inside VAE dey learn to predict those parameters, then decoder dey take random vector from this distribution to rebuild the object.
 
 To summarize:
 
- * From input vector, we go predict `z_mean` and `z_log_sigma` (instead of predicting the standard deviation itself, we go predict e logarithm)
- * We go sample one vector `sample` from the distribution N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
- * The decoder go try decode the original image using `sample` as input vector
+ * From input vector, we dey predict `z_mean` and `z_log_sigma` (instead of predicting the standard deviation itself, we dey predict the logarithm of am)
+ * We dey sample one vector `sample` from the distribution N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
+ * The decoder dey try decode the original image using `sample` as input vector
 
- <img src="../../../../../translated_images/pcm/vae.464c465a5b6a9e25.webp" width="50%">
+ <img src="../../../../../translated_images/pcm/vae.464c465a5b6a9e25.webp" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
-> Image from [this blog post](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) by Isaak Dykeman
+> Image from [this blog post](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) wey Isaak Dykeman write
 
-Variational auto-encoders dey use one complex loss function wey get two parts:
+Variational auto-encoders dey use complex loss function wey get two parts:
 
-* **Reconstruction loss** na the loss function wey dey show how close reconstructed image dey to the target (e fit be Mean Squared Error, or MSE). Na the same loss function wey normal autoencoders dey use.
-* **KL loss**, wey dey make sure say latent variable distributions dey close to normal distribution. E dey based on the idea of [Kullback-Leibler divergence](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) - one metric wey dey estimate how similar two statistical distributions be.
+* **Reconstruction loss** na the loss function wey dey show how close the rebuilt image dey to the target (e fit be Mean Squared Error, or MSE). Na the same loss function wey normal autoencoders dey use.
+* **KL loss**, wey dey make sure say latent variable distributions remain close to normal distribution. E dey based on the idea of [Kullback-Leibler divergence](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) - one measure wey dey estimate how similar two statistical distributions be.
 
-One big advantage of VAEs be say e dey allow us generate new images easily, because we sabi the distribution wey we go sample latent vectors from. For example, if we train VAE with 2D latent vector on MNIST, we fit vary components of the latent vector to get different digits:
+One important advantage of VAEs na say dem dey make am easy small to generate new images, because we know the distribution wey we go sample latent vectors from. For example, if we train VAE with 2D latent vector on MNIST, we fit change the parts of the latent vector to get different digits:
 
 <img alt="vaemnist" src="../../../../../translated_images/pcm/vaemnist.cab9e602dc08dc50.webp" width="50%"/>
 
 > Image by [Dmitry Soshnikov](http://soshnikov.com)
 
-See as images dey blend into each other, as we dey get latent vectors from different parts of the latent parameter space. We fit also visualize this space for 2D:
+Notice how images dey blend into each other as we dey get latent vectors from different parts of the latent parameter space. We fit also visualize this space in 2D:
 
 <img alt="vaemnist cluster" src="../../../../../translated_images/pcm/vaemnist-diag.694315f775d5d666.webp" width="50%"/> 
 
@@ -60,32 +60,34 @@ See as images dey blend into each other, as we dey get latent vectors from diffe
 
 ## ✍️ Exercises: Autoencoders
 
-Learn more about autoencoders for these notebooks:
+Learn more about autoencoders for these notebooks wey relate to am:
 
 * [Autoencoders in TensorFlow](AutoencodersTF.ipynb)
 * [Autoencoders in PyTorch](AutoEncodersPyTorch.ipynb)
 
+The VAE section for the TensorFlow notebook dey use old graph-mode APIs and e no dey work with Keras 3. For implementation wey dey current, use the [Keras VAE example](https://keras.io/examples/generative/vae/).
+
 ## Properties of Autoencoders
 
-* **Data Specific** - dem dey work well only with the type of images wey dem don train on. For example, if we train super-resolution network on flowers, e no go work well for portraits. This na because the network dey produce higher resolution image by using fine details from features wey e learn from the training dataset.
-* **Lossy** - the reconstructed image no dey exactly the same as the original image. The type of loss dey depend on the *loss function* wey dem use during training.
-* E dey work on **unlabeled data**
+* **Dem depend on the data** - dem dey work well only with the kind images wey dem train on. For example, if we train super-resolution network with flowers, e no go work well with portraits. Na because the network fit create image wey get higher resolution by taking fine details from features wey e learn from the training dataset.
+* **Dem lose some information** - the rebuilt image no be the same as the original image. The kind loss dey depend on the *loss function* wey dem use during training
+* E dey work with **data wey no get label**
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/18)
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ai/quiz/18)
 
 ## Conclusion
 
-For this lesson, you don learn about the different types of autoencoders wey AI scientists dey use. You don learn how to build them, and how to use them to reconstruct images. You don also learn about VAE and how to use am to generate new images.
+For this lesson, you learn about different kinds of autoencoders wey AI scientists fit use. You learn how to build dem and use dem to rebuild images. You also learn about VAE and how to use am generate new images.
 
 ## 🚀 Challenge
 
-For this lesson, you don learn how to use autoencoders for images. But dem fit also dey used for music! Check out Magenta project [MusicVAE](https://magenta.tensorflow.org/music-vae) project, wey dey use autoencoders to learn how to reconstruct music. Try some [experiments](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) with this library to see wetin you fit create.
+For this lesson, you learn how to use autoencoders for images. But dem fit also work with music! Check out the Magenta project [MusicVAE](https://magenta.tensorflow.org/music-vae) project, wey dey use autoencoders to learn how to rebuild music. Do some [experiments](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) with this library to see wetin you fit create.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
 ## Review & Self Study
 
-For reference, read more about autoencoders for these resources:
+To use as reference, read more about autoencoders for these resources:
 
 * [Building Autoencoders in Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
 * [Blog post on NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
@@ -99,6 +101,6 @@ For the end of [this notebook using TensorFlow](AutoencodersTF.ipynb), you go se
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

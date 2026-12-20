@@ -1,317 +1,245 @@
 # AGENTS.md
 
+Instrukcijos AI kodavimo agentams ir žmonėms, dirbantiems su jais, apie **AI for Beginners**. Perskaitykite šį failą prieš ką nors keisdami. Rankiniu būdu prisidedantys žmonės taip pat turėtų perskaityti [CONTRIBUTING.md](./CONTRIBUTING.md) taip pat.
+
+Paskutinį kartą peržiūrėta: 2026-12-12. Jei naujesnis šaltinis, kurio data (teikėjo modelio gyvavimo ciklo puslapis ar bibliotekos leidimo pastabos) nesutampa su šiuo failu, pirmenybė teikiama naujesniam šaltiniui. Tada atnaujinkite šį failą.
+
+## Visada taikomos taisyklės
+
+1. **Tik anglų kalba. Niekada neredaguokite vertimų.** Visus vertimus automatiškai parengia [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Nekurkite, neredaguokite, nepervadinkite, neperkelkite ir netrinkite išversto failo. Pastabas apie kalbą siųskite ne šiai saugyklai, o Co-op Translator projektui. Žr. [Vertimai generuojami automatiškai](#translations-are-generated-automatically).
+2. **Jokių nebenaudojamų modelių.** Joks modelis pavyzdyje, užduotyje, laboratoriniame darbe ar instrukcijoje negali būti nebenaudojamas, išimtas iš apyvartos, pasenęs ar bandomosios versijos. Idealiu atveju iki modelio prieinamumo pabaigos turėtų būti likę bent šeši mėnesiai. Radę nebenaudojamą modelį, pakeiskite jį, tada iš naujo paleiskite ir pataisykite kiekvieną jį naudojusį kodo pavyzdį bei užduotį, kol visi veiks. Žr. [Modeliai turi būti aktualūs ir palaikomi](#models-must-be-current-and-supported).
+3. **Nurodykite, ką paleidote.** Paleiskite tai, ką keičiate. Pažymėkite kiekvieną patikrą `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` arba `NOT RUN`, ir niekada nepateikite vieno dalyko kaip kito. Žr. [Patikros įrodymai](#evidence-what-ran-and-what-did-not).
+4. **Rašykite pradedantiesiems.** Vartokite paprastus žodžius ir pateikite nedidelius žingsnius, o kiekvieną terminą paaiškinkite pirmą kartą jį pavartoję.
+5. **Saugokite paslaptis ir privačius šaltinius nuo patekimo į saugyklą.** Kode, bloknotuose, išsaugotuose rezultatuose ar dokumentuose neturi būti raktų, žetonų, galinių taškų, asmens duomenų ar privačių paketų šaltinių URL.
+6. **Pirmiausia pasitarkite** prieš įtraukdami priklausomybę, ištrindami pamoką ar bloknotą, keisdami kurso struktūrą arba redaguodami ką nors šiame kelyje: `.github/`.
+7. **Nesiųskite pakeitimų į GitHub, nejunkite jų, neuždarykite ir nekomentuokite** nebent su jumis dirbantis žmogus to paprašytų.
+
 ## Projekto apžvalga
 
-AI for Beginners yra išsamus 12 savaičių, 24 pamokų mokymo planas, apimantis dirbtinio intelekto pagrindus. Ši mokomoji saugykla apima praktines pamokas su Jupyter Notebooks, testus ir praktinius laboratorinius darbus. Mokymo planas apima:
+AI for Beginners yra nemokama 12 savaičių, 24 pamokų mokymo programa. Kiekvienoje pamokoje yra skaitinių, Jupyter bloknotų (daugelyje iš jų naudojami ir PyTorch, ir TensorFlow/Keras), laboratorinių darbų kai kuriomis temomis ir viktorina. Besimokantieji yra pradedantieji, daugelis jų – studentai, kuriantys savo pirmąjį projektą.
 
-- Simbolinį AI su žinių reprezentacija ir ekspertų sistemomis
-- Neuroninius tinklus ir gilų mokymąsi naudojant TensorFlow ir PyTorch
-- Kompiuterinės regos technikas ir architektūras
-- Natūralios kalbos apdorojimą (NLP), įskaitant transformatorius ir BERT
-- Specializuotas temas: genetinius algoritmus, stiprinamąjį mokymąsi, daugiaveiksnius sistemas
-- AI etikos ir atsakingo AI principus
+Temos: simbolinis DI ir ekspertinės sistemos, neuroniniai tinklai, kompiuterinė rega, natūralios kalbos apdorojimas, genetiniai algoritmai, pastiprinamasis mokymasis, kelių agentų sistemos ir DI etika. Papildomos parinktys, kuriose naudojami talpinami modeliai, nurodomos pamokos pradžioje, nes jos gali kainuoti.
 
-**Pagrindinės technologijos:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (testų aplikacijai)
+Pagrindinės technologijos: Python, Jupyter, PyTorch, TensorFlow ir Keras, OpenCV, scikit-learn, Gensim ir Hugging Face Transformers. Viktorinos programėlėje naudojami Vue 3, Vite ir Playwright. Dokumentacijos svetainė sukurta naudojant Docsify iš `index.html` ir paskelbta adresu <https://microsoft.github.io/AI-For-Beginners/>.
 
-**Architektūra:** Mokomoji turinio saugykla su Jupyter Notebooks, suskirstyta pagal temines sritis, papildyta Vue.js pagrindu veikiančia testų aplikacija ir plačia daugiakalbe palaikymo sistema.
+## Saugyklos struktūra
 
-## Nustatymo komandos
-
-### Pagrindinė kūrimo aplinka (Python/Jupyter)
-
-Mokymo planas sukurtas veikti su Python ir Jupyter Notebooks. Rekomenduojama naudoti miniconda:
-
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
-
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Alternatyva: naudojant devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Testų aplikacijos nustatymas
-
-Testų aplikacija yra atskira Vue.js aplikacija, esanti `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Kūrimo darbo eiga
-
-### Darbas su Jupyter Notebooks
-
-1. **Vietinis kūrimas:**
-   - Aktyvuokite conda aplinką: `conda activate ai4beg`
-   - Paleiskite Jupyter: `jupyter notebook` arba `jupyter lab`
-   - Naršykite pamokų aplankus ir atidarykite `.ipynb` failus
-   - Interaktyviai vykdykite langelius, kad sektumėte pamokas
-
-2. **VS Code su Python plėtiniu:**
-   - Atidarykite saugyklą VS Code
-   - Įdiekite Python plėtinį
-   - VS Code automatiškai aptinka ir naudoja conda aplinką
-   - Atidarykite `.ipynb` failus tiesiogiai VS Code
-
-3. **Debesų kūrimas:**
-   - **GitHub Codespaces:** Spustelėkite "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Naudokite Binder ženkliuką README, kad paleistumėte naršyklėje
-   - Pastaba: Binder turi ribotus resursus ir tam tikrus interneto prieigos apribojimus
-
-### GPU palaikymas pažengusioms pamokoms
-
-Vėlesnės pamokos labai naudingos naudojant GPU:
-
-- **Azure Data Science VM:** Naudokite NC serijos VM su GPU palaikymu
-- **Azure Machine Learning:** Naudokite užrašų knygelių funkcijas su GPU skaičiavimais
-- **Google Colab:** Įkelkite užrašų knygeles atskirai (yra nemokamas GPU palaikymas)
-
-### Testų aplikacijos kūrimas
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Testavimo instrukcijos
-
-Tai yra mokomoji saugykla, orientuota į mokymosi turinį, o ne programinės įrangos testavimą. Nėra tradicinio testų rinkinio.
-
-### Validacijos metodai:
-
-1. **Jupyter Notebooks:** Vykdykite langelius iš eilės, kad patikrintumėte, ar kodų pavyzdžiai veikia
-2. **Testų aplikacijos testavimas:** Rankinis testavimas per kūrimo serverį
-3. **Vertimo validacija:** Patikrinkite išverstą turinį aplanke `translations/`
-4. **Testų aplikacijos lintingas:** `npm run lint` aplanke `etc/quiz-app/`
-
-### Kodų pavyzdžių vykdymas:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Kodų stilius
-
-### Python kodų stilius
-
-- Standartinės Python konvencijos mokomajam kodui
-- Aiškus, lengvai suprantamas kodas, prioritetas mokymuisi, o ne optimizavimui
-- Komentarai, paaiškinantys pagrindines sąvokas
-- Draugiškas Jupyter Notebook: langeliai turėtų būti kuo labiau savarankiški
-- Pamokų turiniui nėra griežtų linting reikalavimų
-
-### JavaScript/Vue.js (Testų aplikacija)
-
-- ESLint konfigūracija `etc/quiz-app/package.json`
-- Paleiskite `npm run lint`, kad patikrintumėte ir automatiškai ištaisytumėte problemas
-- Vue 2.x konvencijos
-- Komponentų pagrindu sukurta architektūra
-
-### Failų organizavimas
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Kūrimas ir diegimas
+| Dalis | Aplankas | Pamokos |
+|---|---|---|
+| Parengimas | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Įvadas | `lessons/1-Intro/` | 01 Įvadas į DI ir jo istorija |
+| II. Simbolinis DI | `lessons/2-Symbolic/` | 02 Žinių vaizdavimas ir ekspertinės sistemos |
+| III. Neuroniniai tinklai | `lessons/3-NeuralNetworks/` | 03 Perceptronas, 04 Jūsų sistema, 05 PyTorch, Keras ir persimokymas |
+| IV. Kompiuterinė rega | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN, 08 Perkėlimo mokymasis, 09 Automatiniai koduotojai ir VAE, 10 GAN ir stiliaus perkėlimas, 11 Objektų aptikimas, 12 Segmentavimas, 12a pasirenkamas MAI vaizdų laboratorinis darbas (`X1-MAIVision`, talpinama paslauga, kainuoja) |
+| V. Natūralios kalbos apdorojimas | `lessons/5-NLP/` | 13 Teksto reprezentavimas, 14 Įterpiniai, 15 Kalbos modeliavimas, 16 RNN, 17 Generatyviniai tinklai, 18 Transformatoriai ir BERT, 19 Pavadintų esybių atpažinimas, 20 Didieji kalbos modeliai |
+| VI. Kiti metodai | `lessons/6-Other/` | 21 Genetiniai algoritmai, 22 Gilusis pastiprinamasis mokymasis, 23 Kelių agentų sistemos |
+| VII. Etika | `lessons/7-Ethics/` | 24 DI etika ir atsakingas DI |
+| VIII. Papildoma medžiaga | `lessons/X-Extras/` | 25 Daugiarūšiai tinklai, CLIP ir VQGAN (`X1-MultiModal`). Pasirenkami laboratoriniai darbai: Foundry Local (`X2-FoundryLocal`, veikia jūsų kompiuteryje), Microsoft Foundry (`X3-Foundry`, talpinama paslauga, kainuoja) ir įterpiniai naudojant vietinį modelį (`X4-Embeddings`) |
 
-### Jupyter turinys
+Pamokos aplanke paprastai yra `README.md`, vienas ar daugiau bloknotų (`*.ipynb`), o kartais ir `lab/` aplankas su savo `README.md`. Pagrindiniame [README.md](./README.md) faile pateikta autoritetinga pamokų lentelė su nuorodomis.
 
-Nereikia kūrimo proceso - Jupyter Notebooks vykdomi tiesiogiai.
+## Vertimai generuojami automatiškai
 
-### Testų aplikacija
+Visus šio kurso vertimus automatiškai parengia [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) pagal anglišką šaltinį. Laikykite kiekvieną išverstą failą sugeneruotu rezultatu.
+
+**Nekeiskite vertimų rankiniu būdu.** Niekada nekurkite, neredaguokite, nepervadinkite, neperkelkite, neformatuokite iš naujo ir netrinkite:
+
+- `translations/` ir `translated_images/` saugyklos šakniniame aplanke.
+- Bet kurio kito aplanko, pavadinto `translations`, pavyzdžiui, `lessons/1-Intro/translations/` ir `etc/quiz-app/src/assets/translations/`. Pastarajame taip pat saugomi sugeneruoti viktorinos duomenys anglų kalba, jo `en/` aplanke.
+- Bet kurio failo, kurio pavadinime yra kalbos kodas, pavyzdžiui, `README.ja.md`.
+
+Rankiniai pakeitimai per kitą vertimo paleidimą bus perrašyti ir dėl jų skirtingų kalbų turinys išsiskirs.
+
+| Radote | Ką daryti |
+|---|---|
+| Klaidą pamokoje, bloknote ar viktorinos klausime anglų kalba | Pataisykite anglišką šaltinį pateikdami šios saugyklos pakeitimų užklausą. Vertimai bus atnaujinti automatiškai. |
+| Netaisyklingą ar nenatūralų vertimą, sugadintą formatavimą arba neišverstą tekstą kita kalba | Netaisykite išversto failo. Sukurkite problemą projekte [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Naudokite **Vertimo pastabų** formą. |
+| Prašymą įtraukti naują kalbą | Sukurkite problemą Azure/co-op-translator projekte naudodami **Kalbos palaikymo užklausos** formą. Ten pateiktos [palaikomos kalbos](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) . |
+| Sugeneruotas viktorinos JSON atrodo neteisingas arba pasenęs | Redaguokite anglišką šaltinį `etc/quiz-src/questions-en.txt`. Pakeitimų užklausoje nurodykite, kad prižiūrėtojas turi iš naujo sugeneruoti JSON naudodamas `etc/quiz-src/qzmkjson.py`. Neredaguokite JSON. |
+
+Taisyklės agentams:
+
+- Atlikdami bet kokią paiešką, keitimą, formatavimą, nuorodų tikrinimą, bloknotų paleidimą ar momentinės kopijos kūrimą, praleiskite šiuos aplankus. Juose kartu yra daugiau nei 90 % sekamų failų, todėl nefiltruota paieška visoje saugykloje vyksta lėtai ir pateikia daug nereikalingų rezultatų.
+- Jei kas nors prašo redaguoti išverstą failą, paaiškinkite šią taisyklę ir nukreipkite jį į Co-op Translator problemas.
+- Prieš baigdami paleiskite `git diff --name-only origin/main...HEAD` ir įsitikinkite, kad nė viename kelyje nėra `translations` arba `translated_images`.
+- Norėdami klonuoti saugyklą be vertimų, naudokite pagrindiniame README aprašytą dalinį išsiregistravimą.
+
+## Modeliai turi būti aktualūs ir palaikomi
+
+Šiame kurse mokoma naudojant tikrus modelius, todėl pamoka, kurioje minimas iš apyvartos išimtas modelis, yra netinkama. Šios taisyklės taikomos kiekvienam modeliui, kurį **kodo pavyzdys, užduotis, laboratorinis darbas, projektinė užduotis ar instrukcija „išbandykite“** nurodo naudoti besimokančiajam, nesvarbu, ar modelis talpinamas, ar veikia vietoje.
+
+### Reikalavimai
+
+1. **Nebenaudojamas.** Pagal paties teikėjo gyvavimo ciklo dokumentaciją modelis negali būti nebenaudojamas, paskelbtas nebenaudojamu, išimtas iš apyvartos, pasenęs ar bandomosios versijos. Tinka tik visuotinai prieinami modeliai.
+2. **Pageidautina, kad liktų bent šeši mėnesiai prieinamumo.** Teikėjas turėtų skelbti, kad modelis bus prieinamas bent šešis mėnesius nuo patikros datos. Patikros data plius šeši kalendoriniai mėnesiai yra riba, o modelio paskelbimo nebenaudojamu ir išėmimo iš apyvartos datos turi būti vėlesnės už ją. Jei tikrinama 2026-12-11, riba yra 2027-06-11. Jei iki jos liko mažiau laiko, pasirinkite kitą modelį. Palikite jį tik tada, jei prižiūrėtojas sutinka pakeitimų užklausoje ir pamokoje nurodoma, kada modelis bus išimtas iš apyvartos.
+3. **Remkitės įrodymais, ne atmintimi.** Jūsų žinios apie modelių pavadinimus, versijas ir išėmimo iš apyvartos datas yra pasenusios. Perskaitykite aktualų teikėjo gyvavimo ciklo puslapį ir užrašykite tikslų modelio pavadinimą bei versiją, regioną ir diegimo tipą, kai jie svarbūs, šaltinio nuorodą, patikros datą, etapą ir paskelbimo nebenaudojamu bei išėmimo iš apyvartos datas. Jei teikėjas datų neskelbia, pažymėkite modelį kaip `UNVERIFIED` ir teikite pirmenybę modeliui, kurio datos nurodytos.
+4. **Tikslūs identifikatoriai.** Nurodykite tikslų modelį ir versiją. Nepasikliaukite `latest`, `default` arba `auto` pseudonimais ar diegimo pavadinimu, kuris gali nepastebimai nurodyti kitą modelį.
+5. **Modeliai kode, galimybės – tekste.** Aiškinamajame tekste aprašykite, ką daro tam tikros rūšies modelis, ir pateikite nuorodą į teikėjo modelių katalogą. Jei pamokoje būtina įvardyti modelį, šalia jo pridėkite „patikrinta <date>“.
+6. **Taip pat taikoma atvirų svorių modeliams ir bibliotekoms.** Kontrolinis taškas laikomas prieinamu tik tuo atveju, jei vis dar galite atsisiųsti nurodytą versiją ir įkelti ją naudodami nurodytą bibliotekos versiją. Biblioteka, kurios palaikymas nutrauktas, pašalinta atsisiuntimo nuoroda ar nebepalaikomas paketas yra nebenaudojama priklausomybė. Svoriams įkelti naudokite dabartinę bibliotekos API.
+
+### Istoriniai paminėjimai nėra pavyzdžiai
+
+Jei sakinys pasakoja istoriją („GPT-3 pasirodė 2020 m.“), palikite originalų pavadinimą. Jei skaitytojas galėtų palaikyti jį šiandien naudotinu modeliu, nurodykite, kad jis istorinis arba išimtas iš apyvartos. Jei pamokoje modelis pateikiamas kaip pavyzdys, kurį besimokantysis gali paleisti ar nukopijuoti, jį atnaujinkite ir patikrinkite pavyzdį.
+
+### Radę nebenaudojamą modelį
+
+1. **Suraskite kiekvieną jo naudojimo atvejį** angliškame turinyje: bloknotų kode ir išsaugotuose rezultatuose, scenarijuose, pamokų tekstuose, laboratoriniuose ir projektiniuose darbuose, viktorinos klausimuose faile `etc/quiz-src/questions-en.txt`, diagramose ir jų aprašuose, reikalavimų failuose, konfigūracijoje ir numatytuosiuose nustatymuose, paslėptuose bibliotekos iškvietime. Išverstus aplankus praleiskite.
+2. **Pasirinkite pakaitinį modelį** iš paties teikėjo dokumentacijos: visuotinai prieinamą, pageidautina tokį, kurio prieinamumas truks dar bent šešis mėnesius, ir, jei įmanoma, su ta pačia prieiga bei panašiomis sąnaudomis. Jei keičiasi prieiga ar kaina, tai nurodykite pamokoje.
+3. **Atnaujinkite viską, kur minimas modelis:** kodą, prozą, laukiamus rezultatus, ekrano kopijas, diagramas ir jų alternatyvųjį tekstą, viktorinos klausimus bei atsakymus, užkoduotus pavadinimus, ribas ir kainas.
+4. **Iš naujo tikrinkite, kol viskas veiks.** Nuo pradžios iki galo švarioje aplinkoje paleiskite kiekvieną kodo pavyzdį, bloknotą, užduotį ir laboratorinį darbą, kuriame naudojamas pakaitinis modelis. Nepraleiskite langelių ir nepalikite pasenusių išsaugotų rezultatų. Patikrinkite, ar rezultatai atitinka tekste pateiktą informaciją, ar veikia ir pradiniai užduočių failai, ir sprendimai, taip pat ar vis dar galima pasiekti laboratorinio darbo tikslą. Pavyzdys parengtas tik tada, kai veikia visiškai. Jei negalite jo paleisti (nes reikalinga mokama prieiga arba prieiga su apribojimais), pažymėkite jį kaip `NOT RUN`, paaiškinkite kodėl ir paprašykite prižiūrėtojo jį paleisti prieš sujungiant pakeitimus. Niekada nerašykite „turėtų veikti“.
+5. **Atlikite išankstinę gyvavimo ciklo patikrą** ir įklijuokite jos peržiūros įrašą į pakeitimų užklausą.
+6. **Užregistruokite pakeitimą** faile [changelog.md](./changelog.md) ir atnaujinkite „patikrinta“ datas.
+
+### Išankstinės patikros įrankiai
+
+Įrankiai, esantys aplanke [etc/model-preflight](./etc/model-preflight/README.md) naudoja tik standartinę Python biblioteką ir nesiunčia užklausų į tinklą. Išankstinei gyvavimo ciklo patikrai pateikiami du JSON failai: pavyzdžių sąrašas ir iš teikėjo dokumentacijos nukopijuoti gyvavimo ciklo įrašai:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Dokumentacijos svetainė
+Nuorodos data yra šiandienos data (UTC). Pridėkite `--reference-date YYYY-MM-DD` norėdami pakartoti ankstesnę patikrą. Išėjimo kodas 0 reiškia ACCEPTED, 1 – REJECTED, o 2 – NOT EXECUTED (niekas nebuvo įrodyta; tai nėra patvirtinimas). Įrankis atmeta modelį, kurio paskelbimo nebenaudojamu arba išėmimo iš apyvartos data yra ribos dieną ar ankstesnė, ir priima tik visuotinai prieinamus modelius. `etc/model-preflight/foundry_local_preflight.py` patikrina, ar pamokoje galima naudoti Foundry Local pseudonimą. Priimtas rezultatas yra datuotas įrašas, o ne garantija: patikrinkite dar kartą prieš sujungdami pakeitimus, kas mėnesį ir iškart po bet kokio teikėjo pranešimo. Patvirtintų modelių sąrašo sąmoningai nėra.
 
-Saugykla naudoja Docsify dokumentacijai:
-- `index.html` yra įėjimo taškas
-- Nereikia kūrimo - tiesiogiai aptarnaujama per GitHub Pages
-- Prieiga: https://microsoft.github.io/AI-For-Beginners/
+## Parengimas ir paleidimas
 
-## Prisidėjimo gairės
+- Naudokite Python 3.11 arba 3.12. Nurodytos TensorFlow, Keras ir Gensim versijos neįdiegiamos kitose versijose (žr. [troubleshoot.md](./troubleshoot.md)). Vadovaukitės [how-to-run.md](./lessons/0-course-setup/how-to-run.md) kad sukurtumėte kurso aplinką iš `environment.yml` ir `requirements.txt`. Naudokite `.devcontainer/` skirta Codespaces, o `binder/` skirta Binder, kurio ištekliai riboti.
+- Kiekvienam nesuderinamų priklausomybių rinkiniui naudokite atskirą aplinką, pavyzdžiui, TensorFlow ir Keras pamokoms bei PyTorch NLP pamokoms. Nemaišykite jų, kad viską paleistumėte viena komanda.
+- Pamokos gali turėti savo `requirements.txt`. Įdiekite ją prieš paleisdami tą pamoką.
+- Pirmą kartą paleidus bloknotus, atsisiunčiami duomenys ir modeliai; į pamokos aplanką gali būti įrašomi failai, o procesas CPU gali trukti ilgai. Pirmiausia perskaitykite kodą, vienu metu paleiskite tik vieną daug išteklių reikalaujantį bloknotą ir kiekvienam langeliui nustatykite laiko limitą. Atsisiųstų duomenų neįkelkite į saugyklą.
+- Pagalba dėl GPU: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` ir `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow nenaudoja GPU sistemoje Windows be virtualizacijos. GPU užduotims naudokite WSL2, Azure Machine Learning arba Google Colab.
+- Daugiau sprendimų rasite faile [troubleshoot.md](./troubleshoot.md).
 
-### Pull Request procesas
+## Testavimas ir CI
 
-1. **Pavadinimo formatas:** Aiškūs, aprašomieji pavadinimai, apibūdinantys pakeitimą
-2. **CLA reikalavimas:** Microsoft CLA turi būti pasirašytas (automatinis patikrinimas)
-3. **Turinio gairės:**
-   - Išlaikykite mokomąjį fokusą ir draugišką pradedantiesiems požiūrį
-   - Testuokite visus kodų pavyzdžius užrašų knygelėse
-   - Užtikrinkite, kad užrašų knygelės veiktų nuo pradžios iki pabaigos
-   - Atnaujinkite vertimus, jei keičiate anglišką turinį
-4. **Testų aplikacijos pakeitimai:** Paleiskite `npm run lint` prieš įsipareigojant
+Komandas vykdykite iš saugyklos šakninio aplanko.
 
-### Vertimo indėlis
+| Kas | Komanda | Reikalavimai |
+|---|---|---|
+| Bloknotų aplinkos testai | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Modelių parengties testai | `python -m unittest discover -s etc/model-preflight/tests -v` | Tik standartinė biblioteka. Sėkmingai veikia su Python 3.10–3.15. |
+| NLP pagalbinių funkcijų testai | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Vienas pasirenkamas lygiavertiškumo testas praleidžiamas, jei neįdiegtas torchtext. |
+| Suderinamumo tikrintuvo testai | `python -m unittest discover -s etc/compat-check/tests -v` | Tik standartinė biblioteka. Pačiam tikrintuvui reikia tinklo prieigos prie paketų indekso. Žr. [ir kt./compat-check/README.md](./etc/compat-check/README.md). |
+| MAI vaizdų laboratorijos testai | `cd lessons/4-ComputerVision/X1-MAIVision`, tada `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` šiame aplanke. Testams nereikia tinklo, naudojamas netikras serveris. |
+| Foundry Local laboratorijos testai | `cd lessons/X-Extras/X2-FoundryLocal`, tada `python -W error -m unittest discover -s tests -v` | Tik standartinė biblioteka. Testams nereikia tinklo, naudojamas netikras modelis. |
+| Microsoft Foundry laboratorijos testai | `cd lessons/X-Extras/X3-Foundry`, tada `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` šiame aplanke, naudojant Python 3.11–3.14. Testams nereikia tinklo: nereikia Azure paskyros, prisijungti ar naudotis tinklu. |
+| Įterptinių reprezentacijų laboratorijos testai | `cd lessons/X-Extras/X4-Embeddings`, tada `python -W error -m unittest discover -s tests -v` | Tik standartinė biblioteka. Testams nereikia tinklo, naudojamas netikras SDK. |
+| Viktorinos programėlė | `cd etc/quiz-app`, tada `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Vertimai yra automatizuoti per GitHub Actions naudojant co-op-translator
-- Rankiniai vertimai dedami į `translations/<language-code>/`
-- Testų vertimai į `etc/quiz-app/src/assets/translations/`
-- Palaikomos kalbos: 40+ kalbų (žr. README visą sąrašą)
-
-### Aktyvios prisidėjimo sritys
-
-Žr. `etc/CONTRIBUTING.md` dėl dabartinių poreikių:
-- Gilaus stiprinamojo mokymosi skyriai
-- Objektų aptikimo patobulinimai
-- Pavyzdžiai su pavadintų objektų atpažinimu
-- Pavyzdžiai su individualizuotu įterpimų mokymu
-
-## Aplinkos konfigūracija
-
-### Reikalingos priklausomybės
+Paleiskite bloknotą ir išsaugokite įrodymus naudodami aplinkos testavimo įrankį. Jis naudoja jį paleidžiančią Python versiją, išsaugo įvykdytas kopijas ir JSON ataskaitą; tai nėra smėliadėžė, todėl pirmiausia perskaitykite bloknotą. Pasirinkite `--output` aplanką už darbinės kopijos ribų:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Aplinkos kintamieji
+Pridėkite `--mode smoke --max-cells 2` greitam importavimo patikrinimui ir `--timeout <seconds>` kiekvieno langelio vykdymo trukmei apriboti. Žr. [ir kt./notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Nereikia specialių aplinkos kintamųjų pagrindiniam naudojimui.
+GitHub Actions sistemoje `.github/workflows/`: `codeql.yml` (CodeQL for Actions, JavaScript/TypeScript ir Python), `notebook-security.yml` (Ruff saugumo patikrą bloknotams), `quiz-security.yml` (diegimą, auditą ir Playwright testus viktorinos programėlei) bei `scorecard.yml` (OpenSSF Scorecard). Dependabot siūlo GitHub Actions, npm ir pip naujinimus. Nejunkite jokio priklausomybės naujinimo, kol jo patikros nepraeina; dėl pagrindinės versijos pasitarkite su prižiūrėtoju.
 
-Azure diegimams (testų aplikacija):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (automatiškai nustatomas Azure)
+## Įrodymai: kas buvo paleista, o kas ne
 
-## Derinimas ir trikčių šalinimas
+Kiekvieną nurodomą patikrą pažymėkite tiksliai viena iš šių žymų:
 
-### Dažnos problemos
+| Žyma | Reikšmė |
+|---|---|
+| `EXECUTED-FULL` | Visi kodo langeliai arba scenarijus buvo paleisti nuo pradžios iki pabaigos jūsų nurodytoje aplinkoje, nepraleidžiant nė vieno langelio, ir jūs peržiūrėjote rezultatus. |
+| `EXECUTED-SMOKE` | Buvo paleisti tik pirmieji langeliai arba naudotas mažesnis duomenų rinkinys ar epochų skaičius. Tai parodo, kad importavimas ir sąranka veikia. Tai neįrodo, kad veikia mokymas ar vertinimas. |
+| `STATIC-ONLY` | Perskaitėte, patikrinote pagal stiliaus taisykles arba peržiūrėjote kodą, bet jo nepaleidote. |
+| `NOT RUN` | Nevykdyta. Nurodykite priežastį. |
 
-**Problema:** Conda aplinkos kūrimas nepavyksta
-- **Sprendimas:** Pirmiausia atnaujinkite conda: `conda update conda -y`
-- Užtikrinkite pakankamą disko vietą (rekomenduojama 50GB)
+Taisyklės:
 
-**Problema:** Jupyter branduolys nerastas
-- **Sprendimas:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Nurodykite komandą, operacinę sistemą, Python versiją ir pagrindinių paketų versijas. Sėkminga patikra vienoje aplinkoje neįrodo, kad veiks kitoje.
+- Veikiantis bloknotas neįrodo, kad modelis geras. Peržiūrėkite metrikas ir diagramas.
+- Nustatykite atsitiktinių skaičių pradinę reikšmę, kad pakartotinai paleidus būtų gautas tas pats rezultatas, arba nurodykite, kad rezultatas skirsis.
+- Išsaugoti bloknotų rezultatai turi būti gauti iš tikro dabartinio kodo paleidimo. Neredaguokite rezultatų rankiniu būdu. Jei negalite iš naujo paleisti bloknoto, palikite jo rezultatus nepakeistus ir tai nurodykite.
+- Jei du šaltiniai nesutampa, pirmenybę teikite naujesniam datuotam šaltiniui. Nurodykite jo datą.
 
-**Problema:** GPU neužfiksuotas užrašų knygelėse
-- **Sprendimas:** 
-  - Patikrinkite CUDA diegimą: `nvidia-smi`
-  - Patikrinkite PyTorch GPU: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Patikrinkite TensorFlow GPU: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Stilius ir susitarimai
 
-**Problema:** Testų aplikacija nepasileidžia
-- **Sprendimas:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Bendravimo tonas.** Draugiškas ir tiesus. Trumpi sakiniai. Pirmą kartą pavartoję apibrėžkite kiekvieną terminą. Pirmiau pateikite konkretų pavyzdį, tik tada abstrakciją.
+- **Kodas.** Aiškumas ir įskaitomumas svarbiau už išradingumą ar greitį. Pridėkite komentarus, aiškinančius mintį, o ne sintaksę. Jei įmanoma, bloknoto langelius išlaikykite savarankiškus. Nenaudokite absoliučiųjų kelių. Užtikrinkite, kad kodas veiktų Windows, macOS ir Linux sistemose: pirmenybę teikite Python (`urllib`, `zipfile`) o ne tokioms apvalkalo komandoms kaip `!wget`.
+- **Bloknotai.** Išlaikykite esamą `nbformat` ir langelių tvarką. Pakeitimus darykite nedidelius, neišsaugokite viso bloknoto iš naujo vien tam, kad pakeistumėte vieną langelį. Redagavę bloknotą ne Jupyter aplinkoje, patikrinkite, ar jis vis dar galiojantis, naudodami `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Saugykloje naudokite santykines nuorodas ir aprašomuosius nuorodų tekstus, niekada nerašykite „spustelėkite čia“. Kiekvienam vaizdui pridėkite alternatyvųjį tekstą, nurodantį, kas jame pavaizduota. Išlaikykite antraščių eiliškumą. Naudokite LF eilučių pabaigas.
+- **Viktorinos programėlė.** ESLint konfigūracija nustatyta faile `etc/quiz-app`. Prieš įkeldami pakeitimus į saugyklą, paleiskite `npm run lint` .
+- **Nuorodos.** Prieš pridėdami ar palikdami nuorodą patikrinkite, ar ji vis dar veikia. Neveikiančias nuorodas pakeiskite veikiančiu šaltiniu arba pašalinkite ir paaiškinkite kodėl.
 
-**Problema:** Binder laikas baigiasi arba blokuoja atsisiuntimus
-- **Sprendimas:** Naudokite GitHub Codespaces arba vietinį nustatymą geresniam resursų prieinamumui
+## Dažnos problemos atnaujinant seną bloknotą
 
-### Atminties problemos
+- **Apvalkalo komandos.** `!wget`, `!tar` ir `!ls` neveikia sistemoje Windows.
+- **Nebepasiekiami duomenų prieglobos serveriai.** Daugelis duomenų rinkinių ir svorių buvo perkelti. Patikrinkite atsisiuntimą iš tuščio aplanko.
+- **Nefiksuoti rezultatai.** Tikslumas, kintantis kiekvieną kartą paleidus, klaidina pradedančiuosius ir apsunkina peržiūrą.
+- **Keras 3.** Modulio `keras.layers.experimental.preprocessing` nebėra. Naudokite `keras.layers.TextVectorization` ir kitus dabartinius sluoksnius.
+- **Gym į Gymnasium.** `reset()` grąžina `(observation, info)` ir `step()` grąžina penkias reikšmes, `terminated` o `truncated` vietoj `done`.
+- **NumPy.** `np.int`, `np.float` ir `np.bool` buvo pašalinti. Naudokite `int`, `float` ir `bool`.
+- **TorchVision.** Naudokite `weights=...` vietoj nebenaudojamo `pretrained=True`.
+- **Gensim 4.** `size` tapo `vector_size`, `iter` tapo `epochs` ir `wv.vocab` tapo `wv.key_to_index`.
+- **torchtext.** Šis projektas nebepalaikomas ir nėra versijų, skirtų dabartinei PyTorch versijai. 13 pamokoje naudojama standartinės bibliotekos pagalbinė priemonė `lessons/5-NLP/13-TextRep/nlpdata.py` vietoj jo.
+- **Pasenę rezultatai.** Tekstas, aprašantis seną rezultatą, arba ankstesnio paleidimo diagrama yra klaida.
 
-Kai kurios pamokos reikalauja daug RAM (rekomenduojama 8GB+):
-- Naudokite debesų VM resursams reikalaujančioms pamokoms
-- Uždarykite kitas programas, kai mokote modelius
-- Sumažinkite partijų dydžius užrašų knygelėse, jei trūksta atminties
+## Pakeitimų užklausos
 
-## Papildomos pastabos
+- Pateikite pakeitimų užklausas į `main`. Kiekviena turi apimti vieną loginį pakeitimą; paaiškinkite, kodėl jį atlikote. Pateikite susijusios problemos nuorodą. Rašykite „Susiję su #123“, nebent pakeitimas visiškai išsprendžia problemą.
+- Aprašyme nurodykite, kuriuos modelius patikrinote, pridėdami parengties įrašą, ir kokias patikras atlikote, nurodydami jų įrodymų žymas.
+- Tik angliški failai. Pakeitimų užklausa, kurioje keičiami išversti failai, uždaroma ir nurodoma vertimo politika.
+- Priklausomybes fiksuokite nurodydami tikslias versijas. Užtikrinkite, kad `requirements.txt` ir `.devcontainer/requirements.txt` sutaptų. Binder turi atskirą `binder/requirements.txt`. Naudokite viešus registrus (PyPI ir npm) reikalavimų ir užrakinimo failuose. Niekada neįkelkite prisijungimo duomenų ar privačių paketų šaltinių URL.
+- Neredaguokite sugeneruoto viktorinos JSON failo. Redaguokite `etc/quiz-src/questions-en.txt` ir nurodykite tai pakeitimų užklausoje.
+- Viskas, kas yra `.github/`ir `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` bei `CODE_OF_CONDUCT.md`, turi būti peržiūrėta prižiūrėtojo. Niekada nesujunkite tokio pakeitimo savarankiškai.
+- Pridėkite eilutę prie [changelog.md](./changelog.md) kai pakeitimą pastebės besimokantieji.
+- Prieš imdamiesi didelių pakeitimų, pirmiausia pateikite problemą: tai taikoma naujai pamokai ar projektui, naujai priklausomybei ar įrankiui, svetainės ar kūrimo proceso pakeitimams ir kelių pamokų perrašymams.
 
-### Kursų instruktoriams
+## Priežiūros dokumentai
 
-- Žr. `lessons/0-course-setup/for-teachers.md` dėl mokymo gairių
-- Pamokos yra savarankiškos ir gali būti mokomos iš eilės arba pasirinktos atskirai
-- Numatomas laikas: 12 savaičių po 2 pamokas per savaitę
+| Failas | Paskirtis |
+|---|---|
+| [changelog.md](./changelog.md) | Kas pasikeitė – naujausi pakeitimai pirmiausia, su nuorodomis į pamokas. |
+| [study_guide.md](./study_guide.md) | Besimokančiojo vadovas su keliais, planuojama trukme ir dažnomis problemomis. Atnaujinkite jį, kai keičiasi pamokos, papildoma medžiaga ar sąrankos veiksmai. |
+| [troubleshoot.md](./troubleshoot.md) | Sąrankos ir vykdymo problemų sprendimai besimokantiesiems. |
+| [ir kt./CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Temos, kurioms ypač laukiama indėlio. |
+| [ir kt./TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Vertimo politika. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Kur kreiptis pagalbos, kaip pranešti apie pažeidžiamumą ir kokių bendruomenės taisyklių laikytis. |
 
-### Debesų resursai
+## Prieš baigdami
 
-- **Azure for Students:** Nemokami kreditai studentams
-- **Microsoft Learn:** Papildomi mokymosi keliai, susieti visame kurse
-- **Binder:** Nemokamas, bet riboti resursai ir tam tikri tinklo apribojimai
+- [ ] Pakeisti tik angliški failai, o keliuose nėra `translations` arba `translated_images`.
+- [ ] Kiekvienas pakeistuose pavyzdžiuose naudojamas modelis yra aktualus ir pagrįstas įrodymais. Pakeistas modelis patikrintas iš naujo, o visi jį naudoję pavyzdžiai ir pratimai paleisti.
+- [ ] Apie kiekvieną patikrą pranešta nurodant jos įrodymų žymą.
+- [ ] `git diff --check` yra švarus, o visos naujos nuorodos veikia.
+- [ ] Kode, bloknotuose ar išsaugotuose rezultatuose nėra slaptos informacijos, galinių taškų ar asmens duomenų.
+- [ ] Jei pakeitimą pastebės besimokantieji, atnaujintas pakeitimų žurnalas.
 
-### Kodų vykdymo parinktys
+## Pagalba ir valdymas
 
-1. **Vietinis (rekomenduojama):** Pilna kontrolė, geriausias našumas, GPU palaikymas
-2. **GitHub Codespaces:** Debesų pagrindu veikiantis VS Code, geras greitam pasiekiamumui
-3. **Binder:** Naršyklės pagrindu veikiantis Jupyter, nemokamas, bet ribotas
-4. **Azure ML Notebooks:** Įmonės pasirinkimas su GPU palaikymu
-5. **Google Colab:** Įkelkite užrašų knygeles atskirai, yra nemokamas GPU lygis
-
-### Darbas su užrašų knygelėmis
-
-- Užrašų knygelės sukurtos taip, kad būtų vykdomos langelis po langelio mokymuisi
-- Daugelis užrašų knygelių pirmą kartą paleidžiant atsisiunčia duomenų rinkinius (gali užtrukti)
-- Kai kurie modeliai reikalauja GPU, kad mokymas būtų greitas
-- Naudojami iš anksto apmokyti modeliai, kad sumažėtų skaičiavimo reikalavimai
-
-### Našumo svarstymai
-
-- Vėlesnės kompiuterinės regos pamokos (CNN, GAN) naudingos naudojant GPU
-- NLP transformatorių pamokos gali reikalauti daug RAM
-- Mokymas nuo nulio yra mokomasis, bet užima daug laiko
-- Perkėlimo mokymosi pavyzdžiai sumažina mokymo laiką
+Apie klaidas ir pasiūlymus praneškite per GitHub Issues, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) ir [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) užduokite klausimus, o apie pažeidžiamumą praneškite privačiai faile [SECURITY.md](./SECURITY.md) . Šiam projektui taikomas [Microsoft atvirojo kodo elgesio kodeksas](./CODE_OF_CONDUCT.md). Norint prisidėti, būtina pasirašyti Microsoft Contributor License Agreement.
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

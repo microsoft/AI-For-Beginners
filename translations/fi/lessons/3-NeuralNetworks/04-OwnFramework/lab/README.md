@@ -1,25 +1,27 @@
-# MNIST-luokittelu omalla kehikollamme
+# MNIST-luokittelu omalla viitekehyksellämme
 
-Lab-tehtävä [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) -materiaalista.
+Laboratoriotehtävä kurssilta [AI for Beginners -opetussuunnitelma](https://github.com/microsoft/ai-for-beginners).
 
 ## Tehtävä
 
-Ratkaise MNIST-käsinkirjoitettujen numeroiden luokitteluongelma käyttämällä 1-, 2- ja 3-kerroksista perceptronia. Käytä oppitunnilla kehitettyä neuroverkko-kehikkoa.
+Ratkaise käsinkirjoitettujen numeroiden luokittelu MNIST-aineistossa 1-, 2- ja 3-kerroksisella perceptronilla. Käytä oppitunnilla kehittämäämme neuroverkkokehystä.
 
-## Aloitusnotebook
+## Aloitusmuistikirja
 
-Aloita lab-tehtävä avaamalla [MyFW_MNIST.ipynb](MyFW_MNIST.ipynb)
+Aloita laboratorio avaamalla tiedosto [MyFW_MNIST.ipynb](MyFW_MNIST.ipynb)
 
 ## Kysymykset
 
-Lab-tehtävän tuloksena yritä vastata seuraaviin kysymyksiin:
+Yritä vastata laboratoriotyön päätteeksi seuraaviin kysymyksiin:
 
 - Vaikuttaako kerrosten välinen aktivointifunktio verkon suorituskykyyn?
-- Tarvitaanko tähän tehtävään 2- tai 3-kerroksista verkkoa?
-- Koitko ongelmia verkon kouluttamisessa? Erityisesti kerrosten määrän kasvaessa.
-- Miten verkon painot käyttäytyvät koulutuksen aikana? Voit piirtää painojen maksimiabsoluuttisen arvon vs. epookki ymmärtääksesi yhteyden.
+- Tarvitsemmeko tähän tehtävään 2- vai 3-kerroksisen verkon?
+- Kohtasitko ongelmia verkon kouluttamisessa? Etenkin kerrosten määrän kasvaessa.
+- Miten verkon painot käyttäytyvät koulutuksen aikana? Voit piirtää painojen itseisarvojen maksimiarvon epookin funktiona ymmärtääksesi niiden välisen yhteyden.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

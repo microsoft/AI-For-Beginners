@@ -1,76 +1,80 @@
-# Pagsasalarawan ng Teksto bilang Tensors
+# Paglalarawan sa Teksto bilang mga Tensor
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/25)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ai/quiz/25)
 
 ## Pag-uuri ng Teksto
 
-Sa unang bahagi ng seksyong ito, magtutuon tayo sa gawain ng **pag-uuri ng teksto**. Gagamitin natin ang [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) Dataset, na naglalaman ng mga artikulo ng balita tulad ng sumusunod:
+Sa buong unang bahagi ng seksiyong ito, pagtutuunan natin ng pansin ang **pag-uuri ng teksto** na gawain. Gagamitin natin ang [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) Dataset, na naglalaman ng mga artikulo ng balita tulad ng sumusunod:
 
-* Kategorya: Sci/Tech  
-* Pamagat: Ky. Company Wins Grant to Study Peptides (AP)  
-* Nilalaman: AP - Isang kumpanya na itinatag ng isang mananaliksik sa kemika mula sa University of Louisville ang nanalo ng grant upang mag-develop...
+* Kategorya: Sci/Tech
+* Pamagat: Nanalo ng Grant ang Kumpanya sa Ky. para Pag-aralan ang mga Peptide (AP)
+* Nilalaman: AP - Nanalo ng grant ang isang kumpanyang itinatag ng isang mananaliksik sa kimika sa University of Louisville upang bumuo...
 
-Ang layunin natin ay uriin ang balita sa isa sa mga kategorya batay sa teksto.
+Layunin nating uriin ang balita sa isa sa mga kategorya batay sa teksto.
 
-## Pagsasalarawan ng Teksto
+## Paglalarawan sa teksto
 
-Kung nais nating lutasin ang mga gawain sa Natural Language Processing (NLP) gamit ang neural networks, kailangan natin ng paraan upang maipakita ang teksto bilang tensors. Ang mga computer ay kumakatawan na sa mga karakter ng teksto bilang mga numero na tumutugma sa mga font sa iyong screen gamit ang mga encoding tulad ng ASCII o UTF-8.
+Kung nais nating lutasin ang mga gawaing may kinalaman sa Natural Language Processing (NLP) gamit ang mga neural network, kailangan natin ng paraan upang ilarawan ang teksto bilang mga tensor. Kinakatawan na ng mga computer ang mga karakter ng teksto bilang mga numerong tumutugma sa mga font sa iyong screen, gamit ang mga encoding gaya ng ASCII o UTF-8.
 
-<img alt="Larawan na nagpapakita ng diagram na nagmamapa ng isang karakter sa ASCII at binary na representasyon" src="../../../../../translated_images/tl/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
+<img alt="Image showing diagram mapping a character to an ASCII and binary representation" src="../../../../../translated_images/tl/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
 
-> [Pinagmulan ng Larawan](https://www.seobility.net/en/wiki/ASCII)
+> [Pinagmulan ng larawan](https://www.seobility.net/en/wiki/ASCII)
 
-Bilang mga tao, nauunawaan natin kung ano ang **kinakatawan** ng bawat letra, at kung paano nagsasama-sama ang mga karakter upang bumuo ng mga salita sa isang pangungusap. Gayunpaman, ang mga computer mismo ay walang ganitong pag-unawa, at kailangang matutunan ng neural network ang kahulugan nito sa panahon ng pagsasanay.
+Bilang mga tao, nauunawaan natin kung ano ang bawat titik **kinakatawan**, at kung paano nagsasama-sama ang lahat ng karakter upang mabuo ang mga salita sa isang pangungusap. Gayunman, walang ganitong pag-unawa ang mga computer sa ganang sarili, kaya kailangang matutuhan ng neural network ang kahulugan habang sinasanay ito.
 
-Dahil dito, maaari tayong gumamit ng iba't ibang paraan sa pagsasalarawan ng teksto:
+Samakatuwid, maaari tayong gumamit ng iba't ibang paraan sa paglalarawan ng teksto:
 
-* **Character-level representation**, kung saan kinakatawan natin ang teksto sa pamamagitan ng pagturing sa bawat karakter bilang isang numero. Kung mayroon tayong *C* na iba't ibang karakter sa ating text corpus, ang salitang *Hello* ay kakatawanin ng 5x*C* tensor. Ang bawat letra ay tutugma sa isang column ng tensor sa one-hot encoding.  
-* **Word-level representation**, kung saan gumagawa tayo ng **bokabularyo** ng lahat ng salita sa ating teksto, at pagkatapos ay kinakatawan ang mga salita gamit ang one-hot encoding. Ang pamamaraang ito ay mas mainam, dahil ang bawat letra ay walang gaanong kahulugan sa sarili nito, kaya't sa paggamit ng mas mataas na antas ng semantikong konsepto - mga salita - pinapasimple natin ang gawain para sa neural network. Gayunpaman, dahil sa laki ng diksyunaryo, kailangan nating harapin ang mataas na dimensyong sparse tensors.
+* **Paglalarawan sa antas ng karakter**, kapag inilalarawan natin ang teksto sa pamamagitan ng pagturing sa bawat karakter bilang isang numero. Kung mayroon tayong *C* iba't ibang karakter sa korpus ng teksto natin, ang salitang *Hello* ay ilalarawan bilang isang tensor na 5x*C* ang sukat. Katumbas ng isang kolum ng tensor ang bawat titik sa one-hot encoding.
+* **Paglalarawan sa antas ng salita**, kung saan bubuo tayo ng **bokabularyo** ng lahat ng salita sa teksto natin, at pagkatapos ay ilalarawan ang mga salita gamit ang one-hot encoding. Medyo mas mainam ang paraang ito dahil walang gaanong kahulugan ang bawat titik sa sarili nito, kaya pinapasimple natin ang gawain ng neural network sa pamamagitan ng paggamit ng mga konseptong semantiko sa mas mataas na antas—mga salita. Gayunman, dahil malaki ang diksyunaryo, kailangan nating harapin ang mga kalat-kalat na tensor na may napakaraming dimensiyon.
 
-Anuman ang representasyon, kailangan muna nating i-convert ang teksto sa isang pagkakasunod-sunod ng **mga token**, kung saan ang isang token ay maaaring isang karakter, isang salita, o minsan kahit bahagi ng isang salita. Pagkatapos, iko-convert natin ang token sa isang numero, karaniwang gamit ang **bokabularyo**, at ang numerong ito ay maaaring ipasok sa isang neural network gamit ang one-hot encoding.
+Anuman ang paraan ng paglalarawan, kailangan muna nating gawing sunod-sunod na **token**, ang teksto; maaaring karakter, salita, o kung minsan ay bahagi pa nga ng salita ang bawat token. Pagkatapos, iko-convert natin ang token sa isang numero, karaniwan sa pamamagitan ng paggamit ng **bokabularyo**, at maipapasok ang numerong ito sa isang neural network gamit ang one-hot encoding.
 
-## N-Grams
+## Mga N-Gram
 
-Sa natural na wika, ang tiyak na kahulugan ng mga salita ay natutukoy lamang sa konteksto. Halimbawa, ang mga kahulugan ng *neural network* at *fishing network* ay ganap na magkaiba. Isa sa mga paraan upang isaalang-alang ito ay ang paggawa ng modelo batay sa mga pares ng salita, at ituring ang mga pares ng salita bilang magkakahiwalay na token sa bokabularyo. Sa ganitong paraan, ang pangungusap na *I like to go fishing* ay kakatawanin ng sumusunod na pagkakasunod-sunod ng mga token: *I like*, *like to*, *to go*, *go fishing*. Ang problema sa pamamaraang ito ay ang paglaki ng laki ng diksyunaryo, at ang mga kumbinasyon tulad ng *go fishing* at *go shopping* ay kinakatawan ng magkaibang token, na walang anumang semantikong pagkakatulad sa kabila ng parehong pandiwa.  
+Sa natural na wika, sa konteksto lamang matutukoy ang eksaktong kahulugan ng mga salita. Halimbawa, lubhang magkaiba ang kahulugan ng *neural network* at *fishing network* Isa sa mga paraan upang maisaalang-alang ito ay buuin ang ating modelo batay sa mga pares ng salita, at ituring ang bawat pares bilang hiwalay na token sa bokabularyo. Sa ganitong paraan, ang pangungusap na *Gusto kong mangisda* ay ilalarawan bilang sumusunod na pagkakasunod-sunod ng mga token: *Gusto ko*, *ko mangisda*, *mangisda sa*, *sa lawa*. Ang problema sa paraang ito ay lumalaki nang husto ang laki ng diksyunaryo, at ang mga kombinasyong gaya ng *mangisda sa lawa* at *mamili sa tindahan* ay kinakatawan ng magkakaibang token na walang pagkakatulad sa semantika, kahit pareho ang pandiwa.  
 
-Sa ilang mga kaso, maaari rin nating isaalang-alang ang paggamit ng tri-grams -- mga kumbinasyon ng tatlong salita. Kaya't ang pamamaraang ito ay madalas na tinatawag na **n-grams**. Gayundin, may kabuluhan ang paggamit ng n-grams sa character-level representation, kung saan ang n-grams ay halos tumutugma sa iba't ibang pantig.
+Sa ilang pagkakataon, maaari rin nating isaalang-alang ang paggamit ng mga tri-gram—mga kombinasyon ng tatlong salita. Kaya madalas tawaging **n-gram**. ang paraang ito. Makabuluhan ding gumamit ng mga n-gram sa paglalarawan sa antas ng karakter; sa ganitong kaso, halos katumbas ng iba't ibang pantig ang mga n-gram.
 
 ## Bag-of-Words at TF/IDF
 
-Kapag nilulutas ang mga gawain tulad ng pag-uuri ng teksto, kailangan nating maipakita ang teksto sa pamamagitan ng isang fixed-size na vector, na gagamitin natin bilang input sa panghuling dense classifier. Isa sa mga pinakasimpleng paraan upang gawin ito ay pagsamahin ang lahat ng indibidwal na representasyon ng salita, halimbawa sa pamamagitan ng pagdaragdag ng mga ito. Kung idaragdag natin ang one-hot encodings ng bawat salita, magkakaroon tayo ng vector ng mga frequency, na nagpapakita kung ilang beses lumitaw ang bawat salita sa loob ng teksto. Ang ganitong representasyon ng teksto ay tinatawag na **bag of words** (BoW).
+Sa paglutas ng mga gawaing gaya ng pag-uuri ng teksto, kailangan nating mailarawan ang teksto bilang isang vector na may nakapirming laki, na gagamitin natin bilang input sa panghuling dense classifier. Isa sa mga pinakasimpleng paraan para gawin ito ay pagsamahin ang mga indibidwal na paglalarawan ng salita, halimbawa, sa pamamagitan ng pagdaragdag sa mga ito. Kung pagsasamahin natin sa pamamagitan ng pagdaragdag ang mga one-hot encoding ng bawat salita, makakakuha tayo ng vector ng mga frequency na nagpapakita kung ilang beses lumilitaw ang bawat salita sa teksto. Tinatawag na **bag of words** (BoW).
 
 <img src="../../../../../translated_images/tl/bow.3811869cff59368d.webp" width="90%"/>
 
-> Larawan mula sa may-akda
+> Larawan ng may-akda
 
-Ang BoW ay mahalagang nagpapakita kung aling mga salita ang lumitaw sa teksto at sa anong dami, na maaaring maging isang magandang indikasyon kung tungkol saan ang teksto. Halimbawa, ang artikulo ng balita tungkol sa politika ay malamang na naglalaman ng mga salitang tulad ng *president* at *country*, habang ang siyentipikong publikasyon ay maaaring may mga salitang tulad ng *collider*, *discovered*, atbp. Kaya't ang mga frequency ng salita ay maaaring sa maraming kaso ay isang magandang indikasyon ng nilalaman ng teksto.
+Sa diwa nito, ipinapakita ng BoW kung aling mga salita ang lumilitaw sa teksto at kung gaano kadalas lumilitaw ang mga ito, na maaaring magpahiwatig nang mabuti kung tungkol saan ang teksto. Halimbawa, malamang na may mga salitang gaya ng *presidente* at *bansa*, sa isang artikulo ng balita tungkol sa politika, samantalang maaaring may mga salitang gaya ng *collider*, *natuklasan*, sa isang publikasyong pang-agham, at iba pa. Kaya sa maraming pagkakataon, mahusay na panukat ng nilalaman ng teksto ang mga frequency ng salita.
 
-Ang problema sa BoW ay ang ilang karaniwang salita, tulad ng *and*, *is*, atbp. ay lumilitaw sa karamihan ng mga teksto, at sila ang may pinakamataas na frequency, na natatabunan ang mga salitang talagang mahalaga. Maaari nating bawasan ang kahalagahan ng mga salitang ito sa pamamagitan ng pagsasaalang-alang sa frequency kung saan lumilitaw ang mga salita sa buong koleksyon ng dokumento. Ito ang pangunahing ideya sa likod ng TF/IDF na pamamaraan, na tinalakay nang mas detalyado sa mga notebook na naka-attach sa araling ito.
+Ang problema sa BoW ay may ilang karaniwang salita, gaya ng *at*, *ay*, at iba pa, na lumilitaw sa karamihan ng mga teksto at may pinakamataas na frequency, kaya natatabunan ang mga salitang talagang mahalaga. Maaari nating bawasan ang halaga ng mga salitang ito sa pamamagitan ng pagsasaalang-alang sa dalas ng paglitaw ng mga salita sa buong koleksiyon ng dokumento. Ito ang pangunahing ideya sa likod ng paraang TF/IDF, na tinatalakay nang mas detalyado sa mga notebook na kasama sa araling ito.
 
-Gayunpaman, wala sa mga pamamaraang ito ang ganap na makakakuha ng **semantika** ng teksto. Kailangan natin ng mas makapangyarihang mga modelo ng neural network upang magawa ito, na tatalakayin natin sa mga susunod na bahagi ng seksyon.
+Gayunman, hindi lubos na maisasaalang-alang ng mga pamamaraang ito ang **semantika** ng teksto. Kailangan natin ng mas mahuhusay na modelo ng neural network para magawa ito, at tatalakayin natin ang mga ito sa susunod na bahagi ng seksiyong ito.
 
-## ✍️ Mga Ehersisyo: Pagsasalarawan ng Teksto
+## ✍️ Mga Pagsasanay: Paglalarawan sa Teksto
 
-Ipagpatuloy ang iyong pag-aaral sa mga sumusunod na notebook:
+Ipagpatuloy ang pag-aaral mo gamit ang mga sumusunod na notebook:
 
-* [Text Representation with PyTorch](TextRepresentationPyTorch.ipynb)  
-* [Text Representation with TensorFlow](TextRepresentationTF.ipynb)  
+* [Paglalarawan sa Teksto gamit ang PyTorch](TextRepresentationPyTorch.ipynb)
+* [Paglalarawan sa Teksto gamit ang TensorFlow](TextRepresentationTF.ipynb)
 
 ## Konklusyon
 
-Sa ngayon, pinag-aralan natin ang mga teknik na maaaring magdagdag ng frequency weight sa iba't ibang salita. Gayunpaman, hindi nila kayang ipakita ang kahulugan o pagkakasunod-sunod. Tulad ng sinabi ng kilalang lingguwista na si J. R. Firth noong 1935, "Ang kumpletong kahulugan ng isang salita ay palaging nasa konteksto, at walang pag-aaral ng kahulugan na hiwalay sa konteksto ang maaaring seryosohin." Matututuhan natin sa mga susunod na bahagi ng kurso kung paano makuha ang impormasyong kontekstwal mula sa teksto gamit ang language modeling.
+Sa ngayon, pinag-aralan na natin ang mga teknik na nagbibigay ng bigat batay sa dalas ng paglitaw ng iba't ibang salita. Gayunman, hindi nila nailalarawan ang kahulugan o pagkakasunod-sunod. Gaya ng sinabi ng tanyag na dalubwika na si J. R. Firth noong 1935, "Ang buong kahulugan ng isang salita ay laging nakabatay sa konteksto, at hindi dapat seryosohin ang anumang pag-aaral sa kahulugan na hiwalay sa konteksto." Sa bandang huli ng kurso, matututuhan natin kung paano kunin mula sa teksto ang impormasyong nakabatay sa konteksto gamit ang pagmomodelo ng wika.
 
 ## 🚀 Hamon
 
-Subukan ang iba pang mga ehersisyo gamit ang bag-of-words at iba't ibang modelo ng datos. Maaaring ma-inspire ka ng [kompetisyon na ito sa Kaggle](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
+Subukan ang ilan pang pagsasanay gamit ang bag-of-words at iba't ibang modelo ng datos. Baka makakuha ka ng inspirasyon mula sa [paligsahan sa Kaggle na ito](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/26)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ai/quiz/26)
 
-## Pagsusuri at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Sanayin ang iyong mga kasanayan sa text embeddings at bag-of-words techniques sa [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
+Sanayin ang mga kasanayan mo sa text embedding at mga teknik na bag-of-words sa [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
 
 ## [Takdang-Aralin: Mga Notebook](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

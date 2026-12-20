@@ -1,87 +1,91 @@
-# Recurrent Neural Networks
+# Mga Paulit-ulit na Neural Network
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/31)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ai/quiz/31)
 
-Sa mga nakaraang seksyon, gumamit tayo ng mas mayamang semantic na representasyon ng teksto at isang simpleng linear classifier sa ibabaw ng embeddings. Ang ginagawa ng arkitekturang ito ay kinukuha ang pinagsama-samang kahulugan ng mga salita sa isang pangungusap, ngunit hindi nito isinasaalang-alang ang **pagkakasunod-sunod** ng mga salita, dahil ang operasyon ng pagsasama-sama sa ibabaw ng embeddings ay tinanggal ang impormasyong ito mula sa orihinal na teksto. Dahil hindi kayang i-modelo ng mga modelong ito ang pagkakasunod-sunod ng mga salita, hindi nila masosolusyunan ang mas kumplikado o malalabong gawain tulad ng pagbuo ng teksto o pagsagot sa mga tanong.
+Sa mga naunang seksyon, gumamit tayo ng mga mayamang semantikong representasyon ng teksto at isang simpleng linear classifier sa ibabaw ng mga embedding. Kinukuha ng arkitekturang ito ang pinagsama-samang kahulugan ng mga salita sa isang pangungusap, ngunit hindi nito isinasaalang-alang ang **pagkakasunod-sunod** ng mga salita, dahil inaalis ng operasyong pagsasama-sama sa ibabaw ng mga embedding ang impormasyong ito mula sa orihinal na teksto. Dahil hindi kayang imodelo ng mga modelong ito ang pagkakasunod-sunod ng mga salita, hindi nila malulutas ang mas masalimuot o malabong mga gawain gaya ng pagbuo ng teksto o pagsagot sa mga tanong.
 
-Upang makuha ang kahulugan ng pagkakasunod-sunod ng teksto, kailangan nating gumamit ng ibang arkitektura ng neural network, na tinatawag na **recurrent neural network**, o RNN. Sa RNN, ipinapasa natin ang ating pangungusap sa network nang paisa-isang simbolo, at ang network ay gumagawa ng isang **estado**, na pagkatapos ay ipinapasa natin muli sa network kasama ang susunod na simbolo.
+Upang makuha ang kahulugan ng pagkakasunod-sunod ng teksto, kailangan nating gumamit ng ibang arkitektura ng neural network na tinatawag na **recurrent neural network**, o RNN. Sa RNN, ipinapasa natin ang pangungusap sa network nang paisa-isang simbolo, at gumagawa ang network ng isang **estado**, na muli nating ipinapasa sa network kasama ng susunod na simbolo.
 
 ![RNN](../../../../../translated_images/tl/rnn.27f5c29c53d727b5.webp)
 
 > Larawan mula sa may-akda
 
-Sa ibinigay na input sequence ng mga token X<sub>0</sub>,...,X<sub>n</sub>, ang RNN ay lumilikha ng isang sequence ng mga neural network blocks, at sinasanay ang sequence na ito end-to-end gamit ang backpropagation. Ang bawat network block ay tumatanggap ng pares (X<sub>i</sub>,S<sub>i</sub>) bilang input, at gumagawa ng S<sub>i+1</sub> bilang resulta. Ang huling estado S<sub>n</sub> o (output Y<sub>n</sub>) ay pumapasok sa isang linear classifier upang makabuo ng resulta. Ang lahat ng network blocks ay may parehong weights, at sinasanay end-to-end gamit ang isang backpropagation pass.
+Ibinigay ang input sequence ng mga token X<sub>0</sub>,...,X<sub>n</sub>, lumilikha ang RNN ng pagkakasunod-sunod ng mga bloke ng neural network, at sinasanay ang pagkakasunod-sunod na ito mula simula hanggang dulo gamit ang backpropagation. Tumatanggap ang bawat bloke ng network ng pares na (X<sub>i</sub>,S<sub>i</sub>) bilang input, at naglalabas ng S<sub>i+1</sub> bilang resulta. Ang huling estado na S<sub>n</sub> o (ang output na Y<sub>n</sub>) ay ipinapasok sa isang linear classifier upang makuha ang resulta. Iisa ang mga weight ng lahat ng bloke ng network, at sinasanay ang mga ito mula simula hanggang dulo gamit ang isang pagdaan ng backpropagation.
 
-Dahil ang mga state vectors S<sub>0</sub>,...,S<sub>n</sub> ay ipinapasa sa network, kaya nitong matutunan ang mga sequential dependencies sa pagitan ng mga salita. Halimbawa, kapag ang salitang *not* ay lumitaw sa isang bahagi ng sequence, maaari nitong matutunan na i-negate ang ilang elemento sa loob ng state vector, na nagreresulta sa negation.
+Dahil ipinapasa sa network ang mga vector ng estado na S<sub>0</sub>,...,S<sub>n</sub> natututuhan nito ang mga sunod-sunod na ugnayan sa pagitan ng mga salita. Halimbawa, kapag lumitaw sa pagkakasunod-sunod ang salitang *hindi* maaari nitong matutuhang baligtarin ang ilang elemento sa loob ng vector ng estado, na nagreresulta sa negasyon.
 
-> ✅ Dahil ang weights ng lahat ng RNN blocks sa larawan sa itaas ay shared, ang parehong larawan ay maaaring i-representa bilang isang block (sa kanan) na may recurrent feedback loop, na ipinapasa ang output state ng network pabalik sa input.
+> ✅ Dahil magkakapareho ang mga weight ng lahat ng bloke ng RNN sa larawan sa itaas, maaari ring katawanin ang parehong larawan bilang iisang bloke (sa kanan) na may paulit-ulit na feedback loop, na nagpapasa pabalik sa input ng output state ng network.
 
-## Anatomy ng isang RNN Cell
+## Anatomiya ng isang RNN Cell
 
-Tingnan natin kung paano nakaayos ang isang simpleng RNN cell. Tumatanggap ito ng nakaraang estado S<sub>i-1</sub> at kasalukuyang simbolo X<sub>i</sub> bilang mga input, at kailangang gumawa ng output state S<sub>i</sub> (at, minsan, interesado rin tayo sa ibang output Y<sub>i</sub>, tulad ng sa generative networks).
+Tingnan natin kung paano nakaayos ang isang simpleng RNN cell. Tinatanggap nito ang dating estado na S<sub>i-1</sub> at ang kasalukuyang simbolo na X<sub>i</sub> bilang mga input, at kailangang ilabas nito ang output state na S<sub>i</sub> (at kung minsan, interesado rin tayo sa ibang output na Y<sub>i</sub>, gaya ng sa mga generative network).
 
-Ang isang simpleng RNN cell ay may dalawang weight matrices sa loob: ang isa ay nagta-transform ng input symbol (tawagin natin itong W), at ang isa ay nagta-transform ng input state (H). Sa kasong ito, ang output ng network ay kinakalkula bilang &sigma;(W&times;X<sub>i</sub>+H&times;S<sub>i-1</sub>+b), kung saan ang &sigma; ay ang activation function at ang b ay karagdagang bias.
+May dalawang weight matrix sa loob ng isang simpleng RNN cell: binabago ng isa ang isang input symbol (tawagin natin itong W), at binabago naman ng isa pang matrix ang isang input state (H). Sa ganitong kaso, kinakalkula ang output ng network bilang &sigma;(W&times;X<sub>i</sub>+H&times;S<sub>i-1</sub>+b), kung saan &sigma; ang activation function at ang b ay karagdagang bias.
 
 <img alt="RNN Cell Anatomy" src="../../../../../translated_images/tl/rnn-anatomy.79ee3f3920b3294b.webp" width="50%"/>
 
 > Larawan mula sa may-akda
 
-Sa maraming kaso, ang mga input tokens ay ipinapasa sa embedding layer bago pumasok sa RNN upang mapababa ang dimensionality. Sa kasong ito, kung ang dimension ng input vectors ay *emb_size*, at ang state vector ay *hid_size* - ang laki ng W ay *emb_size*&times;*hid_size*, at ang laki ng H ay *hid_size*&times;*hid_size*.
+Sa maraming pagkakataon, ipinapadaan muna ang mga input token sa embedding layer bago pumasok sa RNN upang mapababa ang dimensionality. Sa ganitong kaso, kung ang dimensyon ng mga input vector ay *emb_size*, at ang dimensyon ng state vector ay *hid_size* — ang laki ng W ay *emb_size*&times;*hid_size*, at ang laki ng H ay *hid_size*&times;*hid_size*.
 
 ## Long Short Term Memory (LSTM)
 
-Isa sa mga pangunahing problema ng klasikong RNNs ay ang tinatawag na **vanishing gradients** problem. Dahil ang RNNs ay sinasanay end-to-end sa isang backpropagation pass, nahihirapan itong i-propagate ang error sa mga unang layers ng network, kaya't hindi matutunan ng network ang mga relasyon sa pagitan ng malalayong tokens. Isa sa mga paraan upang maiwasan ang problemang ito ay ang pagpapakilala ng **explicit state management** gamit ang tinatawag na **gates**. Mayroong dalawang kilalang arkitektura ng ganitong uri: **Long Short Term Memory** (LSTM) at **Gated Relay Unit** (GRU).
+Isa sa mga pangunahing problema ng mga klasikong RNN ay ang tinatawag na **paglalaho ng mga gradient** na problema. Dahil sinasanay ang mga RNN mula simula hanggang dulo sa iisang pagdaan ng backpropagation, nahihirapan itong ipasa ang error sa mga unang layer ng network, kaya hindi natututuhan ng network ang mga ugnayan sa pagitan ng magkakalayong token. Isang paraan upang maiwasan ang problemang ito ay ang pagpapakilala ng **tahasang pamamahala ng estado** sa pamamagitan ng tinatawag na **mga gate**. May dalawang kilalang arkitektura na ganito: **Long Short Term Memory** (LSTM) at **Gated Relay Unit** (GRU).
 
-![Image showing an example long short term memory cell](../../../../../lessons/5-NLP/16-RNN/images/long-short-term-memory-cell.svg)
+![Larawan na nagpapakita ng halimbawa ng long short term memory cell](../../../../../lessons/5-NLP/16-RNN/images/long-short-term-memory-cell.svg)
 
-> Pinagmulan ng larawan TBD
+> Hindi pa matukoy ang pinagmulan ng larawan
 
-Ang LSTM Network ay nakaayos sa paraang katulad ng RNN, ngunit may dalawang estado na ipinapasa mula layer patungo sa layer: ang aktwal na estado C, at ang hidden vector H. Sa bawat unit, ang hidden vector H<sub>i</sub> ay kinokonekta sa input X<sub>i</sub>, at kinokontrol nila kung ano ang mangyayari sa estado C sa pamamagitan ng **gates**. Ang bawat gate ay isang neural network na may sigmoid activation (output sa saklaw [0,1]), na maaaring isipin bilang isang bitwise mask kapag pinarami sa state vector. Narito ang mga sumusunod na gates (mula kaliwa hanggang kanan sa larawan sa itaas):
+Nakaayos ang LSTM Network sa paraang kahalintulad ng RNN, ngunit may dalawang estado na ipinapasa mula sa isang layer papunta sa susunod: ang aktuwal na estado na C, at ang nakatagong vector na H. Sa bawat unit, pinagsasama ang nakatagong vector na H<sub>i</sub> at ang input na X<sub>i</sub>, at kinokontrol ng mga ito ang mangyayari sa estado na C sa pamamagitan ng mga **gate**. Bawat gate ay isang neural network na may sigmoid activation (na may output sa saklaw na [0,1]), na maaaring ituring na bitwise mask kapag pinarami sa vector ng estado. Ang mga sumusunod na gate ay naroon (mula kaliwa pakanan sa larawan sa itaas):
 
-* Ang **forget gate** ay tumatanggap ng hidden vector at tinutukoy kung aling mga bahagi ng vector C ang kailangan nating kalimutan, at alin ang ipapasa.
-* Ang **input gate** ay kumukuha ng ilang impormasyon mula sa input at hidden vectors at isinasama ito sa estado.
-* Ang **output gate** ay nagta-transform ng estado sa pamamagitan ng isang linear layer na may *tanh* activation, pagkatapos ay pinipili ang ilan sa mga bahagi nito gamit ang hidden vector H<sub>i</sub> upang makabuo ng bagong estado C<sub>i+1</sub>.
+* Ang **forget gate** ay tumatanggap ng nakatagong vector at nagpapasya kung aling mga bahagi ng vector C ang dapat nating kalimutan at alin ang dapat panatilihin.
+* Ang **input gate** ay kumukuha ng ilang impormasyon mula sa mga input at nakatagong vector at ipinapasok ito sa estado.
+* Ang **output gate** ay nagbabago sa estado sa pamamagitan ng linear layer na may *tanh* activation, pagkatapos ay pumipili ng ilan sa mga bahagi nito gamit ang nakatagong vector na H<sub>i</sub> upang makabuo ng bagong estado na C<sub>i+1</sub>.
 
-Ang mga bahagi ng estado C ay maaaring isipin bilang mga flag na maaaring i-on at i-off. Halimbawa, kapag nakatagpo tayo ng pangalang *Alice* sa sequence, maaaring ipalagay na tumutukoy ito sa isang babaeng karakter, at itaas ang flag sa estado na mayroon tayong pangalang babae sa pangungusap. Kapag nakatagpo pa tayo ng mga pariralang *and Tom*, itataas natin ang flag na mayroon tayong pangmaramihang pangngalan. Kaya't sa pamamagitan ng pagmamanipula ng estado, maaari nating subaybayan ang mga gramatikal na katangian ng mga bahagi ng pangungusap.
+Maaaring ituring ang mga bahagi ng estado na C bilang mga flag na maaaring i-on o i-off. Halimbawa, kapag nakatagpo tayo ng pangalang *Alice* sa pagkakasunod-sunod, maaari nating ipalagay na tumutukoy ito sa isang babaeng tauhan, at itaas ang flag sa estado na nagpapahiwatig na may pangngalang pambabae sa pangungusap. Kapag nakatagpo pa tayo ng mga pariralang *at Tom*, itataas naman natin ang flag na nagsasaad na may pangngalang maramihan. Kaya, sa pamamagitan ng pagmamanipula sa estado, maaari nating masubaybayan ang mga katangiang panggramatika ng mga bahagi ng pangungusap.
 
-> ✅ Isang mahusay na mapagkukunan para sa pag-unawa sa mga internals ng LSTM ay ang artikulong ito [Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) ni Christopher Olah.
+> ✅ Napakagandang sanggunian ang artikulong ito upang maunawaan ang mga panloob na mekanismo ng LSTM [Pag-unawa sa mga LSTM Network](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) ni Christopher Olah.
 
-## Bidirectional at Multilayer RNNs
+## Bidirectional at Multilayer na mga RNN
 
-Napag-usapan natin ang mga recurrent networks na gumagana sa isang direksyon, mula simula ng sequence hanggang sa dulo. Mukhang natural ito, dahil kahawig nito ang paraan ng pagbabasa at pakikinig sa pagsasalita. Gayunpaman, dahil sa maraming praktikal na kaso, may random access tayo sa input sequence, maaaring may saysay na patakbuhin ang recurrent computation sa parehong direksyon. Ang ganitong mga network ay tinatawag na **bidirectional** RNNs. Kapag gumagamit ng bidirectional network, kakailanganin natin ng dalawang hidden state vectors, isa para sa bawat direksyon.
+Tinalakay natin ang mga recurrent network na gumagana sa iisang direksyon, mula sa simula ng isang sequence hanggang sa dulo. Mukha itong natural dahil kahawig ito ng paraan ng pagbasa at pakikinig natin sa pananalita. Gayunman, dahil sa maraming praktikal na kaso ay may random access tayo sa input sequence, maaaring makabuluhang patakbuhin ang recurrent computation sa parehong direksyon. Ang tawag sa mga network na ito ay **bidirectional** na mga RNN. Kapag gumagamit ng bidirectional network, kailangan natin ng dalawang nakatagong vector ng estado, tig-isa para sa bawat direksyon.
 
-Ang isang Recurrent network, alinman sa one-directional o bidirectional, ay kumukuha ng ilang patterns sa loob ng isang sequence, at maaaring i-store ang mga ito sa isang state vector o ipasa sa output. Tulad ng convolutional networks, maaari tayong bumuo ng isa pang recurrent layer sa ibabaw ng una upang makuha ang mas mataas na level na patterns at bumuo mula sa low-level patterns na nakuha ng unang layer. Ito ay humahantong sa konsepto ng isang **multi-layer RNN** na binubuo ng dalawa o higit pang recurrent networks, kung saan ang output ng nakaraang layer ay ipinapasa sa susunod na layer bilang input.
+May ilang padron na nakukuha sa loob ng isang sequence ang isang recurrent network, direksyunal man ito o bidirectional, at naitatago ang mga ito sa isang vector ng estado o ipinapasa sa output. Gaya ng mga convolutional network, maaari tayong bumuo ng isa pang recurrent layer sa ibabaw ng unang layer upang makuha ang mas mataas na antas ng mga padron at buuin ang mga ito mula sa mga padron sa mababang antas na nakuha ng unang layer. Dito nagmumula ang konsepto ng **multi-layer RNN** na binubuo ng dalawa o higit pang recurrent network, kung saan ipinapasa sa susunod na layer bilang input ang output ng naunang layer.
 
-![Image showing a Multilayer long-short-term-memory- RNN](../../../../../translated_images/tl/multi-layer-lstm.dd975e29bb2a59fe.webp)
+![Larawan ng isang Multilayer long-short-term-memory RNN](../../../../../translated_images/tl/multi-layer-lstm.dd975e29bb2a59fe.webp)
 
 *Larawan mula sa [napakagandang post na ito](https://towardsdatascience.com/from-a-lstm-cell-to-a-multilayer-lstm-network-with-pytorch-2899eb5696f3) ni Fernando López*
 
 ## ✍️ Mga Ehersisyo: Embeddings
 
-Ipagpatuloy ang iyong pag-aaral sa mga sumusunod na notebooks:
+Ipagpatuloy ang pag-aaral mo sa mga sumusunod na notebook:
 
-* [RNNs with PyTorch](RNNPyTorch.ipynb)
-* [RNNs with TensorFlow](RNNTF.ipynb)
+* [Mga RNN gamit ang PyTorch](RNNPyTorch.ipynb)
+* [Mga RNN gamit ang TensorFlow](RNNTF.ipynb)
 
 ## Konklusyon
 
-Sa unit na ito, nakita natin na ang RNNs ay maaaring gamitin para sa sequence classification, ngunit sa katunayan, kaya nilang hawakan ang mas maraming gawain, tulad ng pagbuo ng teksto, pagsasalin ng makina, at iba pa. Tatalakayin natin ang mga gawain na ito sa susunod na unit.
+Sa yunit na ito, nakita natin na magagamit ang mga RNN para sa pag-uuri ng sequence, ngunit marami pa talaga silang kayang gawin, gaya ng pagbuo ng teksto, pagsasalin ng makina, at iba pa. Tatalakayin natin ang mga gawaing iyon sa susunod na yunit.
 
 ## 🚀 Hamon
 
-Magbasa ng ilang literatura tungkol sa LSTMs at isaalang-alang ang kanilang mga aplikasyon:
+Magbasa ng ilang babasahin tungkol sa mga LSTM at pag-isipan ang mga aplikasyon ng mga ito:
 
 - [Grid Long Short-Term Memory](https://arxiv.org/pdf/1507.01526v1.pdf)
-- [Show, Attend and Tell: Neural Image Caption
-Generation with Visual Attention](https://arxiv.org/pdf/1502.03044v2.pdf)
+- [Ipakita, Ituon, at Isalaysay: Paglalagay ng Caption sa Larawang Neural
+Pagbuo gamit ang Visual Attention](https://arxiv.org/pdf/1502.03044v2.pdf)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/32)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ai/quiz/32)
 
-## Review at Pag-aaral sa Sarili
+## Pagrepaso at Sariling Pag-aaral
 
-- [Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) ni Christopher Olah.
+- [Pag-unawa sa mga LSTM Network](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) ni Christopher Olah.
 
-## [Assignment: Notebooks](assignment.md)
+## [Takdang-Aralin: Mga Notebook](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

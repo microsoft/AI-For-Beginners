@@ -1,83 +1,83 @@
-# Exemple AI Prietenoase pentru Începători
+# Exemple AI prietenoase pentru începători
 
-Bine ați venit! Acest director conține exemple simple, independente, pentru a vă ajuta să începeți cu AI și învățarea automată. Fiecare exemplu este conceput să fie prietenos pentru începători, cu comentarii detaliate și explicații pas cu pas.
+Bun venit! Acest director conține exemple simple, independente, care vă ajută să începeți să lucrați cu AI și învățarea automată. Fiecare exemplu este conceput pentru începători, cu comentarii detaliate și explicații pas cu pas.
 
-## 📚 Prezentare Generală a Exemplului
+## 📚 Prezentarea exemplelor
 
-| Exemplu | Descriere | Dificultate | Cerințe Prealabile |
+| Exemplu | Descriere | Dificultate | Cerințe preliminare |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Primul tău program AI - recunoaștere simplă a pattern-urilor | ⭐ Începător | Bazele Python |
-| [Simple Neural Network](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Construiește o rețea neurală de la zero | ⭐⭐ Începător+ | Python, matematică de bază |
-| [Image Classifier](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Clasifică imagini cu un model pre-antrenat | ⭐⭐ Începător+ | Python, numpy |
-| [Text Sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analizează sentimentul textului (pozitiv/negativ) | ⭐⭐ Începător+ | Python |
+| [Salut, lume AI](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Primul tău program AI - recunoaștere simplă a tiparelor | ⭐ Începător | Noțiuni de bază despre Python |
+| [Rețea neuronală simplă](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Construiește o rețea neuronală de la zero | ⭐⭐ Începător+ | Python, matematică de bază |
+| [Clasificator de imagini](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Clasifică imagini cu un model preantrenat | ⭐⭐ Începător+ | Python, numpy |
+| [Sentimentul textului](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analizează sentimentul textului (pozitiv/negativ) | ⭐⭐ Începător+ | Python |
 
-## 🚀 Începutul
+## 🚀 Noțiuni introductive
 
-### Cerințe Prealabile
+### Cerințe preliminare
 
-Asigură-te că ai instalat Python (se recomandă versiunea 3.8 sau mai mare). Instalează pachetele necesare:
+Asigurați-vă că aveți Python instalat (Se recomandă versiunea 3.8 sau ulterioară). Instalați pachetele necesare:
 
 ```bash
-# Pentru scripturi Python
+# For Python scripts
 pip install numpy
 
-# Pentru notebook-uri Jupyter (clasificator de imagini)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
-Sau folosește mediul conda din curriculumul principal:
+Sau folosiți mediul conda din programa principală:
 
 ```bash
 conda env create --name ai4beg --file ../environment.yml
 conda activate ai4beg
 ```
 
-### Executarea Exemplelor
+### Rularea exemplelor
 
-**Pentru scripturi Python (.py):**
+**Pentru scripturi Python (fișiere .py):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**Pentru notebook-uri Jupyter (.ipynb):**
+**Pentru notebookuri Jupyter (fișiere .ipynb):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
-## 📖 Traiectoria de Învățare
+## 📖 Parcurs de învățare
 
-Vă recomandăm să urmați exemplele în această ordine:
+Vă recomandăm să parcurgeți exemplele în ordine:
 
-1. **Începe cu „Hello AI World”** - Învață bazele recunoașterii pattern-urilor
-2. **Construiește o Rețea Neurală Simplă** - Înțelege cum funcționează rețelele neurale
-3. **Încearcă Clasificatorul de Imagini** - Vezi AI în acțiune cu imagini reale
-4. **Analizează Sentimentul Textului** - Explorează procesarea limbajului natural
+1. **Începeți cu "Salut, lume AI"** - Învățați noțiunile de bază ale recunoașterii tiparelor
+2. **Construiți o rețea neuronală simplă** - Înțelegeți cum funcționează rețelele neuronale
+3. **Încercați clasificatorul de imagini** - Vedeți AI în acțiune cu imagini reale
+4. **Analizați sentimentul textului** - Explorați procesarea limbajului natural
 
-## 💡 Sfaturi pentru Începători
+## 💡 Sfaturi pentru începători
 
-- **Citește cu atenție comentariile din cod** - Explică ce face fiecare linie
-- **Experimentează!** - Încearcă să schimbi valori și vezi ce se întâmplă
-- **Nu te îngrijora dacă nu înțelegi totul** - Învățarea necesită timp
-- **Pune întrebări** - Folosește [panoul de discuții](https://github.com/microsoft/AI-For-Beginners/discussions)
+- **Citiți cu atenție comentariile din cod** - Acestea explică ce face fiecare linie
+- **Experimentați!** - Încercați să schimbați valorile și observați ce se întâmplă
+- **Nu vă faceți griji dacă nu înțelegeți totul** - Învățarea necesită timp
+- **Puneți întrebări** - Folosiți [forumului de discuții](https://github.com/microsoft/AI-For-Beginners/discussions)
 
-## 🔗 Pașii Următori
+## 🔗 Pașii următori
 
-După ce ai terminat aceste exemple, explorează curriculumul complet:
+După ce parcurgeți aceste exemple, explorați programa completă:
 - [Introducere în AI](../lessons/1-Intro/README.md)
-- [Rețele Neurale](../lessons/3-NeuralNetworks/README.md)
-- [Viziune Computațională](../lessons/4-ComputerVision/README.md)
-- [Procesarea Limbajului Natural](../lessons/5-NLP/README.md)
+- [Rețele neuronale](../lessons/3-NeuralNetworks/README.md)
+- [Viziune computerizată](../lessons/4-ComputerVision/README.md)
+- [Procesarea limbajului natural](../lessons/5-NLP/README.md)
 
-## 🤝 Contribuții
+## 🤝 Contribuiți
 
-Ți-au fost aceste exemple de ajutor? Ajută-ne să le îmbunătățim:
-- Raportează probleme sau sugerează îmbunătățiri
-- Adaugă mai multe exemple pentru începători
-- Îmbunătățește documentația și comentariile
+V-au fost utile aceste exemple? Ajutați-ne să le îmbunătățim:
+- Raportați probleme sau sugerați îmbunătățiri
+- Adăugați mai multe exemple pentru începători
+- Îmbunătățiți documentația și comentariile
 
 ---
 
-*Amintește-ți: Fiecare expert a fost cândva începător. Spor la învățat! 🎓*
+*Nu uitați: orice expert a fost cândva începător. Spor la învățat! 🎓*
 
 ---
 

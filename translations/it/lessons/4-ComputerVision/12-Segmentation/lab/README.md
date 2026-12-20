@@ -1,22 +1,26 @@
-# Segmentazione del Corpo Umano
+# Segmentazione del corpo umano
 
-Compito di laboratorio dal [Curriculum AI for Beginners](https://github.com/microsoft/ai-for-beginners).
+Esercitazione di laboratorio dal [Curriculum AI per principianti](https://github.com/microsoft/ai-for-beginners).
 
-## Compito
+## Attività
 
-Nella produzione video, ad esempio nelle previsioni del tempo, spesso è necessario ritagliare l'immagine di una persona dalla telecamera e posizionarla sopra un altro filmato. Questo viene tipicamente fatto utilizzando tecniche di **chroma key**, in cui una persona viene filmata davanti a uno sfondo di colore uniforme, che viene poi rimosso. In questo laboratorio, alleneremo un modello di rete neurale per ritagliare la silhouette umana.
+Nella produzione video, per esempio nei bollettini meteorologici, spesso è necessario ritagliare l’immagine di una persona ripresa dalla telecamera e sovrapporla ad altre riprese. Di solito si usano tecniche di **chroma key** , in cui una persona viene ripresa davanti a uno sfondo di colore uniforme, che viene poi rimosso. In questo laboratorio, addestreremo un modello di rete neurale per ritagliare la silhouette umana.
 
-## Il Dataset
+## Il dataset
 
-Utilizzeremo il [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) da Kaggle. Scarica manualmente il dataset da Kaggle.
+Useremo il [Dataset MADS di segmentazione del corpo intero](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) disponibile su Kaggle. Scarica manualmente il dataset da Kaggle.
 
-## Notebook di Partenza
+## Notebook iniziale
 
-Inizia il laboratorio aprendo [BodySegmentation.ipynb](../../../../../../lessons/4-ComputerVision/12-Segmentation/lab/BodySegmentation.ipynb)
+Inizia il laboratorio aprendo [BodySegmentation.ipynb](BodySegmentation.ipynb)
 
-## Conclusione
+## Conclusioni
 
-La segmentazione del corpo è solo uno dei compiti comuni che possiamo svolgere con immagini di persone. Altri compiti importanti includono **rilevamento dello scheletro** e **rilevamento della postura**. Esplora la libreria [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) per vedere come possono essere implementati questi compiti.
+La segmentazione del corpo è solo una delle attività comuni che possiamo svolgere con immagini di persone. Tra le altre attività importanti **il rilevamento dello scheletro** e **il rilevamento della posa**. Consulta la libreria [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) per vedere come implementare queste attività.
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

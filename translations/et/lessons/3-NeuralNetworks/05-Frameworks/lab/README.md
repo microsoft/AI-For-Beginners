@@ -1,21 +1,23 @@
-# Klassifikatsioon PyTorch/TensorFlow abil
+# Klassifitseerimine PyTorchiga/TensorFlow
 
-Laboriülesanne [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) materjalidest.
+Laboriülesanne kursuselt [Tehisintellekt algajatele](https://github.com/microsoft/ai-for-beginners).
 
 ## Ülesanne
 
-Lahenda kaks klassifikatsiooniprobleemi, kasutades ühe- ja mitmekihilisi täielikult ühendatud võrke PyTorch'i või TensorFlow'ga:
+Lahendage PyTorchi või TensorFlow abil kaks klassifitseerimisülesannet, kasutades ühe- ja mitmekihilisi täisühendusega närvivõrke:
 
-1. **[Iiriste klassifikatsioon](https://en.wikipedia.org/wiki/Iris_flower_data_set)** probleem - näide probleemist, kus sisendandmed on tabeli kujul ja mida saab lahendada klassikalise masinõppe abil. Sinu eesmärk on klassifitseerida iirised 3 klassi, tuginedes 4 numbrilisele parameetrile.
-1. **MNIST** käsitsi kirjutatud numbrite klassifikatsiooniprobleem, mida oleme varem näinud.
+1. **[Iiriste klassifitseerimine](https://en.wikipedia.org/wiki/Iris_flower_data_set)** ülesanne – näide tabelina esitatud sisendandmetega ülesandest, mida saab lahendada klassikalise masinõppe abil. Eesmärk on liigitada iirised 3 klassi 4 arvulise tunnuse põhjal.
+1. **MNIST** käsitsi kirjutatud numbrite klassifitseerimise ülesanne, mida oleme varem käsitlenud.
 
-Proovi erinevaid võrguarhitektuure, et saavutada parim võimalik täpsus.
+Katsetage erinevaid võrguarhitektuure, et saavutada võimalikult suur täpsus.
 
-## Alustav märkmik
+## Märkmiku käivitamine
 
-Alusta laborit, avades [LabFrameworks.ipynb](LabFrameworks.ipynb)
+Alustage laborit, avades [LabFrameworks.ipynb](LabFrameworks.ipynb)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

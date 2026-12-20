@@ -1,20 +1,20 @@
 # Evcil Hayvan Yüzlerinin Sınıflandırılması
 
-[AI for Beginners Müfredatı](https://github.com/microsoft/ai-for-beginners) kapsamında bir laboratuvar görevi.
+Şu kaynaktan laboratuvar ödevi: [Yapay Zekâya Giriş Müfredatı](https://github.com/microsoft/ai-for-beginners).
 
 ## Görev
 
-Bir evcil hayvan yuvası için tüm evcil hayvanları kataloglamak amacıyla bir uygulama geliştirmeniz gerektiğini hayal edin. Böyle bir uygulamanın harika özelliklerinden biri, bir fotoğraftan otomatik olarak cinsin keşfedilmesi olacaktır. Bu, sinir ağları kullanılarak başarıyla yapılabilir.
+Bir evcil hayvan barınağındaki tüm hayvanları kataloglamak için bir uygulama geliştirmeniz gerektiğini düşünün. Böyle bir uygulamanın harika özelliklerinden biri, fotoğraflardan ırkı otomatik olarak belirlemek olurdu. Bu, sinir ağları kullanılarak başarıyla yapılabilir.
 
-**Pet Faces** veri setini kullanarak farklı kedi ve köpek cinslerini sınıflandırmak için bir evrişimli sinir ağı eğitmeniz gerekiyor.
+Farklı kedi ve köpek ırklarını sınıflandırmak için evrişimli bir sinir ağını eğitmeniz gerekiyor; bunun için **Pet Faces** veri kümesini kullanabilirsiniz.
 
-## Veri Seti
+## Veri Kümesi
 
-[Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/) veri setini kullanacağız. Bu veri seti, 37 farklı köpek ve kedi cinsine ait görüntüler içerir.
+Şunu kullanacağız: [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), bu veri kümesi 37 farklı kedi ve köpek ırkının görüntülerini içerir.
 
-![Çalışacağımız veri seti](../../../../../../translated_images/tr/data.50b2a9d5484bdbf0.webp)
+![Üzerinde çalışacağımız veri kümesi](../../../../../../translated_images/tr/data.50b2a9d5484bdbf0.webp)
 
-Veri setini indirmek için şu kod parçacığını kullanın:
+Veri kümesini indirmek için şu kod parçacığını kullanın:
 
 ```python
 !wget https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz
@@ -22,17 +22,19 @@ Veri setini indirmek için şu kod parçacığını kullanın:
 !rm images.tar.gz
 ```
 
-**Not:** Oxford-IIIT Pet Dataset görüntüleri dosya adına göre düzenlenmiştir (örneğin, `Abyssinian_1.jpg`, `Bengal_2.jpg`). Notebook, bu görüntüleri daha kolay sınıflandırma için cinslere özgü alt dizinlere organize etmek üzere kod içerir.
+**Not:** Oxford-IIIT Pet Dataset görüntüleri dosya adına göre düzenlenmiştir (örneğin, `Abyssinian_1.jpg`, `Bengal_2.jpg`). Not defteri, daha kolay sınıflandırma için bu görüntüleri ırklara özgü alt dizinlerde düzenleyen kodu içerir.
 
-## Başlangıç Notebook'u
+## Not Defterini Başlatma
 
-Laboratuvara [PetFaces.ipynb](PetFaces.ipynb) dosyasını açarak başlayın.
+Laboratuvar çalışmasına şunu açarak başlayın: [PetFaces.ipynb](PetFaces.ipynb)
 
-## Çıkarım
+## Özet
 
-Sıfırdan nispeten karmaşık bir görüntü sınıflandırma problemini çözdünüz! Oldukça fazla sınıf vardı ve yine de makul bir doğruluk elde edebildiniz! Ayrıca, top-k doğruluğu ölçmek mantıklıdır, çünkü bazı sınıfları karıştırmak kolaydır; hatta insanlar için bile açıkça farklı olmayan sınıflar olabilir.
+Sıfırdan başlayarak görece karmaşık bir görüntü sınıflandırma problemini çözdünüz! Oldukça fazla sınıf vardı ve yine de makul bir doğruluk elde etmeyi başardınız! Top-k doğruluğunu ölçmek de mantıklıdır; çünkü insanlar için bile net biçimde farklı olmayan bazı sınıfları karıştırmak kolaydır.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

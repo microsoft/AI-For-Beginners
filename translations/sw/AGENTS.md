@@ -1,317 +1,245 @@
 # AGENTS.md
 
-## Muhtasari wa Mradi
+Maelekezo kwa mawakala wa uandishi wa msimbo wa AI, na kwa watu wanaofanya kazi nao, kuhusu **AI for Beginners**. Soma faili hii kabla ya kubadilisha chochote. Watu wanaochangia wenyewe wanapaswa kusoma [CONTRIBUTING.md](./CONTRIBUTING.md) pia.
 
-AI for Beginners ni mtaala wa kina wa wiki 12, masomo 24 unaofundisha misingi ya Akili Bandia. Hifadhi hii ya kielimu inajumuisha masomo ya vitendo kwa kutumia Jupyter Notebooks, majaribio, na maabara ya vitendo. Mtaala unashughulikia:
+Ilipitiwa mara ya mwisho: 2026-12-12. Chanzo kipya chenye tarehe (ukurasa wa mzunguko wa maisha wa mtoa huduma, au madokezo ya toleo la maktaba) kisipokubaliana na faili hii, chanzo kipya ndicho kinachotangulia. Kisha sasisha faili hii.
 
-- AI ya Kisimboli kwa kutumia Uwakilishi wa Maarifa na Mifumo ya Wataalamu
-- Mitandao ya Neva na Kujifunza kwa Kina kwa kutumia TensorFlow na PyTorch
-- Mbinu na miundo ya Maono ya Kompyuta
-- Usindikaji wa Lugha Asilia (NLP) ikijumuisha transformers na BERT
-- Mada Maalum: Algorithimu za Kijenetiki, Kujifunza kwa Kuimarisha, Mifumo ya Wakala Wengi
-- Maadili ya AI na kanuni za AI Inayowajibika
+## Kanuni zinazotumika kila wakati
 
-**Teknolojia Muhimu:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (kwa programu ya majaribio)
+1. **Kiingereza pekee. Usihariri kamwe tafsiri.** Tafsiri zote hutolewa kiotomatiki na [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Usiunde, kuhariri, kubadilisha jina, kuhamisha au kufuta faili iliyotafsiriwa. Tuma maoni kuhusu lugha kwa mradi wa Co-op Translator, si kwenye hazina hii. Tazama [Tafsiri hutengenezwa kiotomatiki](#translations-are-generated-automatically).
+2. **Usitumie modeli zilizopitwa na wakati.** Hakuna modeli katika mfano, zoezi, maabara au maagizo inayopaswa kuwa imepitwa na wakati, kustaafishwa, ya zamani au katika hali ya majaribio. Kwa hakika, kila modeli inapaswa kuwa na angalau miezi sita ya upatikanaji iliyochapishwa iliyosalia. Unapopata modeli iliyopitwa na wakati, ibadilishe, kisha endesha tena na urekebishe kila sampuli ya msimbo na zoezi lililoitumia hadi zote zifanye kazi. Tazama [Modeli lazima ziwe za sasa na zinazoungwa mkono](#models-must-be-current-and-supported).
+3. **Eleza ulichotekeleza.** Tekeleza unachobadilisha. Weka lebo kwa kila ukaguzi `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` au `NOT RUN`, na usiwahi kuwasilisha kimoja kama kingine. Tazama [Ushahidi](#evidence-what-ran-and-what-did-not).
+4. **Andika kwa wanaoanza.** Tumia maneno rahisi na hatua fupi, na eleza kila istilahi inapotumiwa mara ya kwanza.
+5. **Weka siri na vyanzo vya faragha nje ya hazina.** Usiweke funguo, tokeni, vituo vya mwisho, data binafsi au URL za vyanzo vya vifurushi vya faragha kwenye msimbo, daftari, matokeo yaliyohifadhiwa au hati.
+6. **Uliza kwanza** kabla ya kuongeza utegemezi, kufuta somo au daftari, kubadilisha muundo wa kozi, au kuhariri chochote kilicho chini ya `.github/`.
+7. **Usisukume, kuunganisha, kufunga au kutoa maoni kwenye GitHub** isipokuwa mtu unayemfanyia kazi akuombe ufanye hivyo.
 
-**Miundombinu:** Hifadhi ya maudhui ya kielimu yenye Jupyter Notebooks zilizopangwa kwa maeneo ya mada, ikisaidiwa na programu ya majaribio inayotumia Vue.js na msaada wa lugha nyingi.
+## Muhtasari wa mradi
 
-## Amri za Usanidi
+AI for Beginners ni mtaala wa bila malipo wa wiki 12 na masomo 24. Kila somo linajumuisha nyenzo za kusoma, daftari za Jupyter (mengi katika PyTorch na TensorFlow/Keras), maabara za baadhi ya mada, na jaribio. Wanafunzi ni wanaoanza, na wengi wao ni wanafunzi wanaofanya kazi kwenye mradi wao wa kwanza.
 
-### Mazingira ya Kimsingi ya Maendeleo (Python/Jupyter)
+Mada: AI ya kiishara na mifumo ya kitaalamu, mitandao ya neva, uoni wa kompyuta, uchakataji wa lugha asilia, algoriti za kijeni, ujifunzaji wa kuimarisha, mifumo ya mawakala wengi na maadili ya AI. Viongezi vya hiari vinavyotumia modeli zinazopangishwa hueleza hilo juu ya somo, kwa sababu vinaweza kugharimu pesa.
 
-Mtaala umeundwa kuendeshwa kwa Python na Jupyter Notebooks. Njia inayopendekezwa ni kutumia miniconda:
+Teknolojia kuu: Python, Jupyter, PyTorch, TensorFlow na Keras, OpenCV, scikit-learn, Gensim na Hugging Face Transformers. Programu ya maswali hutumia Vue 3, Vite na Playwright. Tovuti ya nyaraka imejengwa kwa Docsify kutoka `index.html` na inachapishwa kwenye <https://microsoft.github.io/AI-For-Beginners/>.
 
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
+## Ramani ya hazina
 
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Njia Mbadala: Kutumia devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Usanidi wa Programu ya Majaribio
-
-Programu ya majaribio ni programu tofauti ya Vue.js iliyoko kwenye `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Mtiririko wa Maendeleo
-
-### Kufanya Kazi na Jupyter Notebooks
-
-1. **Maendeleo ya Ndani:**
-   - Washa mazingira ya conda: `conda activate ai4beg`
-   - Anzisha Jupyter: `jupyter notebook` au `jupyter lab`
-   - Nenda kwenye folda za masomo na fungua faili za `.ipynb`
-   - Endesha seli moja baada ya nyingine kufuata masomo
-
-2. **VS Code na Kiendelezi cha Python:**
-   - Fungua hifadhi kwenye VS Code
-   - Sakinisha kiendelezi cha Python
-   - VS Code hugundua na kutumia mazingira ya conda moja kwa moja
-   - Fungua faili za `.ipynb` moja kwa moja kwenye VS Code
-
-3. **Maendeleo ya Wingu:**
-   - **GitHub Codespaces:** Bonyeza "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Tumia beji ya Binder kwenye README kufungua kwenye kivinjari
-   - Kumbuka: Binder ina rasilimali chache na vizuizi vya ufikiaji wa wavuti
-
-### Msaada wa GPU kwa Masomo ya Juu
-
-Masomo ya baadaye yanapata manufaa makubwa kutoka kwa kasi ya GPU:
-
-- **Azure Data Science VM:** Tumia NC-series VMs zenye msaada wa GPU
-- **Azure Machine Learning:** Tumia vipengele vya daftari na hesabu ya GPU
-- **Google Colab:** Pakia daftari moja moja (ina msaada wa GPU bila malipo)
-
-### Maendeleo ya Programu ya Majaribio
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Maelekezo ya Kupima
-
-Hii ni hifadhi ya kielimu inayolenga maudhui ya kujifunza badala ya kupima programu. Hakuna seti ya majaribio ya jadi.
-
-### Njia za Uthibitishaji:
-
-1. **Jupyter Notebooks:** Endesha seli mfululizo ili kuthibitisha mifano ya msimbo inafanya kazi
-2. **Kupima Programu ya Majaribio:** Kupima kwa mikono kupitia seva ya maendeleo
-3. **Uthibitishaji wa Tafsiri:** Angalia maudhui yaliyotafsiriwa kwenye folda ya `translations/`
-4. **Linting ya Programu ya Majaribio:** `npm run lint` kwenye `etc/quiz-app/`
-
-### Kuendesha Mifano ya Msimbo:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Mtindo wa Msimbo
-
-### Mtindo wa Msimbo wa Python
-
-- Miongozo ya kawaida ya Python kwa msimbo wa kielimu
-- Msimbo ulio wazi na rahisi kueleweka, ukipa kipaumbele kujifunza badala ya ufanisi
-- Maelezo ya maoni yanayoelezea dhana muhimu
-- Rafiki wa Jupyter Notebook: seli zinapaswa kuwa huru kadri inavyowezekana
-- Hakuna mahitaji madhubuti ya linting kwa maudhui ya masomo
-
-### JavaScript/Vue.js (Programu ya Majaribio)
-
-- Usanidi wa ESLint kwenye `etc/quiz-app/package.json`
-- Endesha `npm run lint` ili kuangalia na kurekebisha masuala moja kwa moja
-- Miongozo ya Vue 2.x
-- Miundombinu inayotegemea vipengele
-
-### Mpangilio wa Faili
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Ujenzi na Upelekaji
+| Sehemu | Folda | Masomo |
+|---|---|---|
+| Usanidi | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Utangulizi | `lessons/1-Intro/` | 01 Utangulizi na historia ya AI |
+| II. AI ya kiishara | `lessons/2-Symbolic/` | 02 Uwakilishaji wa maarifa na mifumo ya kitaalamu |
+| III. Mitandao ya neva | `lessons/3-NeuralNetworks/` | 03 Perceptron, 04 Mfumo wako mwenyewe, 05 PyTorch, Keras na overfitting |
+| IV. Uoni wa kompyuta | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN, 08 Ujifunzaji wa uhamishaji, 09 Autoencoder na VAE, 10 GAN na uhamishaji wa mtindo, 11 Utambuzi wa vitu, 12 Ugawaji, 12a maabara ya hiari ya picha ya MAI (`X1-MAIVision`, hupangishwa, hugharimu pesa) |
+| V. Uchakataji wa lugha asilia | `lessons/5-NLP/` | 13 Uwakilishaji wa maandishi, 14 Embedding, 15 Uundaji wa lugha, 16 RNN, 17 Mitandao zalishi, 18 Transformer na BERT, 19 Utambuzi wa huluki zilizotajwa, 20 Miundo mikubwa ya lugha |
+| VI. Mbinu nyingine | `lessons/6-Other/` | 21 Algoriti za kijeni, 22 Ujifunzaji wa kina wa kuimarisha, 23 Mifumo ya mawakala wengi |
+| VII. Maadili | `lessons/7-Ethics/` | 24 Maadili ya AI na AI inayowajibika |
+| VIII. Viongezi | `lessons/X-Extras/` | 25 Mitandao ya aina nyingi, CLIP na VQGAN (`X1-MultiModal`). Maabara za hiari: Foundry Local (`X2-FoundryLocal`, huendeshwa kwenye kompyuta yako mwenyewe), Microsoft Foundry (`X3-Foundry`, hupangishwa, hugharimu pesa) na embedding kwa kutumia modeli ya ndani (`X4-Embeddings`) |
 
-### Maudhui ya Jupyter
+Kwa kawaida, folda ya somo huwa na `README.md`, daftari moja au zaidi (`*.ipynb`), na wakati mwingine `lab/` folda yenye `README.md`yake. Faili ya msingi [README.md](./README.md) ina jedwali rasmi la masomo lenye viungo.
 
-Hakuna mchakato wa ujenzi unaohitajika - Jupyter Notebooks zinaendeshwa moja kwa moja.
+## Tafsiri hutengenezwa kiotomatiki
 
-### Programu ya Majaribio
+Tafsiri zote za kozi hii hukamilishwa kiotomatiki na [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) kutoka kwenye chanzo cha Kiingereza. Chukulia kila faili iliyotafsiriwa kuwa matokeo yaliyotengenezwa kiotomatiki.
+
+**Usifanye mabadiliko ya mikono kwenye tafsiri.** Usiunde, kuhariri, kubadilisha jina, kuhamisha, kupanga upya au kufuta kamwe:
+
+- `translations/` na `translated_images/` kwenye folda ya msingi ya hazina.
+- Folda nyingine yoyote inayoitwa `translations`, kwa mfano `lessons/1-Intro/translations/` na `etc/quiz-app/src/assets/translations/`. Folda ya mwisho pia ina data ya jaribio la Kiingereza iliyotengenezwa kiotomatiki ndani ya folda yake ya `en/` .
+- Faili yoyote ambayo jina lake lina msimbo wa lugha, kwa mfano `README.ja.md`.
+
+Mabadiliko ya mikono yatafutwa wakati mwingine mtafsiri atakapoendeshwa, na husababisha lugha kutofautiana.
+
+| Umepata | Cha kufanya |
+|---|---|
+| Kosa katika somo la Kiingereza, daftari au swali la jaribio | Rekebisha chanzo cha Kiingereza katika ombi la kuvuta mabadiliko hapa. Tafsiri zitafuata kiotomatiki. |
+| Maneno yasiyo sahihi au yasiyo ya kawaida, uumbizaji uliovunjika au maandishi ambayo hayajatafsiriwa katika lugha fulani | Usirekebishe faili iliyotafsiriwa. Fungua suala katika [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Tumia fomu ya **Maoni kuhusu tafsiri** . |
+| Ombi la lugha mpya | Fungua suala katika Azure/co-op-translator ukitumia fomu ya **Ombi la usaidizi wa lugha** . Lugha [zinazoungwa mkono](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) zimeorodheshwa hapo. |
+| JSON ya jaribio iliyotengenezwa kiotomatiki inaonekana kuwa si sahihi au imepitwa na wakati | Hariri chanzo cha Kiingereza `etc/quiz-src/questions-en.txt`. Taja katika ombi la kuvuta mabadiliko kwamba msimamizi lazima atengeneze upya JSON kwa kutumia `etc/quiz-src/qzmkjson.py`. Usihariri JSON. |
+
+Kanuni kwa mawakala:
+
+- Usijumuishe folda hizi katika utafutaji, ubadilishaji, kifomati, ukaguzi wa viungo, uendeshaji wa daftari au picha ya hali yoyote. Kwa pamoja zina zaidi ya 90% ya faili zinazofuatiliwa, kwa hiyo utafutaji kwenye hazina nzima bila vichujio ni wa polepole na hutoa kelele nyingi.
+- Mtu akikuomba uhariri faili iliyotafsiriwa, eleza sera hii na umwelekeze kwenye masuala ya Co-op Translator badala yake.
+- Kabla ya kumaliza, endesha `git diff --name-only origin/main...HEAD` na uthibitishe kuwa hakuna njia iliyo na `translations` au `translated_images`.
+- Ili kuiga hazina bila tafsiri, tumia sparse checkout iliyoonyeshwa kwenye README ya msingi.
+
+## Modeli lazima ziwe za sasa na zinazoungwa mkono
+
+Kozi hii hufundisha kwa kutumia modeli halisi, kwa hiyo somo linalotaja modeli iliyostaafishwa ni somo lililovunjika. Kanuni hizi zinatumika kwa kila modeli ambayo **sampuli ya msimbo, zoezi, maabara, kazi au maagizo ya "ijaribu"** humtaka mwanafunzi aitumie, iwe imepangishwa au inaendeshwa ndani ya kompyuta.
+
+### Mahitaji
+
+1. **Haijapitwa na wakati.** Kulingana na nyaraka rasmi za mzunguko wa maisha za mtoa huduma, modeli haipaswi kuwa imepitwa na wakati, inayoelekea kupitwa na wakati, imestaafishwa, ya zamani au katika hali ya majaribio. Modeli ambazo zimepatikana kwa matumizi ya jumla pekee ndizo zinazokubalika.
+2. **Kwa hakika, iwe na upatikanaji wa angalau miezi sita.** Mtoa huduma anapaswa kuchapisha kwamba modeli itabaki kupatikana kwa angalau miezi sita baada ya tarehe uliyoikagua. Tarehe ya ukaguzi pamoja na miezi sita ya kalenda ndiyo tarehe ya mwisho, na tarehe za kupitwa na wakati na kustaafishwa kwa modeli zinapaswa kuwa baada ya tarehe hiyo. Kwa ukaguzi wa tarehe 2026-12-11, tarehe ya mwisho ni 2027-06-11. Ikiwa muda uliosalia kwa modeli ni mfupi zaidi, chagua nyingine. Iitumie tu ikiwa msimamizi anakubali katika ombi la kuvuta mabadiliko na somo linaeleza tarehe itakayoistaafisha.
+3. **Ushahidi, si kumbukumbu.** Maarifa yako kuhusu majina ya modeli, matoleo na tarehe za kustaafishwa yamepitwa na wakati. Soma ukurasa wa sasa wa mzunguko wa maisha wa mtoa huduma na urekodi jina na toleo halisi la modeli, eneo na aina ya uwekaji pale zinapohusika, kiungo cha chanzo, tarehe ya ukaguzi, hatua ya mzunguko wa maisha, na tarehe za kupitwa na wakati na kustaafishwa. Ikiwa mtoa huduma hajachapisha tarehe, weka alama kuwa modeli `UNVERIFIED` na upendelee modeli ambayo ina tarehe hizo.
+4. **Vitambulishi sahihi.** Taja modeli na toleo halisi. Usitegemee `latest`, `default` au `auto` majina ya utani, au jina la uwekaji linaloweza kuelekeza kimyakimya kwenye modeli nyingine.
+5. **Modeli kwenye msimbo, uwezo kwenye maelezo.** Katika maandishi ya ufafanuzi, eleza kazi ya aina fulani ya modeli na uweke kiungo kwenye katalogi ya modeli za mtoa huduma. Ikiwa somo linahitaji kutaja modeli, ongeza "imekaguliwa tarehe <date>" karibu nayo.
+6. **Modeli zenye uzito wazi na maktaba pia zinahesabika.** Checkpoint inapatikana tu ikiwa bado unaweza kupakua toleo lililobandikwa na kulipakia kwa kutumia toleo la maktaba lililobandikwa. Maktaba ambayo imeacha kutoa usaidizi, kiungo cha upakuaji kilichoondolewa au kifurushi kisichodumishwa ni utegemezi uliopitwa na wakati. Tumia API ya sasa ya maktaba kupakia uzito.
+
+### Kutajwa kwa kihistoria si sampuli
+
+Ikiwa sentensi inasimulia historia ("GPT-3 ilionekana mwaka 2020"), hifadhi jina la awali. Ikiwa msomaji anaweza kudhani kimakosa kuwa ni kitu cha kutumia leo, sema kwamba ni ya kihistoria au imestaafishwa. Ikiwa somo linataja modeli kama mfano ambao mwanafunzi anaweza kuendesha au kunakili, isasishe na uthibitishe sampuli.
+
+### Unapopata modeli iliyopitwa na wakati
+
+1. **Tafuta kila matumizi** katika maudhui ya Kiingereza: msimbo wa daftari na matokeo yaliyohifadhiwa, hati za msimbo, maandishi ya somo, maabara na kazi, maswali ya jaribio katika `etc/quiz-src/questions-en.txt`, michoro na maelezo yake, faili za mahitaji, usanidi na chaguo-msingi zilizofichwa ndani ya mwito wa maktaba. Ruka folda zilizotafsiriwa.
+2. **Chagua mbadala** kutoka kwenye nyaraka rasmi za mtoa huduma: iwe imepatikana kwa matumizi ya jumla, ikiwezekana ikiwa na angalau miezi sita ya upatikanaji iliyosalia, na iwe na njia na gharama sawa inapowezekana. Njia au gharama ikibadilika, eleza hilo kwenye somo.
+3. **Sasisha kila kitu kinachotaja modeli:** msimbo, maelezo, matokeo yanayotarajiwa, picha za skrini, michoro na maandishi yake mbadala, maswali na majibu ya jaribio, majina yaliyowekwa moja kwa moja kwenye msimbo, vikomo na bei.
+4. **Thibitisha tena hadi ifanye kazi.** Endesha kila sampuli ya msimbo, daftari, zoezi na maabara inayotumia mbadala kuanzia mwanzo hadi mwisho katika mazingira mapya. Usiruke seli zozote wala kuhifadhi matokeo ya zamani. Hakikisha matokeo yanalingana na maelezo ya maandishi, msimbo wa kuanzia wa zoezi na suluhu zote zinafanya kazi, na lengo la maabara bado linaweza kufikiwa. Sampuli haijakamilika hadi ifanye kazi kikamilifu. Ikiwa huwezi kuiendesha (inahitaji ufikiaji wa kulipia au wenye masharti), iweke lebo ya `NOT RUN`, eleza sababu, na umwombe msimamizi aiendeshe kabla ya kuunganisha mabadiliko. Usiandike kamwe "inapaswa kufanya kazi".
+5. **Tekeleza ukaguzi wa awali wa mzunguko wa maisha** na ubandike rekodi yake ya ukaguzi kwenye ombi la kuvuta mabadiliko.
+6. **Rekodi mabadiliko** katika [changelog.md](./changelog.md) na usasishe tarehe za "imekaguliwa tarehe".
+
+### Zana za ukaguzi wa awali
+
+Zana zilizo katika [etc/model-preflight](./etc/model-preflight/README.md) hutumia maktaba ya kawaida ya Python pekee na hazipigi simu za mtandao. Unazipa faili mbili za JSON kwa ajili ya ukaguzi wa awali wa mzunguko wa maisha: orodha ya sampuli na rekodi za mzunguko wa maisha ulizonakili kutoka kwenye nyaraka za mtoa huduma:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Tovuti ya Nyaraka
+Tarehe ya marejeo ni ya leo (UTC). Ongeza `--reference-date YYYY-MM-DD` ili kurudia ukaguzi wa awali. Msimbo wa kutoka 0 humaanisha IMEKUBALIWA, 1 humaanisha IMEKATALIWA na 2 humaanisha HAIJATEKELEZWA (hakuna kilichothibitishwa; huu si uthibitisho wa kuidhinishwa). Zana hukataa modeli ambayo tarehe yake ya kupitwa na wakati au kustaafishwa ni sawa na au kabla ya tarehe ya mwisho, na hukubali modeli zilizopatikana kwa matumizi ya jumla pekee. `etc/model-preflight/foundry_local_preflight.py` hukagua kama jina la utani la Foundry Local linaweza kutumiwa katika somo. Matokeo yanayokubaliwa ni rekodi yenye tarehe, si hakikisho: iendeshe tena kabla ya kuunganisha mabadiliko, kila mwezi, na mara tu baada ya taarifa yoyote kutoka kwa mtoa huduma. Hakuna orodha ya modeli zilizoidhinishwa kimakusudi.
 
-Hifadhi inatumia Docsify kwa nyaraka:
-- `index.html` hutumika kama sehemu ya kuanzia
-- Hakuna ujenzi unaohitajika - hutolewa moja kwa moja kupitia GitHub Pages
-- Fikia kwenye: https://microsoft.github.io/AI-For-Beginners/
+## Sanidi na endesha
 
-## Miongozo ya Kuchangia
+- Tumia Python 3.11 au 3.12. Matoleo mahususi ya TensorFlow, Keras na Gensim hayasakinishwi kwenye matoleo mengine (tazama [troubleshoot.md](./troubleshoot.md)). Fuata [how-to-run.md](./lessons/0-course-setup/how-to-run.md) ili kuunda mazingira ya kozi kutoka `environment.yml` na `requirements.txt`. Tumia `.devcontainer/` kwa Codespaces na `binder/` kwa Binder, ambayo ina rasilimali chache.
+- Tumia mazingira tofauti kwa kila mkusanyiko wa utegemezi usiooana, kwa mfano masomo ya TensorFlow na Keras na masomo ya NLP ya PyTorch. Usiyachanganye ili kuendesha kila kitu kwa amri moja.
+- Masomo yanaweza kuwa na `requirements.txt`yake. Isakinishe kabla ya kuendesha somo hilo.
+- Daftari hupakua data na modeli mara ya kwanza zinapoendeshwa, zinaweza kuhifadhi faili kwenye folda ya somo na zinaweza kuchukua muda mrefu kwenye CPU. Soma msimbo kwanza, endesha daftari moja zito kwa wakati mmoja, na weka kikomo cha muda kwa kila kisanduku. Usihifadhi data iliyopakuliwa kwenye hazina.
+- Msaada wa GPU: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` na `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow haitumii GPU kwenye Windows asilia. Tumia WSL2, Azure Machine Learning au Google Colab kwa kazi za GPU.
+- Marekebisho zaidi yako katika [troubleshoot.md](./troubleshoot.md).
 
-### Mchakato wa Ombi la Kuvuta
+## Majaribio na CI
 
-1. **Muundo wa Kichwa:** Vichwa wazi, vinavyoelezea mabadiliko
-2. **Mahitaji ya CLA:** CLA ya Microsoft lazima isainiwe (ukaguzi wa kiotomatiki)
-3. **Miongozo ya Maudhui:**
-   - Dumisha mtazamo wa kielimu na urahisi wa wanaoanza
-   - Jaribu mifano yote ya msimbo kwenye daftari
-   - Hakikisha daftari zinaendeshwa mwanzo hadi mwisho
-   - Sasisha tafsiri ikiwa unarekebisha maudhui ya Kiingereza
-4. **Mabadiliko ya Programu ya Majaribio:** Endesha `npm run lint` kabla ya kujitolea
+Endesha amri kutoka kwenye mzizi wa hazina.
 
-### Michango ya Tafsiri
+| Nini | Amri | Mahitaji |
+|---|---|---|
+| Majaribio ya mfumo wa daftari | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Majaribio ya ukaguzi wa awali wa modeli | `python -m unittest discover -s etc/model-preflight/tests -v` | Maktaba ya kawaida pekee. Hufaulu kwenye Python 3.10 hadi 3.15. |
+| Majaribio ya visaidizi vya NLP | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Jaribio moja la hiari la ulinganifu hurukwa isipokuwa torchtext iwe imesakinishwa. |
+| Majaribio ya kikagua uoanifu | `python -m unittest discover -s etc/compat-check/tests -v` | Maktaba ya kawaida pekee. Kikagua chenyewe kinahitaji ufikiaji wa mtandao kwenye faharasa ya vifurushi. Tazama [n.k./compat-check/README.md](./etc/compat-check/README.md). |
+| Majaribio ya maabara ya picha za MAI | `cd lessons/4-ComputerVision/X1-MAIVision`, kisha `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` kwenye folda hiyo. Majaribio hayahitaji mtandao na hutumia seva bandia. |
+| Majaribio ya maabara ya Foundry Local | `cd lessons/X-Extras/X2-FoundryLocal`, kisha `python -W error -m unittest discover -s tests -v` | Maktaba ya kawaida pekee. Majaribio hayahitaji mtandao na hutumia modeli bandia. |
+| Majaribio ya maabara ya Microsoft Foundry | `cd lessons/X-Extras/X3-Foundry`, kisha `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` kwenye folda hiyo, kwenye Python 3.11 hadi 3.14. Majaribio hayahitaji mtandao: hakuna akaunti ya Azure, kuingia au mtandao. |
+| Majaribio ya maabara ya Embeddings | `cd lessons/X-Extras/X4-Embeddings`, kisha `python -W error -m unittest discover -s tests -v` | Maktaba ya kawaida pekee. Majaribio hayahitaji mtandao na hutumia SDK bandia. |
+| Programu ya maswali | `cd etc/quiz-app`, kisha `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Tafsiri zinafanywa kiotomatiki kupitia GitHub Actions kwa kutumia co-op-translator
-- Tafsiri za mikono huenda kwenye `translations/<language-code>/`
-- Tafsiri za majaribio kwenye `etc/quiz-app/src/assets/translations/`
-- Lugha zinazoungwa mkono: Lugha 40+ (angalia README kwa orodha kamili)
-
-### Maeneo ya Michango Hai
-
-Angalia `etc/CONTRIBUTING.md` kwa mahitaji ya sasa:
-- Sehemu za Kujifunza kwa Kuimarisha kwa Kina
-- Maboresho ya Utambuzi wa Vitu
-- Mifano ya Utambuzi wa Viumbe kwa Majina
-- Sampuli za mafunzo ya embeddings maalum
-
-## Usanidi wa Mazingira
-
-### Vitegemezi Vinavyohitajika
+Endesha daftari na uhifadhi ushahidi kwa kutumia mfumo wa majaribio. Hutumia Python inayoianzisha, huhifadhi nakala zilizotekelezwa na ripoti ya JSON, na si mazingira salama ya kutekeleza msimbo, kwa hiyo soma daftari kwanza. Chagua `--output` folda iliyo nje ya checkout:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Vigezo vya Mazingira
+Ongeza `--mode smoke --max-cells 2` kwa ukaguzi wa haraka wa uingizaji wa moduli na `--timeout <seconds>` ili kuweka kikomo kwa kila kisanduku. Tazama [n.k./notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Hakuna vigezo maalum vya mazingira vinavyohitajika kwa matumizi ya msingi.
+GitHub Actions katika `.github/workflows/`: `codeql.yml` (CodeQL for Actions, JavaScript/TypeScript na Python), `notebook-security.yml` (ukaguzi wa usalama wa Ruff kwenye daftari), `quiz-security.yml` (usakinishaji, ukaguzi na majaribio ya Playwright kwa programu ya maswali) na `scorecard.yml` (OpenSSF Scorecard). Dependabot hupendekeza masasisho ya GitHub Actions, npm na pip. Usiunganishe sasisho lolote la utegemezi isipokuwa ukaguzi wake ufaulu, na muulize msimamizi kuhusu toleo kuu.
 
-Kwa upelekaji wa Azure (programu ya majaribio):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (imewekwa kiotomatiki na Azure)
+## Ushahidi: kilichoendeshwa na kisichoendeshwa
 
-## Utatuzi wa Hitilafu
+Weka lebo ya kila ukaguzi unaoripoti kwa moja tu kati ya hizi, kama ilivyoandikwa:
 
-### Masuala ya Kawaida
+| Lebo | Maana |
+|---|---|
+| `EXECUTED-FULL` | Kila kisanduku cha msimbo au hati kiliendeshwa kutoka mwanzo hadi mwisho katika mazingira unayotaja, bila kuruka kisanduku chochote, na ulisoma matokeo. |
+| `EXECUTED-SMOKE` | Visanduku vya mwanzo pekee, au seti ndogo ya data au idadi ndogo ya enzi, ndivyo vilivyoendeshwa. Hii inaonyesha kuwa uingizaji wa moduli na usanidi vinafanya kazi. Haionyeshi kuwa mafunzo au tathmini vinafanya kazi. |
+| `STATIC-ONLY` | Ulisoma, ukakagua kwa linter au kutafuta ndani ya msimbo lakini hukuutekeleza. |
+| `NOT RUN` | Haikutekelezwa. Eleza sababu. |
 
-**Tatizo:** Uundaji wa mazingira ya conda unashindwa
-- **Suluhisho:** Sasisha conda kwanza: `conda update conda -y`
-- Hakikisha nafasi ya diski inatosha (50GB inapendekezwa)
+Kanuni:
 
-**Tatizo:** Kernel ya Jupyter haipatikani
-- **Suluhisho:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Taja amri, mfumo wa uendeshaji, toleo la Python na matoleo ya vifurushi muhimu. Kufanikiwa katika mazingira moja hakuthibitishi kuwa yatafanikiwa katika mazingira mengine.
+- Daftari linaloendeshwa si uthibitisho kwamba modeli ni nzuri. Soma vipimo na grafu.
+- Weka mbegu za nambari nasibu ili utekelezaji mwingine utoe matokeo yale yale, au sema kwamba hautatoa matokeo yale yale.
+- Matokeo yaliyohifadhiwa ya daftari lazima yatokane na utekelezaji halisi wa msimbo wa sasa. Usihariri matokeo kwa mkono. Ikiwa huwezi kuendesha tena daftari, acha matokeo yake jinsi yalivyo na useme hivyo.
+- Vyanzo viwili vinapotofautiana, chanzo chenye tarehe mpya zaidi ndicho kinachotumika. Taja tarehe yake.
 
-**Tatizo:** GPU haijatambuliwa kwenye daftari
-- **Suluhisho:** 
-  - Thibitisha usakinishaji wa CUDA: `nvidia-smi`
-  - Angalia GPU ya PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Angalia GPU ya TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Mtindo na kanuni
 
-**Tatizo:** Programu ya majaribio haianzi
-- **Suluhisho:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Sauti.** Ya kirafiki na ya moja kwa moja. Sentensi fupi. Fafanua kila istilahi inapotumika kwa mara ya kwanza. Pendelea mfano halisi kabla ya maelezo ya jumla.
+- **Msimbo.** Msimbo ulio wazi na unaosomeka ni bora kuliko ujanja au kasi. Ongeza maoni yanayoeleza wazo, si sintaksia. Kadiri uwezavyo, hifadhi visanduku vya daftari vikiwa vinajitegemea. Usitumie njia kamili za faili. Hakikisha msimbo unaendeshwa kwenye Windows, macOS na Linux: pendelea Python (`urllib`, `zipfile`) badala ya amri za shell kama vile `!wget`.
+- **Daftari.** Hifadhi `nbformat` iliyopo na mpangilio wa visanduku. Fanya mabadiliko madogo, na usihifadhi upya daftari zima ili kubadilisha kisanduku kimoja tu. Baada ya kuhariri daftari nje ya Jupyter, hakikisha bado ni halali kwa kutumia `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Tumia viungo vya jamaa ndani ya hazina na maandishi ya kiungo yanayoeleza kiungo, kamwe usitumie "bofya hapa". Kila picha inahitaji maandishi mbadala yanayoeleza inachoonyesha. Panga vichwa kwa mpangilio. Tumia miisho ya mistari ya LF.
+- **Programu ya maswali.** ESLint imesanidiwa katika `etc/quiz-app`. Endesha `npm run lint` kabla ya kufanya commit.
+- **Viungo.** Hakikisha kiungo bado kinafunguka kabla ya kukiongeza au kukiacha. Badilisha viungo vilivyokufa kwa chanzo kinachofanya kazi, au viondoe na ueleze sababu.
 
-**Tatizo:** Binder inachukua muda mrefu au inazuia upakuaji
-- **Suluhisho:** Tumia GitHub Codespaces au usanidi wa ndani kwa ufikiaji bora wa rasilimali
+## Mitego ya kawaida unaposasisha daftari la zamani
 
-### Masuala ya Kumbukumbu
+- **Amri za shell.** `!wget`, `!tar` na `!ls` hazifanyi kazi kwenye Windows.
+- **Seva za data zisizopatikana.** Seti nyingi za data na uzani zimehamishwa. Jaribu upakuaji kutoka kwenye folda safi.
+- **Matokeo yasiyotumia mbegu.** Usahihi unaobadilika kila utekelezaji huwachanganya wanaoanza na hufanya ukaguzi usiwezekane.
+- **Keras 3.** Moduli ya `keras.layers.experimental.preprocessing` haipo tena. Tumia `keras.layers.TextVectorization` na tabaka nyingine za sasa.
+- **Gym kwenda Gymnasium.** `reset()` hurejesha `(observation, info)` na `step()` hurejesha thamani tano, `terminated` na `truncated` badala ya `done`.
+- **NumPy.** `np.int`, `np.float` na `np.bool` ziliondolewa. Tumia `int`, `float` na `bool`.
+- **TorchVision.** Tumia `weights=...` badala ya ile iliyopitwa na wakati `pretrained=True`.
+- **Gensim 4.** `size` ikawa `vector_size`, `iter` ikawa `epochs` na `wv.vocab` ikawa `wv.key_to_index`.
+- **torchtext.** Haiendelezwi tena na haina miundo ya sasa ya PyTorch. Somo la 13 linatumia kisadizi cha maktaba ya kawaida `lessons/5-NLP/13-TextRep/nlpdata.py` badala yake.
+- **Matokeo yaliyopitwa na wakati.** Maandishi yanayoeleza matokeo ya zamani, au grafu kutoka kwenye utekelezaji wa zamani, ni hitilafu.
 
-Baadhi ya masomo yanahitaji RAM kubwa (8GB+ inapendekezwa):
-- Tumia VMs za wingu kwa masomo yanayohitaji rasilimali nyingi
-- Funga programu nyingine wakati wa kufundisha mifano
-- Punguza ukubwa wa kundi kwenye daftari ikiwa kumbukumbu inakosekana
+## Maombi ya kuvuta mabadiliko
 
-## Vidokezo vya Ziada
+- Fungua maombi ya kuvuta mabadiliko yakilenga `main`. Kila moja liwe na mabadiliko moja tu ya kimantiki, na ueleze sababu ya kulifanya. Unganisha suala husika. Andika "Relates to #123" isipokuwa mabadiliko hayo litatatua suala lote.
+- Eleza katika maelezo modeli ulizokagua, pamoja na rekodi ya ukaguzi wa awali, na ukaguzi uliotekeleza, pamoja na lebo zake za ushahidi.
+- Faili za Kiingereza pekee. Ombi la kuvuta mabadiliko linalobadilisha faili zilizotafsiriwa hufungwa na kuelekezwa kwenye sera ya tafsiri.
+- Funga utegemezi kwenye matoleo mahususi. Hakikisha `requirements.txt` na `.devcontainer/requirements.txt` zinafanana. Binder ina faili yake ya `binder/requirements.txt`. Tumia hazina za umma za vifurushi (PyPI na npm) kwenye faili za mahitaji na za kufunga matoleo. Kamwe usiweke vitambulisho vya kuingia au URL za vyanzo vya vifurushi vya faragha kwenye commit.
+- Usihariri JSON ya maswali iliyozalishwa. Hariri `etc/quiz-src/questions-en.txt` na useme hivyo kwenye ombi la kuvuta mabadiliko.
+- Chochote kilicho chini ya `.github/`, na `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` na `CODE_OF_CONDUCT.md`, kinahitaji kukaguliwa na msimamizi. Kamwe usiunganishe mabadiliko kama hayo mwenyewe.
+- Ongeza mstari kwenye [changelog.md](./changelog.md) mabadiliko yatakapogunduliwa na wanafunzi.
+- Mabadiliko makubwa yanahitaji suala kwanza: somo au mradi mpya, utegemezi au zana mpya, mabadiliko kwenye tovuti au mfumo wa ujenzi, na uandikaji upya unaohusisha masomo mengi.
 
-### Kwa Walimu wa Kozi
+## Nyaraka za uendelezaji
 
-- Angalia `lessons/0-course-setup/for-teachers.md` kwa mwongozo wa kufundisha
-- Masomo ni huru na yanaweza kufundishwa kwa mfuatano au kuchaguliwa moja moja
-- Muda unaokadiriwa: Wiki 12 kwa masomo 2 kwa wiki
+| Faili | Kusudi |
+|---|---|
+| [changelog.md](./changelog.md) | Mabadiliko, kuanzia mapya zaidi, pamoja na viungo vya masomo. |
+| [study_guide.md](./study_guide.md) | Mwongozo wa mwanafunzi wenye njia, muda wa kupanga na matatizo ya kawaida. Usasishe masomo, nyongeza au hatua za usanidi zinapobadilika. |
+| [troubleshoot.md](./troubleshoot.md) | Marekebisho ya usanidi na utekelezaji kwa wanafunzi. |
+| [n.k./CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Mada ambazo michango inakaribishwa hasa. |
+| [n.k./TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Sera ya tafsiri. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Mahali pa kupata msaada, jinsi ya kuripoti udhaifu wa kiusalama, na matarajio ya jumuiya. |
 
-### Rasilimali za Wingu
+## Kabla hujamaliza
 
-- **Azure kwa Wanafunzi:** Mikopo ya bure inapatikana kwa wanafunzi
-- **Microsoft Learn:** Njia za kujifunza za ziada zimeunganishwa kote
-- **Binder:** Bila malipo lakini ina rasilimali chache na vizuizi vya mtandao
+- [ ] Ni faili za Kiingereza pekee zilizobadilika, na hakuna njia iliyo na `translations` au `translated_images`.
+- [ ] Kila modeli katika sampuli iliyobadilishwa ni ya sasa, na ina ushahidi. Modeli iliyobadilishwa imehakikiwa tena, na kila sampuli na zoezi lililoitumia linaendeshwa.
+- [ ] Kila ukaguzi umeripotiwa pamoja na lebo yake ya ushahidi.
+- [ ] `git diff --check` ni safi na kila kiungo kipya kinafunguka.
+- [ ] Hakuna siri, endpoint au data binafsi kwenye msimbo, daftari au matokeo yaliyohifadhiwa.
+- [ ] Rekodi ya mabadiliko imesasishwa ikiwa wanafunzi watagundua mabadiliko hayo.
 
-### Chaguo za Utekelezaji wa Msimbo
+## Msaada na utawala
 
-1. **Ndani (Inapendekezwa):** Udhibiti kamili, utendaji bora, msaada wa GPU
-2. **GitHub Codespaces:** VS Code inayotegemea wingu, nzuri kwa ufikiaji wa haraka
-3. **Binder:** Jupyter inayotegemea kivinjari, bila malipo lakini na vizuizi
-4. **Azure ML Notebooks:** Chaguo la biashara lenye msaada wa GPU
-5. **Google Colab:** Pakia daftari moja moja, kiwango cha bure cha GPU kinapatikana
-
-### Kufanya Kazi na Daftari
-
-- Daftari zimeundwa kuendeshwa seli kwa seli kwa kujifunza
-- Daftari nyingi hupakua seti za data mara ya kwanza zinapoendeshwa (inaweza kuchukua muda)
-- Baadhi ya mifano inahitaji GPU kwa nyakati za mafunzo zinazokubalika
-- Mifano iliyofunzwa tayari inatumiwa inapowezekana kupunguza mahitaji ya hesabu
-
-### Mazingatio ya Utendaji
-
-- Masomo ya baadaye ya maono ya kompyuta (CNNs, GANs) yanapata manufaa kutoka kwa GPU
-- Masomo ya NLP ya transformer yanaweza kuhitaji RAM kubwa
-- Mafunzo kutoka mwanzo ni ya kielimu lakini yanachukua muda
-- Mifano ya kujifunza kwa uhamisho hupunguza muda wa mafunzo
+Tumia GitHub Issues kuripoti makosa na maombi, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) na [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) kwa maswali, na [SECURITY.md](./SECURITY.md) kuripoti udhaifu wa kiusalama kwa faragha. Mradi huu unafuata [Microsoft Open Source Code of Conduct](./CODE_OF_CONDUCT.md). Michango inahitaji Microsoft Contributor License Agreement.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya tafsiri ya binadamu ya kitaalamu. Hatutawajibika kwa maelewano mabaya au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

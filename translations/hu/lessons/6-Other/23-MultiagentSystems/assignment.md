@@ -1,8 +1,12 @@
-# NetLogo Feladat
+# NetLogo-feladat
 
-Válassz egyet a NetLogo könyvtárában található modellek közül, és használd fel arra, hogy egy valós életbeli helyzetet a lehető legpontosabban szimulálj. Egy jó példa lehet, ha az Alternatív Vizualizációk mappában található Vírus modellt módosítod úgy, hogy bemutasd, hogyan használható a COVID-19 terjedésének modellezésére. Tudsz készíteni egy modellt, amely utánozza egy valódi vírus terjedését?
+Válassz ki egy modellt a NetLogo könyvtárából, és használd fel egy valós élethelyzet feltárására. Például nyisd meg a **Virus** modellt (a Models Libraryben, a *Biology*) alatt, majd alakítsd át, hogy feltárd, hogyan befolyásolja a kontaktusok gyakoriságának változása a szimulált járványt. Magyarázd el, milyen feltételezéseket tesz a modelled, és mit hagy ki. Egy egyszerű szimuláció nem ad megbízható előrejelzést egy valódi járványról.
 
-Mutasd be a munkádat úgy, hogy elmented a módosított modellt, és készítesz egy videós bemutatót, amely elmagyarázza, hogyan kapcsolódik a modell egy valós életbeli helyzethez.
+Ments el egy másolatot, és magyarázd el, hogyan kapcsolódik a modell a valós helyzethez. Készíthetsz feliratozott videós bemutatót, vagy képernyőképekkel és leírásokkal kiegészített, akadálymentesen hozzáférhető írásos útmutatót.
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár igyekszünk pontosságra törekedni, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

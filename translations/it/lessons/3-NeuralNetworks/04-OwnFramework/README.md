@@ -1,89 +1,93 @@
-# Introduzione alle Reti Neurali. Perceptron Multistrato
+# Introduzione alle reti neurali. Percettrone multistrato
 
-Nella sezione precedente, hai imparato il modello di rete neurale più semplice: il perceptron a uno strato, un modello lineare per la classificazione a due classi.
+Nella sezione precedente hai imparato a conoscere il modello di rete neurale più semplice: il percettrone a un solo strato, un modello lineare di classificazione a due classi.
 
-In questa sezione estenderemo questo modello in un framework più flessibile, che ci permetterà di:
+In questa sezione estenderemo questo modello in un framework più flessibile, che ci consentirà di:
 
-* eseguire la **classificazione multi-classe** oltre alla classificazione a due classi
-* risolvere problemi di **regressione** oltre alla classificazione
+* eseguire **classificazione multiclasse** oltre alla classificazione a due classi
+* risolvere **problemi di regressione** oltre alla classificazione
 * separare classi che non sono linearmente separabili
 
-Svilupperemo inoltre un framework modulare in Python che ci consentirà di costruire diverse architetture di reti neurali.
+Svilupperemo inoltre un nostro framework modulare in Python che ci consentirà di costruire diverse architetture di reti neurali.
 
 ## [Quiz pre-lezione](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
-## Formalizzazione del Machine Learning
+## Formalizzazione dell'apprendimento automatico
 
-Iniziamo formalizzando il problema del Machine Learning. Supponiamo di avere un dataset di addestramento **X** con etichette **Y**, e dobbiamo costruire un modello *f* che produca previsioni il più accurate possibile. La qualità delle previsioni viene misurata tramite la **funzione di perdita** &lagran;. Le seguenti funzioni di perdita sono spesso utilizzate:
+Iniziamo formalizzando il problema dell'apprendimento automatico. Supponiamo di avere un dataset di addestramento **X** con etichette **Y**, e di dover costruire un modello *f* che effettui previsioni il più accurate possibile. La qualità delle previsioni viene misurata dalla **funzione di perdita** &lagran;. Le seguenti funzioni di perdita sono spesso utilizzate:
 
-* Per problemi di regressione, quando dobbiamo prevedere un numero, possiamo usare l'**errore assoluto** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, o l'**errore quadratico** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Per la classificazione, utilizziamo la **perdita 0-1** (che è essenzialmente la stessa cosa dell'**accuratezza** del modello), o la **perdita logistica**.
+* Per un problema di regressione, in cui dobbiamo prevedere un numero, possiamo usare l' **errore assoluto** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, oppure l' **errore quadratico** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Per la classificazione, possiamo misurare la **perdita 0-1**, frazione di previsioni errate. Nella classificazione ordinaria a etichetta singola, equivale a uno meno l'accuratezza. Per l'addestramento con la discesa del gradiente, si usa comunemente una funzione di perdita differenziabile, come la **perdita logistica** al suo posto.
 
-Per il perceptron a uno strato, la funzione *f* era definita come una funzione lineare *f(x)=wx+b* (qui *w* è la matrice dei pesi, *x* è il vettore delle caratteristiche di input, e *b* è il vettore di bias). Per diverse architetture di reti neurali, questa funzione può assumere una forma più complessa.
+Per il percettrone a un solo strato, la funzione *f* era definita come una funzione lineare *f(x)=wx+b* (dove *w* è la matrice dei pesi, *x* è il vettore delle caratteristiche di input e *b* è il vettore dei bias). Per architetture di reti neurali diverse, questa funzione può avere una forma più complessa.
 
-> Nel caso della classificazione, spesso è desiderabile ottenere le probabilità delle classi corrispondenti come output della rete. Per convertire numeri arbitrari in probabilità (ad esempio per normalizzare l'output), utilizziamo spesso la funzione **softmax** &sigma;, e la funzione *f* diventa *f(x)=&sigma;(wx+b)*
+> Nel caso della classificazione, spesso è auspicabile ottenere in uscita dalla rete le probabilità delle classi corrispondenti. Per convertire numeri arbitrari in probabilità ((ad esempio, per normalizzare l'output)), spesso utilizziamo la funzione **softmax** , e la funzione &sigma;f *diventa* f *x(wx+b)=&sigma;(Nella definizione di)*
 
-Nella definizione di *f* sopra, *w* e *b* sono chiamati **parametri** &theta;=⟨*w,b*⟩. Dato il dataset ⟨**X**,**Y**⟩, possiamo calcolare un errore complessivo sull'intero dataset come funzione dei parametri &theta;.
+f *qui sopra,* w *e* b *sono chiamati* parametri **w,b** &theta;=⟨*Dato il dataset*⟩. X ⟨**Y**,**possiamo calcolare l'errore complessivo sull'intero dataset in funzione dei parametri**⟩, L'obiettivo dell'addestramento di una rete neurale è minimizzare l'errore modificando i parametri &theta;.
 
-> ✅ **L'obiettivo dell'addestramento della rete neurale è minimizzare l'errore variando i parametri &theta;**
+> ✅ **Ottimizzazione con discesa del gradiente &theta;**
 
-## Ottimizzazione con Discesa del Gradiente
+## Esiste un noto metodo di ottimizzazione delle funzioni chiamato
 
-Esiste un metodo noto per l'ottimizzazione delle funzioni chiamato **discesa del gradiente**. L'idea è che possiamo calcolare una derivata (nel caso multidimensionale chiamata **gradiente**) della funzione di perdita rispetto ai parametri, e variare i parametri in modo tale che l'errore diminuisca. Questo può essere formalizzato come segue:
+discesa del gradiente **L'idea è che possiamo calcolare una derivata**. detta, nel caso multidimensionale, (gradiente **della funzione di perdita rispetto ai parametri e modificarli in modo da ridurre l'errore. Possiamo formalizzare il procedimento come segue:**) Inizializzare i parametri con alcuni valori casuali w
 
-* Inizializzare i parametri con alcuni valori casuali w<sup>(0)</sup>, b<sup>(0)</sup>
-* Ripetere il seguente passo molte volte:
-    - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
-    - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
+* , b<sup>(0)</sup>Ripetere più volte il passaggio seguente:<sup>(0)</sup>
+* w
+    - i+1<sup>(= w)</sup> i<sup>(w)</sup>-&eta;&part;&lagran;/&part;b
+    - i+1<sup>(= b)</sup> i<sup>(b)</sup>-&eta;&part;&lagran;/&part;Durante l'addestramento, si suppone che i passaggi di ottimizzazione vengano calcolati considerando l'intero dataset
 
-Durante l'addestramento, i passi di ottimizzazione dovrebbero essere calcolati considerando l'intero dataset (ricorda che la perdita viene calcolata come somma su tutti i campioni di addestramento). Tuttavia, nella pratica prendiamo piccole porzioni del dataset chiamate **minibatch**, e calcoliamo i gradienti basandoci su un sottoinsieme di dati. Poiché il sottoinsieme viene scelto casualmente ogni volta, tale metodo è chiamato **discesa del gradiente stocastica** (SGD).
+(ricorda che la perdita è calcolata come somma su tutti i campioni di addestramento) (. Tuttavia, nella pratica prendiamo piccole porzioni del dataset chiamate)minibatch **e calcoliamo i gradienti sulla base di un sottoinsieme dei dati. Poiché ogni volta il sottoinsieme viene selezionato casualmente, questo metodo è chiamato**, discesa stocastica del gradiente **SGD** (Percettroni multistrato e backpropagation).
 
-## Perceptron Multistrato e Backpropagation
+## Una rete a un solo strato, come abbiamo visto sopra, è in grado di classificare classi linearmente separabili. Per costruire un modello più ricco, possiamo combinare più strati della rete. Matematicamente, ciò significherebbe che la funzione
 
-La rete a uno strato, come abbiamo visto sopra, è in grado di classificare classi linearmente separabili. Per costruire un modello più ricco, possiamo combinare diversi strati della rete. Matematicamente ciò significherebbe che la funzione *f* avrebbe una forma più complessa e verrebbe calcolata in diversi passaggi:
-* z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
-* z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
-* f = &sigma;(z<sub>2</sub>)
+f *avrebbe una forma più complessa e verrebbe calcolata in più passaggi:* z
+* =w<sub>1</sub>x+b<sub>1</sub>z<sub>1</sub>
+* =w<sub>2</sub>z<sub>2</sub>&alpha;(+b<sub>1</sub>)f =<sub>2</sub>
+* z &sigma;(Qui,<sub>2</sub>)
 
-Qui, &alpha; è una **funzione di attivazione non lineare**, &sigma; è una funzione softmax, e i parametri &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+è una &alpha; funzione di attivazione non lineare **è una funzione softmax e i parametri**, &sigma; w &theta;=<*,b<sub>1</sub>,w<sub>1</sub>,b<sub>2</sub>L'algoritmo di discesa del gradiente rimarrebbe lo stesso, ma sarebbe più difficile calcolare i gradienti. Data la regola della derivazione delle funzioni composte, possiamo calcolare le derivate come segue:<sub>2</sub>*>.
 
-L'algoritmo di discesa del gradiente rimarrebbe lo stesso, ma sarebbe più difficile calcolare i gradienti. Dato il principio della derivazione a catena, possiamo calcolare le derivate come:
+w
 
-* &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
-* &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
+* &part;&lagran;/&part;z<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;w<sub>2</sub>/&part;w<sub>2</sub>)
+* &part;&lagran;/&part;z<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;w<sub>1</sub>/&part;✅ La regola della derivazione delle funzioni composte viene utilizzata per calcolare le derivate della funzione di perdita rispetto ai parametri.<sub>1</sub>)
 
-> ✅ Il principio della derivazione a catena viene utilizzato per calcolare le derivate della funzione di perdita rispetto ai parametri.
+> Si noti che la parte più a sinistra di tutte queste espressioni è la stessa e quindi possiamo calcolare efficacemente le derivate partendo dalla funzione di perdita e procedendo "all'indietro" nel grafo computazionale. Questo calcolo del gradiente è chiamato
 
-Nota che la parte più a sinistra di tutte queste espressioni è la stessa, e quindi possiamo calcolare efficacemente le derivate partendo dalla funzione di perdita e andando "indietro" attraverso il grafo computazionale. Pertanto, il metodo di addestramento di un perceptron multistrato è chiamato **backpropagation**, o 'backprop'.
+retropropagazione **o "backprop"; un ottimizzatore come la discesa del gradiente utilizza quindi i gradienti per aggiornare i parametri.**, Immagine di
 
 <img alt="compute graph" src="../../../../../translated_images/it/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Dmitry Soshnikov [✅ Approfondiremo la backprop nel nostro esempio nel notebook.](http://soshnikov.com)
 
-> ✅ Approfondiremo il backpropagation in modo molto più dettagliato nel nostro esempio nel notebook.  
+> Conclusione  
 
-## Conclusione
+## In questa lezione abbiamo creato la nostra libreria di reti neurali e l'abbiamo utilizzata per un semplice compito di classificazione bidimensionale.
 
-In questa lezione, abbiamo costruito la nostra libreria di reti neurali e l'abbiamo utilizzata per un semplice compito di classificazione bidimensionale.
+🚀 Sfida
 
-## 🚀 Sfida
+## Nel notebook allegato implementerai il tuo framework per costruire e addestrare percettroni multistrato. Potrai vedere nel dettaglio come funzionano le moderne reti neurali.
 
-Nel notebook allegato, implementerai il tuo framework per costruire e addestrare perceptron multistrato. Potrai vedere in dettaglio come operano le reti neurali moderne.
+Vai al
 
-Procedi al notebook [OwnFramework](OwnFramework.ipynb) e segui le istruzioni.
+OwnFramework [notebook e svolgi gli esercizi.](OwnFramework.ipynb) Quiz post-lezione
 
-## [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ai/quiz/8)
+## [Ripasso e studio autonomo](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Revisione e Studio Autonomo
+## La backpropagation è un algoritmo comunemente utilizzato nell'IA e nel ML, che vale la pena studiare
 
-Il backpropagation è un algoritmo comune utilizzato in AI e ML, vale la pena studiarlo [in modo più approfondito](https://wikipedia.org/wiki/Backpropagation)
+più nel dettaglio [Compito](https://wikipedia.org/wiki/Backpropagation)
 
-## [Compito](lab/README.md)
+## [In questo laboratorio ti viene chiesto di utilizzare il framework che hai costruito in questa lezione per risolvere il problema di classificazione delle cifre manoscritte MNIST.](lab/README.md)
 
-In questo laboratorio, ti viene chiesto di utilizzare il framework che hai costruito in questa lezione per risolvere la classificazione delle cifre scritte a mano del dataset MNIST.
+Istruzioni
 
-* [Istruzioni](lab/README.md)
+* [Notebook](lab/README.md)
 * [Notebook](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,88 +1,88 @@
-# Mecanismos de Atenção e Transformers
+# Mecanismos de atenção e Transformers
 
 ## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-Um dos problemas mais importantes no domínio de NLP é a **tradução automática**, uma tarefa essencial que sustenta ferramentas como o Google Translate. Nesta seção, vamos focar na tradução automática ou, de forma mais geral, em qualquer tarefa de *sequência para sequência* (também chamada de **transdução de frases**).
+Um dos problemas mais importantes no domínio do PLN é a **tradução automática**, uma tarefa essencial subjacente a ferramentas como o Google Tradutor. Nesta secção, iremos focar-nos na tradução automática ou, de forma mais geral, em qualquer tarefa de *sequência para sequência* tarefa (também designada por **transdução de frases**).
 
-Com RNNs, a tarefa de sequência para sequência é implementada por duas redes recorrentes, onde uma rede, o **codificador**, condensa uma sequência de entrada num estado oculto, enquanto outra rede, o **descodificador**, expande este estado oculto num resultado traduzido. Existem alguns problemas com esta abordagem:
+Com RNNs, a tarefa de sequência para sequência é implementada por duas redes recorrentes, em que uma rede, o **codificador**, condensa uma sequência de entrada num estado oculto, enquanto outra rede, o **descodificador**, desdobra este estado oculto num resultado traduzido. Esta abordagem tem alguns problemas:
 
-* O estado final da rede codificadora tem dificuldade em lembrar-se do início de uma frase, causando uma qualidade inferior do modelo para frases longas.
-* Todas as palavras numa sequência têm o mesmo impacto no resultado. Na realidade, no entanto, palavras específicas na sequência de entrada frequentemente têm mais impacto nos resultados sequenciais do que outras.
+* O estado final da rede codificadora tem dificuldade em reter o início de uma frase, o que resulta numa qualidade inferior do modelo para frases longas
+* Todas as palavras de uma sequência têm o mesmo impacto no resultado. No entanto, na realidade, certas palavras da sequência de entrada têm frequentemente mais impacto nas saídas sequenciais do que outras.
 
-Os **Mecanismos de Atenção** fornecem um meio de ponderar o impacto contextual de cada vetor de entrada em cada previsão de saída da RNN. Isto é implementado criando atalhos entre estados intermediários da RNN de entrada e a RNN de saída. Desta forma, ao gerar o símbolo de saída y<sub>t</sub>, consideramos todos os estados ocultos de entrada h<sub>i</sub>, com diferentes coeficientes de peso &alpha;<sub>t,i</sub>.
+**Os mecanismos de atenção** permitem ponderar o impacto contextual de cada vetor de entrada em cada previsão de saída da RNN. A implementação consiste em criar atalhos entre estados intermédios da RNN de entrada e da RNN de saída. Deste modo, ao gerar o símbolo de saída y<sub>t</sub>, teremos em conta todos os estados ocultos de entrada h<sub>i</sub>, com diferentes coeficientes de ponderação &alpha;<sub>t,i</sub>.
 
-![Imagem mostrando um modelo codificador/descodificador com uma camada de atenção aditiva](../../../../../translated_images/pt-PT/encoder-decoder-attention.7a726296894fb567.webp)
+![Imagem de um codificador/descodificador com uma camada de atenção aditiva](../../../../../translated_images/pt-PT/encoder-decoder-attention.7a726296894fb567.webp)
 
-> O modelo codificador-descodificador com mecanismo de atenção aditiva em [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), citado deste [post de blog](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> O modelo codificador-descodificador com mecanismo de atenção aditiva em [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), citado de [esta publicação de blogue](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-A matriz de atenção {&alpha;<sub>i,j</sub>} representaria o grau em que certas palavras de entrada influenciam a geração de uma determinada palavra na sequência de saída. Abaixo está um exemplo de tal matriz:
+A matriz de atenção {&alpha;<sub>i,j</sub>} representaria o grau em que determinadas palavras de entrada contribuem para a geração de uma dada palavra na sequência de saída. Segue-se um exemplo deste tipo de matriz:
 
-![Imagem mostrando um alinhamento de exemplo encontrado por RNNsearch-50, retirada de Bahdanau - arviz.org](../../../../../translated_images/pt-PT/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Imagem de um alinhamento de exemplo encontrado pelo RNNsearch-50, retirada de Bahdanau - arviz.org](../../../../../translated_images/pt-PT/bahdanau-fig3.09ba2d37f202a6af.webp)
 
 > Figura de [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Fig.3)
 
-Os mecanismos de atenção são responsáveis por grande parte do estado da arte atual ou próximo ao estado da arte em NLP. No entanto, adicionar atenção aumenta significativamente o número de parâmetros do modelo, o que levou a problemas de escalabilidade com RNNs. Uma restrição chave na escalabilidade das RNNs é que a natureza recorrente dos modelos torna desafiador agrupar e paralelizar o treino. Numa RNN, cada elemento de uma sequência precisa ser processado em ordem sequencial, o que significa que não pode ser facilmente paralelizado.
+Os mecanismos de atenção são responsáveis por grande parte do estado da arte atual, ou quase atual, em PLN. No entanto, a adição de atenção aumenta significativamente o número de parâmetros do modelo, o que levou a problemas de escalabilidade com as RNNs. Uma limitação fundamental à escalabilidade das RNNs é a natureza recorrente dos modelos, que dificulta o processamento em lotes e a paralelização do treino. Numa RNN, cada elemento de uma sequência tem de ser processado por ordem, o que significa que não é fácil paralelizá-lo.
 
-![Codificador Descodificador com Atenção](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Um codificador lê carateres chineses enquanto um descodificador produz a expressão inglesa "Knowledge is power".](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
-> Figura do [Blog do Google](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
+> Figura de [o blogue da Google](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-A adoção de mecanismos de atenção combinada com esta restrição levou à criação dos modelos Transformer, agora estado da arte, que conhecemos e usamos hoje, como BERT e Open-GPT3.
+A adoção de mecanismos de atenção, aliada a esta limitação, levou à criação dos modelos Transformer que conhecemos e utilizamos atualmente, desde o BERT (2018) até à família GPT de grandes modelos de linguagem.
 
 ## Modelos Transformer
 
-Uma das principais ideias por trás dos transformers é evitar a natureza sequencial das RNNs e criar um modelo que seja paralelizável durante o treino. Isto é alcançado implementando duas ideias:
+Uma das principais ideias subjacentes aos Transformers é evitar a natureza sequencial das RNNs e criar um modelo que possa ser paralelizado durante o treino. Isto é conseguido através da implementação de duas ideias:
 
 * codificação posicional
-* uso de mecanismo de auto-atenção para capturar padrões em vez de RNNs (ou CNNs) (é por isso que o artigo que introduz os transformers se chama *[Attention is all you need](https://arxiv.org/abs/1706.03762)*)
+* utilizar mecanismos de autoatenção para captar padrões em vez de RNNs (ou CNNs) (por isso, o artigo que introduz os Transformers se chama *[Attention Is All You Need](https://arxiv.org/abs/1706.03762)*
 
-### Codificação/Embeddings Posicionais
+### Codificação posicional/Incorporação
 
 A ideia da codificação posicional é a seguinte. 
-1. Ao usar RNNs, a posição relativa dos tokens é representada pelo número de passos e, portanto, não precisa ser explicitamente representada. 
-2. No entanto, ao mudar para atenção, precisamos saber as posições relativas dos tokens dentro de uma sequência. 
-3. Para obter codificação posicional, aumentamos a nossa sequência de tokens com uma sequência de posições dos tokens na sequência (ou seja, uma sequência de números 0,1, ...).
-4. Depois misturamos a posição do token com um vetor de embedding do token. Para transformar a posição (inteiro) num vetor, podemos usar diferentes abordagens:
+1. Ao utilizar RNNs, a posição relativa dos tokens é representada pelo número de passos e, por isso, não precisa de ser representada explicitamente. 
+2. No entanto, quando passamos a utilizar atenção, precisamos de conhecer as posições relativas dos tokens numa sequência. 
+3. Para obter a codificação posicional, acrescentamos à nossa sequência de tokens uma sequência com as posições dos tokens na sequência (ou seja, uma sequência de números 0, 1, 2, ...; a figura abaixo começa a contagem em 1, o que funciona da mesma forma).
+4. Em seguida, combinamos a posição do token com um vetor de incorporação do token. Para transformar a posição (inteira) num vetor, podemos utilizar diferentes abordagens:
 
-* Embedding treinável, semelhante ao embedding de tokens. Esta é a abordagem que consideramos aqui. Aplicamos camadas de embedding tanto nos tokens quanto nas suas posições, resultando em vetores de embedding com as mesmas dimensões, que depois somamos.
-* Função de codificação posicional fixa, como proposto no artigo original.
+* Incorporação treinável, semelhante à incorporação dos tokens. Esta é a abordagem que consideramos aqui. Aplicamos camadas de incorporação aos tokens e às respetivas posições, obtendo vetores de incorporação com as mesmas dimensões, que depois somamos.
+* Função fixa de codificação posicional, conforme proposto no artigo original.
 
-<img src="../../../../../translated_images/pt-PT/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/pt-PT/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
 > Imagem do autor
 
-O resultado que obtemos com o embedding posicional incorpora tanto o token original quanto a sua posição dentro de uma sequência.
+O resultado obtido com a incorporação posicional representa tanto o token original como a sua posição numa sequência.
 
-### Auto-Atenção Multi-Head
+### Autoatenção multi-cabeça
 
-A seguir, precisamos capturar alguns padrões dentro da nossa sequência. Para isso, os transformers usam um mecanismo de **auto-atenção**, que é essencialmente atenção aplicada à mesma sequência como entrada e saída. Aplicar auto-atenção permite-nos levar em conta o **contexto** dentro da frase e ver quais palavras estão inter-relacionadas. Por exemplo, permite-nos ver quais palavras são referidas por correferências, como *it*, e também considerar o contexto:
+Em seguida, precisamos de captar alguns padrões na nossa sequência. Para isso, os Transformers utilizam um mecanismo de **autoatenção** , que consiste essencialmente em aplicar atenção à mesma sequência como entrada e saída. A aplicação da autoatenção permite-nos ter em conta o **contexto** na frase e perceber quais as palavras que estão relacionadas entre si. Por exemplo, permite-nos perceber a que palavras se referem as correferências, como *it*, e também ter em conta o contexto:
 
-![](../../../../../translated_images/pt-PT/CoreferenceResolution.861924d6d384a7d6.webp)
+![Em "The animal didn't cross the street because it was too tired" (O animal não atravessou a rua porque estava demasiado cansado), a atenção de "it" incide sobretudo em "animal". Quando "tired" muda para "wide", incide sobretudo em "street".](../../../../../translated_images/pt-PT/CoreferenceResolution.861924d6d384a7d6.webp)
 
-> Imagem do [Blog do Google](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
+> Imagem do [blogue da Google](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-Nos transformers, usamos **Atenção Multi-Head** para dar à rede o poder de capturar vários tipos diferentes de dependências, como relações de palavras de longo prazo vs. curto prazo, correferência vs. algo diferente, etc.
+Nos Transformers, utilizamos a **atenção multi-cabeça** para dar à rede a capacidade de captar vários tipos diferentes de dependências, por exemplo, relações entre palavras de curto e longo prazo, correferência ou outros tipos de relações, etc.
 
-[Notebook TensorFlow](TransformersTF.ipynb) contém mais detalhes sobre a implementação de camadas de transformer.
+[O notebook do TensorFlow](TransformersTF.ipynb) contém mais pormenores sobre a implementação de camadas Transformer.
 
-### Atenção Codificador-Descodificador
+### Atenção do codificador-descodificador
 
-Nos transformers, a atenção é usada em dois lugares:
+Nos Transformers, a atenção é utilizada em dois locais:
 
-* Para capturar padrões dentro do texto de entrada usando auto-atenção
-* Para realizar tradução de sequência - é a camada de atenção entre codificador e descodificador.
+* Para captar padrões no texto de entrada através da autoatenção
+* Para efetuar a tradução de sequências: é a camada de atenção entre o codificador e o descodificador.
 
-A atenção codificador-descodificador é muito semelhante ao mecanismo de atenção usado em RNNs, conforme descrito no início desta seção. Este diagrama animado explica o papel da atenção codificador-descodificador.
+A atenção do codificador-descodificador é muito semelhante ao mecanismo de atenção utilizado nas RNNs, tal como descrito no início desta secção. Este diagrama animado explica o papel da atenção do codificador-descodificador.
 
-![GIF animado mostrando como as avaliações são realizadas em modelos transformer.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![GIF animado que mostra como são efetuadas as avaliações nos modelos Transformer.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Como cada posição de entrada é mapeada independentemente para cada posição de saída, os transformers podem paralelizar melhor do que as RNNs, o que permite modelos de linguagem muito maiores e mais expressivos. Cada cabeça de atenção pode ser usada para aprender diferentes relações entre palavras, melhorando tarefas de Processamento de Linguagem Natural.
+Como cada posição de entrada é mapeada de forma independente para cada posição de saída, os Transformers conseguem paralelizar melhor do que as RNNs, o que permite criar modelos de linguagem muito maiores e mais expressivos. Cada cabeça de atenção pode ser utilizada para aprender diferentes relações entre palavras, melhorando as tarefas de processamento de linguagem natural a jusante.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) é uma rede transformer muito grande com várias camadas: 12 camadas para o *BERT-base* e 24 para o *BERT-large*. O modelo é primeiro pré-treinado num grande corpus de dados de texto (WikiPedia + livros) usando treino não supervisionado (prevendo palavras mascaradas numa frase). Durante o pré-treino, o modelo absorve níveis significativos de compreensão da linguagem, que podem ser aproveitados com outros conjuntos de dados usando ajuste fino. Este processo é chamado de **aprendizagem por transferência**.
+**BERT** (Representações bidirecionais de codificadores a partir de Transformers) é uma rede Transformer muito grande, com várias camadas: 12 camadas para o *BERT-base*, e 24 para o *BERT-large*. O modelo é primeiro pré-treinado num grande corpus de dados de texto (Wikipedia + livros) utilizando aprendizagem não supervisionada (para prever palavras ocultas numa frase). Durante o pré-treino, o modelo assimila um nível considerável de compreensão da linguagem, que pode depois ser aproveitado com outros conjuntos de dados através do ajuste fino. Este processo chama-se **aprendizagem por transferência**.
 
-![imagem de http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/pt-PT/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![O BERT recebe uma frase com uma palavra mascarada e prevê essa palavra a partir da saída na posição mascarada.](../../../../../translated_images/pt-PT/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
 > Imagem [fonte](http://jalammar.github.io/illustrated-bert/)
 
@@ -95,18 +95,22 @@ Continue a sua aprendizagem nos seguintes notebooks:
 
 ## Conclusão
 
-Nesta lição, aprendeu sobre Transformers e Mecanismos de Atenção, ferramentas essenciais na caixa de ferramentas de NLP. Existem muitas variações de arquiteturas Transformer, incluindo BERT, DistilBERT, BigBird, OpenGPT3 e mais, que podem ser ajustadas. O pacote [HuggingFace](https://github.com/huggingface/) fornece um repositório para treinar muitas destas arquiteturas com PyTorch e TensorFlow.
+Nesta lição, aprendeu sobre Transformers e mecanismos de atenção, ferramentas essenciais no conjunto de ferramentas de PLN. Existem muitas variantes de arquiteturas Transformer, incluindo BERT, DistilBERT, BigBird, GPT e outras, que podem ser ajustadas. O pacote [HuggingFace](https://github.com/huggingface/) disponibiliza um repositório para treinar muitas destas arquiteturas com PyTorch. O Transformers v5 já não é compatível com TensorFlow, pelo que o notebook de [TensorFlow](TransformersTF.ipynb) implementa um bloco Transformer com Keras e não utiliza modelos da Hugging Face.
 
 ## 🚀 Desafio
 
 ## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Revisão e Autoestudo
+## Revisão e estudo autónomo
 
-* [Post de blog](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), explicando o clássico artigo [Attention is all you need](https://arxiv.org/abs/1706.03762) sobre transformers.
-* [Uma série de posts de blog](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) sobre transformers, explicando a arquitetura em detalhe.
+* [Publicação de blogue](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), que explica o clássico artigo [Attention Is All You Need](https://arxiv.org/abs/1706.03762) sobre Transformers.
+* [Uma série de publicações de blogue](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) sobre Transformers, que explica a arquitetura em pormenor.
 
-## [Tarefa](assignment.md)
+## [Trabalho prático](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

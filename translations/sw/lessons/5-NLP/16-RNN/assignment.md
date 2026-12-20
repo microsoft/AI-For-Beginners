@@ -1,6 +1,10 @@
-# Kazi: Daftari
+# Kazi: Madaftari
 
-Kutumia daftari zinazohusiana na somo hili (iwe ni toleo la PyTorch au TensorFlow), ziendeshe tena ukitumia seti yako ya data, labda moja kutoka Kaggle, ukitumia kwa kutaja chanzo. Andika upya daftari ili kuonyesha matokeo yako mwenyewe. Jaribu aina tofauti ya seti ya data na uandike matokeo yako, ukitumia maandishi kama [seti ya data ya mashindano ya Kaggle kuhusu tweets za hali ya hewa](https://www.kaggle.com/competitions/crowdflower-weather-twitter/data?select=train.csv).
+Kwa kutumia madaftari yanayohusishwa na somo hili (toleo la PyTorch au TensorFlow), yatekeleze tena kwa kutumia seti yako mwenyewe ya data, labda moja kutoka Kaggle, ukitaja chanzo. Andika upya daftari ili kusisitiza matokeo yako mwenyewe. Jaribu aina tofauti ya seti ya data na uandike matokeo yako, kwa kutumia maandishi kama vile [seti hii ya data ya shindano la Kaggle kuhusu twiti za hali ya hewa](https://www.kaggle.com/competitions/crowdflower-weather-twitter/data?select=train.csv).
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

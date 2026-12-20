@@ -1,14 +1,14 @@
-# Hollywood Heads Veri Seti Kullanarak Kafa Tespiti
+# Hollywood Heads Veri Kümesini Kullanarak Baş Tespiti
 
-[AI for Beginners Müfredatı](https://github.com/microsoft/ai-for-beginners) kapsamında bir laboratuvar çalışması.
+Şu kaynaktan alınan Laboratuvar Ödevi: [Yeni Başlayanlar için Yapay Zekâ Müfredatı](https://github.com/microsoft/ai-for-beginners).
 
 ## Görev
 
-Video gözetim kamera akışında kişi sayısını saymak, mağazalardaki ziyaretçi sayısını, restoranlardaki yoğun saatleri vb. tahmin etmemizi sağlayan önemli bir görevdir. Bu görevi çözmek için, insan kafalarını farklı açılardan tespit edebilmemiz gerekir. İnsan kafalarını tespit etmek için bir nesne algılama modeli eğitmek amacıyla [Hollywood Heads Veri Seti](https://www.di.ens.fr/willow/research/headdetection/) kullanılabilir.
+Video gözetim kamerası akışında insan sayısını belirlemek; bir mağazadaki ziyaretçi sayısını, bir restorandaki yoğun saatleri vb. tahmin etmemizi sağlayan önemli bir görevdir. Bu görevi çözmek için farklı açılardan insan başlarını tespit edebilmemiz gerekir. İnsan başlarını tespit edecek bir nesne tespit modelini eğitmek için [Hollywood Heads Veri Kümesi](https://www.di.ens.fr/willow/research/headdetection/).
 
-## Veri Seti
+## Veri Kümesi
 
-[Hollywood Heads Veri Seti](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip), Hollywood filmlerinden alınmış 224,740 film karesinde 369,846 insan kafası anotasyonunu içerir. Veri seti, [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC) formatında sunulmaktadır. Her bir görüntü için aşağıdaki gibi bir XML açıklama dosyası bulunmaktadır:
+[Hollywood Heads Veri Kümesi](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) Hollywood filmlerinden alınmış 224.740 film karesinde etiketlenmiş 369.846 insan başı içerir. Veri kümesi, [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) biçiminde sunulur; her görüntü için şöyle görünen bir XML açıklama dosyası da bulunur:
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@ Video gözetim kamera akışında kişi sayısını saymak, mağazalardaki ziyar
 </annotation>
 ```
 
-Bu veri setinde yalnızca bir nesne sınıfı vardır: `head`. Her bir kafa için, sınırlayıcı kutunun koordinatları sağlanır. XML dosyalarını Python kütüphaneleri kullanarak ayrıştırabilir veya doğrudan PASCAL VOC formatıyla çalışmak için [bu kütüphaneyi](https://pypi.org/project/pascal-voc/) kullanabilirsiniz.
+Bu veri kümesinde yalnızca tek bir nesne sınıfı vardır: `head`, her baş için de sınırlayıcı kutunun koordinatları verilir. XML'i Python kitaplıklarını kullanarak ayrıştırabilir veya PASCAL VOC biçimiyle doğrudan çalışmak için [bu kitaplığı](https://pypi.org/project/pascal-voc/) kullanabilirsiniz.
 
-## Nesne Algılama Modeli Eğitimi
+## Nesne Tespiti Eğitimi 
 
-Bir nesne algılama modeli aşağıdaki yöntemlerden biriyle eğitilebilir:
+Aşağıdaki yöntemlerden birini kullanarak bir nesne tespit modelini eğitebilirsiniz:
 
-* Modeli bulutta programlı bir şekilde eğitmek için [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) ve Python API'sini kullanabilirsiniz. Custom Vision, modeli eğitmek için birkaç yüz görüntüden fazlasını kullanamayabilir, bu nedenle veri setini sınırlamanız gerekebilir.
-* RetunaNet modelini eğitmek için [Keras eğitiminden](https://keras.io/examples/vision/retinanet/) örnek kullanabilirsiniz.
-* [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) modülünü kullanarak torchvision içindeki yerleşik modülü tercih edebilirsiniz.
+* Şu örneği kullanarak [Keras öğreticisi](https://keras.io/examples/vision/retinanet/) ile RetinaNet modelini eğitin.
+* Şunu kullanarak [torchvision RetinaNet modeli](https://pytorch.org/vision/stable/models/retinanet.html).
+* Önceden eğitilmiş bir torchvision algılayıcısına, şu belgede açıklandığı gibi ince ayar uygulayın: [TorchVision Nesne Tespiti için İnce Ayar Öğreticisi](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) not defteri, önceden eğitilmiş bir algılayıcının nasıl yükleneceğini ve çalıştırılacağını gösterir.
 
-## Çıkarım
+Azure Custom Vision da bir bulut seçeneğiydi ancak Microsoft bu hizmeti 25 Eylül 2028'de kullanımdan kaldıracak. Zaten kullanıyorsanız [geçiş kılavuzuna](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) bakın. Yukarıdaki yerel yöntemler bulut aboneliği gerektirmez.
 
-Nesne algılama, endüstride sıkça ihtiyaç duyulan bir görevdir. [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) gibi nesne algılama işlemleri için kullanılabilecek bazı hizmetler olsa da, nesne algılamanın nasıl çalıştığını anlamak ve kendi modellerinizi eğitebilmek önemlidir.
+## Özet
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+Nesne tespiti, endüstride sıkça ihtiyaç duyulan bir işlemdir. Nasıl çalıştığını anlamak, kendi verileriniz için modelleri değerlendirmenize ve eğitmenize yardımcı olur.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

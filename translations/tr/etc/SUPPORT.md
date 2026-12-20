@@ -1,14 +1,20 @@
 # Destek
 
-## Sorunları bildirme ve yardım alma  
+## Sorun bildirme ve yardım alma  
 
-Bu proje, hataları ve özellik taleplerini takip etmek için GitHub Issues kullanır. Yinelenen sorunları önlemek için lütfen yeni bir sorun bildirmeden önce mevcut sorunları arayın. Yeni sorunlar için, hatanızı veya özellik talebinizi yeni bir Issue olarak bildirin.
+Bu proje, hataları ve özellik isteklerini takip etmek için GitHub Issues'ı kullanır. Yeni sorun bildirmeden önce mevcut 
+sorunları arayarak yinelenen bildirimlerden kaçının. Yeni sorunlar için, hata bildiriminizi veya 
+özellik isteğinizi yeni bir Issue olarak gönderin.
 
-Bu projeyi kullanma konusunda yardım ve sorular için Tartışma Panolarını kullanabilirsiniz.
+Bu projeyi kullanmayla ilgili yardım ve sorularınız için lütfen Tartışma Panolarını kullanın.
 
-## Microsoft Destek Politikası  
+## Microsoft Destek İlkesi  
 
 Bu proje için destek, yukarıda listelenen kaynaklarla sınırlıdır.
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

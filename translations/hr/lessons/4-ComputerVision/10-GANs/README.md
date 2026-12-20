@@ -1,101 +1,109 @@
 # Generativne suparničke mreže
 
-U prethodnom dijelu naučili smo o **generativnim modelima**: modelima koji mogu generirati nove slike slične onima iz skupa za treniranje. VAE je bio dobar primjer generativnog modela.
+U prethodnom smo odjeljku naučili o **generativnim modelima**: modelima koji mogu generirati nove slike slične onima u skupu podataka za treniranje. VAE je bio dobar primjer generativnog modela.
 
 ## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/19)
 
-Međutim, ako pokušamo generirati nešto zaista značajno, poput slike visoke rezolucije, koristeći VAE, vidjet ćemo da treniranje ne konvergira dobro. Za ovaj slučaj trebamo naučiti o drugoj arhitekturi koja je posebno usmjerena na generativne modele - **Generativne suparničke mreže**, ili GAN-ove.
+Međutim, ako pomoću VAE-a pokušamo generirati nešto doista smisleno, poput slike razlučivosti primjerene za slikanje, vidjet ćemo da se treniranje ne konvergira dobro. Za ovaj slučaj primjene trebamo naučiti o drugoj arhitekturi posebno namijenjenoj generativnim modelima — **generativnim suparničkim mrežama**, ili GAN-ovima.
 
-Glavna ideja GAN-a je imati dvije neuronske mreže koje se treniraju jedna protiv druge:
+Glavna je ideja GAN-a imati dvije neuronske mreže koje se treniraju jedna protiv druge:
 
-<img src="../../../../../translated_images/hr/gan_architecture.8f3a5ab62b8d5d69.webp" width="70%"/>
+<img src="../../../../../translated_images/hr/gan_architecture.8f3a5ab62b8d5d69.webp" width="70%" alt="GAN architecture: a generator turns a noise vector into a fake painting; the discriminator must tell fake paintings from real ones."/>
 
-> Slika: [Dmitry Soshnikov](http://soshnikov.com)
+> Slika autora [Dmitryja Soshnikova](http://soshnikov.com)
 
-> ✅ Mali rječnik:
-> * **Generator** je mreža koja uzima neki slučajni vektor i kao rezultat proizvodi sliku.
-> * **Diskriminator** je mreža koja uzima sliku i treba odrediti je li to stvarna slika (iz skupa za treniranje) ili je generirana od strane generatora. U suštini, to je klasifikator slika.
+> ✅ Malo terminologije:
+> * **Generator** mreža je koja uzima nasumični vektor i kao rezultat stvara sliku
+> * **Diskriminator** mreža je koja uzima sliku i treba odrediti je li riječ o stvarnoj slici (iz skupa podataka za treniranje), ili ju je generirao generator. To je u biti klasifikator slika.
 
 ### Diskriminator
 
-Arhitektura diskriminatora ne razlikuje se od obične mreže za klasifikaciju slika. U najjednostavnijem slučaju može biti potpuno povezan klasifikator, ali najvjerojatnije će biti [konvolucijska mreža](../07-ConvNets/README.md).
+Arhitektura diskriminatora ne razlikuje se od obične mreže za klasifikaciju slika. U najjednostavnijem slučaju to može biti potpuno povezani klasifikator, no vjerojatnije je da će to biti [konvolucijska mreža](../07-ConvNets/README.md).
 
-> ✅ GAN temeljen na konvolucijskim mrežama naziva se [DCGAN](https://arxiv.org/pdf/1511.06434.pdf)
+> ✅ GAN koji se temelji na konvolucijskim mrežama naziva se [DCGAN](https://arxiv.org/pdf/1511.06434.pdf)
 
-CNN diskriminator sastoji se od sljedećih slojeva: nekoliko konvolucija + pooling (s smanjenjem prostorne veličine) i jednog ili više potpuno povezanih slojeva za dobivanje "vektora značajki", te završnog binarnog klasifikatora.
+Diskriminator CNN-a sastoji se od sljedećih slojeva: nekoliko konvolucija i sažimanja (uz smanjivanje prostorne veličine) te jednog ili više potpuno povezanih slojeva za dobivanje „vektora značajki” i završnog binarnog klasifikatora.
 
-> ✅ 'Pooling' u ovom kontekstu je tehnika koja smanjuje veličinu slike. "Pooling slojevi smanjuju dimenzije podataka kombiniranjem izlaza klastera neurona u jednom sloju u jedan neuron u sljedećem sloju." - [izvor](https://wikipedia.org/wiki/Convolutional_neural_network#Pooling_layers)
+> ✅ „Sažimanje” je u ovom kontekstu tehnika kojom se smanjuje veličina slike. „Slojevi sažimanja smanjuju dimenzije podataka objedinjavanjem izlaza skupina neurona u jednom sloju u jedan neuron u sljedećem sloju.” – [izvor](https://wikipedia.org/wiki/Convolutional_neural_network#Pooling_layers)
 
 ### Generator
 
-Generator je malo složeniji. Možete ga smatrati obrnutim diskriminatorom. Počevši od latentnog vektora (umjesto vektora značajki), ima potpuno povezani sloj za pretvaranje u potrebnu veličinu/oblik, nakon čega slijede dekonvolucije + povećanje rezolucije. Ovo je slično *dekoderu* dijela [autoenkodera](../09-Autoencoders/README.md).
+Generator je malo složeniji. Možete ga smatrati obrnutim diskriminatorom. Polazeći od latentnog vektora (umjesto vektora značajki), sadrži potpuno povezani sloj koji ga pretvara u potrebnu veličinu/i oblik, nakon čega slijede dekonvolucije i povećavanje razlučivosti. To je slično *dekoderskom* dijelu [autokodera](../09-Autoencoders/README.md).
 
-> ✅ Budući da je konvolucijski sloj implementiran kao linearni filter koji prolazi kroz sliku, dekonvolucija je u suštini slična konvoluciji i može se implementirati koristeći istu logiku sloja.
+> ✅ Budući da je konvolucijski sloj implementiran kao linearni filtar koji prolazi kroz sliku, dekonvolucija je u biti slična konvoluciji i može se implementirati istom logikom sloja.
 
-<img src="../../../../../translated_images/hr/gan_arch_detail.46b95fd366f8e543.webp" width="70%"/>
+<img src="../../../../../translated_images/hr/gan_arch_detail.46b95fd366f8e543.webp" width="70%" alt="DCGAN in detail: the generator reshapes 100 random numbers and applies two deconvolution layers to make a flower painting; the discriminator passes an image through convolution layers to a feature vector and a classifier."/>
 
-> Slika: [Dmitry Soshnikov](http://soshnikov.com)
+> Slika autora [Dmitryja Soshnikova](http://soshnikov.com)
 
 ### Treniranje GAN-a
 
-GAN-ovi se nazivaju **suparničkim** jer postoji stalno natjecanje između generatora i diskriminatora. Tijekom ovog natjecanja, i generator i diskriminator se poboljšavaju, čime mreža uči proizvoditi sve bolje slike.
+GAN-ovi se nazivaju **suparničkima** jer između generatora i diskriminatora postoji stalno nadmetanje. Tijekom tog nadmetanja poboljšavaju se i generator i diskriminator, pa mreža uči stvarati sve bolje slike.
 
 Treniranje se odvija u dvije faze:
 
-* **Treniranje diskriminatora**. Ovaj zadatak je prilično jednostavan: generiramo batch slika pomoću generatora, označavajući ih s 0, što označava lažnu sliku, i uzimamo batch slika iz ulaznog skupa podataka (s oznakom 1, stvarna slika). Dobivamo neki *gubitak diskriminatora* i provodimo backprop.
-* **Treniranje generatora**. Ovo je malo složenije jer ne znamo očekivani izlaz za generator izravno. Uzimamo cijelu GAN mrežu koja se sastoji od generatora praćenog diskriminatorom, hranimo je nekim slučajnim vektorima i očekujemo da rezultat bude 1 (što odgovara stvarnim slikama). Zatim zamrzavamo parametre diskriminatora (ne želimo da se trenira u ovom koraku) i provodimo backprop.
+* **Treniranje diskriminatora**. Ovaj je zadatak prilično jednostavan: generatorom stvaramo skup slika i označujemo ih nulom, koja predstavlja lažnu sliku, a zatim uzimamo skup slika iz ulaznog skupa podataka (s oznakom 1, odnosno stvarnu sliku). Dobivamo određeni *gubitak diskriminatora*, i provodimo povratno širenje pogreške.
+* **Treniranje generatora**. Ovo je malo složenije jer ne znamo izravno očekivani izlaz generatora. Uzimamo cijelu GAN mrežu, koja se sastoji od generatora iza kojeg slijedi diskriminator, prosljeđujemo joj neke nasumične vektore i očekujemo rezultat 1 (koji odgovara stvarnim slikama). Zatim zamrzavamo parametre diskriminatora (jer ga u ovom koraku ne želimo trenirati)i provodimo povratno širenje pogreške.
 
-Tijekom ovog procesa, gubici generatora i diskriminatora ne opadaju značajno. U idealnoj situaciji, trebali bi oscilirati, što odgovara poboljšanju performansi obje mreže.
+Tijekom tog procesa gubici generatora i diskriminatora ne smanjuju se značajno. U idealnom slučaju trebali bi oscilirati, što bi odgovaralo poboljšavanju učinkovitosti obiju mreža.
 
 ## ✍️ Vježbe: GAN-ovi
 
-* [GAN Notebook u TensorFlow/Keras](GANTF.ipynb)
-* [GAN Notebook u PyTorch](GANPyTorch.ipynb)
+* [Bilježnica za GAN u TensorFlowu/Keras](GANTF.ipynb)
+* [Bilježnica za GAN u PyTorchu](GANPyTorch.ipynb)
 
-### Problemi s treniranjem GAN-ova
+### Problemi pri treniranju GAN-a
 
-GAN-ovi su poznati po tome što ih je posebno teško trenirati. Evo nekoliko problema:
+Poznato je da je GAN-ove posebno teško trenirati. Evo nekoliko problema:
 
-* **Kolaps moda**. Ovim pojmom označavamo situaciju kada generator nauči proizvoditi jednu uspješnu sliku koja zavarava diskriminator, ali ne i raznolikost različitih slika.
-* **Osjetljivost na hiperparametre**. Često možete vidjeti da GAN uopće ne konvergira, a zatim iznenada smanjenje stope učenja dovodi do konvergencije.
-* Održavanje **ravnoteže** između generatora i diskriminatora. U mnogim slučajevima gubitak diskriminatora može brzo pasti na nulu, što rezultira time da generator ne može dalje trenirati. Da bismo to prevladali, možemo pokušati postaviti različite stope učenja za generator i diskriminator ili preskočiti treniranje diskriminatora ako je gubitak već prenizak.
-* Treniranje za **visoku rezoluciju**. Odražavajući isti problem kao kod autoenkodera, ovaj problem se javlja jer rekonstrukcija previše slojeva konvolucijske mreže dovodi do artefakata. Ovaj problem se obično rješava tzv. **progresivnim rastom**, gdje se prvo nekoliko slojeva trenira na slikama niske rezolucije, a zatim se slojevi "otključavaju" ili dodaju. Drugo rješenje bilo bi dodavanje dodatnih veza između slojeva i treniranje nekoliko rezolucija odjednom - pogledajte ovaj [Multi-Scale Gradient GANs rad](https://arxiv.org/abs/1903.06048) za detalje.
+* **Kolaps načina rada**. Generator stvara uzak raspon slika koje mogu zavarati diskriminator, umjesto da obuhvati raznolikost podataka za treniranje.
+* **Osjetljivost na hiperparametre**. Često možete primijetiti da GAN uopće ne konvergira, a zatim se stopa učenja naglo smanji, što dovede do konvergencije.
+* Održavanje **ravnoteže** između generatora i diskriminatora. U mnogim slučajevima gubitak diskriminatora može relativno brzo pasti na nulu, zbog čega generator više ne može napredovati u treniranju. Da bismo to prevladali, možemo pokušati postaviti različite stope učenja za generator i diskriminator ili preskočiti treniranje diskriminatora ako je gubitak već prenizak.
+* Treniranje slika **visoke razlučivosti**. Kao i kod autokodera, ovaj problem nastaje jer rekonstrukcija kroz previše slojeva konvolucijske mreže dovodi do artefakata. Taj se problem obično rješava takozvanim **postupnim proširivanjem**, pri kojem se najprije trenira nekoliko slojeva na slikama niske razlučivosti, a zatim se slojevi „odblokiraju” ili dodaju. Drugo je rješenje dodavanje dodatnih veza između slojeva i istodobno treniranje na nekoliko razlučivosti – pojedinosti potražite u radu [Multi-Scale Gradient GANs](https://arxiv.org/abs/1903.06048) .
 
 ## Prijenos stila
 
-GAN-ovi su izvrstan način za generiranje umjetničkih slika. Druga zanimljiva tehnika je tzv. **prijenos stila**, koji uzima jednu **sliku sadržaja** i ponovno je crta u drugom stilu, primjenjujući filtre iz **slike stila**.
+GAN-ovi su odličan način za generiranje umjetničkih slika. Druga je zanimljiva tehnika takozvani **prijenos stila**, koji uzima jednu **sliku sadržaja**, i ponovno je iscrtava u drukčijem stilu, primjenjujući filtre sa **slike stila**. 
 
-Kako to funkcionira:
-* Počinjemo s nasumičnom slikom šuma (ili sa slikom sadržaja, ali radi lakšeg razumijevanja bolje je početi s nasumičnim šumom).
-* Naš cilj je stvoriti takvu sliku koja bi bila bliska i slici sadržaja i slici stila. To se određuje pomoću dvije funkcije gubitka:
-   - **Gubitak sadržaja** se računa na temelju značajki koje CNN izvuče na nekim slojevima iz trenutne slike i slike sadržaja.
-   - **Gubitak stila** se računa između trenutne slike i slike stila na pametan način koristeći Gram matrice (više detalja u [primjeru notebooka](StyleTransfer.ipynb)).
-* Kako bismo sliku učinili glađom i uklonili šum, uvodimo i **Gubitak varijacije**, koji računa prosječnu udaljenost između susjednih piksela.
-* Glavna petlja optimizacije prilagođava trenutnu sliku koristeći gradijentni spust (ili neki drugi algoritam optimizacije) kako bi minimizirala ukupni gubitak, koji je ponderirani zbroj svih triju gubitaka.
+Postupak funkcionira ovako:
+* Počinjemo sa slikom nasumičnog šuma (ili sa slikom sadržaja, ali radi lakšeg razumijevanja jednostavnije je početi s nasumičnim šumom)
+* Cilj nam je stvoriti sliku koja bi bila slična i slici sadržaja i slici stila. To bi određivale dvije funkcije gubitka:
+   - **Gubitak sadržaja** računa se na temelju značajki koje CNN izdvaja iz trenutačne slike i slike sadržaja u određenim slojevima
+   - **Gubitak stila** računa se između trenutačne slike i slike stila na domišljat način pomoću Gramovih matrica (više pojedinosti potražite u [primjeru bilježnice](StyleTransfer.ipynb))
+* Kako bismo sliku učinili glađom i uklonili šum, uvodimo i **gubitak varijacije**, koji računa prosječnu udaljenost između susjednih piksela
+* Glavna optimizacijska petlja prilagođava trenutačnu sliku metodom gradijentnog spusta (ili nekim drugim optimizacijskim algoritmom) kako bi se minimizirao ukupni gubitak, koji je ponderirani zbroj sva tri gubitka. 
 
 ## ✍️ Primjer: [Prijenos stila](StyleTransfer.ipynb)
+
+## Suvremeni pristup: modeli za generiranje slika dostupni putem usluge
+
+Danas se mnogi alati za generiranje i uređivanje slika temelje na difuzijskim modelima umjesto na GAN-ovima. Difuzijski model počinje od nasumičnog šuma i uklanja ga korak po korak, vodeći se tekstualnim upitom. Ako želite isprobati takav model dostupan putem usluge, neobavezni laboratorij [MAI image models](../X1-MAIVision/README.md) pokazuje kako generirati i uređivati slike. Za njega je potreban Azure račun, naplaćuje se svaka slika, a testiran je uživo na jednom modelu 2026-12-11. Ne zamjenjuje ovu lekciju: ovdje učite kako se generator i diskriminator treniraju jedan protiv drugoga.
 
 ## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/20)
 
 ## Zaključak
 
-U ovoj lekciji naučili ste o GAN-ovima i kako ih trenirati. Također ste naučili o posebnim izazovima s kojima se ovaj tip neuronske mreže može suočiti i nekim strategijama kako ih prevladati.
+U ovoj ste lekciji naučili o GAN-ovima i kako ih trenirati. Naučili ste i o posebnim izazovima s kojima se ova vrsta neuronske mreže može suočiti te o nekim strategijama za njihovo prevladavanje.
 
 ## 🚀 Izazov
 
-Prođite kroz [notebook za prijenos stila](StyleTransfer.ipynb) koristeći vlastite slike.
+Prođite kroz [bilježnicu za prijenos stila](StyleTransfer.ipynb) koristeći vlastite slike.
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Za referencu, pročitajte više o GAN-ovima u ovim resursima:
+Za referencu, više o GAN-ovima pročitajte u ovim izvorima:
 
-* Marco Pasini, [10 lekcija koje sam naučio trenirajući GAN-ove godinu dana](https://towardsdatascience.com/10-lessons-i-learned-training-generative-adversarial-networks-gans-for-a-year-c9071159628)
-* [StyleGAN](https://en.wikipedia.org/wiki/StyleGAN), *de facto* GAN arhitektura koju vrijedi razmotriti
-* [Stvaranje generativne umjetnosti koristeći GAN-ove na Azure ML](https://soshnikov.com/scienceart/creating-generative-art-using-gan-on-azureml/)
+* Marco Pasini, [10 Lessons I Learned Training GANs for one Year](https://towardsdatascience.com/10-lessons-i-learned-training-generative-adversarial-networks-gans-for-a-year-c9071159628)
+* [StyleGAN](https://en.wikipedia.org/wiki/StyleGAN), arhitektura GAN-a koja se *de facto* smatra relevantnom
+* [Creating Generative Art using GANs on Azure ML](https://soshnikov.com/scienceart/creating-generative-art-using-gan-on-azureml/)
 
 ## Zadatak
 
-Ponovno pregledajte jedan od dva notebooka povezana s ovom lekcijom i ponovno trenirajte GAN na vlastitim slikama. Što možete stvoriti?
+Ponovno pregledajte jednu od dviju bilježnica povezanih s ovom lekcijom i ponovno trenirajte GAN na vlastitim slikama. Što možete stvoriti?
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

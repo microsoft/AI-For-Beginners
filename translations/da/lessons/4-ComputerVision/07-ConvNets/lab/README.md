@@ -1,20 +1,20 @@
-# Klassifikation af kæledyrs ansigter
+# Klassificering af kæledyrsansigter
 
-Laboratorieopgave fra [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorieopgave fra [AI for Beginners-læseplanen](https://github.com/microsoft/ai-for-beginners).
 
 ## Opgave
 
-Forestil dig, at du skal udvikle en applikation til en dyrepension for at katalogisere alle kæledyr. En af de fantastiske funktioner ved en sådan applikation ville være automatisk at identificere racen ud fra et fotografi. Dette kan med succes gøres ved hjælp af neurale netværk.
+Forestil dig, at du skal udvikle en applikation til et dyreinternat, som kan katalogisere alle kæledyrene. En af de gode funktioner i en sådan applikation ville være automatisk at finde racen ud fra et fotografi. Det kan man gøre effektivt ved hjælp af neurale netværk.
 
-Du skal træne et konvolutionelt neuralt netværk til at klassificere forskellige racer af katte og hunde ved hjælp af **Pet Faces**-datasættet.
+Du skal træne et konvolutionsneuralt netværk til at klassificere forskellige racer af katte og hunde ved hjælp af **Pet Faces** datasættet.
 
 ## Datasættet
 
-Vi vil bruge [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), som indeholder billeder af 37 forskellige racer af hunde og katte.
+Vi bruger [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), som indeholder billeder af 37 forskellige racer af hunde og katte.
 
-![Datasæt vi skal arbejde med](../../../../../../translated_images/da/data.50b2a9d5484bdbf0.webp)
+![Datasættet, vi skal arbejde med](../../../../../../translated_images/da/data.50b2a9d5484bdbf0.webp)
 
-For at downloade datasættet, brug denne kode:
+Brug dette kodestykke til at downloade datasættet:
 
 ```python
 !wget https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz
@@ -22,17 +22,19 @@ For at downloade datasættet, brug denne kode:
 !rm images.tar.gz
 ```
 
-**Bemærk:** Billederne i Oxford-IIIT Pet Dataset er organiseret efter filnavn (f.eks. `Abyssinian_1.jpg`, `Bengal_2.jpg`). Notebogen inkluderer kode til at organisere disse billeder i race-specifikke underkataloger for lettere klassifikation.
+**Bemærk:** Billederne i Oxford-IIIT Pet Dataset er organiseret efter filnavn (f.eks. `Abyssinian_1.jpg`, `Bengal_2.jpg`). Notesbogen indeholder kode, der organiserer billederne i racespecifikke undermapper, så de er nemmere at klassificere.
 
-## Startnotebook
+## Kom i gang med notesbogen
 
-Start laboratoriet ved at åbne [PetFaces.ipynb](PetFaces.ipynb)
+Start laboratorieøvelsen ved at åbne [PetFaces.ipynb](PetFaces.ipynb)
 
-## Konklusion
+## Opsummering
 
-Du har løst et relativt komplekst problem med billedklassifikation fra bunden! Der var en hel del klasser, og du var stadig i stand til at opnå rimelig nøjagtighed! Det giver også mening at måle top-k nøjagtighed, fordi det er nemt at forveksle nogle af klasserne, som ikke er klart forskellige, selv for mennesker.
+Du har løst et forholdsvis komplekst problem med billedklassificering helt fra bunden! Der var ret mange klasser, og alligevel kunne du opnå en rimelig nøjagtighed! Det giver også mening at måle top-k-nøjagtighed, fordi nogle af klasserne er lette at forveksle, når de ikke er tydeligt forskellige selv for mennesker.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

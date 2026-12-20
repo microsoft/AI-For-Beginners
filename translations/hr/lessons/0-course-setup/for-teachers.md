@@ -1,26 +1,30 @@
-# Za edukatore
+# Za nastavnike
 
-Želite li koristiti ovaj kurikulum u svojoj učionici? Slobodno ga koristite!
+Želite li upotrijebiti ovaj nastavni program u svojoj učionici? Slobodno!
 
-Zapravo, možete ga koristiti direktno na GitHubu koristeći GitHub Classroom.
+Zapravo, možete ga upotrijebiti i izravno na GitHubu koristeći GitHub Classroom.
 
-Da biste to učinili, forkajte ovaj repozitorij. Trebat ćete kreirati repozitorij za svaku lekciju, pa ćete morati izdvojiti svaku mapu u zaseban repozitorij. Na taj način, [GitHub Classroom](https://classroom.github.com/classrooms) može prepoznati svaku lekciju zasebno.
+Da biste to učinili, napravite fork ovog repozitorija. Morat ćete izraditi zaseban repozitorij za svaku lekciju, pa ćete morati izdvojiti svaku mapu u zaseban repozitorij. Tako će [GitHub Classroom](https://classroom.github.com/classrooms) moći zasebno preuzeti svaku lekciju. 
 
-Ove [detaljne upute](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) pružit će vam ideju kako postaviti svoju učionicu.
+Ove [detaljne upute](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) dat će vam ideju o tome kako postaviti učionicu.
 
-## Korištenje repozitorija u trenutnom obliku
+## Upotreba repozitorija kakav jest
 
-Ako želite koristiti ovaj repozitorij u njegovom trenutnom obliku, bez korištenja GitHub Classrooma, i to je moguće. Trebat ćete komunicirati sa svojim učenicima o tome koju lekciju zajedno obraditi.
+Ako želite upotrijebiti ovaj repozitorij u postojećem obliku, bez GitHub Classrooma, i to je moguće. Trebat ćete se dogovoriti s učenicima koju ćete lekciju zajednički obraditi.
 
-U online formatu (Zoom, Teams ili drugi) možete organizirati breakout sobe za kvizove i mentorirati učenike kako bi se pripremili za učenje. Zatim pozovite učenike da sudjeluju u kvizovima i predaju svoje odgovore kao 'issues' u određeno vrijeme. Isto možete učiniti i sa zadacima, ako želite da učenici surađuju javno.
+U mrežnom okruženju (Zoom, Teams ili neka druga platforma) možete organizirati sobe za rad u manjim skupinama za kvizove i pomagati učenicima da se pripreme za učenje. Zatim pozovite učenike da riješe kvizove i predaju odgovore kao „issues” u određeno vrijeme. Isto možete učiniti i sa zadacima ako želite da učenici surađuju i javno dijele svoj rad.
 
-Ako preferirate privatniji format, zamolite učenike da forkaju kurikulum, lekciju po lekciju, u svoje vlastite privatne GitHub repozitorije i daju vam pristup. Tada mogu privatno rješavati kvizove i zadatke te ih predati vama putem 'issues' na vašem repozitoriju za učionicu.
+Ako vam više odgovara privatniji način rada, zamolite učenike da za svaku lekciju zasebno naprave fork nastavnog programa u vlastite privatne GitHub repozitorije i daju vam pristup. Tada mogu privatno rješavati kvizove i zadatke te vam ih predati putem issuesa u vašem razrednom repozitoriju.
 
-Postoji mnogo načina kako ovo može funkcionirati u online učionici. Javite nam što vam najbolje odgovara!
+Mnogo je načina da ovo funkcionira u mrežnoj učionici. Javite nam što vam najbolje odgovara!
 
-## Podijelite svoje mišljenje s nama
+## Recite nam što mislite
 
-Želimo da ovaj kurikulum bude koristan za vas i vaše učenike. Molimo vas da nam ostavite povratne informacije na forumima za raspravu!
+Želimo da ovaj nastavni program bude koristan vama i vašim učenicima. Pošaljite nam povratne informacije na forumima za raspravu!
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

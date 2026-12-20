@@ -2,111 +2,115 @@
 
 ## [Kvíz před přednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-Jedním z nejdůležitějších problémů v oblasti NLP je **strojový překlad**, což je klíčový úkol, na kterém jsou založeny nástroje jako Google Translate. V této části se zaměříme na strojový překlad, nebo obecněji na jakýkoli úkol typu *sekvence na sekvenci* (který se také nazývá **převod vět**).
+Jedním z nejdůležitějších problémů v oblasti NLP je **strojový překlad**, zásadní úloha, na níž stojí nástroje jako Google Translate. V této části se zaměříme na strojový překlad neboli obecněji na jakoukoli *sekvenčně-sekvenční* úlohu (která se také nazývá **transdukce vět**).
 
-U RNN je sekvence na sekvenci implementována dvěma rekurentními sítěmi, kde jedna síť, **enkodér**, zkomprimuje vstupní sekvenci do skrytého stavu, zatímco druhá síť, **dekodér**, rozvine tento skrytý stav do přeloženého výsledku. Tento přístup má však několik problémů:
+U RNN se sekvenčně-sekvenční úloha implementuje pomocí dvou rekurentních sítí, přičemž jedna síť, **kodér**, zhušťuje vstupní sekvenci do skrytého stavu, zatímco druhá síť, **dekodér**, rozvine tento skrytý stav do přeloženého výsledku. Tento přístup má několik problémů:
 
-* Konečný stav enkodéru má problém si zapamatovat začátek věty, což způsobuje nízkou kvalitu modelu u dlouhých vět.
-* Všechna slova v sekvenci mají stejný vliv na výsledek. Ve skutečnosti však konkrétní slova ve vstupní sekvenci často mají větší vliv na výstupy než jiná.
+* Konečný stav kodérové sítě si obtížně uchovává začátek věty, což vede ke špatné kvalitě modelu u dlouhých vět
+* Všechna slova v sekvenci mají na výsledek stejný vliv. Ve skutečnosti však mají určitá slova ve vstupní sekvenci často větší vliv na sekvenční výstupy než jiná.
 
-**Mechanismy pozornosti** poskytují způsob, jak vážit kontextuální vliv každého vstupního vektoru na každou výstupní predikci RNN. Implementuje se to vytvořením zkratek mezi mezistavy vstupní RNN a výstupní RNN. Tímto způsobem při generování výstupního symbolu y<sub>t</sub> zohledníme všechny skryté stavy vstupu h<sub>i</sub>, s různými váhovými koeficienty &alpha;<sub>t,i</sub>.
+**Mechanismy pozornosti** umožňují vážit kontextový vliv každého vstupního vektoru na každou výstupní predikci RNN. Implementují se vytvářením přímých spojení mezi mezilehlými stavy vstupní RNN a výstupní RNN. Tímto způsobem při generování výstupního symbolu y<sub>t</sub>bereme v úvahu všechny vstupní skryté stavy h<sub>i</sub>s různými váhovými koeficienty &alpha;<sub>t,i</sub>.
 
-![Obrázek zobrazující model enkodér/dekodér s vrstvou aditivní pozornosti](../../../../../translated_images/cs/encoder-decoder-attention.7a726296894fb567.webp)
+![Obrázek znázorňující kodér/dekodér s vrstvou aditivní pozornosti](../../../../../translated_images/cs/encoder-decoder-attention.7a726296894fb567.webp)
 
-> Model enkodér-dekodér s mechanismem aditivní pozornosti podle [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), citováno z [tohoto blogového příspěvku](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> Model kodéru a dekodéru s mechanismem aditivní pozornosti v [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), citováno z [tohoto blogového příspěvku](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-Matice pozornosti {&alpha;<sub>i,j</sub>} by reprezentovala míru, jakou určitá vstupní slova ovlivňují generování daného slova ve výstupní sekvenci. Níže je příklad takové matice:
+Matice pozornosti {&alpha;<sub>i,j</sub>} vyjadřuje míru, s jakou se určitá vstupní slova podílejí na generování daného slova ve výstupní sekvenci. Níže je příklad takové matice:
 
-![Obrázek zobrazující vzorové zarovnání nalezené RNNsearch-50, převzato z Bahdanau - arviz.org](../../../../../translated_images/cs/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Obrázek znázorňující ukázkové zarovnání nalezené modelem RNNsearch-50, převzatý z Bahdanau - arviz.org](../../../../../translated_images/cs/bahdanau-fig3.09ba2d37f202a6af.webp)
 
-> Obrázek z [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Obr.3)
+> Obrázek z [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (obr. 3)
 
-Mechanismy pozornosti jsou zodpovědné za velkou část současného nebo téměř současného stavu umění v NLP. Přidání pozornosti však výrazně zvyšuje počet parametrů modelu, což vedlo k problémům se škálováním u RNN. Klíčovým omezením škálování RNN je, že rekurentní povaha modelů ztěžuje dávkování a paralelizaci tréninku. V RNN musí být každý prvek sekvence zpracován v sekvenčním pořadí, což znamená, že jej nelze snadno paralelizovat.
+Mechanismy pozornosti stojí za velkou částí současného či téměř současného nejmodernějšího stavu v NLP. Přidání pozornosti však výrazně zvyšuje počet parametrů modelu, což vedlo k problémům se škálováním RNN. Klíčovým omezením škálování RNN je rekurentní povaha modelů, která ztěžuje dávkové zpracování a paralelizaci trénování. V RNN je třeba každý prvek sekvence zpracovat v pořadí, takže jej nelze snadno paralelizovat.
 
-![Enkodér Dekodér s Pozorností](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Kodér čte čínské znaky, zatímco dekodér vytváří anglickou frázi „Knowledge is power“.](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
-> Obrázek z [Google Blogu](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
+> Obrázek z [blogu Google](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-Přijetí mechanismů pozornosti v kombinaci s tímto omezením vedlo k vytvoření nyní špičkových modelů Transformer, které dnes známe a používáme, jako jsou BERT a Open-GPT3.
+Přijetí mechanismů pozornosti spolu s tímto omezením vedlo ke vzniku modelů Transformer, které dnes známe a používáme, od BERT (2018) až po rodinu velkých jazykových modelů GPT.
 
 ## Modely Transformer
 
-Jednou z hlavních myšlenek za transformery je vyhnout se sekvenční povaze RNN a vytvořit model, který je paralelizovatelný během tréninku. Toho je dosaženo implementací dvou myšlenek:
+Jednou z hlavních myšlenek transformerů je vyhnout se sekvenční povaze RNN a vytvořit model, který lze při trénování paralelizovat. Toho se dosahuje implementací dvou myšlenek:
 
 * poziční kódování
-* použití mechanismu vlastní pozornosti k zachycení vzorců místo RNN (nebo CNN) (proto se článek, který představuje transformery, nazývá *[Attention is all you need](https://arxiv.org/abs/1706.03762)*)
+* použití mechanismu self-attention k zachycení vzorců namísto RNN (nebo CNN) (proto se článek představující transformery jmenuje *[Attention is all you need](https://arxiv.org/abs/1706.03762)*
 
-### Poziční kódování/embedding
+### Poziční kódování/Embedding
 
 Myšlenka pozičního kódování je následující. 
-1. Při použití RNN je relativní pozice tokenů reprezentována počtem kroků, a proto ji není třeba explicitně reprezentovat. 
-2. Jakmile však přejdeme k pozornosti, potřebujeme znát relativní pozice tokenů v rámci sekvence. 
-3. Abychom získali poziční kódování, rozšíříme naši sekvenci tokenů o sekvenci pozic tokenů v sekvenci (tj. sekvenci čísel 0,1, ...).
-4. Poté smícháme pozici tokenu s vektorem embeddingu tokenu. K transformaci pozice (celého čísla) na vektor můžeme použít různé přístupy:
+1. Při použití RNN je relativní pozice tokenů určena počtem kroků, a proto ji není třeba explicitně reprezentovat. 
+2. Jakmile však přejdeme k mechanismu pozornosti, musíme znát relativní pozice tokenů v sekvenci. 
+3. Abychom získali poziční kódování, doplníme sekvenci tokenů o sekvenci pozic tokenů v sekvenci (tj. o sekvenci čísel 0, 1, 2, ...; na obrázku níže se začíná počítat od 1, což funguje stejně).
+4. Poté smícháme pozici tokenu s vektorem embeddingu tokenu. Abychom pozici (celé číslo) převedli na vektor, můžeme použít různé přístupy:
 
-* Trénovatelný embedding, podobně jako embedding tokenů. Tento přístup zde zvažujeme. Aplikujeme vrstvy embeddingu na tokeny i jejich pozice, což vede k embeddingovým vektorům stejných rozměrů, které poté sečteme.
-* Fixní funkce pozičního kódování, jak bylo navrženo v původním článku.
+* Trénovatelný embedding, podobně jako u tokenů. Tento přístup zde použijeme. Nad tokeny i jejich pozicemi použijeme embeddingové vrstvy, čímž získáme vektory embeddingů stejných rozměrů, které pak sečteme.
+* Funkce pevného pozičního kódování, jak byla navržena v původním článku.
 
-<img src="../../../../../translated_images/cs/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/cs/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
-> Obrázek od autora
+> Obrázek autora
 
-Výsledek, který získáme s pozičním embeddingem, zahrnuje jak původní token, tak jeho pozici v rámci sekvence.
+Výsledný poziční embedding reprezentuje původní token i jeho pozici v sekvenci.
 
-### Multi-Head Self-Attention
+### Vícehlavá self-attention
 
-Dále potřebujeme zachytit určité vzorce v rámci naší sekvence. K tomu transformery používají mechanismus **vlastní pozornosti**, což je v podstatě pozornost aplikovaná na stejnou sekvenci jako vstup a výstup. Aplikace vlastní pozornosti nám umožňuje zohlednit **kontext** v rámci věty a vidět, která slova jsou vzájemně propojená. Například nám umožňuje vidět, na která slova odkazují koreference, jako *to*, a také zohlednit kontext:
+Dále potřebujeme zachytit některé vzorce v naší sekvenci. K tomu transformery používají **self-attention** mechanismus, což je v podstatě aplikace pozornosti na stejnou sekvenci jako na vstupu i výstupu. Použití self-attention nám umožňuje zohlednit **kontext** ve větě a zjistit, která slova spolu souvisejí. Například nám umožňuje zjistit, na která slova odkazují koreference, například *ono*, a také zohlednit kontext:
 
-![](../../../../../translated_images/cs/CoreferenceResolution.861924d6d384a7d6.webp)
+![Ve větě „The animal didn't cross the street because it was too tired“ je pozornost od slova „it“ nejsilnější u slova „animal“. Když se „tired“ změní na „wide“, je nejsilnější u slova „street“.](../../../../../translated_images/cs/CoreferenceResolution.861924d6d384a7d6.webp)
 
-> Obrázek z [Google Blogu](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
+> Obrázek z [blogu Google](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-V transformerech používáme **Multi-Head Attention**, abychom síti dali schopnost zachytit několik různých typů závislostí, např. dlouhodobé vs. krátkodobé vztahy mezi slovy, koreference vs. něco jiného atd.
+V transformerech používáme **vícehlavou pozornost** abychom síti umožnili zachytit několik různých typů závislostí, např. dlouhodobé oproti krátkodobým vztahům mezi slovy, koreference oproti jiným vztahům atd.
 
-[TensorFlow Notebook](TransformersTF.ipynb) obsahuje více podrobností o implementaci vrstev transformeru.
+[Notebook TensorFlow](TransformersTF.ipynb) obsahuje další podrobnosti o implementaci vrstev transformeru.
 
-### Pozornost mezi enkodérem a dekodérem
+### Pozornost kodéru a dekodéru
 
 V transformerech se pozornost používá na dvou místech:
 
-* K zachycení vzorců ve vstupním textu pomocí vlastní pozornosti
-* K provádění překladů sekvencí - jedná se o vrstvu pozornosti mezi enkodérem a dekodérem.
+* Zachycení vzorců ve vstupním textu pomocí self-attention
+* Pro překlad sekvence – jde o vrstvu pozornosti mezi kodérem a dekodérem.
 
-Pozornost mezi enkodérem a dekodérem je velmi podobná mechanismu pozornosti používanému v RNN, jak bylo popsáno na začátku této části. Tento animovaný diagram vysvětluje roli pozornosti mezi enkodérem a dekodérem.
+Pozornost kodéru a dekodéru je velmi podobná mechanismu pozornosti používanému v RNN, jak je popsáno na začátku této části. Tato animovaná ukázka vysvětluje roli pozornosti kodéru a dekodéru.
 
-![Animovaný GIF ukazující, jak jsou prováděna hodnocení v modelech transformeru.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![Animovaný GIF znázorňující, jak probíhá vyhodnocování v modelech Transformer.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Protože každá vstupní pozice je mapována nezávisle na každou výstupní pozici, transformery mohou lépe paralelizovat než RNN, což umožňuje mnohem větší a expresivnější jazykové modely. Každá hlava pozornosti může být použita k učení různých vztahů mezi slovy, což zlepšuje následné úkoly zpracování přirozeného jazyka.
+Protože se každá vstupní pozice mapuje nezávisle na každou výstupní pozici, mohou transformery paralelizovat lépe než RNN, což umožňuje mnohem větší a výraznější jazykové modely. Každá hlava pozornosti se může naučit různé vztahy mezi slovy, které zlepšují navazující úlohy zpracování přirozeného jazyka.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) je velmi velká vícevstvá síť transformeru s 12 vrstvami pro *BERT-base* a 24 pro *BERT-large*. Model je nejprve předtrénován na velkém korpusu textových dat (WikiPedia + knihy) pomocí nesupervizovaného tréninku (predikce maskovaných slov ve větě). Během předtrénování model absorbuje významné úrovně porozumění jazyku, které lze následně využít s jinými datovými sadami pomocí jemného ladění. Tento proces se nazývá **transfer learning**.
+**BERT** (Obousměrné reprezentace kodéru z transformerů) je velmi rozsáhlá vícevrstvá síť Transformer s 12 vrstvami pro *BERT-base*, a 24 pro *BERT-large*. Model se nejprve předtrénuje na rozsáhlém korpusu textových dat (Wikipedie + knihy) pomocí učení bez učitele (predikcí maskovaných slov ve větě). Během předtrénování model vstřebá značnou míru porozumění jazyku, kterou pak lze využít s jinými datovými sadami pomocí dolaďování. Tento proces se nazývá **transfer learning**.
 
-![obrázek z http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/cs/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![BERT dostane větu s maskovaným slovem a předpoví toto slovo na základě výstupu na pozici masky.](../../../../../translated_images/cs/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
 > Obrázek [zdroj](http://jalammar.github.io/illustrated-bert/)
 
 ## ✍️ Cvičení: Transformery
 
-Pokračujte ve svém učení v následujících noteboocích:
+Pokračujte ve studiu v následujících noteboocích:
 
 * [Transformery v PyTorch](TransformersPyTorch.ipynb)
 * [Transformery v TensorFlow](TransformersTF.ipynb)
 
 ## Závěr
 
-V této lekci jste se naučili o transformerech a mechanismech pozornosti, což jsou základní nástroje v NLP. Existuje mnoho variant architektur transformeru, včetně BERT, DistilBERT, BigBird, OpenGPT3 a dalších, které lze jemně ladit. Balíček [HuggingFace](https://github.com/huggingface/) poskytuje repozitář pro trénování mnoha z těchto architektur s použitím PyTorch i TensorFlow.
+V této lekci jste se seznámili s transformery a mechanismy pozornosti, což jsou základní nástroje výbavy NLP. Existuje mnoho variant architektur Transformerů, včetně BERT, DistilBERT, BigBird, GPT a dalších, které lze doladit. Balíček [HuggingFace](https://github.com/huggingface/) poskytuje repozitář pro trénování mnoha těchto architektur pomocí PyTorch. Transformers v5 již TensorFlow nepodporuje, proto [Notebook TensorFlow](TransformersTF.ipynb) implementuje blok transformeru pomocí Keras a nepoužívá modely Hugging Face.
 
 ## 🚀 Výzva
 
 ## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-* [Blogový příspěvek](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), vysvětlující klasický článek [Attention is all you need](https://arxiv.org/abs/1706.03762) o transformerech.
-* [Série blogových příspěvků](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) o transformerech, vysvětlující architekturu podrobně.
+* [Blogový příspěvek](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), který vysvětluje klasický článek [Attention is all you need](https://arxiv.org/abs/1706.03762) o transformerech.
+* [Série blogových příspěvků](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) o transformerech, která podrobně vysvětluje architekturu.
 
-## [Úkol](assignment.md)
+## [Zadání](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

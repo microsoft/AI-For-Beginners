@@ -1,6 +1,6 @@
 # Computer Vision
 
-![Summary of Computer Vision content in a doodle](../../../../translated_images/pcm/ai-computervision.6506ebebac3fbf76.webp)
+![Summary of wetin dey inside Computer Vision, shown for one doodle](../../../../translated_images/pcm/ai-computervision.6506ebebac3fbf76.webp)
 
 For dis section, we go learn about:
 
@@ -11,10 +11,11 @@ For dis section, we go learn about:
 * [Generative Adversarial Networks](10-GANs/README.md)
 * [Object Detection](11-ObjectDetection/README.md)
 * [Semantic Segmentation](12-Segmentation/README.md)
+* [Optional: make and edit images wit one MAI image model](X1-MAIVision/README.md) (dem host am, e cost money, and dem test am live on one model on 2026-12-11)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu wey you dey see na AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do am. Even though we dey try make sure say e correct, abeg make you sabi say machine translation fit get mistake or no dey accurate well. Di original docu wey dey di native language na di main correct source. For important mata, e good make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

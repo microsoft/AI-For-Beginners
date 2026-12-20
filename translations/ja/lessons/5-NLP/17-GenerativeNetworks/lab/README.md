@@ -1,14 +1,18 @@
-# RNNを使用した単語レベルのテキスト生成
+# RNNを使った単語レベルのテキスト生成
 
-[AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners)からの課題。
+ラボ課題： [AI for Beginners カリキュラム](https://github.com/microsoft/ai-for-beginners).
 
 ## 課題
 
-このラボでは、任意の本を選び、それをデータセットとして使用して単語レベルのテキスト生成器を訓練する必要があります。
+このラボでは、任意の本を用意し、それをデータセットとして使って単語レベルのテキスト生成器を学習させます。
 
 ## データセット
 
-どの本でも使用可能です。無料のテキストは[Project Gutenberg](https://www.gutenberg.org/)でたくさん見つけることができます。例えば、ルイス・キャロルの[不思議の国のアリス](https://www.gutenberg.org/files/11/11-0.txt)への直接リンクがあります。
+好きな本を使ってかまいません。無料のテキストは次のサイトでたくさん見つかります [プロジェクト・グーテンベルク](https://www.gutenberg.org/)。たとえば、こちらが直接リンクしている作品は [不思議の国のアリス](https://www.gutenberg.org/files/11/11-0.txt)) ルイス・キャロル著です。
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な表現が含まれる可能性があることをご承知おきください。元の言語で記載された文書が公式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳をお勧めします。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

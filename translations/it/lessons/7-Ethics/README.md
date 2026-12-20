@@ -1,43 +1,47 @@
-# AI Etica e Responsabile
+# IA etica e responsabile
 
-Hai quasi terminato questo corso e spero che ormai tu abbia chiaramente compreso che l'AI si basa su una serie di metodi matematici formali che ci permettono di trovare relazioni nei dati e di addestrare modelli per replicare alcuni aspetti del comportamento umano. In questo momento storico, consideriamo l'AI uno strumento molto potente per estrarre schemi dai dati e applicarli per risolvere nuovi problemi.
+Hai quasi terminato questo corso e spero che ormai ti sia chiaro che l'IA si basa su una serie di metodi matematici formali che ci consentono di individuare relazioni nei dati e addestrare modelli per replicare alcuni aspetti del comportamento umano. In questo momento storico, consideriamo l'IA uno strumento molto potente per estrarre schemi dai dati e applicarli alla soluzione di nuovi problemi.
 
-## [Quiz pre-lezione](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Quiz pre-lezione](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-Tuttavia, nella fantascienza spesso vediamo storie in cui l'AI rappresenta un pericolo per l'umanità. Di solito queste storie ruotano attorno a una sorta di ribellione dell'AI, quando l'AI decide di confrontarsi con gli esseri umani. Questo implica che l'AI abbia una sorta di emozione o possa prendere decisioni impreviste dai suoi sviluppatori.
+Tuttavia, nella fantascienza vediamo spesso storie in cui l'IA rappresenta un pericolo per l'umanità. Di solito, queste storie ruotano attorno a una sorta di ribellione dell'IA, in cui l'IA decide di affrontare gli esseri umani. Ciò implica che l'IA abbia una qualche forma di emozione o possa prendere decisioni impreviste per i suoi sviluppatori.
 
-Il tipo di AI che abbiamo studiato in questo corso non è altro che una grande aritmetica matriciale. È uno strumento molto potente per aiutarci a risolvere i nostri problemi e, come qualsiasi altro strumento potente, può essere usato per scopi buoni o cattivi. È importante sottolineare che può essere *mal utilizzato*.
+I rischi reali sono più comuni. Molti modelli di questo corso usano calcoli numerici per apprendere schemi, mentre altri sistemi di IA usano regole simboliche. Entrambi i tipi possono causare danni se usati impropriamente o a causa di errori e scelte di progettazione, anche quando nessuno intende causare danni.
 
-## Principi di AI Responsabile
+## Principi di IA responsabile
 
-Per evitare questo uso improprio, accidentale o intenzionale, Microsoft stabilisce i [Principi di AI Responsabile](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). I seguenti concetti sono alla base di questi principi:
+Per evitare un uso improprio, accidentale o intenzionale, dell'IA, Microsoft enuncia gli importanti [Principi di IA responsabile](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). I sei principi sono:
 
-* **Equità** è legata al problema importante dei *bias nei modelli*, che possono essere causati dall'uso di dati di addestramento distorti. Ad esempio, quando cerchiamo di prevedere la probabilità che una persona ottenga un lavoro come sviluppatore software, il modello potrebbe dare una preferenza maggiore ai maschi, semplicemente perché il dataset di addestramento era probabilmente orientato verso un pubblico maschile. Dobbiamo bilanciare attentamente i dati di addestramento e investigare il modello per evitare bias e assicurarci che il modello prenda in considerazione caratteristiche più rilevanti.
-* **Affidabilità e Sicurezza**. Per loro natura, i modelli di AI possono commettere errori. Una rete neurale restituisce probabilità, e dobbiamo tenerne conto quando prendiamo decisioni. Ogni modello ha una certa precisione e richiamo, e dobbiamo comprenderlo per prevenire i danni che un consiglio errato può causare.
-* **Privacy e Sicurezza** hanno alcune implicazioni specifiche per l'AI. Ad esempio, quando utilizziamo alcuni dati per addestrare un modello, questi dati diventano in qualche modo "integrati" nel modello. Da un lato, ciò aumenta la sicurezza e la privacy, dall'altro dobbiamo ricordare quali dati sono stati utilizzati per l'addestramento del modello.
-* **Inclusività** significa che non stiamo costruendo AI per sostituire le persone, ma piuttosto per potenziarle e rendere il nostro lavoro più creativo. È anche legata all'equità, perché quando si tratta di comunità sottorappresentate, la maggior parte dei dataset che raccogliamo tende ad essere distorta, e dobbiamo assicurarci che queste comunità siano incluse e gestite correttamente dall'AI.
-* **Trasparenza**. Questo include assicurarsi che sia sempre chiaro quando viene utilizzata l'AI. Inoltre, ove possibile, vogliamo utilizzare sistemi di AI che siano *interpretabili*.
-* **Responsabilità**. Quando i modelli di AI prendono delle decisioni, non è sempre chiaro chi sia responsabile di quelle decisioni. Dobbiamo assicurarci di comprendere dove risiede la responsabilità delle decisioni dell'AI. Nella maggior parte dei casi, vorremmo includere esseri umani nel processo decisionale per le decisioni importanti, in modo che siano le persone a essere ritenute responsabili.
+* **Equità**: I sistemi di IA dovrebbero trattare tutte le persone in modo equo. Un modello di selezione del personale addestrato su decisioni passate può ripetere le discriminazioni del passato. Verifica i dati di addestramento e i risultati per i diversi gruppi di persone e coinvolgi le persone interessate. Il solo bilanciamento dei dati non rende equo un sistema.
+* **Affidabilità e sicurezza**: I sistemi di IA dovrebbero funzionare in modo affidabile e sicuro. I modelli commettono errori e possono comportarsi diversamente con dati che non somigliano a quelli su cui sono stati testati. Testa il modello nell'ambiente in cui verrà utilizzato. Rifletti su come potrebbe non funzionare e aggiungi misure di sicurezza adeguate ai possibili danni. Il punteggio di un modello non corrisponde sempre a una probabilità reale: un modello che dichiara di essere «sicuro al 90%» potrebbe avere ragione meno del 90% delle volte.
+* **Privacy e sicurezza**: I sistemi di IA dovrebbero essere sicuri e rispettare la privacy. Un modello può memorizzare parti dei dati di addestramento e rivelarle in seguito. Raccogli solo i dati sensibili necessari, controlla chi può accedervi e valuta i rischi durante l'intero ciclo di vita del sistema. Addestrare un modello sui dati non rende quei dati privati.
+* **Inclusività**: I sistemi di IA dovrebbero dare a tutti la possibilità di agire e coinvolgere ogni persona, indipendentemente dalle sue origini. Quando progetti e testi un sistema, coinvolgi persone con esigenze e origini diverse, comprese le persone con disabilità. Verifica che sia accessibile e funzioni bene per i gruppi rappresentati raramente nei dati.
+* **Trasparenza**: I sistemi di IA dovrebbero essere comprensibili. Informa le persone quando viene utilizzata l'IA, a cosa serve e quali sono i suoi limiti. Un modello interpretabile è un modello di cui le persone possono spiegare le decisioni. Questo è utile, ma non dimostra di per sé che un sistema sia sicuro o equo.
+* **Responsabilità**: Le persone dovrebbero essere responsabili dei sistemi di IA. Stabilisci quali persone e organizzazioni sono responsabili delle decisioni, del monitoraggio e della risoluzione dei problemi. La supervisione umana funziona solo quando le persone coinvolte hanno l'autorità di contestare o correggere un risultato. Aggiungere una persona a un flusso di lavoro non basta.
 
-## Strumenti per AI Responsabile
+## Strumenti per un'IA responsabile
 
 Microsoft ha sviluppato il [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) che contiene una serie di strumenti:
 
-* Interpretability Dashboard (InterpretML)
-* Fairness Dashboard (FairLearn)
-* Error Analysis Dashboard
-* Responsible AI Dashboard che include:
+* Dashboard di interpretabilità (InterpretML)
+* Dashboard di equità (FairLearn)
+* Dashboard di analisi degli errori
+* Dashboard di IA responsabile che include
 
-   - EconML - uno strumento per l'Analisi Causale, che si concentra sulle domande "cosa succederebbe se"
-   - DiCE - uno strumento per l'Analisi Controfattuale che ti permette di vedere quali caratteristiche devono essere modificate per influenzare la decisione del modello
+   - EconML - strumento per l'analisi causale, incentrato sulle domande ipotetiche
+   - DiCE - strumento per l'analisi controfattuale che permette di vedere quali caratteristiche devono essere modificate per influire sulla decisione del modello
 
-Per ulteriori informazioni sull'etica dell'AI, visita [questa lezione](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) nel curriculum di Machine Learning che include esercizi.
+Per ulteriori informazioni sull'etica dell'IA, visita [questa lezione](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) del programma di studi sul Machine Learning, che include esercitazioni.
 
-## Revisione e Studio Autonomo
+## Ripasso e studio autonomo
 
-Segui questo [Percorso di Apprendimento](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste) per approfondire i principi di AI responsabile.
+Segui questo [modulo Learn](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) per saperne di più sull'IA responsabile.
 
-## [Quiz post-lezione](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche potrebbero contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un esperto umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

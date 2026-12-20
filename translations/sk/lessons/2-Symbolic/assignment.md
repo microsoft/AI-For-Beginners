@@ -1,6 +1,10 @@
-# Vytvorenie ontológie
+# Vytvorte ontológiu
 
-Vytvorenie znalostnej bázy spočíva v kategorizácii modelu, ktorý reprezentuje fakty o určitej téme. Vyberte si tému - napríklad osobu, miesto alebo vec - a potom vytvorte model tejto témy. Použite niektoré z techník a stratégií na tvorbu modelov, ktoré sú popísané v tejto lekcii. Príkladom by mohlo byť vytvorenie ontológie obývačky s nábytkom, osvetlením a podobne. Ako sa obývačka líši od kuchyne? Kúpeľne? Ako viete, že ide o obývačku a nie o jedáleň? Použite [Protégé](https://protege.stanford.edu/) na vytvorenie svojej ontológie.
+Budovanie znalostnej bázy spočíva v kategorizácii modelu, ktorý predstavuje fakty o určitej téme. Vyberte si tému – napríklad osobu, miesto alebo vec – a potom vytvorte model tejto témy. Použite niektoré z techník a stratégií tvorby modelov opísaných v tejto lekcii. Príkladom môže byť vytvorenie ontológie obývacej izby s nábytkom, svetlami a podobne. Čím sa obývacia izba líši od kuchyne? Od kúpeľne? Ako zistíte, že ide o obývaciu izbu, a nie o jedáleň? Použite [Protégé](https://protege.stanford.edu/) na vytvorenie ontológie.
 
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

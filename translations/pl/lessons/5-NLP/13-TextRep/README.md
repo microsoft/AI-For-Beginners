@@ -1,76 +1,80 @@
-# Reprezentowanie tekstu jako tensory
+# Reprezentowanie tekstu jako tensorów
 
-## [Pre-quiz przed wykładem](https://ff-quizzes.netlify.app/en/ai/quiz/25)
+## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ai/quiz/25)
 
 ## Klasyfikacja tekstu
 
-W pierwszej części tego rozdziału skupimy się na zadaniu **klasyfikacji tekstu**. Wykorzystamy zbiór danych [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset), który zawiera artykuły prasowe, takie jak poniższy:
+W pierwszej części tej sekcji skupimy się na **zadaniu klasyfikacji tekstu** . Użyjemy zbioru danych [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) , który zawiera artykuły prasowe, takie jak poniższy:
 
-* Kategoria: Nauka/Technologia
-* Tytuł: Firma z Kentucky zdobywa grant na badanie peptydów (AP)
-* Treść: AP - Firma założona przez badacza chemii z Uniwersytetu w Louisville zdobyła grant na rozwój...
+* Kategoria: Nauki/ścisłe/Technologia
+* Tytuł: Firma z Kentucky otrzymuje grant na badania nad peptydami (AP)
+* Treść: AP — Firma założona przez badacza chemii na University of Louisville otrzymała grant na opracowanie...
 
-Naszym celem będzie sklasyfikowanie artykułu prasowego do jednej z kategorii na podstawie tekstu.
+Naszym celem będzie sklasyfikowanie wiadomości w jednej z kategorii na podstawie jej tekstu.
 
 ## Reprezentowanie tekstu
 
-Aby rozwiązywać zadania związane z przetwarzaniem języka naturalnego (NLP) za pomocą sieci neuronowych, musimy znaleźć sposób na reprezentowanie tekstu jako tensory. Komputery już teraz reprezentują znaki tekstowe jako liczby, które mapują na czcionki na ekranie, używając kodowań takich jak ASCII czy UTF-8.
+Jeśli chcemy rozwiązywać zadania z przetwarzania języka naturalnego ((NLP)) za pomocą sieci neuronowych, potrzebujemy sposobu na reprezentowanie tekstu jako tensorów. Komputery już teraz przedstawiają znaki tekstowe jako liczby, które za pomocą kodowań takich jak ASCII lub UTF-8 są mapowane na czcionki wyświetlane na ekranie.
 
-<img alt="Obraz przedstawiający diagram mapujący znak na reprezentację ASCII i binarną" src="../../../../../translated_images/pl/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
+<img alt="Image showing diagram mapping a character to an ASCII and binary representation" src="../../../../../translated_images/pl/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
 
 > [Źródło obrazu](https://www.seobility.net/en/wiki/ASCII)
 
-Jako ludzie rozumiemy, co każdy znak **reprezentuje** i jak wszystkie znaki łączą się, tworząc słowa w zdaniu. Jednak komputery same w sobie nie mają takiego zrozumienia, a sieć neuronowa musi nauczyć się znaczenia podczas treningu.
+Jako ludzie rozumiemy, co reprezentuje każda litera **i co oznacza**, oraz jak wszystkie znaki łączą się, tworząc słowa zdania. Komputery same z siebie nie mają jednak takiego rozumienia, więc sieć neuronowa musi nauczyć się znaczenia podczas treningu.
 
-Dlatego możemy używać różnych podejść do reprezentowania tekstu:
+Dlatego do reprezentowania tekstu możemy zastosować różne podejścia:
 
-* **Reprezentacja na poziomie znaków**, gdzie tekst reprezentujemy, traktując każdy znak jako liczbę. Zakładając, że mamy *C* różnych znaków w naszym korpusie tekstowym, słowo *Hello* byłoby reprezentowane jako tensor 5x*C*. Każda litera odpowiadałaby kolumnie tensora w kodowaniu one-hot.
-* **Reprezentacja na poziomie słów**, w której tworzymy **słownik** wszystkich słów w naszym tekście, a następnie reprezentujemy słowa za pomocą kodowania one-hot. To podejście jest nieco lepsze, ponieważ każda litera sama w sobie nie ma dużego znaczenia, a używając wyższych poziomów semantycznych - słów - upraszczamy zadanie dla sieci neuronowej. Jednak ze względu na dużą wielkość słownika musimy radzić sobie z tensorami o wysokiej wymiarowości i dużej rzadkości.
+* **Reprezentacja na poziomie znaków**, — reprezentujemy tekst, traktując każdy znak jako liczbę. Jeśli w naszym korpusie tekstowym mamy *C* różnych znaków, słowo *Hello* zostałoby przedstawione jako tensor 5x*C* . Każda litera odpowiadałaby kolumnie tensora w kodowaniu one-hot.
+* **Reprezentacja na poziomie słów**, — tworzymy **słownik** wszystkich słów w tekście, a następnie przedstawiamy je za pomocą kodowania one-hot. To podejście jest nieco lepsze, ponieważ każda litera z osobna nie ma większego znaczenia, a użycie pojęć semantycznych wyższego poziomu — słów — upraszcza zadanie sieci neuronowej. Jednak ze względu na duży rozmiar słownika musimy radzić sobie z rzadkimi tensorami o wysokim wymiarze.
 
-Niezależnie od wybranej reprezentacji, najpierw musimy przekształcić tekst w sekwencję **tokenów**, gdzie jeden token to znak, słowo lub czasami nawet część słowa. Następnie konwertujemy token na liczbę, zazwyczaj używając **słownika**, a tę liczbę można wprowadzić do sieci neuronowej za pomocą kodowania one-hot.
+Niezależnie od sposobu reprezentacji najpierw musimy przekształcić tekst w sekwencję **tokenów**, , z których każdy może być znakiem, słowem, a czasem nawet częścią słowa. Następnie przekształcamy token w liczbę, zazwyczaj korzystając ze **słownika**, , a tę liczbę można podać na wejście sieci neuronowej za pomocą kodowania one-hot.
 
-## N-Gramy
+## N-gramy
 
-W języku naturalnym precyzyjne znaczenie słów można określić tylko w kontekście. Na przykład znaczenia *sieć neuronowa* i *sieć rybacka* są zupełnie różne. Jednym ze sposobów uwzględnienia tego jest budowanie modelu na parach słów i traktowanie par słów jako oddzielnych tokenów słownika. W ten sposób zdanie *Lubię chodzić na ryby* będzie reprezentowane przez następującą sekwencję tokenów: *Lubię chodzić*, *chodzić na*, *na ryby*. Problem z tym podejściem polega na tym, że rozmiar słownika znacznie rośnie, a kombinacje takie jak *na ryby* i *na zakupy* są reprezentowane przez różne tokeny, które nie dzielą żadnego podobieństwa semantycznego mimo tego samego czasownika.
+W języku naturalnym dokładne znaczenie słów można określić tylko na podstawie kontekstu. Na przykład znaczenia wyrażeń *sieć neuronowa* i *sieć rybacka* są zupełnie różne. Jednym ze sposobów uwzględnienia tego jest zbudowanie modelu na parach słów i potraktowanie ich jako oddzielnych tokenów słownika. W ten sposób zdanie *I like to go fishing* zostanie przedstawione jako następująca sekwencja tokenów: *I like*, *like to*, *to go*, *go fishing*. Problem z tym podejściem polega na tym, że rozmiar słownika znacznie rośnie, a kombinacje takie jak *go fishing* i *go shopping* są reprezentowane przez różne tokeny, które nie mają ze sobą żadnego podobieństwa semantycznego, mimo że zawierają ten sam czasownik.  
 
-W niektórych przypadkach możemy rozważyć użycie tri-gramów — kombinacji trzech słów. Takie podejście nazywane jest **n-gramami**. Warto również używać n-gramów w reprezentacji na poziomie znaków, gdzie n-gramy będą mniej więcej odpowiadać różnym sylabom.
+W niektórych przypadkach możemy również użyć tri-gramów — kombinacji trzech słów. Takie podejście często nazywa się **n-gramami**. . Warto też stosować n-gramy w reprezentacji na poziomie znaków; w takim przypadku będą one w przybliżeniu odpowiadać różnym sylabom.
 
-## Bag-of-Words i TF/IDF
+## Model worka słów i TF/IDF
 
-Podczas rozwiązywania zadań takich jak klasyfikacja tekstu musimy być w stanie reprezentować tekst za pomocą jednego wektora o stałym rozmiarze, który będzie używany jako wejście do końcowego klasyfikatora gęstego. Jednym z najprostszych sposobów na to jest połączenie wszystkich indywidualnych reprezentacji słów, np. przez ich dodanie. Jeśli dodamy kodowania one-hot każdego słowa, otrzymamy wektor częstotliwości, pokazujący, ile razy każde słowo pojawia się w tekście. Taka reprezentacja tekstu nazywana jest **bag-of-words** (BoW).
+Rozwiązując zadania takie jak klasyfikacja tekstu, musimy umieć przedstawić tekst za pomocą wektora o stałym rozmiarze, który wykorzystamy jako dane wejściowe dla końcowego klasyfikatora gęstego. Jednym z najprostszych sposobów jest połączenie reprezentacji poszczególnych słów, na przykład przez ich dodanie. Jeśli dodamy kodowania one-hot każdego słowa, otrzymamy wektor częstości określający, ile razy każde słowo występuje w tekście. Taką reprezentację tekstu nazywamy **modelem worka słów** ((BoW)).
 
 <img src="../../../../../translated_images/pl/bow.3811869cff59368d.webp" width="90%"/>
 
-> Obraz autorstwa autora
+> Obraz autora
 
-BoW zasadniczo reprezentuje, które słowa pojawiają się w tekście i w jakich ilościach, co może być dobrym wskaźnikiem tego, o czym jest tekst. Na przykład artykuł prasowy o polityce prawdopodobnie zawiera słowa takie jak *prezydent* i *kraj*, podczas gdy publikacja naukowa może zawierać słowa takie jak *zderzacz*, *odkryto*, itd. Zatem częstotliwości słów mogą w wielu przypadkach być dobrym wskaźnikiem treści tekstu.
+Model BoW zasadniczo pokazuje, które słowa występują w tekście i jak często, co może być dobrą wskazówką dotyczącą jego tematyki. Na przykład w artykule o polityce prawdopodobnie pojawią się takie słowa jak *prezydent* i *kraj*, , podczas gdy w publikacji naukowej znajdziemy raczej słowa takie jak *zderzacz*, *odkryty*, itp. Częstości słów mogą więc być dobrą wskazówką dotyczącą treści tekstu.
 
-Problem z BoW polega na tym, że pewne powszechne słowa, takie jak *i*, *jest*, itd., pojawiają się w większości tekstów i mają najwyższe częstotliwości, maskując słowa, które są naprawdę ważne. Możemy obniżyć znaczenie tych słów, uwzględniając częstotliwość, z jaką słowa występują w całej kolekcji dokumentów. To jest główna idea podejścia TF/IDF, które jest szczegółowo omówione w notatnikach dołączonych do tej lekcji.
+Problem z modelem BoW polega na tym, że niektóre często występujące słowa, takie jak *i*, *jest*, itp., pojawiają się w większości tekstów i mają najwyższą częstość, przez co przesłaniają słowa naprawdę istotne. Możemy zmniejszyć wagę tych słów, uwzględniając częstość ich występowania w całym zbiorze dokumentów. To główna idea podejścia TF/IDF, które omówiono dokładniej w notatnikach dołączonych do tej lekcji.
 
-Jednak żadne z tych podejść nie jest w stanie w pełni uwzględnić **semantyki** tekstu. Potrzebujemy bardziej zaawansowanych modeli sieci neuronowych, aby to zrobić, co omówimy później w tym rozdziale.
+Żadne z tych podejść nie pozwala jednak w pełni uwzględnić **semantyki** tekstu. Potrzebujemy do tego bardziej zaawansowanych modeli sieci neuronowych, które omówimy w dalszej części tej sekcji.
 
-## ✍️ Ćwiczenia: Reprezentacja tekstu
+## ✍️ Ćwiczenia: reprezentacja tekstu
 
-Kontynuuj naukę w poniższych notatnikach:
+Kontynuuj naukę, korzystając z następujących notatników:
 
 * [Reprezentacja tekstu w PyTorch](TextRepresentationPyTorch.ipynb)
 * [Reprezentacja tekstu w TensorFlow](TextRepresentationTF.ipynb)
 
 ## Podsumowanie
 
-Do tej pory poznaliśmy techniki, które mogą dodawać wagę częstotliwości do różnych słów. Nie są one jednak w stanie reprezentować znaczenia ani kolejności. Jak powiedział słynny językoznawca J. R. Firth w 1935 roku: "Pełne znaczenie słowa zawsze jest kontekstowe, a żadna analiza znaczenia poza kontekstem nie może być traktowana poważnie." W dalszej części kursu nauczymy się, jak uchwycić informacje kontekstowe z tekstu za pomocą modelowania języka.
+Dotychczas poznaliśmy techniki, które mogą przypisywać różne wagi słowom na podstawie ich częstości. Nie potrafią one jednak reprezentować znaczenia ani kolejności. Jak powiedział słynny lingwista J. R. Firth w 1935 roku: „Pełne znaczenie słowa zawsze zależy od kontekstu, a żadnego badania znaczenia poza kontekstem nie można traktować poważnie”. W dalszej części kursu dowiemy się, jak uchwycić informacje kontekstowe w tekście za pomocą modelowania języka.
 
 ## 🚀 Wyzwanie
 
-Wypróbuj inne ćwiczenia, korzystając z bag-of-words i różnych modeli danych. Możesz zainspirować się tym [konkursem na Kaggle](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
+Wypróbuj inne ćwiczenia wykorzystujące model worka słów i różne modele danych. Inspiracją może być ta [konkurencja na Kaggle](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
 
 ## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ai/quiz/26)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Ćwicz swoje umiejętności z technikami osadzania tekstu i bag-of-words na [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
+Ćwicz umiejętności korzystania z wektorów osadzeń tekstu i technik worka słów na [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
 
-## [Zadanie: Notatniki](assignment.md)
+## [Zadanie: notatniki](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

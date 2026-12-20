@@ -1,24 +1,26 @@
-# Classificação Multi-Classe com Perceptron
+# Classificação multiclasse com perceptrão
 
-Trabalho prático do [Currículo de IA para Iniciantes](https://github.com/microsoft/ai-for-beginners).
+Trabalho prático do [Currículo de IA para principiantes](https://github.com/microsoft/ai-for-beginners).
 
 ## Tarefa
 
-Usando o código que desenvolvemos nesta lição para classificação binária de dígitos manuscritos do MNIST, crie um classificador multi-classe que seja capaz de reconhecer qualquer dígito. Calcule a precisão da classificação nos conjuntos de dados de treino e teste, e apresente a matriz de confusão.
+Utilizando o código que desenvolvemos nesta lição para a classificação binária de algarismos manuscritos do MNIST, crie um classificador multiclasse capaz de reconhecer qualquer algarismo. Calcule a precisão da classificação nos conjuntos de treino e de teste e imprima a matriz de confusão.
 
-## Dicas
+## Sugestões
 
-1. Para cada dígito, crie um conjunto de dados para um classificador binário de "este dígito vs. todos os outros dígitos".
-1. Treine 10 perceptrons diferentes para classificação binária (um para cada dígito).
-1. Defina uma função que classifique um dígito de entrada.
+1. Para cada algarismo, crie um conjunto de dados para um classificador binário de «este algarismo vs. todos os outros»
+1. Treine 10 perceptrões diferentes para classificação binária (um para cada algarismo)
+1. Defina uma função que classifique um algarismo de entrada
 
-> **Dica**: Se combinarmos os pesos de todos os 10 perceptrons numa única matriz, deveremos ser capazes de aplicar todos os 10 perceptrons aos dígitos de entrada através de uma única multiplicação de matrizes. O dígito mais provável pode então ser encontrado simplesmente aplicando a operação `argmax` ao resultado.
+> **Sugestão**: Se combinarmos os pesos de todos os 10 perceptrões numa única matriz, deveremos conseguir aplicar os 10 perceptrões aos algarismos de entrada através de uma única multiplicação de matrizes. O algarismo mais provável pode então ser encontrado aplicando apenas `argmax` a operação à saída.
 
-## Notebook Inicial
+## Iniciar o Notebook
 
-Comece o trabalho prático abrindo [PerceptronMultiClass.ipynb](PerceptronMultiClass.ipynb)
+Comece o laboratório abrindo [PerceptronMultiClass.ipynb](PerceptronMultiClass.ipynb)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante ter em conta que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

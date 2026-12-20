@@ -1,68 +1,76 @@
 # Embeddings
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/27)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/27)
 
-Tulipokuwa tunafundisha classifiers kwa kutumia BoW au TF/IDF, tulikuwa tunafanya kazi na vectors za maneno zenye vipimo vingi (high-dimensional) zenye urefu `vocab_size`, na tulikuwa tunabadilisha vectors za uwakilishi wa nafasi (positional representation) zenye vipimo vichache kuwa uwakilishi wa sparse one-hot. Hata hivyo, uwakilishi huu wa one-hot si wa ufanisi wa kumbukumbu. Zaidi ya hayo, kila neno linachukuliwa kuwa huru kutoka kwa mengine, yaani vectors za one-hot hazionyeshi uhusiano wa kimaana kati ya maneno.
+Tulipofundisha viainishaji kulingana na BoW au TF/IDF, tulitumia vekta za maneno zenye vipimo vingi, zenye urefu wa `vocab_size`, na tulibadilisha waziwazi kutoka kwenye vekta za uwakilishaji wa nafasi zenye vipimo vichache hadi kwenye uwakilishaji wa sparse wa one-hot. Hata hivyo, uwakilishaji huu wa one-hot hautumii kumbukumbu kwa ufanisi. Zaidi ya hayo, kila neno hushughulikiwa kivyake, yaani, vekta zilizosimbwa kwa one-hot hazionyeshi mfanano wowote wa kisemantiki kati ya maneno.
 
-Wazo la **embedding** ni kuwakilisha maneno kwa vectors zenye vipimo vichache na zenye density, ambazo kwa namna fulani zinaonyesha maana ya neno. Tutajadili baadaye jinsi ya kujenga embeddings za maneno zenye maana, lakini kwa sasa wazo ni kufikiria embeddings kama njia ya kupunguza vipimo vya vector ya neno.
+Wazo la **embedding** ni kuwakilisha maneno kwa kutumia vekta zenye vipimo vichache na zilizojaa, ambazo kwa namna fulani huakisi maana ya kisemantiki ya neno. Baadaye tutajadili jinsi ya kuunda embeddings za maneno zenye maana, lakini kwa sasa tufikirie embeddings kama njia ya kupunguza vipimo vya vekta ya neno.
 
-Kwa hivyo, safu ya embedding itachukua neno kama ingizo, na kutoa vector ya matokeo yenye `embedding_size` maalum. Kwa namna fulani, ni sawa na safu ya `Linear`, lakini badala ya kuchukua vector ya one-hot, itaweza kuchukua namba ya neno kama ingizo, ikituwezesha kuepuka kuunda vectors kubwa za one-hot.
+Kwa hiyo, safu ya embedding huchukua neno kama ingizo, na kutoa vekta ya matokeo yenye ukubwa uliobainishwa `embedding_size`. Kwa namna fulani, inafanana sana na safu ya `Linear` , lakini badala ya kuchukua vekta iliyosimbwa kwa one-hot, itaweza kuchukua nambari ya neno kama ingizo, hivyo kutuwezesha kuepuka kuunda vekta kubwa zilizosimbwa kwa one-hot.
 
-Kwa kutumia safu ya embedding kama safu ya kwanza katika mtandao wetu wa classifier, tunaweza kubadilisha kutoka bag-of-words kwenda kwenye **embedding bag** model, ambapo tunabadilisha kila neno katika maandishi yetu kuwa embedding inayolingana, kisha tunahesabu kazi ya jumla juu ya embeddings hizo zote, kama vile `sum`, `average` au `max`.  
+Kwa kutumia safu ya embedding kama safu ya kwanza katika mtandao wetu wa kiainishaji, tunaweza kubadili kutoka kwenye bag-of-words hadi kwenye modeli ya **embedding bag** , ambapo kwanza tunabadilisha kila neno katika maandishi yetu kuwa embedding inayolingana, kisha tunakokotoa kitendakazi cha jumla juu ya embeddings hizo zote, kama vile `sum`, `average` au `max`.  
 
-![Picha inayoonyesha classifier ya embedding kwa maneno matano ya mfululizo.](../../../../../translated_images/sw/embedding-classifier-example.b77f021a7ee67eee.webp)
+![Picha inayoonyesha kiainishaji cha embedding cha maneno matano ya mfuatano.](../../../../../translated_images/sw/embedding-classifier-example.b77f021a7ee67eee.webp)
 
 > Picha na mwandishi
 
 ## ✍️ Mazoezi: Embeddings
 
-Endelea kujifunza katika daftari zifuatazo:
-* [Embeddings with PyTorch](EmbeddingsPyTorch.ipynb)
-* [Embeddings TensorFlow](EmbeddingsTF.ipynb)
+Endelea kujifunza kwenye madaftari yafuatayo:
+* [Embeddings kwa kutumia PyTorch](EmbeddingsPyTorch.ipynb)
+* [Embeddings kwa kutumia TensorFlow](EmbeddingsTF.ipynb)
 
-## Semantic Embeddings: Word2Vec
+## Embeddings za Kisemantiki: Word2Vec
 
-Ingawa safu ya embedding ilijifunza kuwakilisha maneno kwa vectors, uwakilishi huu haukuwa na maana ya kimaana sana. Ingekuwa vizuri kujifunza uwakilishi wa vector ambapo maneno yanayofanana au visawe vinahusiana na vectors zilizo karibu kwa umbali wa vector fulani (mfano, umbali wa Euclidean).
+Ingawa safu ya embedding ilijifunza kupangia maneno uwakilishaji wa vekta, uwakilishaji huu haukuwa na maana nyingi za kisemantiki. Ingekuwa vyema kujifunza uwakilishaji wa vekta ambao maneno yanayofanana au visawe vyake vinawakilishwa na vekta zilizo karibu katika kipimo fulani cha umbali wa vekta (k.m. umbali wa Euclidean).
 
-Ili kufanya hivyo, tunahitaji kufundisha awali (pre-train) mfano wetu wa embedding kwenye mkusanyiko mkubwa wa maandishi kwa njia maalum. Njia moja ya kufundisha semantic embeddings inaitwa [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Inategemea miundo miwili mikuu inayotumika kuzalisha uwakilishi wa maneno uliosambazwa:
+Ili kufanya hivyo, tunahitaji kufundisha awali modeli yetu ya embedding kwa kutumia mkusanyiko mkubwa wa maandishi kwa njia maalumu. Njia moja ya kufundisha embeddings za kisemantiki inaitwa [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Inategemea usanifu mkuu miwili inayotumiwa kutoa uwakilishaji uliosambazwa wa maneno:
 
- - **Continuous bag-of-words** (CBoW) — katika muundo huu, tunafundisha mfano kutabiri neno kutoka kwa muktadha wa karibu. Tukizingatia ngram $(W_{-2},W_{-1},W_0,W_1,W_2)$, lengo la mfano ni kutabiri $W_0$ kutoka $(W_{-2},W_{-1},W_1,W_2)$.
- - **Continuous skip-gram** ni kinyume cha CBoW. Mfano hutumia dirisha la muktadha wa maneno ya karibu kutabiri neno la sasa.
+ - **Bag-of-words endelevu** (CBoW) — katika usanifu huu, tunafundisha modeli kutabiri neno kutokana na muktadha unaolizunguka. Tukipewa ngram $(W_{-2},W_{-1},W_0,W_1,W_2)$, lengo la modeli ni kutabiri $W_0$ kutokana na $(W_{-2},W_{-1},W_1,W_2)$.
+ - **Skip-gram** hubadilisha kazi ya CBoW: hutumia neno la sasa kutabiri maneno katika muktadha unaolizunguka.
 
-CBoW ni ya haraka, wakati skip-gram ni ya polepole, lakini inafanya kazi bora ya kuwakilisha maneno yasiyo ya kawaida.
+CBoW ni ya haraka zaidi, huku skip-gram ikiwa ya polepole zaidi lakini ikiwakilisha vyema zaidi maneno yasiyotokea mara nyingi.
 
-![Picha inayoonyesha CBoW na Skip-Gram algorithms za kubadilisha maneno kuwa vectors.](../../../../../translated_images/sw/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
+![Picha inayoonyesha algoriti za CBoW na Skip-Gram za kubadilisha maneno kuwa vekta.](../../../../../translated_images/sw/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
-> Picha kutoka [karatasi hii](https://arxiv.org/pdf/1301.3781.pdf)
+> Picha kutoka [makala haya](https://arxiv.org/pdf/1301.3781.pdf)
 
-Embeddings za Word2Vec zilizofundishwa awali (pamoja na mifano mingine kama GloVe) zinaweza pia kutumika badala ya safu ya embedding katika mitandao ya neural. Hata hivyo, tunahitaji kushughulikia misamiati, kwa sababu msamiati uliotumika kufundisha awali Word2Vec/GloVe huenda ukatofautiana na msamiati katika maandishi yetu. Angalia daftari zilizo juu ili kuona jinsi tatizo hili linaweza kutatuliwa.
+Embeddings za Word2Vec zilizofundishwa awali (pamoja na modeli nyingine zinazofanana, kama vile GloVe) pia zinaweza kutumika badala ya safu ya embedding katika mitandao ya neva. Hata hivyo, tunahitaji kushughulikia misamiati, kwa sababu msamiati uliotumika kufundisha awali Word2Vec/na GloVe huenda ukatofautiana na msamiati katika mkusanyiko wetu wa maandishi. Tazama Madaftari yaliyo hapo juu ili kuona jinsi tatizo hili linavyoweza kutatuliwa.
 
-## Contextual Embeddings
+## Embeddings za Kimuktadha
 
-Kikwazo kimoja kikuu cha uwakilishi wa embeddings zilizofundishwa awali kama Word2Vec ni tatizo la kutofautisha maana ya neno. Ingawa embeddings zilizofundishwa awali zinaweza kunasa baadhi ya maana ya maneno katika muktadha, kila maana inayowezekana ya neno huwakilishwa katika embedding moja. Hii inaweza kusababisha matatizo katika mifano ya baadaye, kwa kuwa maneno mengi kama 'play' yana maana tofauti kulingana na muktadha yanayotumika.
+Kizuizi kimoja muhimu cha uwakilishaji wa jadi wa embeddings zilizofundishwa awali, kama vile Word2Vec, ni tatizo la kutofautisha maana za neno. Ingawa embeddings zilizofundishwa awali zinaweza kunasa baadhi ya maana za maneno katika muktadha, kila maana inayowezekana ya neno husimbwa katika embedding ileile. Hili linaweza kusababisha matatizo katika modeli za hatua zinazofuata, kwa kuwa maneno mengi kama neno 'play' huwa na maana tofauti kulingana na muktadha yanapotumika.
 
-Kwa mfano, neno 'play' katika sentensi hizi mbili lina maana tofauti kabisa:
+Kwa mfano, neno 'play' lina maana tofauti kabisa katika sentensi hizi mbili:
 
-- Nilikwenda kwenye **play** katika ukumbi wa michezo.
-- John anataka **play** na marafiki zake.
+- Nilienda kutazama **tamthilia** ukumbini.
+- John anataka **kucheza** na marafiki zake.
 
-Embeddings zilizofundishwa awali zinawakilisha maana zote mbili za neno 'play' katika embedding moja. Ili kushinda kikwazo hiki, tunahitaji kujenga embeddings kulingana na **language model**, ambayo imefundishwa kwenye mkusanyiko mkubwa wa maandishi, na *inajua* jinsi maneno yanavyoweza kuwekwa pamoja katika muktadha tofauti. Kujadili contextual embeddings ni nje ya mada ya mafunzo haya, lakini tutarudi kwao wakati wa kuzungumzia language models baadaye katika kozi.
+Embeddings zilizofundishwa awali hapo juu zinawakilisha maana hizi mbili za neno 'play' katika embedding ileile. Ili kuondokana na kizuizi hiki, tunahitaji kuunda embeddings kulingana na **modeli ya lugha**, ambayo hufundishwa kwa mkusanyiko mkubwa wa maandishi, na *inayojua* jinsi maneno yanavyoweza kuunganishwa katika miktadha tofauti. Kujadili embeddings za kimuktadha hakumo katika upeo wa mafunzo haya, lakini tutazirejelea tutakapozungumzia modeli za lugha baadaye katika kozi.
 
 ## Hitimisho
 
-Katika somo hili, umejifunza jinsi ya kujenga na kutumia safu za embedding katika TensorFlow na Pytorch ili kuonyesha vyema maana ya kimaana ya maneno.
+Katika somo hili, umejifunza jinsi ya kuunda na kutumia safu za embedding katika TensorFlow na Pytorch ili kuakisi vyema zaidi maana za kisemantiki za maneno.
 
 ## 🚀 Changamoto
 
-Word2Vec imetumika kwa matumizi ya kuvutia, ikiwa ni pamoja na kutengeneza mashairi na nyimbo. Angalia [makala hii](https://www.politetype.com/blog/word2vec-color-poems) ambayo inaelezea jinsi mwandishi alitumia Word2Vec kutengeneza mashairi. Tazama [video hii na Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) pia ili kugundua maelezo tofauti ya mbinu hii. Kisha jaribu kutumia mbinu hizi kwenye mkusanyiko wako wa maandishi, labda kutoka Kaggle.
+Word2Vec imetumika katika matumizi ya kuvutia, yakiwemo kutunga mashairi na maneno ya nyimbo. Tazama [makala haya](https://www.politetype.com/blog/word2vec-color-poems) yanayoeleza jinsi mwandishi alivyotumia Word2Vec kutunga mashairi. Pia tazama [video hii ya Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) ili ujifunze maelezo tofauti ya mbinu hii. Kisha jaribu kutumia mbinu hizi kwenye mkusanyiko wako wa maandishi, labda uliopatikana Kaggle.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/28)
+## Ziada ya Hiari: Linganisha Embeddings kwenye Kompyuta Yako
 
-## Tathmini & Kujisomea
+Ikiwa ungependa kuona modeli ya kisasa ya embedding ikilinganishwa na bag of words ya kawaida, jaribu maabara ya hiari ya [Linganisha Embeddings kwa kutumia Modeli ya Ndani](../../X-Extras/X4-Embeddings/README.md) . Huendesha modeli ndogo kwa kutumia Foundry Local kwenye kompyuta yako, haihitaji akaunti wala ufunguo, na hupakua takriban MB 495 tu ikiwa utakubali. Hakuna sehemu nyingine ya kozi inayotegemea maabara hii.
 
-Soma karatasi hii kuhusu Word2Vec: [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/pdf/1301.3781.pdf)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/28)
 
-## [Assignment: Notebooks](assignment.md)
+## Marudio na Kujisomea
+
+Soma makala hii kuhusu Word2Vec: [Ukadiriaji Bora wa Uwakilishaji wa Maneno katika Nafasi ya Vekta](https://arxiv.org/pdf/1301.3781.pdf)
+
+## [Kazi: Madaftari](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

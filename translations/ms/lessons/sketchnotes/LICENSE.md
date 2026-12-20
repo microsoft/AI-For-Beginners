@@ -1,25 +1,25 @@
-Atribusi-KongsiSerupa 4.0 Antarabangsa
+Atribusi-PerkongsianSerupa 4.0 Antarabangsa
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") bukan firma undang-undang dan
-tidak menyediakan perkhidmatan undang-undang atau nasihat undang-undang. Pengedaran
-lesen awam Creative Commons tidak mewujudkan hubungan peguam-pelanggan atau
-hubungan lain. Creative Commons menyediakan lesen dan maklumat berkaitan
-berdasarkan "seadanya". Creative Commons tidak memberi
-jaminan mengenai lesen-lesen, mana-mana bahan yang dilesenkan di bawah
-terma dan syaratnya, atau mana-mana maklumat berkaitan. Creative Commons
-menafikan semua liabiliti untuk kerosakan yang timbul daripada penggunaannya
-sejauh yang boleh dilakukan.
+Creative Commons Corporation ("Creative Commons") bukan firma guaman dan
+tidak menyediakan perkhidmatan guaman atau nasihat undang-undang. Pengedaran
+lesen awam Creative Commons tidak mewujudkan hubungan peguam-anak guam atau
+hubungan lain. Creative Commons menyediakan lesen dan maklumat berkaitannya
+atas dasar "seadanya". Creative Commons tidak memberikan
+jaminan berkenaan lesennya, apa-apa bahan yang dilesenkan di bawah
+terma dan syaratnya, atau apa-apa maklumat berkaitan. Creative Commons
+menafikan semua liabiliti bagi kerosakan yang timbul daripada penggunaannya setakat
+yang dibenarkan sepenuhnya.
 
 Menggunakan Lesen Awam Creative Commons
 
-Lesen awam Creative Commons menyediakan set terma dan syarat standard yang
-boleh digunakan oleh pencipta dan pemegang hak lain untuk berkongsi
-karya asli dan bahan lain yang tertakluk kepada hak cipta
-dan beberapa hak lain tertentu yang ditetapkan dalam lesen awam di bawah. 
-Pertimbangan berikut adalah untuk tujuan maklumat sahaja, tidak
-lengkap, dan tidak menjadi sebahagian daripada lesen kami.
+Lesen awam Creative Commons menyediakan set terma dan
+syarat standard yang boleh digunakan oleh pencipta dan pemegang hak lain untuk berkongsi
+karya asli dan bahan lain yang tertakluk pada hak cipta
+serta hak tertentu yang lain sebagaimana dinyatakan dalam lesen awam di bawah. Perkara-perkara
+berikut adalah untuk tujuan maklumat sahaja, tidak
+menyeluruh dan bukan sebahagian daripada lesen kami.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,90 +54,90 @@ lengkap, dan tidak menjadi sebahagian daripada lesen kami.
 
 =======================================================================
 
-Lesen Awam Creative Commons Atribusi-KongsiSerupa 4.0 Antarabangsa
+Lesen Awam Antarabangsa Atribusi-PerkongsianSerupa 4.0 Creative Commons
+antarabangsa
+
+Dengan melaksanakan Hak Berlesen (yang ditakrifkan di bawah), Anda menerima dan bersetuju
+untuk terikat dengan terma dan syarat Lesen Awam Creative Commons
+Atribusi-PerkongsianSerupa 4.0 Antarabangsa ini ("Lesen
+Awam"). Setakat Lesen Awam ini boleh ditafsirkan sebagai
+kontrak, Anda diberikan Hak Berlesen sebagai balasan atas
+penerimaan Anda terhadap terma dan syarat ini, dan Pemberi Lesen memberikan kepada Anda
+hak tersebut sebagai balasan atas manfaat yang diterima oleh Pemberi Lesen daripada
+menyediakan Bahan Berlesen di bawah terma dan
+syarat ini.
 
 
-untuk terikat oleh terma dan syarat Lesen Awam Creative Commons
-Atribusi-KongsiSerupa 4.0 Antarabangsa ("Lesen Awam"). Sejauh mana Lesen Awam ini
-boleh ditafsirkan sebagai kontrak, Anda diberikan Hak Berlesen sebagai pertimbangan
-penerimaan terma dan syarat ini, dan Pemberi Lesen memberi Anda
-hak tersebut sebagai pertimbangan faedah yang diterima oleh Pemberi Lesen daripada
-menyediakan Bahan Berlesen di bawah terma dan syarat ini.
+Seksyen 1 -- Takrif.
 
+  a. Bahan Diadaptasi bermaksud bahan yang tertakluk pada Hak Cipta dan Hak Serupa
+     yang berasal daripada atau berasaskan Bahan Berlesen
+     dan yang di dalamnya Bahan Berlesen diterjemahkan, diubah,
+     disusun, ditransformasikan atau diubah suai dengan cara lain yang memerlukan
+     kebenaran di bawah Hak Cipta dan Hak Serupa yang dipegang oleh
+     Pemberi Lesen. Bagi tujuan Lesen Awam ini, apabila
+     Bahan Berlesen ialah karya muzik, persembahan atau rakaman bunyi,
+     Bahan Diadaptasi sentiasa terhasil apabila Bahan Berlesen
+     diselaraskan mengikut masa dengan imej bergerak.
 
-Seksyen 1 -- Takrifan.
-
-
-     yang diperoleh dari atau berdasar pada Bahan Berlesen dan di mana Bahan Berlesen
-
-     memerlukan kebenaran di bawah Hak Cipta dan Hak Serupa yang dipegang oleh
-     Pemberi Lesen. Untuk tujuan Lesen Awam ini, apabila Bahan Berlesen adalah karya muzik,
-     persembahan, atau rakaman bunyi, Bahan Diubahsuai sentiasa dihasilkan apabila
-     Bahan Berlesen diselaraskan secara masa dengan imej bergerak.
-
-  b. Lesen Pengubahsuai bermaksud lesen yang Anda gunakan untuk Hak Cipta dan Hak Serupa
-     Anda dalam sumbangan Anda kepada Bahan Diubahsuai mengikut terma dan syarat Lesen Awam ini.
+  b. Lesen Pengadaptasi bermaksud lesen yang Anda gunakan terhadap Hak Cipta
+     dan Hak Serupa dalam sumbangan Anda kepada Bahan Diadaptasi
+     selaras dengan terma dan syarat Lesen Awam ini.
 
   c. Lesen Serasi BY-SA bermaksud lesen yang disenaraikan di
+     creativecommons.org/compatiblelicenses, yang diluluskan oleh Creative
+     Commons sebagai pada asasnya setara dengan Lesen Awam ini.
 
-     Commons sebagai setara dengan Lesen Awam ini.
+  d. Hak Cipta dan Hak Serupa bermaksud hak cipta dan/atau hak serupa
+     yang berkait rapat dengan hak cipta termasuk, tanpa had,
+     hak persembahan, penyiaran, rakaman bunyi dan Hak Pangkalan Data Sui Generis,
+     tanpa mengira cara hak tersebut dilabelkan atau
+     dikategorikan. Bagi tujuan Lesen Awam ini, hak-hak yang
+     dinyatakan dalam Seksyen 2(b)(1)-(2) bukan Hak Cipta dan Hak Serupa.
+     Hak.
 
-  d. Hak Cipta dan Hak Serupa bermaksud hak cipta dan/atau hak yang serupa
+  e. Langkah Teknologi Berkesan bermaksud langkah-langkah yang, jika
+     tiada kuasa yang sewajarnya, tidak boleh dielakkan di bawah undang-undang
+     yang memenuhi kewajipan di bawah Artikel 11 Perjanjian Hak Cipta WIPO
+     yang diterima pakai pada 20 Disember 1996, dan/atau perjanjian antarabangsa
+     yang serupa.
 
-     persembahan, siaran, rakaman bunyi, dan Hak Pangkalan Data Sui Generis,
-     tanpa mengira bagaimana hak tersebut dinamakan atau dikategorikan. Untuk tujuan
-     Lesen Awam ini, hak yang disebut dalam Seksyen 2(b)(1)-(2) bukan Hak Cipta dan Hak Serupa.
+  f. Pengecualian dan Had bermaksud penggunaan wajar, urusan wajar dan/atau
+     apa-apa pengecualian atau had lain terhadap Hak Cipta dan Hak Serupa
+     yang terpakai kepada penggunaan Bahan Berlesen oleh Anda.
 
-  e. Langkah Teknologi Berkesan bermaksud langkah-langkah yang, tanpa kebenaran
-     yang sewajarnya, tidak boleh dielakkan di bawah undang-undang yang memenuhi obligasi
-     di bawah Artikel 11 Perjanjian Hak Cipta WIPO yang diadopsi pada 20 Disember 1996,
-     dan/atau perjanjian antarabangsa yang serupa.
-
-  f. Pengecualian dan Had bermaksud penggunaan adil, urusan adil, dan/atau
-     sebarang pengecualian atau had lain terhadap Hak Cipta dan Hak Serupa
-
-
-  g. Elemen Lesen bermaksud atribut lesen yang disenaraikan dalam nama
-     Lesen Awam Creative Commons. Elemen Lesen Lesen Awam ini adalah Atribusi dan KongsiSerupa.
+  g. Unsur Lesen bermaksud atribut lesen yang disenaraikan dalam nama
+     Lesen Awam Creative Commons. Unsur Lesen bagi
+     Lesen Awam ini ialah Atribusi dan PerkongsianSerupa.
 
   h. Bahan Berlesen bermaksud karya seni atau sastera, pangkalan data,
+     atau bahan lain yang dikenakan Lesen Awam ini oleh
+     Pemberi Lesen.
 
+  i. Hak Berlesen bermaksud hak yang diberikan kepada Anda tertakluk pada
+     terma dan syarat Lesen Awam ini, yang terhad kepada
+     semua Hak Cipta dan Hak Serupa yang terpakai kepada penggunaan
+     Bahan Berlesen oleh Anda dan yang boleh dilesenkan oleh Pemberi Lesen.
 
-  i. Hak Berlesen bermaksud hak yang diberikan kepada Anda tertakluk kepada
-     terma dan syarat Lesen Awam ini, yang terhad kepada kesemua Hak Cipta dan Hak Serupa
-
-     kuasa pemberian lesen oleh Pemberi Lesen.
-
-  j. Pemberi Lesen bermaksud individu atau entiti yang memberi hak
-
-
-  k. Kongsi bermaksud menyediakan bahan kepada orang awam dengan apa jua cara atau
-     proses yang memerlukan kebenaran di bawah Hak Berlesen, seperti
-
-     penyebaran, komunikasi, atau pengimportan, dan menjadikan bahan
-     tersedia kepada orang awam termasuk dengan cara yang membolehkan anggota
-     orang awam mengakses bahan tersebut dari tempat dan masa yang
-     mereka pilih secara individu.
-
-  l. Hak Pangkalan Data Sui Generis bermaksud hak selain daripada hak cipta
+  j. Pemberi Lesen bermaksud individu((atau lebih daripada seorang)) atau entiti((atau beberapa entiti)) yang memberikan hak
      di bawah Lesen Awam ini.
 
-  k. Berkongsi bermaksud menyediakan bahan kepada umum melalui apa-apa cara atau
+  k. Berkongsi bermaksud menyediakan bahan kepada orang awam melalui apa-apa cara atau
      proses yang memerlukan kebenaran di bawah Hak Berlesen, seperti
-     penggandaan, paparan awam, persembahan awam, pengedaran,
-     penyebaran, komunikasi, atau pengimportan, dan menjadikan bahan
-     itu tersedia kepada umum termasuk dalam cara yang membolehkan ahli
-     umum mengakses bahan itu dari suatu tempat dan pada masa
+     pengeluaran semula, paparan awam, persembahan awam, pengedaran,
+     penyebaran, komunikasi atau pengimportan, serta menyediakan bahan
+     kepada orang awam termasuk dengan cara yang membolehkan anggota
+     orang awam mengakses bahan itu dari tempat dan pada masa
      yang dipilih secara individu oleh mereka.
 
-  l. Hak Pangkalan Data Sui Generis bermaksud hak selain daripada hak cipta
+  l. Hak Pangkalan Data Sui Generis bermaksud hak selain hak cipta
      yang terhasil daripada Arahan 96/9/EC Parlimen Eropah dan
-     Majlis pada 11 Mac 1996 mengenai perlindungan undang-undang bagi pangkalan data,
-     yang dipinda dan/atau digantikan, serta hak-hak lain yang secara asasnya
-     setaraf di mana-mana sahaja di dunia.
+     Majlis pada 11 Mac 1996 mengenai perlindungan undang-undang pangkalan data,
+     sebagaimana dipinda dan/atau digantikan, serta hak lain yang pada asasnya
+     setara di mana-mana sahaja di dunia.
 
-  m. Anda bermaksud individu atau entiti yang menggunakan Hak Berlesen
-     di bawah Lesen Awam ini. "Milik anda" mempunyai makna yang sepadan.
+  m. Anda bermaksud individu atau entiti yang melaksanakan Hak Berlesen
+     di bawah Lesen Awam ini. Milik Anda mempunyai maksud yang sepadan.
 
 
 Seksyen 2 -- Skop.
@@ -202,7 +202,7 @@ Seksyen 2 -- Skop.
           the Licensor or others designated to receive attribution as
           provided in Section 3(a)(1)(A)(i).
 
-  b. Hak-hak lain.
+  b. Hak lain.
 
        1. Moral rights, such as the right of integrity, are not
           licensed under this Public License, nor are publicity,
@@ -223,12 +223,12 @@ Seksyen 2 -- Skop.
           reserves any right to collect such royalties.
 
 
-Seksyen 3 -- Syarat-syarat Lesen.
+Seksyen 3 -- Syarat Lesen.
 
-Penggunaan Hak Berlesen oleh anda dengan ini secara nyata tertakluk kepada
+Pelaksanaan Hak Berlesen oleh Anda secara nyata tertakluk pada
 syarat-syarat berikut.
 
-  a. Penghargaan.
+  a. Atribusi.
 
        1. If You Share the Licensed Material (including in modified
           form), You must:
@@ -270,7 +270,7 @@ syarat-syarat berikut.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. Berkongsi Serupa.
+  b. PerkongsianSerupa.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -292,65 +292,65 @@ syarat-syarat berikut.
 
 Seksyen 4 -- Hak Pangkalan Data Sui Generis.
 
-Di mana Hak Berlesen termasuk Hak Pangkalan Data Sui Generis yang
-terpakai untuk penggunaan anda terhadap Bahan Berlesen:
+Apabila Hak Berlesen merangkumi Hak Pangkalan Data Sui Generis yang
+terpakai kepada penggunaan Bahan Berlesen oleh Anda:
 
-  a. untuk mengelakkan keraguan, Seksyen 2(a)(1) memberikan anda hak
-     untuk mengekstrak, menggunakan semula, memperbanyak, dan Berkongsi
-     semua atau sebahagian besar kandungan pangkalan data;
+  a. bagi mengelakkan keraguan, Seksyen 2(a)(1) memberikan kepada Anda hak
+     untuk mengekstrak, menggunakan semula, mengeluarkan semula dan Berkongsi semua atau sebahagian besar
+     kandungan pangkalan data itu;
 
-  b. jika anda memasukkan semua atau sebahagian besar kandungan pangkalan data
-     dalam pangkalan data di mana anda mempunyai Hak Pangkalan Data Sui Generis,
-     maka pangkalan data di mana anda mempunyai Hak Pangkalan Data Sui Generis
-     (tetapi bukan kandungan individu) adalah Bahan Diubahsuai,
+  b. jika Anda memasukkan semua atau sebahagian besar kandungan pangkalan data
+     ke dalam pangkalan data yang Hak Pangkalan Data Sui Generisnya dimiliki oleh Anda,
+     maka pangkalan data yang Hak Pangkalan Data Sui Generisnya dimiliki oleh Anda
+     tetapi bukan kandungan individunya (ialah Bahan Diadaptasi,) c. Anda mesti mematuhi syarat dalam Seksyen 3
 
      including for purposes of Section 3(b); and
-  c. Anda mesti mematuhi syarat dalam Seksyen 3(a) jika anda Berkongsi
-     semua atau sebahagian besar kandungan pangkalan data.
+  a(jika Anda Berkongsi) semua atau sebahagian besar kandungan pangkalan data itu.
+     Bagi mengelakkan keraguan, Seksyen 4 ini melengkapi dan tidak
 
-Untuk mengelakkan keraguan, Seksyen 4 ini melengkapkan dan tidak
-menggantikan kewajipan anda di bawah Lesen Awam ini di mana Hak Berlesen
-termasuk Hak Cipta dan Hak Serupa lain.
+menggantikan kewajipan Anda di bawah Lesen Awam ini apabila Hak
+Berlesen merangkumi Hak Cipta dan Hak Serupa yang lain.
+Seksyen 5 -- Penafian Jaminan dan Had Liabiliti.
 
 
-Seksyen 5 -- Penafian Jaminan dan Had Tanggungjawab.
+a. MELAINKAN JIKA PEMBERI LESEN SECARA BERASINGAN BERSETUJU SEBALIKNYA, SETAKAT
 
-  a. KECUALI DILAKSANAKAN SECARA BERASINGAN OLEH PEMBERI LESEN, SEHINGGA
-     SEJUMLAH TERBAIK, PEMBERI LESEN MENAWARKAN BAHAN BERLESEN SEBAGAIMANA ADA
-     DAN SEBAGAIMANA TERSEDIA, DAN TIDAK MEMBUAT PERWAKILAN ATAU JAMINAN
+  YANG MUNGKIN, PEMBERI LESEN MENAWARKAN BAHAN BERLESEN SEADANYA
+     DAN SEBAGAIMANA TERSEDIA, SERTA TIDAK MEMBUAT APA-APA REPRESENTASI ATAU JAMINAN
      DALAM APA JUA BENTUK BERKENAAN BAHAN BERLESEN, SAMA ADA SECARA NYATA,
-     TERSIRAT, STATUTORI, ATAU LAIN-LAIN. INI TERMASUK, TANPA HAD,
-     JAMINAN HAKMILIK, KELAYAKAN UNTUK DIPERDAGANGKAN, KESESUAIAN UNTUK TUJUAN
-     TERTENTU, TIDAK BERSALAH, KETIADAAN KECACATAN TERSEMBUNYI ATAU LAIN,
-     KETEPATAN, ATAU KEHADIRAN ATAU KETIADAAN RALAT, SAMA ADA DIKETAHUI
-     ATAU BOLEH DICARI. DI MANA PENAFIAN JAMINAN TIDAK DIBENARKAN SEPENUHNYA
-     ATAU SEBAHAGIAN, PENAFIAN INI MUNGKIN TIDAK BERLAKU KEPADA ANDA.
+     TERSIRAT, BERKANUN ATAU LAIN-LAIN. INI TERMASUK, TANPA HAD,
+     JAMINAN HAK MILIK, KEBOLEHDAGANGAN, KESESUAIAN UNTUK TUJUAN TERTENTU,
+     KETIADAAN PELANGGARAN, KETIADAAN KECACATAN TERSEMBUNYI ATAU LAIN-LAIN,
+     KETEPATAN, ATAU KEHADIRAN ATAU KETIADAAN RALAT, SAMA ADA
+     DIKETAHUI ATAU BOLEH DIKESAN. JIKA PENAFIAN JAMINAN TIDAK
+     DIBENARKAN SEPENUHNYA ATAU SEBAHAGIAN, PENAFIAN INI MUNGKIN TIDAK TERPAKAI KEPADA ANDA.
+     b. SETAKAT YANG MUNGKIN, PEMBERI LESEN TIDAK AKAN BERTANGGUNGJAWAB
 
-  b. SEHINGGA SEJUMLAH TERBAIK, DALAM APA JUA KES, PEMBERI LESEN TIDAK AKAN
-     BERTANGGUNGJAWAB KEPADA ANDA ATAS SEBARANG TEORI UNDANG-UNDANG
-     (TERMASUK, TANPA HAD, KALAUCUK, KETELANTARAN) ATAU SEBALIKNYA
-     UNTUK SEBARANG KERUGIAN TERUS, KHAS, TIDAK LANGSUNG, INSIDEN, KESAN,
-     PUNITIF, CONTOH, ATAU KERUGIAN LAIN, KOS, PERBELANJAAN, ATAU
-     GANTI RUGI YANG TIMBUL DARIPADA LESEN AWAM INI ATAU PENGGUNAAN BAHAN BERLESEN,
-     WALAU PUN PEMBERI LESEN TELAH DINASIHATI MENGENAI KEMUNGKINAN KERUGIAN,
-     KOS, PERBELANJAAN, ATAU GANTI RUGI TERSEBUT. DI MANA HAD TANGGUNGJAWAB
-     TIDAK DIBENARKAN SEPENUHNYA ATAU SEBAHAGIAN, HAD INI MUNGKIN TIDAK
+  KEPADA ANDA DI BAWAH APA-APA TEORI UNDANG-UNDANG
+     TERMASUK, TANPA HAD, (KECUAIAN
+     ATAU SEBALIKNYA, BAGI APA-APA KERUGIAN LANGSUNG, KHAS, TIDAK LANGSUNG,) SAMPINGAN, BERIKUTAN, BERSIFAT HUKUMAN, TELADAN ATAU KERUGIAN LAIN,
+     KOS, PERBELANJAAN ATAU KEROSAKAN YANG TIMBUL DARIPADA LESEN AWAM INI ATAU
+     PENGGUNAAN BAHAN BERLESEN, WALAUPUN PEMBERI LESEN TELAH
+     DIMAKLUMKAN TENTANG KEMUNGKINAN KERUGIAN, KOS, PERBELANJAAN ATAU
+     KEROSAKAN TERSEBUT. JIKA HAD LIABILITI TIDAK DIBENARKAN SEPENUHNYA ATAU
+     SEBAHAGIAN, HAD INI MUNGKIN TIDAK TERPAKAI KEPADA ANDA.
+     c. Penafian jaminan dan had liabiliti yang dinyatakan
+
+  di atas hendaklah ditafsirkan dengan cara yang, setakat
+     yang mungkin, paling hampir menyerupai penafian mutlak dan
+     pengecualian semua liabiliti.
+     Seksyen 6 -- Tempoh dan Penamatan.
 
 
-  c. Penafian jaminan dan had tanggungjawab yang disediakan di atas hendaklah
-     ditafsirkan dengan cara yang, sejauh mungkin, paling hampir dengan
-     penafian mutlak dan pelepasan semua tanggungjawab.
+a. Lesen Awam ini terpakai sepanjang tempoh Hak Cipta dan
 
+  Hak Serupa yang dilesenkan di sini. Walau bagaimanapun, jika Anda gagal mematuhi
+     Lesen Awam ini, hak Anda di bawah Lesen Awam ini
+     akan ditamatkan secara automatik.
+     b. Jika hak Anda untuk menggunakan Bahan Berlesen telah ditamatkan di bawah
 
-Seksyen 6 -- Tempoh dan Penamatan.
-
-  a. Lesen Awam ini terpakai untuk tempoh Hak Cipta dan Hak Serupa
-     yang dilesenkan di sini. Walau bagaimanapun, jika anda gagal mematuhi
-     Lesen Awam ini, maka hak anda di bawah Lesen Awam ini
-     akan tamat secara automatik.
-
-  b. Di mana hak anda menggunakan Bahan Berlesen telah tamat di bawah
-     Seksyen 6(a), ia dipulihkan semula:
+  Seksyen 6
+     a(, hak tersebut dipulihkan:)c. Bagi mengelakkan keraguan, Pemberi Lesen juga boleh menawarkan
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,67 +362,67 @@ Seksyen 6 -- Tempoh dan Penamatan.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Untuk mengelakkan keraguan, Pemberi Lesen juga boleh menawarkan
-     Bahan Berlesen di bawah syarat atau terma yang berasingan atau berhenti
-     mengedarkan Bahan Berlesen pada bila-bila masa; walau bagaimanapun, berbuat demikian
+  Bahan Berlesen di bawah terma atau syarat yang berasingan atau berhenti
+     mengedarkan Bahan Berlesen pada bila-bila masa; walau bagaimanapun, tindakan itu
      tidak akan menamatkan Lesen Awam ini.
+     d. Seksyen 1, 5, 6, 7 dan 8 kekal berkuat kuasa selepas penamatan Lesen Awam
 
-  d. Seksyen 1, 5, 6, 7, dan 8 kekal selepas penamatan Lesen Awam ini.
-
-
-
-
-
-     yang disampaikan oleh anda melainkan secara nyata dipersetujui.
+  ini.
+     Seksyen 7 -- Terma dan Syarat Lain.
 
 
-     tidak dinyatakan di sini adalah berasingan dan
+a. Pemberi Lesen tidak terikat dengan apa-apa terma atau syarat tambahan atau berlainan
+
+  yang disampaikan oleh Anda melainkan dipersetujui secara nyata.
+     b. Apa-apa aturan, persefahaman atau perjanjian berkenaan
+
+  Bahan Berlesen yang tidak dinyatakan di sini adalah berasingan daripada dan
      bebas daripada terma dan syarat Lesen Awam ini.
+     Seksyen 8 -- Tafsiran.
 
 
+a. Bagi mengelakkan keraguan, Lesen Awam ini tidak dan
 
+  tidak boleh ditafsirkan sebagai mengurangkan, mengehadkan, menyekat atau mengenakan
+     syarat terhadap apa-apa penggunaan Bahan Berlesen yang boleh
+     dilakukan secara sah tanpa kebenaran di bawah Lesen Awam ini.
+     b. Setakat yang mungkin, jika mana-mana peruntukan Lesen Awam ini dianggap
 
+  tidak boleh dikuatkuasakan, peruntukan itu hendaklah secara automatik diubah
+     setakat minimum yang diperlukan supaya boleh dikuatkuasakan. Jika peruntukan itu
+     tidak boleh diubah, peruntukan itu hendaklah diasingkan daripada Lesen Awam ini
+     tanpa menjejaskan kebolehkuatkuasaan terma dan syarat
+     yang selebihnya.
+     c. Tiada terma atau syarat Lesen Awam ini boleh diketepikan dan tiada
 
-     tidak akan ditafsirkan untuk, mengurangkan, mengehadkan, menyekat, atau mengenakan
-     syarat ke atas sebarang penggunaan Bahan Berlesen yang boleh secara sah
-     dibuat tanpa kebenaran di bawah Lesen Awam ini.
-
-
-     dianggap tidak boleh dikuatkuasakan, ia hendaklah secara automatik dipinda
-     kepada tahap minima yang perlu untuk menjadikannya boleh dikuatkuasakan. Jika peruntukan
-     tidak dapat dipinda, ia hendaklah diputuskan daripada Lesen Awam ini
-     tanpa menjejaskan keupayaan menguatkuasakan terma dan syarat yang lain.
-
-  c. Tiada terma atau syarat Lesen Awam ini akan dikecualikan dan tiada
-
+  kegagalan untuk mematuhi boleh dipersetujui melainkan dengan persetujuan nyata daripada
      Pemberi Lesen.
+     d. Tiada apa-apa dalam Lesen Awam ini merupakan atau boleh ditafsirkan
 
-  d. Tiada apa-apa dalam Lesen Awam ini yang membentuk atau boleh ditafsirkan
-
-     yang terpakai untuk Pemberi Lesen atau anda, termasuk daripada proses perundangan
-     mana-mana bidang kuasa atau pihak berkuasa.
-
-
+  sebagai had terhadap atau penepian apa-apa keistimewaan dan kekebalan
+     yang terpakai kepada Pemberi Lesen atau Anda, termasuk daripada
+     proses undang-undang mana-mana bidang kuasa atau pihak berkuasa.
+     Creative Commons bukan pihak kepada lesen awamnya.
 
 
-Creative Commons bukan pihak kepada lesen awamnya.
+=======================================================================
 
-lesen awamnya untuk bahan yang diterbitkan dan dalam kes tersebut
+Walau bagaimanapun, Creative Commons boleh memilih untuk menggunakan salah satu
+lesen awamnya terhadap bahan yang diterbitkannya dan dalam keadaan tersebut
 akan dianggap sebagai “Pemberi Lesen.” Teks lesen awam Creative Commons
-telah didedikasi kepada domain awam di bawah Pendedahan Domain Awam CC0.
-Kecuali untuk tujuan terhad menunjukkan bahawa bahan tersebut dikongsi
-di bawah lesen awam Creative Commons atau sebagaimana dibenarkan oleh
-dasar Creative Commons yang diterbitkan di creativecommons.org/policies,
-Creative Commons tidak membenarkan penggunaan tanda dagangan "Creative Commons"
-atau mana-mana tanda dagangan atau logo lain Creative Commons tanpa kebenaran bertulis sebelumnya termasuk,
-tanpa had, berkaitan sebarang pengubahsuaian tidak sah
-ke atas mana-mana lesen awamnya atau mana-mana peraturan,
-kefahaman, atau perjanjian lain mengenai penggunaan bahan berlesen. Untuk
+didedikasikan kepada domain awam di bawah Dedikasi Domain Awam CC0.
+Kecuali bagi tujuan terhad untuk menunjukkan bahawa
+bahan dikongsi di bawah lesen awam Creative Commons atau sebagaimana
+dibenarkan oleh dasar Creative Commons yang diterbitkan di
+creativecommons.org
+policies, Creative Commons tidak membenarkan penggunaan/cap dagangan "Creative Commons" atau apa-apa cap dagangan atau logo Creative Commons yang lain
+tanpa kebenaran bertulis terlebih dahulu, termasuk
+tanpa had, berkaitan dengan apa-apa pengubahsuaian tanpa kebenaran
+terhadap mana-mana lesen awamnya atau apa-apa aturan,
+persefahaman atau perjanjian lain berkenaan penggunaan bahan berlesen. Bagi
 mengelakkan keraguan, perenggan ini bukan sebahagian daripada
 lesen awam.
-
 Creative Commons boleh dihubungi di creativecommons.org.
-lesen awam.
 
 Creative Commons boleh dihubungi di creativecommons.org.
 

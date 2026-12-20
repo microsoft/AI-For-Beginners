@@ -1,6 +1,10 @@
 # Zadání: Notebooky
 
-Pomocí notebooků připojených k této lekci (buď ve verzi PyTorch, nebo TensorFlow) je spusťte znovu s použitím vlastního datasetu, například z Kaggle, s uvedením zdroje. Přepište notebook tak, aby zdůrazňoval vaše vlastní zjištění. Vyzkoušejte jiný typ datasetu a zdokumentujte svá zjištění, například pomocí textů, jako jsou [tyto texty písní Beatles](https://www.kaggle.com/datasets/jenlooper/beatles-lyrics).
+Pomocí notebooků souvisejících s touto lekcí (ať už verzi pro PyTorch, nebo pro TensorFlow), spusťte je znovu s použitím vlastního datasetu, třeba některého z Kaggle, a uveďte jeho zdroj. Upravte notebook tak, aby zdůrazňoval vaše vlastní zjištění. Vyzkoušejte jiný druh datasetu a zdokumentujte svá zjištění pomocí textů, jako jsou [tyto texty písní Beatles](https://www.kaggle.com/datasets/jenlooper/beatles-lyrics).
 
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

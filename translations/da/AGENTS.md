@@ -1,317 +1,245 @@
 # AGENTS.md
 
+Instruktioner til AI-kodeagenter og de personer, der arbejder sammen med dem, om **AI for Beginners**. Læs denne fil, før du ændrer noget. Personer, der bidrager manuelt, bør også læse [CONTRIBUTING.md](./CONTRIBUTING.md) også.
+
+Senest gennemgået: 2026-12-12. Hvis en nyere dateret kilde (en udbyders livscyklusside, en biblioteks versionsnoter) er uenig med denne fil, er det den nyere kilde, der gælder. Opdatér derefter denne fil.
+
+## Regler, der altid gælder
+
+1. **Kun engelsk. Redigér aldrig oversættelser.** Alle oversættelser genereres automatisk af [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Opret, redigér, omdøb, flyt eller slet ikke en oversat fil. Send feedback om et sprog til Co-op Translator-projektet, ikke til dette repository. Se [Oversættelser genereres automatisk](#translations-are-generated-automatically).
+2. **Ingen forældede modeller.** Ingen model i et eksempel, en øvelse, et laboratorium eller en instruktion må være forældet, udfaset, ældre eller i forhåndsvisning. Ideelt set bør hver model have mindst seks måneders offentliggjort tilgængelighed tilbage. Når du finder en forældet model, skal du udskifte den og derefter køre alle kodeeksempler og øvelser, der brugte den, igen og rette dem, indtil de alle fungerer. Se [Modeller skal være aktuelle og understøttede](#models-must-be-current-and-supported).
+3. **Fortæl, hvad du har kørt.** Kør det, du ændrer. Mærk hver kontrol med `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` eller `NOT RUN`, og fremstil aldrig den ene som den anden. Se [Dokumentation](#evidence-what-ran-and-what-did-not).
+4. **Skriv til begyndere.** Brug enkle ord og små trin, og forklar hvert begreb, første gang det forekommer.
+5. **Hold hemmeligheder og private kilder ude af repositoryet.** Ingen nøgler, tokens, endpoints, personoplysninger eller URL'er til private pakkekilder i kode, notebooks, gemte resultater eller dokumenter.
+6. **Spørg først** før du tilføjer en afhængighed, sletter en lektion eller notebook, ændrer kursusstrukturen eller redigerer noget under `.github/`.
+7. **Push, merge, luk eller kommentér ikke på GitHub** medmindre den person, du arbejder for, beder dig om det.
+
 ## Projektoversigt
 
-AI for Beginners er et omfattende 12-ugers, 24-lektioners pensum, der dækker grundlæggende principper inden for kunstig intelligens. Dette uddannelsesrepository inkluderer praktiske lektioner med Jupyter Notebooks, quizzer og praktiske laboratorier. Pensum dækker:
+AI for Beginners er et gratis pensum på 12 uger med 24 lektioner. Hver lektion kombinerer læsemateriale, Jupyter-notebooks (mange i både PyTorch og TensorFlow/Keras), laboratorieøvelser for nogle emner og en quiz. Deltagerne er begyndere, og mange er studerende, der arbejder på deres første projekt.
 
-- Symbolsk AI med vidensrepræsentation og ekspertsystemer
-- Neurale netværk og dyb læring med TensorFlow og PyTorch
-- Computer Vision-teknikker og arkitekturer
-- Naturlig sprogbehandling (NLP) inklusive transformers og BERT
-- Specialiserede emner: genetiske algoritmer, forstærkningslæring, multi-agent-systemer
-- AI-etik og principper for ansvarlig AI
+Emner: symbolsk AI og ekspertsystemer, neurale netværk, computersyn, naturlig sprogbehandling, genetiske algoritmer, forstærkningslæring, multiagentsystemer og AI-etik. Valgfrie tillæg, der bruger hostede modeller, gør opmærksom på det øverst i lektionen, fordi de kan koste penge.
 
-**Nøgleteknologier:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (til quiz-app)
+Vigtigste teknologier: Python, Jupyter, PyTorch, TensorFlow og Keras, OpenCV, scikit-learn, Gensim og Hugging Face Transformers. Quizappen bruger Vue 3, Vite og Playwright. Dokumentationswebstedet bygges med Docsify ud fra `index.html` og udgives på <https://microsoft.github.io/AI-For-Beginners/>.
 
-**Arkitektur:** Uddannelsesindhold repository med Jupyter Notebooks organiseret efter emneområder, suppleret med en Vue.js-baseret quiz-applikation og omfattende flersproget support.
+## Repositoryets struktur
 
-## Opsætningskommandoer
-
-### Primært udviklingsmiljø (Python/Jupyter)
-
-Pensum er designet til at køre med Python og Jupyter Notebooks. Den anbefalede tilgang er at bruge miniconda:
-
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
-
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Alternativ: Brug af devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Opsætning af quiz-applikation
-
-Quiz-applikationen er en separat Vue.js-applikation placeret i `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Udviklingsarbejdsgang
-
-### Arbejde med Jupyter Notebooks
-
-1. **Lokal udvikling:**
-   - Aktivér conda-miljø: `conda activate ai4beg`
-   - Start Jupyter: `jupyter notebook` eller `jupyter lab`
-   - Naviger til lektionsmapper og åbn `.ipynb`-filer
-   - Kør celler interaktivt for at følge lektionerne
-
-2. **VS Code med Python-udvidelse:**
-   - Åbn repository i VS Code
-   - Installer Python-udvidelsen
-   - VS Code registrerer og bruger automatisk conda-miljøet
-   - Åbn `.ipynb`-filer direkte i VS Code
-
-3. **Cloud-udvikling:**
-   - **GitHub Codespaces:** Klik på "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Brug Binder-badge på README til at starte i browseren
-   - Bemærk: Binder har begrænsede ressourcer og nogle webadgangsrestriktioner
-
-### GPU-support til avancerede lektioner
-
-Senere lektioner drager betydeligt fordel af GPU-acceleration:
-
-- **Azure Data Science VM:** Brug NC-serie VMs med GPU-support
-- **Azure Machine Learning:** Brug notebook-funktioner med GPU-compute
-- **Google Colab:** Upload notebooks individuelt (har gratis GPU-support)
-
-### Udvikling af quiz-app
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Testinstruktioner
-
-Dette er et uddannelsesrepository fokuseret på læringsindhold frem for softwaretest. Der er ingen traditionel test-suite.
-
-### Valideringsmetoder:
-
-1. **Jupyter Notebooks:** Udfør celler sekventielt for at verificere, at kodeeksempler fungerer
-2. **Quiz-app-test:** Manuel test via udviklingsserver
-3. **Validering af oversættelser:** Tjek oversat indhold i `translations/`-mappen
-4. **Linting af quiz-app:** `npm run lint` i `etc/quiz-app/`
-
-### Kørsel af kodeeksempler:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Kodestil
-
-### Python-kodestil
-
-- Standard Python-konventioner for uddannelseskode
-- Klar, læsbar kode med fokus på læring frem for optimering
-- Kommentarer, der forklarer nøglebegreber
-- Jupyter Notebook-venlig: celler bør være selvstændige, hvor det er muligt
-- Ingen strenge lintingkrav for lektionsindhold
-
-### JavaScript/Vue.js (Quiz-app)
-
-- ESLint-konfiguration i `etc/quiz-app/package.json`
-- Kør `npm run lint` for at tjekke og automatisk rette problemer
-- Vue 2.x-konventioner
-- Komponentbaseret arkitektur
-
-### Filorganisering
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Bygning og udrulning
+| Del | Mappe | Lektioner |
+|---|---|---|
+| Opsætning | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Introduktion | `lessons/1-Intro/` | 01 Introduktion til AI og dens historie |
+| II. Symbolsk AI | `lessons/2-Symbolic/` | 02 Vidensrepræsentation og ekspertsystemer |
+| III. Neurale netværk | `lessons/3-NeuralNetworks/` | 03 Perceptron, 04 Dit eget framework, 05 PyTorch, Keras og overtilpasning |
+| IV. Computersyn | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN'er, 08 Overførselslæring, 09 Autoencodere og VAE'er, 10 GAN'er og stiloverførsel, 11 Objektdetektion, 12 Segmentering, 12a valgfrit MAI-billedlaboratorium (`X1-MAIVision`, hostet, koster penge) |
+| V. Naturlig sprogbehandling | `lessons/5-NLP/` | 13 Tekstrepræsentation, 14 Indlejringer, 15 Sprogmodellering, 16 RNN'er, 17 Generative netværk, 18 Transformers og BERT, 19 Genkendelse af navngivne entiteter, 20 Store sprogmodeller |
+| VI. Andre teknikker | `lessons/6-Other/` | 21 Genetiske algoritmer, 22 Dyb forstærkningslæring, 23 Multiagentsystemer |
+| VII. Etik | `lessons/7-Ethics/` | 24 AI-etik og ansvarlig AI |
+| VIII. Ekstra indhold | `lessons/X-Extras/` | 25 Multimodale netværk, CLIP og VQGAN (`X1-MultiModal`). Valgfrie laboratorieøvelser: Foundry Local (`X2-FoundryLocal`, kører på din egen computer), Microsoft Foundry (`X3-Foundry`, hostet, koster penge) og indlejringer med en lokal model (`X4-Embeddings`) |
 
-### Jupyter-indhold
+En lektionsmappe indeholder normalt en `README.md`, en eller flere notebooks (`*.ipynb`), og nogle gange en `lab/` mappe med sin egen `README.md`. Rodmappens [README.md](./README.md) indeholder den autoritative lektionsoversigt med links.
 
-Ingen byggeproces krævet - Jupyter Notebooks køres direkte.
+## Oversættelser genereres automatisk
 
-### Quiz-applikation
+Alle oversættelser af dette kursus udføres automatisk af [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) ud fra den engelske kilde. Betragt alle oversatte filer som genereret output.
+
+**Foretag ikke manuelle ændringer i oversættelser.** Opret, redigér, omdøb, flyt, omformatér eller slet aldrig:
+
+- `translations/` og `translated_images/` i repositoryets rodmappe.
+- Enhver anden mappe med navnet `translations`, for eksempel `lessons/1-Intro/translations/` og `etc/quiz-app/src/assets/translations/`. Den sidste indeholder også de genererede engelske quizdata i sin `en/` mappe.
+- Enhver fil, hvis navn indeholder en sprogkode, for eksempel `README.ja.md`.
+
+Manuelle ændringer overskrives, næste gang oversætteren køres, og de får sprogene til at afvige fra hinanden.
+
+| Du har fundet | Hvad du skal gøre |
+|---|---|
+| En fejl i en engelsk lektion, notebook eller et quizspørgsmål | Ret den engelske kilde i en pull request her. Oversættelserne følger automatisk med. |
+| Forkert eller unaturlig formulering, ødelagt formatering eller ikke-oversat tekst på et sprog | Ret ikke den oversatte fil. Opret en issue i [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Brug formularen **Feedback om oversættelse** . |
+| En anmodning om et nyt sprog | Opret en issue i Azure/co-op-translator med formularen **Anmodning om sprogunderstøttelse** . De [understøttede sprog](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) er angivet dér. |
+| Den genererede quiz-JSON ser forkert eller forældet ud | Redigér den engelske kilde `etc/quiz-src/questions-en.txt`. Skriv i pull requesten, at en vedligeholder skal generere JSON-filen igen med `etc/quiz-src/qzmkjson.py`. Redigér ikke JSON-filen. |
+
+Regler for agenter:
+
+- Udelad disse mapper fra alle søgninger, erstatninger, formateringsværktøjer, linkkontroller, notebookkørsler og snapshots. Tilsammen indeholder de over 90 % af de sporede filer, så en ufiltreret søgning i hele repositoryet er langsom og fuld af støj.
+- Hvis nogen beder dig om at redigere en oversat fil, skal du forklare denne politik og henvise dem til issues i Co-op Translator i stedet.
+- Kør `git diff --name-only origin/main...HEAD` før du afslutter, og bekræft, at ingen sti indeholder `translations` eller `translated_images`.
+- Brug sparse checkout, som vist i rodmappens README, for at klone uden oversættelserne.
+
+## Modeller skal være aktuelle og understøttede
+
+Dette kursus underviser med rigtige modeller, så en lektion, der nævner en udfaset model, er en fejlbehæftet lektion. Disse regler gælder for alle modeller, som en **kodeeksempel, øvelse, laboratorieøvelse, opgave eller instruktion af typen "prøv det"** beder en deltager om at bruge, uanset om den er hostet eller kører lokalt.
+
+### Krav
+
+1. **Ikke forældet.** En model må ifølge udbyderens egen dokumentation om livscyklus ikke være forældet, under udfasning, udfaset, ældre eller i forhåndsvisning. Kun modeller, der er generelt tilgængelige, opfylder kravet.
+2. **Helst mindst seks måneders tilgængelighed.** Udbyderen bør offentliggøre, at modellen forbliver tilgængelig i mindst seks måneder efter den dato, hvor du kontrollerer den. Kontroldatoen plus seks kalendermåneder er skæringsdatoen, og både modellens dato for udfasning og dato for pensionering bør ligge efter den. Ved en kontrol den 2026-12-11 er skæringsdatoen 2027-06-11. Hvis der er kortere tid tilbage for en model, skal du vælge en anden. Behold den kun, når en vedligeholder accepterer det i pull requesten, og lektionen angiver, hvornår den udfases.
+3. **Dokumentation, ikke hukommelse.** Din egen viden om modelnavne, versioner og udfasningsdatoer er forældet. Læs udbyderens aktuelle livscyklusside, og registrér det præcise modelnavn og versionsnummer, regionen og udrulningstypen, hvor det er relevant, kildelinket, kontroldatoen, stadiet samt datoerne for udfasning og pensionering. Hvis udbyderen ikke offentliggør datoer, skal du markere modellen som `UNVERIFIED` og foretrække en, der gør.
+4. **Præcise identifikatorer.** Angiv den præcise model og version. Vær ikke afhængig af `latest`, `default` eller `auto` aliasser eller et udrulningsnavn, der lydløst kan henvise til en anden model.
+5. **Modeller i kode, egenskaber i prosa.** Beskriv i forklarende tekst, hvad en type model gør, og link til udbyderens modelkatalog. Hvis en lektion skal nævne en model, skal du tilføje "kontrolleret den <date>" ved siden af den.
+6. **Modeller med åbne vægte og biblioteker tæller også.** Et checkpoint er kun tilgængeligt, hvis du stadig kan downloade den fastlåste version og indlæse den med den fastlåste biblioteksversion. Et bibliotek, der har droppet understøttelsen, et fjernet downloadlink eller en pakke, der ikke længere vedligeholdes, er en forældet afhængighed. Brug bibliotekets aktuelle API til at indlæse vægte.
+
+### Historiske omtaler er ikke eksempler
+
+Hvis en sætning fortæller historie ("GPT-3 udkom i 2020"), skal det oprindelige navn bevares. Hvis en læser kunne forveksle det med noget, der kan bruges i dag, skal du sige, at det er historisk eller udfaset. Hvis en lektion nævner en model som et eksempel, deltageren kan køre eller kopiere, skal du opdatere den og kontrollere eksemplet.
+
+### Når du finder en forældet model
+
+1. **Find alle forekomster** i det engelske indhold: notebookkode og gemte resultater, scripts, lektionstekst, laboratorieøvelser og opgaver, quizspørgsmål i `etc/quiz-src/questions-en.txt`, diagrammer og deres beskrivelser, kravfiler, konfiguration og standardværdier, der er skjult i et bibliotekkald. Spring de oversatte mapper over.
+2. **Vælg en erstatning** ud fra udbyderens egen dokumentation: generelt tilgængelig, helst med mindst seks måneders tilgængelighed tilbage og så vidt muligt med samme adgangsvej og omkostningsprofil. Hvis adgangsvejen eller prisen ændres, skal du sige det i lektionen.
+3. **Opdatér alt, der nævner modellen:** kode, prosa, forventede resultater, skærmbilleder, diagrammer og deres alternativtekster, quizspørgsmål og svar, fastkodede navne, grænser og priser.
+4. **Validér igen, indtil det fungerer.** Kør alle kodeeksempler, notebooks, øvelser og laboratorieøvelser, der bruger erstatningen, fra start til slut i et nyt miljø. Spring ingen celler over, og behold ingen forældede gemte resultater. Kontrollér, at resultaterne stemmer overens med teksten, at både startkode og løsninger til øvelser fungerer, og at målet for en laboratorieøvelse stadig kan nås. Et eksempel er ikke færdigt, før det fungerer fuldt ud. Hvis du ikke kan køre det (kræver betalt adgang eller adgang med begrænsninger), skal du mærke det som `NOT RUN`, forklare hvorfor og bede en vedligeholder om at køre det før sammenfletning. Skriv aldrig "burde virke".
+5. **Kør den indledende livscykluskontrol** og indsæt kontrolrapporten i pull requesten.
+6. **Registrér ændringen** i [changelog.md](./changelog.md) og opdatér datoerne for "kontrolleret den".
+
+### Kontrolværktøjer
+
+Værktøjerne i [osv./model-preflight](./etc/model-preflight/README.md) bruger kun Pythons standardbibliotek og foretager ingen netværkskald. Giv den indledende livscykluskontrol to JSON-filer: en fortegnelse over eksemplerne og de livscyklusoplysninger, du har kopieret fra udbyderens dokumentation:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Dokumentationsside
+Referencedatoen er dags dato (UTC). Tilføj `--reference-date YYYY-MM-DD` for at gentage en tidligere kontrol. Afslutningskode 0 betyder ACCEPTED, 1 betyder REJECTED og 2 betyder NOT EXECUTED (intet blev bevist; dette er ikke en godkendelse). Værktøjet afviser en model, hvis datoen for udfasning eller pensionering er på eller før skæringsdatoen, og accepterer kun modeller, der er generelt tilgængelige. `etc/model-preflight/foundry_local_preflight.py` kontrollerer, om et Foundry Local-alias må bruges i en lektion. Et accepteret resultat er en dateret registrering, ikke en garanti: kør kontrollen igen før sammenfletning, hver måned og umiddelbart efter enhver meddelelse fra udbyderen. Der er med vilje ingen liste over godkendte modeller.
 
-Repositoryet bruger Docsify til dokumentation:
-- `index.html` fungerer som indgangspunkt
-- Ingen bygning krævet - serveres direkte via GitHub Pages
-- Adgang på: https://microsoft.github.io/AI-For-Beginners/
+## Opsætning og kørsel
 
-## Retningslinjer for bidrag
+- Brug Python 3.11 eller 3.12. De fastlåste versioner af TensorFlow, Keras og Gensim kan ikke installeres på andre versioner (se [troubleshoot.md](./troubleshoot.md)). Følg [how-to-run.md](./lessons/0-course-setup/how-to-run.md) for at oprette kursusmiljøet fra `environment.yml` og `requirements.txt`. Brug `.devcontainer/` til Codespaces og `binder/` til Binder, som har begrænsede ressourcer.
+- Brug et separat miljø for hver inkompatibel afhængighedsstak, f.eks. TensorFlow- og Keras-lektionerne og PyTorch NLP-lektionerne. Bland dem ikke for at køre alt med én kommando.
+- Lektioner kan have deres eget `requirements.txt`. Installer det, før du kører den pågældende lektion.
+- Notesbøger downloader data og modeller første gang, de køres, kan skrive filer i lektionsmappen og kan tage lang tid på en CPU. Læs koden først, kør én krævende notesbog ad gangen, og angiv en tidsgrænse for hver celle. Commit ikke downloadede data.
+- GPU-hjælp: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` og `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow bruger ikke GPU'en på oprindelig Windows. Brug WSL2, Azure Machine Learning eller Google Colab til GPU-arbejde.
+- Flere løsninger findes i [troubleshoot.md](./troubleshoot.md).
 
-### Pull Request-proces
+## Test og CI
 
-1. **Titelformat:** Klare, beskrivende titler, der beskriver ændringen
-2. **CLA-krav:** Microsoft CLA skal være underskrevet (automatisk kontrol)
-3. **Indholdsretningslinjer:**
-   - Bevar uddannelsesfokus og begyndervenlig tilgang
-   - Test alle kodeeksempler i notebooks
-   - Sørg for, at notebooks kører fra start til slut
-   - Opdater oversættelser, hvis du ændrer engelsk indhold
-4. **Ændringer i quiz-app:** Kør `npm run lint` før commit
+Kør kommandoer fra rodmappen i repositoryet.
 
-### Oversættelsesbidrag
+| Hvad | Kommando | Kræver |
+|---|---|---|
+| Tests af notesbogsrammeværket | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Tests af model-forhåndskontrol | `python -m unittest discover -s etc/model-preflight/tests -v` | Kun standardbiblioteket. Består med Python 3.10 til 3.15. |
+| Tests af NLP-hjælpefunktioner | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Én valgfri paritetstest springes over, medmindre torchtext er installeret. |
+| Tests af kompatibilitetskontrol | `python -m unittest discover -s etc/compat-check/tests -v` | Kun standardbiblioteket. Selve kontrollen kræver netværksadgang til pakkeregistret. Se [m.m./compat-check/README.md](./etc/compat-check/README.md). |
+| Tests af MAI-billedlaboratoriet | `cd lessons/4-ComputerVision/X1-MAIVision`, derefter `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` i den mappe. Testene er offline og bruger en falsk server. |
+| Tests af Foundry Local-laboratoriet | `cd lessons/X-Extras/X2-FoundryLocal`, derefter `python -W error -m unittest discover -s tests -v` | Kun standardbiblioteket. Testene er offline og bruger en falsk model. |
+| Tests af Microsoft Foundry-laboratoriet | `cd lessons/X-Extras/X3-Foundry`, derefter `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` i den mappe med Python 3.11 til 3.14. Testene er offline: ingen Azure-konto, logon eller netværk. |
+| Tests af embeddings-laboratoriet | `cd lessons/X-Extras/X4-Embeddings`, derefter `python -W error -m unittest discover -s tests -v` | Kun standardbiblioteket. Testene er offline og bruger et falsk SDK. |
+| Quizapp | `cd etc/quiz-app`, derefter `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Oversættelser er automatiserede via GitHub Actions ved hjælp af co-op-translator
-- Manuelle oversættelser placeres i `translations/<language-code>/`
-- Quiz-oversættelser i `etc/quiz-app/src/assets/translations/`
-- Understøttede sprog: 40+ sprog (se README for fuld liste)
-
-### Aktive bidragsområder
-
-Se `etc/CONTRIBUTING.md` for aktuelle behov:
-- Sektioner om dyb forstærkningslæring
-- Forbedringer af objektdetektion
-- Eksempler på navngiven enhedsgenkendelse
-- Prøver på træning af brugerdefinerede embeddings
-
-## Miljøkonfiguration
-
-### Krævede afhængigheder
+Kør en notesbog, og gem dokumentation med testværktøjet. Det bruger den Python-version, som starter det, gemmer kopier med udført kode og en JSON-rapport og er ikke en sandkasse, så læs notesbogen først. Vælg en `--output` mappe uden for checkout-mappen:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Miljøvariabler
+Tilføj `--mode smoke --max-cells 2` for en hurtig kontrol af importer og `--timeout <seconds>` for at begrænse hver celle. Se [m.m./notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Ingen specielle miljøvariabler krævet for grundlæggende brug.
+GitHub Actions i `.github/workflows/`: `codeql.yml` (CodeQL for Actions, JavaScript/TypeScript og Python), `notebook-security.yml` (en Ruff-sikkerhedsscanning af notesbøgerne), `quiz-security.yml` (installation, audit og Playwright-tests af quizappen) og `scorecard.yml` (OpenSSF Scorecard). Dependabot foreslår opdateringer til GitHub Actions, npm og pip. Flet ikke en afhængighedsopdatering, medmindre dens kontroller består, og spørg en vedligeholder om større versionsopdateringer.
 
-For Azure-udrulninger (quiz-app):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (indstillet automatisk af Azure)
+## Dokumentation: hvad der blev kørt, og hvad der ikke blev kørt
 
-## Fejlfinding og problemløsning
+Mærk hver kontrol, du rapporterer, med præcis én af disse betegnelser:
 
-### Almindelige problemer
+| Betegnelse | Betydning |
+|---|---|
+| `EXECUTED-FULL` | Hver kodecelle eller hvert script blev kørt fra start til slut i det angivne miljø, uden at nogen celler blev sprunget over, og du læste resultaterne. |
+| `EXECUTED-SMOKE` | Kun de første celler blev kørt, eller også blev der brugt et reduceret datasæt eller færre epoker. Det viser, at importer og opsætning fungerer. Det viser ikke, at træning eller evaluering fungerer. |
+| `STATIC-ONLY` | Du læste, lintede eller søgte i koden, men kørte den ikke. |
+| `NOT RUN` | Ikke kørt. Angiv hvorfor. |
 
-**Problem:** Oprettelse af conda-miljø mislykkes
-- **Løsning:** Opdater først conda: `conda update conda -y`
-- Sørg for tilstrækkelig diskplads (50GB anbefalet)
+Regler:
 
-**Problem:** Jupyter-kernel ikke fundet
-- **Løsning:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Angiv kommandoen, operativsystemet, Python-versionen og versionerne af de vigtigste pakker. At noget består i ét miljø, beviser ikke, at det gør det i et andet.
+- En notesbog, der kører, er ikke bevis på, at en model er god. Læs målingerne og diagrammerne.
+- Angiv seed for tilfældige tal, så en ny kørsel giver samme resultat, eller skriv, at det ikke er tilfældet.
+- Gemte resultater i notesbøger skal stamme fra en faktisk kørsel af den aktuelle kode. Rediger ikke resultaterne manuelt. Hvis du ikke kan køre en notesbog igen, skal du lade dens resultater være urørte og skrive det.
+- Hvis to kilder er uenige, gælder den nyeste daterede kilde. Angiv dens dato.
 
-**Problem:** GPU ikke registreret i notebooks
-- **Løsning:** 
-  - Bekræft CUDA-installation: `nvidia-smi`
-  - Tjek PyTorch GPU: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Tjek TensorFlow GPU: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Stil og konventioner
 
-**Problem:** Quiz-app starter ikke
-- **Løsning:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Tone.** Venlig og direkte. Korte sætninger. Definer hvert begreb, første gang det bruges. Foretræk et konkret eksempel før abstraktionen.
+- **Kode.** Tydelig og læsbar kode er bedre end smart eller hurtig kode. Tilføj kommentarer, der forklarer idéen, ikke syntaksen. Gør så vidt muligt cellerne i notesbøger selvstændige. Brug ikke absolutte stier. Sørg for, at koden kører på Windows, macOS og Linux: foretræk Python (`urllib`, `zipfile`) frem for shell-kommandoer som `!wget`.
+- **Notesbøger.** Bevar de eksisterende `nbformat` og cellernes rækkefølge. Hold diffen lille, og gem ikke en hel notesbog igen for blot at ændre én celle. Når du har redigeret en notesbog uden for Jupyter, skal du kontrollere, at den stadig er gyldig med `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Brug relative links internt i repositoryet og beskrivende linktekst, aldrig "klik her". Alle billeder skal have alternativ tekst, der beskriver, hvad de viser. Bevar overskrifternes rækkefølge. Brug LF-linjeskift.
+- **Quizapp.** ESLint er konfigureret i `etc/quiz-app`. Kør `npm run lint` før du committer.
+- **Links.** Kontrollér, at et link stadig virker, før du tilføjer eller beholder det. Erstat døde links med en fungerende kilde, eller fjern dem, og angiv hvorfor.
 
-**Problem:** Binder timeout eller blokerer downloads
-- **Løsning:** Brug GitHub Codespaces eller lokal opsætning for bedre ressourceadgang
+## Almindelige faldgruber ved opdatering af en gammel notesbog
 
-### Hukommelsesproblemer
+- **Shell-kommandoer.** `!wget`, `!tar` og `!ls` virker ikke på Windows.
+- **Forældede datahosts.** Mange datasæt og vægte er flyttet. Test download fra en tom mappe.
+- **Resultater uden fast seed.** Nøjagtighed, der ændrer sig ved hver kørsel, forvirrer begyndere og gør gennemgang umulig.
+- **Keras 3.** Modulet `keras.layers.experimental.preprocessing` er fjernet. Brug `keras.layers.TextVectorization` og de øvrige aktuelle lag.
+- **Fra Gym til Gymnasium.** `reset()` returnerer `(observation, info)` og `step()` returnerer fem værdier, `terminated` og `truncated` i stedet for `done`.
+- **NumPy.** `np.int`, `np.float` og `np.bool` blev fjernet. Brug `int`, `float` og `bool`.
+- **TorchVision.** Brug `weights=...` i stedet for den forældede `pretrained=True`.
+- **Gensim 4.** `size` blev til `vector_size`, `iter` blev til `epochs` og `wv.vocab` blev til `wv.key_to_index`.
+- **torchtext.** Vedligeholdes ikke længere og har ingen builds til aktuelle PyTorch-versioner. Lektion 13 bruger hjælpefunktionen fra standardbiblioteket `lessons/5-NLP/13-TextRep/nlpdata.py` i stedet.
+- **Forældede resultater.** Tekst, der beskriver et gammelt resultat, eller et diagram fra en ældre kørsel, er en fejl.
 
-Nogle lektioner kræver betydelig RAM (8GB+ anbefalet):
-- Brug cloud-VM'er til ressourcetunge lektioner
-- Luk andre applikationer, når du træner modeller
-- Reducer batchstørrelser i notebooks, hvis du løber tør for hukommelse
+## Pull requests
 
-## Yderligere noter
+- Opret pull requests mod `main`. Begræns hver pull request til én logisk ændring, og forklar, hvorfor du har foretaget den. Link til den tilhørende sag. Skriv "Vedrører #123", medmindre ændringen løser sagen fuldstændigt.
+- Angiv i beskrivelsen, hvilke modeller du har kontrolleret, sammen med forhåndskontrolrapporten, og hvilke kontroller du har kørt, med deres dokumentationsmærkater.
+- Kun engelske filer. En pull request, der ændrer oversatte filer, lukkes med henvisning til oversættelsespolitikken.
+- Fastlås afhængigheder til præcise versioner. Sørg for, at `requirements.txt` og `.devcontainer/requirements.txt` er identiske. Binder har sin egen `binder/requirements.txt`. Brug de offentlige pakkeregistre (PyPI og npm) i requirements- og lockfiler. Commit aldrig legitimationsoplysninger eller private URL'er til pakkekilder.
+- Rediger ikke den genererede quiz-JSON. Rediger `etc/quiz-src/questions-en.txt` og skriv det i pull requesten.
+- Alt under `.github/`, og `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` og `CODE_OF_CONDUCT.md`, kræver en vedligeholders gennemgang. Flet aldrig selv en sådan ændring.
+- Tilføj en linje i [changelog.md](./changelog.md) når eleverne vil lægge mærke til ændringen.
+- Store ændringer kræver først en sag: en ny lektion eller et nyt projekt, en ny afhængighed eller et nyt værktøj, ændringer af webstedet eller buildprocessen samt omskrivninger, der omfatter flere lektioner.
 
-### For kursusinstruktører
+## Vedligeholdelsesdokumenter
 
-- Se `lessons/0-course-setup/for-teachers.md` for undervisningsvejledning
-- Lektionerne er selvstændige og kan undervises i rækkefølge eller vælges individuelt
-- Estimeret tid: 12 uger med 2 lektioner om ugen
+| Fil | Formål |
+|---|---|
+| [changelog.md](./changelog.md) | Hvad der er ændret, nyeste først, med links til lektionerne. |
+| [study_guide.md](./study_guide.md) | En vejledning til elever med stier, planlægningstider og almindelige problemer. Opdater den, når lektioner, ekstramateriale eller opsætningstrin ændres. |
+| [troubleshoot.md](./troubleshoot.md) | Løsninger på problemer med opsætning og kørsel for elever. |
+| [m.m./CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Emner, hvor bidrag især er velkomne. |
+| [m.m./TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Oversættelsespolitikken. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Hvor du kan få hjælp, hvordan du rapporterer en sårbarhed, og forventninger til fællesskabet. |
 
-### Cloud-ressourcer
+## Før du afslutter
 
-- **Azure for Students:** Gratis kreditter tilgængelige for studerende
-- **Microsoft Learn:** Supplerende læringsforløb linket gennem hele pensum
-- **Binder:** Gratis, men begrænsede ressourcer og nogle netværksrestriktioner
+- [ ] Kun engelske filer er ændret, og ingen sti indeholder `translations` eller `translated_images`.
+- [ ] Alle modeller i ændrede eksempler er aktuelle, og der foreligger dokumentation. En udskiftet model er valideret igen, og alle eksempler og øvelser, der brugte den, kan køres.
+- [ ] Hver kontrol er rapporteret med sin dokumentationsmærkat.
+- [ ] `git diff --check` er ren, og alle nye links virker.
+- [ ] Ingen hemmeligheder, slutpunkter eller personoplysninger i kode, notesbøger eller gemte resultater.
+- [ ] Changelog er opdateret, hvis eleverne vil lægge mærke til ændringen.
 
-### Muligheder for kodekørsel
+## Hjælp og styring
 
-1. **Lokal (anbefalet):** Fuld kontrol, bedste ydeevne, GPU-support
-2. **GitHub Codespaces:** Cloud-baseret VS Code, godt til hurtig adgang
-3. **Binder:** Browser-baseret Jupyter, gratis men begrænset
-4. **Azure ML Notebooks:** Enterprise-mulighed med GPU-support
-5. **Google Colab:** Upload notebooks individuelt, gratis GPU-niveau tilgængeligt
-
-### Arbejde med notebooks
-
-- Notebooks er designet til at blive kørt celle for celle for læring
-- Mange notebooks downloader datasæt ved første kørsel (kan tage tid)
-- Nogle modeller kræver GPU for rimelige træningstider
-- Forudtrænede modeller bruges, hvor det er muligt, for at reducere beregningskrav
-
-### Ydeevneovervejelser
-
-- Senere computer vision-lektioner (CNNs, GANs) drager fordel af GPU
-- NLP-transformer-lektioner kan kræve betydelig RAM
-- Træning fra bunden er lærerigt, men tidskrævende
-- Eksempler på transfer learning minimerer træningstid
+Brug GitHub Issues til fejl og forespørgsler, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) og [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) til spørgsmål, og [SECURITY.md](./SECURITY.md) til privat rapportering af en sårbarhed. Dette projekt følger [Microsoft Open Source Code of Conduct](./CODE_OF_CONDUCT.md). Bidrag kræver Microsoft Contributor License Agreement.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

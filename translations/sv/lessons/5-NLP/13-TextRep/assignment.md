@@ -1,8 +1,10 @@
 # Uppgift: Anteckningsböcker
 
-Använd anteckningsböckerna som hör till denna lektion (antingen PyTorch- eller TensorFlow-versionen) och kör dem igen med ditt eget dataset, kanske ett från Kaggle, använt med korrekt attribution. Skriv om anteckningsboken för att lyfta fram dina egna slutsatser. Prova några innovativa dataset som kan vara överraskande, till exempel [detta om UFO-observationer](https://www.kaggle.com/datasets/NUFORC/ufo-sightings) från NUFORC.
+Använd anteckningsböckerna som hör till den här lektionen (antingen PyTorch- eller TensorFlow-versionen), kör dem igen med din egen datauppsättning, kanske en från Kaggle, med korrekt källhänvisning. Skriv om anteckningsboken så att dina egna resultat framhävs. Prova några innovativa datauppsättningar som kan visa sig vara överraskande, till exempel [den här om UFO-observationer](https://www.kaggle.com/datasets/NUFORC/ufo-sightings) från NUFORC.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som kan uppstå vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,45 +1,47 @@
-# Etisk och Ansvarsfull AI
+# Etisk och ansvarsfull AI
 
-Du har nästan avslutat den här kursen, och jag hoppas att du nu tydligt ser att AI bygger på ett antal formella matematiska metoder som gör det möjligt för oss att hitta samband i data och träna modeller för att efterlikna vissa aspekter av mänskligt beteende. Vid denna tidpunkt i historien betraktar vi AI som ett mycket kraftfullt verktyg för att extrahera mönster från data och tillämpa dessa mönster för att lösa nya problem.
+Du har nästan slutfört den här kursen, och jag hoppas att du nu tydligt ser att AI bygger på ett antal formella matematiska metoder som gör det möjligt för oss att hitta samband i data och träna modeller att efterlikna vissa aspekter av mänskligt beteende. I dagens historiska skede betraktar vi AI som ett mycket kraftfullt verktyg för att hitta mönster i data och använda dessa mönster för att lösa nya problem.
 
-## [Pre-lecture quiz](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-I science fiction ser vi dock ofta berättelser där AI utgör en fara för mänskligheten. Vanligtvis kretsar dessa berättelser kring någon form av AI-uppror, där AI beslutar sig för att konfrontera människor. Detta antyder att AI har någon form av känslor eller kan fatta beslut som dess utvecklare inte förutsett.
+Men i science fiction ser vi ofta berättelser där AI utgör en fara för mänskligheten. Vanligtvis kretsar dessa berättelser kring någon sorts AI-uppror, där AI bestämmer sig för att konfrontera människor. Det antyder att AI har någon sorts känslor eller kan fatta beslut som dess utvecklare inte har förutsett.
 
-Den typ av AI som vi har lärt oss om i den här kursen är inget annat än stor matrisaritmetik. Det är ett mycket kraftfullt verktyg för att hjälpa oss att lösa våra problem, och precis som alla andra kraftfulla verktyg - kan det användas för goda och dåliga ändamål. Viktigt är att det kan *missbrukas*.
+De verkliga riskerna är mer vardagliga. Många modeller i den här kursen använder numeriska beräkningar för att lära sig mönster, medan andra AI-system använder symboliska regler. Båda typerna kan orsaka skada genom missbruk eller genom misstag och designval, även när ingen avser att skada någon.
 
-## Principer för Ansvarsfull AI
+## Principer för ansvarsfull AI
 
-För att undvika detta oavsiktliga eller avsiktliga missbruk av AI, anger Microsoft de viktiga [Principerna för Ansvarsfull AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Följande koncept ligger till grund för dessa principer:
+För att undvika oavsiktligt eller avsiktligt missbruk av AI anger Microsoft de viktiga [principerna för ansvarsfull AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). De sex principerna är:
 
-* **Rättvisa** är kopplat till det viktiga problemet med *modellbias*, som kan orsakas av att använda partisk data för träning. Till exempel, när vi försöker förutsäga sannolikheten för att en person ska få ett jobb som mjukvaruutvecklare, är modellen sannolikt att ge högre preferens till män - bara för att träningsdatan sannolikt var partisk mot en manlig målgrupp. Vi måste noggrant balansera träningsdatan och undersöka modellen för att undvika bias och se till att modellen tar hänsyn till mer relevanta egenskaper.
-* **Tillförlitlighet och Säkerhet**. AI-modeller kan av sin natur göra misstag. Ett neuralt nätverk returnerar sannolikheter, och vi måste ta hänsyn till det när vi fattar beslut. Varje modell har viss precision och recall, och vi måste förstå detta för att förhindra skada som felaktiga råd kan orsaka.
-* **Integritet och Säkerhet** har vissa AI-specifika implikationer. Till exempel, när vi använder viss data för att träna en modell, blir denna data på något sätt "integrerad" i modellen. Å ena sidan ökar det säkerheten och integriteten, å andra sidan måste vi komma ihåg vilken data modellen tränades på.
-* **Inkludering** innebär att vi inte bygger AI för att ersätta människor, utan snarare för att förstärka människor och göra vårt arbete mer kreativt. Det är också kopplat till rättvisa, eftersom när vi arbetar med underrepresenterade grupper är de flesta dataset vi samlar in sannolikt partiska, och vi måste se till att dessa grupper inkluderas och hanteras korrekt av AI.
-* **Transparens**. Detta inkluderar att säkerställa att vi alltid är tydliga med att AI används. Dessutom, där det är möjligt, vill vi använda AI-system som är *tolkbara*.
-* **Ansvarsskyldighet**. När AI-modeller kommer fram till vissa beslut är det inte alltid klart vem som är ansvarig för dessa beslut. Vi måste se till att vi förstår var ansvaret för AI-beslut ligger. I de flesta fall vill vi inkludera människor i processen att fatta viktiga beslut, så att faktiska personer hålls ansvariga.
+* **Rättvisa**: AI-system bör behandla alla människor rättvist. En rekryteringsmodell som tränats på tidigare rekryteringsbeslut kan upprepa tidigare diskriminering. Granska träningsdata och resultaten för olika grupper av människor, och involvera dem som påverkas. Att balansera data gör inte i sig ett system rättvist.
+* **Tillförlitlighet och säkerhet**: AI-system bör fungera tillförlitligt och säkert. Modeller gör misstag och kan bete sig annorlunda med data som skiljer sig från den data de testades på. Testa modellen i den miljö där den ska användas. Fundera på hur den kan fallera och lägg till skyddsåtgärder som motsvarar den möjliga skadan. En modells poäng är inte alltid en faktisk sannolikhet: en modell som säger ”90 % säker” kan ha rätt mer sällan än 90 % av gångerna.
+* **Integritet och säkerhet**: AI-system bör vara säkra och respektera den personliga integriteten. En modell kan memorera delar av sina träningsdata och avslöja dem senare. Samla bara in de känsliga uppgifter du behöver, begränsa vem som får åtkomst till dem och utvärdera riskerna under systemets hela livscykel. Att träna en modell på data gör inte dessa data privata.
+* **Inkludering**: AI-system bör ge alla människor möjlighet att påverka och engagera sig, oavsett bakgrund. Involvera personer med olika behov och bakgrunder, däribland personer med funktionsnedsättning, när du utformar och testar ett system. Kontrollera att det är tillgängligt och fungerar bra för grupper som förekommer sällan i data.
+* **Transparens**: AI-system bör vara begripliga. Berätta för människor när AI används, vad den används till och vilka begränsningar den har. En tolkbar modell är en modell vars beslut människor kan förklara. Det är till hjälp, men visar inte i sig att ett system är säkert eller rättvist.
+* **Ansvarsskyldighet**: Människor bör kunna hållas ansvariga för AI-system. Bestäm vilka personer och organisationer som ansvarar för beslut, övervakning och åtgärdande av problem. Mänsklig tillsyn fungerar bara när de ansvariga har befogenhet att ifrågasätta eller korrigera ett resultat. Det räcker inte att lägga till en person i ett arbetsflöde.
 
-## Verktyg för Ansvarsfull AI
+## Verktyg för ansvarsfull AI
 
 Microsoft har utvecklat [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) som innehåller en uppsättning verktyg:
 
-* Interpretability Dashboard (InterpretML)
-* Fairness Dashboard (FairLearn)
-* Error Analysis Dashboard
-* Responsible AI Dashboard som inkluderar:
+* Instrumentpanel för tolkbarhet (InterpretML)
+* Instrumentpanel för rättvisa (FairLearn)
+* Instrumentpanel för felanalys
+* Instrumentpanel för ansvarsfull AI, som innehåller
 
-   - EconML - verktyg för kausal analys, som fokuserar på "vad händer om"-frågor
-   - DiCE - verktyg för kontrafaktisk analys som låter dig se vilka egenskaper som behöver ändras för att påverka modellens beslut
+   - EconML – verktyg för kausal analys, med fokus på hypotetiska frågor
+   - DiCE – verktyg för kontrafaktisk analys som visar vilka egenskaper som behöver ändras för att påverka modellens beslut
 
-För mer information om AI-etik, besök [denna lektion](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) i Machine Learning Curriculum som inkluderar uppgifter.
+Mer information om AI-etik finns i [den här lektionen](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) i läroplanen för maskininlärning, som innehåller uppgifter.
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-Ta denna [Learn Path](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste) för att lära dig mer om ansvarsfull AI.
+Gå igenom den här [Learn-modulen](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) för att lära dig mer om ansvarsfull AI.
 
-## [Post-lecture quiz](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på sitt originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

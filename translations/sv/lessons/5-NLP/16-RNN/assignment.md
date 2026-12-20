@@ -1,8 +1,10 @@
-# Uppgift: Anteckningsböcker
+# Uppgift: Notebookar
 
-Använd anteckningsböckerna som hör till denna lektion (antingen PyTorch- eller TensorFlow-versionen) och kör dem igen med ditt eget dataset, kanske ett från Kaggle, använt med korrekt attribution. Skriv om anteckningsboken för att lyfta fram dina egna slutsatser. Prova en annan typ av dataset och dokumentera dina resultat, med exempeltext som [detta Kaggle-tävlingsdataset om väder-tweets](https://www.kaggle.com/competitions/crowdflower-weather-twitter/data?select=train.csv).
+Använd notebookarna som hör till den här lektionen (antingen PyTorch- eller TensorFlow-versionen), kör om dem med din egen datauppsättning, kanske en från Kaggle, med källhänvisning. Skriv om notebooken för att lyfta fram dina egna resultat. Prova en annan typ av datauppsättning och dokumentera dina resultat med text som [den här Kaggle-tävlingsdatauppsättningen om vädertweets](https://www.kaggle.com/competitions/crowdflower-weather-twitter/data?select=train.csv).
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

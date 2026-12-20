@@ -1,123 +1,129 @@
-# Okvirji za nevronske mreže
+# Ogrodja nevronskih mrež
 
-Kot smo že spoznali, za učinkovito učenje nevronskih mrež moramo narediti dve stvari:
+Kot smo že spoznali, moramo za učinkovito učenje nevronskih mrež narediti dve stvari:
 
-* Operirati na tenzorjih, npr. množiti, seštevati in izračunavati funkcije, kot sta sigmoid ali softmax
-* Izračunati gradient vseh izrazov, da lahko izvedemo optimizacijo z gradientnim spustom
+* Izvajati operacije nad tenzorji, npr. množenje in seštevanje ter izračun nekaterih funkcij, kot sta sigmoidna funkcija ali softmax
+* Izračunati odvode vseh izrazov, da lahko izvedemo optimizacijo z gradientnim spustom
 
-## [Predhodni kviz](https://ff-quizzes.netlify.app/en/ai/quiz/9)
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ai/quiz/9)
 
-Medtem ko knjižnica `numpy` omogoča prvo nalogo, potrebujemo mehanizem za izračun gradientov. V [našem okviru](../04-OwnFramework/OwnFramework.ipynb), ki smo ga razvili v prejšnjem poglavju, smo morali ročno programirati vse funkcije za odvode znotraj metode `backward`, ki izvaja povratno propagacijo. Idealno bi bilo, da nam okvir omogoča izračun gradientov *kateregakoli izraza*, ki ga lahko definiramo.
+Čeprav lahko `numpy` knjižnica opravi prvi del, potrebujemo mehanizem za izračun odvodov. V [našem ogrodju](../04-OwnFramework/OwnFramework.ipynb) ki smo ga razvili v prejšnjem razdelku, smo morali vse funkcije odvodov ročno sprogramirati v metodi `backward` ki izvaja povratno širjenje. V idealnem primeru bi nam ogrodje moralo omogočati izračun odvodov *poljubnega izraza* ki ga lahko definiramo.
 
-Druga pomembna stvar je možnost izvajanja izračunov na GPU ali drugih specializiranih enotah, kot je [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Učenje globokih nevronskih mrež zahteva *zelo veliko* izračunov, zato je sposobnost paralelizacije teh izračunov na GPU-jih zelo pomembna.
+Pomembno je tudi, da lahko izračune izvajamo na grafičnem procesorju (GPU) ali drugih specializiranih računalniških enotah, kot je [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Učenje globokih nevronskih mrež zahteva *veliko* izračunov, zato je zelo pomembno, da jih lahko izvajamo vzporedno na grafičnih procesorjih.
 
-> ✅ Izraz 'paralelizacija' pomeni razdelitev izračunov na več naprav.
+> ✅ **paralelizirati** izračun pomeni hkratno izvajanje neodvisnih delov, na primer na številnih procesnih enotah v grafičnem procesorju ali v več napravah.
 
-Trenutno sta najbolj priljubljena okvira za nevronske mreže: [TensorFlow](http://TensorFlow.org) in [PyTorch](https://pytorch.org/). Oba ponujata nizkonivojski API za delo s tenzorji na CPU in GPU. Poleg nizkonivojskega API-ja obstaja tudi visok nivojski API, imenovan [Keras](https://keras.io/) in [PyTorch Lightning](https://pytorchlightning.ai/).
+Dve pogosto uporabljeni ogrodji za nevronske mreže sta [TensorFlow](https://www.tensorflow.org/) in [PyTorch](https://pytorch.org/). Obe omogočata operacije nad tenzorji in samodejno odvajanje. [Keras](https://keras.io/keras_3/) ponuja API-je višje ravni za gradnjo in učenje modelov; Keras 3 lahko za svoje zaledje uporablja TensorFlow, PyTorch ali JAX. [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/) ponuja orodja višje ravni za učenje v PyTorchu.
 
-Nizkonivojski API | [TensorFlow](http://TensorFlow.org) | [PyTorch](https://pytorch.org/)
-------------------|-------------------------------------|--------------------------------
-Visokonivojski API| [Keras](https://keras.io/) | [PyTorch Lightning](https://pytorchlightning.ai/)
+API nižje ravni | [TensorFlow](https://www.tensorflow.org/) | [PyTorch](https://pytorch.org/)
+--------------|-------------------------------------|--------------------------------
+API višje ravni| [Keras](https://keras.io/) | [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/)
 
-**Nizkonivojski API-ji** v obeh okvirjih omogočajo gradnjo tako imenovanih **računalniških grafov**. Ta graf definira, kako izračunati rezultat (običajno funkcijo izgube) z danimi vhodnimi parametri, in ga je mogoče prenesti na GPU za izračun, če je na voljo. Obstajajo funkcije za diferenciacijo tega računalniškega grafa in izračun gradientov, ki jih je nato mogoče uporabiti za optimizacijo parametrov modela.
+> Keras 3 lahko deluje tudi s PyTorchom ali JAX-om, zato tabela prikazuje običajno kombinacijo, ne pa edine možnosti.
 
-**Visokonivojski API-ji** obravnavajo nevronske mreže kot **zaporedje slojev** in omogočajo enostavnejšo konstrukcijo večine nevronskih mrež. Učenje modela običajno zahteva pripravo podatkov in nato klic funkcije `fit`, ki opravi delo.
+**API-ji nižje ravni** v obeh ogrodjih omogočajo gradnjo tako imenovanih **računskih grafov**. Ta graf določa, kako izračunati izhod (običajno funkcijo izgube) za podane vhodne parametre; če je na voljo grafični procesor, lahko izračun izvedemo na njem. Obstajajo funkcije za odvajanje tega računskega grafa in izračun gradientov, ki jih lahko nato uporabimo za optimizacijo parametrov modela.
 
-Visokonivojski API omogoča hitro konstrukcijo tipičnih nevronskih mrež brez skrbi za številne podrobnosti. Hkrati pa nizkonivojski API ponuja veliko več nadzora nad procesom učenja, zato se pogosto uporablja v raziskavah, ko se ukvarjamo z novimi arhitekturami nevronskih mrež.
+**API-ji višje ravni** poenostavijo gradnjo in učenje nevronskih mrež. Preprost model je lahko zaporedje plasti, kompleksnejši modeli pa imajo lahko razvejane strukture ali skupne plasti. Keras ponuja `fit` metodo; druge knjižnice lahko svoje vmesnike za učenje zasnujejo drugače.
 
-Pomembno je tudi razumeti, da lahko oba API-ja uporabljamo skupaj, npr. lahko razvijemo svojo arhitekturo sloja mreže z nizkonivojskim API-jem in jo nato uporabimo znotraj večje mreže, ki je bila zgrajena in naučena z visokonivojskim API-jem. Lahko pa definiramo mrežo z visokonivojskim API-jem kot zaporedje slojev in nato uporabimo svoj nizkonivojski učni zanki za optimizacijo. Oba API-ja uporabljata iste osnovne koncepte in sta zasnovana tako, da dobro sodelujeta.
+API višje ravni omogoča zelo hitro gradnjo običajnih nevronskih mrež, ne da bi se morali ukvarjati s številnimi podrobnostmi. API nižje ravni pa omogoča veliko več nadzora nad postopkom učenja, zato se pogosto uporablja v raziskavah, ko se ukvarjamo z novimi arhitekturami nevronskih mrež.
+
+Pomembno je tudi razumeti, da lahko oba API-ja uporabljamo skupaj. Svoj arhitekturni načrt plasti nevronske mreže lahko na primer razvijete z API-jem nižje ravni, nato pa ga uporabite v večji mreži, zgrajeni in naučeni z API-jem višje ravni. Lahko pa mrežo definirate z API-jem višje ravni kot zaporedje plasti, nato pa za optimizacijo uporabite lastno zanko učenja nižje ravni. Oba API-ja uporabljata enake osnovne koncepte in sta zasnovana tako, da dobro sodelujeta.
 
 ## Učenje
 
-V tem tečaju ponujamo večino vsebine tako za PyTorch kot za TensorFlow. Izberete lahko svoj najljubši okvir in se osredotočite le na ustrezne zvezke. Če niste prepričani, kateri okvir izbrati, preberite nekaj razprav na internetu o **PyTorch vs. TensorFlow**. Lahko si tudi ogledate oba okvira, da pridobite boljše razumevanje.
+V tem tečaju je večina vsebine na voljo tako za PyTorch kot za TensorFlow. Izberete lahko želeno ogrodje in predelate le ustrezne zvezke. Če niste prepričani, katero ogrodje izbrati, preberite spletne razprave o primerjavi **PyTorcha in TensorFlowa**. Za boljše razumevanje si lahko ogledate tudi obe ogrodji.
 
-Kjer je mogoče, bomo za enostavnost uporabljali visokonivojske API-je. Vendar pa verjamemo, da je pomembno razumeti, kako nevronske mreže delujejo od temeljev naprej, zato na začetku začnemo z nizkonivojskim API-jem in tenzorji. Če pa želite hitro začeti in ne želite porabiti veliko časa za učenje teh podrobnosti, lahko te preskočite in se takoj osredotočite na zvezke z visokonivojskim API-jem.
+Kjer je mogoče, bomo zaradi preprostosti uporabljali API-je višje ravni. Vendar menimo, da je pomembno razumeti delovanje nevronskih mrež od temeljev, zato bomo na začetku delali z API-jem nižje ravni in tenzorji. Če pa želite hitro začeti in se ne želite veliko časa učiti teh podrobnosti, lahko te vsebine preskočite in se lotite zvezkov z API-jem višje ravni.
 
-## ✍️ Naloge: Okvirji
+## ✍️ Vaje: ogrodja
 
-Nadaljujte z učenjem v naslednjih zvezkih:
+Nadaljujte učenje v naslednjih zvezkih:
 
-Nizkonivojski API | [TensorFlow+Keras Notebook](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
-------------------|-------------------------------------|--------------------------------
-Visokonivojski API| [Keras](IntroKeras.ipynb) | *PyTorch Lightning*
+API nižje ravni | [Zvezek TensorFlow+Keras](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
+--------------|-------------------------------------|--------------------------------
+API višje ravni| [Keras](IntroKeras.ipynb) | [PyTorch Lightning](IntroPyTorchLightning.ipynb)
 
-Ko obvladate okvirje, si poglejmo koncept prenaučenja.
+Ko boste osvojili ogrodja, ponovimo pojem preprileganja.
 
-# Prenaučenje
+# Preprileganje
 
-Prenaučenje je izjemno pomemben koncept v strojnem učenju, zato je zelo pomembno, da ga pravilno razumemo!
+Preprileganje je izjemno pomemben pojem v strojnem učenju, zato je zelo pomembno, da ga dobro razumemo!
 
-Razmislimo o naslednjem problemu približevanja 5 točk (predstavljenih z `x` na spodnjih grafih):
+Oglejmo si naslednji problem: aproksimacijo 5 točk (ki jih predstavljajo `x` na spodnjih grafih):
 
-![linear](../../../../../translated_images/sl/overfit1.f24b71c6f652e59e.webp) | ![overfit](../../../../../translated_images/sl/overfit2.131f5800ae10ca5e.webp)
+![linearni model](../../../../../translated_images/sl/overfit1.f24b71c6f652e59e.webp) | ![preprileganje](../../../../../translated_images/sl/overfit2.131f5800ae10ca5e.webp)
 -------------------------|--------------------------
-**Linearen model, 2 parametra** | **Nelinearen model, 7 parametrov**
-Napaka pri učenju = 5.3 | Napaka pri učenju = 0
-Napaka pri validaciji = 5.1 | Napaka pri validaciji = 20
+**Linearni model, 2 parametra** | **Nelinearni model, 7 parametrov**
+Napaka na učni množici = 5,3 | Napaka na učni množici = 0
+Napaka na validacijski množici = 5,1 | Napaka na validacijski množici = 20
 
-* Na levi vidimo dobro približanje s premico. Ker je število parametrov ustrezno, model pravilno razume razporeditev točk.
-* Na desni je model preveč zmogljiv. Ker imamo le 5 točk in model ima 7 parametrov, se lahko prilagodi tako, da gre skozi vse točke, kar povzroči, da je napaka pri učenju 0. Vendar pa to preprečuje modelu, da bi razumel pravilni vzorec podatkov, zato je napaka pri validaciji zelo visoka.
+* Na levi vidimo dobro aproksimacijo z ravno črto. Ker je število parametrov ustrezno, model pravilno zajame osnovno razporeditev točk.
+* Na desni je model preveč zmogljiv. Ker imamo le 5 točk, model pa 7 parametrov, se lahko prilagodi tako, da poteka skozi vse točke, zato je napaka na učni množici enaka 0. Vendar to modelu prepreči, da bi prepoznal pravi vzorec v podatkih, zato je napaka na validacijski množici zelo velika.
 
-Zelo pomembno je najti pravo ravnovesje med kompleksnostjo modela (številom parametrov) in številom učnih vzorcev.
+Zelo pomembno je najti pravo ravnovesje med kompleksnostjo modela (številom parametrov) in številom učnih primerov.
 
-## Zakaj pride do prenaučenja
+## Zakaj pride do preprileganja
 
   * Premalo učnih podatkov
   * Preveč zmogljiv model
   * Preveč šuma v vhodnih podatkih
 
-## Kako zaznati prenaučenje
+## Kako zaznati preprileganje
 
-Kot lahko vidite na zgornjem grafu, lahko prenaučenje zaznamo z zelo nizko napako pri učenju in visoko napako pri validaciji. Običajno med učenjem vidimo, da se napake pri učenju in validaciji zmanjšujejo, nato pa se v nekem trenutku napaka pri validaciji preneha zmanjševati in začne naraščati. To bo znak prenaučenja in indikator, da bi morali verjetno ustaviti učenje (ali vsaj narediti posnetek modela).
+Kot lahko vidite na zgornjem grafu, preprileganje zaznamo po zelo majhni napaki na učni množici in veliki napaki na validacijski množici. Med učenjem se obe napaki običajno najprej začneta zmanjševati, nato pa se lahko na neki točki napaka na validacijski množici neha zmanjševati in začne naraščati. To je znak preprileganja in pokazatelj, da bi morali učenje verjetno takrat ustaviti (ali pa vsaj shraniti posnetek stanja modela).
 
-![prenaučenje](../../../../../translated_images/sl/Overfitting.408ad91cd90b4371.webp)
+![preprileganje](../../../../../translated_images/sl/Overfitting.408ad91cd90b4371.webp)
 
-## Kako preprečiti prenaučenje
+## Kako preprečiti preprileganje
 
-Če opazite, da pride do prenaučenja, lahko storite naslednje:
+Če opazite preprileganje, lahko storite eno od naslednjega:
 
  * Povečajte količino učnih podatkov
  * Zmanjšajte kompleksnost modela
- * Uporabite kakšno [tehniko regularizacije](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), kot je [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#Dropout), ki jo bomo obravnavali kasneje.
+ * Uporabite kakšno [tehniko regularizacije](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), kot je [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#dropout), o katerem bomo govorili pozneje.
 
-## Prenaučenje in kompromis med pristranskostjo in varianco
+## Preprileganje in kompromis med pristranskostjo ter varianco
 
-Prenaučenje je pravzaprav primer bolj splošnega problema v statistiki, imenovanega [kompromis med pristranskostjo in varianco](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Če razmislimo o možnih virih napak v našem modelu, lahko vidimo dva tipa napak:
+Preprileganje je pravzaprav primer splošnejšega problema v statistiki, imenovanega [kompromis med pristranskostjo in varianco](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Če upoštevamo možne vire napake v našem modelu, lahko prepoznamo dve vrsti napak:
 
-* **Napake zaradi pristranskosti** nastanejo, ker naš algoritem ne more pravilno zajeti odnosa med učnimi podatki. To je lahko posledica dejstva, da naš model ni dovolj zmogljiv (**podnaučenje**).
-* **Napake zaradi variance**, ki nastanejo, ker model približuje šum v vhodnih podatkih namesto smiselnega odnosa (**prenaučenje**).
+* **Napake zaradi pristranskosti** nastanejo, ker naš algoritem ne zmore pravilno zajeti povezave med učnimi podatki. Do njih lahko pride, če naš model ni dovolj zmogljiv (**nezadostno prileganje**).
+* **Napake zaradi variance**, nastanejo, ko model aproksimira šum v vhodnih podatkih namesto smiselne povezave (**preprileganje**).
 
-Med učenjem se napake zaradi pristranskosti zmanjšujejo (ker se naš model uči približevati podatke), medtem ko se napake zaradi variance povečujejo. Pomembno je ustaviti učenje - bodisi ročno (ko zaznamo prenaučenje) bodisi samodejno (z uvedbo regularizacije) - da preprečimo prenaučenje.
+V okviru pristranskosti in variance model z veliko varianco prilagodi šumu v učnih podatkih, zato se lahko napaka na učni množici še naprej zmanjšuje, medtem ko napaka na validacijski množici začne naraščati. **Zgodnja ustavitev** pomeni, da učenje končamo, ko se napaka na validacijski množici neha izboljševati. Preprileganje lahko zmanjšamo tudi z regularizacijo. Nobena od teh metod ne zagotavlja, da bo model dobro posploševal.
 
 ## Zaključek
 
-V tej lekciji ste spoznali razlike med različnimi API-ji za dva najbolj priljubljena AI okvirja, TensorFlow in PyTorch. Poleg tega ste spoznali zelo pomembno temo, prenaučenje.
+V tej lekciji ste spoznali razlike med različnimi API-ji dveh najbolj priljubljenih ogrodij za umetno inteligenco, TensorFlow in PyTorch. Poleg tega ste se naučili o zelo pomembni temi: preprileganju.
 
 ## 🚀 Izziv
 
-V priloženih zvezkih boste našli 'naloge' na dnu; preglejte zvezke in dokončajte naloge.
+V priloženih zvezkih boste na koncu našli »naloge«; predelajte zvezke in jih rešite.
 
 ## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ai/quiz/10)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-Raziskujte naslednje teme:
+Raziščite naslednje teme:
 
 - TensorFlow
 - PyTorch
-- Prenaučenje
+- Preprileganje
 
-Vprašajte se naslednja vprašanja:
+Zastavite si naslednja vprašanja:
 
-- Kakšna je razlika med TensorFlow in PyTorch?
-- Kakšna je razlika med prenaučenjem in podnaučenjem?
+- Kakšna je razlika med TensorFlowom in PyTorchom?
+- Kakšna je razlika med preprileganjem in nezadostnim prileganjem?
 
 ## [Naloga](lab/README.md)
 
-V tej nalogi boste reševali dve klasifikacijski nalogi z uporabo enoslojnih in večslojnih popolnoma povezanih mrež z uporabo PyTorch ali TensorFlow.
+V tej laboratorijski vaji morate rešiti dva klasifikacijska problema z uporabo popolnoma povezanih mrež z eno ali več plastmi ter PyTorcha ali TensorFlowa.
 
 * [Navodila](lab/README.md)
 * [Zvezek](lab/LabFrameworks.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

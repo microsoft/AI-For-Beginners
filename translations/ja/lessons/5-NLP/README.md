@@ -1,51 +1,60 @@
 # 自然言語処理
 
-![NLPタスクの概要の落書き](../../../../translated_images/ja/ai-nlp.b22dcb8ca4707cea.webp)
+![落書きで表したNLPタスクの概要](../../../../translated_images/ja/ai-nlp.b22dcb8ca4707cea.webp)
 
-このセクションでは、<strong>自然言語処理（NLP）</strong>に関連するタスクを扱うためにニューラルネットワークを使うことに焦点を当てます。コンピューターに解決してほしい多くのNLP問題があります：
+このセクションでは、 **自然言語処理 (NLP)**. に関連するタスクにニューラルネットワークを活用する方法に焦点を当てます。コンピューターに解決させたいNLPの課題は数多くあります。
 
-* <strong>テキスト分類</strong> はテキストシーケンスに関する典型的な分類問題です。例としては、メールメッセージをスパムか非スパムに分類したり、記事をスポーツ、ビジネス、政治などに分類したりすることです。また、チャットボットを開発する際にはユーザーが何を言いたかったのかを理解する必要があり、この場合は <strong>意図分類</strong> を扱います。意図分類では多くのカテゴリを扱う必要があることが多いです。
-<em> <strong>感情分析</strong> は典型的な回帰問題で、文の意味のポジティブ/ネガティブの度合いに対応する数値（感情）を割り当てる必要があります。より高度な感情分析は <strong>アスペクトベース感情分析</strong> (ABSA) で、文全体ではなく異なる部分（アスペクト）に対して感情を割り当てます。例：</em>このレストランでは料理は好みでしたが、雰囲気はひどかった* などです。
-<em> <strong>固有表現抽出</strong> (NER) はテキストから特定の実体を抽出する問題を指します。例えば、</em>明日パリに飛ばなければならない<em> というフレーズでは </em>明日<em> は日時を表し、</em>パリ* は場所を表していると理解する必要があります。  
-* <strong>キーワード抽出</strong> はNERに似ていますが、特定の実体タイプの事前学習なしに文の意味に重要な単語を自動的に抽出する必要があります。
-* <strong>テキストクラスタリング</strong> は、技術サポートの会話における類似の要求など、類似した文をまとめたい場合に役立ちます。
-* <strong>質問応答</strong> は、モデルが特定の質問に答える能力を指します。モデルはテキストの通過部分と質問を入力として受け取り、質問の答えが含まれるテキストの部分を提供する（または時には答えのテキストを生成する）必要があります。
-* <strong>テキスト生成</strong> は、モデルが新しいテキストを生成する能力です。テキストの一部に基づいて次の文字や単語を予測する分類タスクと見なせます。GPT-3のような高度なテキスト生成モデルは、[prompt programming](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0)や[prompt engineering](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29)という技術を用いて分類など他のNLPタスクも解決可能です。
-* <strong>テキスト要約</strong> は、長いテキストをコンピューターに「読ませ」、数文に要約させる技術です。
-* <strong>機械翻訳</strong> は一言語でのテキスト理解と別言語でのテキスト生成の組み合わせと見ることができます。
+* <strong>テキスト分類</strong> は、テキスト列を対象とする典型的な分類問題です。たとえば、メールを迷惑メールかそうでないかに分類したり、記事をスポーツ、ビジネス、政治などに分類したりします。また、チャットボットを開発するときは、ユーザーが何を言おうとしたのかを理解する必要がよくあります。この場合に扱うのは、 <strong>意図分類</strong>. です。意図分類では、多くのカテゴリーを扱う必要があることがよくあります。
+<em> <strong>感情分析</strong> はテキストの感情を特定します。これは分類タスクの場合もあり、 (たとえば、肯定的か否定的か) 、または回帰タスクの場合もあります。つまり、 (連続値のスコアを予測します)。 <strong>アスペクトベース感情分析</strong> (ABSA)では、たとえば次のように、感情をさまざまなアスペクトに割り当てます。 </em>このレストランでは料理は気に入ったが、雰囲気は最悪だった*.
+<em> <strong>固有表現抽出</strong> (NER) は、テキストから特定のエンティティを抽出する問題です。たとえば、次の文では、 </em>明日パリへ飛びたい<em> という表現の中で、 </em>明日<em> はDATEを指し、 </em>パリ* はLOCATIONを指すと理解する必要があるかもしれません。  
+* <strong>キーワード抽出</strong> はNERに似ていますが、特定のエンティティ型について事前学習することなく、文の意味にとって重要な語を自動的に抽出します。
+* <strong>テキストクラスタリング</strong> は、たとえばテクニカルサポートの会話における類似した問い合わせのように、似た文をまとめるときに役立ちます。
+* <strong>質問応答</strong> は、モデルが特定の質問に答える能力を指します。モデルはテキストの一節と質問を入力として受け取り、質問の答えが含まれているテキスト内の箇所を示す必要があります (または、場合によっては、答えのテキストを生成します).
+<em> <strong>テキスト生成</strong> は、モデルが新しいテキストを生成する能力です。次の文字を予測する分類タスクと見なすことができ、/あるいは、 </em>テキストプロンプト*. に基づいて次の単語を予測します。大規模言語モデルとして知られる高度なテキスト生成モデルは、 (その一例としてGPTファミリーがあります。詳しくは [レッスン20](./20-LangModels/README.md))を参照してください。分類など、ほかのNLPタスクも、 [プロンプトプログラミング](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0) または [プロンプトエンジニアリング](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29)
+* <strong>テキスト要約</strong> は、コンピューターに長いテキストを「読ませ」、数文に要約させる手法です。
+* <strong>機械翻訳</strong> は、ある言語のテキスト理解と、別の言語でのテキスト生成を組み合わせたものと見なすことができます。
 
-当初、多くのNLPタスクは文法解析のような従来の方法で解決されていました。例えば、機械翻訳ではパーサーを使って初期の文を構文木に変換し、そこから文の意味を表す高レベルの意味構造を抽出し、その意味と目的言語の文法に基づいて結果を生成していました。現在、多くのNLPタスクはニューラルネットワークを用いた方が効果的に解決されています。
+当初、NLPタスクの多くは文法などの従来の手法を用いて解決されていました。たとえば機械翻訳では、パーサーを使って元の文を構文木に変換し、次に、文の意味を表すためのより高次の意味構造を抽出していました。そして、その意味と翻訳先の言語の文法に基づいて、訳文を生成していました。現在では、多くのNLPタスクがニューラルネットワークによってより効果的に解決されています。
 
-> 多くの古典的なNLP手法は [Natural Language Processing Toolkit (NLTK)](https://www.nltk.org) Pythonライブラリに実装されています。NLTKを使った様々なNLPタスクの解決方法を扱った素晴らしい [NLTK Book](https://www.nltk.org/book/) がオンラインで利用可能です。
+> 従来のNLP手法の多くは、 [自然言語処理ツールキット (NLTK)](https://www.nltk.org) というPythonライブラリで実装されています。オンラインで利用できる優れた [NLTKブック](https://www.nltk.org/book/) では、NLTKを使ってさまざまなNLPタスクを解決する方法が解説されています。
 
-当コースでは主にニューラルネットワークを使ったNLPに焦点を当て、必要に応じてNLTKを使用します。
+このコースでは、主にNLPへのニューラルネットワークの活用に焦点を当て、必要に応じてNLTKを使用します。
 
-すでにニューラルネットワークを使って表形式データや画像を扱う方法を学びました。それらのデータタイプとテキストの主な違いは、テキストが可変長のシーケンスであるのに対し、画像の入力サイズは事前に分かっている点です。畳み込みネットワークは入力データからパターンを抽出できますが、テキストのパターンはより複雑です。例えば、否定が主語から離れて多くの単語を挟む場合でも（例：*I do not like oranges*、または *I do not like those big colorful tasty oranges*）それは一つのパターンとして解釈されるべきです。したがって言語処理には、<em>リカレントネットワーク</em> や <em>トランスフォーマー</em> といった新しいタイプのニューラルネットワークを導入する必要があります。
+これまでに、表形式データや画像を扱うためにニューラルネットワークを使用する方法を学びました。これらの種類のデータとテキストの主な違いは、テキストは長さが一定でない系列である一方、画像の場合は入力サイズがあらかじめ決まっていることです。畳み込みネットワークは入力データからパターンを抽出できますが、テキストのパターンはより複雑です。たとえば、否定語と主語の間に任意の数の単語が入ることがあります。 (たとえば、 <em>私はオレンジが好きではない</em>, と *私は、あの大きくてカラフルでおいしいオレンジが好きではない*)のような場合でも、1つのパターンとして解釈される必要があります。そのため、言語を扱うには、 <em>再帰型ネットワーク</em> や *Transformer*.
 
 ## ライブラリのインストール
 
-ローカルのPython環境でこのコースを実行する場合、以下のコマンドでNLPに必要なすべてのライブラリをインストールする必要があるかもしれません：
+PyTorchの要件 (`requirements-pytorch.txt`) とTensorFlowの要件 (`requirements-tf.txt`) は、現在のノートブックに合わせて更新されました。特に、次の点が変更されています。
 
-**PyTorch用**
-```bash
-pip install -r requirements-pytorch.txt
-```
-**TensorFlow用**
-```bash
-pip install -r requirements-tf.txt
-```
+* PyTorchのノートブックでは、もはや `torchtext`は使用しません。その [開発は終了しています](https://docs.pytorch.org/text/stable/)。データの読み込みと語彙の構築には各レッスンフォルダー内の小さなヘルパーを使用し、埋め込みのノートブックで使うGloVeベクトルは `nlpdata.py` から取得します。 `gensim.downloader`.
+* TensorFlowのノートブックでは、 [requirements-tf.txt](../../../../lessons/5-NLP/requirements-tf.txt) (に指定されたバージョンのKeras 3を使用します（TensorFlow 2.21、Keras 3.15、Gensim 4）。)このファイルにはHugging Face Transformersは記載されていません。 [Transformers v5ではTensorFlowバックエンドが削除されています](https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md#removal-of-tensorflow-and-jax)。そのため、TensorFlowのTransformerノートブックでは独自のTransformerブロックを構築し、Hugging FaceのBERTモデルのファインチューニングは行いません。ファインチューニングにはPyTorchのノートブックを使用してください。
+* `tensorflow_text` にはWindows用のwheelがないため、LinuxとmacOSでのみインストールされます。TensorFlowのノートブックでは必要ありません。
+* `tensorflow-datasets` をインポートしますが、 `importlib_resources` Python 3.9未満の場合にのみ依存関係として指定しているため、このファイルとコースのrequirementsの両方に記載されています。また、コースのNumPy 1.26環境との互換性を維持するため、PyArrow 25.0.0も固定しています。ルートのrequirementsも、現在は同じTensorFlow 2.21系を使用します。古いTensorFlow 2.17環境ではprotobufの競合が発生することがあります。 (詳しくは [troubleshoot.md](../../troubleshoot.md)).
+* を参照してください。TensorFlowの固有表現認識ノートブックでは、 `ner_dataset.csv` のファイルが必要です。ファイルは [Kaggle](https://www.kaggle.com/datasets/abhinavwalia95/entity-annotated-corpus)からダウンロードし、ノートブックのフォルダーに保存してください。
 
-> TensorFlowでのNLPを試す場合は、[Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste) を参照してください
+隔離された環境を使用し、選択したノートブックの依存関係を確認してください。2つのフレームワークでは、要件がそれぞれ異なります。
 
-## GPUに関する警告
+**実行確認済み（全件）:** 現在のTensorFlow要件を、コースおよびBinderの要件とともに、Python 3.11.18および3.12.16を使用するLinux Docker環境にインストールしました。NumPyは1.26.4、SciPyは1.13.1です。リポジトリのルートから、 `python -m unittest discover -s etc/dependency-tests -p "test_*.py" -v` オフラインで実行した8件すべてのチェックに合格しました。これには、データセットの準備、トークン化、学習、モデルの保存が含まれます。
 
-このセクションの一部の例では、かなり大きなモデルを訓練します。
-* **GPU対応のコンピューターを使用する**: 大きなモデルを扱う際の待ち時間を短縮するために、GPU対応のコンピューターでノートブックを実行することをおすすめします。
-* **GPUメモリの制約**: GPUで実行すると、特に大きなモデルを訓練する際にGPUメモリ不足になることがあります。
-* **GPUメモリ消費量**: 訓練時に消費されるGPUメモリ量は、ミニバッチサイズを含む様々な要因に依存します。
-* <strong>ミニバッチサイズを最小化する</strong>: GPUメモリ問題に直面した場合、解決策としてコード内のミニバッチサイズを減らすことを検討してください。
-* **TensorFlowのGPUメモリ解放**: 古いバージョンのTensorFlowは、一つのPythonカーネル内で複数のモデルを訓練するとGPUメモリを正しく解放しないことがあります。GPUメモリの使用を効果的に管理するために、TensorFlowのGPUメモリを必要に応じて割り当てる設定が可能です。
-* <strong>コードの挿入</strong>: TensorFlowを必要に応じてGPUメモリを割り当てるモードに設定するには、ノートブックに以下のコードを含めてください：
+**実行確認済み（簡易）:** これらの要件の以前のバージョンはPython 3.13にインストールされており、TensorFlow Datasetsのノートブック6件とPyTorchのノートブック7件について、最初の6つのコードセルまで実行しました。
+
+**未実行:** 更新された環境では、NLPノートブックを最初から最後まで再実行していません。一部ではデータセットや事前学習済みモデルをダウンロードします。 (埋め込みのノートブックでは約1.7 GBをダウンロードします)。そのため、十分なディスク容量とネットワーク接続が必要になる場合があります。
+
+> TensorFlowでNLPを試すには、 [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste)
+
+## を参照してください。
+
+PyTorchヘルパーでは、データセットの語彙においてインデックス0をパディング用、インデックス1を未知語用として予約しています。 `<unk>`を使用せずに外部語彙を使う場合は、 `unk` インデックスを `encode` 指定し、モデルに対応する埋め込み行があることを確認してください。報告されるエポック損失は、スカラーのバッチ損失をサンプル数で重み付けした平均です。合計値を返す損失の場合は、サンプル数で割ります。
+
+## GPUに関する注意
+
+このセクションでは、かなり大規模なモデルを学習させる例をいくつか扱います。
+* **GPU対応コンピューターを使用する**: 大規模なモデルを扱う際の待ち時間を短縮するため、GPU対応コンピューターでノートブックを実行することをお勧めします。
+* **GPUメモリの制約**: GPUで実行すると、特に大規模なモデルの学習時にGPUメモリが不足することがあります。
+* **GPUメモリの使用量**: 学習中に使用されるGPUメモリの量は、ミニバッチサイズなど、さまざまな要因によって変わります。
+* <strong>ミニバッチサイズを小さくする</strong>: GPUメモリの問題が発生した場合、解決策としてコード内のミニバッチサイズを小さくすることを検討してください。
+* **TensorFlowのGPUメモリ解放**: 古いバージョンのTensorFlowでは、1つのPythonカーネル内で複数のモデルを学習させると、GPUメモリが正しく解放されない場合があります。GPUメモリの使用を効果的に管理するには、必要に応じてのみGPUメモリを確保するようTensorFlowを設定できます。
+* <strong>コードの追加</strong>: 必要な場合にのみTensorFlowがGPUメモリの割り当てを増やすようにするには、次のコードをノートブックに追加してください。
 
 ```python
 physical_devices = tf.config.list_physical_devices('GPU') 
@@ -53,17 +62,19 @@ if len(physical_devices)>0:
     tf.config.experimental.set_memory_growth(physical_devices[0], True) 
 ```
 
-クラシックな機械学習の視点からNLPを学びたい場合は、[このレッスンスイート](https://github.com/microsoft/ML-For-Beginners/tree/main/6-NLP) を参照してください
+従来の機械学習の観点からNLPを学びたい方は、 [こちらの一連のレッスン](https://github.com/microsoft/ML-For-Beginners/tree/main/6-NLP)
 
-## このセクションで学ぶこと
-このセクションでは以下のことを学びます：
+## このセクションの内容
+このセクションでは、次の内容を学びます。
 
 * [テキストをテンソルとして表現する](13-TextRep/README.md)
 * [単語埋め込み](14-Embeddings/README.md)
-* [言語モデル](15-LanguageModeling/README.md)
-* [リカレントニューラルネットワーク](16-RNN/README.md)
-* [生成モデル](17-GenerativeNetworks/README.md)
-* [トランスフォーマー](18-Transformers/README.md)
+* [言語モデリング](15-LanguageModeling/README.md)
+* [再帰型ニューラルネットワーク](16-RNN/README.md)
+* [生成ネットワーク](17-GenerativeNetworks/README.md)
+* [Transformer](18-Transformers/README.md)
+* [固有表現抽出](19-NER/README.md)
+* [事前学習済み大規模言語モデル](20-LangModels/README.md)
 
 ---
 

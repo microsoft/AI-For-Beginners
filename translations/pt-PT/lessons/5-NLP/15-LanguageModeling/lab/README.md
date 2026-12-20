@@ -1,14 +1,14 @@
-# Treinar Modelo Skip-Gram
+# Treinar um modelo Skip-Gram
 
-Trabalho prático do [Currículo AI for Beginners](https://github.com/microsoft/ai-for-beginners).
+Trabalho prático do [Currículo de IA para principiantes](https://github.com/microsoft/ai-for-beginners).
 
 ## Tarefa
 
-Neste laboratório, desafiamos-te a treinar um modelo Word2Vec utilizando a técnica Skip-Gram. Treina uma rede com embeddings para prever palavras vizinhas numa janela Skip-Gram de $N$ tokens de largura. Podes usar o [código desta lição](../../../../../../lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb) e modificá-lo ligeiramente.
+Neste laboratório, desafiamos-te a treinar um modelo Word2Vec utilizando a técnica Skip-Gram. Treina uma rede com uma camada de incorporação para prever palavras vizinhas numa janela Skip-Gram de $N$-tokens. Podes utilizar o [código desta lição](../CBoW-TF.ipynb)e modificá-lo ligeiramente.
 
-## O Conjunto de Dados
+## O conjunto de dados
 
-Podes usar qualquer livro. Podes encontrar muitos textos gratuitos no [Project Gutenberg](https://www.gutenberg.org/), por exemplo, aqui está um link direto para [Alice's Adventures in Wonderland](https://www.gutenberg.org/files/11/11-0.txt) de Lewis Carroll. Ou, podes usar as peças de Shakespeare, que podes obter utilizando o seguinte código:
+Podes utilizar qualquer livro. Podes encontrar muitos textos gratuitos em [Project Gutenberg](https://www.gutenberg.org/), por exemplo, aqui tens uma ligação direta para [As Aventuras de Alice no País das Maravilhas](https://www.gutenberg.org/files/11/11-0.txt)) de Lewis Carroll. Em alternativa, podes utilizar as peças de Shakespeare, que podes obter com o seguinte código:
 
 ```python
 path_to_file = tf.keras.utils.get_file(
@@ -19,11 +19,15 @@ text = open(path_to_file, 'rb').read().decode(encoding='utf-8')
 
 ## Explora!
 
-Se tiveres tempo e quiseres aprofundar o tema, tenta explorar várias questões:
+Se tiveres tempo e quiseres aprofundar o tema, tenta explorar algumas questões:
 
-* Como o tamanho do embedding afeta os resultados?
-* Como diferentes estilos de texto afetam o resultado?
-* Escolhe vários tipos de palavras muito diferentes e os seus sinónimos, obtém as suas representações vetoriais, aplica PCA para reduzir as dimensões para 2 e representa-as num espaço 2D. Consegues identificar algum padrão?
+* Como é que a dimensão da incorporação afeta os resultados?
+* Como é que diferentes estilos de texto afetam o resultado?
+* Escolhe vários tipos de palavras muito diferentes e os seus sinónimos, obtém as respetivas representações vetoriais, aplica PCA para reduzir as dimensões a 2 e representa-as num gráfico bidimensional. Consegues identificar algum padrão?
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

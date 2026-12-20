@@ -2,160 +2,162 @@
 
 ![Ringkasan kandungan Pengenalan AI dalam bentuk doodle](../../../../translated_images/ms/ai-intro.bf28d1ac4235881c.webp)
 
-> Sketchnote oleh [Tomomi Imura](https://twitter.com/girlie_mac)
+> Nota sket oleh [Tomomi Imura](https://twitter.com/girlie_mac)
 
-## [Kuiz pra-kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/1)
+## [Kuiz prapelajaran](https://ff-quizzes.netlify.app/en/ai/quiz/1)
 
-**Kecerdasan Buatan** adalah satu disiplin sains yang menarik yang mengkaji bagaimana kita boleh membuat komputer menunjukkan tingkah laku yang cerdas, contohnya melakukan perkara-perkara yang manusia pandai lakukan.
+**Kecerdasan Buatan** (ringkasnya AI) ialah bidang sains yang menarik yang mengkaji cara kita boleh membuat komputer mempamerkan tingkah laku pintar, contohnya melakukan perkara yang mahir dilakukan oleh manusia.
 
-Pada asalnya, komputer dicipta oleh [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) untuk beroperasi pada nombor mengikut prosedur yang jelas - iaitu algoritma. Komputer moden, walaupun jauh lebih maju daripada model asal yang dicadangkan pada abad ke-19, masih mengikuti idea yang sama iaitu pengiraan terkawal. Oleh itu, adalah mungkin untuk memprogram komputer untuk melakukan sesuatu jika kita tahu urutan langkah yang tepat yang perlu dilakukan untuk mencapai matlamat tersebut.
+Pada asalnya, komputer dicipta oleh [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) untuk mengendalikan nombor mengikut prosedur yang ditakrifkan dengan jelas—iaitu algoritma. Komputer moden, walaupun jauh lebih canggih daripada model asal yang dicadangkan pada abad ke-19, masih mengikuti idea pengiraan terkawal yang sama. Oleh itu, komputer boleh diprogramkan untuk melakukan sesuatu jika kita mengetahui urutan langkah yang tepat untuk mencapai matlamat tersebut.
 
-![Foto seorang individu](../../../../translated_images/ms/dsh_age.d212a30d4e54fb5f.webp)
+![Foto seseorang](../../../../translated_images/ms/dsh_age.d212a30d4e54fb5f.webp)
 
 > Foto oleh [Vickie Soshnikova](http://twitter.com/vickievalerie)
 
-> ✅ Menentukan umur seseorang daripada fotonya adalah tugas yang tidak boleh diprogramkan secara eksplisit, kerana kita tidak tahu bagaimana kita menghasilkan nombor dalam kepala kita apabila melakukannya.
+> ✅ Menganggarkan umur seseorang daripada foto sukar dinyatakan sebagai satu set peraturan eksplisit yang lengkap. Anggaran itu mungkin salah atau berat sebelah, jadi anggaran tersebut tidak patut dianggap sebagai umur seseorang yang telah disahkan.
 
 ---
 
-Namun, terdapat beberapa tugas yang kita tidak tahu secara eksplisit bagaimana untuk menyelesaikannya. Pertimbangkan menentukan umur seseorang daripada fotonya. Kita entah bagaimana belajar melakukannya kerana kita telah melihat banyak contoh orang dari pelbagai umur, tetapi kita tidak dapat menjelaskan secara eksplisit bagaimana kita melakukannya, mahupun memprogram komputer untuk melakukannya. Inilah jenis tugas yang menarik perhatian **Kecerdasan Buatan** (AI).
+Namun begitu, terdapat beberapa tugas yang sukar ditulis sebagai satu set peraturan yang lengkap. Pertimbangkan tugas menganggarkan umur seseorang daripada foto. Daripada menulis peraturan secara manual, komputer boleh belajar daripada banyak foto yang disertakan dengan umur sebenar. Pendekatan ini dipanggil **pembelajaran mesin**, dan anda akan mempelajarinya kemudian dalam pelajaran ini. Anggarannya masih boleh tidak tepat.
 
-✅ Fikirkan beberapa tugas yang anda boleh serahkan kepada komputer yang akan mendapat manfaat daripada AI. Pertimbangkan bidang kewangan, perubatan, dan seni - bagaimana bidang-bidang ini mendapat manfaat daripada AI hari ini?
+✅ Fikirkan beberapa tugas yang boleh diserahkan kepada komputer dan yang akan mendapat manfaat daripada AI. Pertimbangkan bidang kewangan, perubatan dan seni—bagaimanakah bidang-bidang ini mendapat manfaat daripada AI pada masa ini?
 
-## AI Lemah vs. AI Kuat
+## AI Lemah berbanding AI Kuat
 
 AI Lemah | AI Kuat
 ---------------------------------------|-------------------------------------
-AI Lemah merujuk kepada sistem AI yang direka dan dilatih untuk tugas tertentu atau set tugas yang sempit.|AI Kuat, atau Kecerdasan Buatan Umum (AGI), merujuk kepada sistem AI dengan kecerdasan dan pemahaman setaraf manusia.
-Sistem AI ini tidak cerdas secara umum; ia cemerlang dalam melaksanakan tugas yang telah ditentukan tetapi tidak mempunyai pemahaman sebenar atau kesedaran.|Sistem AI ini mempunyai keupayaan untuk melaksanakan sebarang tugas intelektual yang manusia boleh lakukan, menyesuaikan diri dengan pelbagai domain, dan memiliki bentuk kesedaran atau kesedaran diri.
-Contoh AI lemah termasuk pembantu maya seperti Siri atau Alexa, algoritma cadangan yang digunakan oleh perkhidmatan penstriman, dan chatbot yang direka untuk tugas perkhidmatan pelanggan tertentu.|Mencapai AI Kuat adalah matlamat jangka panjang penyelidikan AI dan memerlukan pembangunan sistem AI yang boleh berfikir, belajar, memahami, dan menyesuaikan diri dalam pelbagai tugas dan konteks.
-AI Lemah sangat khusus dan tidak memiliki keupayaan kognitif seperti manusia atau keupayaan menyelesaikan masalah secara umum di luar domain sempitnya.|AI Kuat pada masa ini adalah konsep teori, dan tiada sistem AI yang mencapai tahap kecerdasan umum ini.
+AI Lemah merujuk kepada sistem AI yang direka bentuk dan dilatih untuk tugas tertentu atau sekumpulan kecil tugas.|AI Kuat, atau Kecerdasan Buatan Umum (AGI), merujuk kepada sistem AI dengan kecerdasan dan pemahaman setaraf manusia.
+Sistem AI ini boleh melaksanakan tugas yang dibina atau dilatih untuk dilaksanakan, selalunya dengan sangat baik, tetapi hal itu sahaja tidak membuktikan kecerdasan umum setaraf manusia.|Takrifnya berbeza-beza, tetapi AGI secara umumnya merujuk kepada keupayaan untuk belajar dan melaksanakan pelbagai tugas intelektual. Kesedaran ialah persoalan berasingan yang masih diperdebatkan, bukannya syarat yang dipersetujui.
+Contoh AI Lemah termasuk pembantu maya seperti Siri atau Alexa, algoritma pengesyoran yang digunakan oleh perkhidmatan penstriman, dan chatbot yang direka untuk tugas perkhidmatan pelanggan tertentu.|Mencapai AI Kuat ialah matlamat jangka panjang penyelidikan AI dan memerlukan pembangunan sistem AI yang boleh menaakul, belajar, memahami dan menyesuaikan diri merentas pelbagai tugas dan konteks.
+AI Lemah sangat khusus dan tidak memiliki kebolehan kognitif seperti manusia atau keupayaan menyelesaikan masalah umum di luar bidangnya yang terhad.|AI Kuat pada masa ini ialah konsep teori, dan belum ada sistem AI yang mencapai tahap kecerdasan umum ini.
 
-Untuk maklumat lanjut, rujuk **[Artificial General Intelligence](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
+Untuk mendapatkan maklumat lanjut, rujuk **[Kecerdasan Buatan Umum](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
+## Takrif Kecerdasan dan Ujian Turing
 
-## Definisi Kecerdasan dan Ujian Turing
-
-Salah satu masalah apabila berurusan dengan istilah **[Kecerdasan](https://en.wikipedia.org/wiki/Intelligence)** ialah tiada definisi yang jelas untuk istilah ini. Ada yang berpendapat bahawa kecerdasan berkaitan dengan **pemikiran abstrak**, atau **kesedaran diri**, tetapi kita tidak dapat mendefinisikannya dengan tepat.
+Salah satu masalah apabila membincangkan istilah **[kecerdasan](https://en.wikipedia.org/wiki/Intelligence)** ialah tiada takrif yang jelas bagi istilah ini. Seseorang boleh berhujah bahawa kecerdasan berkaitan dengan **pemikiran abstrak**, atau **kesedaran kendiri**, tetapi kita tidak dapat mentakrifkannya dengan tepat.
 
 ![Foto seekor kucing](../../../../translated_images/ms/photo-cat.8c8e8fb760ffe457.webp)
 
-> [Foto](https://unsplash.com/photos/75715CVEJhI) oleh [Amber Kipp](https://unsplash.com/@sadmax) dari Unsplash
+> [Foto](https://unsplash.com/photos/75715CVEJhI) oleh [Amber Kipp](https://unsplash.com/@sadmax) daripada Unsplash
 
-Untuk melihat kekaburan istilah *kecerdasan*, cuba jawab soalan ini: "Adakah kucing itu cerdas?". Orang yang berbeza cenderung memberikan jawapan yang berbeza kepada soalan ini, kerana tiada ujian yang diterima secara universal untuk membuktikan kenyataan itu benar atau tidak. Dan jika anda fikir ada - cuba jalankan kucing anda melalui ujian IQ...
+Untuk melihat kesamaran istilah *kecerdasan*, cuba jawab soalan ini: "Adakah kucing pintar?" Orang yang berbeza cenderung memberikan jawapan yang berbeza kepada soalan ini, kerana tiada ujian yang diterima secara universal untuk membuktikan sama ada pernyataan itu benar atau tidak. Dan jika anda fikir ada ujian sedemikian—cubalah menguji IQ kucing anda...
 
-✅ Fikirkan sejenak bagaimana anda mendefinisikan kecerdasan. Adakah burung gagak yang boleh menyelesaikan labirin untuk mendapatkan makanan itu cerdas? Adakah seorang kanak-kanak cerdas?
+✅ Luangkan masa sebentar untuk memikirkan takrif kecerdasan anda. Adakah burung gagak yang boleh menyelesaikan labirin dan mendapatkan makanan dikatakan pintar? Bagaimana pula dengan seorang kanak-kanak?
 
 ---
 
-Apabila bercakap tentang AGI, kita perlu mempunyai cara untuk menentukan sama ada kita telah mencipta sistem yang benar-benar cerdas. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) mencadangkan satu cara yang dipanggil **[Ujian Turing](https://en.wikipedia.org/wiki/Turing_test)**, yang juga bertindak sebagai definisi kecerdasan. Ujian ini membandingkan sistem tertentu dengan sesuatu yang sememangnya cerdas - seorang manusia sebenar, dan kerana sebarang perbandingan automatik boleh dielakkan oleh program komputer, kita menggunakan seorang pemeriksa manusia. Jadi, jika seorang manusia tidak dapat membezakan antara seorang manusia sebenar dan sistem komputer dalam dialog berasaskan teks - sistem itu dianggap cerdas.
+Apabila membincangkan AGI, para penyelidik mempertimbangkan cara menilai kebolehan sesuatu sistem. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) mencadangkan satu permainan peniruan, yang kini lazimnya dipanggil **[Ujian Turing](https://en.wikipedia.org/wiki/Turing_test)**. Dalam satu versinya, seorang hakim manusia menggunakan perbualan teks untuk cuba membezakan komputer daripada manusia. Hasilnya mengukur prestasi dalam situasi tersebut; hasil itu sahaja tidak membuktikan kecerdasan umum atau kesedaran.
 
-> Sebuah chatbot bernama [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), yang dibangunkan di St. Petersburg, hampir lulus ujian Turing pada tahun 2014 dengan menggunakan helah personaliti yang bijak. Ia mengumumkan sejak awal bahawa ia adalah seorang budak lelaki Ukraine berusia 13 tahun, yang akan menjelaskan kekurangan pengetahuan dan beberapa ketidakkonsistenan dalam teks. Bot itu meyakinkan 30% hakim bahawa ia adalah manusia selepas dialog selama 5 minit, satu metrik yang Turing percaya mesin akan dapat lulus menjelang tahun 2000. Walau bagaimanapun, seseorang harus memahami bahawa ini tidak menunjukkan bahawa kita telah mencipta sistem cerdas, atau bahawa sistem komputer telah memperdaya pemeriksa manusia - sistem itu tidak memperdaya manusia, tetapi pencipta bot yang melakukannya!
+> Sebuah chatbot bernama [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), yang dibangunkan di St. Petersburg, hampir lulus Ujian Turing pada tahun 2014 dengan menggunakan helah personaliti yang bijak. Bot itu terlebih dahulu mengumumkan bahawa ia ialah seorang budak lelaki Ukraine berusia 13 tahun, yang kononnya menjelaskan kekurangan pengetahuan dan beberapa percanggahan dalam teksnya. Bot itu meyakinkan 30% hakim bahawa ia manusia selepas dialog selama 5 minit, satu ukuran yang menurut Turing boleh dicapai oleh mesin menjelang tahun 2000. Walau bagaimanapun, kita harus memahami bahawa hal ini tidak menunjukkan bahawa kita telah mencipta sistem pintar atau bahawa sistem komputer telah memperdaya penyoal manusia—sistem itu tidak memperdaya manusia, sebaliknya pencipta bot itulah yang berbuat demikian!
 
-✅ Pernahkah anda tertipu oleh chatbot sehingga menyangka anda bercakap dengan manusia? Bagaimana ia meyakinkan anda?
+✅ Pernahkah anda tertipu oleh chatbot sehingga menyangka anda sedang bercakap dengan manusia? Bagaimanakah chatbot itu meyakinkan anda?
 
-## Pendekatan Berbeza kepada AI
+## Pelbagai Pendekatan terhadap AI
 
-Jika kita mahu komputer berkelakuan seperti manusia, kita perlu entah bagaimana memodelkan cara kita berfikir di dalam komputer. Oleh itu, kita perlu cuba memahami apa yang menjadikan manusia itu cerdas.
+Jika kita mahu komputer berkelakuan seperti manusia, kita perlu memodelkan cara kita berfikir di dalam komputer. Oleh itu, kita perlu cuba memahami perkara yang menjadikan manusia pintar.
 
-> Untuk dapat memprogram kecerdasan ke dalam mesin, kita perlu memahami bagaimana proses membuat keputusan kita sendiri berfungsi. Jika anda melakukan sedikit introspeksi, anda akan menyedari bahawa terdapat beberapa proses yang berlaku secara bawah sedar – contohnya, kita boleh membezakan kucing daripada anjing tanpa memikirkannya - manakala yang lain melibatkan penaakulan.
+> Untuk memprogramkan kecerdasan ke dalam mesin, kita perlu memahami cara proses membuat keputusan kita sendiri berfungsi. Jika anda membuat sedikit introspeksi, anda akan menyedari bahawa sesetengah proses berlaku secara bawah sedar—contohnya, kita boleh membezakan kucing daripada anjing tanpa memikirkannya—manakala sesetengah proses lain melibatkan penaakulan.
 
 Terdapat dua pendekatan yang mungkin untuk masalah ini:
 
-Pendekatan Atas ke Bawah (Penaakulan Simbolik) | Pendekatan Bawah ke Atas (Rangkaian Neural)
+Pendekatan atas ke bawah (Penaakulan simbolik) | Pendekatan bawah ke atas (Rangkaian neural)
 ---------------------------------------|-------------------------------------
-Pendekatan atas ke bawah memodelkan cara seseorang berfikir untuk menyelesaikan masalah. Ia melibatkan pengekstrakan **pengetahuan** daripada manusia, dan mewakilkannya dalam bentuk yang boleh dibaca oleh komputer. Kita juga perlu membangunkan cara untuk memodelkan **penaakulan** di dalam komputer. | Pendekatan bawah ke atas memodelkan struktur otak manusia, yang terdiri daripada sejumlah besar unit mudah yang dipanggil **neuron**. Setiap neuron bertindak seperti purata berwajaran inputnya, dan kita boleh melatih rangkaian neuron untuk menyelesaikan masalah berguna dengan menyediakan **data latihan**.
+Pendekatan atas ke bawah memodelkan cara seseorang menaakul untuk menyelesaikan masalah. Pendekatan ini melibatkan pengekstrakan **pengetahuan** daripada manusia, dan mewakilkannya dalam bentuk yang boleh dibaca komputer. Kita juga perlu membangunkan cara untuk memodelkan **penaakulan** di dalam komputer. | Pendekatan bawah ke atas memodelkan struktur otak manusia, yang terdiri daripada sejumlah besar unit ringkas yang dipanggil **neuron**. Setiap neuron bertindak seperti purata berwajaran bagi inputnya, dan kita boleh melatih rangkaian neuron untuk menyelesaikan masalah yang berguna dengan memberikannya **data latihan**.
 
-Terdapat juga beberapa pendekatan lain yang mungkin kepada kecerdasan:
+Terdapat juga beberapa pendekatan lain yang mungkin untuk kecerdasan:
 
-* Pendekatan **Emergen**, **Sinergi** atau **multi-agen** berdasarkan fakta bahawa tingkah laku cerdas yang kompleks boleh diperoleh melalui interaksi sejumlah besar agen mudah. Menurut [sibernetik evolusi](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics), kecerdasan boleh *muncul* daripada tingkah laku reaktif yang lebih mudah dalam proses *peralihan metasistem*.
+* Pendekatan **Muncul**, **Sinergik** atau **berbilang ejen** berdasarkan hakikat bahawa tingkah laku pintar yang kompleks boleh terhasil daripada interaksi sejumlah besar ejen ringkas. Menurut [sibernetika evolusi](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics), kecerdasan boleh *muncul* daripada tingkah laku yang lebih ringkas dan reaktif melalui proses *peralihan metasistem*.
 
-* Pendekatan **Evolusi**, atau **algoritma genetik** adalah proses pengoptimuman berdasarkan prinsip evolusi.
+* Pendekatan **evolusi**, atau **algoritma genetik** ialah proses pengoptimuman yang berasaskan prinsip evolusi.
 
-Kita akan mempertimbangkan pendekatan-pendekatan ini kemudian dalam kursus, tetapi buat masa ini kita akan memberi tumpuan kepada dua arah utama: atas ke bawah dan bawah ke atas.
+Kita akan meneliti pendekatan tersebut kemudian dalam kursus ini, tetapi buat masa ini kita akan menumpukan pada dua arah utama: pendekatan atas ke bawah dan bawah ke atas.
 
 ### Pendekatan Atas ke Bawah
 
-Dalam **pendekatan atas ke bawah**, kita cuba memodelkan penaakulan kita. Oleh kerana kita boleh mengikuti pemikiran kita apabila kita berfikir, kita boleh cuba memformalkan proses ini dan memprogramkannya di dalam komputer. Ini dipanggil **penaakulan simbolik**.
+Dalam **pendekatan atas ke bawah**, kita cuba memodelkan penaakulan kita. Oleh sebab kita boleh mengikuti fikiran kita semasa menaakul, kita boleh cuba memformalkan proses ini dan memprogramkannya di dalam komputer. Ini dipanggil **penaakulan simbolik**.
 
-Manusia cenderung mempunyai beberapa peraturan dalam kepala mereka yang membimbing proses membuat keputusan mereka. Sebagai contoh, apabila seorang doktor mendiagnosis pesakit, dia mungkin menyedari bahawa seseorang itu demam, dan oleh itu mungkin ada keradangan yang berlaku di dalam badan. Dengan menggunakan satu set peraturan yang besar untuk masalah tertentu, seorang doktor mungkin dapat membuat diagnosis akhir.
+Orang ramai cenderung mempunyai peraturan dalam fikiran yang membimbing proses membuat keputusan mereka. Contohnya, apabila doktor mendiagnosis pesakit, doktor mungkin menyedari bahawa seseorang itu mengalami demam, lalu membuat kesimpulan bahawa mungkin terdapat keradangan dalam badan. Dengan menggunakan banyak peraturan pada masalah tertentu, doktor mungkin dapat menghasilkan diagnosis akhir.
 
-Pendekatan ini sangat bergantung pada **perwakilan pengetahuan** dan **penaakulan**. Mengekstrak pengetahuan daripada pakar manusia mungkin merupakan bahagian yang paling sukar, kerana seorang doktor dalam banyak kes tidak akan tahu dengan tepat mengapa dia membuat diagnosis tertentu. Kadang-kadang penyelesaian hanya muncul dalam kepalanya tanpa pemikiran eksplisit. Beberapa tugas, seperti menentukan umur seseorang daripada foto, sama sekali tidak boleh dikurangkan kepada manipulasi pengetahuan.
+Pendekatan ini sangat bergantung pada **perwakilan pengetahuan** dan **penaakulan**. Mengekstrak pengetahuan daripada pakar manusia boleh menjadi sukar kerana orang ramai tidak sentiasa dapat menerangkan setiap langkah dalam sesuatu keputusan. Bagi tugas seperti menganggarkan umur daripada foto, menulis satu set peraturan yang lengkap dan boleh dipercayai mungkin amat mencabar.
 
 ### Pendekatan Bawah ke Atas
 
-Sebaliknya, kita boleh cuba memodelkan elemen paling mudah dalam otak kita – iaitu neuron. Kita boleh membina apa yang dipanggil **rangkaian neural buatan** di dalam komputer, dan kemudian cuba mengajarnya untuk menyelesaikan masalah dengan memberikannya contoh. Proses ini serupa dengan bagaimana seorang bayi yang baru lahir belajar tentang persekitarannya dengan membuat pemerhatian.
+Sebagai alternatif, kita boleh cuba memodelkan unsur paling ringkas dalam otak kita—neuron. Kita boleh membina apa yang dipanggil **rangkaian neural buatan** di dalam komputer, kemudian cuba mengajarnya menyelesaikan masalah dengan memberikannya contoh. Proses ini serupa dengan cara seorang bayi belajar tentang persekitarannya melalui pemerhatian.
 
-✅ Lakukan sedikit penyelidikan tentang bagaimana bayi belajar. Apakah elemen asas otak bayi?
+✅ Buat sedikit kajian tentang cara bayi belajar. Apakah unsur asas dalam otak bayi?
 
-> | Bagaimana dengan ML?         |      |
+> | Bagaimana pula dengan ML?         |      |
 > |--------------|-----------|
-> | Bahagian Kecerdasan Buatan yang berdasarkan komputer belajar untuk menyelesaikan masalah berdasarkan beberapa data dipanggil **Pembelajaran Mesin**. Kita tidak akan mempertimbangkan pembelajaran mesin klasik dalam kursus ini - kita merujuk anda kepada kurikulum [Machine Learning for Beginners](http://aka.ms/ml-beginners) yang berasingan. |   ![ML for Beginners](../../../../translated_images/ms/ml-for-beginners.9e4fed176fd5817d.webp)    |
+> | Bahagian Kecerdasan Buatan yang berasaskan pembelajaran komputer untuk menyelesaikan masalah menggunakan data dipanggil **Pembelajaran Mesin**. Kita tidak akan membincangkan pembelajaran mesin klasik dalam kursus ini—kami merujuk anda kepada kurikulum berasingan [Pembelajaran Mesin untuk Pemula](http://aka.ms/ml-beginners) . |   ![ML untuk Pemula](../../../../translated_images/ms/ml-for-beginners.9e4fed176fd5817d.webp)    |
 
 ## Sejarah Ringkas AI
 
-Kecerdasan Buatan bermula sebagai satu bidang pada pertengahan abad ke-20. Pada mulanya, pendekatan penaakulan simbolik adalah pendekatan yang dominan, dan ia membawa kepada beberapa kejayaan penting, seperti sistem pakar – program komputer yang mampu bertindak sebagai pakar dalam beberapa domain masalah yang terhad. Walau bagaimanapun, tidak lama kemudian menjadi jelas bahawa pendekatan sedemikian tidak berskala dengan baik. Mengekstrak pengetahuan daripada pakar, mewakilkannya dalam komputer, dan memastikan pangkalan pengetahuan itu tepat ternyata menjadi tugas yang sangat kompleks, dan terlalu mahal untuk praktikal dalam banyak kes. Ini membawa kepada apa yang dipanggil [AI Winter](https://en.wikipedia.org/wiki/AI_winter) pada tahun 1970-an.
+Kecerdasan Buatan bermula sebagai satu bidang pada pertengahan abad kedua puluh. Pada mulanya, penaakulan simbolik merupakan pendekatan yang lazim dan menghasilkan beberapa kejayaan penting, seperti sistem pakar—program komputer yang mampu bertindak sebagai pakar dalam bidang masalah tertentu yang terhad. Namun, tidak lama kemudian, jelas bahawa pendekatan sedemikian sukar diskalakan dengan baik. Mengekstrak pengetahuan daripada pakar, mewakilkannya dalam komputer dan memastikan pangkalan pengetahuan itu sentiasa tepat ternyata tugas yang sangat rumit dan terlalu mahal untuk dilaksanakan secara praktikal dalam banyak keadaan. Hal ini membawa kepada apa yang dipanggil [Musim Sejuk AI](https://en.wikipedia.org/wiki/AI_winter) pada tahun 1970-an.
 
-<img alt="Sejarah Ringkas AI" src="../../../../translated_images/ms/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
+<img alt="Brief History of AI" src="../../../../translated_images/ms/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
 
 > Imej oleh [Dmitry Soshnikov](http://soshnikov.com)
 
-Seiring berjalannya waktu, sumber pengkomputeran menjadi lebih murah, dan lebih banyak data tersedia, jadi pendekatan rangkaian neural mula menunjukkan prestasi hebat dalam bersaing dengan manusia dalam banyak bidang, seperti penglihatan komputer atau pemahaman pertuturan. Dalam dekad terakhir, istilah Kecerdasan Buatan kebanyakannya digunakan sebagai sinonim untuk Rangkaian Neural, kerana kebanyakan kejayaan AI yang kita dengar adalah berdasarkan mereka.
+Dengan berlalunya masa, sumber pengkomputeran menjadi lebih murah dan semakin banyak data tersedia, lalu pendekatan rangkaian neural mula menunjukkan prestasi cemerlang apabila bersaing dengan manusia dalam banyak bidang, seperti penglihatan komputer dan pemahaman pertuturan. Dalam dekad yang lalu, istilah Kecerdasan Buatan kebanyakannya digunakan sebagai sinonim bagi Rangkaian Neural, kerana kebanyakan kejayaan AI yang kita dengar berasaskan rangkaian neural.
 
-Kita boleh melihat bagaimana pendekatan berubah, contohnya, dalam mencipta program komputer bermain catur:
+Kita boleh melihat perubahan pendekatan ini, contohnya, dalam penciptaan program komputer yang bermain catur:
 
-* Program catur awal berdasarkan carian – program secara eksplisit cuba menganggarkan kemungkinan langkah lawan untuk beberapa langkah seterusnya, dan memilih langkah optimum berdasarkan kedudukan optimum yang boleh dicapai dalam beberapa langkah. Ini membawa kepada pembangunan algoritma carian [alpha-beta pruning](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning).
-* Strategi carian berfungsi dengan baik ke arah akhir permainan, di mana ruang carian dihadkan oleh bilangan langkah yang mungkin yang kecil. Walau bagaimanapun, pada permulaan permainan, ruang carian sangat besar, dan algoritma boleh diperbaiki dengan belajar daripada perlawanan sedia ada antara pemain manusia. Eksperimen seterusnya menggunakan apa yang dipanggil [case-based reasoning](https://en.wikipedia.org/wiki/Case-based_reasoning), di mana program mencari kes dalam pangkalan pengetahuan yang sangat serupa dengan kedudukan semasa dalam permainan.
-* Program moden yang menang ke atas pemain manusia adalah berdasarkan rangkaian neural dan [pembelajaran pengukuhan](https://en.wikipedia.org/wiki/Reinforcement_learning), di mana program belajar bermain semata-mata dengan bermain lama terhadap diri mereka sendiri dan belajar daripada kesilapan mereka sendiri – sama seperti manusia belajar bermain catur. Walau bagaimanapun, program komputer boleh bermain lebih banyak permainan dalam masa yang lebih singkat, dan dengan itu boleh belajar dengan lebih cepat.
+* Program catur awal berasaskan carian—program itu cuba menganggarkan secara eksplisit kemungkinan gerakan pihak lawan untuk sejumlah giliran seterusnya, kemudian memilih gerakan optimum berdasarkan kedudukan terbaik yang boleh dicapai dalam beberapa gerakan. Hal ini membawa kepada pembangunan algoritma carian yang dipanggil [pemangkasan alfa-beta](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) .
+* Strategi carian berfungsi dengan baik menjelang akhir permainan, apabila ruang carian dibatasi oleh bilangan gerakan yang mungkin yang kecil. Namun, pada permulaan permainan, ruang carian sangat besar, dan algoritma boleh ditambah baik dengan belajar daripada perlawanan sedia ada antara pemain manusia. Eksperimen seterusnya menggunakan apa yang dipanggil [penaakulan berasaskan kes](https://en.wikipedia.org/wiki/Case-based_reasoning), iaitu program mencari kes dalam pangkalan pengetahuan yang sangat serupa dengan kedudukan semasa dalam permainan.
+* Program moden yang menewaskan pemain manusia berasaskan rangkaian neural dan [pembelajaran pengukuhan](https://en.wikipedia.org/wiki/Reinforcement_learning), iaitu program belajar bermain dengan bermain untuk tempoh yang lama menentang diri sendiri dan belajar daripada kesilapan sendiri—seperti yang dilakukan manusia ketika belajar bermain catur. Walau bagaimanapun, program komputer boleh bermain jauh lebih banyak permainan dalam masa yang jauh lebih singkat, lalu dapat belajar dengan lebih pantas.
 
-✅ Lakukan sedikit penyelidikan tentang permainan lain yang telah dimainkan oleh AI.
+✅ Buat sedikit kajian tentang permainan lain yang pernah dimainkan oleh AI.
 
-Begitu juga, kita boleh melihat bagaimana pendekatan terhadap mencipta “program bercakap” (yang mungkin lulus ujian Turing) berubah:
+Begitu juga, kita dapat melihat perubahan pendekatan dalam usaha mencipta “program yang boleh berbual” (yang mungkin lulus Ujian Turing) :
 
-* Program awal seperti [Eliza](https://en.wikipedia.org/wiki/ELIZA), berdasarkan peraturan tatabahasa yang sangat mudah dan pembentukan semula ayat input menjadi soalan.
-* Pembantu moden, seperti Cortana, Siri atau Google Assistant semuanya adalah sistem hibrid yang menggunakan rangkaian neural untuk menukar pertuturan kepada teks dan mengenali niat kita, dan kemudian menggunakan beberapa penaakulan atau algoritma eksplisit untuk melaksanakan tindakan yang diperlukan.
-* Pada masa depan, kita mungkin menjangkakan model berasaskan neural sepenuhnya untuk mengendalikan dialog dengan sendirinya. Keluarga GPT dan [Turing-NLG](https://www.microsoft.com/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft) rangkaian neural baru-baru ini menunjukkan kejayaan besar dalam hal ini.
+* Program awal seumpama ini seperti [Eliza](https://en.wikipedia.org/wiki/ELIZA), berasaskan peraturan tatabahasa yang sangat ringkas dan penyusunan semula ayat input menjadi soalan.
+* Pembantu suara seperti Siri atau Alexa ialah sistem hibrid. Pembantu ini menggunakan rangkaian neural untuk menukar pertuturan kepada teks dan mengenali niat kita, kemudian menggunakan penaakulan atau algoritma eksplisit untuk melaksanakan tindakan yang diperlukan. Produk dalam bidang ini berubah dengan pantas: Microsoft menamatkan Cortana pada tahun 2023 dan 2024, manakala Google mula menggantikan Google Assistant dengan Gemini pada telefon pada September 2026.
+* Model bahasa besar moden boleh menjana dialog tentang pelbagai topik. Aplikasi boleh menggabungkannya dengan alat atau komponen lain, dan jawapannya yang lancar masih boleh jadi tidak betul.
 
-<img alt="evolusi ujian Turing" src="../../../../translated_images/ms/turing-test-evol.4184696701293ead.webp" width="70%"/>
-> Gambar oleh Dmitry Soshnikov, [foto](https://unsplash.com/photos/r8LmVbUKgns) oleh [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
+<img alt="the Turing test's evolution" src="../../../../translated_images/ms/turing-test-evol.4184696701293ead.webp" width="70%"/>
+
+> Imej oleh Dmitry Soshnikov, [foto](https://unsplash.com/photos/r8LmVbUKgns) oleh [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
 
 ## Penyelidikan AI Terkini
 
-Pertumbuhan besar dalam penyelidikan rangkaian neural bermula sekitar tahun 2010, apabila dataset awam yang besar mula tersedia. Koleksi besar gambar yang dipanggil [ImageNet](https://en.wikipedia.org/wiki/ImageNet), yang mengandungi sekitar 14 juta gambar beranotasi, melahirkan [Cabaran Pengiktirafan Visual Skala Besar ImageNet](https://image-net.org/challenges/LSVRC/).
+Pertumbuhan besar penyelidikan rangkaian neural sejak kebelakangan ini bermula sekitar tahun 2010, apabila set data awam yang besar mula tersedia. Koleksi imej yang sangat besar bernama [ImageNet](https://en.wikipedia.org/wiki/ImageNet), yang mengandungi kira-kira 14 juta imej beranotasi, melahirkan [Cabaran Pengecaman Visual Skala Besar ImageNet](https://image-net.org/challenges/LSVRC/).
 
 ![Ketepatan ILSVRC](../../../../lessons/1-Intro/images/ilsvrc.gif)
 
-> Gambar oleh [Dmitry Soshnikov](http://soshnikov.com)
+> Imej oleh [Dmitry Soshnikov](http://soshnikov.com)
 
-Pada tahun 2012, [Convolutional Neural Networks](../4-ComputerVision/07-ConvNets/README.md) pertama kali digunakan dalam klasifikasi imej, yang membawa kepada penurunan ketara dalam kesilapan klasifikasi (daripada hampir 30% kepada 16.4%). Pada tahun 2015, seni bina ResNet dari Microsoft Research [mencapai ketepatan setara manusia](https://doi.org/10.1109/ICCV.2015.123).
+Pada tahun 2012, [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) menunjukkan keberkesanan rangkaian neural [konvolusi mendalam](../4-ComputerVision/07-ConvNets/README.md) dalam pengelasan ImageNet. CNN telah digunakan untuk pengelasan imej sebelum tahun 2012. Pada tahun 2015, seni bina ResNet mencapai peningkatan selanjutnya pada penanda aras pengelasan ImageNet ([kertas ResNet](https://doi.org/10.1109/CVPR.2016.90)).
 
-Sejak itu, Rangkaian Neural menunjukkan prestasi yang sangat berjaya dalam banyak tugas:
+Sejak itu, rangkaian neural telah menunjukkan prestasi yang sangat baik dalam banyak tugasan:
 
 ---
 
-Tahun | Pariti Manusia Dicapai
+Tahun | Perbandingan penanda aras dengan manusia yang dilaporkan
 -----|--------
-2015 | [Klasifikasi Imej](https://doi.org/10.1109/ICCV.2015.123)
-2016 | [Pengecaman Ucapan Perbualan](https://arxiv.org/abs/1610.05256)
-2018 | [Penterjemahan Mesin Automatik](https://arxiv.org/abs/1803.05567) (Cina-ke-Inggeris)
-2020 | [Penerangan Imej](https://arxiv.org/abs/2009.13682)
+2015 | [Pengelasan Imej](https://doi.org/10.1109/ICCV.2015.123)
+2016 | [Pengecaman Pertuturan Perbualan](https://arxiv.org/abs/1610.05256)
+2018 | [Terjemahan Mesin Automatik](https://arxiv.org/abs/1803.05567) (Bahasa Cina ke Bahasa Inggeris)
+2020 | [Pengkapsyenan Imej](https://arxiv.org/abs/2009.13682)
 
-Dalam beberapa tahun kebelakangan ini, kita telah menyaksikan kejayaan besar dengan model bahasa berskala besar, seperti BERT dan GPT-3. Ini berlaku terutamanya kerana terdapat banyak data teks umum yang tersedia yang membolehkan kita melatih model untuk menangkap struktur dan makna teks, melatih awal model pada koleksi teks umum, dan kemudian mengkhususkan model tersebut untuk tugas yang lebih spesifik. Kita akan belajar lebih lanjut tentang [Pemprosesan Bahasa Semula Jadi](../5-NLP/README.md) kemudian dalam kursus ini.
+Perbandingan ini terpakai pada set data, kaedah penilaian dan tugasan tertentu; perbandingan ini tidak bermaksud bahawa sesuatu sistem menyamai keupayaan manusia dalam setiap keadaan.
+
+Model bahasa besar, seperti BERT dan GPT, dilatih menggunakan himpunan teks yang besar dan boleh disesuaikan untuk tugasan yang lebih khusus. Hasilnya perlu dinilai, terutamanya apabila kesilapan boleh membawa kemudaratan. Kita akan mempelajari lebih lanjut tentang [Pemprosesan Bahasa Semula Jadi](../5-NLP/README.md) kemudian dalam kursus ini.
 
 ## 🚀 Cabaran
 
-Lakukan lawatan di internet untuk menentukan, pada pendapat anda, di mana AI digunakan dengan paling berkesan. Adakah ia dalam aplikasi Pemetaan, atau perkhidmatan ucapan-ke-teks, atau permainan video? Selidik bagaimana sistem itu dibangunkan.
+Jelajahi internet untuk menentukan, pada pendapat anda, di mana AI paling berkesan digunakan. Adakah dalam aplikasi pemetaan, perkhidmatan pertuturan kepada teks atau permainan video? Kaji cara sistem itu dibangunkan.
 
 ## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/2)
 
-## Ulasan & Kajian Kendiri
+## Ulang Kaji & Pembelajaran Kendiri
 
-Tinjau sejarah AI dan ML dengan membaca [pelajaran ini](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Ambil satu elemen daripada sketchnote di bahagian atas pelajaran itu atau pelajaran ini dan kaji dengan lebih mendalam untuk memahami konteks budaya yang mempengaruhi evolusinya.
+Ulang kaji sejarah AI dan ML dengan membaca [pelajaran ini](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Pilih satu elemen daripada nota visual di bahagian atas pelajaran itu atau pelajaran ini, kemudian kajinya dengan lebih mendalam untuk memahami konteks budaya yang mempengaruhi perkembangannya.
 
 **Tugasan**: [Game Jam](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

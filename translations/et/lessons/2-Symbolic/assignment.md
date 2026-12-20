@@ -1,8 +1,10 @@
-# Loo ontoloogia
+# Koosta ontoloogia
 
-Teadmistebaasi loomine seisneb mudeli kategoriseerimises, mis esindab fakte mingi teema kohta. Vali teema - näiteks inimene, koht või asi - ja loo selle teema mudel. Kasuta mõningaid selles õppetükis kirjeldatud tehnikaid ja mudeli loomise strateegiaid. Näiteks võiks luua elutoa ontoloogia, kus on mööbel, valgustid jne. Kuidas erineb elutuba köögist? Vannitoast? Kuidas sa tead, et tegemist on elutoaga, mitte söögitoaga? Kasuta ontoloogia loomiseks [Protégé](https://protege.stanford.edu/).
+Teadmistebaasi loomine seisneb teemat käsitleva fakte esitava mudeli kategoriseerimises. Vali teema – näiteks inimene, koht või ese – ning koosta seejärel selle teema mudel. Kasuta mõningaid selles õppetükis kirjeldatud tehnikaid ja mudeli koostamise strateegiaid. Näiteks võid luua elutoa ontoloogia, mis hõlmab mööblit, valgusteid ja muud sellist. Mille poolest erineb elutuba köögist? Vannitoast? Kuidas saad aru, et tegemist on elutoaga, mitte söögitoaga? Kasuta [Protégé](https://protege.stanford.edu/) oma ontoloogia koostamiseks.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,116 +1,116 @@
 # Attention Mechanisms and Transformers
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/35)
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-One big problem wey dey for NLP na **machine translation**, wey be important task wey dey power tools like Google Translate. For dis section, we go focus on machine translation, or generally, any *sequence-to-sequence* task (wey dem dey call **sentence transduction** too).
+One of di most important wahala for NLP area na **machine translation**, wey dey underneath tools like Google Translate. For dis section, we go focus on machine translation, or, more generally, any *sequence-to-sequence* task (wey dem still dey call **sentence transduction**).
 
-With RNNs, sequence-to-sequence dey work with two recurrent networks. One network, wey be **encoder**, go compress input sequence into hidden state, while another network, wey be **decoder**, go expand dis hidden state into translated result. But dis approach get some wahala:
+With RNNs, dem dey do sequence-to-sequence wit two recurrent networks. One network, di **encoder**, dey squeeze input sequence enter one hidden state, while anoda network, di **decoder**, dey unfold dis hidden state into translated result. Dis method get some problems:
 
-* The final state of the encoder network dey struggle to remember the beginning of sentence, so e dey make model no dey perform well for long sentences.
-* All words for sequence dey get same impact for result. But for real life, some words for input sequence dey get more impact for output pass others.
+* Di final state of di encoder network dey find am hard to remember di beginning of sentence, so di model no dey work well for long sentences
+* All di words for one sequence get di same effect on di result. But for real life, some words for di input sequence dey affect sequential outputs pass other ones.
 
-**Attention Mechanisms** dey help to give weight to how each input vector go affect each output prediction of the RNN. E dey work by creating shortcuts between intermediate states of the input RNN and the output RNN. So, when we dey generate output symbol y<sub>t</sub>, we go consider all input hidden states h<sub>i</sub>, with different weight coefficients &alpha;<sub>t,i</sub>.
+**Attention Mechanisms** dey provide way to give different weights to how each input vector context affect each RNN output prediction. Dem dey do am by creating shortcuts between intermediate states of di input RNN and di output RNN. So, when dem dey generate output symbol y<sub>t</sub>, we go consider all di input hidden states h<sub>i</sub>, with different weight coefficients &alpha;<sub>t,i</sub>.
 
-![Image showing an encoder/decoder model with an additive attention layer](../../../../../translated_images/pcm/encoder-decoder-attention.7a726296894fb567.webp)
+![Image wey dey show encoder/decoder model wit additive attention layer](../../../../../translated_images/pcm/encoder-decoder-attention.7a726296894fb567.webp)
 
-> The encoder-decoder model with additive attention mechanism in [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), cited from [this blog post](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> Di encoder-decoder model wit additive attention mechanism for [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), as dem cite am from [dis blog post](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-The attention matrix {&alpha;<sub>i,j</sub>} go show how much certain input words dey contribute to the generation of one word for the output sequence. Example of dis matrix dey below:
+Di attention matrix {&alpha;<sub>i,j</sub>} go show how much some input words dey contribute to generating one word for di output sequence. Na example of dis kind matrix be dis one:
 
-![Image showing a sample alignment found by RNNsearch-50, taken from Bahdanau - arviz.org](../../../../../translated_images/pcm/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Image wey dey show sample alignment wey RNNsearch-50 find, taken from Bahdanau - arviz.org](../../../../../translated_images/pcm/bahdanau-fig3.09ba2d37f202a6af.webp)
 
 > Figure from [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Fig.3)
 
-Attention mechanisms na wetin dey make NLP models dey perform well today or near state-of-the-art level. But adding attention dey increase the number of model parameters well well, wey dey cause scaling wahala for RNNs. One big problem for scaling RNNs na say the recurrent nature of the models dey make am hard to batch and parallelize training. For RNN, each element for sequence need to process one by one, wey mean e no fit parallelize easily.
+Attention mechanisms na important reason why NLP dey reach di current state-of-the-art level, or near am. But adding attention dey increase di number of model parameters plenty, wey cause scaling problems for RNNs. One main thing wey limit RNN scaling na say di models dey recurrent, so training hard to batch and parallelize. For RNN, dem need to process each item for sequence one after anoda, so e no easy to parallelize.
 
-![Encoder Decoder with Attention](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Encoder dey read Chinese characters as decoder dey produce di English phrase "Knowledge is power".](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
 > Figure from [Google's Blog](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-Because of attention mechanisms and dis constraint, dem create Transformer Models wey be the State of the Art models we dey use today like BERT and Open-GPT3.
+When dem combine attention mechanisms wit dis limitation, e lead to di Transformer models we know and dey use today, from BERT (2018) reach di GPT family of large language models.
 
 ## Transformer models
 
-The main idea behind transformers na to avoid the sequential nature of RNNs and create model wey fit parallelize during training. Dem achieve dis by using two ideas:
+One main idea behind transformers na to avoid di sequential nature of RNNs and create model wey fit run in parallel during training. Dem achieve dis by using two ideas:
 
 * positional encoding
-* using self-attention mechanism to capture patterns instead of RNNs (or CNNs) (na why the paper wey introduce transformers dey called *[Attention is all you need](https://arxiv.org/abs/1706.03762)*)
+* use self-attention mechanism to catch patterns instead of RNNs (or CNNs) (na why dem call di paper wey introduce transformers *[Attention is all you need](https://arxiv.org/abs/1706.03762)*
 
 ### Positional Encoding/Embedding
 
-The idea of positional encoding be like dis:
-1. For RNNs, the relative position of tokens dey represented by the number of steps, so e no need explicit representation.
-2. But when we switch to attention, we need to know the relative positions of tokens inside sequence.
-3. To get positional encoding, we go add token positions for the sequence (like numbers 0,1, ...).
-4. We go mix the token position with token embedding vector. To change the position (integer) into vector, we fit use different methods:
+Na dis be di idea of positional encoding. 
+1. When we dey use RNNs, di number of steps dey show di tokens' relative positions, so we no need to represent am directly. 
+2. But once we switch to attention, we need to know di tokens' relative positions inside one sequence. 
+3. To get positional encoding, we add one sequence of token positions to our sequence of tokens (dat is, one sequence of numbers 0, 1, 2, ...; di figure wey dey below start counting from 1, but e work di same way).
+4. After dat, we mix di token position wit one token embedding vector. To turn di position (integer) into vector, we fit use different methods:
 
-* Trainable embedding, like token embedding. Na dis approach we go use here. We go apply embedding layers for both tokens and their positions, wey go give embedding vectors of the same dimensions, then we go add dem together.
-* Fixed position encoding function, as dem propose for the original paper.
+* Trainable embedding, similar to token embedding. Na dis approach we dey use here. We apply embedding layers to both tokens and their positions, so we get embedding vectors wey get di same dimensions, then we add dem together.
+* Fixed position encoding function, as di original paper propose.
 
-<img src="../../../../../translated_images/pcm/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/pcm/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
-> Image by the author
+> Image wey di author make
 
-The result wey we go get with positional embedding go combine the original token and its position inside sequence.
+Di result we get with positional embedding represent both di original token and its position inside one sequence.
 
 ### Multi-Head Self-Attention
 
-Next, we need to capture some patterns inside our sequence. To do dis, transformers dey use **self-attention** mechanism, wey be attention wey dem apply to the same sequence as input and output. Self-attention dey help us consider **context** inside sentence, and see how words dey relate. For example, e dey help us see how words dey refer to coreferences like *it*, and also consider the context:
+Next, we need to catch some patterns inside our sequence. To do dis, transformers dey use **self-attention** mechanism, wey basically mean say attention dey apply to di same sequence as both input and output. Self-attention allow us to consider **context** inside di sentence, and see which words dey relate to each oda. For example, e allow us see which words pronouns refer to, like *it*, and e still let us consider di context:
 
-![](../../../../../translated_images/pcm/CoreferenceResolution.861924d6d384a7d6.webp)
+![For "The animal didn't cross the street because it was too tired", attention from "it" dey strongest on "animal". When "tired" change to "wide", e dey strongest on "street".](../../../../../translated_images/pcm/CoreferenceResolution.861924d6d384a7d6.webp)
 
-> Image from the [Google Blog](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
+> Image from di [Google Blog](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-For transformers, we dey use **Multi-Head Attention** to give the network power to capture different types of dependencies, like long-term vs. short-term word relations, co-reference vs. another thing, etc.
+For transformers, we dey use **Multi-Head Attention** so di network fit catch several different kinds of dependencies, for example, long-term versus short-term word relationships, co-reference versus something else, and so on.
 
-[TensorFlow Notebook](TransformersTF.ipynb) get more details on how transformer layers dey work.
+[TensorFlow Notebook](TransformersTF.ipynb) get more details about how dem implement transformer layers.
 
 ### Encoder-Decoder Attention
 
-For transformers, attention dey used for two places:
+For transformers, dem dey use attention for two places:
 
-* To capture patterns inside the input text using self-attention
-* To perform sequence translation - na the attention layer between encoder and decoder.
+* To catch patterns inside di input text by using self-attention
+* To do sequence translation - na di attention layer between encoder and decoder dey do am.
 
-Encoder-decoder attention dey similar to the attention mechanism wey RNNs dey use, as we describe for the beginning of dis section. Dis animated diagram dey explain the role of encoder-decoder attention.
+Encoder-decoder attention dey very similar to di attention mechanism wey RNNs dey use, as we describe for di beginning of dis section. Dis animated diagram dey explain wetin encoder-decoder attention dey do.
 
-![Animated GIF showing how the evaluations are performed in transformer models.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![Animated GIF wey dey show how dem dey do evaluations for transformer models.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Because each input position dey map independently to each output position, transformers fit parallelize better than RNNs, wey dey make am possible to create bigger and more expressive language models. Each attention head fit learn different relationships between words wey dey improve Natural Language Processing tasks.
+Since dem dey map each input position to each output position independently, transformers fit parallelize better pass RNNs, so dem fit support much bigger and more expressive language models. Each attention head fit learn different relationships between words wey improve downstream Natural Language Processing tasks.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) na very big multi-layer transformer network with 12 layers for *BERT-base*, and 24 for *BERT-large*. The model dey first pre-train on large corpus of text data (WikiPedia + books) using unsupervised training (predicting masked words for sentence). During pre-training, the model dey learn plenty language understanding wey fit help am perform well with other datasets when we fine-tune am. Dis process na **transfer learning**.
+**BERT** (Bidirectional Encoder Representations from Transformers) na one very large multi-layer transformer network wey get 12 layers for *BERT-base*, and 24 for *BERT-large*. First, dem dey pre-train di model with one large collection of text data (WikiPedia + books) using unsupervised training (to predict masked words inside sentence). During pre-training, di model dey absorb plenty language understanding wey fit later help am work with other datasets through fine-tuning. Dem dey call dis process **transfer learning**.
 
-![picture from http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/pcm/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![BERT dey receive one sentence wey get one masked word and predict di word from di output for di masked position.](../../../../../translated_images/pcm/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
 > Image [source](http://jalammar.github.io/illustrated-bert/)
 
 ## ✍️ Exercises: Transformers
 
-Continue your learning for the following notebooks:
+Continue your learning for dis notebooks:
 
 * [Transformers in PyTorch](TransformersPyTorch.ipynb)
 * [Transformers in TensorFlow](TransformersTF.ipynb)
 
 ## Conclusion
 
-For dis lesson, you don learn about Transformers and Attention Mechanisms, wey be important tools for NLP. Plenty Transformer architectures dey like BERT, DistilBERT, BigBird, OpenGPT3 and more wey fit fine-tune. The [HuggingFace package](https://github.com/huggingface/) dey provide repository for training many of dis architectures with PyTorch and TensorFlow.
+For dis lesson, you learn about Transformers and Attention Mechanisms, wey all be important tools for NLP toolbox. Plenty different Transformer architecture dey, including BERT, DistilBERT, BigBird, GPT and more, wey fit fine-tune. Di [HuggingFace package](https://github.com/huggingface/) dey provide repository to train plenty of dis architectures wit PyTorch. Transformers v5 no longer support TensorFlow, so di [TensorFlow notebook](TransformersTF.ipynb) dey build one transformer block wit Keras and e no dey use Hugging Face models.
 
 ## 🚀 Challenge
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/36)
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
 ## Review & Self Study
 
-* [Blog post](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), wey explain the classical [Attention is all you need](https://arxiv.org/abs/1706.03762) paper on transformers.
-* [A series of blog posts](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) on transformers, wey explain the architecture well well.
+* [Blog post](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), wey dey explain di classical [Attention is all you need](https://arxiv.org/abs/1706.03762) paper about transformers.
+* [One series of blog posts](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) about transformers, wey dey explain di architecture in detail.
 
 ## [Assignment](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shun service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shun. Even as we dey try make am correct, abeg sabi say AI transle-shun fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e beta make professional human transle-shun dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shun.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

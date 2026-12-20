@@ -1,83 +1,83 @@
-# Yeni Başlayanlar İçin Yapay Zeka Örnekleri
+# Başlangıç Seviyesine Uygun Yapay Zeka Örnekleri
 
-Hoş geldiniz! Bu dizin, yapay zeka ve makine öğrenimine başlamanıza yardımcı olacak basit, bağımsız örnekler içerir. Her örnek, ayrıntılı yorumlar ve adım adım açıklamalarla yeni başlayan dostu olacak şekilde tasarlanmıştır.
+Hoş geldiniz! Bu dizin, yapay zeka ve makine öğrenimine başlamanıza yardımcı olacak basit, bağımsız örnekler içerir. Her örnek, ayrıntılı açıklamalar ve adım adım anlatımlarla başlangıç seviyesine uygun olacak şekilde tasarlanmıştır.
 
-## 📚 Örneklerin Genel Bakışı
+## 📚 Örneklere Genel Bakış
 
-| Örnek | Açıklama | Zorluk | Önkoşullar |
+| Örnek | Açıklama | Zorluk | Ön koşullar |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | İlk yapay zeka programınız - basit desen tanıma | ⭐ Yeni Başlayan | Python temelleri |
-| [Basit Sinir Ağı](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Baştan bir sinir ağı inşa edin | ⭐⭐ Yeni Başlayan+ | Python, temel matematik |
-| [Görüntü Sınıflandırıcı](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Önceden eğitilmiş modelle görüntü sınıflandırma | ⭐⭐ Yeni Başlayan+ | Python, numpy |
-| [Metin Duygu Analizi](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Metin duygu analizi (pozitif/negatif) | ⭐⭐ Yeni Başlayan+ | Python |
+| [Merhaba Yapay Zeka Dünyası](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | İlk yapay zeka programınız: basit örüntü tanıma | ⭐ Başlangıç | Python temelleri |
+| [Basit Sinir Ağı](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Sıfırdan bir sinir ağı oluşturun | ⭐⭐ Başlangıç+ | Python, temel matematik |
+| [Görüntü Sınıflandırıcı](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Önceden eğitilmiş bir modelle görüntüleri sınıflandırın | ⭐⭐ Başlangıç+ | Python, numpy |
+| [Metin Duygu Analizi](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Metnin duygusunu analiz edin (olumlu/olumsuz) | ⭐⭐ Başlangıç+ | Python |
 
 ## 🚀 Başlarken
 
-### Önkoşullar
+### Ön koşullar
 
-Python'un yüklü olduğundan emin olun (3.8 veya daha üstü önerilir). Gerekli paketleri kurun:
+Python'ın yüklü olduğundan emin olun (3.8 veya üzeri önerilir). Gerekli paketleri yükleyin:
 
 ```bash
-# Python betikleri için
+# For Python scripts
 pip install numpy
 
-# Jupyter not defterleri için (görüntü sınıflandırıcı)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
-Veya ana ders programından conda ortamını kullanın:
+Ya da ana müfredattaki conda ortamını kullanın:
 
 ```bash
 conda env create --name ai4beg --file ../environment.yml
 conda activate ai4beg
 ```
 
-### Örnekleri Çalıştırmak
+### Örnekleri Çalıştırma
 
-**Python scriptleri (.py dosyaları) için:**
+**Python betikleri için (.py dosyaları):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**Jupyter not defterleri (.ipynb dosyaları) için:**
+**Jupyter not defterleri için (.ipynb dosyaları):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
 ## 📖 Öğrenme Yolu
 
-Örnekleri sırasıyla takip etmenizi öneririz:
+Örnekleri sırayla incelemenizi öneririz:
 
-1. **"Hello AI World" ile başlayın** - Desen tanımanın temellerini öğrenin
-2. **Basit Bir Sinir Ağı Kurun** - Sinir ağlarının nasıl çalıştığını anlayın
-3. **Görüntü Sınıflandırıcıyı Deneyin** - Gerçek görüntülerle yapay zekayı görün
-4. **Metin Duygu Analizini Yapın** - Doğal dil işlemede keşfedin
+1. **"Merhaba Yapay Zeka Dünyası"** - Örüntü tanımanın temellerini öğrenin
+2. **Basit Bir Sinir Ağı Oluşturun** - Sinir ağlarının nasıl çalıştığını anlayın
+3. **Görüntü Sınıflandırıcıyı Deneyin** - Gerçek görüntülerle yapay zekayı iş başında görün
+4. **Metin Duygu Analizi Yapın** - Doğal dil işlemeyi keşfedin
 
-## 💡 Yeni Başlayanlar İçin İpuçları
+## 💡 Yeni Başlayanlara İpuçları
 
-- **Kod yorumlarını dikkatle okuyun** - Her satırın ne yaptığını açıklar
-- **Deney yapın!** - Değerleri değiştirip ne olduğunu görün
-- **Her şeyi anlamaya çalışırken endişelenmeyin** - Öğrenmek zaman alır
-- **Sorular sorun** - [Tartışma panosunu](https://github.com/microsoft/AI-For-Beginners/discussions) kullanın
+- **Kod açıklamalarını dikkatlice okuyun** - Her satırın ne yaptığını açıklarlar
+- **Denemeler yapın!** - Değerleri değiştirmeyi deneyin ve neler olduğunu görün
+- **Her şeyi anlamak konusunda endişelenmeyin** - Öğrenmek zaman alır
+- **Sorular sorun** - Şu kaynağı kullanın: [Tartışma panosu](https://github.com/microsoft/AI-For-Beginners/discussions)
 
 ## 🔗 Sonraki Adımlar
 
-Bu örnekleri tamamladıktan sonra tam ders programını keşfedin:
+Bu örnekleri tamamladıktan sonra tüm müfredatı keşfedin:
 - [Yapay Zekaya Giriş](../lessons/1-Intro/README.md)
 - [Sinir Ağları](../lessons/3-NeuralNetworks/README.md)
-- [Bilgisayarla Görme](../lessons/4-ComputerVision/README.md)
+- [Bilgisayarlı Görü](../lessons/4-ComputerVision/README.md)
 - [Doğal Dil İşleme](../lessons/5-NLP/README.md)
 
 ## 🤝 Katkıda Bulunma
 
 Bu örnekleri faydalı buldunuz mu? Geliştirmemize yardımcı olun:
-- Sorunları bildirin veya geliştirme önerin
+- Sorunları bildirin veya iyileştirme önerilerinde bulunun
 - Yeni başlayanlar için daha fazla örnek ekleyin
-- Dokümantasyon ve yorumları iyileştirin
+- Belgeleri ve açıklamaları iyileştirin
 
 ---
 
-*Unutmayın: Her uzman bir zamanlar acemiydi. İyi öğrenmeler! 🎓*
+*Unutmayın: Her uzman bir zamanlar yeni başlayandı. Keyifli öğrenmeler!! 🎓*
 
 ---
 

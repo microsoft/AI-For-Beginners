@@ -1,16 +1,16 @@
-# Klasyfikacja zwierząt domowych z Oxfordu za pomocą transferu uczenia
+# Klasyfikacja zwierząt domowych z Oksfordu z wykorzystaniem uczenia transferowego
 
-Zadanie laboratoryjne z [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Zadanie laboratoryjne z programu nauczania [AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Zadanie
 
-Wyobraź sobie, że musisz stworzyć aplikację dla przedszkola dla zwierząt, która kataloguje wszystkie zwierzęta. Jedną z świetnych funkcji takiej aplikacji byłoby automatyczne rozpoznawanie rasy na podstawie fotografii. W tym zadaniu użyjemy transferu uczenia, aby klasyfikować zdjęcia zwierząt domowych z rzeczywistego życia, korzystając z zestawu danych [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/).
+Wyobraź sobie, że musisz opracować aplikację dla żłobka dla zwierząt, która będzie katalogować wszystkie zwierzęta. Jedną z jej wspaniałych funkcji byłoby automatyczne rozpoznawanie rasy na podstawie zdjęcia. W tym zadaniu wykorzystamy uczenie transferowe do klasyfikowania zdjęć prawdziwych zwierząt z [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) zbioru danych pets.
 
-## Zestaw danych
+## Zbiór danych
 
-Użyjemy oryginalnego zestawu danych [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/), który zawiera 35 różnych ras psów i kotów.
+Wykorzystamy oryginalny [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) zbiór danych pets, który zawiera 37 różnych ras psów i kotów.
 
-Aby pobrać zestaw danych, użyj tego fragmentu kodu:
+Aby pobrać zbiór danych, użyj tego fragmentu kodu:
 
 ```python
 !wget https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
@@ -20,11 +20,15 @@ Aby pobrać zestaw danych, użyj tego fragmentu kodu:
 
 ## Rozpoczęcie pracy z notebookiem
 
-Rozpocznij laboratorium, otwierając [OxfordPets.ipynb](../../../../../../lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb)
+Rozpocznij laboratorium, otwierając [OxfordPets.ipynb](OxfordPets.ipynb)
 
 ## Wnioski
 
-Transfer uczenia i sieci wstępnie wytrenowane pozwalają nam stosunkowo łatwo rozwiązywać rzeczywiste problemy klasyfikacji obrazów. Jednak sieci wstępnie wytrenowane działają dobrze na obrazach podobnego rodzaju, a jeśli zaczniemy klasyfikować bardzo różne obrazy (np. obrazy medyczne), prawdopodobnie uzyskamy znacznie gorsze wyniki.
+Uczenie transferowe i wstępnie wytrenowane sieci pozwalają stosunkowo łatwo rozwiązywać rzeczywiste problemy klasyfikacji obrazów. Jednak wstępnie wytrenowane sieci dobrze działają na obrazach podobnego rodzaju, a jeśli zaczniemy klasyfikować bardzo różne obrazy (np. obrazy medyczne), prawdopodobnie uzyskamy znacznie gorsze wyniki.
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy mieć na uwadze, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

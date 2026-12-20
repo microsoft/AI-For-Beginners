@@ -1,66 +1,68 @@
-# Tuntud CNN arhitektuurid
+# Tuntud CNN-arhitektuurid
 
 ### VGG-16
 
-VGG-16 on võrk, mis saavutas 2014. aastal ImageNet top-5 klassifikatsioonis 92,7% täpsuse. Sellel on järgmine kihistruktuur:
+VGG-16 on võrk, mis saavutas 2014. aastal ImageNeti top-5 klassifitseerimises 92,7% täpsuse. Selle kihtide struktuur on järgmine:
 
-![ImageNet kihid](../../../../../translated_images/et/vgg-16-arch1.d901a5583b3a51ba.webp)
+![ImageNeti kihid](../../../../../translated_images/et/vgg-16-arch1.d901a5583b3a51ba.webp)
 
-Nagu näha, järgib VGG traditsioonilist püramiidstruktuuri, mis koosneb järjestikustest konvolutsiooni- ja koondamiskihidest.
+Nagu näete, järgib VGG traditsioonilist püramiidarhitektuuri, mis koosneb järjestikustest konvolutsiooni- ja koonduskihtidest.
 
-![ImageNet püramiid](../../../../../translated_images/et/vgg-16-arch.64ff2137f50dd49f.webp)
+![ImageNeti püramiid](../../../../../translated_images/et/vgg-16-arch.64ff2137f50dd49f.webp)
 
-> Pilt [Researchgate](https://www.researchgate.net/figure/Vgg16-model-structure-To-get-the-VGG-NIN-model-we-replace-the-2-nd-4-th-6-th-7-th_fig2_335194493) lehelt
+> Pilt pärineb [Researchgate](https://www.researchgate.net/figure/Vgg16-model-structure-To-get-the-VGG-NIN-model-we-replace-the-2-nd-4-th-6-th-7-th_fig2_335194493)
 
 ### ResNet
 
-ResNet on mudelite perekond, mille Microsoft Research esitas 2015. aastal. ResNeti peamine idee on kasutada **jääkblokke**:
+ResNet on Microsoft Researchi 2015. aastal välja pakutud mudelite perekond. ResNeti peamine idee on kasutada **jääkplokke**:
 
-<img src="../../../../../translated_images/et/resnet-block.aba4ccbcc0944434.webp" width="300"/>
+<img src="../../../../../translated_images/et/resnet-block.aba4ccbcc0944434.webp" width="300" alt="Residual block: the input x goes through two weight layers with a ReLU between them to give F(x), while an identity shortcut carries x around them; the two are added to give F(x) + x, followed by a ReLU."/>
 
-> Pilt [sellest artiklist](https://arxiv.org/pdf/1512.03385.pdf)
+> Pilt pärineb [sellest artiklist](https://arxiv.org/pdf/1512.03385.pdf)
 
-Identiteedi läbipääsu kasutamise põhjus on see, et kiht ennustab **erinevust** eelmise kihi tulemuse ja jääkbloki väljundi vahel - sellest tuleneb nimi *jääk*. Need blokid on palju lihtsamini treenitavad ning nende abil saab luua võrke, mis koosnevad sadadest sellistest blokkidest (kõige levinumad variandid on ResNet-52, ResNet-101 ja ResNet-152).
+Identiteetset otseühendust kasutatakse selleks, et meie kiht ennustaks **erinevust** eelmise kihi tulemuse ja jääkploki väljundi vahel – sellest ka nimi *jääk*. Neid plokke on palju lihtsam treenida ning paljusid selliseid plokke üksteise otsa ladudes saab luua väga sügavaid võrke (levinumad variandid on ResNet-50, ResNet-101 ja ResNet-152, kus number näitab kihtide arvu).
 
-Seda võrku võib mõelda ka kui võimet kohandada oma keerukust vastavalt andmekogule. Alguses, kui võrgu treenimist alustatakse, on kaalude väärtused väikesed ja enamik signaalist läbib identiteedi kihte. Treeningu edenedes ja kaalude suurenedes kasvab võrgu parameetrite tähtsus ning võrk kohandub, et saavutada vajalik väljendusvõime treeningpiltide korrektseks klassifitseerimiseks.
+Seda võrku võib vaadelda ka nii, et see suudab kohandada oma keerukust andmestikule. Võrgu treenimise alguses on kaalude väärtused väikesed ja suurem osa signaalist liigub läbi identiteetsete otseühenduskihtide. Treeningu edenedes ja kaalude suurenedes kasvab võrgu parameetrite tähtsus ning võrk kohandub vajaliku esitusvõimega, et treeningpilte õigesti klassifitseerida.
 
 ### Google Inception
 
-Google Inception arhitektuur viib selle idee veelgi kaugemale ja ehitab iga võrgu kihi mitme erineva tee kombinatsioonina:
+Google Inceptioni arhitektuur viib selle idee sammu võrra edasi ja kujundab iga võrgukihi mitme erineva raja kombinatsioonina:
 
-<img src="../../../../../translated_images/et/inception.a6605b85bcbc6f52.webp" width="400"/>
+<img src="../../../../../translated_images/et/inception.a6605b85bcbc6f52.webp" width="400" alt="Inception module: the previous layer feeds four parallel paths (a 1x1 convolution; a 1x1 then a 3x3 convolution; a 1x1 then a 5x5 convolution; 3x3 max pooling then a 1x1 convolution) whose outputs are joined by filter concatenation."/>
 
-> Pilt [Researchgate](https://www.researchgate.net/figure/Inception-module-with-dimension-reductions-left-and-schema-for-Inception-ResNet-v1_fig2_355547454) lehelt
+> Pilt pärineb [Researchgate](https://www.researchgate.net/figure/Inception-module-with-dimension-reductions-left-and-schema-for-Inception-ResNet-v1_fig2_355547454)
 
-Siin tuleb rõhutada 1x1 konvolutsioonide rolli, sest esialgu ei tundu need loogilised. Miks peaksime pildi läbi töötlema 1x1 filtriga? Kuid tuleb meeles pidada, et konvolutsioonifiltrid töötavad ka mitme sügavuskanaliga (alguses - RGB värvid, järgnevatel kihtidel - kanalid erinevate filtrite jaoks) ning 1x1 konvolutsiooni kasutatakse nende sisendkanalite segamiseks erinevate treenitavate kaalude abil. Seda võib vaadelda ka kui kanalimõõtme vähendamist (koondamist).
+Siin tuleb rõhutada 1x1 konvolutsioonide rolli, sest esmapilgul ei tundu need mõistlikud. Miks peaksime pilti 1x1 filtriga töötlema? Kuid tuleb meeles pidada, et konvolutsioonifiltrid töötlevad ka mitut sügavuskanalit (algselt RGB-värve, järgnevates kihtides aga eri filtrite kanaleid)ning 1x1 konvolutsiooni kasutatakse nende sisendkanalite omavaheliseks segamiseks erinevate treenitavate kaalude abil. Seda võib vaadelda ka alladiskreetimisena (koondamise) abil kanalite mõõtmes.
 
-Siin on [hea blogipostitus](https://medium.com/analytics-vidhya/talented-mr-1x1-comprehensive-look-at-1x1-convolution-in-deep-learning-f6b355825578) selle teema kohta ja [originaalartikkel](https://arxiv.org/pdf/1312.4400.pdf).
+Siin on [hea blogipostitus](https://medium.com/analytics-vidhya/talented-mr-1x1-comprehensive-look-at-1x1-convolution-in-deep-learning-f6b355825578) sel teemal ja [algne artikkel](https://arxiv.org/pdf/1312.4400.pdf).
 
 ### MobileNet
 
-MobileNet on mudelite perekond, millel on vähendatud suurus ja mis sobivad mobiilseadmetele. Kasutage neid, kui teil on piiratud ressursid ja saate ohverdada veidi täpsust. Nende peamine idee on nn **sügavuse järgi eraldatav konvolutsioon**, mis võimaldab konvolutsioonifiltreid esitada ruumiliste konvolutsioonide ja 1x1 konvolutsioonide kompositsioonina sügavuskanalite üle. See vähendab oluliselt parameetrite arvu, muutes võrgu väiksemaks ja ka lihtsamini treenitavaks väiksema andmehulgaga.
+MobileNet on väiksema mahuga mudelite perekond, mis sobib mobiilseadmetele. Kasutage neid siis, kui ressursse napib ja olete valmis loobuma väikesest osast täpsusest. Nende peamine idee on niinimetatud **sügavusepõhine eraldatav konvolutsioon**, mis võimaldab konvolutsioonifiltreid esitada ruumiliste konvolutsioonide ja sügavuskanaleid läbiva 1x1 konvolutsiooni kombinatsioonina. See vähendab märkimisväärselt parameetrite arvu, muutes võrgu väiksemaks ja hõlpsamini treenitavaks ka väiksema andmehulgaga.
 
 Siin on [hea blogipostitus MobileNeti kohta](https://medium.com/analytics-vidhya/image-classification-with-mobilenet-cc6fbb2cd470).
 
 ## Kokkuvõte
 
-Selles osas õppisite arvutinägemise närvivõrkude peamist kontseptsiooni - konvolutsioonivõrke. Päriselus kasutatavad arhitektuurid, mis toetavad pildiklassifikatsiooni, objektituvastust ja isegi pildigeneratsiooni võrke, põhinevad kõik CNN-idel, lihtsalt rohkemate kihtide ja mõningate täiendavate treeningnippidega.
+Selles õppetükis õppisite arvutinägemise närvivõrkude peamist ideed – konvolutsioonvõrke. Tegelikkuses kasutatavad arhitektuurid, millel põhinevad piltide klassifitseerimise, objektide tuvastamise ja isegi piltide genereerimise võrgud, kasutavad kõik CNN-e, kuid neil on lihtsalt rohkem kihte ja mõned täiendavad treeningvõtted.
 
 ## 🚀 Väljakutse
 
-Kaasaolevates märkmikes on allosas märkmeid selle kohta, kuidas saavutada suuremat täpsust. Tehke katseid, et näha, kas suudate saavutada suuremat täpsust.
+Kaasasolevate märkmike lõpus on juhised, kuidas saavutada suuremat täpsust. Katsetage, kas teil õnnestub täpsust parandada.
 
-## [Loengu järgne viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/14)
+## [Loengu järeltest](https://ff-quizzes.netlify.app/en/ai/quiz/14)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-Kuigi CNN-e kasutatakse kõige sagedamini arvutinägemise ülesannete jaoks, sobivad need üldiselt hästi fikseeritud suurusega mustrite tuvastamiseks. Näiteks kui tegeleme helidega, võime samuti soovida kasutada CNN-e, et otsida konkreetseid mustreid helisignaalis - sel juhul oleksid filtrid 1-mõõtmelised (ja seda CNN-i nimetatakse 1D-CNN-iks). Samuti kasutatakse mõnikord 3D-CNN-i, et ekstraktida omadusi mitmemõõtmelises ruumis, näiteks teatud sündmuste tuvastamiseks videos - CNN suudab tabada teatud mustreid omaduste muutumises ajas. Tehke ülevaade ja iseseisev õppimine teiste ülesannete kohta, mida CNN-idega saab teha.
+Kuigi CNN-e kasutatakse kõige sagedamini arvutinägemise ülesannetes, sobivad need üldiselt hästi fikseeritud suurusega mustrite eraldamiseks. Näiteks helide puhul võime soovida CNN-ide abil otsida helisignaalist kindlaid mustreid – sel juhul oleksid filtrid ühemõõtmelised (ja seda CNN-i nimetataks 1D-CNN-iks). Mõnikord kasutatakse mitmemõõtmelises ruumis tunnuste eraldamiseks ka 3D-CNN-e, näiteks videos toimuvate kindlate sündmuste tuvastamiseks – CNN suudab tabada tunnuste muutumise mustreid ajas. Korrake õpitut ja uurige iseseisvalt teisi ülesandeid, mille jaoks CNN-e kasutada saab.
 
-## [Ülesanne](lab/README.md)
+## [Kodutöö](lab/README.md)
 
-Selles laboris on teie ülesandeks klassifitseerida erinevaid kasside ja koerte tõuge. Need pildid on keerukamad kui MNIST andmestik, suuremate mõõtmetega ja rohkem kui 10 klassiga.
+Selles praktikumis tuleb teil klassifitseerida eri kassi- ja koeratõuge. Need pildid on MNISTi andmestiku omadest keerukamad ja suurema mõõtmega ning klasse on rohkem kui 10.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

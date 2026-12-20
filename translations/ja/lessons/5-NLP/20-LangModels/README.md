@@ -1,55 +1,68 @@
-# 事前学習済みの大規模言語モデル
+# 事前学習済み大規模言語モデル
 
-これまでのタスクでは、ラベル付きデータセットを使用してニューラルネットワークを訓練し、特定のタスクを実行させていました。しかし、BERTのような大規模なトランスフォーマーモデルでは、自己教師あり学習を用いて言語モデルを構築し、その後、特定の下流タスクに特化したドメイン固有の訓練を行います。ただし、大規模言語モデルは、ドメイン固有の訓練を一切行わなくても多くのタスクを解決できることが示されています。このようなモデル群は**GPT**（Generative Pre-Trained Transformer）と呼ばれます。
+これまでのすべての課題では、ラベル付きデータセットを使って、特定のタスクを実行するニューラルネットワークを学習させてきました。BERTのような大規模なTransformerモデルでは、自己教師ありの方法で言語モデリングを行い、言語モデルを構築してから、ドメイン固有の追加学習によって特定の下流タスクに適応させます。しかし、大規模言語モデルは、ドメイン固有の学習を一切行わなくても、多くのタスクを解決できることが実証されています。それが可能なモデル群は **GPT**: Generative Pre-Trained Transformer（生成事前学習Transformer）。
 
 ## [講義前のクイズ](https://ff-quizzes.netlify.app/en/ai/quiz/39)
 
 ## テキスト生成とパープレキシティ
 
-下流訓練なしで一般的なタスクを実行できるニューラルネットワークのアイデアは、[Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)という論文で提示されています。この論文の主なアイデアは、多くのタスクが**テキスト生成**を使用してモデル化できるということです。なぜなら、テキストを理解することは本質的にそれを生成できることを意味するからです。このモデルは膨大な量のテキストで訓練されており、人間の知識を網羅しているため、幅広い分野についても知識を持つようになります。
+下流タスクの学習なしで、ニューラルネットワークが汎用的なタスクを実行できるという考え方は、 [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) という論文で紹介されています。中心となる考え方は、ほかの多くのタスクを <strong>テキスト生成</strong>, としてモデル化できるというものです。テキストを理解するとは、本質的にテキストを生成できることを意味するからです。人間の知識を網羅する膨大な量のテキストで学習されるため、モデルは幅広い分野の知識も身につけます。
 
-> テキストを理解し生成できることは、周囲の世界について何かを知っていることも意味します。人間もまた、読書を通じて多くを学びますが、GPTネットワークもこの点で似ています。
+> テキストを理解し、生成できるということは、私たちを取り巻く世界について何かを知っているということでもあります。人々も大部分を読書から学びますが、この点でGPTネットワークも同様です。
 
-テキスト生成ネットワークは、次の単語の確率 $$P(w_N)$$ を予測することで動作します。ただし、次の単語の無条件確率は、テキストコーパス内でのその単語の頻度に等しくなります。GPTは、前の単語を条件として次の単語の**条件付き確率**を提供することができます: $$P(w_N | w_{n-1}, ..., w_0)$$
+テキスト生成ネットワークは、次の単語の確率を予測することで動作します。 $$P(w_N)$$ しかし、次の単語の無条件確率は、その単語がテキストコーパスに出現する頻度と同じです。GPTは、 <strong>条件付き確率</strong> を求めることができます。つまり、前の単語を条件とした次の単語の確率です。 $$P(w_N | w_{n-1}, ..., w_0)$$
 
-> 確率について詳しくは、[Data Science for Beginners Curriculum](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/04-stats-and-probability)をご覧ください。
+> 確率について詳しくは、 [初心者のためのデータサイエンスカリキュラム](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/04-stats-and-probability)
 
-言語生成モデルの品質は**パープレキシティ**を使用して定義できます。これは、タスク固有のデータセットを使用せずにモデルの品質を測定するための内在的な指標です。*文の確率*の概念に基づいており、モデルが現実的である可能性が高い文には高い確率を割り当て、意味が通じにくい文（例: *Can it does what?*）には低い確率を割り当てます。モデルに実際のテキストコーパスからの文を与えると、それらが高い確率を持ち、低い**パープレキシティ**を持つことが期待されます。数学的には、テストセットの正規化された逆確率として定義されます:
+言語生成モデルの品質は、 <strong>パープレキシティ</strong>. という、タスク固有のデータセットなしでモデルの品質を測定できる内在的な指標で定義できます。これは、 <em>文の確率</em> という考え方に基づいています。モデルは、実際にありそうな文に高い確率を割り当てます。 (つまり、モデルはその文に <strong>困惑せず</strong> 、意味が通りにくい文には低い確率を割り当てます。)。 (たとえば、 *それは何ができるの?*)のような文です。実際のテキストコーパスから取り出した文をモデルに与えた場合、高い確率と低い <strong>パープレキシティ</strong>. が得られると期待されます。数学的には、テストセットの確率の逆数を正規化したものとして定義されます。
 $$
 \mathrm{Perplexity}(W) = \sqrt[N]{1\over P(W_1,...,W_N)}
 $$ 
 
-**[Hugging FaceのGPT搭載テキストエディタ](https://transformer.huggingface.co/doc/gpt2-large)**を使用してテキスト生成を試すことができます。このエディタでは、テキストを書き始めて**[TAB]**キーを押すと、いくつかの補完オプションが表示されます。オプションが短すぎたり満足できない場合は、再度[TAB]キーを押すと、より長いテキストを含む追加のオプションが表示されます。
+**テキスト生成は、 [Write With Transformer（Hugging Faceのデモ。旧版のGPT-2モデルを実行）](https://transformer.huggingface.co/doc/gpt2-large)**. を使って試すことができます。これは古いデモのため、動作が遅かったり、利用できなかったりする場合があります。このエディターでは、テキストを書き始めて、 **[TAB]** を押すと、いくつかの続きを候補として表示します。候補が短すぎる場合や、気に入らない場合は、もう一度 [TAB] を押してください。長めの文章を含む、さらに多くの候補が表示されます。
 
-## GPTはファミリー
+## GPTはモデル群
 
-GPTは単一のモデルではなく、[OpenAI](https://openai.com)によって開発・訓練されたモデル群です。
+GPTは単一のモデルではなく、 [OpenAI](https://openai.com). 
 
-GPTモデルには以下があります:
+が開発・学習させたモデル群です。以下は歴史的な例を3つ示しています。モデル群がどのように発展したかを示すものであり、現在使用するモデルを推奨するものではありません。
 
-| [GPT-2](https://huggingface.co/docs/transformers/model_doc/gpt2#openai-gpt2) | [GPT-3](https://openai.com/research/language-models-are-few-shot-learners) | [GPT-4](https://openai.com/gpt-4) |
+| [GPT-2](https://openai.com/index/better-language-models/) (2019年に発表) | [GPT-3](https://arxiv.org/abs/2005.14165) (2020年に説明) | [GPT-4](https://arxiv.org/abs/2303.08774) (2023年に報告) |
 | -- | -- | -- |
-|最大15億のパラメータを持つ言語モデル | 最大1750億のパラメータを持つ言語モデル | 100兆のパラメータを持ち、画像とテキストの入力を受け付け、テキストを出力するモデル |
+| 15億個のパラメーターを持つ、大規模なTransformerベースの言語モデル。800万件のウェブページからなるデータセットで学習されました。 | 自己回帰型言語モデル (前の単語から次の単語を一つずつ予測します) パラメーター数は1,750億個です。 | 画像とテキストを入力として受け取り、テキストを出力するマルチモーダルモデル。技術レポートではモデルのサイズは公開されていません。 |
 
-GPT-3およびGPT-4モデルは、[Microsoft Azureの認知サービス](https://azure.microsoft.com/en-us/services/cognitive-services/openai-service/#overview?WT.mc_id=academic-77998-cacaste)や[OpenAI API](https://openai.com/api/)として利用可能です。
+数値は、リンク先の発表、論文、レポートに基づいています。GPT-4のレポートではサイズが示されていないため、GPT-4のパラメーター数として見かける数値は、未検証のものとして扱ってください。
+
+## モデルをローカルで実行する、またはホストされたデプロイを呼び出す
+
+言語モデルを利用する方法は2つあります。
+
+* <strong>ローカルモデル</strong>: モデルは自分のコンピューター上で実行されます。このレッスンの [サンプルノートブック](GPT-PyTorch.ipynb) ではこの方法を使います。ここでは、 [`HuggingFaceTB/SmolLM2-360M`](https://huggingface.co/HuggingFaceTB/SmolLM2-360M)という小規模なオープンモデルをダウンロードします。 (パラメーター数は3億6,200万個、ライセンスはApache-2.0) テキストの次の単語を予測するように学習されたこのモデルを、Hugging Faceの `transformers` ライブラリを使って実行します。OpenAIの元祖GPTである (「GPT-1」、2018年) は歴史的な出発点ですが、小さすぎるためノートブックのプロンプトには対応できません。Azureアカウント、サブスクリプション、APIキーは必要ありません。
+<em> <strong>ホスト型モデル</strong>: クラウドサービスがモデルを実行します。Microsoft Foundryでは、 </em>デプロイ* (つまり、名前を付けたモデルのエンドポイント) を自身のAzureサブスクリプションに作成し、名前で呼び出します。この方法は任意ですが、Azureサブスクリプションが必要で、費用が発生する場合があります。サービスでは、モデルが [公開されている廃止スケジュール](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)に沿って提供終了となるため、論文や古いチュートリアルで読んだモデルが、すでに提供されていない場合があります。デプロイで使用しているモデルとバージョン、および提供終了時期を確認してください。
+
+任意の追加方法： [Foundry Local](../../X-Extras/X2-FoundryLocal/README.md)を使って小規模なモデルをコンピューター上で実行するか、 [Microsoft Foundry](../../X-Extras/X3-Foundry/README.md).
 
 ## プロンプトエンジニアリング
 
-GPTは膨大なデータで訓練されており、言語やコードを理解する能力を持っています。そのため、入力（プロンプト）に応じて出力を提供します。プロンプトとは、モデルに次に完了するタスクについて指示を与えるGPTへの入力やクエリのことです。望ましい結果を引き出すためには、最も効果的なプロンプトが必要であり、それには適切な言葉、形式、フレーズ、さらには記号を選択することが含まれます。このアプローチは[プロンプトエンジニアリング](https://learn.microsoft.com/en-us/shows/ai-show/the-basics-of-prompt-engineering-with-azure-openai-service?WT.mc_id=academic-77998-bethanycheum)と呼ばれます。
+GPTは言語やコードを理解するために膨大な量のデータで学習されているため、入力に応じた出力を生成します。入力は (プロンプト)と呼ばれます。プロンプトとはGPTへの入力やクエリで、次に実行するタスクについてモデルに指示を与えるものです。望ましい結果を得るには、適切な単語、形式、表現、さらには記号を選び、最も効果的なプロンプトを作成する必要があります。この手法は [プロンプトエンジニアリング](https://learn.microsoft.com/en-us/shows/ai-show/the-basics-of-prompt-engineering-with-azure-openai-service?WT.mc_id=academic-77998-bethanycheum)
 
-[このドキュメント](https://learn.microsoft.com/en-us/semantic-kernel/prompt-engineering/?WT.mc_id=academic-77998-bethanycheum)では、プロンプトエンジニアリングに関する詳細情報を提供しています。
+[このドキュメント](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering?WT.mc_id=academic-77998-bethanycheum) では、プロンプトエンジニアリングについて詳しく説明しています。
 
-## ✍️ サンプルノートブック: [OpenAI-GPTで遊ぶ](GPT-PyTorch.ipynb)
+## ✍️ サンプルノートブック： [GPTスタイルのモデルを試す](GPT-PyTorch.ipynb)
 
-以下のノートブックで学習を続けてください:
+以下のノートブックで学習を続けましょう。
 
-* [OpenAI-GPTとHugging Face Transformersを使用したテキスト生成](GPT-PyTorch.ipynb)
+* [小規模なGPTスタイルのモデルとHugging Face Transformersを使ったテキスト生成](GPT-PyTorch.ipynb)
 
-## 結論
+## まとめ
 
-新しい一般的な事前学習済み言語モデルは、言語構造をモデル化するだけでなく、膨大な自然言語を含んでいます。そのため、ゼロショットや少数ショット設定でいくつかのNLPタスクを効果的に解決することができます。
+新しい汎用の事前学習済み言語モデルは、言語構造をモデル化するだけでなく、膨大な量の自然言語も取り込んでいます。そのため、ゼロショットまたは少数ショットの設定で、一部のNLPタスクを効果的に解決できます。
 
 ## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ai/quiz/40)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

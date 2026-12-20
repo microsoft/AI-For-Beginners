@@ -1,6 +1,10 @@
-# Изградња онтологије
+# Izgradite ontologiju
 
-Изградња базе знања подразумева категоризацију модела који представља чињенице о одређеној теми. Изаберите тему - као што је особа, место или ствар - и затим изградите модел те теме. Користите неке од техника и стратегија за изградњу модела описаних у овој лекцији. Пример би био креирање онтологије дневне собе са намештајем, осветљењем и слично. Како се дневна соба разликује од кухиње? Купатила? Како знате да је то дневна соба, а не трпезарија? Користите [Protégé](https://protege.stanford.edu/) за изградњу ваше онтологије.
+Izgradnja baze znanja svodi se na kategorizaciju modela koji predstavlja činjenice o nekoj temi. Izaberite temu — poput osobe, mesta ili stvari — a zatim napravite model te teme. Upotrebite neke od tehnika i strategija za izradu modela opisanih u ovoj lekciji. Primer bi bio kreiranje ontologije dnevne sobe sa nameštajem, svetlima i tako dalje. Po čemu se dnevna soba razlikuje od kuhinje? Od kupatila? Kako znate da je to dnevna soba, a ne trpezarija? Koristite [Protégé](https://protege.stanford.edu/) da biste izgradili svoju ontologiju.
 
-**Одрицање од одговорности**:  
-Овај документ је преведен коришћењем услуге за превођење помоћу вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако се трудимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати меродавним извором. За критичне информације препоручује се професионални превод од стране људи. Не преузимамо одговорност за било каква погрешна тумачења или неспоразуме који могу настати услед коришћења овог превода.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

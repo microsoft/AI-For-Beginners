@@ -1,100 +1,106 @@
-# Autoencoders
+# Mga Autoencoder
 
-Kapag nagte-train ng CNNs, isa sa mga problema ay kailangan natin ng maraming labeled na data. Sa kaso ng image classification, kailangan nating paghiwalayin ang mga imahe sa iba't ibang klase, na isang manu-manong gawain.
+Kapag nagsasanay ng mga CNN, isa sa mga problema ay kailangan natin ng maraming may-label na datos. Sa pag-uuri ng mga larawan, kailangan nating manu-manong paghiwa-hiwalayin ang mga larawan sa iba't ibang klase.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/17)
+## [Pagsusulit bago ang leksiyon](https://ff-quizzes.netlify.app/en/ai/quiz/17)
 
-Gayunpaman, maaaring gusto nating gamitin ang raw (unlabeled) na data para sa pagte-train ng CNN feature extractors, na tinatawag na **self-supervised learning**. Sa halip na labels, gagamitin natin ang mga training images bilang parehong input at output ng network. Ang pangunahing ideya ng **autoencoder** ay magkakaroon tayo ng **encoder network** na nagko-convert ng input image sa isang **latent space** (karaniwan itong isang vector na mas maliit ang sukat), at pagkatapos ay ang **decoder network**, na ang layunin ay i-reconstruct ang orihinal na imahe.
+Gayunman, maaari nating gustong gumamit ng hilaw na (walang-label na) datos para sanayin ang mga CNN feature extractor, na tinatawag na **pagkatutong self-supervised**. Sa halip na mga label, gagamitin natin ang mga larawan sa pagsasanay bilang parehong input at output ng network. Ang pangunahing ideya ng **autoencoder** ay magkakaroon tayo ng **encoder network** na nagko-convert ng input na larawan tungo sa isang **latent space** (na karaniwan ay vector lang na mas maliit ang dimensiyon), pagkatapos ay ang **decoder network**, na ang layunin ay buuing muli ang orihinal na larawan.
 
-> ✅ Ang [autoencoder](https://wikipedia.org/wiki/Autoencoder) ay "isang uri ng artificial neural network na ginagamit upang matutunan ang epektibong pag-encode ng unlabeled na data."
+> ✅ Ang [autoencoder](https://wikipedia.org/wiki/Autoencoder) ay “isang uri ng artipisyal na neural network na ginagamit upang matutuhan ang mahusay na pag-encode ng datos na walang label.”
 
-Dahil tina-train natin ang autoencoder upang makuha ang pinakamaraming impormasyon mula sa orihinal na imahe para sa tumpak na reconstruction, sinusubukan ng network na hanapin ang pinakamahusay na **embedding** ng input images upang makuha ang kahulugan nito.
+Dahil sinasanay natin ang isang autoencoder upang makuha ang pinakamaraming impormasyon hangga't maaari mula sa orihinal na larawan para tumpak itong mabuo muli, sinusubukan ng network na mahanap ang pinakamahusay na **embedding** ng mga input na larawan upang makuha ang kahulugan ng mga ito.
 
-![AutoEncoder Diagram](../../../../../translated_images/tl/autoencoder_schema.5e6fc9ad98a5eb61.webp)
+![Diagram ng AutoEncoder](../../../../../translated_images/tl/autoencoder_schema.5e6fc9ad98a5eb61.webp)
 
-> Imahe mula sa [Keras blog](https://blog.keras.io/building-autoencoders-in-keras.html)
+> Larawan mula sa [blog ng Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
 
-## Mga Scenario para sa Paggamit ng Autoencoders
+## Mga sitwasyong kapaki-pakinabang ang mga Autoencoder
 
-Habang ang pag-reconstruct ng orihinal na mga imahe ay maaaring hindi mukhang kapaki-pakinabang sa sarili nito, may ilang mga scenario kung saan ang autoencoders ay partikular na kapaki-pakinabang:
+Bagaman tila walang gaanong silbi ang muling pagbuo sa orihinal na mga larawan, may ilang sitwasyon kung saan lalong kapaki-pakinabang ang mga autoencoder:
 
-* **Pagbaba ng dimensyon ng mga imahe para sa visualization** o **pagte-train ng image embeddings**. Karaniwang mas maganda ang resulta ng autoencoders kaysa sa PCA, dahil isinasaalang-alang nito ang spatial na kalikasan ng mga imahe at hierarchical na mga feature.
-* **Pag-aalis ng ingay**, ibig sabihin, pagtanggal ng noise mula sa imahe. Dahil ang noise ay nagdadala ng maraming walang kwentang impormasyon, hindi ito kayang i-fit ng autoencoder sa maliit na latent space, kaya't kinukuha lamang nito ang mahalagang bahagi ng imahe. Kapag nagte-train ng denoisers, nagsisimula tayo sa orihinal na mga imahe, at ginagamit ang mga imahe na may artipisyal na idinagdag na noise bilang input para sa autoencoder.
-* **Super-resolution**, pagtaas ng resolusyon ng imahe. Nagsisimula tayo sa high-resolution na mga imahe, at ginagamit ang imahe na may mas mababang resolusyon bilang input ng autoencoder.
-* **Generative models**. Kapag na-train na ang autoencoder, ang bahagi ng decoder ay maaaring gamitin upang lumikha ng mga bagong bagay simula sa random na latent vectors.
+* **Pagbabawas ng dimensiyon ng mga larawan para sa biswalisasyon** o **pagsasanay ng mga embedding ng larawan**. Karaniwang mas mahusay ang resulta ng mga autoencoder kaysa sa PCA, dahil isinasaalang-alang ng mga ito ang spatial na katangian ng mga larawan at ang mga hierarchical feature.
+* **Pag-aalis ng ingay**, ibig sabihin, pag-aalis ng ingay sa larawan. Dahil maraming walang-silbing impormasyon ang dala ng ingay, hindi kayang ilagay ng autoencoder ang lahat nito sa medyo maliit na latent space, kaya kinukuha lamang nito ang mahahalagang bahagi ng larawan. Kapag nagsasanay ng mga denoiser, nagsisimula tayo sa mga orihinal na larawan at gumagamit ng mga larawang dinagdagan ng artipisyal na ingay bilang input ng autoencoder.
+* **Super-resolution**, pagpapataas ng resolusyon ng larawan. Nagsisimula tayo sa mga larawang may mataas na resolusyon at ginagamit ang larawang may mas mababang resolusyon bilang input ng autoencoder.
+* **Mga generative model**. Kapag nasanay na natin ang autoencoder, magagamit ang bahagi nitong decoder upang lumikha ng mga bagong bagay mula sa mga random na latent vector.
 
-## Variational Autoencoders (VAE)
+## Mga Variational Autoencoder (VAE)
 
-Ang tradisyunal na autoencoders ay binabawasan ang dimensyon ng input data sa isang paraan, na natutukoy ang mahahalagang feature ng input images. Gayunpaman, ang latent vectors ay kadalasang hindi masyadong makabuluhan. Sa madaling salita, gamit ang MNIST dataset bilang halimbawa, ang pagtukoy kung aling mga digit ang tumutugma sa iba't ibang latent vectors ay hindi madaling gawain, dahil ang magkalapit na latent vectors ay hindi kinakailangang tumutugma sa parehong digit.
+Sa paanuman, binabawasan ng mga tradisyonal na autoencoder ang dimensiyon ng input na datos upang matukoy ang mahahalagang katangian ng mga input na larawan. Gayunman, madalas na walang gaanong saysay ang mga latent vector. Sa madaling salita, kung gagamitin nating halimbawa ang MNIST dataset, hindi madaling matukoy kung aling mga digit ang tumutugma sa iba't ibang latent vector, dahil hindi nangangahulugang tumutugma sa magkaparehong digit ang magkakalapit na latent vector.
 
-Sa kabilang banda, upang mag-train ng *generative* models, mas mabuti na magkaroon ng kaunting pag-unawa sa latent space. Ang ideyang ito ang nagdadala sa atin sa **variational auto-encoder** (VAE).
+Sa kabilang banda, upang sanayin ang mga *generative* model, mas mainam na may kaunti tayong pag-unawa sa latent space. Dito nagmumula ang ideya ng **variational auto-encoder** (VAE).
 
-Ang VAE ay isang autoencoder na natututo upang mahulaan ang *statistical distribution* ng latent parameters, na tinatawag na **latent distribution**. Halimbawa, maaaring gusto natin na ang latent vectors ay ma-distribute nang normal na may mean z<sub>mean</sub> at standard deviation z<sub>sigma</sub> (parehong mean at standard deviation ay vectors ng ilang dimensionality d). Ang encoder sa VAE ay natututo upang mahulaan ang mga parameter na ito, at pagkatapos ay ang decoder ay kumukuha ng random na vector mula sa distribution na ito upang i-reconstruct ang object.
+Ang VAE ay isang autoencoder na natututong hulaan ang *estadistikal na distribusyon* ng mga latent parameter, na tinatawag na **latent distribution**. Halimbawa, maaaring gusto nating maipamahagi nang normal ang mga latent vector na may mean na z<sub>mean</sub> at standard deviation na z<sub>sigma</sub> (kapwa mga vector na may dimensiyong d ang mean at standard deviation). Natututong hulaan ng encoder sa VAE ang mga parameter na ito, at pagkatapos ay kumukuha ang decoder ng random na vector mula sa distribusyong ito upang buuing muli ang bagay.
 
-Sa kabuuan:
+Bilang buod:
 
- * Mula sa input vector, hinuhulaan natin ang `z_mean` at `z_log_sigma` (sa halip na hulaan ang standard deviation mismo, hinuhulaan natin ang logarithm nito)
- * Kumukuha tayo ng vector `sample` mula sa distribution N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
- * Sinusubukan ng decoder na i-decode ang orihinal na imahe gamit ang `sample` bilang input vector
+ * Mula sa input vector, hinuhulaan natin ang `z_mean` at `z_log_sigma` (sa halip na hulaan ang mismong standard deviation, hinuhulaan natin ang logarithm nito)
+ * Nagsa-sample tayo ng vector `sample` mula sa distribusyong N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
+ * Sinusubukan ng decoder na i-decode ang orihinal na larawan gamit ang `sample` bilang input vector
 
- <img src="../../../../../translated_images/tl/vae.464c465a5b6a9e25.webp" width="50%">
+ <img src="../../../../../translated_images/tl/vae.464c465a5b6a9e25.webp" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
-> Imahe mula sa [blog post na ito](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) ni Isaak Dykeman
+> Larawan mula sa [blog post na ito](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) ni Isaak Dykeman
 
-Ang Variational auto-encoders ay gumagamit ng isang komplikadong loss function na binubuo ng dalawang bahagi:
+Gumagamit ang mga variational auto-encoder ng masalimuot na loss function na binubuo ng dalawang bahagi:
 
-* **Reconstruction loss** ay ang loss function na nagpapakita kung gaano kalapit ang na-reconstruct na imahe sa target (maaari itong Mean Squared Error, o MSE). Ito ang parehong loss function tulad ng sa normal na autoencoders.
-* **KL loss**, na tinitiyak na ang latent variable distributions ay nananatiling malapit sa normal distribution. Ito ay batay sa konsepto ng [Kullback-Leibler divergence](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) - isang metric upang tantyahin kung gaano kahalintulad ang dalawang statistical distributions.
+* **Reconstruction loss** ang loss function na nagpapakita kung gaano kalapit sa target ang muling binuong larawan (maaari itong Mean Squared Error, o MSE). Kapareho ito ng loss function na ginagamit sa mga karaniwang autoencoder.
+* **KL loss**, na tumitiyak na nananatiling malapit sa normal distribution ang mga distribusyon ng latent variable. Nakabatay ito sa konsepto ng [Kullback-Leibler divergence](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) —isang panukat para tantiyahin kung gaano magkahawig ang dalawang estadistikal na distribusyon.
 
-Isang mahalagang bentahe ng VAEs ay pinapayagan tayo nitong madaling makabuo ng mga bagong imahe, dahil alam natin kung aling distribution ang dapat pagkunan ng latent vectors. Halimbawa, kung magte-train tayo ng VAE na may 2D latent vector sa MNIST, maaari nating baguhin ang mga component ng latent vector upang makakuha ng iba't ibang digit:
+Isang mahalagang bentahe ng mga VAE ay madali tayong makakagawa ng mga bagong larawan, dahil alam natin kung saang distribusyon kukuha ng mga latent vector. Halimbawa, kung magsasanay tayo ng VAE na may 2D latent vector sa MNIST, maaari nating baguhin ang mga bahagi ng latent vector upang makakuha ng iba't ibang digit:
 
 <img alt="vaemnist" src="../../../../../translated_images/tl/vaemnist.cab9e602dc08dc50.webp" width="50%"/>
 
-> Imahe ni [Dmitry Soshnikov](http://soshnikov.com)
+> Larawan ni [Dmitry Soshnikov](http://soshnikov.com)
 
-Pansinin kung paano nagbiblend ang mga imahe sa isa't isa, habang nagsisimula tayong kumuha ng latent vectors mula sa iba't ibang bahagi ng latent parameter space. Maaari rin nating i-visualize ang space na ito sa 2D:
+Pansinin kung paano nagiging magkakahalo ang mga larawan habang kumukuha tayo ng mga latent vector mula sa iba't ibang bahagi ng latent parameter space. Maaari rin nating ipakita ang space na ito sa 2D:
 
 <img alt="vaemnist cluster" src="../../../../../translated_images/tl/vaemnist-diag.694315f775d5d666.webp" width="50%"/> 
 
-> Imahe ni [Dmitry Soshnikov](http://soshnikov.com)
+> Larawan ni [Dmitry Soshnikov](http://soshnikov.com)
 
-## ✍️ Mga Ehersisyo: Autoencoders
+## ✍️ Mga ehersisyo: Mga Autoencoder
 
-Matuto pa tungkol sa autoencoders sa mga kaukulang notebooks na ito:
+Matuto pa tungkol sa mga autoencoder sa mga kaugnay na notebook na ito:
 
-* [Autoencoders sa TensorFlow](AutoencodersTF.ipynb)
-* [Autoencoders sa PyTorch](AutoEncodersPyTorch.ipynb)
+* [Mga Autoencoder sa TensorFlow](AutoencodersTF.ipynb)
+* [Mga Autoencoder sa PyTorch](AutoEncodersPyTorch.ipynb)
 
-## Mga Katangian ng Autoencoders
+Gumagamit ang seksiyong VAE ng TensorFlow notebook ng mga legacy na graph-mode API at hindi ito tugma sa Keras 3. Para sa kasalukuyang implementasyon, gamitin ang [halimbawa ng Keras VAE](https://keras.io/examples/generative/vae/).
 
-* **Data Specific** - gumagana lamang nang maayos sa uri ng mga imahe na kanilang na-train. Halimbawa, kung magte-train tayo ng super-resolution network sa mga bulaklak, hindi ito gagana nang maayos sa mga portrait. Ito ay dahil ang network ay maaaring makagawa ng mas mataas na resolusyon na imahe sa pamamagitan ng pagkuha ng mga detalyeng natutunan mula sa training dataset.
-* **Lossy** - ang na-reconstruct na imahe ay hindi pareho sa orihinal na imahe. Ang likas na katangian ng loss ay tinutukoy ng *loss function* na ginamit sa training.
-* Gumagana sa **unlabeled data**
+## Mga katangian ng mga Autoencoder
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/18)
+* **Tiyak sa datos** —mahusay lamang silang gumagana sa uri ng mga larawang ginamit sa pagsasanay sa mga ito. Halimbawa, kung magsasanay tayo ng super-resolution network gamit ang mga bulaklak, hindi ito gagana nang maayos sa mga retrato. Ito ay dahil nakakagawa ang network ng larawang may mas mataas na resolusyon sa pamamagitan ng paggamit ng maiinam na detalye mula sa mga katangiang natutuhan nito sa training dataset.
+* **May pagkawala ng impormasyon** —hindi kapareho ng orihinal na larawan ang larawang muling binuo. Tinutukoy ng katangian ng pagkawala ang *loss function* na ginamit sa pagsasanay
+* Gumagana sa **datos na walang label**
+
+## [Pagsusulit pagkatapos ng leksiyon](https://ff-quizzes.netlify.app/en/ai/quiz/18)
 
 ## Konklusyon
 
-Sa araling ito, natutunan mo ang iba't ibang uri ng autoencoders na magagamit ng AI scientist. Natutunan mo kung paano ito buuin, at kung paano ito gamitin upang i-reconstruct ang mga imahe. Natutunan mo rin ang tungkol sa VAE at kung paano ito gamitin upang makabuo ng mga bagong imahe.
+Sa araling ito, natutuhan mo ang tungkol sa iba't ibang uri ng autoencoder na magagamit ng mga AI scientist. Natutuhan mo kung paano buuin ang mga ito at gamitin upang buuing muli ang mga larawan. Natutuhan mo rin ang tungkol sa VAE at kung paano ito gamitin upang lumikha ng mga bagong larawan.
 
 ## 🚀 Hamon
 
-Sa araling ito, natutunan mo ang paggamit ng autoencoders para sa mga imahe. Ngunit maaari rin itong gamitin para sa musika! Tingnan ang proyekto ng Magenta na [MusicVAE](https://magenta.tensorflow.org/music-vae) project, na gumagamit ng autoencoders upang matutunan ang pag-reconstruct ng musika. Subukan ang ilang [eksperimento](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) gamit ang library na ito upang makita kung ano ang maaari mong malikha.
+Sa araling ito, natutuhan mo ang paggamit ng mga autoencoder para sa mga larawan. Pero maaari rin itong gamitin para sa musika! Tingnan ang proyekto ng Magenta na [MusicVAE](https://magenta.tensorflow.org/music-vae) na gumagamit ng mga autoencoder upang matutong buuing muli ang musika. Magsagawa ng ilang [eksperimento](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) gamit ang library na ito upang makita kung ano ang magagawa mo.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Pagsusulit pagkatapos ng leksiyon](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Review & Self Study
+## Pagbabalik-aral at sariling pag-aaral
 
-Para sa karagdagang impormasyon, basahin ang tungkol sa autoencoders sa mga sumusunod na resources:
+Bilang sanggunian, magbasa pa tungkol sa mga autoencoder sa mga mapagkukunang ito:
 
-* [Pagbuo ng Autoencoders sa Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
+* [Pagbuo ng mga Autoencoder sa Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
 * [Blog post sa NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
-* [Paliwanag sa Variational Autoencoders](https://kvfrans.com/variational-autoencoders-explained/)
-* [Conditional Variational Autoencoders](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
+* [Ipinaliwanag ang mga Variational Autoencoder](https://kvfrans.com/variational-autoencoders-explained/)
+* [Mga Conditional Variational Autoencoder](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
 
-## Takdang Aralin
+## Takdang-aralin
 
-Sa dulo ng [notebook na ito gamit ang TensorFlow](AutoencodersTF.ipynb), makikita mo ang isang 'task' - gamitin ito bilang iyong takdang aralin.
+Sa dulo ng [notebook na ito gamit ang TensorFlow](AutoencodersTF.ipynb), makikita mo ang isang “task” — gamitin ito bilang takdang-aralin.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,155 +1,159 @@
-# Večagentni sistemi
+# Večagentski sistemi
 
-Eden od možnih načinov doseganja inteligence je tako imenovani **emergentni** (ali **sinergijski**) pristop, ki temelji na dejstvu, da lahko kombinirano vedenje mnogih relativno preprostih agentov privede do bolj kompleksnega (ali inteligentnega) vedenja sistema kot celote. Teoretično to temelji na principih [kolektivne inteligence](https://en.wikipedia.org/wiki/Collective_intelligence), [emergentizma](https://en.wikipedia.org/wiki/Global_brain) in [evolucijske kibernetike](https://en.wikipedia.org/wiki/Global_brain), ki pravijo, da višjenivojski sistemi pridobijo določeno dodano vrednost, ko so pravilno sestavljeni iz nižjenivojskih sistemov (tako imenovani *princip prehoda metasistema*).
+Eden od možnih načinov doseganja inteligence je tako imenovani **emergentni** (oziroma **sinergijski**) pristop, ki temelji na dejstvu, da lahko skupno vedenje številnih razmeroma preprostih agentov povzroči kompleksnejše (ali inteligentnejše) vedenje sistema kot celote. Teoretično temelji na načelih [kolektivne inteligence](https://en.wikipedia.org/wiki/Collective_intelligence), [emergentizma](https://en.wikipedia.org/wiki/Emergentism) in [evolucijske kibernetike](https://en.wikipedia.org/wiki/Global_brain), ki trdijo, da sistemi na višji ravni pridobijo določeno dodano vrednost, kadar so ustrezno sestavljeni iz sistemov na nižji ravni (tako imenovano *načelo prehoda metasistema*).
 
-## [Predhodni kviz](https://ff-quizzes.netlify.app/en/ai/quiz/45)
+## [Preverjanje znanja pred predavanjem](https://ff-quizzes.netlify.app/en/ai/quiz/45)
 
-Smer **večagentnih sistemov** se je v umetni inteligenci pojavila v 90. letih kot odgovor na rast interneta in porazdeljenih sistemov. Eden od klasičnih učbenikov o umetni inteligenci, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), se osredotoča na pogled klasične umetne inteligence z vidika večagentnih sistemov.
+Smer **večagentskih sistemov** se je v UI pojavila v devetdesetih letih kot odziv na razvoj interneta in porazdeljenih sistemov. Eden od klasičnih učbenikov UI, [Umetna inteligenca: sodoben pristop](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), obravnava klasično UI z vidika večagentskih sistemov.
 
-Osrednji koncept večagentnega pristopa je **agent** - entiteta, ki živi v nekem **okolju**, ki ga lahko zaznava in nanj deluje. To je zelo široka definicija, zato obstaja veliko različnih vrst in klasifikacij agentov:
+Osrednji pojem večagentskega pristopa je **agent** — entiteta, ki živi v nekem **okolju**, ter ga lahko zaznava in nanj vpliva. To je zelo široka opredelitev, zato obstaja veliko različnih vrst in razvrstitev agentov:
 
-* Glede na sposobnost razmišljanja:
-   - **Reaktivni** agenti običajno delujejo po principu zahteva-odziv
-   - **Deliberativni** agenti uporabljajo neko obliko logičnega razmišljanja in/ali načrtovanja
+* Glede na sposobnost sklepanja:
+   - **Reaktivni** agenti se običajno vedejo po preprostem vzorcu zahteva–odziv
+   - **Deliberativni** agenti uporabljajo določeno obliko logičnega sklepanja in/ali/zmožnosti načrtovanja
 * Glede na mesto izvajanja kode agenta:
-   - **Statični** agenti delujejo na določenem omrežnem vozlišču
+   - **Statični** agenti delujejo na namenskem omrežnem vozlišču
    - **Mobilni** agenti lahko premikajo svojo kodo med omrežnimi vozlišči
 * Glede na vedenje:
-   - **Pasivni agenti** nimajo specifičnih ciljev. Takšni agenti se lahko odzivajo na zunanje dražljaje, vendar sami ne sprožijo nobenih dejanj.
-   - **Aktivni agenti** imajo določene cilje, ki jih zasledujejo
-   - **Kognitivni agenti** vključujejo kompleksno načrtovanje in razmišljanje
+   - **Pasivni agenti** nimajo določenih ciljev. Lahko se odzivajo na zunanje dražljaje, vendar sami ne sprožijo nobenega dejanja. 
+   - **Aktivni agenti** imajo cilje, za uresničitev katerih si prizadevajo
+   - **Kognitivni agenti** vključujejo kompleksno načrtovanje in sklepanje
 
-Večagentni sistemi se danes uporabljajo v številnih aplikacijah:
+Večagentski sistemi se danes uporabljajo v številnih aplikacijah:
 
-* V igrah mnogi liki, ki jih ne upravlja igralec, uporabljajo neko obliko umetne inteligence in jih lahko štejemo za inteligentne agente
-* Pri video produkciji se za upodabljanje kompleksnih 3D prizorov, ki vključujejo množice, običajno uporablja simulacija večagentnih sistemov
-* Pri modeliranju sistemov se večagentni pristop uporablja za simulacijo vedenja kompleksnega modela. Na primer, večagentni pristop je bil uspešno uporabljen za napovedovanje širjenja bolezni COVID-19 po svetu. Podoben pristop se lahko uporabi za modeliranje prometa v mestu in opazovanje, kako se odziva na spremembe prometnih pravil.
-* V kompleksnih avtomatizacijskih sistemih lahko vsaka naprava deluje kot neodvisen agent, kar naredi celoten sistem manj monoliten in bolj robusten.
+* V igrah številni neigralski liki uporabljajo določeno obliko UI in jih lahko obravnavamo kot inteligentne agente
+* Pri ustvarjanju videoposnetkov se za upodabljanje kompleksnih 3D-prizorov z množicami običajno uporablja večagentska simulacija
+* Pri modeliranju sistemov se večagentski pristop uporablja za simulacijo vedenja kompleksnega modela. Uporabili so ga na primer za uspešno napovedovanje širjenja bolezni COVID-19 po svetu. Podoben pristop je mogoče uporabiti za modeliranje mestnega prometa in opazovanje njegovega odziva na spremembe prometnih pravil.
+* V kompleksnih sistemih za avtomatizacijo lahko vsaka naprava deluje kot neodvisen agent, zaradi česar je celoten sistem manj monoliten in robustnejši.
 
-Ne bomo se poglabljali v večagentne sisteme, ampak si bomo ogledali en primer **modeliranja večagentnih sistemov**.
+Večagentskim sistemom se ne bomo podrobneje posvečali, ampak si bomo ogledali en primer **večagentskega modeliranja**.
 
 ## NetLogo
 
-[NetLogo](https://ccl.northwestern.edu/netlogo/) je okolje za modeliranje večagentnih sistemov, ki temelji na prilagojeni različici programskega jezika [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)). Ta jezik je bil razvit za poučevanje konceptov programiranja otrokom in omogoča nadzor nad agentom, imenovanim **želva**, ki se lahko premika in za seboj pušča sled. To omogoča ustvarjanje kompleksnih geometrijskih oblik, kar je zelo vizualen način za razumevanje vedenja agenta.
+[NetLogo](https://ccl.northwestern.edu/netlogo/) je okolje za večagentsko modeliranje, ki temelji na prilagojeni različici programskega jezika [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) . Ta jezik je bil razvit za poučevanje programiranja otrok in omogoča upravljanje agenta, imenovanega **želva**, , ki se lahko premika in za seboj pušča sled. Tako lahko ustvarjamo kompleksne geometrijske like, kar je zelo nazoren način za razumevanje vedenja agenta.
 
-V NetLogo lahko ustvarimo veliko želv z ukazom `create-turtles`. Nato lahko vsem želvam ukazujemo, naj izvedejo določena dejanja (v spodnjem primeru - premik naprej za 10 točk):
+V okolju NetLogo lahko ustvarimo veliko želv z uporabo ukaza `create-turtles` . Nato lahko vsem želvam ukažemo, naj izvedejo določena dejanja (v spodnjem primeru se vsaka želva premakne za 10 korakov naprej):
 
-```
+```netlogo
 create-turtles 10
 ask turtles [
   forward 10
 ]
 ```
 
-Seveda ni zanimivo, če vse želve počnejo isto stvar, zato lahko `ask` uporabimo za skupine želv, npr. tiste, ki so v bližini določenega mesta. Prav tako lahko ustvarimo želve različnih *vrst* z ukazom `breed [cats cat]`. Tukaj je `cat` ime vrste, pri čemer moramo določiti tako edninsko kot množinsko obliko besede, saj različni ukazi uporabljajo različne oblike za jasnost.
+Seveda ni zanimivo, če vse želve počnejo isto, zato lahko `ask` želvam določimo skupine, na primer tiste, ki so v bližini določene točke. Ustvarimo lahko tudi želve različnih *pasem* z uporabo ukaza `breed [cats cat]` . Tukaj `cat` je ime pasme. Navesti moramo tako edninsko kot množinsko obliko, saj različni ukazi zaradi jasnosti uporabljajo različne oblike.
 
-> ✅ Ne bomo se učili jezika NetLogo, vendar lahko obiščete odličen vir [Beginner's Interactive NetLogo Dictionary](https://ccl.northwestern.edu/netlogo/bind/), če vas zanima več.
+> ✅ Učenja samega jezika NetLogo se ne bomo lotili – če vas zanima več, obiščite odličen vir [Interaktivni slovar NetLogo za začetnike](https://ccl.northwestern.edu/netlogo/bind/) .
 
-NetLogo lahko [prenesete](https://ccl.northwestern.edu/netlogo/download.shtml) in namestite, da ga preizkusite.
+Lahko [prenesete](https://ccl.northwestern.edu/netlogo/download.shtml) in namestite NetLogo ter ga preizkusite.
 
 ### Knjižnica modelov
 
-Odlična stvar pri NetLogo je, da vsebuje knjižnico delujočih modelov, ki jih lahko preizkusite. Pojdite na **File &rightarrow; Models Library**, kjer imate na voljo številne kategorije modelov.
+Odlična lastnost okolja NetLogo je knjižnica delujočih modelov, ki jih lahko preizkusite. Izberite **Datoteka &rightarrow; Knjižnica modelov**, in na voljo vam bodo številne kategorije modelov.
 
 <img alt="NetLogo Models Library" src="../../../../../translated_images/sl/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
 
-> Posnetek zaslona knjižnice modelov avtorja Dmitry Soshnikov
+> Posnetek zaslona knjižnice modelov, avtor Dmitry Soshnikov
 
-Odprite enega od modelov, na primer **Biology &rightarrow; Flocking**.
+Odprete lahko enega od modelov, na primer **Biologija &rightarrow; Jatno letenje**.
 
 ### Glavna načela
 
-Ko odprete model, pridete na glavni zaslon NetLogo. Tukaj je primer modela, ki opisuje populacijo volkov in ovc ob omejenih virih (trava).
+Ko odprete model, se prikaže glavni zaslon okolja NetLogo. Tukaj je vzorčni model, ki prikazuje populacijo volkov in ovac ob omejenih virih (travi).
 
-![NetLogo Main Screen](../../../../../translated_images/sl/NetLogo-Main.32653711ec1a01b3.webp)
+![Glavni zaslon okolja NetLogo](../../../../../translated_images/sl/NetLogo-Main.32653711ec1a01b3.webp)
 
-> Posnetek zaslona avtorja Dmitry Soshnikov
+> Posnetek zaslona: Dmitry Soshnikov
 
 Na tem zaslonu lahko vidite:
 
-* Odsek **Interface**, ki vsebuje:
-  - Glavno polje, kjer živijo vsi agenti
-  - Različne kontrole: gumbe, drsnike itd.
-  - Grafe, ki jih lahko uporabite za prikaz parametrov simulacije
-* Zavihek **Code**, ki vsebuje urejevalnik, kjer lahko napišete program v jeziku NetLogo
+* razdelek **Vmesnik** , ki vsebuje:
+  - Glavno polje, v katerem živijo vsi agenti
+  - Različne kontrolnike: gumbe, drsnike itd.
+  - Grafe za prikaz parametrov simulacije
+* zavihek **Koda** , ki vsebuje urejevalnik za vnos programa NetLogo
 
-V večini primerov bo vmesnik imel gumb **Setup**, ki inicializira stanje simulacije, in gumb **Go**, ki začne izvajanje. Ti gumbi so obdelani z ustreznimi funkcijami v kodi, ki izgledajo takole:
+V večini primerov ima vmesnik gumb **Nastavitev** , ki inicializira stanje simulacije, in gumb **Zaženi** , ki zažene izvajanje. Zanje skrbijo ustrezni obravnavalniki v kodi, ki so videti takole:
 
-```
-to go [
+```netlogo
+to go
 ...
-]
+end
 ```
 
 Svet NetLogo sestavljajo naslednji objekti:
 
-* **Agenti** (želve), ki se lahko premikajo po polju in nekaj počnejo. Agente ukazujete z uporabo sintakse `ask turtles [...]`, pri čemer se koda v oklepajih izvaja za vse agente v *načinu želv*.
-* **Zaplate** so kvadratna območja polja, na katerih živijo agenti. Lahko se sklicujete na vse agente na isti zaplati ali spreminjate barve zaplat in nekatere druge lastnosti. Prav tako lahko `ask patches`, da nekaj naredijo.
-* **Opazovalec** je edinstven agent, ki nadzoruje svet. Vse funkcije gumbov se izvajajo v *načinu opazovalca*.
+* **Agenti** (želve) , ki se lahko premikajo po polju in nekaj počnejo. Agentom dajete ukaze z uporabo sintakse `ask turtles [...]` , kodo v oklepajih pa izvedejo vsi agenti v *načinu želve*.
+* **Polja** so kvadratna območja polja, na katerih živijo agenti. Lahko se sklicujete na vse agente na istem polju ali spreminjate barve polj in nekatere druge lastnosti. Uporabite lahko tudi ukaz `ask patches` za izvedbo dejanja.
+* **Opazovalec** je edinstven agent, ki upravlja svet. Vsi obravnavalniki gumbov se izvajajo v *načinu opazovalca*.
 
-> ✅ Lepota okolja večagentnih sistemov je v tem, da se koda, ki se izvaja v načinu želv ali zaplat, izvaja hkrati za vse agente vzporedno. Tako lahko z malo kode in programiranjem vedenja posameznega agenta ustvarite kompleksno vedenje simulacijskega sistema kot celote.
+> **Opomba:** V okolju NetLogo ukaz `ask` daje ukaze vsakemu agentu v skupini (na primer vsem želvam) posamično in v naključnem vrstnem redu, ne vsem hkrati. Vrstni red lahko vpliva na rezultate (glejte [programski priročnik za NetLogo](https://docs.netlogo.org/programming.html#ask)). Kljub temu je dovolj že nekaj kode za posamezne agente, da ustvarimo kompleksno vedenje celotne simulacije.
 
-### Flocking
+### Jatno letenje
 
-Kot primer večagentnega vedenja si oglejmo **[Flocking](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Flocking je kompleksen vzorec, ki je zelo podoben načinu letenja jate ptic. Ko jih opazujete, lahko pomislite, da sledijo nekakšnemu kolektivnemu algoritmu ali da imajo neko obliko *kolektivne inteligence*. Vendar pa to kompleksno vedenje nastane, ko vsak posamezen agent (v tem primeru *ptica*) opazuje le nekatere druge agente v kratki razdalji od sebe in sledi trem preprostim pravilom:
+Za primer večagentskega vedenja si oglejmo **[jatno letenje](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Jatno letenje je kompleksen vzorec, zelo podoben načinu letenja jat ptic. Ko jih opazujemo med letom, se nam lahko zdi, da sledijo nekemu skupnemu algoritmu ali da imajo določeno obliko *kolektivne inteligence*. Vendar to kompleksno vedenje nastane, ko vsak posamezni agent (v tem primeru *ptica*) opazuje le nekaj drugih agentov v svoji bližini in upošteva tri preprosta pravila:
 
-* **Poravnava** - usmerja se proti povprečni smeri sosednjih agentov
-* **Kohezija** - poskuša se usmeriti proti povprečnemu položaju sosedov (*dolgo razdaljna privlačnost*)
-* **Ločitev** - ko se preveč približa drugim pticam, poskuša oditi stran (*kratko razdaljna odbojnost*)
+* **Poravnava smeri** – usmeri se proti povprečni smeri sosednjih agentov
+* **Kohezija** – poskuša se usmeriti proti povprečnemu položaju sosedov (*privlačnost na večji razdalji*)
+* **Ločevanje** – kadar se preveč približa drugim pticam, se poskuša oddaljiti (*odboj na kratki razdalji*)
 
-Lahko zaženete primer flockinga in opazujete vedenje. Prav tako lahko prilagodite parametre, kot so *stopnja ločitve* ali *vidni razpon*, ki določa, kako daleč lahko vsaka ptica vidi. Opazite, da če zmanjšate vidni razpon na 0, vse ptice postanejo slepe in flocking preneha. Če zmanjšate ločitev na 0, se vse ptice zberejo v ravno črto.
+Zaženete lahko primer jatnega letenja in opazujete vedenje. Prilagodite lahko tudi parametre, kot sta *stopnja ločevanja*, ali *vidno polje*, , ki določa, kako daleč lahko vidi posamezna ptica. Če vidno polje zmanjšate na 0, vse ptice oslepijo in jatno letenje se ustavi. Če stopnjo ločevanja zmanjšate na 0, se vse ptice zberejo v ravno črto.
 
-> ✅ Preklopite na zavihek **Code** in si oglejte, kje so tri pravila flockinga (poravnava, kohezija in ločitev) implementirana v kodi. Opazite, kako se sklicujemo le na tiste agente, ki so v vidnem polju.
+> ✅ Preklopite na zavihek **Koda** in preverite, kje so v kodi izvedena tri pravila jatnega letenja: (poravnava smeri, kohezija in ločevanje) . Opazite lahko, da se sklicujemo samo na agente, ki so v vidnem polju.
 
-### Drugi modeli za ogled
+### Oglejte si še druge modele
 
-Obstaja še nekaj zanimivih modelov, ki jih lahko preizkusite:
+Preizkusite lahko še nekaj zanimivih modelov:
 
-* **Art &rightarrow; Fireworks** prikazuje, kako lahko ognjemet štejemo za kolektivno vedenje posameznih ognjenih tokov
-* **Social Science &rightarrow; Traffic Basic** in **Social Science &rightarrow; Traffic Grid** prikazujeta model mestnega prometa v 1D in 2D mreži z ali brez semaforjev. Vsak avto v simulaciji sledi naslednjim pravilom:
-   - Če je prostor pred njim prazen - pospeši (do določene največje hitrosti)
-   - Če vidi oviro pred seboj - zavira (in lahko prilagodite, kako daleč voznik vidi)
-* **Social Science &rightarrow; Party** prikazuje, kako se ljudje združujejo med koktejl zabavo. Lahko najdete kombinacijo parametrov, ki vodi do najhitrejšega povečanja sreče skupine.
+* **Umetnost &rightarrow; Ognjemet** prikazuje, kako lahko ognjemet obravnavamo kot skupno vedenje posameznih tokov isker
+* **Družboslovje &rightarrow; Osnove prometa** in **Družboslovje &rightarrow; Promet na mreži** prikazujeta model mestnega prometa v enodimenzionalni in dvodimenzionalni mreži, s semaforji ali brez njih. Vsak avtomobil v simulaciji upošteva naslednja pravila:
+   - Če je prostor pred njim prazen, pospeši (do določene največje hitrosti)
+   - Če pred seboj zagleda oviro, zavira (Prilagodite lahko, kako daleč lahko voznik vidi)
+* **Družboslovje &rightarrow; Zabava** prikazuje, kako se ljudje med koktajl zabavo združujejo v skupine. Poiščete lahko kombinacijo parametrov, ki najhitreje poveča zadovoljstvo skupine.
 
-Kot vidite iz teh primerov, so simulacije večagentnih sistemov lahko zelo uporaben način za razumevanje vedenja kompleksnega sistema, sestavljenega iz posameznikov, ki sledijo enaki ali podobni logiki. Uporabljajo se lahko tudi za nadzor virtualnih agentov, kot so [NPC-ji](https://en.wikipedia.org/wiki/NPC) v računalniških igrah ali agenti v 3D animiranih svetovih.
+Kot kažejo ti primeri, so večagentske simulacije lahko zelo uporabne za razumevanje vedenja kompleksnega sistema, sestavljenega iz posameznikov, ki upoštevajo enako ali podobno logiko. Uporabimo jih lahko tudi za upravljanje navideznih agentov, kot so [NPC-ji](https://en.wikipedia.org/wiki/NPC) v računalniških igrah ali agenti v 3D-animiranih svetovih.
 
 ## Deliberativni agenti
 
-Zgoraj opisani agenti so zelo preprosti in se odzivajo na spremembe v okolju z uporabo nekega algoritma. Takšni agenti so **reaktivni agenti**. Vendar pa se včasih agenti lahko razmišljajo in načrtujejo svoja dejanja, v tem primeru jih imenujemo **deliberativni**.
+Zgoraj opisani agenti so zelo preprosti in se na spremembe v okolju odzivajo z uporabo nekakšnega algoritma. Zato so to **reaktivni agenti**. Včasih pa lahko agenti sklepajo in načrtujejo svoja dejanja; v tem primeru jih imenujemo **deliberativni agenti**.
 
-Tipičen primer bi bil osebni agent, ki prejme navodilo od človeka, naj rezervira počitniški paket. Predpostavimo, da na internetu obstaja veliko agentov, ki mu lahko pomagajo. Nato mora kontaktirati druge agente, da preveri, kateri leti so na voljo, kakšne so cene hotelov za različne datume, in poskušati izpogajati najboljšo ceno. Ko je načrt počitnic dokončan in potrjen s strani lastnika, lahko nadaljuje z rezervacijo.
+Predstavljajmo si osebnega agenta, ki mora načrtovati potovanje. Lahko bi stopil v stik z drugimi agenti, ki jih sme uporabljati, na primer z agenti letalskih družb in hotelov, da bi poiskal razpoložljive lete in cene hotelov ter se poskusil dogovoriti za ugodno ceno. Preden karkoli rezervira ali plača, bi moral načrt pokazati svojemu lastniku in počakati na njegovo izrecno odobritev. Dostop in dejanja agenta bi morali biti omejeni na tisto, kar naloga zahteva.
 
-Da bi to lahko storili, morajo agenti **komunicirati**. Za uspešno komunikacijo potrebujejo:
+Za to morajo agenti **komunicirati**. Za uspešno komunikacijo potrebujejo:
 
-* Nekatere **standardne jezike za izmenjavo znanja**, kot sta [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) in [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Ti jeziki so zasnovani na [teoriji govornih aktov](https://en.wikipedia.org/wiki/Speech_act).
-* Ti jeziki morajo vključevati tudi **protokole za pogajanja**, ki temeljijo na različnih **vrstah dražb**.
-* **Skupno ontologijo**, ki jo uporabljajo, da se sklicujejo na iste koncepte in poznajo njihov pomen
-* Način za **odkrivanje**, kaj lahko različni agenti storijo, prav tako na podlagi neke vrste ontologije
+* nekaj **standardnih jezikov za izmenjavo znanja**, kot sta [format za izmenjavo znanja](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) in [jezik za poizvedovanje in upravljanje znanja](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Ti jeziki temeljijo na [teoriji govornih dejanj](https://en.wikipedia.org/wiki/Speech_act).
+* Ti jeziki bi morali vključevati tudi nekatere **protokole za pogajanja**, , ki temeljijo na različnih **vrstah dražb**.
+* skupno **ontologijo** , ki jo uporabljajo, da se ob poznavanju semantike sklicujejo na iste pojme
+* način za **odkrivanje** zmožnosti različnih agentov, prav tako na podlagi določene ontologije
 
-Deliberativni agenti so veliko bolj kompleksni kot reaktivni, saj se ne odzivajo le na spremembe v okolju, ampak morajo tudi *sprožiti* dejanja. Ena od predlaganih arhitektur za deliberativne agente je tako imenovani agent prepričanj-želja-namere (BDI):
+Deliberativni agenti so veliko kompleksnejši od reaktivnih, saj se ne odzivajo le na spremembe v okolju, temveč morajo biti sposobni tudi *sprožati* dejanja. Ena od predlaganih arhitektur za deliberativne agente je tako imenovani model prepričanj, želja in namer (BDI) agent:
 
-* **Prepričanja** tvorijo niz znanja o okolju agenta. Lahko so strukturirana kot baza znanja ali niz pravil, ki jih agent lahko uporabi v določeni situaciji v okolju.
-* **Želje** določajo, kaj agent želi doseči, tj. njegove cilje. Na primer, cilj osebnega asistenta zgoraj je rezervirati počitnice, cilj hotelskega agenta pa je maksimizirati dobiček.
-* **Namere** so specifična dejanja, ki jih agent načrtuje za dosego svojih ciljev. Dejanja običajno spreminjajo okolje in povzročajo komunikacijo z drugimi agenti.
+* **Prepričanja** predstavljajo skupek znanja o okolju agenta. Lahko so strukturirana kot baza znanja ali kot zbirka pravil, ki jih agent uporabi v določeni situaciji v okolju.
+* **Želje** določajo, kaj želi agent narediti, tj. njegove cilje. Cilj zgoraj omenjenega agenta osebnega pomočnika je na primer načrtovati potovanje, ki ga odobri njegov lastnik, cilj hotelskega agenta pa je maksimirati dobiček.
+* **Namera** so konkretna dejanja, s katerimi namerava agent doseči svoje cilje. Dejanja običajno spreminjajo okolje in sprožijo komunikacijo z drugimi agenti.
 
-Na voljo so nekatere platforme za gradnjo večagentnih sistemov, kot je [JADE](https://jade.tilab.com/). [Ta članek](https://arxiv.org/ftp/arxiv/papers/2007/2007.08961.pdf) vsebuje pregled platform za večagentne sisteme, skupaj s kratko zgodovino večagentnih sistemov in njihovimi različnimi scenariji uporabe.
+Za izdelavo večagentskih sistemov je na voljo nekaj platform, kot je [JADE](https://jade.tilab.com/). [Ta članek](https://arxiv.org/pdf/2007.08961) vsebuje pregled večagentskih platform, kratko zgodovino večagentskih sistemov in različne primere njihove uporabe.
 
 ## Zaključek
 
-Večagentni sistemi lahko zavzamejo zelo različne oblike in se uporabljajo v številnih aplikacijah. 
-Vsi se osredotočajo na preprostejše vedenje posameznega agenta in dosežejo bolj kompleksno vedenje celotnega sistema zaradi **sinergijskega učinka**.
+Večagentski sistemi so lahko zelo raznoliki in se uporabljajo v številnih aplikacijah. 
+Vsi se osredotočajo na preprostejše vedenje posameznega agenta, kompleksnejše vedenje celotnega sistema pa dosežejo zaradi **sinergijskega učinka**.
 
 ## 🚀 Izziv
 
-Prenesite to lekcijo v resnični svet in poskusite zasnovati večagentni sistem, ki lahko reši problem. Kaj bi na primer moral večagentni sistem storiti za optimizacijo poti šolskega avtobusa? Kako bi lahko deloval v pekarni?
+Prenesite to lekcijo v resnični svet in poskusite zasnovati večagentski sistem za reševanje problema. Kaj bi na primer moral početi večagentski sistem za optimizacijo poti šolskega avtobusa? Kako bi lahko deloval v pekarni?
 
-## [Naknadni kviz](https://ff-quizzes.netlify.app/en/ai/quiz/46)
+## [Preverjanje znanja po predavanju](https://ff-quizzes.netlify.app/en/ai/quiz/46)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-Preglejte uporabo te vrste sistema v industriji. Izberite področje, kot je proizvodnja ali industrija video iger, in odkrijte, kako lahko večagentni sistemi rešujejo edinstvene probleme.
+Raziščite uporabo tovrstnega sistema v industriji. Izberite področje, na primer proizvodnjo ali industrijo videoiger, in ugotovite, kako je mogoče z večagentskimi sistemi reševati posebne probleme.
 
-## [Naloga NetLogo](assignment.md)
+## [Naloga z NetLogo](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

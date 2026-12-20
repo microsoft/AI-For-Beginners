@@ -1,22 +1,26 @@
 # 人體分割
 
-來自 [AI 初學者課程](https://github.com/microsoft/ai-for-beginners) 的實驗作業。
+實驗作業，取自 [AI for Beginners 課程](https://github.com/microsoft/ai-for-beginners).
 
 ## 任務
 
-在視頻製作中，例如天氣預報，我們經常需要將攝像機拍攝的人像剪裁出來，並將其放置在其他畫面之上。這通常使用 **色鍵技術** 完成，當人像在一個統一顏色的背景前拍攝時，背景會被移除。在本次實驗中，我們將訓練一個神經網絡模型來剪裁出人像的輪廓。
+例如，在影片製作中，像是天氣預報，我們經常需要從攝影機畫面中去除人物影像，並將其疊加在其他影片素材上。這通常會使用 <strong>色度鍵</strong> 技術：拍攝人物時，讓人物站在單一顏色的背景前，再將該背景移除。在這個實驗中，我們將訓練神經網路模型來去除人物的輪廓。
 
-## 數據集
+## 資料集
 
-我們將使用 [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) 來自 Kaggle。請手動從 Kaggle 下載該數據集。
+我們將使用 [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) 這個 Kaggle 資料集。請從 Kaggle 手動下載資料集。
 
-## 起始筆記本
+## 開始使用筆記本
 
-通過打開 [BodySegmentation.ipynb](../../../../../../lessons/4-ComputerVision/12-Segmentation/lab/BodySegmentation.ipynb) 開始本次實驗。
+開啟 [BodySegmentation.ipynb](BodySegmentation.ipynb)
 
-## 收穫
+## 重點
 
-人體分割只是我們可以對人像圖像進行的常見任務之一。其他重要任務包括 **骨架檢測** 和 **姿勢檢測**。可以查看 [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) 庫，了解如何實現這些任務。
+人體分割只是我們可以對人物影像執行的常見任務之一。其他重要任務包括 <strong>骨架偵測</strong> 和 <strong>姿態偵測</strong>. 請參閱 [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) 程式庫，了解如何實作這些任務。
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原文文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

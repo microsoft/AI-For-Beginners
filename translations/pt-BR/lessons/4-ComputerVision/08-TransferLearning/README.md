@@ -1,81 +1,84 @@
-# Redes Pré-treinadas e Aprendizado por Transferência
+# Redes pré-treinadas e aprendizado por transferência
 
-Treinar CNNs pode levar muito tempo e exigir uma grande quantidade de dados. No entanto, grande parte do tempo é gasto aprendendo os melhores filtros de baixo nível que uma rede pode usar para extrair padrões de imagens. Surge uma pergunta natural: podemos usar uma rede neural treinada em um conjunto de dados e adaptá-la para classificar imagens diferentes sem precisar de um processo completo de treinamento?
+Treinar CNNs pode levar muito tempo, e essa tarefa exige muitos dados. No entanto, boa parte do tempo é dedicada a aprender os melhores filtros de baixo nível que uma rede pode usar para extrair padrões de imagens. Surge uma pergunta natural: podemos usar uma rede neural treinada em um conjunto de dados e adaptá-la para classificar imagens diferentes, sem precisar realizar um processo completo de treinamento?
 
-## [Quiz pré-aula](https://ff-quizzes.netlify.app/en/ai/quiz/15)
+## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ai/quiz/15)
 
-Essa abordagem é chamada de **aprendizado por transferência**, porque transferimos algum conhecimento de um modelo de rede neural para outro. No aprendizado por transferência, normalmente começamos com um modelo pré-treinado, que foi treinado em um grande conjunto de dados de imagens, como o **ImageNet**. Esses modelos já conseguem extrair diferentes características de imagens genéricas, e, em muitos casos, apenas construir um classificador em cima dessas características extraídas pode gerar bons resultados.
+Essa abordagem é chamada de **aprendizado por transferência**, porque transferimos parte do conhecimento de um modelo de rede neural para outro. No aprendizado por transferência, geralmente começamos com um modelo pré-treinado, que foi treinado em um grande conjunto de dados de imagens, como o **ImageNet**. Esses modelos já conseguem extrair diferentes características de imagens genéricas com bons resultados e, em muitos casos, basta construir um classificador sobre as características extraídas para obter um bom resultado.
 
-> ✅ Aprendizado por Transferência é um termo que você encontra em outros campos acadêmicos, como Educação. Ele se refere ao processo de levar conhecimento de um domínio e aplicá-lo em outro.
+> ✅ Aprendizado por transferência é um termo encontrado em outras áreas acadêmicas, como a Educação. Ele se refere ao processo de obter conhecimento de um domínio e aplicá-lo a outro.
 
-## Modelos Pré-treinados como Extratores de Características
+## Modelos pré-treinados como extratores de características
 
-As redes convolucionais que discutimos na seção anterior contêm várias camadas, cada uma delas destinada a extrair características da imagem, começando por combinações de pixels de baixo nível (como linhas horizontais/verticais ou traços), até combinações de características de nível mais alto, correspondendo a coisas como o olho de uma chama. Se treinarmos uma CNN em um conjunto de dados suficientemente grande de imagens genéricas e diversas, a rede deve aprender a extrair essas características comuns.
+As redes convolucionais sobre as quais falamos na seção anterior continham várias camadas, cada uma delas destinada a extrair algumas características da imagem, começando por combinações de pixels de baixo nível (como uma linha horizontal/linha vertical ou traço), até combinações de características de nível mais alto, correspondentes a coisas como um olho ou uma chama. Se treinarmos uma CNN com um conjunto de dados suficientemente grande de imagens genéricas e diversificadas, a rede deverá aprender a extrair essas características comuns.
 
-Tanto o Keras quanto o PyTorch possuem funções para carregar facilmente pesos de redes neurais pré-treinadas para algumas arquiteturas comuns, a maioria das quais foi treinada em imagens do ImageNet. As mais utilizadas estão descritas na página [Arquiteturas de CNN](../07-ConvNets/CNN_Architectures.md) da lição anterior. Em particular, você pode considerar usar uma das seguintes:
+Tanto o Keras quanto o PyTorch têm funções para carregar facilmente pesos pré-treinados de algumas arquiteturas comuns, a maioria delas treinada com imagens do ImageNet. As mais usadas são descritas na página [Arquiteturas de CNN](../07-ConvNets/CNN_Architectures.md) da aula anterior. Em particular, você pode considerar o uso de uma das seguintes:
 
-* **VGG-16/VGG-19**, que são modelos relativamente simples, mas ainda oferecem boa precisão. Usar o VGG como uma primeira tentativa é uma boa escolha para ver como o aprendizado por transferência está funcionando.
-* **ResNet** é uma família de modelos proposta pela Microsoft Research em 2015. Eles possuem mais camadas e, portanto, exigem mais recursos.
-* **MobileNet** é uma família de modelos com tamanho reduzido, adequada para dispositivos móveis. Use-os se você tiver poucos recursos e puder sacrificar um pouco de precisão.
+* **VGG-16/VGG-19** são modelos relativamente simples que ainda oferecem boa precisão, por isso são uma boa primeira opção para ver como funciona o aprendizado por transferência. No entanto, são grandes (os pesos da VGG-16 têm cerca de 500 MB), portanto, em projetos reais, muitas vezes você obterá maior precisão para o mesmo tamanho com modelos mais recentes, como o ResNet.
+* **ResNet** é uma família de modelos proposta pela Microsoft Research em 2015. Eles têm mais camadas do que a VGG, mas geralmente são mais precisos e precisam de menos parâmetros.
+* **MobileNet** é uma família de modelos de tamanho reduzido, adequada para dispositivos móveis. Use-os se seus recursos forem limitados e você puder abrir mão de um pouco de precisão.
 
-Aqui estão características extraídas de uma imagem de um gato pela rede VGG-16:
+Veja alguns exemplos de características extraídas de uma imagem de gato pela rede VGG-16:
 
-![Características extraídas pelo VGG-16](../../../../../translated_images/pt-BR/features.6291f9c7ba3a0b95.webp)
+![Características extraídas pela VGG-16](../../../../../translated_images/pt-BR/features.6291f9c7ba3a0b95.webp)
 
-## Conjunto de Dados de Gatos vs. Cachorros
+## Conjunto de dados de gatos e cães
 
-Neste exemplo, usaremos um conjunto de dados de [Gatos e Cachorros](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), que é muito próximo de um cenário real de classificação de imagens.
+Neste exemplo, usaremos um conjunto de dados de [Gatos e cães](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), que se aproxima bastante de um cenário real de classificação de imagens.
 
-## ✍️ Exercício: Aprendizado por Transferência
+## ✍️ Exercício: aprendizado por transferência
 
 Vamos ver o aprendizado por transferência em ação nos notebooks correspondentes:
 
-* [Transfer Learning - PyTorch](TransferLearningPyTorch.ipynb)
-* [Transfer Learning - TensorFlow](TransferLearningTF.ipynb)
+* [Aprendizado por transferência - PyTorch](TransferLearningPyTorch.ipynb)
+* [Aprendizado por transferência - TensorFlow](TransferLearningTF.ipynb)
 
-## Visualizando o Gato Adversarial
+## Visualizando o gato adversarial
 
-Uma rede neural pré-treinada contém diferentes padrões em seu *cérebro*, incluindo noções de **gato ideal** (assim como cachorro ideal, zebra ideal, etc.). Seria interessante de alguma forma **visualizar essa imagem**. No entanto, isso não é simples, porque os padrões estão espalhados por todos os pesos da rede e organizados em uma estrutura hierárquica.
+Uma rede neural pré-treinada contém diferentes padrões dentro de seu *cérebro*, incluindo conceitos de **gato ideal** (assim como de cão ideal, zebra ideal etc.). Seria interessante de alguma forma **visualizar essa imagem**. No entanto, isso não é simples, porque os padrões estão espalhados pelos pesos da rede e também organizados em uma estrutura hierárquica.
 
-Uma abordagem que podemos adotar é começar com uma imagem aleatória e, em seguida, tentar usar a técnica de **otimização por descida de gradiente** para ajustar essa imagem de forma que a rede comece a pensar que é um gato.
+Uma abordagem possível é começar com uma imagem aleatória e, em seguida, tentar usar a técnica de **otimização por descida do gradiente** para ajustar essa imagem de modo que a rede comece a pensar que ela é um gato. 
 
-![Loop de Otimização de Imagem](../../../../../translated_images/pt-BR/ideal-cat-loop.999fbb8ff306e044.webp)
+![Ciclo de otimização da imagem](../../../../../translated_images/pt-BR/ideal-cat-loop.999fbb8ff306e044.webp)
 
-No entanto, se fizermos isso, receberemos algo muito semelhante a um ruído aleatório. Isso ocorre porque *existem muitas maneiras de fazer a rede pensar que a imagem de entrada é um gato*, incluindo algumas que não fazem sentido visualmente. Embora essas imagens contenham muitos padrões típicos de um gato, não há nada que as restrinja a serem visualmente distintas.
+No entanto, se fizermos isso, obteremos algo muito parecido com ruído aleatório. Isso acontece porque *há muitas maneiras de fazer a rede pensar que a imagem de entrada é um gato*, inclusive algumas que não fazem sentido visualmente. Embora essas imagens contenham muitos padrões típicos de um gato, nada as restringe para que sejam visualmente distintas.
 
-Para melhorar o resultado, podemos adicionar outro termo à função de perda, chamado de **perda de variação**. É uma métrica que mostra quão semelhantes são os pixels vizinhos da imagem. Minimizar a perda de variação torna a imagem mais suave e elimina o ruído, revelando padrões mais visualmente atraentes. Aqui está um exemplo de tais imagens "ideais", classificadas como gato e zebra com alta probabilidade:
+Para melhorar o resultado, podemos adicionar outro termo à função de perda, chamado **perda de variação**. Essa métrica indica o quanto os pixels vizinhos da imagem são semelhantes. Minimizar a perda de variação deixa a imagem mais suave e elimina o ruído, revelando padrões visualmente mais atraentes. Veja um exemplo dessas imagens "ideais", classificadas como gato e zebra com alta probabilidade:
 
-![Gato Ideal](../../../../../translated_images/pt-BR/ideal-cat.203dd4597643d6b0.webp) | ![Zebra Ideal](../../../../../translated_images/pt-BR/ideal-zebra.7f70e8b54ee15a7a.webp)
+![Gato ideal](../../../../../translated_images/pt-BR/ideal-cat.203dd4597643d6b0.webp) | ![Zebra ideal](../../../../../translated_images/pt-BR/ideal-zebra.7f70e8b54ee15a7a.webp)
 -----|-----
- *Gato Ideal* | *Zebra Ideal*
+ *Gato ideal* | *Zebra ideal*
 
-Uma abordagem semelhante pode ser usada para realizar os chamados **ataques adversariais** em uma rede neural. Suponha que queremos enganar uma rede neural e fazer um cachorro parecer um gato. Se pegarmos a imagem de um cachorro, que é reconhecida pela rede como um cachorro, podemos ajustá-la um pouco usando otimização por descida de gradiente até que a rede comece a classificá-la como um gato:
+Uma abordagem semelhante pode ser usada para realizar os chamados **ataques adversariais** em uma rede neural. Suponha que queiramos enganar uma rede neural e fazer um cão parecer um gato. Se pegarmos a imagem de um cão, que a rede reconhece como sendo de um cão, podemos então modificá-la um pouco usando a otimização por descida do gradiente, até que a rede comece a classificá-la como um gato:
 
-![Imagem de um Cachorro](../../../../../translated_images/pt-BR/original-dog.8f68a67d2fe0911f.webp) | ![Imagem de um cachorro classificada como gato](../../../../../translated_images/pt-BR/adversarial-dog.d9fc7773b0142b89.webp)
+![Imagem de um cão](../../../../../translated_images/pt-BR/original-dog.8f68a67d2fe0911f.webp) | ![Imagem de um cão classificado como gato](../../../../../translated_images/pt-BR/adversarial-dog.d9fc7773b0142b89.webp)
 -----|-----
-*Imagem original de um cachorro* | *Imagem de um cachorro classificada como gato*
+*Imagem original de um cão* | *Imagem de um cão classificado como gato*
 
 Veja o código para reproduzir os resultados acima no seguinte notebook:
 
-* [Ideal e Adversarial Cat - TensorFlow](AdversarialCat_TF.ipynb)
-
+* [Gato ideal e adversarial - TensorFlow](AdversarialCat_TF.ipynb)
 ## Conclusão
 
-Usando aprendizado por transferência, você pode montar rapidamente um classificador para uma tarefa de classificação de objetos personalizada e alcançar alta precisão. Você pode perceber que tarefas mais complexas que estamos resolvendo agora exigem maior poder computacional e não podem ser facilmente resolvidas no CPU. Na próxima unidade, tentaremos usar uma implementação mais leve para treinar o mesmo modelo usando menos recursos computacionais, o que resulta em uma precisão apenas ligeiramente menor.
+Com o aprendizado por transferência, você consegue montar rapidamente um classificador para uma tarefa personalizada de classificação de objetos e obter alta precisão. Você pode perceber que as tarefas mais complexas que estamos resolvendo agora exigem maior poder computacional e não podem ser resolvidas facilmente na CPU. Na próxima unidade, tentaremos usar uma implementação mais leve para treinar o mesmo modelo com menos recursos computacionais, o que resulta em uma precisão apenas um pouco menor.
 
 ## 🚀 Desafio
 
-Nos notebooks que acompanham, há notas no final sobre como o aprendizado por transferência funciona melhor com dados de treinamento um pouco semelhantes (um novo tipo de animal, talvez). Faça algumas experimentações com tipos completamente novos de imagens para ver como seus modelos de aprendizado por transferência se saem.
+Nos notebooks correspondentes, há observações no final sobre como o aprendizado por transferência funciona melhor com dados de treinamento um tanto semelhantes (um novo tipo de animal, talvez). Faça alguns experimentos com tipos de imagens completamente novos para ver como seus modelos de aprendizado por transferência se comportam.
 
-## [Quiz pós-aula](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Revisão e Autoestudo
+## Revisão e estudo individual
 
-Leia o arquivo [TrainingTricks.md](TrainingTricks.md) para aprofundar seu conhecimento sobre outras formas de treinar seus modelos.
+Leia [TrainingTricks.md](TrainingTricks.md) para aprofundar seus conhecimentos sobre outras maneiras de treinar seus modelos.
 
 ## [Tarefa](lab/README.md)
 
-Neste laboratório, usaremos o conjunto de dados real [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) de animais de estimação, com 35 raças de gatos e cachorros, e construiremos um classificador de aprendizado por transferência.
+Neste laboratório, usaremos o conjunto de dados real [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) de animais de estimação, com 37 raças de gatos e cães, e construiremos um classificador com aprendizado por transferência.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

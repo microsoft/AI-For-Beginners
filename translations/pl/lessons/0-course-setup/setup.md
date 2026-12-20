@@ -1,49 +1,49 @@
-# Rozpoczęcie pracy z tym programem nauczania
+# Rozpoczęcie nauki z tym programem nauczania
 
-## Jesteś studentem?
+## Czy jesteś studentem?
 
-Rozpocznij od następujących zasobów:
+Zacznij od następujących materiałów:
 
-* [Strona Student Hub](https://docs.microsoft.com/learn/student-hub?WT.mc_id=academic-77998-cacaste) Na tej stronie znajdziesz zasoby dla początkujących, pakiety dla studentów, a nawet sposoby na zdobycie darmowego vouchera na certyfikat. To strona, którą warto dodać do zakładek i sprawdzać od czasu do czasu, ponieważ co najmniej raz w miesiącu zmieniamy zawartość.
-* [Microsoft Student Learn Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Dołącz do globalnej społeczności ambasadorów studenckich – to może być Twoja droga do Microsoftu.
+* [strona Student Hub](https://learn.microsoft.com/training/student-hub/?WT.mc_id=academic-77998-cacaste) Poznaj materiały edukacyjne i możliwości dla studentów. Oferty i kryteria kwalifikacji mogą się zmieniać, więc sprawdź szczegóły na stronie.
+* [Microsoft Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Dowiedz się więcej o społeczności studentów, którzy dzielą się wiedzą techniczną i pomagają innym w nauce.
 
-**Studenci**, istnieje kilka sposobów korzystania z programu nauczania. Po pierwsze, możesz po prostu przeczytać tekst i przejrzeć kod bezpośrednio na GitHubie. Jeśli chcesz uruchomić kod w którymkolwiek z notebooków - [przeczytaj nasze instrukcje](./how-to-run.md) i znajdź więcej wskazówek, jak to zrobić [w tym wpisie na blogu](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+**Studenci**, istnieje kilka sposobów korzystania z programu nauczania. Przede wszystkim możesz po prostu przeczytać tekst i przejrzeć kod bezpośrednio w serwisie GitHub. Jeśli chcesz uruchomić kod w którymkolwiek z notebooków — [przeczytaj nasze instrukcje](./how-to-run.md), a więcej wskazówek, jak to zrobić, znajdziesz [w tym wpisie na blogu](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-> **Note**: [Instrukcje dotyczące uruchamiania kodu w tym programie nauczania](./how-to-run.md)
+> **Uwaga**: [Instrukcje dotyczące uruchamiania kodu w tym programie nauczania](./how-to-run.md)
 
 ## Samodzielna nauka
 
-Jeśli jednak chciałbyś potraktować kurs jako projekt samodzielnej nauki, sugerujemy, abyś sklonował całe repozytorium na swoje konto GitHub i samodzielnie lub w grupie wykonał ćwiczenia:
+Jeśli jednak chcesz przerobić kurs samodzielnie, sugerujemy utworzenie forka całego repozytorium na własnym koncie GitHub i samodzielne wykonanie ćwiczeń lub pracę nad nimi w grupie:
 
-* Rozpocznij od quizu przed wykładem.
-* Przeczytaj wstępny tekst do wykładu.
-* Jeśli wykład zawiera dodatkowe notebooki, przejdź przez nie, czytając i uruchamiając kod. Jeśli dostępne są notebooki zarówno dla TensorFlow, jak i PyTorch, możesz skupić się na jednym z nich – wybierz ulubione środowisko.
-* Notebooki często zawierają wyzwania, które wymagają od Ciebie drobnych zmian w kodzie, aby eksperymentować.
-* Wykonaj quiz po wykładzie.
-* Jeśli moduł zawiera laboratorium – wykonaj zadanie.
-* Odwiedź [Tablicę dyskusyjną](https://github.com/microsoft/AI-For-Beginners/discussions), aby "uczyć się na głos".
+* Zacznij od quizu przed wykładem.
+* Przeczytaj tekst wprowadzający do wykładu.
+* Jeśli do wykładu dołączono dodatkowe notebooki, przejrzyj je, czytając i uruchamiając kod. Jeśli dostępne są notebooki zarówno dla TensorFlow, jak i PyTorch, możesz skupić się na jednym z nich — wybierz swój ulubiony framework.
+* Notebooki często zawierają zadania wymagające niewielkich modyfikacji kodu w celu eksperymentowania.
+* Rozwiąż quiz po wykładzie.
+* Jeśli do modułu dołączono laboratorium, wykonaj zadanie.
+* Odwiedź [forum dyskusyjne](https://github.com/microsoft/AI-For-Beginners/discussions) aby „uczyć się na głos”.
 
-> Do dalszej nauki polecamy zapoznanie się z tymi modułami i ścieżkami edukacyjnymi [Microsoft Learn](https://docs.microsoft.com/en-us/users/dmitrysoshnikov-9132/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste).
+> W celu dalszej nauki zalecamy zapoznanie się z tymi [Microsoft Learn](https://learn.microsoft.com/en-us/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste) modułami i ścieżkami nauki.
 
-**Nauczyciele**, [zamieściliśmy kilka sugestii](./for-teachers.md) dotyczących korzystania z tego programu nauczania.
+**Nauczyciele**, przygotowaliśmy [kilka sugestii](./for-teachers.md) dotyczących sposobu korzystania z tego programu nauczania.
 
 ---
 
-## Pedagogika
+## Metodyka nauczania
 
-Podczas tworzenia tego programu nauczania wybraliśmy dwa główne założenia pedagogiczne: zapewnienie, że jest on praktyczny **oparty na projektach** oraz że zawiera **częste quizy**.
+Podczas tworzenia tego programu nauczania przyjęliśmy dwie zasady pedagogiczne: zadbaliśmy o to, by nauka była praktyczna **oparta na projektach** i obejmowała **częste quizy**.
 
-Zapewniając, że treści są powiązane z projektami, proces staje się bardziej angażujący dla studentów, a przyswajanie koncepcji zostaje wzmocnione. Dodatkowo, quiz o niskim poziomie trudności przed zajęciami ukierunkowuje uwagę studenta na naukę danego tematu, a drugi quiz po zajęciach zapewnia dalsze utrwalenie wiedzy. Ten program nauczania został zaprojektowany tak, aby był elastyczny i przyjemny, i można go realizować w całości lub częściowo. Projekty zaczynają się od prostych i stają się coraz bardziej złożone pod koniec 12-tygodniowego cyklu.
+Dzięki powiązaniu treści z projektami nauka staje się bardziej angażująca dla studentów, a zapamiętywanie pojęć ulega poprawie. Ponadto quiz o niskiej stawce przed zajęciami ukierunkowuje studenta na naukę danego tematu, a drugi quiz po zajęciach pomaga lepiej utrwalić materiał. Ten program nauczania zaprojektowano tak, by był elastyczny i ciekawy; można zrealizować go w całości lub tylko w części. Projekty zaczynają się od prostych zadań, a pod koniec 12-tygodniowego cyklu stają się coraz bardziej złożone.
 
-> **Uwaga dotycząca quizów**: Wszystkie quizy znajdują się [w tej aplikacji](https://red-field-0a6ddfd03.1.azurestaticapps.net/), łącznie 50 quizów po trzy pytania każdy. Są one powiązane z lekcjami, ale aplikację quizową można uruchomić lokalnie; postępuj zgodnie z instrukcjami w folderze `etc/quiz-app`.
+> **Uwaga dotycząca quizów**: Wszystkie quizy znajdują się w [aplikacji quizowej](https://ff-quizzes.netlify.app/en/ai/), po dwa dla każdej z 24 lekcji. Linki do nich znajdują się w lekcjach, ale możesz też uruchomić aplikację quizową lokalnie; postępuj zgodnie z instrukcjami w `etc/quiz-app` folderze.
 
 ## Dostęp offline
 
-Możesz uruchomić tę dokumentację offline, korzystając z [Docsify](https://docsify.js.org/#/). Sklonuj to repozytorium, [zainstaluj Docsify](https://docsify.js.org/#/quickstart) na swoim komputerze lokalnym, a następnie w folderze głównym tego repozytorium wpisz `docsify serve`. Strona internetowa zostanie uruchomiona na porcie 3000 na Twoim localhost: `localhost:3000`. Dostępny jest również plik PDF programu nauczania [pod tym linkiem](../../../../../../../../../etc/pdf/readme.pdf).
+Możesz korzystać z tej dokumentacji offline za pomocą [Docsify](https://docsify.js.org/#/). Sforkuj to repozytorium, [zainstaluj Docsify](https://docsify.js.org/#/quickstart) na swoim komputerze, a następnie w katalogu głównym tego repozytorium wpisz `docsify serve`. Witryna będzie dostępna na porcie 3000 na lokalnym hoście: `localhost:3000`. Plik PDF z programem nauczania, wyeksportowany w maju 2022 r. i od tego czasu nieaktualizowany, jest dostępny [pod tym linkiem](../../../../etc/pdf/readme.pdf). Strony lekcji w tym repozytorium zawierają aktualną wersję.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

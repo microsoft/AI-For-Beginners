@@ -1,8 +1,12 @@
-# Zadání NetLogo
+# Úkol v NetLogo
 
-Vyberte jeden z modelů v knihovně NetLogo a použijte jej k co nejvěrnější simulaci reálné situace. Dobrým příkladem by bylo upravit model Virus ve složce Alternative Visualizations tak, aby ukázal, jak může být použit k modelování šíření COVID-19. Dokážete vytvořit model, který napodobuje šíření viru v reálném světě?
+Vyberte jeden z modelů v knihovně NetLogo a použijte ho k prozkoumání situace z reálného života. Například otevřete **Virus** model (v Knihovně modelů, v kategorii *Biology*) a upravte ho tak, abyste prozkoumali, jak změna četnosti kontaktů ovlivňuje simulované šíření nákazy. Vysvětlete, jaké předpoklady váš model používá a co nezohledňuje. Jednoduchá simulace není spolehlivou předpovědí skutečného šíření nákazy.
 
-Svoji práci předveďte uložením kopie a vytvořením video ukázky, ve které vysvětlíte, jak je model propojen s reálnou situací.
+Uložte kopii a vysvětlete, jak model souvisí se situací v reálném světě. Můžete vytvořit video ukázku s titulky nebo připravit přístupný písemný návod se snímky obrazovky a popisy.
 
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nenese odpovědnost za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

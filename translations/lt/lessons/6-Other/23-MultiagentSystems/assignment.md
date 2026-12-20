@@ -1,10 +1,12 @@
 # NetLogo užduotis
 
-Pasirinkite vieną iš NetLogo bibliotekos modelių ir panaudokite jį, kad kuo tiksliau imituotumėte realią situaciją. Geras pavyzdys būtų pritaikyti Virus modelį iš Alternatyvių vizualizacijų aplanko, kad parodytumėte, kaip jis gali būti naudojamas COVID-19 plitimo modeliavimui. Ar galite sukurti modelį, kuris atspindėtų realų viruso plitimo procesą?
+Paimkite vieną iš NetLogo bibliotekos modelių ir panaudokite jį realaus pasaulio situacijai tyrinėti. Pavyzdžiui, atverkite **Virus** modelį (Modelių bibliotekoje, kategorijoje *Biologija*) ir pritaikykite jį tyrinėti, kaip besikeičiantis kontaktų dažnis veikia imituojamą protrūkį. Paaiškinkite, kokias prielaidas daro jūsų modelis ir į ką neatsižvelgia. Paprastas modeliavimas nėra patikimas realaus protrūkio prognozavimo būdas.
 
-Pateikite savo darbą išsaugodami kopiją ir sukurdami vaizdo demonstraciją, kurioje paaiškinsite, kaip modelis susijęs su realia situacija.
+Išsaugokite kopiją ir paaiškinkite, kaip modelis susijęs su realaus pasaulio situacija. Galite sukurti vaizdo demonstraciją su subtitrais arba pateikti prieinamą nuoseklų rašytinį paaiškinimą su ekrano kopijomis ir aprašais.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

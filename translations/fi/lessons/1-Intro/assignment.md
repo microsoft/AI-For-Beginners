@@ -1,10 +1,10 @@
-# Pelijamit
+# Pelijami
 
-Pelit ovat alue, johon tekoälyn ja koneoppimisen kehitys on vaikuttanut merkittävästi. Tässä tehtävässä kirjoita lyhyt essee pelistä, josta pidät ja johon tekoälyn kehitys on vaikuttanut. Pelin tulisi olla tarpeeksi vanha, jotta siihen on voinut vaikuttaa useat erilaiset tietokoneprosessointijärjestelmät. Hyvä esimerkki on shakki tai Go, mutta tutustu myös videopeleihin kuten Pong tai Pac-Man. Kirjoita essee, joka käsittelee pelin menneisyyttä, nykyisyyttä ja tekoälyn tulevaisuutta.
+Pelit ovat ala, johon tekoälyn ja koneoppimisen kehitys on vaikuttanut merkittävästi. Kirjoita tässä tehtävässä lyhyt essee pitämästäsi pelistä, johon tekoälyn kehitys on vaikuttanut. Pelin tulisi olla riittävän vanha, jotta siihen on ehtinyt vaikuttaa useita erilaisia tietojenkäsittelyjärjestelmiä. Hyviä esimerkkejä ovat shakki ja Go, mutta tutustu myös videopeleihin, kuten Pongiin tai Pac-Maniin. Kirjoita essee, jossa käsittelet pelin menneisyyttä, nykyhetkeä ja tekoälyn tulevaisuutta.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Tärkeää tietoa varten suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

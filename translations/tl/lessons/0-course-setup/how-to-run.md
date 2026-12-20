@@ -1,21 +1,25 @@
 # Paano Patakbuhin ang Code
 
-Ang kurikulum na ito ay naglalaman ng maraming halimbawa at mga lab na nais mong patakbuhin. Upang gawin ito, kailangan mong magkaroon ng kakayahang patakbuhin ang Python code sa Jupyter Notebooks na bahagi ng kurikulum na ito. Mayroon kang ilang mga pagpipilian para sa pagpapatakbo ng code:
+Maraming executable na halimbawa at laboratoryo ang kurikulum na ito na maaaring gusto mong patakbuhin. Para magawa ito, kailangan mong makapagpatakbo ng Python code sa mga Jupyter Notebook na kasama sa kurikulum na ito. May ilang opsyon ka para patakbuhin ang code:
 
 ## Patakbuhin nang lokal sa iyong computer
 
-Upang patakbuhin ang code nang lokal sa iyong computer, kailangan ang isang Python installation. Isang rekomendasyon ay ang mag-install ng **[miniconda](https://conda.io/en/latest/miniconda.html)** - ito ay isang magaan na installation na sumusuporta sa `conda` package manager para sa iba't ibang Python **virtual environments**.
+Para patakbuhin nang lokal ang code sa iyong computer, kailangan mong mag-install ng Python. Isang mungkahi ang pag-install ng **[miniconda](https://conda.io/en/latest/miniconda.html)** —medyo magaan itong installation na sumusuporta sa `conda` package manager para sa iba't ibang **virtual environment**.
 
-Pagkatapos mong i-install ang miniconda, i-clone ang repository at gumawa ng virtual environment na gagamitin para sa kursong ito:
+Pagkatapos mong mag-install ng miniconda, i-clone ang repository at gumawa ng virtual environment na gagamitin para sa kursong ito:
 
 ```bash
-git clone http://github.com/microsoft/ai-for-beginners
+git clone https://github.com/microsoft/ai-for-beginners
 cd ai-for-beginners
 conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-> **Tala para sa Windows**: Kung nabigo ang paggawa ng environment habang ini-install ang `gdk-pixbuf` gamit ang isang `UnicodeDecodeError` na binanggit ang `gbk` codec, i-enable ang UTF-8 mode ng Python sa iyong terminal at subukang muli. Gamitin ang syntax para sa terminal na iyong ginagamit:
+Gumagamit ang kurso ng TensorFlow 2.21 kasama ang NumPy 1.26, SciPy 1.13 at pandas 2.2.2. Itinatakda ng `environment.yml` file ang Python 3.12, at gumagamit ang Binder environment ng 3.11. Kung gagawa ka naman ng sarili mong environment, gumamit ng Python 3.11 o 3.12 para mai-install nang magkakasama ang lahat ng package na nakatakda rito.
+
+Isinulat ang ilang aralin para sa ibang bersyon ng TensorFlow o PyTorch, at nakasaad iyon sa README o notebook ng ilan sa mga ito. Basahin ang anumang ganitong paalala bago ka mag-install ng mga karagdagang package. Kung kailangan ng aralin ng ibang mga bersyon, gumawa na lang ng hiwalay na environment para rito sa halip na mag-upgrade ng mga package sa `ai4beg`.
+
+> **Paalala para sa Windows**: Kung mabigo ang paggawa ng environment habang ini-install ang `gdk-pixbuf` kasama ang `UnicodeDecodeError` na bumabanggit sa `gbk` codec, paganahin ang UTF-8 mode ng Python sa iyong terminal at subukang muli. Gamitin ang syntax para sa terminal na ginagamit mo:
 >
 > **PowerShell:**
 >
@@ -31,67 +35,85 @@ conda activate ai4beg
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> **Bash, kabilang ang Git Bash:**
+> **Bash, kasama ang Git Bash:**
 >
 > ```bash
 > export PYTHONUTF8=1
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> Kung may naiwang nabigong pagtatangka sa environment na `ai4beg`, i-deactivate ito at alisin muna bago subukang muli. Gamitin muna ang `conda deactivate` kapag may aktibong environment:
+> Kung naiwan ng nabigong pagsubok ang `ai4beg` environment, i-deactivate ito at alisin bago subukang muli. Gamitin muna ang `conda deactivate` kapag aktibo ang isang environment:
 >
 > ```text
 > conda deactivate
 > conda env remove --name ai4beg
 > ```
 
-### Paggamit ng Visual Studio Code na may Python Extension
+### Paggamit ng Visual Studio Code kasama ang Python Extension
 
-Ang kurikulum na ito ay pinakamainam gamitin kapag binuksan sa [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) na may kasamang [Python Extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste).
+Buksan ang kurikulum sa [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) kasama ang [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) at [Jupyter extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-> **Tala**: Kapag naka-clone at nabuksan mo ang direktoryo sa VS Code, awtomatiko nitong ipapayo na mag-install ng mga Python extensions. Kailangan mo ring i-install ang miniconda gaya ng nabanggit sa itaas.
+Magbukas ng notebook at gamitin ang **Pumili ng Kernel** sa kanang sulok sa itaas nito para piliin ang
+iyong `ai4beg` environment. Ang kernel ay proseso ng Python na nagpapatakbo sa mga
+cell ng notebook; kapag pinili ang tama, magagamit mo ang mga naka-install mong package.
+Tingnan ang [gabay sa notebook ng VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) kung hindi lumilitaw ang environment.
 
-> **Tala**: Kung iminungkahi ng VS Code na muling buksan ang repository sa isang container, dapat mong tanggihan ito upang magamit ang lokal na Python installation.
+> **Paalala**: Kung imungkahi ng VS Code na buksan mong muli ang repository sa isang container, tanggihan ito para magamit ang lokal na Python installation. 
 
 ### Paggamit ng Jupyter sa Browser
 
-Maaari ka ring gumamit ng Jupyter environment mula sa browser sa iyong sariling computer. Ang parehong klasikong Jupyter at JupyterHub ay nagbibigay ng maginhawang development environment na may auto-completion, code highlighting, atbp.
+Maaari mo ring gamitin ang Jupyter Notebook o JupyterLab sa browser ng sarili mong computer.
+Pareho silang nagbibigay ng interactive na environment para mag-edit at magpatakbo ng mga cell ng notebook.
 
-Upang simulan ang Jupyter nang lokal, pumunta sa direktoryo ng kurso, at patakbuhin:
+Para simulan nang lokal ang Jupyter, i-activate ang environment mo gamit ang `conda activate ai4beg`, pumunta sa direktoryo ng kurso, at patakbuhin ang:
 
 ```bash
 jupyter notebook
 ```
 o
 ```bash
-jupyterhub
+jupyter lab
 ```
-Pagkatapos nito, maaari kang mag-navigate sa alinman sa mga `.ipynb` na file, buksan ang mga ito at simulan ang pagtatrabaho.
+Pagkatapos, maaari kang magpunta sa alinman sa mga `.ipynb` file, buksan ang mga ito at magsimulang gumawa.
+
+Patakbuhin ang mga cell mula umpisa hanggang dulo sa isang bagong kernel kapag sinusuri ang isang halimbawa. Hindi ipinapakita ng mga lumang output kung tumatakbo ang kasalukuyang code. Suriin muna ang code bago ito patakbuhin, at huwag magbukas ng mga notebook o na-download na modelo mula sa mga source na hindi mo pinagkakatiwalaan.
+
+> **Para sa mga contributor**: na sumusubok ng mga notebook at nagtatala ng mga resulta, tingnan ang [gabay sa pagpapatakbo ng notebook](../../etc/notebook-tests/README.md).
 
 ### Pagpapatakbo sa container
 
-Isang alternatibo sa Python installation ay ang pagpapatakbo ng code sa isang container. Dahil ang aming repository ay naglalaman ng espesyal na `.devcontainer` na folder na nagtuturo kung paano gumawa ng container para sa repo na ito, nag-aalok ang VS Code ng pagkakataon na muling buksan ang code sa isang container. Kailangan nito ang Docker installation, at mas kumplikado ito, kaya inirerekomenda namin ito para sa mas mga bihasang gumagamit.
+Isa pang alternatibo sa pag-install ng Python ang pagpapatakbo ng code sa isang container. Dahil may espesyal na `.devcontainer` folder ang aming repository na naglalaman ng mga tagubilin sa paggawa ng container para sa repository na ito, nag-aalok ang VS Code ng opsyong buksan muli ang code sa isang container. Kailangan dito ang pag-install ng Docker, at mas komplikado rin ito, kaya inirerekomenda namin ito para sa mas bihasang mga user.
 
 ## Pagpapatakbo sa Cloud
 
-Kung ayaw mong mag-install ng Python nang lokal, at may access ka sa ilang cloud resources - isang magandang alternatibo ay ang pagpapatakbo ng code sa cloud. Ilang paraan na maaari mong gawin ito:
+Kung ayaw mong mag-install ng Python nang lokal at may access ka sa ilang cloud resource, magandang alternatibo ang patakbuhin ang code sa cloud. May ilang paraan para gawin ito:
 
-* Paggamit ng **[GitHub Codespaces](https://github.com/features/codespaces)**, na isang virtual environment na nilikha para sa iyo sa GitHub, na naa-access sa pamamagitan ng VS Code browser interface. Kung may access ka sa Codespaces, maaari mo lamang pindutin ang **Code** button sa repo, simulan ang codespace, at agad na patakbuhin.
-* Paggamit ng **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. Nagbibigay ang [Binder](https://mybinder.org) ng libreng computing resources sa cloud para sa mga katulad mo na gustong subukan ang ilang code sa GitHub. May button sa front page upang buksan ang repository sa Binder - ito ay mabilis na magdadala sa iyo sa site ng binder, na bubuo ng underlying container at sisimulan ang Jupyter web interface nang tuloy-tuloy.
+* Paggamit ng **[GitHub Codespaces](https://github.com/features/codespaces)**, na isang virtual environment na ginawa para sa iyo sa GitHub at maa-access sa pamamagitan ng interface ng VS Code sa browser. Kung may access ka sa Codespaces, i-click lang ang **Code** button sa repository, magsimula ng codespace, at makapagsimula ka agad.
+* Paggamit ng **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Nagbibigay ang Binder](https://mybinder.org) ng libreng computing resource sa cloud para masubukan ng mga katulad mo ang ilang code sa GitHub. May button sa homepage para buksan ang repository sa Binder—dadalhin ka nito agad sa site ng Binder, kung saan gagawa ito ng container at walang kahirap-hirap na magbubukas ng Jupyter web interface para sa iyo.
 
-> **Tala**: Upang maiwasan ang maling paggamit, may mga web resources na hindi naa-access ng Binder. Maaaring pigilan nito ang ilang code na kumuha ng mga modelo at/o datasets mula sa pampublikong Internet. Kailangan mo ng mga workaround. Gayundin, ang compute resources ng Binder ay medyo basic lang, kaya mabagal ang training, lalo na sa mga mas huling, mas kumplikadong leksyon.
+> **Paalala**: Hinaharangan ng Binder ang access sa ilang web resource, kaya maaaring hindi gumana roon ang mga notebook na nagda-download ng mga modelo o dataset. Gumamit na lang ng katugmang lokal na environment o cloud service na maa-access mo, sa halip na subukang lampasan ang mga paghihigpit. Limitado rin ang computing resource ng Binder, kaya maaaring mabagal ang pagsasanay sa mga susunod na aralin.
 
 ## Pagpapatakbo sa Cloud gamit ang GPU
 
-Ang ilang mga huling leksyon sa kurikulum na ito ay malaking pakinabang kung may suporta sa GPU. Halimbawa, ang pagsasanay ng modelo ay maaaring napakabagal kung wala ito. May ilang mga opsyon na maaari mong sundan, lalo na kung may access ka sa cloud sa pamamagitan ng [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), o sa pamamagitan ng iyong institusyon:
+Malaking pakinabang sa ilang susunod na aralin sa kurikulum na ito ang suporta sa GPU. Halimbawa, kung wala nito, napakabagal ng pagsasanay ng modelo. May ilang opsyong maaari mong subukan, lalo na kung may access ka sa cloud sa pamamagitan ng [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), o sa pamamagitan ng institusyon mo:
 
-* Gumawa ng [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) at kumonekta dito sa pamamagitan ng Jupyter. Maaari mong i-clone ang repo mismo sa makina, at magsimulang matuto. Ang NC-series VMs ay may suporta sa GPU.
+* Gumawa ng [Data Science Virtual Machine](https://azure.microsoft.com/products/virtual-machines/data-science-virtual-machines/?WT.mc_id=academic-77998-cacaste) at kumonekta rito sa pamamagitan ng Jupyter. Pagkatapos, maaari mong i-clone ang repository direkta sa machine at simulan ang pag-aaral. May suporta sa GPU ang mga VM na NC-series.
 
-> **Tala**: Ang ilang subscriptions, kabilang ang Azure for Students, ay hindi agad nagbibigay ng suporta sa GPU. Maaari kang kailangang humiling ng dagdag na GPU cores sa pamamagitan ng technical support request.
+> **Paalala**: Hindi nagbibigay bilang default ng suporta sa GPU ang ilang subscription, kabilang ang Azure for Students. Maaaring kailanganin mong humiling ng karagdagang GPU core sa pamamagitan ng teknikal na kahilingan sa suporta.
 
-* Gumawa ng [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) at gamitin ang Notebook feature doon. Ipinapakita ng [video na ito](https://azure-for-academics.github.io/quickstart/azureml-papers/) kung paano i-clone ang repository sa Azure ML notebook at simulan ang paggamit nito.
+* Gumawa ng [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) at gamitin doon ang feature na Notebook. [Ipinapakita ng video na ito](https://azure-for-academics.github.io/quickstart/azureml-papers/) kung paano mag-clone ng repository sa Azure ML notebook at simulang gamitin ito.
 
-Maaari mo ring gamitin ang Google Colab, na may kasamang libreng GPU support, at i-upload doon ang Jupyter Notebooks para patakbuhin isa-isa.
+Maaari mo ring gamitin ang Google Colab, na may kasamang libreng suporta sa GPU, at i-upload doon ang mga Jupyter Notebook para patakbuhin nang paisa-isa.
+
+**Bago umasa sa GPU**
+
+* Nakadepende ang availability ng GPU sa hardware mo, mga quota ng serbisyo at subscription. Suriin ang pagpepresyo, at ihinto ang cloud compute kapag tapos ka na.
+* Hindi magagamit ng TensorFlow 2.11 at mas bago ang CUDA GPU sa native na Windows. Gumamit ng WSL2 o Linux, o patakbuhin sa CPU.
+* Sundin ang [gabay sa pag-install ng TensorFlow](https://www.tensorflow.org/install/pip) o ang [tagapili ng pag-install ng PyTorch](https://pytorch.org/get-started/locally/) para sa platform mo. Huwag paghaluin ang mga bersyon ng CUDA package.
+
+## Opsyonal: mga dagdag para sa language model
+
+Magkahiwalay na pagpili ang lugar kung saan tumatakbo ang Jupyter at ang lugar kung saan tumatakbo ang language model. Maaari mong sundan ang pangunahing kurso sa sarili mong computer nang walang Azure account, subscription o model API key. Kung gusto mong sumubok ng language model kasabay ng mga aralin, may dalawang opsyonal na dagdag: [Foundry Local](../X-Extras/X2-FoundryLocal/README.md) na nagpapatakbo ng modelo sa computer mo, at [Microsoft Foundry](../X-Extras/X3-Foundry/README.md) na gumagamit ng model deployment sa sarili mong Azure subscription, na maaaring may bayad.
 
 ---
 

@@ -1,8 +1,8 @@
-# နယူးရယ်နက်ဝက်များအကြောင်း: Perceptron
+# အာရုံကြောကွန်ရက်များအကြောင်း မိတ်ဆက်- Perceptron
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/5)
+## [သင်ခန်းစာမတိုင်မီ စစ်ဆေးမေးခွန်း](https://ff-quizzes.netlify.app/en/ai/quiz/5)
 
-နယူးရယ်နက်ဝက်တစ်ခုကို အခေတ်သစ်နည်းပညာနဲ့ဆင်တူအောင် ဖန်တီးဖို့အတွက် ပထမဆုံးကြိုးစားမှုတစ်ခုကို 1957 ခုနှစ်မှာ Cornell Aeronautical Laboratory မှ Frank Rosenblatt ကလုပ်ခဲ့ပါတယ်။ ဒါဟာ "Mark-1" လို့ခေါ်တဲ့ hardware implementation ဖြစ်ပြီး တြိဂံ၊ စတုရန်း၊ ရှိုင်းကယ်လ်လိုက်စတဲ့ ရုပ်ပုံအခြေခံဂျီဩမေထရိကပုံများကို မှတ်မိစေဖို့ ဒီဇိုင်းထုတ်ထားတာပါ။
+ခေတ်သစ်အာရုံကြောကွန်ရက်တစ်ခုနှင့် ဆင်တူသည့်အရာကို အကောင်အထည်ဖော်ရန် အစောဆုံးကြိုးပမ်းမှုများထဲမှ တစ်ခုကို ၁၉၅၇ ခုနှစ်တွင် Cornell Aeronautical Laboratory မှ Frank Rosenblatt က ပြုလုပ်ခဲ့သည်။ ၎င်းသည် "Mark-1" ဟုခေါ်သော ဟာ့ဒ်ဝဲအကောင်အထည်ဖော်မှုတစ်ခုဖြစ်ပြီး တြိဂံများ၊ စတုရန်းများနှင့် စက်ဝိုင်းများကဲ့သို့သော အခြေခံဂျီဩမေတြီပုံသဏ္ဌာန်များကို မှတ်မိစေရန် ဒီဇိုင်းထုတ်ထားသည်။
 
 |      |      |
 |--------------|-----------|
@@ -10,43 +10,43 @@
 
 > ပုံများ [Wikipedia မှ](https://en.wikipedia.org/wiki/Perceptron)
 
-input image ကို 20x20 photocell array နဲ့ဖော်ပြထားပြီး နယူးရယ်နက်ဝက်မှာ input 400 ခုနဲ့ binary output တစ်ခုရှိပါတယ်။ ရိုးရှင်းတဲ့ network တစ်ခုမှာ neuron တစ်ခုသာပါဝင်ပြီး **threshold logic unit** လို့လည်းခေါ်ပါတယ်။ နယူးရယ်နက်ဝက်ရဲ့ weight တွေဟာ training အဆင့်မှာ လက်ဖြင့်ချိန်ညှိရတဲ့ potentiometer အဖြစ်လုပ်ဆောင်ပါတယ်။
+ထည့်သွင်းပုံတစ်ပုံကို 20x20 photocell array ဖြင့် ကိုယ်စားပြုထားသောကြောင့် အာရုံကြောကွန်ရက်တွင် ထည့်သွင်းမှု ၄၀၀ ခုနှင့် ဒွိထွက်ရလဒ်တစ်ခု ရှိခဲ့သည်။ ရိုးရှင်းသောကွန်ရက်တစ်ခုတွင် နျူရွန်တစ်ခု ပါဝင်ပြီး ၎င်းကို **threshold logic unit**. ဟုလည်း ခေါ်သည်။ အာရုံကြောကွန်ရက်၏ အလေးချိန်များသည် လေ့ကျင့်မှုအဆင့်အတွင်း ကိုယ်တိုင်ချိန်ညှိရန် လိုအပ်သော potentiometer များကဲ့သို့ လုပ်ဆောင်ခဲ့သည်။
 
-> ✅ Potentiometer ဆိုတာ circuit ရဲ့ resistance ကို user ကချိန်ညှိနိုင်စေတဲ့ device တစ်ခုပါ။
+> ✅ Potentiometer ဆိုသည်မှာ အသုံးပြုသူက ဆားကစ်တစ်ခု၏ လျှပ်စစ်ခုခံမှုကို ချိန်ညှိနိုင်စေသော ကိရိယာတစ်ခုဖြစ်သည်။
 
-> အဲဒီအချိန်မှာ The New York Times က perceptron အကြောင်းရေးသားခဲ့တာက: *[Navy] က မျှော်လင့်ထားတဲ့ အီလက်ထရွန်နစ်ကွန်ပျူတာရဲ့ embryo ဖြစ်ပြီး လမ်းလျှောက်နိုင်၊ စကားပြောနိုင်၊ မြင်နိုင်၊ ရေးနိုင်၊ ကိုယ်တိုင်ထုတ်လုပ်နိုင်၊ ကိုယ်တိုင်ရဲ့တည်ရှိမှုကို သိနိုင်မယ်လို့ဆိုထားပါတယ်။*
+> ထိုအချိန်က The New York Times သတင်းစာသည် perceptron အကြောင်းကို အောက်ပါအတိုင်း ရေးသားခဲ့သည်- *အီလက်ထရွန်နစ်ကွန်ပျူတာတစ်လုံး၏ [the Navy] သန္ဓေသားဟု ဆိုနိုင်သည့်အရာဖြစ်ပြီး လမ်းလျှောက်ခြင်း၊ စကားပြောခြင်း၊ မြင်ခြင်း၊ စာရေးခြင်း၊ မိမိကိုယ်ကို မျိုးပွားခြင်းနှင့် မိမိတည်ရှိမှုကို သိရှိခြင်းတို့ကို လုပ်ဆောင်နိုင်မည်ဟု မျှော်လင့်ထားသည်.*
 
-## Perceptron Model
+## Perceptron မော်ဒယ်
 
-Suppose ကျွန်တော်တို့ရဲ့ model မှာ N features ရှိတယ်လို့ဆိုရင်၊ input vector ဟာ N အရွယ်အစားရှိတဲ့ vector ဖြစ်ပါမယ်။ Perceptron ဟာ **binary classification** model ဖြစ်ပြီး input data ရဲ့ class နှစ်ခုကို ခွဲခြားနိုင်ပါတယ်။ input vector x တစ်ခုစီအတွက် perceptron ရဲ့ output ဟာ +1 ဒါမှမဟုတ် -1 ဖြစ်မယ်လို့ assumption လုပ်ထားပါတယ်။ Output ကို အောက်ပါ formula ကိုသုံးပြီးတွက်ချက်ပါမယ်-
+ကျွန်ုပ်တို့၏ မော်ဒယ်တွင် အင်္ဂါရပ် N ခု ရှိသည်ဟု ယူဆပါက ထည့်သွင်းဗက်တာသည် အရွယ်အစား N ရှိသော ဗက်တာဖြစ်မည်။ Perceptron သည် **ဒွိအမျိုးအစားခွဲခြားခြင်း** မော်ဒယ်တစ်ခုဖြစ်သည်၊ ဆိုလိုသည်မှာ ထည့်သွင်းဒေတာကို အတန်းအစားနှစ်ခုအဖြစ် ခွဲခြားနိုင်သည်။ ထည့်သွင်းဗက်တာ x တစ်ခုစီအတွက် perceptron ၏ ထွက်ရလဒ်သည် အတန်းအစားပေါ်မူတည်၍ +1 သို့မဟုတ် -1 ဖြစ်မည်ဟု ယူဆပါမည်။ ထွက်ရလဒ်ကို အောက်ပါဖော်မြူလာဖြင့် တွက်ချက်မည်-
 
 y(x) = f(w<sup>T</sup>x)
 
-f ဟာ step activation function ဖြစ်ပါတယ်။
+ဤနေရာတွင် f သည် အဆင့်လိုက် activation function ဖြစ်သည်
 
 <!-- img src="http://www.sciweavers.org/tex2img.php?eq=f%28x%29%20%3D%20%5Cbegin%7Bcases%7D%0A%20%20%20%20%20%20%20%20%20%2B1%20%26%20x%20%5Cgeq%200%20%5C%5C%0A%20%20%20%20%20%20%20%20%20-1%20%26%20x%20%3C%200%0A%20%20%20%20%20%20%20%5Cend%7Bcases%7D%20%5C%5C%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="f(x) = \begin{cases} +1 & x \geq 0 \\ -1 & x < 0 \end{cases} \\" width="154" height="50" / -->
 <img src="../../../../../translated_images/my/activation-func.b4924007c7ce7764.webp"/>
 
-## Perceptron ကို Training လုပ်ခြင်း
+## Perceptron ကို လေ့ကျင့်ခြင်း
 
-Perceptron ကို training လုပ်ဖို့အတွက် အများဆုံး data တွေကို မှန်ကန်စွာခွဲခြားနိုင်တဲ့ weight vector w ကိုရှာဖွေရပါမယ်။ ဒါဟာ **error** အနည်းဆုံးဖြစ်စေဖို့လိုပါတယ်။ Error E ကို **perceptron criterion** အတိုင်းအောက်ပါအနည်းအကျဉ်းနည်းဖြင့်ဖော်ပြထားပါတယ်-
+Perceptron ကို လေ့ကျင့်ရန် တန်ဖိုးအများစုကို မှန်ကန်စွာ အမျိုးအစားခွဲခြားပေးနိုင်သည့် အလေးချိန်ဗက်တာ w ကို ရှာဖွေရန် လိုအပ်သည်၊ ဆိုလိုသည်မှာ အနည်းဆုံးဖြစ်သော **အမှား**. ရလဒ်ရရှိစေရန် ဖြစ်သည်။ ဤအမှား E ကို **perceptron စံနှုန်း** အရ အောက်ပါအတိုင်း သတ်မှတ်သည်-
 
 E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
-ဒီမှာ:
+ဤနေရာတွင်-
 
-* စုစုပေါင်းဟာ training data points i တွေထဲမှ wrong classification ဖြစ်တဲ့ data point တွေမှာသာယူထားပါတယ်။
-* x<sub>i</sub> ဟာ input data ဖြစ်ပြီး t<sub>i</sub> ဟာ negative နဲ့ positive ตัวอย่างအတွက် -1 ဒါမှမဟုတ် +1 ဖြစ်ပါတယ်။
+* မှားယွင်းစွာ အမျိုးအစားခွဲခြားမိသော လေ့ကျင့်ရေးဒေတာအချက်များ i များအပေါ်တွင်သာ ပေါင်းလဒ်ကို တွက်သည်
+* x<sub>i</sub> သည် ထည့်သွင်းဒေတာဖြစ်ပြီး t<sub>i</sub> သည် အနုတ်လက္ခဏာနှင့် အပေါင်းလက္ခဏာ နမူနာများအတွက် အသီးသီး -1 သို့မဟုတ် +1 ဖြစ်သည်။
 
-ဒီ criteria ကို weight w ရဲ့ function အနေနဲ့ယူထားပြီး minimize လုပ်ဖို့လိုပါတယ်။ အများအားဖြင့် **gradient descent** လို့ခေါ်တဲ့နည်းကိုသုံးပြီး w<sup>(0)</sup> ဆိုတဲ့ initial weight တွေကိုစပြီး၊ နောက်တစ်ဆင့်မှာ weight တွေကို အောက်ပါ formula အတိုင်း update လုပ်ပါတယ်-
+ဤစံနှုန်းကို အလေးချိန် w ၏ လုပ်ဆောင်ချက်တစ်ခုအဖြစ် သတ်မှတ်ပြီး ၎င်းကို လျှော့ချရန် လိုအပ်သည်။ မကြာခဏ အသုံးပြုသော နည်းလမ်းတစ်ခုမှာ **gradient descent** ဖြစ်ပြီး၊ ယင်းတွင် ကနဦးအလေးချိန် w<sup>(0)</sup>အချို့ဖြင့် စတင်ကာ အဆင့်တစ်ဆင့်စီတွင် အောက်ပါဖော်မြူလာအတိုင်း အလေးချိန်များကို ပြင်ဆင်သည်-
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-ဒီမှာ &eta; ဟာ **learning rate** ဖြစ်ပြီး &nabla;E(w) ဟာ E ရဲ့ **gradient** ဖြစ်ပါတယ်။ Gradient ကိုတွက်ပြီးရင်-
+ဤနေရာတွင် &eta; ဟုခေါ်သော **သင်ယူမှုနှုန်း**, ဖြစ်ပြီး &nabla;E(w) သည် **gradient** ကို ဖော်ပြသည်။ gradient ကို တွက်ချက်ပြီးနောက် အောက်ပါရလဒ်ကို ရရှိသည်-
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Python code အနေနဲ့ algorithm ဟာ အောက်ပါအတိုင်းဖြစ်ပါတယ်-
+Python ဖြင့် ရေးသားထားသော အယ်လဂိုရစ်သမ်မှာ အောက်ပါအတိုင်းဖြစ်သည်-
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -68,28 +68,33 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
     return weights
 ```
 
-## နိဂုံး
+## နိဂုံးချုပ်
 
-ဒီသင်ခန်းစာမှာ binary classification model ဖြစ်တဲ့ perceptron နဲ့ weight vector ကိုသုံးပြီး training လုပ်ပုံကိုလေ့လာခဲ့ပါတယ်။
+ဤသင်ခန်းစာတွင် ဒွိအမျိုးအစားခွဲခြားရေးမော်ဒယ်ဖြစ်သော perceptron အကြောင်းနှင့် အလေးချိန်ဗက်တာကို အသုံးပြု၍ ၎င်းကို လေ့ကျင့်နည်းကို သင်ယူခဲ့သည်။
 
 ## 🚀 စိန်ခေါ်မှု
 
-သင့်ကိုယ်တိုင် perceptron တစ်ခုကိုတည်ဆောက်ချင်ရင် [Microsoft Learn မှ lab](https://docs.microsoft.com/en-us/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) ကိုစမ်းကြည့်ပါ။ ဒီမှာ [Azure ML designer](https://docs.microsoft.com/en-us/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste) ကိုသုံးထားပါတယ်။
+သင်ကိုယ်တိုင် perceptron တစ်ခု တည်ဆောက်ကြည့်လိုပါက [Two-Class Averaged Perceptron အစိတ်အပိုင်း ရည်ညွှန်းချက်](https://learn.microsoft.com/azure/machine-learning/component-reference/two-class-averaged-perceptron?WT.mc_id=academic-77998-cacaste) ကို [Azure ML designer](https://learn.microsoft.com/azure/machine-learning/concept-designer?WT.mc_id=academic-77998-cacaste).
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/6)
+## [သင်ခန်းစာပြီးနောက် စစ်ဆေးမေးခွန်း](https://ff-quizzes.netlify.app/en/ai/quiz/6)
 
 ## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
 
-Perceptron ကို toy problem နဲ့ အမှန်တကယ်ဖြစ်ရပ်များကို ဖြေရှင်းဖို့ဘယ်လိုအသုံးပြုနိုင်တယ်ဆိုတာကိုလေ့လာဖို့ [Perceptron](Perceptron.ipynb) notebook ကိုသွားပါ။
+perceptron ကို အသုံးပြုပြီး ရိုးရှင်းသောပြဿနာများနှင့် လက်တွေ့ဘဝပြဿနာများကို မည်သို့ဖြေရှင်းနိုင်သည်ကို ကြည့်ရှုရန်နှင့် ဆက်လက်လေ့လာရန် [Perceptron](Perceptron.ipynb) notebook
 
-Perceptron အကြောင်း [စိတ်ဝင်စားဖွယ်ဆောင်းပါး](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590) တစ်ခုလည်းရှိပါတယ်။
+စိတ်ဝင်စားဖွယ် [perceptron များအကြောင်း ဆောင်းပါး](https://towardsdatascience.com/what-is-a-perceptron-basics-of-neural-networks-c4cfea20c590
+) တစ်ပုဒ်လည်း ရှိသည်။
 
-## [Assignment](lab/README.md)
+## [တာဝန်](lab/README.md)
 
-ဒီသင်ခန်းစာမှာ binary classification task အတွက် perceptron တစ်ခုကိုတည်ဆောက်ပြီး handwritten digits နှစ်ခုကိုခွဲခြားဖို့အသုံးပြုခဲ့ပါတယ်။ ဒီ lab မှာတော့ digit classification ကိုအပြည့်အစုံဖြေရှင်းဖို့အလုပ်လုပ်ရမှာဖြစ်ပြီး ပုံတစ်ခုကိုအခြေခံပြီး digit ဘယ်ဟာဖြစ်နိုင်မလဲဆိုတာကိုဆုံးဖြတ်ရပါမယ်။
+ဤသင်ခန်းစာတွင် ဒွိအမျိုးအစားခွဲခြားရေးလုပ်ငန်းအတွက် perceptron တစ်ခုကို အကောင်အထည်ဖော်ခဲ့ပြီး လက်ရေးဖြင့်ရေးထားသော ဂဏန်းနှစ်လုံးအကြား ခွဲခြားရန် အသုံးပြုခဲ့သည်။ ဤလက်တွေ့ခန်းတွင် ဂဏန်းအမျိုးအစားခွဲခြားခြင်းပြဿနာတစ်ခုလုံးကို ဖြေရှင်းရန်၊ ဆိုလိုသည်မှာ ပေးထားသောပုံတစ်ပုံသည် မည်သည့်ဂဏန်းနှင့် အကိုက်ညီဆုံးဖြစ်နိုင်သည်ကို ဆုံးဖြတ်ရန် သင့်အား တောင်းဆိုထားသည်။
 
-* [အညွှန်း](lab/README.md)
+* [ညွှန်ကြားချက်များ](lab/README.md)
 * [Notebook](lab/PerceptronMultiClass.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

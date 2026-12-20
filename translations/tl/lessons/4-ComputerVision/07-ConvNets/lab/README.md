@@ -1,18 +1,18 @@
-# Pag-uuri ng Mukha ng Alagang Hayop
+# Pag-uuri ng mga Mukha ng Alagang Hayop
 
-Takdang-Aralin mula sa [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Gawain sa Laboratoryo mula sa [Kurikulum ng AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Gawain
 
-Isipin na kailangan mong gumawa ng isang aplikasyon para sa nursery ng mga alagang hayop upang i-catalog ang lahat ng mga alaga. Isa sa mga magagandang tampok ng ganitong aplikasyon ay ang awtomatikong pagtukoy ng lahi mula sa isang litrato. Magagawa ito nang matagumpay gamit ang neural networks.
+Ipagpalagay na kailangan mong bumuo ng isang application para sa nursery ng mga alagang hayop upang maitala ang lahat ng alaga. Isa sa magagandang katangian ng application na ito ay ang awtomatikong pagtukoy sa lahi batay sa isang litrato. Matagumpay itong magagawa gamit ang mga neural network.
 
-Kailangan mong sanayin ang isang convolutional neural network upang uriin ang iba't ibang lahi ng pusa at aso gamit ang **Pet Faces** dataset.
+Kailangan mong sanayin ang isang convolutional neural network upang uriin ang iba't ibang lahi ng pusa at aso gamit ang **Pet Faces** na dataset.
 
 ## Ang Dataset
 
 Gagamitin natin ang [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), na naglalaman ng mga larawan ng 37 iba't ibang lahi ng aso at pusa.
 
-![Dataset na gagamitin natin](../../../../../../translated_images/tl/data.50b2a9d5484bdbf0.webp)
+![Ang dataset na gagamitin natin](../../../../../../translated_images/tl/data.50b2a9d5484bdbf0.webp)
 
 Upang i-download ang dataset, gamitin ang code snippet na ito:
 
@@ -22,17 +22,19 @@ Upang i-download ang dataset, gamitin ang code snippet na ito:
 !rm images.tar.gz
 ```
 
-**Tandaan:** Ang mga larawan sa Oxford-IIIT Pet Dataset ay nakaayos ayon sa filename (hal., `Abyssinian_1.jpg`, `Bengal_2.jpg`). Ang notebook ay may kasamang code upang ayusin ang mga larawang ito sa mga subdirectory na partikular sa lahi para sa mas madaling pag-uuri.
+**Tandaan:** Nakaayos ayon sa pangalan ng file ang mga larawan sa Oxford-IIIT Pet Dataset (hal. `Abyssinian_1.jpg`, `Bengal_2.jpg`). May code sa notebook na nag-aayos sa mga larawang ito sa mga subdirectory ayon sa lahi upang mapadali ang pag-uuri.
 
-## Simula ng Notebook
+## Pagsisimula ng Notebook
 
-Simulan ang lab sa pamamagitan ng pagbukas ng [PetFaces.ipynb](PetFaces.ipynb)
+Simulan ang laboratoryo sa pamamagitan ng pagbukas sa [PetFaces.ipynb](PetFaces.ipynb)
 
-## Aral
+## Mga Natutuhan
 
-Nalutas mo ang isang medyo komplikadong problema ng pag-uuri ng imahe mula sa simula! Maraming klase, ngunit nagawa mo pa rin makamit ang makatwirang katumpakan! Makatuwiran din na sukatin ang top-k accuracy, dahil madali itong malito sa ilang mga klase na hindi malinaw na magkaiba kahit sa mga tao.
+Nalutas mo mula sa simula ang isang medyo masalimuot na problema sa pag-uuri ng larawan! Marami ang mga klase, at nagawa mo pa ring makakuha ng katanggap-tanggap na katumpakan! Makatuwiran ding sukatin ang katumpakan sa top-k, dahil madaling mapagkamalan ang ilang klase na hindi malinaw na naiiba kahit sa mga tao.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

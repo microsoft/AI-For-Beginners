@@ -1,14 +1,14 @@
-# 使用 Hollywood Heads 資料集進行頭部檢測
+# 使用 Hollywood Heads Dataset 進行頭部偵測
 
-來自 [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) 的實驗作業。
+來自 [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
 
 ## 任務
 
-在監控攝影機的影片流中計算人數是一項重要的任務，這可以幫助我們估算商店的訪客數量、餐廳的繁忙時段等。為了解決這個任務，我們需要能夠從不同角度檢測出人類的頭部。為了訓練能夠檢測人類頭部的物件檢測模型，我們可以使用 [Hollywood Heads 資料集](https://www.di.ens.fr/willow/research/headdetection/)。
+計算監視攝影機影片串流中的人數是一項重要任務，可讓我們估算商店的訪客人數、餐廳的尖峰時段等。若要解決這項任務，我們需要能從不同角度偵測人頭。若要訓練物件偵測模型來偵測人頭，我們可以使用 [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## 資料集
 
-[Hollywood Heads 資料集](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) 包含 369,846 個人類頭部的標註，這些標註來自 224,740 幅好萊塢電影的影格。該資料集以 [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) 格式提供，其中每張圖片都有一個對應的 XML 描述檔案，格式如下：
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) 包含來自好萊塢電影的 224,740 個電影畫格中，標註的 369,846 個人頭。資料集採用 [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) 格式，其中每張影像也都有一個 XML 描述檔，內容如下：
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@
 </annotation>
 ```
 
-在這個資料集中，只有一種類別的物件 `head`，對於每個頭部，您可以獲取其邊界框的座標。您可以使用 Python 的相關函式庫來解析 XML，或者使用 [這個函式庫](https://pypi.org/project/pascal-voc/) 直接處理 PASCAL VOC 格式。
+在此資料集中，物件只有一個類別 `head`，每個人頭都附有邊界框座標。你可以使用 Python 程式庫剖析 XML，或使用 [這個程式庫](https://pypi.org/project/pascal-voc/) 直接處理 PASCAL VOC 格式。
 
-## 訓練物件檢測模型
+## 訓練物件偵測模型 
 
-您可以使用以下方法之一來訓練物件檢測模型：
+你可以使用下列其中一種方式訓練物件偵測模型：
 
-* 使用 [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) 和其 Python API，在雲端以程式化方式訓練模型。Custom Vision 無法使用超過幾百張圖片來訓練模型，因此您可能需要限制資料集的大小。
-* 使用 [Keras 教學範例](https://keras.io/examples/vision/retinanet/) 來訓練 RetunaNet 模型。
-* 使用 [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) 中的內建模組進行訓練。
+* 使用 [Keras 教學課程](https://keras.io/examples/vision/retinanet/) 中的範例來訓練 RetinaNet 模型。
+* 使用 [torchvision RetinaNet 模型](https://pytorch.org/vision/stable/models/retinanet.html).
+* 依照 [TorchVision 物件偵測微調教學課程](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html)中的說明，微調 torchvision 的預訓練偵測器。 [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) 筆記本示範如何載入並執行預訓練偵測器。
 
-## 重點
+Azure Custom Vision 曾是另一種雲端選項，但 Microsoft 將於 2028 年 9 月 25 日停止提供此服務。如果你已在使用，請參閱 [遷移指南](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) 。上述本機方法不需要雲端訂閱。
 
-物件檢測是業界中經常需要的任務。雖然有一些服務可以用來執行物件檢測（例如 [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)），但了解物件檢測的運作原理並能夠訓練自己的模型同樣重要。
+## 重點摘要
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+物件偵測在業界經常派上用場。了解其運作方式，有助於你評估並訓練適用於自有資料的模型。
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

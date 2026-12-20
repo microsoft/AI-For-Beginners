@@ -1,317 +1,245 @@
 # AGENTS.md
 
-## Pangkalahatang-ideya ng Proyekto
+Mga tagubilin para sa mga AI coding agent at sa mga taong nakikipagtulungan sa kanila tungkol sa **AI for Beginners**. Basahin ang file na ito bago ka magbago ng anuman. Dapat ding basahin ng mga taong manu-manong nag-aambag ang [CONTRIBUTING.md](./CONTRIBUTING.md) pati na rin.
 
-Ang AI for Beginners ay isang komprehensibong 12-linggong, 24-leksyon na kurikulum na sumasaklaw sa mga pangunahing kaalaman ng Artificial Intelligence. Ang repositoryong pang-edukasyon na ito ay naglalaman ng mga praktikal na leksyon gamit ang Jupyter Notebooks, mga pagsusulit, at mga hands-on na lab. Ang kurikulum ay sumasaklaw sa:
+Huling sinuri: 2026-12-12. Kapag may mas bagong may petsang sanggunian (gaya ng pahina ng lifecycle ng provider o mga tala sa release ng isang library) na sumasalungat sa file na ito, manaig ang mas bagong sanggunian. Pagkatapos, i-update ang file na ito.
 
-- Symbolic AI gamit ang Knowledge Representation at Expert Systems
-- Neural Networks at Deep Learning gamit ang TensorFlow at PyTorch
-- Mga teknolohiya at arkitektura ng Computer Vision
-- Natural Language Processing (NLP) kabilang ang transformers at BERT
-- Mga espesyal na paksa: Genetic Algorithms, Reinforcement Learning, Multi-Agent Systems
-- AI Ethics at mga prinsipyo ng Responsible AI
+## Mga tuntuning laging umiiral
 
-**Mga Pangunahing Teknolohiya:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (para sa quiz app)
+1. **Ingles lamang. Huwag kailanman baguhin ang mga salin.** Awtomatikong ginagawa ang lahat ng salin sa pamamagitan ng [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Huwag gumawa, mag-edit, magpalit ng pangalan, maglipat o magtanggal ng isinaling file. Ipadala sa proyekto ng Co-op Translator ang feedback tungkol sa isang wika, hindi sa repository na ito. Tingnan ang [Awtomatikong ginagawa ang mga salin](#translations-are-generated-automatically).
+2. **Walang hindi na ginagamit na modelo.** Walang modelong ginagamit sa sample, ehersisyo, lab o tagubilin ang maaaring hindi na ginagamit, itinigil, legacy o nasa preview. Dapat ay may hindi bababa sa anim na buwan pang availability ang bawat modelo, kung maaari. Kapag nakakita ka ng modelong hindi na ginagamit, palitan ito, pagkatapos ay patakbuhin muli at ayusin ang bawat code sample at ehersisyong gumamit dito hanggang gumana ang lahat. Tingnan ang [Dapat bago at suportado ang mga modelo](#models-must-be-current-and-supported).
+3. **Sabihin kung ano ang pinatakbo mo.** Patakbuhin ang binago mo. Lagyan ng label ang bawat pagsusuri `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` o `NOT RUN`, at huwag kailanman ipakitang isa ito bilang iba. Tingnan ang [Katibayan](#evidence-what-ran-and-what-did-not).
+4. **Sumulat para sa mga baguhan.** Gumamit ng payak na mga salita at maiikling hakbang, at ipaliwanag ang bawat termino sa unang paglitaw nito.
+5. **Huwag isama sa repository ang mga lihim at pribadong source.** Huwag maglagay ng mga key, token, endpoint, personal na datos o URL ng pribadong package source sa code, notebook, naka-save na output o dokumento.
+6. **Magtanong muna** bago magdagdag ng dependency, magtanggal ng aralin o notebook, magbago ng istruktura ng kurso, o mag-edit ng anuman sa ilalim ng `.github/`.
+7. **Huwag mag-push, mag-merge, magsara o magkomento sa GitHub** maliban kung hihilingin ito ng taong pinagtatrabahuhan mo.
 
-**Arkitektura:** Repositoryo ng pang-edukasyong nilalaman na may Jupyter Notebooks na nakaayos ayon sa mga paksa, na sinusuportahan ng isang Vue.js-based na quiz application at malawak na suporta sa multi-language.
+## Pangkalahatang-ideya ng proyekto
 
-## Mga Command sa Setup
+Ang AI for Beginners ay isang libre at 12-linggong kurikulum na may 24 na aralin. Pinagsasama ng bawat aralin ang babasahin, mga Jupyter notebook (marami sa mga ito ay gumagamit ng PyTorch at TensorFlow/Keras), mga lab para sa ilang paksa, at isang pagsusulit. Mga baguhan ang mga mag-aaral, at marami sa kanila ang gumagawa ng kanilang unang proyekto.
 
-### Pangunahing Kapaligiran sa Pag-develop (Python/Jupyter)
+Mga paksa: simbolikong AI at mga ekspertong sistema, mga neural network, computer vision, pagproseso ng natural na wika, mga genetic algorithm, reinforcement learning, mga multi-agent system at etika ng AI. Nasa itaas ng aralin ang abiso para sa mga opsyonal na karagdagang gawain na gumagamit ng mga naka-host na modelo, dahil maaaring may bayad ang mga ito.
 
-Ang kurikulum ay idinisenyo upang tumakbo gamit ang Python at Jupyter Notebooks. Ang inirerekomendang paraan ay ang paggamit ng miniconda:
+Mga pangunahing teknolohiya: Python, Jupyter, PyTorch, TensorFlow at Keras, OpenCV, scikit-learn, Gensim at Hugging Face Transformers. Vue 3, Vite at Playwright ang ginagamit ng quiz app. Ginawa ang documentation site gamit ang Docsify mula sa `index.html` at inilalathala ito sa <https://microsoft.github.io/AI-For-Beginners/>.
 
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
+## Mapa ng repository
 
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Alternatibo: Paggamit ng devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Setup ng Quiz Application
-
-Ang quiz app ay isang hiwalay na Vue.js application na matatagpuan sa `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Workflow ng Pag-develop
-
-### Paggamit ng Jupyter Notebooks
-
-1. **Lokal na Pag-develop:**
-   - I-activate ang conda environment: `conda activate ai4beg`
-   - Simulan ang Jupyter: `jupyter notebook` o `jupyter lab`
-   - Mag-navigate sa mga folder ng leksyon at buksan ang mga `.ipynb` file
-   - Patakbuhin ang mga cell nang interaktibo upang sundan ang mga leksyon
-
-2. **VS Code gamit ang Python Extension:**
-   - Buksan ang repositoryo sa VS Code
-   - I-install ang Python extension
-   - Awtomatikong natutukoy ng VS Code ang conda environment
-   - Buksan ang mga `.ipynb` file nang direkta sa VS Code
-
-3. **Pag-develop sa Cloud:**
-   - **GitHub Codespaces:** I-click ang "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Gamitin ang Binder badge sa README upang mag-launch sa browser
-   - Tandaan: Ang Binder ay may limitadong resources at ilang mga restriksyon sa web access
-
-### Suporta sa GPU para sa Advanced na Mga Leksyon
-
-Ang mga huling leksyon ay lubos na nakikinabang sa GPU acceleration:
-
-- **Azure Data Science VM:** Gumamit ng NC-series VMs na may GPU support
-- **Azure Machine Learning:** Gumamit ng mga notebook feature na may GPU compute
-- **Google Colab:** I-upload ang mga notebook nang paisa-isa (may libreng GPU support)
-
-### Pag-develop ng Quiz App
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Mga Tagubilin sa Pagsubok
-
-Ito ay isang repositoryong pang-edukasyon na nakatuon sa nilalaman ng pag-aaral sa halip na software testing. Walang tradisyunal na test suite.
-
-### Mga Paraan ng Pag-validate:
-
-1. **Jupyter Notebooks:** Patakbuhin ang mga cell nang sunud-sunod upang tiyakin na gumagana ang mga halimbawa ng code
-2. **Pagsubok ng Quiz App:** Manu-manong pagsubok gamit ang development server
-3. **Pag-validate ng Translation:** Suriin ang nilalaman ng pagsasalin sa folder na `translations/`
-4. **Linting ng Quiz App:** `npm run lint` sa `etc/quiz-app/`
-
-### Pagpapatakbo ng Mga Halimbawa ng Code:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Estilo ng Code
-
-### Estilo ng Python Code
-
-- Karaniwang mga convention ng Python para sa educational code
-- Malinaw, nababasang code na inuuna ang pag-aaral kaysa sa optimization
-- Mga komento na nagpapaliwanag ng mga pangunahing konsepto
-- Jupyter Notebook-friendly: ang mga cell ay dapat na self-contained hangga't maaari
-- Walang mahigpit na linting requirements para sa nilalaman ng leksyon
-
-### JavaScript/Vue.js (Quiz App)
-
-- ESLint configuration sa `etc/quiz-app/package.json`
-- Patakbuhin ang `npm run lint` upang suriin at awtomatikong ayusin ang mga isyu
-- Mga convention ng Vue 2.x
-- Arkitektura na nakabatay sa component
-
-### Organisasyon ng File
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Build at Deployment
+| Bahagi | Folder | Mga aralin |
+|---|---|---|
+| Pag-setup | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Panimula | `lessons/1-Intro/` | 01 Panimula at kasaysayan ng AI |
+| II. Simbolikong AI | `lessons/2-Symbolic/` | 02 Representasyon ng kaalaman at mga ekspertong sistema |
+| III. Mga neural network | `lessons/3-NeuralNetworks/` | 03 Perceptron, 04 Sarili mong framework, 05 PyTorch, Keras at overfitting |
+| IV. Computer vision | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN, 08 Transfer learning, 09 Autoencoder at VAE, 10 GAN at style transfer, 11 Pagtukoy ng bagay, 12 Segmentasyon, 12a opsyonal na MAI image lab (`X1-MAIVision`, naka-host, may bayad) |
+| V. Pagproseso ng natural na wika | `lessons/5-NLP/` | 13 Representasyon ng teksto, 14 Embedding, 15 Pagmomodelo ng wika, 16 RNN, 17 Mga generative network, 18 Transformer at BERT, 19 Pagkilala sa pinangalanang entidad, 20 Mga large language model |
+| VI. Iba pang teknik | `lessons/6-Other/` | 21 Mga genetic algorithm, 22 Deep reinforcement learning, 23 Mga multi-agent system |
+| VII. Etika | `lessons/7-Ethics/` | 24 Etika ng AI at responsableng AI |
+| VIII. Mga karagdagang paksa | `lessons/X-Extras/` | 25 Mga multimodal network, CLIP at VQGAN (`X1-MultiModal`). Mga opsyonal na lab: Foundry Local (`X2-FoundryLocal`, tumatakbo sa sarili mong computer), Microsoft Foundry (`X3-Foundry`, naka-host, may bayad) at mga embedding gamit ang lokal na modelo (`X4-Embeddings`) |
 
-### Nilalaman ng Jupyter
+Karaniwang may `README.md`isa o higit pang notebook (`*.ipynb`), at kung minsan ay may `lab/` folder na may sarili nitong `README.md`. Ang root [README.md](./README.md) ang naglalaman ng opisyal na talaan ng mga aralin na may mga link.
 
-Walang kinakailangang proseso ng build - ang Jupyter Notebooks ay direktang pinapatakbo.
+## Awtomatikong ginagawa ang mga salin
 
-### Quiz Application
+Awtomatikong ginagawa ang lahat ng salin ng kursong ito sa pamamagitan ng [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) mula sa English source. Ituring na nabuong output ang bawat isinaling file.
+
+**Huwag manu-manong baguhin ang mga salin.** Huwag kailanman gumawa, mag-edit, magpalit ng pangalan, maglipat, mag-reformat o magtanggal ng:
+
+- `translations/` at `translated_images/` sa root ng repository.
+- Anumang ibang folder na pinangalanang `translations`, halimbawa `lessons/1-Intro/translations/` at `etc/quiz-app/src/assets/translations/`. Nasa huli ring folder ang nabuong English quiz data sa `en/` folder nito.
+- Anumang file na may code ng wika sa pangalan nito, halimbawa `README.ja.md`.
+
+Mapapatungan ang mga manu-manong pagbabago sa susunod na pagtakbo ng translator, at magiging magkakaiba ang mga wika dahil dito.
+
+| Nakakita ka ng | Ang dapat gawin |
+|---|---|
+| Pagkakamali sa English lesson, notebook o tanong sa pagsusulit | Ayusin ang English source sa isang pull request dito. Awtomatikong susunod ang mga salin. |
+| Mali o di-natural na pananalita, sirang pag-format o tekstong hindi naisalin sa isang wika | Huwag ayusin ang isinaling file. Magbukas ng isyu sa [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Gamitin ang **form ng feedback tungkol sa salin** . |
+| Kahilingan para sa bagong wika | Magbukas ng isyu sa Azure/co-op-translator gamit ang form na **kahilingan para sa suporta sa wika** . Nakalista roon ang mga [sinusuportahang wika](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) . |
+| Mali o luma ang nabuong quiz JSON | I-edit ang English source `etc/quiz-src/questions-en.txt`. Sabihin sa pull request na kailangang buuing muli ng maintainer ang JSON gamit ang `etc/quiz-src/qzmkjson.py`. Huwag i-edit ang JSON. |
+
+Mga tuntunin para sa mga agent:
+
+- Huwag isama ang mga folder na ito sa anumang paghahanap, pagpapalit, formatter, pagsusuri ng link, pagpapatakbo ng notebook o snapshot. Magkasama, naglalaman ang mga ito ng mahigit 90% ng mga sinusubaybayang file, kaya mabagal at maingay ang paghahanap sa buong repository nang walang filter.
+- Kung may humiling sa iyo na mag-edit ng isinaling file, ipaliwanag ang patakarang ito at ituro sa kanila ang mga isyu sa Co-op Translator sa halip.
+- Bago ka matapos, patakbuhin ang `git diff --name-only origin/main...HEAD` at tiyaking walang path na naglalaman ng `translations` o `translated_images`.
+- Para mag-clone nang hindi isinasama ang mga salin, gamitin ang sparse checkout na ipinapakita sa root README.
+
+## Dapat bago at suportado ang mga modelo
+
+Tinuturuan ng kursong ito ang mga mag-aaral gamit ang mga totoong modelo, kaya sirang aralin ang araling bumabanggit ng modelong itinigil na. Umiiral ang mga tuntuning ito sa bawat modelong hinihiling ng isang **code sample, ehersisyo, lab, takdang-aralin o tagubiling “subukan ito”** na gamitin ng mag-aaral, naka-host man ito o lokal na tumatakbo.
+
+### Mga kinakailangan
+
+1. **Hindi hindi na ginagamit.** Hindi dapat ituring na hindi na ginagamit, itinitigil, itinigil, legacy o nasa preview ang isang modelo ayon sa sariling dokumentasyon ng lifecycle ng provider nito. Mga modelong karaniwang available lamang ang pasado.
+2. **Kung maaari, may hindi bababa sa anim na buwan pang availability.** Dapat ilathala ng provider na mananatiling available ang modelo nang hindi bababa sa anim na buwan mula sa petsa ng pagsusuri mo. Ang cutoff ay ang petsa ng pagsusuri mo dagdag ang anim na buwang kalendaryo, at dapat sumunod dito ang mga petsa ng pag-deprecate at pagreretiro ng modelo. Para sa pagsusuring ginawa noong 2026-12-11, ang cutoff ay 2027-06-11. Kung mas maikli na lang ang natitirang panahon, pumili ng ibang modelo. Panatilihin lamang ito kung sasang-ayon ang maintainer sa pull request at nakasaad sa aralin kung kailan ito ititigil.
+3. **Katibayan, hindi memorya.** Luma na ang sarili mong kaalaman tungkol sa mga pangalan, bersyon at petsa ng pagreretiro ng mga modelo. Basahin ang kasalukuyang pahina ng lifecycle ng provider at itala ang eksaktong pangalan at bersyon ng modelo, ang rehiyon at uri ng deployment kung mahalaga ang mga ito, ang link ng sanggunian, ang petsa ng pagsusuri, ang yugto, at ang mga petsa ng pag-deprecate at pagreretiro. Kung walang inilalathalang petsa ang provider, markahan ang modelo bilang `UNVERIFIED` at piliin kung maaari ang modelong may inilathalang petsa.
+4. **Mga eksaktong identifier.** Pangalanan ang eksaktong modelo at bersyon. Huwag umasa sa `latest`, `default` o `auto` mga alias, o sa pangalan ng deployment na maaaring tahimik na tumuro sa ibang modelo.
+5. **Mga modelo sa code, mga kakayahan sa paliwanag.** Sa tekstong nagpapaliwanag, ilarawan ang ginagawa ng isang uri ng modelo at mag-link sa katalogo ng mga modelo ng provider. Kapag kailangang pangalanan ng aralin ang isang modelo, idagdag ang “sinuri noong <date>” sa tabi nito.
+6. **Kasama rin ang mga open-weight na modelo at library.** Available lamang ang isang checkpoint kung maaari mo pa ring i-download ang naka-pin na bersyon at i-load ito gamit ang naka-pin na bersyon ng library. Itinuturing na hindi na ginagamit na dependency ang library na hindi na sumusuporta rito, inalis na link sa pag-download o package na hindi na pinananatili. Gamitin ang kasalukuyang API ng library para mag-load ng mga weight.
+
+### Hindi mga sample ang mga pagbanggit sa kasaysayan
+
+Kung nagsasalaysay ng kasaysayan ang isang pangungusap (“Lumitaw ang GPT-3 noong 2020”), panatilihin ang orihinal na pangalan. Kung maaaring mapagkamalan ito ng mambabasa bilang magagamit pa ngayon, sabihin na makasaysayan na ito o itinigil na. Kung binabanggit ng aralin ang isang modelo bilang halimbawang maaaring patakbuhin o kopyahin ng mag-aaral, i-update ito at tiyaking gumagana ang sample.
+
+### Kapag nakakita ka ng modelong hindi na ginagamit
+
+1. **Hanapin ang bawat paggamit nito** sa English content: code at naka-save na output ng notebook, mga script, teksto ng aralin, mga lab at takdang-aralin, mga tanong sa pagsusulit sa `etc/quiz-src/questions-en.txt`, mga diagram at paglalarawan ng mga ito, mga requirement file, configuration, at mga default na nakatago sa loob ng tawag sa library. Laktawan ang mga isinaling folder.
+2. **Pumili ng kapalit** mula sa sariling dokumentasyon ng provider: karaniwang available, kung maaari ay may anim o higit pang buwan pang availability, at hangga't maaari ay pareho ang paraan ng pag-access at istruktura ng gastos. Kung magbabago ang paraan o gastos, sabihin ito sa aralin.
+3. **I-update ang lahat ng bumabanggit sa modelo:** code, paliwanag, inaasahang output, screenshot, diagram at alt text nito, mga tanong at sagot sa pagsusulit, mga naka-hard-code na pangalan, limitasyon at presyo.
+4. **Muling patunayan hanggang gumana.** Patakbuhin mula simula hanggang dulo sa bagong kapaligiran ang bawat code sample, notebook, ehersisyo at lab na gumagamit sa kapalit na modelo. Huwag laktawan ang anumang cell at huwag panatilihin ang lumang naka-save na output. Tiyaking tugma ang mga output sa sinasabi ng teksto, gumagana ang starter code at mga solusyon ng ehersisyo, at nakakamit pa rin ang layunin ng lab. Hindi pa tapos ang sample hangga't hindi ito ganap na gumagana. Kung hindi mo ito mapatakbo (nangangailangan ito ng bayad o pinaghihigpitang access), lagyan ito ng label na `NOT RUN`, sabihin kung bakit, at hilingin sa maintainer na patakbuhin ito bago ang merge. Huwag kailanman isulat ang “dapat gumana.”
+5. **Patakbuhin ang paunang pagsusuri ng lifecycle** at ilagay ang talaan ng pagsusuri nito sa pull request.
+6. **Itala ang pagbabago** sa [changelog.md](./changelog.md) at i-update ang mga petsang “sinuri noong”.
+
+### Mga tool para sa paunang pagsusuri
+
+Ang mga tool sa [at iba pa/model-preflight](./etc/model-preflight/README.md) ay Python standard library lamang ang ginagamit at hindi tumatawag sa network. Magbigay sa paunang pagsusuri ng lifecycle ng dalawang JSON file: isang imbentaryo ng mga sample at mga tala ng lifecycle na kinopya mo mula sa dokumentasyon ng provider:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Site ng Dokumentasyon
+Ang petsa ng sanggunian ay ngayon (UTC). Idagdag ang `--reference-date YYYY-MM-DD` para ulitin ang naunang pagsusuri. Ang exit code na 0 ay nangangahulugang ACCEPTED, ang 1 ay REJECTED at ang 2 ay NOT EXECUTED (walang napatunayan; hindi ito pag-apruba). Tinatanggihan ng tool ang modelong may petsa ng pag-deprecate o pagreretiro na kapantay o mas maaga sa cutoff, at mga modelong karaniwang available lamang ang tinatanggap nito. `etc/model-preflight/foundry_local_preflight.py` sinusuri kung maaaring gamitin sa isang aralin ang isang Foundry Local alias. Ang tinanggap na resulta ay rekord na may petsa, hindi garantiya: patakbuhin itong muli bago ang merge, bawat buwan, at kaagad pagkatapos ng anumang abiso mula sa provider. Sadyang walang listahan ng mga aprubadong modelo.
 
-Ang repositoryo ay gumagamit ng Docsify para sa dokumentasyon:
-- Ang `index.html` ang nagsisilbing entry point
-- Walang kinakailangang build - direktang isinasagawa sa pamamagitan ng GitHub Pages
-- Ma-access sa: https://microsoft.github.io/AI-For-Beginners/
+## I-set up at patakbuhin
 
-## Mga Alituntunin sa Pag-contribute
+- Gumamit ng Python 3.11 o 3.12. Hindi nai-install sa ibang release ang mga naka-pin na bersyon ng TensorFlow, Keras at Gensim (tingnan ang [troubleshoot.md](./troubleshoot.md)). Sundin ang [how-to-run.md](./lessons/0-course-setup/how-to-run.md) para gawin ang environment ng kurso mula sa `environment.yml` at `requirements.txt`. Gamitin ang `.devcontainer/` para sa Codespaces at `binder/` para sa Binder, na limitado ang mga resource.
+- Gumamit ng hiwalay na environment para sa bawat stack ng mga hindi magkakatugmang dependency, halimbawa, para sa mga aralin sa TensorFlow at Keras at sa mga aralin sa PyTorch NLP. Huwag pagsamahin ang mga ito para patakbuhin ang lahat sa iisang command.
+- Maaaring may sarili ang mga aralin na `requirements.txt`. I-install ito bago patakbuhin ang araling iyon.
+- Nagda-download ng data at mga modelo ang mga notebook sa unang pagtakbo, maaaring magsulat ng mga file sa folder ng aralin, at maaaring matagal tumakbo sa CPU. Basahin muna ang code, magpatakbo ng isang mabigat na notebook sa bawat pagkakataon, at magtakda ng limitasyon sa oras para sa bawat cell. Huwag i-commit ang na-download na data.
+- Tulong sa GPU: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` at `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. Hindi ginagamit ng TensorFlow ang GPU sa native na Windows. Gamitin ang WSL2, Azure Machine Learning o Google Colab para sa mga gawaing gumagamit ng GPU.
+- May iba pang solusyon sa [troubleshoot.md](./troubleshoot.md).
 
-### Proseso ng Pull Request
+## Pagsubok at CI
 
-1. **Format ng Pamagat:** Malinaw, deskriptibong pamagat na naglalarawan ng pagbabago
-2. **Kailangan ng CLA:** Kailangang pumirma ng Microsoft CLA (automated na pagsusuri)
-3. **Mga Alituntunin sa Nilalaman:**
-   - Panatilihin ang pokus sa edukasyon at beginner-friendly na approach
-   - Subukan ang lahat ng halimbawa ng code sa notebooks
-   - Tiyakin na ang mga notebook ay tumatakbo mula simula hanggang dulo
-   - I-update ang mga pagsasalin kung binabago ang nilalaman sa Ingles
-4. **Mga Pagbabago sa Quiz App:** Patakbuhin ang `npm run lint` bago mag-commit
+Patakbuhin ang mga command mula sa ugat ng repository.
 
-### Mga Kontribusyon sa Pagsasalin
+| Ano | Command | Kailangan |
+|---|---|---|
+| Mga pagsubok sa notebook harness | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Mga pagsubok sa paunang pagsusuri ng modelo | `python -m unittest discover -s etc/model-preflight/tests -v` | Karaniwang library lang. Pumapasa sa Python 3.10 hanggang 3.15. |
+| Mga pagsubok sa NLP helper | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Nilalaktawan ang isang opsyonal na parity test maliban kung naka-install ang torchtext. |
+| Mga pagsubok sa compatibility checker | `python -m unittest discover -s etc/compat-check/tests -v` | Karaniwang library lang. Nangangailangan ng access sa network ang checker mismo para kumonekta sa package index. Tingnan ang [at iba pa/compat-check/README.md](./etc/compat-check/README.md). |
+| Mga pagsubok sa MAI image lab | `cd lessons/4-ComputerVision/X1-MAIVision`, pagkatapos ay `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` sa folder na iyon. Offline ang mga pagsubok at gumagamit ng pekeng server. |
+| Mga pagsubok sa Foundry Local lab | `cd lessons/X-Extras/X2-FoundryLocal`, pagkatapos ay `python -W error -m unittest discover -s tests -v` | Karaniwang library lang. Offline ang mga pagsubok at gumagamit ng pekeng modelo. |
+| Mga pagsubok sa Microsoft Foundry lab | `cd lessons/X-Extras/X3-Foundry`, pagkatapos ay `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` sa folder na iyon, sa Python 3.11 hanggang 3.14. Offline ang mga pagsubok: walang Azure account, pag-sign in o network. |
+| Mga pagsubok sa embeddings lab | `cd lessons/X-Extras/X4-Embeddings`, pagkatapos ay `python -W error -m unittest discover -s tests -v` | Karaniwang library lang. Offline ang mga pagsubok at gumagamit ng pekeng SDK. |
+| Quiz app | `cd etc/quiz-app`, pagkatapos ay `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Ang mga pagsasalin ay awtomatikong ginagawa sa pamamagitan ng GitHub Actions gamit ang co-op-translator
-- Ang mga manu-manong pagsasalin ay inilalagay sa `translations/<language-code>/`
-- Ang mga pagsasalin ng quiz ay nasa `etc/quiz-app/src/assets/translations/`
-- Mga suportadong wika: 40+ na wika (tingnan ang README para sa buong listahan)
-
-### Aktibong Mga Lugar ng Kontribusyon
-
-Tingnan ang `etc/CONTRIBUTING.md` para sa kasalukuyang pangangailangan:
-- Mga seksyon ng Deep Reinforcement Learning
-- Mga pagpapabuti sa Object Detection
-- Mga halimbawa ng Named Entity Recognition
-- Mga sample ng custom embedding training
-
-## Konfigurasyon ng Kapaligiran
-
-### Mga Kinakailangang Dependency
+Magpatakbo ng notebook at mag-save ng ebidensya gamit ang harness. Ginagamit nito ang Python na naglunsad dito, nagse-save ng mga kopyang naisagawa at ng JSON report, at hindi ito sandbox, kaya basahin muna ang notebook. Pumili ng `--output` folder sa labas ng checkout:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Mga Variable ng Kapaligiran
+Idagdag ang `--mode smoke --max-cells 2` para sa mabilisang pagsusuri ng import at ang `--timeout <seconds>` para limitahan ang bawat cell. Tingnan ang [at iba pa/notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Walang espesyal na mga variable ng kapaligiran na kinakailangan para sa pangunahing paggamit.
+Mga GitHub Actions sa `.github/workflows/`: `codeql.yml` (CodeQL para sa Actions, JavaScript/TypeScript at Python), `notebook-security.yml` (isang Ruff security scan ng mga notebook), `quiz-security.yml` (mga pagsubok sa install, audit at Playwright para sa quiz app) at `scorecard.yml` (OpenSSF Scorecard). Nagmumungkahi ang Dependabot ng mga update para sa GitHub Actions, npm at pip. Huwag pagsamahin ang anumang update sa dependency hangga't hindi pumapasa ang mga pagsusuri nito, at magtanong sa maintainer tungkol sa malaking pagbabago ng bersyon.
 
-Para sa mga deployment sa Azure (quiz app):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (awtomatikong itinakda ng Azure)
+## Ebidensya: ano ang pinatakbo at ano ang hindi
 
-## Debugging at Pag-troubleshoot
+Lagyan ng eksaktong isa sa mga sumusunod na label ang bawat pagsusuring iuulat mo:
 
-### Karaniwang Mga Isyu
+| Label | Kahulugan |
+|---|---|
+| `EXECUTED-FULL` | Naipatupad ang bawat code cell o script mula umpisa hanggang dulo sa environment na tinukoy mo, walang nilaktawang cell, at nabasa mo ang mga resulta. |
+| `EXECUTED-SMOKE` | Mga unang cell lang, o pinababang dataset o bilang ng epoch, ang naipatupad. Ipinapakita nito na gumagana ang mga import at setup. Hindi nito ipinapakitang gumagana ang pagsasanay o pagsusuri. |
+| `STATIC-ONLY` | Binasa, nilint o hinanap mo sa code pero hindi mo ito pinatakbo. |
+| `NOT RUN` | Hindi naisagawa. Sabihin kung bakit. |
 
-**Isyu:** Nabigo ang paglikha ng conda environment
-- **Solusyon:** I-update muna ang conda: `conda update conda -y`
-- Tiyakin ang sapat na disk space (inirerekomenda ang 50GB)
+Mga tuntunin:
 
-**Isyu:** Hindi natagpuan ang Jupyter kernel
-- **Solusyon:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Tukuyin ang command, operating system, bersyon ng Python at mga bersyon ng mahahalagang package. Hindi pinatutunayan ng pagpasa sa isang environment na gagana ito sa iba.
+- Hindi patunay na mahusay ang modelo ang pagtakbo ng notebook. Basahin ang mga sukatan at plot.
+- I-seed ang mga random na numero para magkapareho ang resulta sa susunod na pagtakbo, o sabihin kung hindi ito mangyayari.
+- Dapat mula sa aktuwal na pagtakbo ng kasalukuyang code ang mga naka-save na output ng notebook. Huwag mano-manong baguhin ang mga output. Kung hindi mo muling mapapatakbo ang notebook, huwag galawin ang mga output nito at sabihin ito.
+- Kapag hindi magkatugma ang dalawang source, manaig ang mas bagong source na may petsa. Sipiin ang petsa nito.
 
-**Isyu:** Hindi natukoy ang GPU sa mga notebook
-- **Solusyon:** 
-  - I-verify ang CUDA installation: `nvidia-smi`
-  - Suriin ang PyTorch GPU: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Suriin ang TensorFlow GPU: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Estilo at mga kumbensyon
 
-**Isyu:** Hindi magsimula ang quiz app
-- **Solusyon:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Tono.** Palakaibigan at direkta. Maiikling pangungusap. Ipaliwanag ang bawat termino sa unang paggamit. Mas piliin ang kongkretong halimbawa bago ang abstraksiyon.
+- **Code.** Mas mahalaga ang malinaw at madaling basahin kaysa sa pagiging tuso o mabilis. Magdagdag ng mga komentong nagpapaliwanag sa ideya, hindi sa syntax. Panatilihing self-contained ang mga cell ng notebook hangga't maaari. Huwag gumamit ng mga absolute path. Tiyaking tumatakbo ang code sa Windows, macOS at Linux: mas piliin ang Python (`urllib`, `zipfile`) kaysa sa mga shell command gaya ng `!wget`.
+- **Mga notebook.** Panatilihin ang kasalukuyang `nbformat` at ayos ng mga cell. Panatilihing maliit ang mga diff, at huwag muling i-save ang buong notebook para lang baguhin ang isang cell. Pagkatapos mag-edit ng notebook sa labas ng Jupyter, tiyaking valid pa rin ito gamit ang `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Gumamit ng mga relative link sa loob ng repository at mapaglarawang teksto ng link, huwag kailanman gumamit ng “click here.” Dapat may alt text ang bawat larawan na nagsasabi kung ano ang ipinapakita nito. Panatilihin ang pagkakasunod-sunod ng mga heading. Gumamit ng LF bilang line ending.
+- **Quiz app.** Naka-configure ang ESLint sa `etc/quiz-app`. Patakbuhin ang `npm run lint` bago mag-commit.
+- **Mga link.** Tiyaking gumagana pa ang isang link bago ito idagdag o panatilihin. Palitan ang mga sirang link ng gumaganang source, o alisin ang mga ito at sabihin kung bakit.
 
-**Isyu:** Nag-timeout ang Binder o hinaharangan ang mga pag-download
-- **Solusyon:** Gumamit ng GitHub Codespaces o lokal na setup para sa mas mahusay na access sa resources
+## Mga karaniwang patibong kapag nag-a-update ka ng lumang notebook
 
-### Mga Isyu sa Memorya
+- **Mga shell command.** `!wget`, `!tar` at `!ls` ay hindi gumagana sa Windows.
+- **Mga hindi na aktibong host ng data.** Maraming dataset at weight ang inilipat. Subukan ang pag-download mula sa malinis na folder.
+- **Mga resultang walang seed.** Nakakalito sa mga baguhan ang accuracy na nagbabago sa bawat pagtakbo at nagiging imposible ang pagrerepaso.
+- **Keras 3.** Wala na ang module na `keras.layers.experimental.preprocessing` . Gamitin ang `keras.layers.TextVectorization` at ang iba pang kasalukuyang layer.
+- **Mula Gym tungong Gymnasium.** `reset()` nagbabalik ng `(observation, info)` at `step()` nagbabalik ng limang value, `terminated` at `truncated` sa halip na `done`.
+- **NumPy.** `np.int`, `np.float` at `np.bool` ay inalis na. Gamitin ang `int`, `float` at `bool`.
+- **TorchVision.** Gamitin ang `weights=...` sa halip ng hindi na inirerekomendang `pretrained=True`.
+- **Gensim 4.** `size` naging `vector_size`, `iter` naging `epochs` at `wv.vocab` naging `wv.key_to_index`.
+- **torchtext.** Hindi na ito pinananatili at wala itong mga build para sa kasalukuyang PyTorch. Ginagamit ng Aralin 13 ang helper mula sa karaniwang library na `lessons/5-NLP/13-TextRep/nlpdata.py` sa halip.
+- **Mga lumang output.** Bug ang tekstong naglalarawan ng lumang resulta o plot mula sa mas lumang pagtakbo.
 
-Ang ilang mga leksyon ay nangangailangan ng malaking RAM (inirerekomenda ang 8GB+):
-- Gumamit ng cloud VMs para sa mga leksyon na nangangailangan ng maraming resources
-- Isara ang ibang mga application kapag nagte-train ng mga modelo
-- Bawasan ang batch sizes sa mga notebook kung nauubusan ng memorya
+## Mga pull request
 
-## Karagdagang Tala
+- Magbukas ng mga pull request para sa `main`. Limitahan ang bawat isa sa iisang lohikal na pagbabago at ipaliwanag kung bakit mo ito ginawa. I-link ang kaugnay na issue. Isulat ang “Relates to #123” maliban kung lubusang nilulutas ng pagbabago ang issue.
+- Sabihin sa paglalarawan kung aling mga modelo ang sinuri mo, kasama ang tala ng paunang pagsusuri, at kung aling mga pagsusuri ang pinatakbo mo, kasama ang mga label ng ebidensya ng mga ito.
+- Mga English file lang. Isasara ang pull request na nagbabago ng mga isinaling file at ituturo ang patakaran sa pagsasalin.
+- I-pin ang mga dependency sa eksaktong bersyon. Panatilihing `requirements.txt` at `.devcontainer/requirements.txt` magkapareho. May sarili itong `binder/requirements.txt`ang Binder. Gamitin ang mga pampublikong registry na (PyPI at npm) sa mga requirement at lock file. Huwag kailanman mag-commit ng mga kredensyal o URL ng pribadong package source.
+- Huwag i-edit ang nabuong quiz JSON. I-edit ang `etc/quiz-src/questions-en.txt` at sabihin ito sa pull request.
+- Anumang nasa ilalim ng `.github/`, at `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` at `CODE_OF_CONDUCT.md`, ay nangangailangan ng pagsusuri ng maintainer. Huwag kailanman ikaw mismo ang mag-merge ng ganitong pagbabago.
+- Magdagdag ng linya sa [changelog.md](./changelog.md) kapag mapapansin ng mga mag-aaral ang pagbabago.
+- Kailangan munang gumawa ng issue para sa malalaking pagbabago: bagong aralin o proyekto, bagong dependency o tool, mga pagbabago sa site o build, at mga rewrite na sumasaklaw sa maraming aralin.
 
-### Para sa mga Instruktor ng Kurso
+## Mga dokumento sa pagpapanatili
 
-- Tingnan ang `lessons/0-course-setup/for-teachers.md` para sa gabay sa pagtuturo
-- Ang mga leksyon ay self-contained at maaaring ituro nang sunud-sunod o piliin nang paisa-isa
-- Tinatayang oras: 12 linggo sa 2 leksyon bawat linggo
+| File | Layunin |
+|---|---|
+| [changelog.md](./changelog.md) | Mga pagbabago, pinakabago muna, na may mga link sa mga aralin. |
+| [study_guide.md](./study_guide.md) | Gabay para sa mag-aaral na may mga path, oras ng pagpaplano at karaniwang problema. I-update ito kapag nagbago ang mga aralin, dagdag na materyal o hakbang sa pag-setup. |
+| [troubleshoot.md](./troubleshoot.md) | Mga solusyon sa pag-setup at runtime para sa mga mag-aaral. |
+| [at iba pa/CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Mga paksang lalong hinihikayat ang mga kontribusyon. |
+| [at iba pa/TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Patakaran sa pagsasalin. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Kung saan hihingi ng tulong, paano mag-ulat ng kahinaan sa seguridad, at mga inaasahan ng komunidad. |
 
-### Mga Resource sa Cloud
+## Bago ka matapos
 
-- **Azure for Students:** Libreng credits na magagamit para sa mga estudyante
-- **Microsoft Learn:** Mga supplementary learning path na naka-link sa buong kurso
-- **Binder:** Libre ngunit may limitadong resources at ilang restriksyon sa network
+- [ ] Mga English file lang ang binago, at walang path na naglalaman ng `translations` o `translated_images`.
+- [ ] Napapanahon at may ebidensya ang bawat modelong ginamit sa binagong sample. Muling napatunayan ang pinalitang modelo, at tumatakbo ang bawat sample at ehersisyong gumamit dito.
+- [ ] Iniulat ang bawat pagsusuri kasama ang label ng ebidensya nito.
+- [ ] `git diff --check` malinis at gumagana ang bawat bagong link.
+- [ ] Walang lihim, endpoint o personal na data sa code, mga notebook o naka-save na output.
+- [ ] Na-update ang changelog kung mapapansin ng mga mag-aaral ang pagbabago.
 
-### Mga Opsyon sa Pagpapatakbo ng Code
+## Tulong at pamamahala
 
-1. **Lokal (Inirerekomenda):** Buong kontrol, pinakamahusay na performance, suporta sa GPU
-2. **GitHub Codespaces:** Cloud-based na VS Code, maganda para sa mabilisang access
-3. **Binder:** Jupyter na nakabase sa browser, libre ngunit limitado
-4. **Azure ML Notebooks:** Enterprise na opsyon na may suporta sa GPU
-5. **Google Colab:** I-upload ang mga notebook nang paisa-isa, may libreng GPU tier na magagamit
-
-### Paggamit ng Notebooks
-
-- Ang mga notebook ay idinisenyo upang patakbuhin nang cell-by-cell para sa pag-aaral
-- Maraming notebook ang nagda-download ng datasets sa unang run (maaaring tumagal ng oras)
-- Ang ilang mga modelo ay nangangailangan ng GPU para sa makatwirang oras ng training
-- Ang mga pre-trained na modelo ay ginagamit hangga't maaari upang mabawasan ang compute requirements
-
-### Mga Pagsasaalang-alang sa Performance
-
-- Ang mga huling leksyon sa computer vision (CNNs, GANs) ay nakikinabang sa GPU
-- Ang mga leksyon sa NLP transformer ay maaaring mangailangan ng malaking RAM
-- Ang pagte-train mula sa simula ay pang-edukasyon ngunit matagal
-- Ang mga halimbawa ng transfer learning ay nagpapababa ng oras ng training
+Gamitin ang GitHub Issues para sa mga pagkakamali at kahilingan, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) at ang [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) para sa mga tanong, at [SECURITY.md](./SECURITY.md) para pribadong mag-ulat ng kahinaan sa seguridad. Sumusunod ang proyektong ito sa [Microsoft Open Source Code of Conduct](./CODE_OF_CONDUCT.md). Kailangang pumirma ng Microsoft Contributor License Agreement ang mga kontribyutor.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot para sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,35 +2,37 @@
 [![Penyumbang GitHub](https://img.shields.io/github/contributors/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/graphs/contributors/)
 [![Isu GitHub](https://img.shields.io/github/issues/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/issues/)
 [![Permintaan tarik GitHub](https://img.shields.io/github/issues-pr/microsoft/AI-For-Beginners.svg)](https://GitHub.com/microsoft/AI-For-Beginners/pulls/)
-[![PRs Dialu-alukan](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![PR dialu-alukan](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
 [![Pemerhati GitHub](https://img.shields.io/github/watchers/microsoft/AI-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/AI-For-Beginners/watchers/)
-[![Forks GitHub](https://img.shields.io/github/forks/microsoft/AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/AI-For-Beginners/network/)
+[![Fork GitHub](https://img.shields.io/github/forks/microsoft/AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/AI-For-Beginners/network/)
 [![Bintang GitHub](https://img.shields.io/github/stars/microsoft/AI-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/AI-For-Beginners/stargazers/)
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)
 [![Gitter](https://badges.gitter.im/Microsoft/ai-for-beginners.svg)](https://gitter.im/Microsoft/ai-for-beginners?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 # Kecerdasan Buatan untuk Pemula - Kurikulum
 
-|![Sketchnote oleh @girlie_mac https://twitter.com/girlie_mac](https://github.com/microsoft/AI-For-Beginners/raw/main/lessons/sketchnotes/ai-overview.png)|
+|![Nota lakaran oleh @girlie_mac https://twitter.com/girlie_mac](https://github.com/microsoft/AI-For-Beginners/raw/main/lessons/sketchnotes/ai-overview.png)|
 |:---:|
-| AI Untuk Pemula - _Sketchnote oleh [@girlie_mac](https://twitter.com/girlie_mac)_ |
+| AI untuk Pemula - _Nota lakaran oleh [@girlie_mac](https://twitter.com/girlie_mac)_ |
 
-Terokai dunia **Kecerdasan Buatan** (AI) dengan kurikulum 12 minggu, 24 pelajaran kami! Ia merangkumi pelajaran praktikal, kuiz, dan makmal. Kurikulum ini mesra pemula dan meliputi alat seperti TensorFlow dan PyTorch, serta etika dalam AI
+Terokai dunia **Kecerdasan Buatan** (AI) dengan kurikulum 12 minggu, 24 pelajaran kami!  Kurikulum ini merangkumi pelajaran praktikal, kuiz dan makmal. Kurikulum ini sesuai untuk pemula dan meliputi alat seperti TensorFlow dan PyTorch, serta etika dalam AI
+
+Tidak pasti hendak bermula dari mana? [Panduan belajar](./study_guide.md) membantu anda memilih laluan (baharu kepada AI, laluan pantas, tiada GPU, TensorFlow atau PyTorch), menunjukkan masa perancangan untuk setiap peringkat dan menyenaraikan masalah lazim.
 
 
-### 🌐 Sokongan Pelbagai Bahasa
+### 🌐 Sokongan Berbilang Bahasa
 
-#### Terjemahan diselenggara dengan [Co-op Translator](https://github.com/Azure/co-op-translator)
+#### Terjemahan diselenggarakan dengan [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arab](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgaria](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Cina (Ringkas)](../zh-CN/README.md) | [Cina (Tradisional, Hong Kong)](../zh-HK/README.md) | [Cina (Tradisional, Macau)](../zh-MO/README.md) | [Cina (Tradisional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Denmark](../da/README.md) | [Belanda](../nl/README.md) | [Estonia](../et/README.md) | [Finland](../fi/README.md) | [Perancis](../fr/README.md) | [Jerman](../de/README.md) | [Greek](../el/README.md) | [Ibrani](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesia](../id/README.md) | [Itali](../it/README.md) | [Jepun](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korea](../ko/README.md) | [Lithuania](../lt/README.md) | [Melayu](./README.md) | [Malayalam](../ml/README.md) | [Manipuri (Meitei Mayek)](../mni/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Parsi (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portugis (Brazil)](../pt-BR/README.md) | [Portugis (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romania](../ro/README.md) | [Rusia](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Sepanyol](../es/README.md) | [Swahili](../sw/README.md) | [Sweden](../sv/README.md) | [Tagalog (Filipina)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnam](../vi/README.md)
+[Arab](../ar/README.md) | [Benggali](../bn/README.md) | [Bulgaria](../bg/README.md) | [Burma (Myanmar)](../my/README.md) | [Cina (Ringkas)](../zh-CN/README.md) | [Cina (Tradisional, Hong Kong)](../zh-HK/README.md) | [Cina (Tradisional, Macau)](../zh-MO/README.md) | [Cina (Tradisional, Taiwan)](../zh-TW/README.md) | [Croatia](../hr/README.md) | [Czech](../cs/README.md) | [Denmark](../da/README.md) | [Belanda](../nl/README.md) | [Estonia](../et/README.md) | [Finland](../fi/README.md) | [Perancis](../fr/README.md) | [Jerman](../de/README.md) | [Yunani](../el/README.md) | [Ibrani](../he/README.md) | [Hindi](../hi/README.md) | [Hungary](../hu/README.md) | [Indonesia](../id/README.md) | [Itali](../it/README.md) | [Jepun](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korea](../ko/README.md) | [Lithuania](../lt/README.md) | [Melayu](./README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepal](../ne/README.md) | [Pidgin Nigeria](../pcm/README.md) | [Norway](../no/README.md) | [Parsi (Farsi)](../fa/README.md) | [Poland](../pl/README.md) | [Portugis (Brazil)](../pt-BR/README.md) | [Portugis (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romania](../ro/README.md) | [Rusia](../ru/README.md) | [Serbia (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenia](../sl/README.md) | [Sepanyol](../es/README.md) | [Swahili](../sw/README.md) | [Sweden](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turki](../tr/README.md) | [Ukraine](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnam](../vi/README.md)
 
-> **Lebih suka Clone Secara Tempatan?**
+> **Lebih suka mengklon secara setempat?**
 >
-> Repositori ini termasuk lebih 50 terjemahan bahasa yang meningkatkan saiz muat turun dengan ketara. Untuk clone tanpa terjemahan, gunakan sparse checkout:
+> Repositori ini merangkumi terjemahan dalam lebih 50 bahasa, yang meningkatkan saiz muat turun dengan ketara. Untuk mengklon tanpa terjemahan, gunakan sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -46,41 +48,56 @@ Terokai dunia **Kecerdasan Buatan** (AI) dengan kurikulum 12 minggu, 24 pelajara
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Ini memberi anda segala yang diperlukan untuk menyelesaikan kursus dengan muat turun yang lebih cepat.
+> Ini menyediakan semua yang anda perlukan untuk menamatkan kursus dengan muat turun yang jauh lebih pantas.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Jika anda mahu menyokong bahasa terjemahan tambahan disenaraikan [di sini](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
+**Jika anda ingin menyokong bahasa terjemahan tambahan, bahasa yang disenaraikan [di sini](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md)**
+
+Terjemahan disiapkan secara automatik oleh Microsoft Co-op Translator, jadi sila jangan suntingnya secara manual. Jika anda menemui masalah dalam sesuatu bahasa, [buka isu dalam Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Jika kesilapan terdapat dalam teks bahasa Inggeris, betulkannya di sini dan terjemahan akan menyusul.
 
 ## Sertai Komuniti
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ## 🤝 Menyumbang
 
-Kami mengalu-alukan sumbangan dari komuniti! Sama ada anda membaiki kesilapan taip, memperbaiki dokumentasi, atau menambah contoh baru, bantuan anda menjadikan kurikulum ini lebih baik untuk semua. Lihat panduan kami di [CONTRIBUTING.md](CONTRIBUTING.md) untuk memulakan.
+Kami mengalu-alukan sumbangan daripada komuniti! Sama ada anda membetulkan kesilapan taip, menambah baik dokumentasi atau menambah contoh baharu, bantuan anda menjadikan kurikulum ini lebih baik untuk semua orang. Lihat panduan [CONTRIBUTING.md](CONTRIBUTING.md) untuk bermula.
 
-## Apa yang anda akan pelajari
+## Perkara yang akan anda pelajari
 
 **[Peta Minda Kursus](http://soshnikov.com/courses/ai-for-beginners/mindmap.html)**
 
-Dalam kurikulum ini, anda akan belajar:
+Dalam kurikulum ini, anda akan mempelajari:
 
-* Pendekatan berbeza untuk Kecerdasan Buatan, termasuk pendekatan simbolik "lama yang baik" dengan **Perwakilan Pengetahuan** dan penaakulan ([GOFAI](https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence)).
-* **Rangkaian Neural** dan **Pembelajaran Mendalam**, yang menjadi teras AI moden. Kami akan menerangkan konsep di balik topik penting ini menggunakan kod dalam dua kerangka kerja yang paling popular - [TensorFlow](http://Tensorflow.org) dan [PyTorch](http://pytorch.org).
-* **Senibina Neural** untuk bekerja dengan imej dan teks. Kami akan merangkumi model terkini tetapi mungkin agak kurang dalam teknologi terkini.
-* Pendekatan AI kurang popular, seperti **Algoritma Genetik** dan **Sistem Multi-Ejen**.
+* Pelbagai pendekatan terhadap Kecerdasan Buatan, termasuk pendekatan simbolik "klasik" yang menggunakan **Perwakilan Pengetahuan** dan penaakulan ([GOFAI](https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence)).
+* **Rangkaian Neural** dan **Pembelajaran Mendalam**, yang menjadi teras AI moden. Kami akan menerangkan konsep di sebalik topik penting ini menggunakan kod dalam dua rangka kerja paling popular - [TensorFlow](http://Tensorflow.org) dan [PyTorch](http://pytorch.org).
+* **Seni Bina Neural** untuk memproses imej dan teks. Kami akan membincangkan model terkini, tetapi liputannya mungkin agak kurang mendalam berbanding teknologi tercanggih.
+* Pendekatan AI yang kurang popular, seperti **Algoritma Genetik** dan **Sistem Berbilang Ejen**.
 
-Apa yang tidak akan kami liputi dalam kurikulum ini:
+Perkara yang tidak akan kami liputi dalam kurikulum ini:
 
-> [Temui semua sumber tambahan untuk kursus ini dalam koleksi Microsoft Learn kami](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)
+> [Cari semua sumber tambahan untuk kursus ini dalam koleksi Microsoft Learn kami](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)
 
-* Kes perniagaan menggunakan **AI dalam Perniagaan**. Pertimbangkan untuk mengikuti laluan pembelajaran [Pengenalan AI untuk pengguna perniagaan](https://docs.microsoft.com/learn/paths/introduction-ai-for-business-users/?WT.mc_id=academic-77998-bethanycheum) di Microsoft Learn, atau [Sekolah Perniagaan AI](https://www.microsoft.com/ai/ai-business-school/?WT.mc_id=academic-77998-bethanycheum), yang dibangunkan bersama [INSEAD](https://www.insead.edu/).
-* **Pembelajaran Mesin Klasik**, yang dijelaskan dengan baik dalam [Kurikulum Pembelajaran Mesin untuk Pemula](http://github.com/Microsoft/ML-for-Beginners).
-* Aplikasi AI praktikal yang dibina menggunakan **[Perkhidmatan Kognitif](https://azure.microsoft.com/services/cognitive-services/?WT.mc_id=academic-77998-bethanycheum)**. Untuk ini, kami mengesyorkan anda bermula dengan modul Microsoft Learn untuk [penglihatan](https://docs.microsoft.com/learn/paths/create-computer-vision-solutions-azure-cognitive-services/?WT.mc_id=academic-77998-bethanycheum), [pemprosesan bahasa semula jadi](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77998-bethanycheum), **[AI Generatif dengan Perkhidmatan Azure OpenAI](https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-openai/?WT.mc_id=academic-77998-bethanycheum)** dan lain-lain.
-* Kerangka **Cloud ML** tertentu, seperti [Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-bethanycheum), [Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/get-started-fabric/?WT.mc_id=academic-77998-bethanycheum), atau [Azure Databricks](https://docs.microsoft.com/learn/paths/data-engineer-azure-databricks?WT.mc_id=academic-77998-bethanycheum). Pertimbangkan untuk menggunakan laluan pembelajaran [Memahami dan mengendalikan penyelesaian pembelajaran mesin dengan Azure Machine Learning](https://docs.microsoft.com/learn/paths/build-ai-solutions-with-azure-ml-service/?WT.mc_id=academic-77998-bethanycheum) dan [Membangun dan Mengendalikan Penyelesaian Pembelajaran Mesin dengan Azure Databricks](https://docs.microsoft.com/learn/paths/build-operate-machine-learning-solutions-azure-databricks/?WT.mc_id=academic-77998-bethanycheum).
-* **AI Perbualan** dan **Chat Bots**. Terdapat laluan pembelajaran berasingan [Mewujudkan penyelesaian AI perbualan](https://docs.microsoft.com/learn/paths/create-conversational-ai-solutions/?WT.mc_id=academic-77998-bethanycheum), dan anda juga boleh merujuk kepada [pos blog ini](https://soshnikov.com/azure/hello-bot-conversational-ai-on-microsoft-platform/) untuk maklumat lanjut.
-* **Matematik Mendalam** di sebalik pembelajaran mendalam. Untuk ini, kami mengesyorkan [Deep Learning](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618) oleh Ian Goodfellow, Yoshua Bengio dan Aaron Courville, yang juga tersedia dalam talian di [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/).
+* Kes perniagaan menggunakan **AI dalam Perniagaan**. Pertimbangkan untuk mengikuti [Pengenalan kepada AI untuk pengguna perniagaan](https://docs.microsoft.com/learn/paths/introduction-ai-for-business-users/?WT.mc_id=academic-77998-bethanycheum) laluan pembelajaran di Microsoft Learn, atau [Sekolah Perniagaan AI](https://www.microsoft.com/en-us/ai/ai-business-school/?WT.mc_id=academic-77998-bethanycheum), yang dibangunkan dengan kerjasama [INSEAD](https://www.insead.edu/).
+* **Pembelajaran Mesin Klasik**, yang diterangkan dengan baik dalam [Kurikulum Pembelajaran Mesin untuk Pemula](http://github.com/Microsoft/ML-for-Beginners).
+* Aplikasi AI praktikal yang dibina menggunakan **[Alat Foundry](https://azure.microsoft.com/en-us/products/ai-foundry/tools?WT.mc_id=academic-77998-bethanycheum)** (dahulunya Azure Cognitive Services). Untuk perkara ini, kami mengesyorkan agar anda bermula dengan modul di Microsoft Learn untuk [penglihatan komputer](https://learn.microsoft.com/en-us/training/paths/insight-visual-data/?WT.mc_id=academic-77998-bethanycheum), [pemprosesan bahasa semula jadi](https://learn.microsoft.com/en-us/training/paths/develop-language-solutions-azure-ai/?WT.mc_id=academic-77998-bethanycheum), **[aplikasi AI generatif dalam Microsoft Foundry](https://learn.microsoft.com/en-us/training/paths/develop-generative-ai-apps/?WT.mc_id=academic-77998-bethanycheum)** dan lain-lain.
+* Khusus tentang ML **Rangka Kerja Awan**, seperti [Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-bethanycheum), [Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/get-started-fabric/?WT.mc_id=academic-77998-bethanycheum), atau [Azure Databricks](https://docs.microsoft.com/learn/paths/data-engineer-azure-databricks?WT.mc_id=academic-77998-bethanycheum). Pertimbangkan untuk menggunakan [Membina dan mengendalikan penyelesaian pembelajaran mesin dengan Azure Machine Learning](https://docs.microsoft.com/learn/paths/build-ai-solutions-with-azure-ml-service/?WT.mc_id=academic-77998-bethanycheum) dan [Membina dan Mengendalikan Penyelesaian Pembelajaran Mesin dengan Azure Databricks](https://docs.microsoft.com/learn/paths/build-operate-machine-learning-solutions-azure-databricks/?WT.mc_id=academic-77998-bethanycheum) laluan pembelajaran.
+* **AI Perbualan** dan **Bot Sembang**. Terdapat laluan pembelajaran berasingan untuk [Mencipta penyelesaian AI perbualan](https://docs.microsoft.com/learn/paths/create-conversational-ai-solutions/?WT.mc_id=academic-77998-bethanycheum) , dan anda juga boleh merujuk kepada [catatan blog ini](https://soshnikov.com/azure/hello-bot-conversational-ai-on-microsoft-platform/) untuk maklumat lanjut.
+* **Matematik Mendalam** di sebalik pembelajaran mendalam. Untuk ini, kami mengesyorkan buku [Pembelajaran Mendalam](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618) oleh Ian Goodfellow, Yoshua Bengio dan Aaron Courville, yang turut tersedia dalam talian di [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/).
 
-Untuk pengenalan lembut kepada topik _AI dalam Awan_, anda boleh mengambil laluan pembelajaran [Mulakan dengan kecerdasan buatan di Azure](https://docs.microsoft.com/learn/paths/get-started-with-artificial-intelligence-on-azure/?WT.mc_id=academic-77998-bethanycheum).
+Untuk pengenalan yang mudah tentang topik _AI dalam Awan_ anda boleh mengikuti [Bermula dengan aplikasi dan ejen AI di Azure](https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/?WT.mc_id=academic-77998-bethanycheum) Laluan Pembelajaran.
+
+### Pilih laluan anda: model AI setempat atau dihoskan
+
+Pelajaran ini direka untuk dijalankan pada komputer anda sendiri menggunakan alat percuma dalam [Cara menjalankan kod](./lessons/0-course-setup/how-to-run.md). **Laluan itu tidak memerlukan akaun Azure, langganan atau kunci API model.** Jika anda juga ingin mencuba model bahasa selain mengikuti pelajaran, terdapat dua laluan pilihan:
+
+| Perbezaannya | Laluan setempat (mulakan di sini) | Laluan dihoskan (pilihan) |
+| -- | -- | -- |
+| Tempat model dijalankan | Pada komputer anda sendiri | Dalam projek Microsoft Foundry anda sendiri, sebagai *deployment* (titik akhir model bernama yang anda cipta dan panggil menggunakan namanya) |
+| Keperluan | Tiada akaun Azure, langganan atau kunci API | Langganan Azure dan log masuk dengan ID Microsoft Entra (perkhidmatan identiti Azure); penggunaan mungkin dikenakan bayaran |
+| Pihak yang mengurus model | Anda | Perkhidmatan menguruskannya dan menamatkan penggunaan model mengikut [jadual penamatan yang diterbitkan](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) |
+| Tempat untuk bermula | [Tambahan Foundry Local](./lessons/X-Extras/X2-FoundryLocal/README.md) | [Tambahan Microsoft Foundry](./lessons/X-Extras/X3-Foundry/README.md) |
+
+Perbezaannya secara ringkas: model setempat dijalankan pada perkakasan yang anda kawal, manakala model yang dihoskan dijalankan pada perkhidmatan awan yang mengurus perkakasan dan kitar hayat model serta boleh mengenakan caj pada langganan anda. Pelajaran ini tidak bergantung pada mana-mana tambahan tersebut. Model lama yang disebut dalam pelajaran ialah contoh sejarah tentang perkembangan bidang ini, bukannya saranan model untuk digunakan hari ini.
 
 # Kandungan
 
@@ -89,92 +106,93 @@ Untuk pengenalan lembut kepada topik _AI dalam Awan_, anda boleh mengambil lalua
 | 0  |                                 [Persediaan Kursus](./lessons/0-course-setup/setup.md)                                 |                      [Sediakan Persekitaran Pembangunan Anda](./lessons/0-course-setup/how-to-run.md)                       |   |
 | I  |               [**Pengenalan kepada AI**](./lessons/1-Intro/README.md)      | | |
 | 01  |       [Pengenalan dan Sejarah AI](./lessons/1-Intro/README.md)       |           -                            | -  |
-| II |              **AI Simbolik**              |
-| 02  |       [Representasi Pengetahuan dan Sistem Pakar](./lessons/2-Symbolic/README.md)       |            [Sistem Pakar](./lessons/2-Symbolic/Animals.ipynb) /  [Ontologi](./lessons/2-Symbolic/FamilyOntology.ipynb) /[Graf Konsep](./lessons/2-Symbolic/MSConceptGraph.ipynb)                             |  |
+| II |              **AI Simbolik**              | | |
+| 02  |       [Perwakilan Pengetahuan dan Sistem Pakar](./lessons/2-Symbolic/README.md)       |            [Sistem Pakar](./lessons/2-Symbolic/Animals.ipynb) /  [Ontologi](./lessons/2-Symbolic/FamilyOntology.ipynb) /[Graf Konsep](./lessons/2-Symbolic/MSConceptGraph.ipynb)                             |  |
 | III |                        [**Pengenalan kepada Rangkaian Neural**](./lessons/3-NeuralNetworks/README.md) |||
-| 03  |                [Perceptron](./lessons/3-NeuralNetworks/03-Perceptron/README.md)                 |                       [Buku Nota](./lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb)                      | [Makmal](./lessons/3-NeuralNetworks/03-Perceptron/lab/README.md) |
-| 04  |                   [Perceptron Berlapis Pelbagai dan Membina Kerangka Kerja kami sendiri](./lessons/3-NeuralNetworks/04-OwnFramework/README.md)                   |        [Buku Nota](./lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb)        | [Makmal](./lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md) |
-| 05  |            [Pengenalan kepada Kerangka (PyTorch/TensorFlow) dan Overfitting](./lessons/3-NeuralNetworks/05-Frameworks/README.md)             |           [PyTorch](./lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb) / [Keras](./lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Makmal](./lessons/3-NeuralNetworks/05-Frameworks/lab/README.md) |
-| IV  |            [**Penglihatan Komputer**](./lessons/4-ComputerVision/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-computer-vision-pytorch/?WT.mc_id=academic-77998-cacaste) / [TensorFlow](https://docs.microsoft.com/learn/modules/intro-computer-vision-TensorFlow/?WT.mc_id=academic-77998-cacaste)| [Terokai Penglihatan Komputer di Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) |
-| 06  |            [Pengenalan kepada Penglihatan Komputer. OpenCV](./lessons/4-ComputerVision/06-IntroCV/README.md)             |           [Buku Nota](./lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb)         | [Makmal](./lessons/4-ComputerVision/06-IntroCV/lab/README.md) |
+| 03  |                [Perceptron](./lessons/3-NeuralNetworks/03-Perceptron/README.md)                 |                       [Buku nota](./lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb)                      | [Makmal](./lessons/3-NeuralNetworks/03-Perceptron/lab/README.md) |
+| 04  |                   [Perceptron Berbilang Lapisan dan Membina Rangka Kerja Kita Sendiri](./lessons/3-NeuralNetworks/04-OwnFramework/README.md)                   |        [Buku nota](./lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb)        | [Makmal](./lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md) |
+| 05  |            [Pengenalan kepada Rangka Kerja (PyTorch/TensorFlow) dan Terlebih Suai](./lessons/3-NeuralNetworks/05-Frameworks/README.md)             |           [PyTorch](./lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb) / [Keras](./lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Makmal](./lessons/3-NeuralNetworks/05-Frameworks/lab/README.md) |
+| IV  |            [**Penglihatan Komputer**](./lessons/4-ComputerVision/README.md)             | [TensorFlow](https://learn.microsoft.com/training/modules/intro-computer-vision-tensorflow/?WT.mc_id=academic-77998-cacaste) | [Terokai Penglihatan Komputer di Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) |
+| 06  |            [Pengenalan kepada Penglihatan Komputer. OpenCV](./lessons/4-ComputerVision/06-IntroCV/README.md)             |           [Buku nota](./lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb)         | [Makmal](./lessons/4-ComputerVision/06-IntroCV/lab/README.md) |
 | 07  |            [Rangkaian Neural Konvolusi](./lessons/4-ComputerVision/07-ConvNets/README.md) &  [Seni Bina CNN](./lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md)             |           [PyTorch](./lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb) /[TensorFlow](./lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb)             | [Makmal](./lessons/4-ComputerVision/07-ConvNets/lab/README.md) |
-| 08  |            [Rangkaian Pra-latihan dan Pembelajaran Pindahan](./lessons/4-ComputerVision/08-TransferLearning/README.md) dan [Tip Latihan](./lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)             |           [PyTorch](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb) / [TensorFlow](./lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb)             | [Makmal](./lessons/4-ComputerVision/08-TransferLearning/lab/README.md) |
-| 09  |            [Autoencoder dan VAE](./lessons/4-ComputerVision/09-Autoencoders/README.md)             |           [PyTorch](./lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb)             |  |
-| 10  |            [Rangkaian Penentang Generatif & Pemindahan Gaya Artistik](./lessons/4-ComputerVision/10-GANs/README.md)             |           [PyTorch](./lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/10-GANs/GANTF.ipynb)             |  |
-| 11  |            [Pengesanan Objek](./lessons/4-ComputerVision/11-ObjectDetection/README.md)             |         [TensorFlow](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb)             | [Makmal](./lessons/4-ComputerVision/11-ObjectDetection/lab/README.md) |
-| 12  |            [Segmentasi Semantik. U-Net](./lessons/4-ComputerVision/12-Segmentation/README.md)             |           [PyTorch](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb)             |  |
-| V  |            [**Pemprosesan Bahasa Semula Jadi**](./lessons/5-NLP/README.md)             | [PyTorch](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste) /[TensorFlow](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-TensorFlow/?WT.mc_id=academic-77998-cacaste) | [Terokai Pemprosesan Bahasa Semula Jadi di Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)|
+| 08  |            [Rangkaian Terlatih dan Pembelajaran Pemindahan](./lessons/4-ComputerVision/08-TransferLearning/README.md) dan [Teknik Latihan](./lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md)             |           [PyTorch](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/08-TransferLearning/TransferLearningTF.ipynb)             | [Makmal](./lessons/4-ComputerVision/08-TransferLearning/lab/README.md) |
+| 09  |            [Pengekod Auto dan VAE](./lessons/4-ComputerVision/09-Autoencoders/README.md)             |           [PyTorch](./lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb)             |  |
+| 10  |            [Rangkaian Adversarial Generatif & Pemindahan Gaya Artistik](./lessons/4-ComputerVision/10-GANs/README.md)             |           [PyTorch](./lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/10-GANs/GANTF.ipynb)             |  |
+| 11  |            [Pengesanan Objek](./lessons/4-ComputerVision/11-ObjectDetection/README.md)             |         [PyTorch](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetectionPyTorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb)             | [Makmal](./lessons/4-ComputerVision/11-ObjectDetection/lab/README.md) |
+| 12  |            [Pembahagian Semantik. U-Net](./lessons/4-ComputerVision/12-Segmentation/README.md)             |           [PyTorch](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb) / [TensorFlow](./lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb)             | [Makmal](./lessons/4-ComputerVision/12-Segmentation/lab/README.md) |
+| 12a |            [Pilihan: jana dan sunting imej dengan model imej MAI (dihoskan, berbayar)](./lessons/4-ComputerVision/X1-MAIVision/README.md)             |           [Buku nota](./lessons/4-ComputerVision/X1-MAIVision/MAIImageFoundry.ipynb)    | |
+| V  |            [**Pemprosesan Bahasa Semula Jadi**](./lessons/5-NLP/README.md)             | [TensorFlow](https://learn.microsoft.com/training/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste) | [Terokai Pemprosesan Bahasa Semula Jadi di Microsoft Azure](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum)|
 | 13  |            [Perwakilan Teks. Bow/TF-IDF](./lessons/5-NLP/13-TextRep/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb)             | |
-| 14  |            [Pembedaan perkataan semantik. Word2Vec dan GloVe](./lessons/5-NLP/14-Embeddings/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb)             |  |
-| 15  |            [Pemodelan Bahasa. Melatih pembedaan anda sendiri](./lessons/5-NLP/15-LanguageModeling/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb)             | [Makmal](./lessons/5-NLP/15-LanguageModeling/lab/README.md) |
+| 14  |            [Benaman perkataan semantik. Word2Vec dan GloVe](./lessons/5-NLP/14-Embeddings/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb)             |  |
+| 15  |            [Pemodelan Bahasa. Latih benaman anda sendiri](./lessons/5-NLP/15-LanguageModeling/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb)             | [Makmal](./lessons/5-NLP/15-LanguageModeling/lab/README.md) |
 | 16  |            [Rangkaian Neural Berulang](./lessons/5-NLP/16-RNN/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNPyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/16-RNN/RNNTF.ipynb)             |  |
 | 17  |            [Rangkaian Berulang Generatif](./lessons/5-NLP/17-GenerativeNetworks/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativePyTorch.ipynb) / [TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/17-GenerativeNetworks/GenerativeTF.ipynb)             | [Makmal](./lessons/5-NLP/17-GenerativeNetworks/lab/README.md) |
 | 18  |            [Transformer. BERT.](./lessons/5-NLP/18-Transformers/README.md)             |           [PyTorch](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersPyTorch.ipynb) /[TensorFlow](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/5-NLP/18-Transformers/TransformersTF.ipynb)             |  |
-| 19  |            [Pengenalan Entiti Bernama](./lessons/5-NLP/19-NER/README.md)             |           [TensorFlow](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/19-NER/NER-TF.ipynb)             | [Makmal](./lessons/5-NLP/19-NER/lab/README.md) |
-| 20  |            [Model Bahasa Besar, Pengaturcaraan Prompt dan Tugas Few-Shot](./lessons/5-NLP/20-LangModels/README.md)             |           [PyTorch](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb) | |
+| 19  |            [Pengecaman Entiti Bernama](./lessons/5-NLP/19-NER/README.md)             |           [TensorFlow](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/19-NER/NER-TF.ipynb)             | [Makmal](./lessons/5-NLP/19-NER/lab/README.md) |
+| 20  |            [Model Bahasa Besar, Pengaturcaraan Prom dan Tugasan Beberapa Contoh](./lessons/5-NLP/20-LangModels/README.md)             |           [PyTorch](https://microsoft.github.io/AI-For-Beginners/lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb) | |
 | VI |            **Teknik AI Lain** || |
-| 21  |            [Algoritma Genetik](./lessons/6-Other/21-GeneticAlgorithms/README.md)             |           [Buku Nota](./lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb) | |
-| 22  |            [Pembelajaran Penguatan Mendalam](./lessons/6-Other/22-DeepRL/README.md)             |           [PyTorch](./lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb) /[TensorFlow](./lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb)             | [Makmal](./lessons/6-Other/22-DeepRL/lab/README.md) |
-| 23  |            [Sistem Multi-Ejen](./lessons/6-Other/23-MultiagentSystems/README.md)             |  | |
+| 21  |            [Algoritma Genetik](./lessons/6-Other/21-GeneticAlgorithms/README.md)             |           [Buku nota](./lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb) | |
+| 22  |            [Pembelajaran Pengukuhan Mendalam](./lessons/6-Other/22-DeepRL/README.md)             |           [PyTorch](./lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb) /[TensorFlow](./lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb)             | [Makmal](./lessons/6-Other/22-DeepRL/lab/README.md) |
+| 23  |            [Sistem Berbilang Ejen](./lessons/6-Other/23-MultiagentSystems/README.md)             |  | |
 | VII |            **Etika AI** | | |
-| 24  |            [Etika AI dan AI Bertanggungjawab](./lessons/7-Ethics/README.md)             |           [Belajar Microsoft: Prinsip AI Bertanggungjawab](https://docs.microsoft.com/learn/paths/responsible-ai-business-principles/?WT.mc_id=academic-77998-cacaste) | |
-| IX  |            **Tambahan** | | |
-| 25  |            [Rangkaian Multi-Modal, CLIP dan VQGAN](./lessons/X-Extras/X1-MultiModal/README.md)             |           [Buku Nota](./lessons/X-Extras/X1-MultiModal/Clip.ipynb)    | |
+| 24  |            [Etika AI dan AI Bertanggungjawab](./lessons/7-Ethics/README.md)             |           [Microsoft Learn: Amalkan prinsip dan amalan AI yang bertanggungjawab](https://learn.microsoft.com/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) | |
+| VIII |            **Tambahan** | | |
+| 25  |            [Rangkaian Berbilang Modaliti, CLIP dan VQGAN](./lessons/X-Extras/X1-MultiModal/README.md)             |           [Buku nota](./lessons/X-Extras/X1-MultiModal/Clip.ipynb)    | |
 
 ## Setiap pelajaran mengandungi
 
-* Bahan pra-pembacaan
-* Buku Nota Jupyter yang boleh dijalankan, yang sering khusus kepada rangka kerja (**PyTorch** atau **TensorFlow**). Buku nota yang boleh dijalankan juga mengandungi banyak bahan teori, jadi untuk memahami topik anda perlu melalui sekurang-kurangnya satu versi buku nota (sama ada PyTorch atau TensorFlow).
-* **Makmal** tersedia untuk beberapa topik, yang memberi anda peluang untuk mencuba aplikasi bahan yang telah anda pelajari kepada masalah tertentu.
-* Sesetengah seksyen mengandungi pautan ke modul [**MS Learn**](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) yang meliputi topik berkaitan.
+* Bahan bacaan awal
+* Buku Nota Jupyter yang boleh dilaksanakan, yang selalunya khusus untuk rangka kerja tertentu (**PyTorch** atau **TensorFlow**). Buku nota boleh laksana itu turut mengandungi banyak bahan teori, jadi untuk memahami topik ini, anda perlu meneliti sekurang-kurangnya satu versi buku nota tersebut (sama ada PyTorch atau TensorFlow).
+* **Makmal** tersedia untuk sesetengah topik, yang memberi anda peluang untuk mencuba menggunakan bahan yang telah dipelajari bagi menyelesaikan masalah tertentu.
+* Sesetengah bahagian mengandungi pautan ke [**MS Learn**](https://learn.microsoft.com/en-us/collections/7w28iy2xrqzdj0?WT.mc_id=academic-77998-bethanycheum) modul yang merangkumi topik berkaitan.
 
-## Memulakan
+## Bermula
 
-### 🎯 Baru dalam AI? Mula di sini!
+### 🎯 Baharu dalam AI? Mulakan di Sini!
 
-Jika anda benar-benar baru dalam AI dan mahukan contoh praktikal yang pantas, lihat [**Contoh Mesra Pemula**](./examples/README.md) kami! Ini termasuk:
+Jika anda benar-benar baharu dalam AI dan mahukan contoh praktikal yang pantas, lihat [**Contoh Mesra Pemula**](./examples/README.md)! Contoh ini merangkumi:
 
-- 🌟 **Hello AI World** - Program AI pertama anda (pengenalan corak)
-- 🧠 **Rangkaian Neural Mudah** - Membangun rangkaian neural dari awal  
-- 🖼️ **Pengelasan Imej** - Klasifikasi imej dengan komen terperinci
-- 💬 **Sentimen Teks** - Menganalisis teks positif/negatif
+- 🌟 **Helo Dunia AI** - Program AI pertama anda (pengecaman corak)
+- 🧠 **Rangkaian Neural Ringkas** - Bina rangkaian neural dari awal  
+- 🖼️ **Pengelas Imej** - Kelaskan imej dengan komen terperinci
+- 💬 **Sentimen Teks** - Analisis teks positif/dan negatif
 
-Contoh-contoh ini direka untuk membantu anda memahami konsep AI sebelum menyelami keseluruhan kurikulum.
+Contoh-contoh ini direka untuk membantu anda memahami konsep AI sebelum mendalami kurikulum penuh.
 
 ### 📚 Persediaan Kurikulum Penuh
 
-- Kami telah menyediakan [pelajaran persediaan](./lessons/0-course-setup/setup.md) untuk membantu anda menyediakan persekitaran pembangunan anda. - Untuk Pendidik, kami juga menyediakan [pelajaran persediaan kurikulum](./lessons/0-course-setup/for-teachers.md) untuk anda!
-- Cara untuk [Menjalankan kod dalam VSCode atau Codespace](./lessons/0-course-setup/how-to-run.md)
+- Kami telah menyediakan [pelajaran persediaan](./lessons/0-course-setup/setup.md) untuk membantu anda menyediakan persekitaran pembangunan. - Untuk pendidik, kami juga menyediakan [pelajaran persediaan kurikulum](./lessons/0-course-setup/for-teachers.md) untuk anda!
+- Cara [Menjalankan kod dalam VSCode atau Codespace](./lessons/0-course-setup/how-to-run.md)
 
 Ikuti langkah-langkah ini:
 
-Fork Repositori: Klik butang "Fork" di sudut kanan atas halaman ini.
+Fork Repositori: Klik butang "Fork" di penjuru kanan sebelah atas halaman ini.
 
 Klon Repositori: `git clone https://github.com/microsoft/AI-For-Beginners.git`
 
-Jangan lupa untuk memberi bintang (🌟) pada repo ini untuk memudahcarakan pencarian anda kemudian.
+Jangan lupa untuk memberikan bintang kepada (🌟) repositori ini supaya lebih mudah ditemukan nanti.
 
-## Berjumpa dengan Pelajar lain
+## Temui Pelajar Lain
 
-Sertai [pelayan Discord rasmi AI kami](https://aka.ms/genai-discord?WT.mc_id=academic-105485-bethanycheum) untuk berjumpa dan berjejaring dengan pelajar lain yang mengikuti kursus ini serta mendapatkan sokongan.
+Sertai [pelayan Discord rasmi Microsoft Foundry](https://discord.gg/nTYy5BXMWG) untuk bertemu dan berhubung dengan pelajar lain yang mengikuti kursus ini serta mendapatkan sokongan.
 
-Jika anda mempunyai maklum balas produk atau soalan semasa membina, lawati [Forum Pembangun Azure AI Foundry](https://aka.ms/foundry/forum)
+Jika anda mempunyai maklum balas produk atau soalan semasa membina, kunjungi [Forum Pembangun Microsoft Foundry](https://aka.ms/foundry/forum)
 
-## Kuiz
+## Kuiz 
 
-> **Nota tentang kuiz**: Semua kuiz terkandung dalam folder Quiz-app di etc\quiz-app, atau [Dalam Talian Di Sini](https://ff-quizzes.netlify.app/) Mereka dipautkan dari dalam pelajaran; aplikasi kuiz boleh dijalankan secara tempatan atau disebarkan ke Azure; ikut arahan dalam folder `quiz-app`. Ia sedang dipelbagaikan secara berperingkat.
+> **Nota tentang kuiz**: Semua kuiz disimpan dalam folder Quiz-app di `etc/quiz-app`, atau [dalam talian di sini](https://ff-quizzes.netlify.app/). Pautannya tersedia dalam pelajaran. Aplikasi kuiz boleh dijalankan secara setempat atau digunakan di Azure; ikuti arahan dalam `quiz-app` folder tersebut. Kuiz ini sedang diterjemahkan secara berperingkat.
 
-## Memerlukan Bantuan
+## Kami Perlukan Bantuan
 
-Adakah anda mempunyai cadangan atau menemui kesilapan ejaan atau kod? Buat isu atau permintaan tarik.
+Ada cadangan atau menemui kesilapan ejaan atau kod? Laporkan isu atau buat permintaan tarik.
 
-## Terima Kasih Khas
+## Penghargaan Khas
 
 * **✍️ Penulis Utama:** [Dmitry Soshnikov](http://soshnikov.com), PhD
-* **🔥 Penyunting:** [Jen Looper](https://twitter.com/jenlooper), PhD
-* **🎨 Ilustrator Sketchnote:** [Tomomi Imura](https://twitter.com/girlie_mac)
+* **🔥 Editor:** [Jen Looper](https://twitter.com/jenlooper), PhD
+* **🎨 Pelukis nota lakaran:** [Tomomi Imura](https://twitter.com/girlie_mac)
 * **✅ Pencipta Kuiz:** [Lateefah Bello](https://github.com/CinnamonXI), [MLSA](https://studentambassadors.microsoft.com/)
-* **🙏 Penyumbang Teras:** [Evgenii Pishchik](https://github.com/Pe4enIks)
+* **🙏 Penyumbang Teras:** [Evgenii Pishchik](https://github.com/epishchik)
 
 ## Kurikulum Lain
 
@@ -220,15 +238,15 @@ Pasukan kami menghasilkan kurikulum lain! Lihat:
 [![Pengembaraan Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## Mendapatkan Bantuan
+## Dapatkan Bantuan
 
-Jika anda tersekat atau mempunyai sebarang soalan tentang membina aplikasi AI. Sertai pelajar dan pembangun berpengalaman dalam perbincangan tentang MCP. Ia adalah komuniti yang menyokong di mana soalan dialu-alukan dan pengetahuan dikongsi secara terbuka.
+Jika anda menghadapi kesukaran atau mempunyai sebarang soalan tentang membina aplikasi AI, sertai pelajar lain dan pembangun berpengalaman dalam perbincangan tentang MCP. Ini komuniti yang saling menyokong, tempat anda dialu-alukan untuk bertanya dan berkongsi ilmu dengan bebas.
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Jika anda mempunyai maklum balas produk atau ralat semasa membina, lawati:
+Jika anda mempunyai maklum balas tentang produk atau menemui ralat semasa membina, lawati:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Forum Pembangun Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 

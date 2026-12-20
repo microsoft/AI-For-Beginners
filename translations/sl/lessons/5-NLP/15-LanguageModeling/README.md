@@ -1,45 +1,55 @@
 # Jezikovno modeliranje
 
-Semantične vektorske predstavitve, kot sta Word2Vec in GloVe, so pravzaprav prvi korak k **jezikovnemu modeliranju** – ustvarjanju modelov, ki nekako *razumejo* (ali *predstavljajo*) naravo jezika.
+Semantične vektorske predstavitve, kot sta Word2Vec in GloVe, so pravzaprav prvi korak k **jezikovnemu modeliranju** – ustvarjanju modelov, ki na neki način *razumejo* (ali *predstavljajo*) naravo jezika.
 
-## [Predhodni kviz](https://ff-quizzes.netlify.app/en/ai/quiz/29)
+## [Kv iz predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/29)
 
-Glavna ideja jezikovnega modeliranja je, da jih treniramo na nenalepčenih podatkovnih nizih na nesuperviziran način. To je pomembno, ker imamo na voljo ogromne količine nenalepčenega besedila, medtem ko je količina nalepčenega besedila vedno omejena z vloženim trudom pri označevanju. Najpogosteje lahko zgradimo jezikovne modele, ki lahko **napovedujejo manjkajoče besede** v besedilu, saj je enostavno naključno besedo v besedilu zakriti in jo uporabiti kot učni vzorec.
+Glavna zamisel jezikovnega modeliranja je, da jih učimo na neoznačenih zbirkah podatkov na nenadzorovan način. To je pomembno, ker imamo na voljo ogromne količine neoznačenega besedila, količina označenega besedila pa bo vedno omejena z obsegom dela, ki ga lahko namenimo označevanju. Najpogosteje lahko zgradimo jezikovne modele, ki znajo **napovedovati manjkajoče besede** v besedilu, saj je preprosto zakriti naključno besedo v besedilu in jo uporabiti kot učni primer.
 
 ## Učenje vektorskih predstavitev
 
-V prejšnjih primerih smo uporabljali že vnaprej naučene semantične vektorske predstavitve, vendar je zanimivo videti, kako lahko te predstavitve treniramo. Obstaja več možnih pristopov:
+V prejšnjih primerih smo uporabili vnaprej naučene semantične vektorske predstavitve, zanimivo pa je videti, kako jih lahko naučimo. Uporabimo lahko več različnih zamisli:
 
-* **N-gram** jezikovno modeliranje, kjer napovedujemo token z upoštevanjem N prejšnjih tokenov (N-gram).
-* **Neprekinjena vreča besed** (CBoW), kjer napovedujemo srednji token $W_0$ v zaporedju tokenov $W_{-N}$, ..., $W_N$.
-* **Skip-gram**, kjer napovedujemo niz sosednjih tokenov {$W_{-N},\dots, W_{-1}, W_1,\dots, W_N$} iz srednjega tokena $W_0$.
+* **N-gram** jezikovno modeliranje, pri katerem žeton napovemo na podlagi N predhodnih žetonov (N-gram)
+* **Continuous Bag-of-Words** (CBoW), pri katerem napovemo osrednji žeton $W_0$ v zaporedju žetonov $W_{-N}$, ..., $W_N$.
+* **Skip-gram**, pri katerem napovemo množico sosednjih žetonov {$W_{-N},\pike, W_{-1}, W_1,\pike, W_N$} na podlagi osrednjega žetona $W_0$.
 
-![slika iz članka o pretvorbi besed v vektorje](../../../../../translated_images/sl/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
+![slika iz članka o pretvarjanju besed v vektorje](../../../../../translated_images/sl/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
 > Slika iz [tega članka](https://arxiv.org/pdf/1301.3781.pdf)
 
-## ✍️ Primeri zvezkov: Učenje CBoW modela
+## ✍️ Zvezki s primeri: Učenje modela CBoW
 
-Nadaljujte z učenjem v naslednjih zvezkih:
+Nadaljujte učenje v naslednjih zvezkih:
 
-* [Učenje CBoW Word2Vec z TensorFlow](CBoW-TF.ipynb)
-* [Učenje CBoW Word2Vec z PyTorch](CBoW-PyTorch.ipynb)
+* [Učenje Word2Vec CBoW s TensorFlow](CBoW-TF.ipynb)
+* [Učenje Word2Vec CBoW s PyTorch](CBoW-PyTorch.ipynb)
 
-## Zaključek
+## Učenje Word2Vec in FastText z Gensim
 
-V prejšnji lekciji smo videli, da vektorske predstavitve besed delujejo kot čarovnija! Zdaj vemo, da učenje vektorskih predstavitev besed ni zelo zapletena naloga, in bi morali biti sposobni naučiti svoje vektorske predstavitve za besedila specifična za določeno področje, če je to potrebno.
+Ko sami napišete zanko za učenje, preizkusite knjižnico, ki jo izvede namesto vas. [Učenje Word2Vec in FastText z Gensim](Embeddings-Gensim.ipynb), ki ga je prvotno prispeval @pravin-python, uči vektorske predstavitve CBoW, skip-gram in FastText na zbirki AG News. Raziskuje podobne besede, vizualizira vektorje, jih shranjuje in znova nalaga ter primerja zamrznjene in fino prilagojene vektorske predstavitve v klasifikatorju novic.
 
-## [Naknadni kviz](https://ff-quizzes.netlify.app/en/ai/quiz/30)
+Uporabite Python 3.11 ali 3.12 z Gensim 4.4.0. Namestite zvezkove [zahteve](../../../../../lessons/5-NLP/15-LanguageModeling/requirements-gensim.txt) v ločenem okolju; datoteka ohranja NumPy 1.26.4 in SciPy 1.17.1 skupaj. Celotni zagoni na procesorju CPU v Linux Dockerju so 2026-12-12 trajali 143 sekund s Pythonom 3.11.18 in 151 sekund s Pythonom 3.12.16, pri omejitvi na štiri procesorje ter privzetih nastavitvah podatkov in učenja. To so meritve, ne časovne omejitve; na drugih računalnikih lahko traja dlje. V zvezku je pojasnjeno, kako obravnava članke brez znanih besed.
 
-## Pregled in samostojno učenje
+## Sklep
 
-* [Uradni PyTorch vodič o jezikovnem modeliranju](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
-* [Uradni TensorFlow vodič o učenju Word2Vec modela](https://www.TensorFlow.org/tutorials/text/word2vec).
-* Uporaba ogrodja **gensim** za učenje najpogosteje uporabljenih vektorskih predstavitev v nekaj vrsticah kode je opisana [v tej dokumentaciji](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
+V prejšnji lekciji smo videli, da besedne vektorske predstavitve delujejo kot čarovnija! Zdaj vemo, da učenje besednih vektorskih predstavitev ni zelo zapleteno opravilo in da bi morali po potrebi znati naučiti lastne besedne vektorske predstavitve za besedila z določenega področja. 
 
-## 🚀 [Naloga: Naučite Skip-Gram model](lab/README.md)
+## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ai/quiz/30)
 
-V laboratoriju vas izzivamo, da spremenite kodo iz te lekcije in naučite Skip-Gram model namesto CBoW. [Preberite podrobnosti](lab/README.md)
+## Ponovitev in samostojno učenje
+
+* [Uradna vadnica za jezikovno modeliranje v PyTorchu](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
+* [Uradna vadnica za učenje modela Word2Vec v TensorFlowu](https://www.TensorFlow.org/tutorials/text/word2vec).
+* Oglejte si [dokumentacijo za Gensim Word2Vec](https://radimrehurek.com/gensim/models/word2vec.html) za učne parametre knjižnice.
+
+## 🚀 [Naloga: Učenje modela Skip-Gram](lab/README.md)
+
+V laboratorijski vaji vas izzivamo, da spremenite kodo iz te lekcije in namesto modela CBoW naučite model Skip-gram. [Preberite podrobnosti](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

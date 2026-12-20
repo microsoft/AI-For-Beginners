@@ -1,16 +1,16 @@
-# Klasifikacija Oxford kućnih ljubimaca koristeći prijenosno učenje
+# Klasifikacija kućnih ljubimaca iz Oxforda primjenom prijenosnog učenja
 
-Laboratorijska vježba iz [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorijski zadatak iz [programa AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Zadatak
 
-Zamislite da trebate razviti aplikaciju za vrtić za kućne ljubimce kako biste katalogizirali sve ljubimce. Jedna od sjajnih značajki takve aplikacije bila bi automatsko prepoznavanje pasmine iz fotografije. U ovom zadatku koristit ćemo prijenosno učenje za klasifikaciju stvarnih slika kućnih ljubimaca iz [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) skupa podataka o kućnim ljubimcima.
+Zamislite da trebate razviti aplikaciju za vrtić kućnih ljubimaca koja bi katalogizirala sve ljubimce. Jedna od odličnih značajki takve aplikacije bila bi automatsko prepoznavanje pasmine na temelju fotografije. U ovom ćemo zadatku upotrijebiti prijenosno učenje za klasifikaciju slika kućnih ljubimaca iz stvarnog svijeta iz [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) skupa podataka kućnih ljubimaca.
 
 ## Skup podataka
 
-Koristit ćemo originalni skup podataka [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/), koji sadrži 35 različitih pasmina pasa i mačaka.
+Upotrijebit ćemo izvorni [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) skup podataka kućnih ljubimaca, koji sadrži 37 različitih pasmina pasa i mačaka.
 
-Za preuzimanje skupa podataka, koristite ovaj isječak koda:
+Za preuzimanje skupa podataka upotrijebite ovaj isječak koda:
 
 ```python
 !wget https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
@@ -18,13 +18,17 @@ Za preuzimanje skupa podataka, koristite ovaj isječak koda:
 !rm images.tar.gz
 ```
 
-## Početak rada s bilježnicom
+## Pokretanje bilježnice
 
-Započnite laboratorij otvaranjem [OxfordPets.ipynb](../../../../../../lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb)
+Započnite laboratorijsku vježbu otvaranjem [OxfordPets.ipynb](OxfordPets.ipynb)
 
 ## Zaključak
 
-Prijenosno učenje i unaprijed trenirane mreže omogućuju nam relativno jednostavno rješavanje problema klasifikacije slika iz stvarnog svijeta. Međutim, unaprijed trenirane mreže dobro funkcioniraju na slikama slične vrste, a ako počnemo klasificirati vrlo različite slike (npr. medicinske slike), vjerojatno ćemo dobiti znatno lošije rezultate.
+Prijenosno učenje i unaprijed istrenirane mreže omogućuju nam da relativno lako rješavamo stvarne probleme klasifikacije slika. Međutim, unaprijed istrenirane mreže dobro rade sa slikama slične vrste, a ako počnemo klasificirati vrlo različite slike (npr. medicinske snimke), vjerojatno ćemo postići mnogo lošije rezultate.
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

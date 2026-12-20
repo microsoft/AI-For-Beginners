@@ -1,161 +1,163 @@
-# Introducere în Inteligența Artificială
+# Introducere în IA
 
-![Rezumat al conținutului Introducerii în AI într-un desen](../../../../translated_images/ro/ai-intro.bf28d1ac4235881c.webp)
+![Rezumatul conținutului despre introducerea în IA într-o schiță desenată](../../../../translated_images/ro/ai-intro.bf28d1ac4235881c.webp)
 
-> Schiță de [Tomomi Imura](https://twitter.com/girlie_mac)
+> Schiță vizuală realizată de [Tomomi Imura](https://twitter.com/girlie_mac)
 
-## [Chestionar înainte de curs](https://ff-quizzes.netlify.app/en/ai/quiz/1)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ai/quiz/1)
 
-**Inteligența Artificială** este o disciplină științifică fascinantă care studiază cum putem face computerele să manifeste un comportament inteligent, de exemplu, să facă acele lucruri la care oamenii sunt buni.
+**Inteligența artificială** (IA, pe scurt) este o disciplină științifică fascinantă care studiază cum putem face computerele să manifeste un comportament inteligent, de exemplu să facă lucrurile la care oamenii se pricep.
 
-Inițial, computerele au fost inventate de [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) pentru a opera pe numere urmând o procedură bine definită - un algoritm. Computerele moderne, deși semnificativ mai avansate decât modelul original propus în secolul al XIX-lea, încă urmează aceeași idee de calcule controlate. Astfel, este posibil să programăm un computer să facă ceva dacă știm exact secvența de pași necesară pentru a atinge scopul.
+Inițial, computerele au fost inventate de [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) pentru a efectua operații cu numere urmând o procedură bine definită — un algoritm. Computerele moderne, deși sunt semnificativ mai avansate decât modelul original propus în secolul al XIX-lea, urmează în continuare aceeași idee a calculelor controlate. Așadar, putem programa un computer să facă ceva dacă știm succesiunea exactă de pași necesari pentru atingerea obiectivului.
 
-![Fotografie a unei persoane](../../../../translated_images/ro/dsh_age.d212a30d4e54fb5f.webp)
+![Fotografia unei persoane](../../../../translated_images/ro/dsh_age.d212a30d4e54fb5f.webp)
 
-> Fotografie de [Vickie Soshnikova](http://twitter.com/vickievalerie)
+> Fotografie realizată de [Vickie Soshnikova](http://twitter.com/vickievalerie)
 
-> ✅ Definirea vârstei unei persoane dintr-o fotografie este o sarcină care nu poate fi programată explicit, deoarece nu știm cum ajungem la un număr în mintea noastră atunci când facem acest lucru.
-
----
-
-Există însă unele sarcini pentru care nu știm explicit cum să găsim o soluție. Luați în considerare determinarea vârstei unei persoane dintr-o fotografie. Cumva învățăm să facem acest lucru, deoarece am văzut multe exemple de oameni de vârste diferite, dar nu putem explica explicit cum facem acest lucru și nici nu putem programa computerul să o facă. Acesta este exact tipul de sarcină care interesează **Inteligența Artificială** (prescurtat AI).
-
-✅ Gândiți-vă la câteva sarcini pe care le-ați putea delega unui computer care ar beneficia de AI. Luați în considerare domeniile finanțelor, medicinei și artelor - cum beneficiază aceste domenii astăzi de AI?
-
-## AI Slabă vs. AI Puternică
-
-AI Slabă | AI Puternică
----------------------------------------|-------------------------------------
-AI slabă se referă la sisteme AI care sunt proiectate și antrenate pentru o sarcină specifică sau un set restrâns de sarcini. | AI puternică, sau Inteligența Artificială Generală (AGI), se referă la sisteme AI cu inteligență și înțelegere la nivel uman.
-Aceste sisteme AI nu sunt în general inteligente; ele excelează în îndeplinirea unei sarcini predefinite, dar nu au o înțelegere reală sau conștiință. | Aceste sisteme AI au capacitatea de a îndeplini orice sarcină intelectuală pe care o poate face un om, de a se adapta la diferite domenii și de a poseda o formă de conștiință sau auto-conștientizare.
-Exemple de AI slabă includ asistenți virtuali precum Siri sau Alexa, algoritmi de recomandare utilizați de serviciile de streaming și chatboți proiectați pentru sarcini specifice de asistență pentru clienți. | Obținerea AI puternice este un obiectiv pe termen lung al cercetării în AI și ar necesita dezvoltarea unor sisteme AI care pot raționa, învăța, înțelege și se pot adapta într-o gamă largă de sarcini și contexte.
-AI slabă este extrem de specializată și nu posedă abilități cognitive asemănătoare celor umane sau capacități generale de rezolvare a problemelor dincolo de domeniul său restrâns. | AI puternică este în prezent un concept teoretic, iar niciun sistem AI nu a atins acest nivel de inteligență generală.
-
-Pentru mai multe informații, consultați **[Inteligența Artificială Generală](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
-
-## Definiția Inteligenței și Testul Turing
-
-Una dintre problemele legate de termenul **[Inteligență](https://en.wikipedia.org/wiki/Intelligence)** este că nu există o definiție clară a acestui termen. Se poate argumenta că inteligența este legată de **gândirea abstractă** sau de **auto-conștientizare**, dar nu o putem defini corect.
-
-![Fotografie a unei pisici](../../../../translated_images/ro/photo-cat.8c8e8fb760ffe457.webp)
-
-> [Fotografie](https://unsplash.com/photos/75715CVEJhI) de [Amber Kipp](https://unsplash.com/@sadmax) de pe Unsplash
-
-Pentru a vedea ambiguitatea termenului *inteligență*, încercați să răspundeți la întrebarea: "Este o pisică inteligentă?". Diferite persoane tind să dea răspunsuri diferite la această întrebare, deoarece nu există un test universal acceptat pentru a dovedi dacă afirmația este adevărată sau nu. Și dacă credeți că există - încercați să supuneți pisica dumneavoastră unui test de IQ...
-
-✅ Gândiți-vă un minut la cum definiți inteligența. Este o cioară care poate rezolva un labirint pentru a ajunge la mâncare inteligentă? Este un copil inteligent?
+> ✅ Este dificil să exprimi estimarea vârstei unei persoane dintr-o fotografie printr-un set complet de reguli explicite. Estimarea poate fi greșită sau părtinitoare, așa că nu trebuie considerată vârsta verificată a persoanei.
 
 ---
 
-Când vorbim despre AGI, trebuie să avem o modalitate de a spune dacă am creat un sistem cu adevărat inteligent. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) a propus o metodă numită **[Testul Turing](https://en.wikipedia.org/wiki/Turing_test)**, care acționează și ca o definiție a inteligenței. Testul compară un sistem dat cu ceva inerent inteligent - un om real, și deoarece orice comparație automată poate fi evitată de un program de computer, folosim un interogator uman. Astfel, dacă o persoană nu poate distinge între o persoană reală și un sistem de computer într-un dialog bazat pe text - sistemul este considerat inteligent.
+Există însă sarcini pentru care este dificil să formulăm reguli complete. Să luăm, de exemplu, estimarea vârstei unei persoane dintr-o fotografie. În locul unor reguli scrise manual, un computer poate învăța din multe fotografii asociate cu vârsta corectă. Această abordare se numește **învățare automată**, și o veți întâlni mai târziu în această lecție. Estimările sale pot fi în continuare inexacte.
 
-> Un chatbot numit [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), dezvoltat în Sankt Petersburg, a fost aproape de a trece testul Turing în 2014 folosind un truc de personalitate ingenios. A anunțat de la început că este un băiat ucrainean de 13 ani, ceea ce ar explica lipsa de cunoștințe și unele discrepanțe în text. Botul a convins 30% dintre judecători că este uman după un dialog de 5 minute, o metrică pe care Turing credea că o mașină ar putea să o atingă până în anul 2000. Totuși, trebuie să înțelegem că acest lucru nu indică faptul că am creat un sistem inteligent sau că un sistem de computer a păcălit interogatorul uman - sistemul nu a păcălit oamenii, ci mai degrabă creatorii botului au făcut-o!
+✅ Gândiți-vă la câteva sarcini pe care le-ați putea delega unui computer și care ar beneficia de IA. Luați în considerare domeniile finanțelor, medicinei și artelor — cum beneficiază acestea de IA în prezent?
 
-✅ Ați fost vreodată păcălit de un chatbot să credeți că vorbiți cu un om? Cum v-a convins?
+## IA slabă vs. IA puternică
 
-## Diferite abordări ale AI
-
-Dacă vrem ca un computer să se comporte ca un om, trebuie cumva să modelăm în interiorul unui computer modul nostru de gândire. În consecință, trebuie să încercăm să înțelegem ce face o ființă umană inteligentă.
-
-> Pentru a putea programa inteligența într-o mașină, trebuie să înțelegem cum funcționează propriile noastre procese de luare a deciziilor. Dacă faceți puțină introspecție, veți realiza că există unele procese care se întâmplă subconștient – de exemplu, putem distinge o pisică de un câine fără să ne gândim la asta - în timp ce altele implică raționament.
-
-Există două abordări posibile pentru această problemă:
-
-Abordare de sus în jos (Raționament simbolic) | Abordare de jos în sus (Rețele neuronale)
+IA slabă | IA puternică
 ---------------------------------------|-------------------------------------
-O abordare de sus în jos modelează modul în care o persoană raționează pentru a rezolva o problemă. Implică extragerea **cunoștințelor** de la o ființă umană și reprezentarea lor într-o formă citibilă de computer. De asemenea, trebuie să dezvoltăm o modalitate de a modela **raționamentul** în interiorul unui computer. | O abordare de jos în sus modelează structura creierului uman, constând dintr-un număr mare de unități simple numite **neuroni**. Fiecare neuron acționează ca o medie ponderată a intrărilor sale, iar noi putem antrena o rețea de neuroni să rezolve probleme utile oferindu-i **date de antrenament**.
+IA slabă se referă la sistemele de IA proiectate și antrenate pentru o anumită sarcină sau pentru un set restrâns de sarcini.|IA puternică, sau inteligența artificială generală (IAG), se referă la sistemele de IA cu inteligență și capacitate de înțelegere de nivel uman.
+Aceste sisteme de IA pot îndeplini sarcinile pentru care au fost construite sau antrenate, adesea foarte bine, dar acest lucru, de unul singur, nu demonstrează existența unei inteligențe generale de nivel uman.|Definițiile diferă, dar IAG se referă, în general, la capacitatea de a învăța și de a îndeplini o gamă largă de sarcini intelectuale. Conștiința este o chestiune separată și controversată, nu o cerință acceptată de comun acord.
+Printre exemplele de IA slabă se numără asistenții virtuali precum Siri sau Alexa, algoritmii de recomandare folosiți de serviciile de streaming și chatboturile concepute pentru anumite sarcini de asistență pentru clienți.|Obținerea IA puternice este un obiectiv pe termen lung al cercetării în domeniul IA și ar necesita dezvoltarea unor sisteme de IA capabile să raționeze, să învețe, să înțeleagă și să se adapteze la o gamă largă de sarcini și contexte.
+IA slabă este foarte specializată și nu are capacități cognitive asemănătoare celor umane sau capacități generale de rezolvare a problemelor în afara domeniului său restrâns.|IA puternică este în prezent un concept teoretic și niciun sistem de IA nu a atins acest nivel de inteligență generală.
+
+Pentru mai multe informații, consultați **[Inteligența artificială generală](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (IAG).
+## Definiția inteligenței și testul Turing
+
+Una dintre problemele întâmpinate când folosim termenul **[inteligență](https://en.wikipedia.org/wiki/Intelligence)** este că nu există o definiție clară a acestuia. Se poate susține că inteligența este legată de **gândirea abstractă**, sau de **conștiința de sine**, dar nu o putem defini în mod adecvat.
+
+![Fotografia unei pisici](../../../../translated_images/ro/photo-cat.8c8e8fb760ffe457.webp)
+
+> [Fotografie](https://unsplash.com/photos/75715CVEJhI) realizată de [Amber Kipp](https://unsplash.com/@sadmax) de pe Unsplash
+
+Pentru a vedea ambiguitatea termenului *inteligență*, încercați să răspundeți la întrebarea: „Este o pisică inteligentă?”. Oamenii tind să dea răspunsuri diferite la această întrebare, deoarece nu există un test universal acceptat care să dovedească dacă afirmația este adevărată sau nu. Iar dacă credeți că există unul, încercați să vă supuneți pisica unui test de IQ...
+
+✅ Gândiți-vă un minut la modul în care definiți inteligența. Este inteligentă o cioară care poate rezolva un labirint și poate ajunge la mâncare? Este inteligent un copil?
+
+---
+
+Când discută despre IAG, cercetătorii iau în considerare cum pot evalua capacitățile unui sistem. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) a propus un joc al imitației, numit în prezent, de obicei, **[testul Turing](https://en.wikipedia.org/wiki/Turing_test)**. Într-o versiune a acestuia, un evaluator uman folosește o conversație scrisă pentru a încerca să deosebească un computer de o persoană. Rezultatul măsoară performanța în acel context; de unul singur, nu demonstrează inteligență generală sau conștiință.
+
+> Un chatbot numit [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), dezvoltat la Sankt Petersburg, s-a apropiat de promovarea testului Turing în 2014, folosind un truc ingenios legat de personalitate. A anunțat de la început că era un băiat ucrainean de 13 ani, ceea ce ar fi explicat lipsa de cunoștințe și unele inconsecvențe din text. Botul a convins 30% dintre evaluatori că era om după un dialog de 5 minute, un indicator despre care Turing credea că o mașină l-ar putea atinge până în anul 2000. Totuși, trebuie să înțelegem că acest lucru nu înseamnă că am creat un sistem inteligent sau că un sistem informatic l-a păcălit pe evaluatorul uman — sistemul nu i-a păcălit pe oameni, ci creatorii botului au făcut-o!
+
+✅ Ați fost vreodată păcăliți de un chatbot, crezând că vorbiți cu o persoană? Cum v-a convins?
+
+## Diferite abordări ale IA
+
+Dacă vrem ca un computer să se comporte ca un om, trebuie să modelăm cumva în interiorul computerului modul nostru de gândire. Prin urmare, trebuie să încercăm să înțelegem ce îi face pe oameni inteligenți.
+
+> Pentru a putea programa inteligența într-o mașină, trebuie să înțelegem cum funcționează propriile noastre procese de luare a deciziilor. Dacă vă analizați puțin introspectiv, veți observa că unele procese au loc în subconștient — de exemplu, putem deosebi o pisică de un câine fără să ne gândim la asta — în timp ce altele implică raționament.
+
+Există două abordări posibile ale acestei probleme:
+
+Abordarea de sus în jos (Raționament simbolic) | Abordarea de jos în sus (Rețele neuronale)
+---------------------------------------|-------------------------------------
+O abordare de sus în jos modelează modul în care o persoană raționează pentru a rezolva o problemă. Aceasta presupune extragerea **cunoștințelor** de la o persoană și reprezentarea lor într-o formă care poate fi citită de un computer. De asemenea, trebuie să dezvoltăm o modalitate de a modela **raționamentul** în interiorul unui computer. | O abordare de jos în sus modelează structura creierului uman, alcătuit dintr-un număr uriaș de unități simple numite **neuroni**. Fiecare neuron funcționează ca o medie ponderată a intrărilor sale, iar o rețea de neuroni poate fi antrenată să rezolve probleme utile furnizându-i **date de antrenare**.
 
 Există și alte abordări posibile ale inteligenței:
 
-* O abordare **Emergentă**, **Sinergică** sau **multi-agent** se bazează pe faptul că un comportament inteligent complex poate fi obținut prin interacțiunea unui număr mare de agenți simpli. Conform [ciberneticii evoluționare](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics), inteligența poate *emerge* dintr-un comportament mai simplu, reactiv, în procesul de *tranziție metasistemică*.
+* O abordare **emergentă**, **sinergică** sau **multi-agent** se bazează pe faptul că un comportament inteligent complex poate rezulta din interacțiunea unui număr mare de agenți simpli. Potrivit [ciberneticii evoluționiste](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics), inteligența poate *emerge* dintr-un comportament mai simplu și reactiv, în procesul de *tranziție metasistemică*.
 
-* O abordare **Evoluționistă**, sau **algoritm genetic**, este un proces de optimizare bazat pe principiile evoluției.
+* O abordare **evoluționistă**, sau un **algoritm genetic** este un proces de optimizare bazat pe principiile evoluției.
 
-Vom analiza aceste abordări mai târziu în curs, dar acum ne vom concentra pe două direcții principale: de sus în jos și de jos în sus.
+Vom analiza aceste abordări mai târziu în curs, dar deocamdată ne vom concentra asupra celor două direcții principale: de sus în jos și de jos în sus.
 
-### Abordarea de Sus în Jos
+### Abordarea de sus în jos
 
-Într-o **abordare de sus în jos**, încercăm să modelăm raționamentul nostru. Deoarece putem urmări gândurile noastre atunci când raționăm, putem încerca să formalizăm acest proces și să-l programăm în interiorul computerului. Aceasta se numește **raționament simbolic**.
+Într-o **abordare de sus în jos**, încercăm să ne modelăm raționamentul. Deoarece ne putem urmări gândurile atunci când raționăm, putem încerca să formalizăm acest proces și să-l programăm în computer. Aceasta se numește **raționament simbolic**.
 
-Oamenii tind să aibă unele reguli în mintea lor care le ghidează procesele de luare a deciziilor. De exemplu, atunci când un medic diagnostichează un pacient, el sau ea poate realiza că o persoană are febră și, astfel, ar putea exista o inflamație în corp. Aplicând un set mare de reguli la o problemă specifică, un medic poate ajunge la un diagnostic final.
+Oamenii tind să aibă în minte anumite reguli care le ghidează procesele de luare a deciziilor. De exemplu, când un medic pune diagnosticul unui pacient, poate observa că persoana are febră și, prin urmare, că ar putea exista o inflamație în organism. Aplicând un set amplu de reguli unei probleme specifice, medicul poate ajunge la diagnosticul final.
 
-Această abordare se bazează foarte mult pe **reprezentarea cunoștințelor** și **raționament**. Extragerea cunoștințelor de la un expert uman poate fi cea mai dificilă parte, deoarece un medic, în multe cazuri, nu ar ști exact de ce ajunge la un anumit diagnostic. Uneori soluția pur și simplu apare în mintea sa fără un gând explicit. Unele sarcini, cum ar fi determinarea vârstei unei persoane dintr-o fotografie, nu pot fi deloc reduse la manipularea cunoștințelor.
+Această abordare se bazează în mare măsură pe **reprezentarea cunoștințelor** și pe **raționament**. Extragerea cunoștințelor de la un expert poate fi dificilă, deoarece oamenii nu pot explica întotdeauna fiecare pas al unei decizii. Pentru sarcini precum estimarea vârstei dintr-o fotografie, formularea unui set complet și fiabil de reguli poate fi deosebit de dificilă.
 
-### Abordarea de Jos în Sus
+### Abordarea de jos în sus
 
-Alternativ, putem încerca să modelăm cele mai simple elemente din creierul nostru – un neuron. Putem construi o așa-numită **rețea neuronală artificială** în interiorul unui computer și apoi să încercăm să o învățăm să rezolve probleme oferindu-i exemple. Acest proces este similar cu modul în care un copil nou-născut învață despre mediul său prin observații.
+Alternativ, putem încerca să modelăm cele mai simple elemente din creierul nostru — neuronii. Putem construi într-un computer o așa-numită **rețea neuronală artificială** și apoi să încercăm să o învățăm să rezolve probleme, oferindu-i exemple. Acest proces seamănă cu modul în care un copil nou-născut învață despre mediul înconjurător prin observație.
 
-✅ Faceți puțină cercetare despre cum învață bebelușii. Care sunt elementele de bază ale creierului unui bebeluș?
+✅ Faceți puțină cercetare despre modul în care învață bebelușii. Care sunt elementele de bază ale creierului unui bebeluș?
 
-> | Ce ziceți de ML?         |      |
+> | Dar ce se întâmplă cu învățarea automată?         |      |
 > |--------------|-----------|
-> | O parte a Inteligenței Artificiale care se bazează pe învățarea computerului să rezolve o problemă pe baza unor date se numește **Învățare Automată**. Nu vom analiza învățarea automată clasică în acest curs - vă recomandăm un curriculum separat [Machine Learning for Beginners](http://aka.ms/ml-beginners). |   ![ML pentru Începători](../../../../translated_images/ro/ml-for-beginners.9e4fed176fd5817d.webp)    |
+> | Partea inteligenței artificiale care se bazează pe învățarea computerului să rezolve o problemă folosind anumite date se numește **învățare automată**. În acest curs nu vom aborda învățarea automată clasică — vă recomandăm un [Curs de învățare automată pentru începători](http://aka.ms/ml-beginners) separat. |   ![Învățare automată pentru începători](../../../../translated_images/ro/ml-for-beginners.9e4fed176fd5817d.webp)    |
 
-## O Scurtă Istorie a AI
+## O scurtă istorie a IA
 
-Inteligența Artificială a început ca un domeniu la mijlocul secolului XX. Inițial, raționamentul simbolic a fost o abordare predominantă și a condus la o serie de succese importante, cum ar fi sistemele expert – programe de computer care puteau acționa ca un expert în unele domenii limitate de probleme. Cu toate acestea, a devenit curând clar că o astfel de abordare nu se scalează bine. Extragerea cunoștințelor de la un expert, reprezentarea lor într-un computer și menținerea bazei de cunoștințe exacte s-a dovedit a fi o sarcină foarte complexă și prea costisitoare pentru a fi practică în multe cazuri. Acest lucru a dus la așa-numita [Iarnă AI](https://en.wikipedia.org/wiki/AI_winter) în anii 1970.
+Inteligența artificială a apărut ca domeniu la mijlocul secolului al XX-lea. Inițial, raționamentul simbolic era o abordare predominantă și a dus la câteva succese importante, precum sistemele expert — programe de computer capabile să acționeze ca experți în anumite domenii restrânse. Totuși, în curând a devenit clar că această abordare nu se extinde bine. Extragerea cunoștințelor de la un expert, reprezentarea lor într-un computer și menținerea exactității bazei de cunoștințe s-au dovedit a fi sarcini foarte complexe și prea costisitoare pentru a fi practice în multe cazuri. Acest lucru a dus la așa-numita [iarnă a IA](https://en.wikipedia.org/wiki/AI_winter) din anii 1970.
 
-<img alt="Scurtă Istorie a AI" src="../../../../translated_images/ro/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
+<img alt="Brief History of AI" src="../../../../translated_images/ro/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
 
-> Imagine de [Dmitry Soshnikov](http://soshnikov.com)
+> Imagine realizată de [Dmitry Soshnikov](http://soshnikov.com)
 
-Pe măsură ce timpul a trecut, resursele de calcul au devenit mai ieftine și mai multe date au devenit disponibile, astfel încât abordările bazate pe rețele neuronale au început să demonstreze performanțe excelente în competiția cu oamenii în multe domenii, cum ar fi viziunea computerizată sau înțelegerea vorbirii. În ultimul deceniu, termenul Inteligență Artificială a fost folosit în mare parte ca sinonim pentru Rețele Neuronale, deoarece majoritatea succeselor AI despre care auzim se bazează pe acestea.
+Odată cu trecerea timpului, resursele de calcul s-au ieftinit și au devenit disponibile mai multe date, astfel că abordările bazate pe rețele neuronale au început să dea rezultate foarte bune, comparabile cu cele ale oamenilor, în multe domenii, precum viziunea computerizată și înțelegerea vorbirii. În ultimul deceniu, termenul inteligență artificială a fost folosit în mare parte ca sinonim pentru rețele neuronale, deoarece majoritatea succeselor IA despre care auzim se bazează pe acestea.
 
-Putem observa cum s-au schimbat abordările, de exemplu, în crearea unui program de computer care joacă șah:
+Putem observa schimbarea abordărilor, de exemplu, în crearea unui program de computer care joacă șah:
 
-* Programele de șah timpurii se bazau pe căutare – un program încerca explicit să estimeze mișcările posibile ale unui adversar pentru un anumit număr de mișcări viitoare și selecta o mișcare optimă pe baza poziției optime care poate fi atinsă în câteva mișcări. Acest lucru a dus la dezvoltarea așa-numitului algoritm de căutare [alpha-beta pruning](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning).
-* Strategiile de căutare funcționează bine spre sfârșitul jocului, unde spațiul de căutare este limitat de un număr mic de mișcări posibile. Cu toate acestea, la începutul jocului, spațiul de căutare este uriaș, iar algoritmul poate fi îmbunătățit prin învățarea din meciurile existente între jucători umani. Experimentele ulterioare au utilizat așa-numitul [raționament bazat pe cazuri](https://en.wikipedia.org/wiki/Case-based_reasoning), unde programul căuta cazuri în baza de cunoștințe foarte similare cu poziția curentă din joc.
-* Programele moderne care câștigă împotriva jucătorilor umani se bazează pe rețele neuronale și [învățare prin întărire](https://en.wikipedia.org/wiki/Reinforcement_learning), unde programele învață să joace exclusiv jucând mult timp împotriva lor însele și învățând din propriile greșeli – la fel cum fac oamenii când învață să joace șah. Totuși, un program de computer poate juca mult mai multe jocuri într-un timp mult mai scurt și, astfel, poate învăța mult mai repede.
+* Primele programe de șah se bazau pe căutare — programul încerca în mod explicit să estimeze mutările posibile ale adversarului pentru un anumit număr de mutări următoare și selecta o mutare optimă în funcție de cea mai bună poziție care putea fi obținută în câteva mutări. Acest lucru a dus la dezvoltarea așa-numitului algoritm de căutare cu [tăiere alfa-beta](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) .
+* Strategiile de căutare funcționează bine spre finalul partidei, când spațiul de căutare este limitat de numărul mic de mutări posibile. La începutul partidei, însă, spațiul de căutare este uriaș, iar algoritmul poate fi îmbunătățit prin învățarea din partidele jucate de oameni. Experimentele ulterioare au folosit așa-numitul [raționament bazat pe cazuri](https://en.wikipedia.org/wiki/Case-based_reasoning), prin care programul căuta în baza de cunoștințe cazuri foarte asemănătoare cu poziția curentă din partidă.
+* Programele moderne care înving jucători umani se bazează pe rețele neuronale și pe [învățarea prin recompensă](https://en.wikipedia.org/wiki/Reinforcement_learning), prin care programele învață să joace doar jucând mult timp împotriva lor însele și învățând din propriile greșeli — la fel cum fac oamenii când învață să joace șah. Totuși, un program de computer poate juca mult mai multe partide într-un timp mult mai scurt și, astfel, poate învăța mult mai repede.
 
-✅ Faceți puțină cercetare despre alte jocuri care au fost jucate de AI.
+✅ Faceți puțină cercetare despre alte jocuri în care a fost folosită IA.
 
-În mod similar, putem vedea cum s-a schimbat abordarea în crearea „programelor vorbitoare” (care ar putea trece testul Turing):
+În mod similar, putem vedea cum s-a schimbat abordarea folosită pentru crearea „programelor vorbitoare” (care ar putea trece testul Turing) :
 
-* Programele timpurii de acest tip, cum ar fi [Eliza](https://en.wikipedia.org/wiki/ELIZA), se bazau pe reguli gramaticale foarte simple și reformularea propoziției de intrare într-o întrebare.
-* Asistenții moderni, cum ar fi Cortana, Siri sau Google Assistant, sunt toate sisteme hibride care folosesc rețele neuronale pentru a converti vorbirea în text și a recunoaște intenția noastră, iar apoi utilizează un raționament sau algoritmi expliciți pentru a efectua acțiunile necesare.
-* În viitor, ne putem aștepta la un model complet bazat pe rețele neuronale care să gestioneze dialogul de unul singur. Familiile recente de rețele neuronale GPT și [Turing-NLG](https://www.microsoft.com/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft) arată un mare succes în acest sens.
+* Primele programe de acest fel, precum [Eliza](https://en.wikipedia.org/wiki/ELIZA), se bazau pe reguli gramaticale foarte simple și pe reformularea propoziției de intrare sub forma unei întrebări.
+* Asistenții vocali, precum Siri sau Alexa, sunt sisteme hibride. Ei folosesc rețele neuronale pentru a transforma vorbirea în text și pentru a ne recunoaște intențiile, apoi folosesc raționament sau algoritmi expliciți pentru a efectua acțiunile necesare. Produsele din acest domeniu se schimbă rapid: Microsoft a retras Cortana în 2023 și 2024, iar Google a început să înlocuiască Google Assistant cu Gemini pe telefoane în septembrie 2026.
+* Modelele lingvistice mari moderne pot genera dialoguri pe o mulțime de subiecte. Aplicațiile le pot combina cu instrumente sau alte componente, iar răspunsurile lor fluente pot fi totuși incorecte.
 
-<img alt="evoluția testului Turing" src="../../../../translated_images/ro/turing-test-evol.4184696701293ead.webp" width="70%"/>
-> Imagine de Dmitry Soshnikov, [fotografie](https://unsplash.com/photos/r8LmVbUKgns) de [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
+<img alt="the Turing test's evolution" src="../../../../translated_images/ro/turing-test-evol.4184696701293ead.webp" width="70%"/>
 
-## Cercetări recente în domeniul AI
+> Imagine realizată de Dmitry Soshnikov, [fotografie](https://unsplash.com/photos/r8LmVbUKgns) realizată de [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
 
-Creșterea semnificativă a cercetării în rețele neuronale a început în jurul anului 2010, când seturi de date publice mari au devenit disponibile. O colecție uriașă de imagini numită [ImageNet](https://en.wikipedia.org/wiki/ImageNet), care conține aproximativ 14 milioane de imagini adnotate, a dat naștere la [ImageNet Large Scale Visual Recognition Challenge](https://image-net.org/challenges/LSVRC/).
+## Cercetări recente în domeniul IA
+
+Creșterea enormă a cercetării în domeniul rețelelor neuronale a început în jurul anului 2010, când au început să devină disponibile seturi mari de date publice. O colecție uriașă de imagini numită [ImageNet](https://en.wikipedia.org/wiki/ImageNet), care conține aproximativ 14 milioane de imagini adnotate, a dus la apariția [Provocării ImageNet pentru recunoașterea vizuală la scară largă](https://image-net.org/challenges/LSVRC/).
 
 ![Acuratețea ILSVRC](../../../../lessons/1-Intro/images/ilsvrc.gif)
 
 > Imagine de [Dmitry Soshnikov](http://soshnikov.com)
 
-În 2012, [Rețelele Neuronale Convoluționale](../4-ComputerVision/07-ConvNets/README.md) au fost utilizate pentru prima dată în clasificarea imaginilor, ceea ce a dus la o scădere semnificativă a erorilor de clasificare (de la aproape 30% la 16,4%). În 2015, arhitectura ResNet de la Microsoft Research [a atins acuratețea la nivel uman](https://doi.org/10.1109/ICCV.2015.123).
+În 2012, [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) a demonstrat eficiența rețelelor neuronale profunde [convoluționale](../4-ComputerVision/07-ConvNets/README.md) în clasificarea ImageNet. Rețelele neuronale convoluționale fuseseră folosite pentru clasificarea imaginilor și înainte de 2012. În 2015, arhitectura ResNet a obținut o îmbunătățire suplimentară la testul de referință ImageNet pentru clasificarea imaginilor ([articolul despre ResNet](https://doi.org/10.1109/CVPR.2016.90)).
 
-De atunci, rețelele neuronale au demonstrat un comportament foarte eficient în multe sarcini:
+De atunci, rețelele neuronale au demonstrat performanțe foarte bune în multe sarcini:
 
 ---
 
-An | Paritate umană atinsă
+Anul | Comparații raportate cu performanța umană la testele de referință
 -----|--------
 2015 | [Clasificarea imaginilor](https://doi.org/10.1109/ICCV.2015.123)
 2016 | [Recunoașterea conversațională a vorbirii](https://arxiv.org/abs/1610.05256)
-2018 | [Traducerea automată a textelor](https://arxiv.org/abs/1803.05567) (chineză-engleză)
-2020 | [Generarea descrierilor pentru imagini](https://arxiv.org/abs/2009.13682)
+2018 | [Traducerea automată](https://arxiv.org/abs/1803.05567) (din chineză în engleză)
+2020 | [Descrierea imaginilor](https://arxiv.org/abs/2009.13682)
 
-În ultimii ani, am fost martori la succese uriașe cu modelele de limbaj de mari dimensiuni, cum ar fi BERT și GPT-3. Acest lucru s-a întâmplat în principal datorită faptului că există o cantitate mare de date text generale disponibile, care ne permit să antrenăm modele pentru a captura structura și sensul textelor, să le pre-antrenăm pe colecții generale de texte și apoi să specializăm aceste modele pentru sarcini mai specifice. Vom învăța mai multe despre [Procesarea Limbajului Natural](../5-NLP/README.md) mai târziu în acest curs.
+Aceste comparații se referă la anumite seturi de date, metode de evaluare și sarcini; ele nu înseamnă că un sistem se ridică la nivelul capacităților umane în orice situație.
+
+Modelele lingvistice mari, precum BERT și GPT, sunt antrenate pe colecții vaste de texte și pot fi adaptate pentru sarcini mai specifice. Rezultatele lor trebuie evaluate, mai ales atunci când greșelile pot provoca daune. Vom afla mai multe despre [Procesarea limbajului natural](../5-NLP/README.md) mai târziu în acest curs.
 
 ## 🚀 Provocare
 
-Fă un tur al internetului pentru a determina unde, în opinia ta, AI este utilizată cel mai eficient. Este într-o aplicație de hărți, un serviciu de conversie vorbire-text sau un joc video? Cercetează cum a fost construit sistemul.
+Explorează internetul pentru a determina unde, în opinia ta, este utilizată IA cu cea mai mare eficiență. Într-o aplicație de hărți, într-un serviciu de conversie a vorbirii în text sau într-un joc video? Cercetează cum a fost construit sistemul.
 
-## [Quiz post-lectură](https://ff-quizzes.netlify.app/en/ai/quiz/2)
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ai/quiz/2)
 
-## Recapitulare & Studiu individual
+## Recapitulare și studiu individual
 
-Recapitulează istoria AI și ML citind [această lecție](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Alege un element din schița de la începutul acelei lecții sau din aceasta și cercetează-l mai în profunzime pentru a înțelege contextul cultural care a influențat evoluția sa.
+Recapitulează istoria IA și a învățării automate citind [această lecție](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Alege un element din sketchnote-ul de la începutul acelei lecții sau al acesteia și cercetează-l mai în profunzime, pentru a înțelege contextul cultural care i-a influențat evoluția.
 
 **Temă**: [Game Jam](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de oameni. Nu ne asumăm responsabilitatea pentru neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

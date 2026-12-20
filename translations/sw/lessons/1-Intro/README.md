@@ -2,159 +2,162 @@
 
 ![Muhtasari wa maudhui ya Utangulizi wa AI katika mchoro](../../../../translated_images/sw/ai-intro.bf28d1ac4235881c.webp)
 
-> Mchoro na [Tomomi Imura](https://twitter.com/girlie_mac)
+> Mchoro wa maelezo uliotengenezwa na [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/1)
 
-**Akili Bandia** ni taaluma ya kisayansi ya kusisimua inayochunguza jinsi tunavyoweza kufanya kompyuta kuonyesha tabia ya akili, kwa mfano kufanya mambo ambayo binadamu ni wazuri kuyafanya.
+**Akili Bandia** (kwa kifupi AI) ni taaluma ya kisayansi yenye kusisimua inayochunguza jinsi tunavyoweza kufanya kompyuta zionyeshe tabia ya akili, kwa mfano, kufanya mambo ambayo binadamu wana uwezo mkubwa wa kuyafanya.
 
-Awali, kompyuta ziligunduliwa na [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) ili kufanya kazi na namba kwa kufuata utaratibu ulioelezwa vizuri - algorithimu. Kompyuta za kisasa, ingawa zimeendelea sana kuliko mfano wa awali uliopendekezwa katika karne ya 19, bado zinafuata wazo lile lile la hesabu zinazoongozwa. Kwa hivyo inawezekana kuipanga kompyuta kufanya jambo fulani ikiwa tunajua mlolongo halisi wa hatua tunazohitaji kuchukua ili kufanikisha lengo.
+Hapo awali, kompyuta zilibuniwa na [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) ili kufanya hesabu kwa kufuata utaratibu uliobainishwa vizuri—algoriti. Kompyuta za kisasa, ingawa zimeendelea sana kuliko muundo wa awali uliopendekezwa katika karne ya 19, bado hufuata wazo lilelile la hesabu zinazodhibitiwa. Kwa hiyo, inawezekana kuipa kompyuta programu ya kufanya jambo fulani ikiwa tunajua mfuatano kamili wa hatua zinazohitajika ili kufikia lengo.
 
 ![Picha ya mtu](../../../../translated_images/sw/dsh_age.d212a30d4e54fb5f.webp)
 
-> Picha na [Vickie Soshnikova](http://twitter.com/vickievalerie)
+> Picha imepigwa na [Vickie Soshnikova](http://twitter.com/vickievalerie)
 
-> ✅ Kufafanua umri wa mtu kutoka kwa picha yake ni kazi ambayo haiwezi kupangwa waziwazi, kwa sababu hatujui jinsi tunavyopata namba ndani ya akili zetu tunapofanya hivyo.
-
----
-
-Kuna baadhi ya kazi, hata hivyo, ambazo hatujui waziwazi jinsi ya kuzitatua. Fikiria kuamua umri wa mtu kutoka kwa picha yake. Tunajifunza kufanya hivyo kwa namna fulani, kwa sababu tumeona mifano mingi ya watu wa umri tofauti, lakini hatuwezi kueleza waziwazi jinsi tunavyofanya hivyo, wala hatuwezi kuipanga kompyuta kufanya hivyo. Hii ni aina ya kazi inayovutia **Akili Bandia** (AI kwa kifupi).
-
-✅ Fikiria baadhi ya kazi ambazo ungeweza kuhamishia kwa kompyuta ambazo zingefaidika na AI. Fikiria nyanja za fedha, tiba, na sanaa - nyanja hizi zinanufaikaje leo kutokana na AI?
-
-## AI Dhaifu vs. AI Nguvu
-
-AI Dhaifu | AI Nguvu
----------------------------------------|-------------------------------------
-AI dhaifu inahusu mifumo ya AI ambayo imeundwa na kufundishwa kwa kazi maalum au seti ndogo ya kazi.|AI Nguvu, au Akili Bandia ya Kijumla (AGI), inahusu mifumo ya AI yenye akili ya kiwango cha binadamu na uelewa.
-Mifumo hii ya AI si ya akili kwa ujumla; inang'aa katika kutekeleza kazi iliyofafanuliwa lakini haina uelewa wa kweli au ufahamu.|Mifumo hii ya AI ina uwezo wa kutekeleza kazi yoyote ya kiakili ambayo binadamu anaweza kufanya, kubadilika kwa nyanja tofauti, na kuwa na aina ya ufahamu au kujitambua.
-Mifano ya AI dhaifu ni pamoja na wasaidizi wa mtandaoni kama Siri au Alexa, algorithimu za mapendekezo zinazotumiwa na huduma za utiririshaji, na chatbots zilizoundwa kwa kazi maalum za huduma kwa wateja.|Kufanikisha AI Nguvu ni lengo la muda mrefu la utafiti wa AI na kungehitaji maendeleo ya mifumo ya AI inayoweza kufikiri, kujifunza, kuelewa, na kubadilika katika anuwai ya kazi na muktadha.
-AI dhaifu ni maalum sana na haina uwezo wa kiakili wa binadamu au uwezo wa kutatua matatizo kwa ujumla nje ya uwanja wake mdogo.|AI Nguvu kwa sasa ni dhana ya kinadharia, na hakuna mfumo wa AI ambao umefikia kiwango hiki cha akili ya kijumla.
-
-Kwa maelezo zaidi rejelea **[Akili Bandia ya Kijumla](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
-## Ufafanuzi wa Akili na Mtihani wa Turing
-
-Moja ya matatizo tunaposhughulikia neno **[Akili](https://en.wikipedia.org/wiki/Intelligence)** ni kwamba hakuna ufafanuzi wazi wa neno hili. Mtu anaweza kusema akili inahusiana na **fikra za dhahania**, au na **kujifahamu**, lakini hatuwezi kuifafanua ipasavyo.
-
-![Picha ya Paka](../../../../translated_images/sw/photo-cat.8c8e8fb760ffe457.webp)
-
-> [Picha](https://unsplash.com/photos/75715CVEJhI) na [Amber Kipp](https://unsplash.com/@sadmax) kutoka Unsplash
-
-Ili kuona utata wa neno *akili*, jaribu kujibu swali: "Je, paka ana akili?". Watu tofauti huwa na majibu tofauti kwa swali hili, kwa kuwa hakuna mtihani unaokubalika ulimwenguni kuthibitisha dai hilo ni kweli au si kweli. Na ikiwa unafikiri kuna - jaribu kumfanyisha paka wako mtihani wa IQ...
-
-✅ Fikiria kwa dakika moja jinsi unavyofafanua akili. Je, kunguru anayejua kutatua fumbo na kupata chakula ni mwenye akili? Je, mtoto ana akili?
+> ✅ Kukadiria umri wa mtu kutokana na picha ni vigumu kueleza kwa kutumia seti kamili ya kanuni zilizo wazi. Makadirio yanaweza kuwa si sahihi au kuwa na upendeleo, kwa hiyo hayapaswi kuchukuliwa kuwa umri uliothibitishwa wa mtu.
 
 ---
 
-Tunapozungumza kuhusu AGI tunahitaji kuwa na njia ya kujua ikiwa tumetengeneza mfumo wa kweli wenye akili. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) alipendekeza njia inayoitwa **[Mtihani wa Turing](https://en.wikipedia.org/wiki/Turing_test)**, ambayo pia hufanya kama ufafanuzi wa akili. Mtihani unalinganisha mfumo fulani na kitu chenye akili - binadamu halisi, na kwa sababu kulinganisha kiotomatiki kunaweza kupitishwa na programu ya kompyuta, tunatumia mwulizaji binadamu. Kwa hivyo, ikiwa binadamu hawezi kutofautisha kati ya mtu halisi na mfumo wa kompyuta katika mazungumzo ya maandishi - mfumo unachukuliwa kuwa na akili.
+Hata hivyo, kuna baadhi ya kazi ambazo ni vigumu kuziandikia kanuni kamili. Fikiria kukadiria umri wa mtu kutokana na picha. Badala ya kuandika kanuni kwa mkono, kompyuta inaweza kujifunza kutokana na picha nyingi zinazoambatana na umri sahihi. Mbinu hii huitwa **ujifunzaji wa mashine**, na utakutana nayo baadaye katika somo hili. Makadirio yake bado yanaweza yasiwe sahihi.
 
-> Chat-bot inayoitwa [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), iliyotengenezwa huko St.Petersburg, ilikaribia kupita mtihani wa Turing mnamo 2014 kwa kutumia ujanja wa tabia. Ilitangaza mapema kwamba ilikuwa mvulana wa Kiukreni mwenye umri wa miaka 13, jambo ambalo lingeweza kuelezea ukosefu wa maarifa na baadhi ya kasoro katika maandishi. Bot hiyo iliwashawishi 30% ya majaji kwamba ilikuwa binadamu baada ya mazungumzo ya dakika 5, kipimo ambacho Turing aliamini mashine ingeweza kupita kufikia mwaka 2000. Hata hivyo, mtu anapaswa kuelewa kwamba hii haionyeshi kuwa tumetengeneza mfumo wenye akili, au kwamba mfumo wa kompyuta umewadanganya waulizaji binadamu - mfumo haukuwadanganya binadamu, bali watengenezaji wa bot walifanya hivyo!
+✅ Fikiria baadhi ya kazi ambazo unaweza kukabidhi kwa kompyuta na ambazo zingefaidi kutokana na AI. Fikiria nyanja za fedha, tiba na sanaa—nyanja hizi zinafaidikaje na AI leo?
 
-✅ Je, umewahi kudanganywa na chat bot ukidhani unazungumza na binadamu? Ilikushawishi vipi?
+## AI Dhaifu dhidi ya AI Imara
 
-## Njia Tofauti za AI
-
-Ikiwa tunataka kompyuta itende kama binadamu, tunahitaji kwa namna fulani kuiga ndani ya kompyuta njia yetu ya kufikiri. Kwa hivyo, tunahitaji kujaribu kuelewa ni nini kinachomfanya binadamu kuwa na akili.
-
-> Ili kuweza kuprogramu akili ndani ya mashine, tunahitaji kuelewa jinsi michakato yetu ya kufanya maamuzi inavyofanya kazi. Ukijitafakari kidogo, utagundua kuwa kuna baadhi ya michakato inayotokea bila kufikiri – kwa mfano, tunaweza kutofautisha paka na mbwa bila kufikiria - wakati mingine inahusisha kufikiri.
-
-Kuna njia mbili zinazowezekana za kushughulikia tatizo hili:
-
-Njia ya Juu-Chini (Ufikiri wa Kimaumbo) | Njia ya Chini-Juu (Mitandao ya Neva)
+AI Dhaifu | AI Imara
 ---------------------------------------|-------------------------------------
-Njia ya juu-chini inaiga jinsi mtu anavyofikiri kutatua tatizo. Inahusisha kutoa **maarifa** kutoka kwa binadamu, na kuyaweka katika mfumo unaosomwa na kompyuta. Tunahitaji pia kuunda njia ya kuiga **ufikiri** ndani ya kompyuta. | Njia ya chini-juu inaiga muundo wa ubongo wa binadamu, unaojumuisha idadi kubwa ya vitengo rahisi vinavyoitwa **neva**. Kila neva hufanya kama wastani wa uzito wa pembejeo zake, na tunaweza kufundisha mtandao wa neva kutatua matatizo muhimu kwa kutoa **data ya mafunzo**.
+AI dhaifu inahusu mifumo ya AI iliyoundwa na kufunzwa kwa ajili ya kazi maalumu au seti finyu ya kazi.|AI Imara, au Akili Bandia ya Jumla (AGI), inahusu mifumo ya AI yenye akili na ufahamu wa kiwango cha binadamu.
+Mifumo hii ya AI inaweza kutekeleza kazi ilizoundwa au kufunzwa kufanya, mara nyingi kwa ustadi mkubwa, lakini hilo pekee halithibitishi kuwa ina akili ya jumla ya kiwango cha binadamu.|Ufafanuzi hutofautiana, lakini kwa ujumla AGI inahusu uwezo wa kujifunza na kutekeleza kazi mbalimbali za kiakili. Ufahamu ni suala tofauti linalojadiliwa, wala si sharti linalokubaliwa na wote.
+Mifano ya AI dhaifu ni pamoja na wasaidizi pepe kama Siri au Alexa, algoriti za mapendekezo zinazotumiwa na huduma za kutiririsha maudhui, na roboti za mazungumzo zilizoundwa kwa ajili ya kazi mahususi za huduma kwa wateja.|Kufanikisha AI Imara ni lengo la muda mrefu la utafiti wa AI, na kungehitaji kutengeneza mifumo ya AI inayoweza kufikiri, kujifunza, kuelewa na kuzoea kazi na miktadha mbalimbali.
+AI dhaifu ina utaalamu maalumu sana na haina uwezo wa kiakili unaofanana na wa binadamu au uwezo wa kutatua matatizo kwa ujumla nje ya eneo lake finyu.|AI Imara kwa sasa ni dhana ya kinadharia, na hakuna mfumo wa AI uliofikia kiwango hiki cha akili ya jumla.
 
-Kuna pia njia nyingine zinazowezekana za akili:
+Kwa maelezo zaidi, rejelea **[Akili Bandia ya Jumla](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
+## Ufafanuzi wa Akili na Jaribio la Turing
 
-* Njia ya **Kuibuka**, **Synergetic** au **wakala wengi** inategemea ukweli kwamba tabia ya akili ya hali ya juu inaweza kupatikana kwa mwingiliano wa idadi kubwa ya mawakala rahisi. Kulingana na [cybernetics ya mageuzi](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics), akili inaweza *kuibuka* kutoka kwa tabia rahisi zaidi, ya kujibu katika mchakato wa *mpito wa metasystem*.
+Mojawapo ya matatizo yanayojitokeza tunaposhughulikia neno **[Akili](https://en.wikipedia.org/wiki/Intelligence)** ni kwamba halina ufafanuzi ulio wazi. Mtu anaweza kusema kuwa akili inahusiana na **fikra dhahania**, au **kujitambua**, lakini hatuwezi kuifafanua ipasavyo.
 
-* Njia ya **Mageuzi**, au **algorithimu ya kijenetiki** ni mchakato wa uboreshaji unaotegemea kanuni za mageuzi.
+![Picha ya paka](../../../../translated_images/sw/photo-cat.8c8e8fb760ffe457.webp)
 
-Tutazingatia njia hizo baadaye katika kozi, lakini kwa sasa tutazingatia mwelekeo kuu mbili: juu-chini na chini-juu.
+> [Picha](https://unsplash.com/photos/75715CVEJhI) imepigwa na [Amber Kipp](https://unsplash.com/@sadmax) kutoka Unsplash
 
-### Njia ya Juu-Chini
+Ili kuona utata wa neno *akili*, jaribu kujibu swali hili: "Je, paka ana akili?" Watu tofauti huwa na majibu tofauti kwa swali hili, kwa kuwa hakuna kipimo kinachokubaliwa na wote cha kuthibitisha kama dai hilo ni kweli au la. Na kama unafikiri kipo—jaribu kumpima paka wako kwa kipimo cha IQ...
 
-Katika **njia ya juu-chini**, tunajaribu kuiga ufikiri wetu. Kwa sababu tunaweza kufuata mawazo yetu tunapofikiri, tunaweza kujaribu kuhalalisha mchakato huu na kuuprogramu ndani ya kompyuta. Hii inaitwa **ufikiri wa kimaumbo**.
+✅ Tafakari kwa dakika moja kuhusu jinsi unavyofafanua akili. Je, kunguru anayeweza kutatua fumbo la njia na kupata chakula ana akili? Je, mtoto ana akili?
 
-Watu huwa na baadhi ya sheria ndani ya akili zao zinazowaongoza katika michakato ya kufanya maamuzi. Kwa mfano, daktari anapogundua ugonjwa wa mgonjwa, anaweza kugundua kuwa mtu ana homa, na hivyo kunaweza kuwa na uvimbe unaoendelea ndani ya mwili. Kwa kutumia seti kubwa ya sheria kwa tatizo maalum daktari anaweza kufikia utambuzi wa mwisho.
+---
 
-Njia hii inategemea sana **uwakilishi wa maarifa** na **ufikiri**. Kutoa maarifa kutoka kwa mtaalamu wa binadamu inaweza kuwa sehemu ngumu zaidi, kwa sababu daktari mara nyingi hajui hasa kwa nini anafikia utambuzi fulani. Wakati mwingine suluhisho hujitokeza tu ndani ya akili yake bila kufikiri waziwazi. Baadhi ya kazi, kama vile kuamua umri wa mtu kutoka kwa picha, haziwezi kabisa kupunguzwa hadi kudhibiti maarifa.
+Wanapojadili AGI, watafiti huzingatia jinsi ya kutathmini uwezo wa mfumo. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) alipendekeza mchezo wa kuiga, ambao sasa kwa kawaida huitwa **[Jaribio la Turing](https://en.wikipedia.org/wiki/Turing_test)**. Katika toleo moja, mwamuzi binadamu hutumia mazungumzo ya maandishi kujaribu kutofautisha kompyuta na mtu. Matokeo hupima utendaji katika mazingira hayo; yenyewe hayathibitishi akili ya jumla au ufahamu.
 
-### Njia ya Chini-Juu
+> Roboti ya mazungumzo iitwayo [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), iliyotengenezwa huko St.Petersburg, ilikaribia kufaulu Jaribio la Turing mwaka 2014 kwa kutumia ujanja wa kuigiza mhusika. Tangu mwanzo ilijitambulisha kuwa mvulana wa Kiukreni mwenye umri wa miaka 13, jambo ambalo lingeweza kueleza ukosefu wake wa maarifa na baadhi ya hitilafu katika maandishi. Roboti hiyo iliwashawishi 30% ya waamuzi kuwa ilikuwa binadamu baada ya mazungumzo ya dakika 5—kipimo ambacho Turing aliamini mashine ingeweza kufaulu kufikia mwaka 2000. Hata hivyo, ni muhimu kuelewa kwamba hili halionyeshi kuwa tumeunda mfumo wenye akili, wala kwamba mfumo wa kompyuta umemdanganya mhoji binadamu—mfumo haukuwadanganya binadamu; bali waundaji wa roboti ndio waliowadanganya!
 
-Vinginevyo, tunaweza kujaribu kuiga vipengele rahisi zaidi ndani ya ubongo wetu – neva. Tunaweza kuunda mtandao wa neva bandia ndani ya kompyuta, na kisha kujaribu kuufundisha kutatua matatizo kwa kutoa mifano. Mchakato huu ni sawa na jinsi mtoto mchanga anavyojifunza kuhusu mazingira yake kwa kufanya uchunguzi.
+✅ Je, umewahi kudanganywa na roboti ya mazungumzo ukadhani unazungumza na binadamu? Ilikushawishije?
+
+## Mbinu Tofauti za AI
+
+Ikiwa tunataka kompyuta itende kama binadamu, tunahitaji kwa namna fulani kuiga ndani ya kompyuta jinsi tunavyofikiri. Kwa hiyo, tunahitaji kujaribu kuelewa ni nini kinachomfanya binadamu awe na akili.
+
+> Ili kuweza kupanga akili ndani ya mashine, tunahitaji kuelewa jinsi michakato yetu wenyewe ya kufanya maamuzi inavyofanya kazi. Ukijitafakari kidogo, utatambua kuwa baadhi ya michakato hutokea bila sisi kutambua—kwa mfano, tunaweza kutofautisha paka na mbwa bila kufikiri juu yake—ilhali mingine huhusisha hoja.
+
+Kuna mbinu mbili zinazowezekana za kushughulikia tatizo hili:
+
+Mbinu ya Juu kwenda Chini (Hoja za Kimaumbo) | Mbinu ya Chini kwenda Juu (Mitandao ya Neva)
+---------------------------------------|-------------------------------------
+Mbinu ya juu kwenda chini huiga jinsi mtu anavyofikiri ili kutatua tatizo. Huhusisha kutoa **maarifa** kutoka kwa binadamu na kuyaeleza kwa namna inayoweza kusomwa na kompyuta. Pia tunahitaji kubuni njia ya kuiga **ufikiri** ndani ya kompyuta. | Mbinu ya chini kwenda juu huiga muundo wa ubongo wa binadamu, unaojumuisha idadi kubwa ya vitengo rahisi vinavyoitwa **neva**. Kila neva hufanya kazi kama wastani wenye uzani wa viingizo vyake, na tunaweza kufunza mtandao wa neva kutatua matatizo yenye manufaa kwa kuupa **data ya mafunzo**.
+
+Pia kuna mbinu nyingine zinazowezekana za akili:
+
+* Mbinu **Inayojitokeza**, **ya Ushirikiano** au **ya mawakala wengi** hutegemea ukweli kwamba tabia changamano yenye akili inaweza kupatikana kutokana na mwingiliano wa idadi kubwa ya mawakala rahisi. Kulingana na [sibernetiki ya mageuzi](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics), akili inaweza *kujitokeza* kutokana na tabia rahisi zaidi za kuitikia, katika mchakato wa *mabadiliko ya mfumo-jumuishi*.
+
+* Mbinu **ya Mageuzi**, au **algoriti ya kijeni** ni mchakato wa uboreshaji unaotegemea kanuni za mageuzi.
+
+Tutazichunguza mbinu hizo baadaye katika kozi hii, lakini kwa sasa tutaangazia mielekeo miwili mikuu: kutoka juu kwenda chini na kutoka chini kwenda juu.
+
+### Mbinu ya Juu kwenda Chini
+
+Katika **mbinu ya juu kwenda chini**, tunajaribu kuiga ufikiri wetu. Kwa kuwa tunaweza kufuatilia mawazo yetu tunapofikiri, tunaweza kujaribu kuuweka mchakato huu katika umbo rasmi na kuupangia ndani ya kompyuta. Hii huitwa **ufikiri wa kimaumbo**.
+
+Watu huwa na kanuni fulani akilini zinazowaongoza katika michakato yao ya kufanya maamuzi. Kwa mfano, daktari anapomchunguza mgonjwa, anaweza kutambua kuwa mtu huyo ana homa, na hivyo huenda kuna uvimbe mwilini. Kwa kutumia seti kubwa ya kanuni kwa tatizo mahususi, daktari anaweza kufikia utambuzi wa mwisho.
+
+Mbinu hii hutegemea sana **uwakilishaji wa maarifa** na **ufikiri**. Kutoa maarifa kutoka kwa mtaalamu binadamu kunaweza kuwa kugumu kwa sababu watu hawawezi kueleza kila hatua ya uamuzi kila wakati. Kwa kazi kama kukadiria umri kutokana na picha, kuandika seti kamili na ya kuaminika ya kanuni kunaweza kuwa changamoto kubwa hasa.
+
+### Mbinu ya Chini kwenda Juu
+
+Badala yake, tunaweza kujaribu kuiga vipengele rahisi zaidi vilivyo ndani ya ubongo wetu—neva. Tunaweza kujenga kinachoitwa **mtandao wa neva bandia** ndani ya kompyuta, kisha kujaribu kuufundisha kutatua matatizo kwa kuupa mifano. Mchakato huu unafanana na jinsi mtoto mchanga anavyojifunza kuhusu mazingira yake kwa kufanya uchunguzi.
 
 ✅ Fanya utafiti kidogo kuhusu jinsi watoto wachanga wanavyojifunza. Ni vipengele gani vya msingi vya ubongo wa mtoto?
 
-> | Je, kuhusu ML?         |      |
+> | Vipi kuhusu ML?         |      |
 > |--------------|-----------|
-> | Sehemu ya Akili Bandia inayotegemea kompyuta kujifunza kutatua tatizo kwa msingi wa data fulani inaitwa **Machine Learning**. Hatutazingatia ujifunzaji wa mashine wa kawaida katika kozi hii - tunakuelekeza kwenye mtaala tofauti wa [Machine Learning for Beginners](http://aka.ms/ml-beginners). |   ![ML for Beginners](../../../../translated_images/sw/ml-for-beginners.9e4fed176fd5817d.webp)    |
+> | Sehemu ya Akili Bandia inayotegemea kompyuta kujifunza kutatua tatizo kwa kutumia data fulani huitwa **Ujifunzaji wa Mashine**. Hatutajifunza ujifunzaji wa mashine wa kawaida katika kozi hii—tunapendekeza utumie mtaala tofauti wa [Ujifunzaji wa Mashine kwa Wanaoanza](http://aka.ms/ml-beginners) . |   ![ML kwa Wanaoanza](../../../../translated_images/sw/ml-for-beginners.9e4fed176fd5817d.webp)    |
 
 ## Historia Fupi ya AI
 
-Akili Bandia ilianza kama uwanja katikati ya karne ya ishirini. Awali, ufikiri wa kimaumbo ulikuwa njia maarufu, na ulisababisha mafanikio kadhaa muhimu, kama vile mifumo ya wataalamu – programu za kompyuta ambazo ziliweza kutenda kama mtaalamu katika baadhi ya maeneo ya tatizo yaliyopunguzwa. Hata hivyo, hivi karibuni ilibainika kuwa njia hiyo haipimi vizuri. Kutoa maarifa kutoka kwa mtaalamu, kuyaweka katika kompyuta, na kuweka msingi wa maarifa sahihi inageuka kuwa kazi ngumu sana, na ghali sana kuwa ya vitendo katika hali nyingi. Hii ilisababisha kile kinachoitwa [Majira ya Baridi ya AI](https://en.wikipedia.org/wiki/AI_winter) katika miaka ya 1970.
+Akili Bandia ilianza kuwa taaluma katikati ya karne ya ishirini. Mwanzoni, mbinu iliyotumika sana ilikuwa ufikiri wa kimaumbo, na ilisababisha mafanikio kadhaa muhimu, kama vile mifumo ya kitaalamu—programu za kompyuta zilizoweza kutenda kama wataalamu katika maeneo fulani finyu ya matatizo. Hata hivyo, punde ikawa wazi kuwa mbinu hiyo haiwezi kupanuliwa kwa urahisi. Kutoa maarifa kutoka kwa mtaalamu, kuyaeleza ndani ya kompyuta na kuhakikisha hifadhidata hiyo ya maarifa inasalia sahihi kuligeuka kuwa kazi changamano sana, na ghali mno kuweza kutumika katika hali nyingi. Hili lilisababisha kile kinachoitwa [Kipindi cha Majira ya Baridi ya AI](https://en.wikipedia.org/wiki/AI_winter) katika miaka ya 1970.
 
-<img alt="Historia Fupi ya AI" src="../../../../translated_images/sw/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
+<img alt="Brief History of AI" src="../../../../translated_images/sw/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
 
 > Picha na [Dmitry Soshnikov](http://soshnikov.com)
 
-Kadri muda ulivyopita, rasilimali za kompyuta zikawa nafuu, na data zaidi ikapatikana, hivyo njia za mitandao ya neva zilianza kuonyesha utendaji mzuri katika kushindana na binadamu katika maeneo mengi, kama vile maono ya kompyuta au uelewa wa hotuba. Katika muongo uliopita, neno Akili Bandia limekuwa likitumika zaidi kama kisawe cha Mitandao ya Neva, kwa sababu mafanikio mengi ya AI tunayosikia kuhusu yanategemea mitandao hiyo.
+Kadiri muda ulivyopita, rasilimali za kompyuta zilipungua bei na data zaidi ikapatikana, hivyo mbinu za mitandao ya neva zilianza kuonyesha matokeo bora katika kushindana na binadamu katika maeneo mengi, kama vile uchanganuzi wa picha za kompyuta au uelewaji wa matamshi. Katika miaka kumi iliyopita, neno Akili Bandia limetumiwa zaidi kama kisawe cha Mitandao ya Neva, kwa sababu mafanikio mengi ya AI tunayosikia kuyahusu yanategemea mitandao hiyo.
 
-Tunaweza kuona jinsi njia zilivyobadilika, kwa mfano, katika kuunda programu ya kompyuta inayocheza chess:
+Tunaweza kuona jinsi mbinu zilivyobadilika, kwa mfano, katika uundaji wa programu ya kompyuta ya kucheza chess:
 
-* Programu za chess za awali zilitegemea utafutaji – programu ilijaribu waziwazi kukadiria hatua zinazowezekana za mpinzani kwa idadi fulani ya hatua zijazo, na kuchagua hatua bora kulingana na nafasi bora inayoweza kupatikana katika hatua chache. Hii ilisababisha maendeleo ya algorithimu ya utafutaji inayoitwa [alpha-beta pruning](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning).
-* Mikakati ya utafutaji hufanya kazi vizuri kuelekea mwisho wa mchezo, ambapo nafasi ya utafutaji imepunguzwa na idadi ndogo ya hatua zinazowezekana. Hata hivyo, mwanzoni mwa mchezo, nafasi ya utafutaji ni kubwa, na algorithimu inaweza kuboreshwa kwa kujifunza kutoka kwa mechi zilizopo kati ya wachezaji wa binadamu. Majaribio ya baadaye yalitumia kile kinachoitwa [case-based reasoning](https://en.wikipedia.org/wiki/Case-based_reasoning), ambapo programu ilitafuta kesi katika msingi wa maarifa zinazofanana sana na nafasi ya sasa katika mchezo.
-* Programu za kisasa zinazoshinda wachezaji wa binadamu zinategemea mitandao ya neva na [ujifunzaji wa kuimarisha](https://en.wikipedia.org/wiki/Reinforcement_learning), ambapo programu hujifunza kucheza kwa kucheza muda mrefu dhidi ya yenyewe na kujifunza kutokana na makosa yake – kama binadamu wanavyofanya wanapojifunza kucheza chess. Hata hivyo, programu ya kompyuta inaweza kucheza michezo mingi zaidi kwa muda mfupi zaidi, na hivyo inaweza kujifunza haraka zaidi.
+* Programu za awali za chess zilitegemea utafutaji—programu ilijaribu waziwazi kukadiria hatua ambazo mpinzani angeweza kucheza katika idadi fulani ya hatua zinazofuata, kisha ikachagua hatua bora kulingana na nafasi bora inayoweza kufikiwa baada ya hatua chache. Hili lilisababisha kubuniwa kwa algoriti ya utafutaji iitwayo [upunguzaji wa alpha-beta](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) .
+* Mikakati ya utafutaji hufanya kazi vizuri kuelekea mwisho wa mchezo, ambapo nafasi ya utafutaji hupunguzwa na idadi ndogo ya hatua zinazowezekana. Hata hivyo, mwanzoni mwa mchezo nafasi ya utafutaji ni kubwa sana, na algoriti inaweza kuboreshwa kwa kujifunza kutokana na mechi zilizochezwa kati ya binadamu. Majaribio yaliyofuata yalitumia kile kinachoitwa [ufikiri unaotegemea visa](https://en.wikipedia.org/wiki/Case-based_reasoning), ambapo programu ilitafuta katika hifadhidata ya maarifa visa vinavyofanana sana na nafasi ya sasa kwenye mchezo.
+* Programu za kisasa zinazowashinda wachezaji binadamu hutegemea mitandao ya neva na [ujifunzaji wa kuimarisha](https://en.wikipedia.org/wiki/Reinforcement_learning), ambapo programu hujifunza kucheza kwa kucheza yenyewe kwa muda mrefu na kujifunza kutokana na makosa yake—kama binadamu wanavyofanya wanapojifunza kucheza chess. Hata hivyo, programu ya kompyuta inaweza kucheza michezo mingi zaidi kwa muda mfupi zaidi, hivyo inaweza kujifunza kwa kasi zaidi.
 
 ✅ Fanya utafiti kidogo kuhusu michezo mingine ambayo imechezwa na AI.
 
-Vivyo hivyo, tunaweza kuona jinsi mbinu za kuunda “programu zinazozungumza” (ambazo zinaweza kupita mtihani wa Turing) zilivyobadilika:
+Vivyo hivyo, tunaweza kuona jinsi mbinu za kuunda “programu zinazozungumza” (ambazo huenda zikafaulu Jaribio la Turing) zilivyobadilika:
 
-* Programu za awali za aina hii kama [Eliza](https://en.wikipedia.org/wiki/ELIZA), zilitegemea sheria rahisi sana za kisarufi na uundaji upya wa sentensi ya pembejeo kuwa swali.
-* Wasaidizi wa kisasa, kama Cortana, Siri au Google Assistant ni mifumo mseto inayotumia Mitandao ya Neva kubadilisha hotuba kuwa maandishi na kutambua nia yetu, na kisha kutumia baadhi ya ufikiri au algorithimu wazi kutekeleza vitendo vinavyohitajika.
-* Katika siku zijazo, tunaweza kutarajia mfano kamili unaotegemea neva kushughulikia mazungumzo yenyewe. Familia ya hivi karibuni ya mitandao ya neva ya GPT na [Turing-NLG](https://www.microsoft.com/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft) inaonyesha mafanikio makubwa katika hili.
+* Programu za awali za aina hii, kama vile [Eliza](https://en.wikipedia.org/wiki/ELIZA), zilitumia kanuni rahisi sana za sarufi na kubadilisha sentensi ya ingizo kuwa swali.
+* Wasaidizi wa sauti, kama Siri au Alexa, ni mifumo mseto. Hutumia mitandao ya neva kubadilisha matamshi kuwa maandishi na kutambua nia yetu, kisha hutumia aina fulani ya ufikiri au algoriti dhahiri kutekeleza vitendo vinavyohitajika. Bidhaa katika eneo hili hubadilika haraka: Microsoft ilistaafisha Cortana mwaka 2023 na 2024, na Google ilianza kubadilisha Google Assistant kwa Gemini kwenye simu mnamo Septemba 2026.
+* Miundo mikubwa ya kisasa ya lugha inaweza kuzalisha mazungumzo kuhusu mada nyingi. Programu zinaweza kuiunganisha na zana au vipengele vingine, lakini majibu yake fasaha bado yanaweza kuwa si sahihi.
 
-<img alt="mabadiliko ya mtihani wa Turing" src="../../../../translated_images/sw/turing-test-evol.4184696701293ead.webp" width="70%"/>
-> Picha na Dmitry Soshnikov, [picha](https://unsplash.com/photos/r8LmVbUKgns) na [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
+<img alt="the Turing test's evolution" src="../../../../translated_images/sw/turing-test-evol.4184696701293ead.webp" width="70%"/>
+
+> Picha na Dmitry Soshnikov, [picha](https://unsplash.com/photos/r8LmVbUKgns) imepigwa na [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
 
 ## Utafiti wa Hivi Karibuni wa AI
 
-Ukuaji mkubwa wa hivi karibuni katika utafiti wa mitandao ya neva ulianza karibu mwaka 2010, wakati seti kubwa za data za umma zilipoanza kupatikana. Mkusanyiko mkubwa wa picha unaoitwa [ImageNet](https://en.wikipedia.org/wiki/ImageNet), ambao una takriban picha milioni 14 zilizo na maelezo, ulizaa [ImageNet Large Scale Visual Recognition Challenge](https://image-net.org/challenges/LSVRC/).
+Ukuaji mkubwa wa hivi karibuni katika utafiti wa mitandao ya neva ulianza karibu mwaka 2010, wakati seti kubwa za data za umma zilipoanza kupatikana. Mkusanyiko mkubwa wa picha unaoitwa [ImageNet](https://en.wikipedia.org/wiki/ImageNet), ambao una takriban picha milioni 14 zilizoainishwa, ulisababisha kuanzishwa kwa [Changamoto ya Utambuzi wa Picha kwa Kiwango Kikubwa ya ImageNet](https://image-net.org/challenges/LSVRC/).
 
 ![Usahihi wa ILSVRC](../../../../lessons/1-Intro/images/ilsvrc.gif)
 
 > Picha na [Dmitry Soshnikov](http://soshnikov.com)
 
-Mnamo 2012, [Mitandao ya Neva ya Convolutional](../4-ComputerVision/07-ConvNets/README.md) ilitumiwa kwa mara ya kwanza katika uainishaji wa picha, jambo ambalo lilisababisha kupungua kwa makosa ya uainishaji (kutoka karibu 30% hadi 16.4%). Mnamo 2015, usanifu wa ResNet kutoka Microsoft Research [ulifanikisha usahihi wa kiwango cha binadamu](https://doi.org/10.1109/ICCV.2015.123).
+Mwaka 2012, [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) ilionyesha ufanisi wa mitandao ya neva ya kina ya [konvolusheni](../4-ComputerVision/07-ConvNets/README.md) kwenye uainishaji wa ImageNet. CNN zilikuwa zimetumika kwa uainishaji wa picha hata kabla ya 2012. Mnamo 2015, usanifu wa ResNet ulipata uboreshaji zaidi katika kipimo cha ulinganishaji cha uainishaji wa ImageNet ([makala kuhusu ResNet](https://doi.org/10.1109/CVPR.2016.90)).
 
-Tangu wakati huo, Mitandao ya Neva imeonyesha mafanikio makubwa katika kazi nyingi:
+Tangu wakati huo, mitandao ya neva imeonyesha utendaji wenye mafanikio makubwa katika kazi nyingi:
 
 ---
 
-Mwaka | Usawa wa Binadamu Umefikiwa
+Mwaka | Ulinganisho wa utendaji na binadamu ulioripotiwa
 -----|--------
 2015 | [Uainishaji wa Picha](https://doi.org/10.1109/ICCV.2015.123)
-2016 | [Utambuzi wa Hotuba ya Mazungumzo](https://arxiv.org/abs/1610.05256)
-2018 | [Tafsiri ya Mashine Moja kwa Moja](https://arxiv.org/abs/1803.05567) (Kichina hadi Kiingereza)
-2020 | [Uwekaji Maelezo ya Picha](https://arxiv.org/abs/2009.13682)
+2016 | [Utambuzi wa Usemi wa Mazungumzo](https://arxiv.org/abs/1610.05256)
+2018 | [Tafsiri ya Mashine ya Kiotomatiki](https://arxiv.org/abs/1803.05567) (Kutoka Kichina hadi Kiingereza)
+2020 | [Uandishi wa Maelezo ya Picha](https://arxiv.org/abs/2009.13682)
 
-Katika miaka michache iliyopita tumeshuhudia mafanikio makubwa na mifano mikubwa ya lugha, kama BERT na GPT-3. Hii ilitokea hasa kwa sababu kuna data nyingi za maandishi ya jumla zinazopatikana ambazo zinaturuhusu kufundisha mifano ili kuelewa muundo na maana ya maandishi, kuwafundisha awali kwenye makusanyo ya maandishi ya jumla, na kisha kuiboresha mifano hiyo kwa kazi maalum zaidi. Tutajifunza zaidi kuhusu [Usindikaji wa Lugha Asilia](../5-NLP/README.md) baadaye katika kozi hii.
+Ulinganisho huu unahusu seti mahususi za data, mbinu za tathmini na kazi mahususi; haumaanishi kuwa mfumo una uwezo sawa na binadamu katika kila hali.
+
+Miundo mikubwa ya lugha, kama vile BERT na GPT, hufunzwa kwa kutumia mikusanyo mikubwa ya maandishi na inaweza kubadilishwa ili kutekeleza kazi mahususi zaidi. Matokeo yake yanahitaji kutathminiwa, hasa pale ambapo makosa yanaweza kusababisha madhara. Tutajifunza zaidi kuhusu [Uchakataji wa Lugha Asilia](../5-NLP/README.md) baadaye katika kozi hii.
 
 ## 🚀 Changamoto
 
-Fanya ziara ya mtandao ili kubaini wapi, kwa maoni yako, AI inatumiwa kwa ufanisi zaidi. Je, ni katika programu ya Ramani, au huduma ya hotuba-kwa-maandishi au mchezo wa video? Tafiti jinsi mfumo huo ulivyojengwa.
+Fanya ziara kwenye intaneti ili kubaini, kwa maoni yako, ni wapi AI inatumiwa kwa ufanisi zaidi. Je, ni katika programu ya ramani, huduma ya kubadilisha usemi kuwa maandishi, au mchezo wa video? Chunguza jinsi mfumo huo ulivyoundwa.
 
 ## [Jaribio baada ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/2)
 
-## Mapitio na Kujisomea
+## Marudio na Kujisomea
 
-Pitia historia ya AI na ML kwa kusoma [somo hili](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Chukua kipengele kutoka kwenye sketchnote mwanzoni mwa somo hilo au hili na kifanyie utafiti kwa kina ili kuelewa muktadha wa kitamaduni uliosaidia mabadiliko yake.
+Pitia historia ya AI na ML kwa kusoma [somo hili](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Chagua kipengele kutoka kwenye mchoro wa muhtasari ulio juu ya somo hilo au hili, kisha ukichunguze kwa undani zaidi ili kuelewa muktadha wa kitamaduni ulioathiri mageuzi yake.
 
-**Kazi**: [Game Jam](assignment.md)
+**Zoezi la kufanya**: [Game Jam](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

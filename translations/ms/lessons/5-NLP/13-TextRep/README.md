@@ -1,53 +1,53 @@
-# Mewakili Teks sebagai Tensor
+# Mewakilkan Teks sebagai Tensor
 
-## [Kuiz Pra-Kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/25)
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/25)
 
 ## Pengelasan Teks
 
-Sepanjang bahagian pertama seksyen ini, kita akan memberi tumpuan kepada tugas **pengelasan teks**. Kita akan menggunakan Dataset [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset), yang mengandungi artikel berita seperti berikut:
+Sepanjang bahagian pertama seksyen ini, kita akan menumpukan perhatian pada **tugas pengelasan teks** . Kita akan menggunakan [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) Dataset, yang mengandungi artikel berita seperti yang berikut:
 
-* Kategori: Sci/Tech
-* Tajuk: Ky. Company Wins Grant to Study Peptides (AP)
-* Kandungan: AP - Sebuah syarikat yang diasaskan oleh penyelidik kimia di Universiti Louisville memenangi geran untuk membangunkan...
+* Kategori: Sains/Teknologi
+* Tajuk: Syarikat di Ky. Memenangi Geran untuk Mengkaji Peptida (AP)
+* Isi: AP - Sebuah syarikat yang diasaskan oleh penyelidik kimia di University of Louisville memenangi geran untuk membangunkan...
 
-Matlamat kita adalah untuk mengelaskan item berita ke dalam salah satu kategori berdasarkan teks.
+Matlamat kita adalah untuk mengelaskan item berita itu ke dalam salah satu kategori berdasarkan teks.
 
-## Mewakili teks
+## Mewakilkan teks
 
-Jika kita ingin menyelesaikan tugas Pemprosesan Bahasa Semula Jadi (NLP) dengan rangkaian neural, kita memerlukan cara untuk mewakili teks sebagai tensor. Komputer sudah mewakili watak teks sebagai nombor yang memetakan kepada fon pada skrin anda menggunakan pengekodan seperti ASCII atau UTF-8.
+Jika kita mahu menyelesaikan tugasan Pemprosesan Bahasa Semula Jadi (NLP) dengan rangkaian neural, kita memerlukan suatu cara untuk mewakilkan teks sebagai tensor. Komputer sudah pun mewakilkan aksara teks sebagai nombor yang dipadankan dengan fon pada skrin anda menggunakan pengekodan seperti ASCII atau UTF-8.
 
-<img alt="Imej menunjukkan diagram pemetaan watak kepada perwakilan ASCII dan binari" src="../../../../../translated_images/ms/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
+<img alt="Image showing diagram mapping a character to an ASCII and binary representation" src="../../../../../translated_images/ms/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
 
 > [Sumber imej](https://www.seobility.net/en/wiki/ASCII)
 
-Sebagai manusia, kita memahami apa yang setiap huruf **wakili**, dan bagaimana semua watak bergabung untuk membentuk perkataan dalam ayat. Walau bagaimanapun, komputer sendiri tidak mempunyai pemahaman sedemikian, dan rangkaian neural perlu belajar makna semasa latihan.
+Sebagai manusia, kita memahami maksud setiap huruf **mewakili**, dan cara semua aksara bergabung untuk membentuk perkataan dalam ayat. Walau bagaimanapun, komputer sendiri tidak mempunyai pemahaman sedemikian, dan rangkaian neural perlu mempelajari makna semasa latihan.
 
-Oleh itu, kita boleh menggunakan pendekatan yang berbeza semasa mewakili teks:
+Oleh itu, kita boleh menggunakan pendekatan yang berbeza semasa mewakilkan teks:
 
-* **Perwakilan peringkat watak**, apabila kita mewakili teks dengan menganggap setiap watak sebagai nombor. Memandangkan kita mempunyai *C* watak yang berbeza dalam korpus teks kita, perkataan *Hello* akan diwakili oleh tensor 5x*C*. Setiap huruf akan sepadan dengan lajur tensor dalam pengekodan satu-haba.
-* **Perwakilan peringkat perkataan**, di mana kita mencipta **perbendaharaan kata** semua perkataan dalam teks kita, dan kemudian mewakili perkataan menggunakan pengekodan satu-haba. Pendekatan ini agak lebih baik, kerana setiap huruf secara sendiri tidak mempunyai banyak makna, dan dengan menggunakan konsep semantik peringkat tinggi - perkataan - kita mempermudahkan tugas untuk rangkaian neural. Walau bagaimanapun, memandangkan saiz kamus yang besar, kita perlu menangani tensor jarang berdimensi tinggi.
+* **Perwakilan pada aras aksara**, apabila kita mewakilkan teks dengan menganggap setiap aksara sebagai nombor. Jika kita mempunyai *C* aksara yang berbeza dalam korpus teks kita, perkataan *Hello* akan diwakilkan sebagai tensor 5x*C* . Setiap huruf akan bersamaan dengan satu lajur tensor dalam pengekodan one-hot.
+* **Perwakilan pada aras perkataan**, yang dengannya kita mencipta **perbendaharaan kata** yang mengandungi semua perkataan dalam teks kita, kemudian mewakilkan perkataan menggunakan pengekodan one-hot. Pendekatan ini agak lebih baik kerana setiap huruf secara bersendirian tidak begitu bermakna, maka dengan menggunakan konsep semantik aras lebih tinggi — perkataan — kita memudahkan tugas rangkaian neural. Walau bagaimanapun, memandangkan saiz kamus yang besar, kita perlu mengendalikan tensor jarang berdimensi tinggi.
 
-Tidak kira perwakilan, kita perlu terlebih dahulu menukar teks kepada urutan **token**, satu token sama ada watak, perkataan, atau kadangkala sebahagian daripada perkataan. Kemudian, kita menukar token kepada nombor, biasanya menggunakan **perbendaharaan kata**, dan nombor ini boleh dimasukkan ke dalam rangkaian neural menggunakan pengekodan satu-haba.
+Tanpa mengira perwakilan yang digunakan, kita perlu terlebih dahulu menukar teks menjadi jujukan **token**, dengan setiap token berupa aksara, perkataan atau kadangkala sebahagian daripada perkataan. Kemudian, kita menukar token itu menjadi nombor, biasanya menggunakan **perbendaharaan kata**, dan nombor ini boleh dimasukkan ke dalam rangkaian neural menggunakan pengekodan one-hot.
 
 ## N-Gram
 
-Dalam bahasa semula jadi, makna tepat perkataan hanya boleh ditentukan dalam konteks. Sebagai contoh, makna *neural network* dan *fishing network* adalah sangat berbeza. Salah satu cara untuk mengambil kira ini adalah dengan membina model kita berdasarkan pasangan perkataan, dan menganggap pasangan perkataan sebagai token perbendaharaan kata yang berasingan. Dengan cara ini, ayat *I like to go fishing* akan diwakili oleh urutan token berikut: *I like*, *like to*, *to go*, *go fishing*. Masalah dengan pendekatan ini ialah saiz kamus meningkat dengan ketara, dan kombinasi seperti *go fishing* dan *go shopping* diwakili oleh token yang berbeza, yang tidak berkongsi sebarang persamaan semantik walaupun menggunakan kata kerja yang sama.
+Dalam bahasa semula jadi, makna tepat perkataan hanya dapat ditentukan berdasarkan konteks. Contohnya, makna bagi *rangkaian neural* dan *rangkaian memancing* sangat berbeza. Salah satu cara untuk mengambil kira perkara ini adalah dengan membina model berdasarkan pasangan perkataan, dan menganggap pasangan perkataan sebagai token perbendaharaan kata yang berasingan. Dengan cara ini, ayat *Saya suka pergi memancing* akan diwakilkan oleh jujukan token berikut: *Saya suka*, *suka pergi*, *pergi memancing*, *memancing*. Masalah dengan pendekatan ini ialah saiz kamus meningkat dengan ketara, dan gabungan seperti *pergi memancing* dan *pergi membeli-belah* diwakilkan oleh token yang berbeza, yang tidak berkongsi sebarang persamaan semantik walaupun menggunakan kata kerja yang sama.  
 
-Dalam beberapa kes, kita mungkin mempertimbangkan untuk menggunakan tri-gram -- kombinasi tiga perkataan -- juga. Oleh itu, pendekatan ini sering dipanggil **n-grams**. Ia juga masuk akal untuk menggunakan n-grams dengan perwakilan peringkat watak, di mana n-grams akan lebih kurang sepadan dengan suku kata yang berbeza.
+Dalam sesetengah keadaan, kita juga boleh mempertimbangkan penggunaan tri-gram — gabungan tiga perkataan. Oleh itu, pendekatan ini sering dipanggil **n-gram**. Selain itu, penggunaan n-gram dengan perwakilan pada aras aksara juga munasabah; dalam hal ini, n-gram secara kasar akan bersamaan dengan suku kata yang berbeza.
 
-## Bag-of-Words dan TF/IDF
+## Beg Perkataan dan TF/IDF
 
-Apabila menyelesaikan tugas seperti pengelasan teks, kita perlu dapat mewakili teks dengan satu vektor bersaiz tetap, yang akan kita gunakan sebagai input kepada pengelas padat akhir. Salah satu cara paling mudah untuk melakukannya adalah dengan menggabungkan semua perwakilan perkataan individu, contohnya dengan menambahnya. Jika kita menambah pengekodan satu-haba setiap perkataan, kita akan berakhir dengan vektor frekuensi, menunjukkan berapa kali setiap perkataan muncul dalam teks. Perwakilan teks seperti ini dipanggil **bag of words** (BoW).
+Semasa menyelesaikan tugasan seperti pengelasan teks, kita perlu dapat mewakilkan teks dengan satu vektor bersaiz tetap, yang akan kita gunakan sebagai input kepada pengelas padat terakhir. Salah satu cara paling mudah untuk melakukannya adalah dengan menggabungkan semua perwakilan perkataan individu, contohnya dengan menjumlahkannya. Jika kita menjumlahkan pengekodan one-hot bagi setiap perkataan, kita akan memperoleh vektor kekerapan yang menunjukkan berapa kali setiap perkataan muncul dalam teks. Perwakilan teks sedemikian dipanggil **beg perkataan** (BoW).
 
 <img src="../../../../../translated_images/ms/bow.3811869cff59368d.webp" width="90%"/>
 
-> Imej oleh penulis
+> Imej oleh pengarang
 
-BoW pada dasarnya mewakili perkataan mana yang muncul dalam teks dan dalam kuantiti apa, yang boleh menjadi petunjuk yang baik tentang apa teks itu. Sebagai contoh, artikel berita tentang politik mungkin mengandungi perkataan seperti *president* dan *country*, manakala penerbitan saintifik mungkin mempunyai sesuatu seperti *collider*, *discovered*, dan sebagainya. Oleh itu, frekuensi perkataan dalam banyak kes boleh menjadi penunjuk yang baik tentang kandungan teks.
+BoW pada asasnya mewakilkan perkataan yang muncul dalam teks serta bilangannya, dan ini sememangnya boleh menjadi petunjuk yang baik tentang perkara yang dibincangkan dalam teks. Contohnya, artikel berita tentang politik berkemungkinan mengandungi perkataan seperti *presiden* dan *negara*, manakala penerbitan saintifik mungkin mengandungi perkataan seperti *pelanggar*, *ditemui*, dan sebagainya. Oleh itu, kekerapan perkataan boleh menjadi petunjuk yang baik tentang kandungan teks dalam banyak keadaan.
 
-Masalah dengan BoW ialah perkataan biasa tertentu, seperti *and*, *is*, dan sebagainya muncul dalam kebanyakan teks, dan mereka mempunyai frekuensi tertinggi, menutupi perkataan yang benar-benar penting. Kita boleh mengurangkan kepentingan perkataan tersebut dengan mengambil kira frekuensi di mana perkataan berlaku dalam keseluruhan koleksi dokumen. Ini adalah idea utama di sebalik pendekatan TF/IDF, yang dibincangkan dengan lebih terperinci dalam buku nota yang dilampirkan pada pelajaran ini.
+Masalah dengan BoW ialah perkataan umum tertentu, seperti *dan*, *ialah*, dan sebagainya, muncul dalam kebanyakan teks dan mempunyai kekerapan tertinggi, lalu menenggelamkan perkataan yang benar-benar penting. Kita boleh mengurangkan kepentingan perkataan tersebut dengan mengambil kira kekerapan kemunculan perkataan dalam keseluruhan koleksi dokumen. Inilah idea utama di sebalik pendekatan TF/IDF, yang dibincangkan dengan lebih terperinci dalam buku nota yang disertakan bersama pelajaran ini.
 
-Walau bagaimanapun, tiada satu pun pendekatan ini dapat sepenuhnya mengambil kira **semantik** teks. Kita memerlukan model rangkaian neural yang lebih berkuasa untuk melakukan ini, yang akan kita bincangkan kemudian dalam seksyen ini.
+Walau bagaimanapun, tiada satu pun pendekatan ini dapat mengambil kira sepenuhnya **semantik** teks. Kita memerlukan model rangkaian neural yang lebih berkuasa untuk melakukannya, dan kita akan membincangkannya kemudian dalam seksyen ini.
 
 ## ✍️ Latihan: Perwakilan Teks
 
@@ -58,19 +58,23 @@ Teruskan pembelajaran anda dalam buku nota berikut:
 
 ## Kesimpulan
 
-Setakat ini, kita telah mengkaji teknik yang boleh menambah berat frekuensi kepada perkataan yang berbeza. Walau bagaimanapun, teknik ini tidak dapat mewakili makna atau susunan. Seperti yang dikatakan oleh ahli bahasa terkenal J. R. Firth pada tahun 1935, "Makna lengkap sesuatu perkataan sentiasa bersifat kontekstual, dan tiada kajian tentang makna yang terpisah daripada konteks boleh dianggap serius." Kita akan belajar kemudian dalam kursus ini bagaimana untuk menangkap maklumat kontekstual daripada teks menggunakan pemodelan bahasa.
+Setakat ini, kita telah mengkaji teknik yang boleh memberikan wajaran kekerapan kepada pelbagai perkataan. Namun, teknik tersebut tidak dapat mewakilkan makna atau susunan. Seperti yang dikatakan oleh ahli bahasa terkenal J. R. Firth pada tahun 1935, "Makna lengkap sesuatu perkataan sentiasa bergantung pada konteks, dan tiada kajian makna yang terpisah daripada konteks boleh dianggap serius." Kemudian dalam kursus ini, kita akan mempelajari cara menangkap maklumat kontekstual daripada teks menggunakan pemodelan bahasa.
 
 ## 🚀 Cabaran
 
-Cuba beberapa latihan lain menggunakan bag-of-words dan model data yang berbeza. Anda mungkin mendapat inspirasi daripada [pertandingan ini di Kaggle](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
+Cuba beberapa latihan lain menggunakan beg perkataan dan model data yang berbeza. Anda mungkin mendapat inspirasi daripada [pertandingan di Kaggle ini](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
 
-## [Kuiz Pasca-Kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/26)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/26)
 
-## Ulasan & Kajian Kendiri
+## Ulang kaji & Pembelajaran Kendiri
 
-Latih kemahiran anda dengan teknik embedding teks dan bag-of-words di [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
+Asah kemahiran anda menggunakan pembenaman teks dan teknik beg perkataan di [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
 
 ## [Tugasan: Buku Nota](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

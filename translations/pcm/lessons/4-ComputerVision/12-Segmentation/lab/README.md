@@ -1,26 +1,26 @@
-# Human Body Segmentation
+# Segmentation of Human Body
 
-Lab Assignment wey come from [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Lab work wey come from [AI Curriculum for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Task
 
-For video production, like for example, weather forecast, we dey need cut human image comot from camera and put am on top another footage. Normally, dem dey use **chroma key** techniques do dis one, wey be say dem go film di person for front of one background wey get one kind uniform color, den dem go remove di background. For dis lab, we go train one neural network model wey go fit cut di human silhouette comot.
+For video production, like weather forecast, we often need to cut human image comot from camera and put am on top another video. Dem dey usually do am with **chroma key** techniques, where dem film person in front of background wey get one uniform colour, then dem remove am. For dis lab, we go train neural network model to cut out human shape.
 
-## The Dataset
+## Dataset
 
-We go use [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) wey dey Kaggle. Make you download di dataset manually from Kaggle.
+We go use [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) from Kaggle. Download di dataset by yourself from Kaggle.
 
-## Stating Notebook
+## Notebook to Start
 
-Make you start di lab by opening [BodySegmentation.ipynb](BodySegmentation.ipynb)
+Start di lab by opening [BodySegmentation.ipynb](BodySegmentation.ipynb)
 
-## Takeaway
+## Wetin You Go Learn
 
-Body segmentation na just one of di common tasks wey we fit do with images of people. Another important tasks na **skeleton detection** and **pose detection**. Check di [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) library to see how dem dey implement dis kind tasks.
+Body segmentation na just one common task wey we fit do with images of people. Some other important tasks na **skeleton detection** and **pose detection**. Check [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) library to see how dem fit implement those tasks.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say automatic translation fit get mistake or no dey accurate well. Di original document for di language wey dem write am first na di main correct one. For important information, e better make professional human translator check am. We no go fit take responsibility for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

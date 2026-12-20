@@ -1,107 +1,107 @@
 # Tiedon esittäminen ja asiantuntijajärjestelmät
 
-![Yhteenveto symbolisen tekoälyn sisällöstä](../../../../translated_images/fi/ai-symbolic.715a30cb610411a6.webp)
+![Symbolisen tekoälyn sisältöä käsittelevän yhteenvedon](../../../../translated_images/fi/ai-symbolic.715a30cb610411a6.webp)
 
-> Luonnos [Tomomi Imura](https://twitter.com/girlie_mac)
+> Sketchnoten tekijä [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Tekoälyn tavoittelu perustuu tiedon etsimiseen, jotta maailmaa voitaisiin ymmärtää samalla tavalla kuin ihmiset. Mutta miten tähän voisi ryhtyä?
+Tekoälyn tavoitteena on tiedon etsiminen, jotta maailmaa voitaisiin ymmärtää ihmisten tavoin. Mutta miten tämä onnistuu?
 
-## [Esiluentokysely](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Ennakkovisa](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-Tekoälyn alkuaikoina yleinen lähestymistapa älykkäiden järjestelmien luomiseksi (joka käsiteltiin edellisessä oppitunnissa) oli ylhäältä alas -menetelmä. Ajatus oli poimia tieto ihmisiltä koneen lukemassa muodossa ja käyttää sitä ongelmien automaattiseen ratkaisuun. Tämä lähestymistapa perustui kahteen suureen ideaan:
+Tekoälyn alkuaikoina ylhäältä alas -lähestymistapa älykkäiden järjestelmien luomiseen (edellisellä oppitunnilla käsitelty) oli suosittu. Ajatuksena oli poimia tieto ihmisiltä johonkin koneellisesti luettavaan muotoon ja käyttää sitä sitten ongelmien automaattiseen ratkaisemiseen. Tämä lähestymistapa perustui kahteen suureen ajatukseen:
 
 * Tiedon esittäminen
 * Päättely
 
 ## Tiedon esittäminen
 
-Symbolisen tekoälyn tärkeimpiin käsitteisiin kuuluu **tieto**. On tärkeää erottaa tieto *tiedosta* tai *datasta*. Esimerkiksi voi sanoa, että kirjat sisältävät tietoa, koska kirjoja lukemalla voi tulla asiantuntijaksi. Todellisuudessa kirjat sisältävät *dataa*, ja lukemalla ja integroimalla tätä dataa maailmankuvaamme muutamme datan tiedoksi.
+Yksi symbolisen tekoälyn tärkeistä käsitteistä on **tieto**. On tärkeää erottaa tieto *informaatiosta* tai *datasta*. Voidaan esimerkiksi sanoa, että kirjat sisältävät tietoa, koska kirjoja tutkimalla voi tulla asiantuntijaksi. Kirjojen sisältöä kutsutaan kuitenkin oikeastaan *dataksi*, ja kirjoja lukemalla sekä integroimalla tämän datan maailmamalliimme muunnamme sen tiedoksi.
 
-> ✅ **Tieto** on jotain, mikä on meidän päässämme ja edustaa ymmärrystämme maailmasta. Se saadaan aktiivisella **oppimisprosessilla**, joka integroi saamamme tiedon osat aktiiviseen maailmankuvaamme.
+> ✅ **Tieto** on jotakin, mitä on päässämme ja mikä edustaa ymmärrystämme maailmasta. Se syntyy aktiivisen **oppimis** prosessin tuloksena, kun vastaanottamiamme tiedon osia integroidaan aktiiviseen maailmamalliimme.
 
-Useimmiten emme määrittele tietoa tarkasti, vaan sovitamme sen muihin siihen liittyviin käsitteisiin käyttäen [DIKW-pyramidia](https://en.wikipedia.org/wiki/DIKW_pyramid). Se sisältää seuraavat käsitteet:
+Useimmiten emme määrittele tietoa tarkasti, vaan yhdistämme sen muihin siihen liittyviin käsitteisiin käyttämällä [DIKW-pyramidia](https://en.wikipedia.org/wiki/DIKW_pyramid). Se sisältää seuraavat käsitteet:
 
-* **Data** on jotain, joka on esitetty fyysisessä muodossa, kuten kirjoitettuna tekstinä tai puhuttuina sanoina. Data on olemassa ihmisten ulkopuolella ja voi siirtyä ihmiseltä toiselle.
-* **Informaatio** on tapa, jolla tulkitsemme dataa päässämme. Esimerkiksi kuullessamme sanan *tietokone*, ymmärrämme jonkin verran, mitä se tarkoittaa.
-* **Tieto** on informaation integroimista maailmankuvaamme. Esimerkiksi kun opimme, mikä tietokone on, alamme saada käsityksiä siitä, miten se toimii, kuinka paljon se maksaa ja mihin sitä voi käyttää. Tämä verkosto keskenään liittyviä käsitteitä muodostaa tietomme.
-* **Viisaus** on vielä korkeampi taso ymmärryksestämme maailmasta ja se edustaa *metatietoa*, esim. käsityksen siitä, miten ja milloin tietoa tulisi käyttää.
+* **Data** on jotakin, joka on esitetty fyysisessä muodossa, kuten kirjoitettuna tekstinä tai puhuttuina sanoina. Data on olemassa ihmisistä riippumatta, ja sitä voidaan välittää ihmiseltä toiselle.
+* **Informaatio** on sitä, miten tulkitsemme dataa mielessämme. Kun esimerkiksi kuulemme sanan *tietokone*, ymmärrämme jollakin tavalla, mistä on kyse.
+* **Tieto** on informaatiota, joka on yhdistetty maailmamalliimme. Kun esimerkiksi opimme, mikä tietokone on, alamme saada käsityksen siitä, miten se toimii, paljonko se maksaa ja mihin sitä voi käyttää. Tämä toisiinsa liittyvien käsitteiden verkosto muodostaa tietomme.
+* **Viisaus** on vielä yksi ymmärryksemme taso maailmasta, ja se edustaa *metatietoa*, eli esimerkiksi jonkinlaista käsitystä siitä, miten ja milloin tietoa pitäisi käyttää.
 
-<img src="../../../../translated_images/fi/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/fi/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
-*Kuva [Wikipediasta](https://commons.wikimedia.org/w/index.php?curid=37705247), tekijä Longlivetheux - oma työ, CC BY-SA 4.0*
+*Kuva [Wikipediasta](https://commons.wikimedia.org/w/index.php?curid=37705247), Longlivetheuxin oma työ, CC BY-SA 4.0*
 
-Näin ollen **tiedon esittämisen** ongelmana on löytää jokin tehokas tapa edustaa tietoa tietokoneen sisällä datamuodossa, jotta se olisi automaattisesti hyödynnettävissä. Tätä voidaan tarkastella spektrinä:
+Näin ollen **tiedon esittämisen** ongelmana on löytää tehokas tapa esittää tietoa tietokoneessa datan muodossa, jotta sitä voidaan käyttää automaattisesti. Tätä voidaan tarkastella jatkumona:
 
-![Tiedon esittämisen spektri](../../../../translated_images/fi/knowledge-spectrum.b60df631852c0217.webp)
+![Tiedon esittämisen jatkumo](../../../../translated_images/fi/knowledge-spectrum.b60df631852c0217.webp)
 
-> Kuva: [Dmitry Soshnikov](http://soshnikov.com)
+> Kuvan tekijä: [Dmitry Soshnikov](http://soshnikov.com)
 
-* Vasemmalla on hyvin yksinkertaisia tiedon esityksen tyyppejä, joita tietokoneet voivat tehokkaasti käyttää. Yksinkertaisin on algoritminen, jossa tieto esitetään tietokoneohjelmana. Tämä ei kuitenkaan ole paras tapa esittää tietoa, koska se ei ole joustava. Tieto päässämme on usein ei-algoritmista.
-* Oikealla ovat esitykset kuten luonnollinen teksti. Se on voimakkain, mutta ei sovellu automaattiseen päättelyyn.
+* Vasemmalla ovat hyvin yksinkertaiset tiedon esittämisen muodot, joita tietokoneet voivat käyttää tehokkaasti. Yksinkertaisin niistä on algoritminen esitystapa, jossa tieto esitetään tietokoneohjelmana. Tämä ei kuitenkaan ole paras tapa esittää tietoa, koska se ei ole joustava. Päässämme oleva tieto ei useinkaan ole algoritmista.
+* Oikealla ovat esimerkiksi luonnollisella kielellä kirjoitetut esitykset. Ne ovat kaikkein ilmaisuvoimaisimpia, mutta niitä ei voi käyttää automaattiseen päättelyyn.
 
-> ✅ Mieti hetki, miten esität tietoa päässäsi ja miten muutat sen muistiinpanoiksi. Onko sinulle jokin tietty muoto, joka tukee hyvin muistamista?
+> ✅ Mieti hetki, miten esität tietoa mielessäsi ja muunnat sitä muistiinpanoiksi. Onko jokin tietty muoto, joka auttaa sinua muistamaan asiat?
 
-## Tietokoneen tiedon esittämisen luokittelu
+## Tietokoneella toteutettavien tiedon esitystapojen luokittelu
 
-Voimme luokitella eri tietokoneen tiedon esitystavat seuraaviin kategorioihin:
+Tietokoneella toteutettavat erilaiset tiedon esitystavat voidaan luokitella seuraaviin kategorioihin:
 
-* **Verkkopohjaiset esitykset** perustuvat siihen, että meillä on päässämme verkosto keskenään liittyviä käsitteitä. Voimme yrittää rekonstruoida saman verkoston graafina tietokoneessa - ns. **semanttinen verkosto**.
+* **Verkkoesitykset** perustuvat siihen, että päässämme on toisiinsa liittyvien käsitteiden verkosto. Voimme yrittää luoda tietokoneeseen samanlaisia verkostoja graafina, niin sanottuna **semanttisena verkkona**.
 
-1. **Objekti-Attribuutti-Arvo -kolmikot** tai **attribuutti-arvoparit**. Koska graafi voidaan esittää tietokoneessa listana solmuista ja kaarista, voimme esittää semanttisen verkoston kolmikolistana, joka sisältää objektit, attribuutit ja arvot. Esimerkiksi rakennamme seuraavat kolmikot ohjelmointikielistä:
+1. **olio–ominaisuus–arvo-kolmikot** tai **ominaisuus–arvo-pareiksi**. Koska graafi voidaan esittää tietokoneessa solmujen ja särmien luettelona, semanttinen verkko voidaan esittää kolmikoiden luettelona. Kolmikot sisältävät olioita, ominaisuuksia ja arvoja. Voimme esimerkiksi muodostaa seuraavat ohjelmointikieliä koskevat kolmikot:
 
-Objekti | Attribuutti | Arvo
---------|-------------|-----
-Python  | on          | Typetön-kieli
-Python  | kehittänyt  | Guido van Rossum
-Python  | lohko-syntaksi | sisennys
-Typetön-kieli | ei sisällä | tyyppimääritelmiä
+Olio | Ominaisuus | Arvo
+-------|-----------|------
+Python | on | dynaamisesti tyypitetty kieli
+Python | keksijä | Guido van Rossum
+Python | lohkojen syntaksi | sisennys
+Dynaamisesti tyypitetty kieli | liittää | tyypit arvoihin suorituksen aikana
 
-> ✅ Mieti, miten kolmikot voidaan käyttää muiden tiedontyyppien esittämiseen.
+> ✅ Mieti, miten kolmikoita voidaan käyttää muunlaisen tiedon esittämiseen.
 
-2. **Hierarkkiset esitykset** korostavat sitä, että usein luomme päässämme hierarkian objekteista. Esimerkiksi tiedämme, että kanaria on lintu, ja kaikilla linnuilla on siivet. Meillä on myös käsitys siitä, minkä värinen kanarian yleensä on ja mikä on sen lentonopeus.
+2. **Hierarkkiset esitystavat** korostavat sitä, että muodostamme usein mielessämme olioiden hierarkioita. Tiedämme esimerkiksi, että kanarialintu on lintu ja että kaikilla linnuilla on siivet. Meillä on myös jonkinlainen käsitys siitä, minkä värinen kanarialintu yleensä on ja kuinka nopeasti se lentää.
 
-   - **Kehysesitys** perustuu siihen, että jokainen kohde tai kohdeluokka esitetään **kehyksenä**, joka sisältää **paikat**. Paikoilla voi olla oletusarvot, arvorajoitukset tai tallennettuja käsittelyohjeita, joita voidaan kutsua paikan arvon saamiseksi. Kaikki kehykset muodostavat hierarkian, joka muistuttaa olio-ohjelmointikielten olin hierarkiaa.
-   - **Skenaariot** ovat erityislaatuinen kehyksen laji, joka esittää monimutkaisia tilanteita, jotka voivat avautua ajan myötä.
+   - **Kehysesitys** perustuu siihen, että jokainen olio tai olioluokka esitetään **kehyksenä** joka sisältää **paikkoja**. Paikoilla voi olla oletusarvoja, arvorajoituksia tai tallennettuja aliohjelmia, joita voidaan kutsua paikan arvon saamiseksi. Kaikki kehykset muodostavat hierarkian, joka muistuttaa oliopohjaisten ohjelmointikielten oliohierarkiaa.
+   - **Skenaariot** ovat erityisiä kehyksiä, jotka kuvaavat monimutkaisia tilanteita, jotka voivat kehittyä ajan myötä.
 
 **Python**
 
 Paikka | Arvo | Oletusarvo | Väli |
--------|-------|------------|-------|
-Nimi   | Python | | |
-On    | Typetön-kieli | | |
-Muuttujan kirjoitusasu | | CamelCase | |
-Ohjelman pituus | | | 5-5000 riviä |
-Lohko-syntaksi | Sisennys | | |
+-----|-------|---------------|----------|
+Nimi | Python | | |
+On-tyyppiä | Dynaamisesti tyypitetty kieli | | |
+Muuttujan kirjainkoko | | CamelCase | |
+Ohjelman pituus | | | 5–5000 riviä |
+Lohkojen syntaksi | Sisennys | | |
 
-3. **Menettelylliset esitykset** perustuvat tiedon esittämiseen toimintojen listana, joita voidaan suorittaa, kun tietty ehto täyttyy.
-   - Tuotantosäännöt ovat jos-niin -lauseita, jotka mahdollistavat päätelmien teon. Esimerkiksi lääkärillä voi olla sääntö, jossa **JOS** potilaalla on korkea kuume **TAI** korkea C-reaktiivisen proteiinin arvo verikokeessa, **NIIN** hänellä on tulehdus. Kun täytämme jonkin ehdon, voimme tehdä päätelmän tulehduksesta ja käyttää tätä päättelyssä eteenpäin.
-   - Algoritmit voidaan katsoa toiseksi menettelylliseksi esitykseksi, vaikka niitä käytetään melkein koskaan suoraan tietopohjaisissa järjestelmissä.
+3. **Proseduraaliset esitystavat** perustuvat siihen, että tieto esitetään toimintojen luettelona, joka voidaan suorittaa tietyn ehdon täyttyessä.
+   - Tuotantosäännöt ovat jos–niin-lauseita, joiden avulla voidaan tehdä päätelmiä. Esimerkiksi yksinkertainen sääntö voisi sanoa: **JOS** eläimellä on höyheniä **NIIN** luokittele se linnuksi. Todellisen maailman säännöissä on yleensä poikkeuksia, joten asiantuntijoiden on tarkistettava ne ennen kuin järjestelmä alkaa käyttää niitä.
+   - Algoritmeja voidaan pitää toisena proseduraalisen esittämisen muotona, vaikka niitä käytetäänkin lähes koskaan suoraan tietopohjaisissa järjestelmissä.
 
-4. **Logiikka** esitettiin alun perin Aristoteleen toimesta universaalin ihmistiedon esittämiseen.
-   - Predikaattilogiikka matemaattisena teoriayhtenä on liian rikas laskettavaksi, siksi yleensä käytetään jotain sen osajoukkoa, kuten Prologissa käytettyjä Hornin klausuleita.
-   - Deskriptiivinen logiikka on loogisten järjestelmien perhe, jota käytetään hierarkioiden ja jakaantuneiden tiedon esitysten, kuten *semanttisen webin*, esittämiseen ja päättelyyn.
+4. **Logiikan** esitti alun perin Aristoteles keinona esittää yleismaailmallista inhimillistä tietoa.
+   - Predikaattilogiikka on matemaattisena teoriana liian ilmaisuvoimainen, jotta sitä voitaisiin laskea, joten tavallisesti käytetään jotakin sen osajoukkoa, kuten Prologissa käytettäviä Hornin lausekkeita.
+   - Kuvauslogiikka on loogisten järjestelmien perhe, jota käytetään oliohierarkioiden ja hajautettujen tiedon esitysten, kuten *semanttisen webin*.
 
 ## Asiantuntijajärjestelmät
 
-Yksi symbolisen tekoälyn varhaisista menestyksistä olivat ns. **asiantuntijajärjestelmät** – tietokonejärjestelmät, jotka oli suunniteltu toimimaan asiantuntijana rajatussa ongelma-alueessa. Ne perustuivat **tietokantaan**, joka oli kerätty yhdeltä tai useammalta ihmisasiantuntijalta, ja ne sisälsivät **päätöksentekomoottorin**, joka suoritti jonkinlaista päättelyä sen päällä.
+Yksi symbolisen tekoälyn varhaisista menestyksistä olivat niin sanotut **asiantuntijajärjestelmät** – tietokonejärjestelmät, jotka suunniteltiin toimimaan asiantuntijana jollakin rajatulla ongelma-alueella. Ne perustuivat **tietämyskantaan** joka oli poimittu yhdeltä tai useammalta ihmisasiantuntijalta, ja niihin sisältyi **päättelykone** joka suoritti sen pohjalta päättelyä.
 
-![Ihmisen arkkitehtuuri](../../../../translated_images/fi/arch-human.5d4d35f1bba3ab1c.webp) | ![Tietopohjaisen järjestelmän arkkitehtuuri](../../../../translated_images/fi/arch-kbs.3ec5c150b09fa8da.webp)
+![Ihmisen rakenne](../../../../translated_images/fi/arch-human.5d4d35f1bba3ab1c.webp) | ![Tietopohjainen järjestelmä](../../../../translated_images/fi/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Ihmisen hermojärjestelmän yksinkertaistettu rakenne | Tietopohjaisen järjestelmän arkkitehtuuri
+Ihmisen hermoston yksinkertaistettu rakenne | Tietopohjaisen järjestelmän rakenne
 
-Asiantuntijajärjestelmät rakennetaan kuten ihmisen päättelyjärjestelmä, joka sisältää **lyhytaikaisen muistin** ja **pitkäaikaisen muistin**. Samalla tavalla tietopohjaisissa järjestelmissä erotamme seuraavat komponentit:
+Asiantuntijajärjestelmät rakennetaan ihmisen päättelyjärjestelmän kaltaisiksi. Siihen kuuluu **lyhytkestoinen muisti** ja **pitkäkestoinen muisti**. Samoin tietopohjaisissa järjestelmissä erotetaan seuraavat osat:
 
-* **Ongelman muisti**: sisältää tiedon ongelmasta, jota parhaillaan ratkaistaan, eli potilaan lämpötila tai verenpaine, onko hänellä tulehdusta vai ei jne. Tätä tietoa kutsutaan myös **staattiseksi tiedoksi**, koska se sisältää kuvan siitä, mitä ongelmasta tällä hetkellä tiedetään – ns. *ongelman tila*.
-* **Tietokanta**: edustaa pitkäaikaista tietoa ongelma-alueesta. Se on manuaalisesti poimittu ihmisasiantuntijoilta eikä muutu konsultoinneista toisiin. Koska sen avulla voidaan navigoida ongelmatilasta toiseen, sitä kutsutaan myös **dynaamiseksi tiedoksi**.
-* **Päätöksentekomoottori**: ohjaa koko prosessia ongelmatilatilan haussa, esittää käyttäjälle kysymyksiä tarvittaessa. Se on myös vastuussa sopivien sääntöjen löytämisestä, joita sovelletaan kuhunkin tilaan.
+* **Ongelman muisti**: sisältää parhaillaan ratkaistavaa ongelmaa koskevan tiedon, kuten potilaan lämpötilan tai verenpaineen sekä tiedon siitä, onko hänellä tulehdus. Tätä tietoa kutsutaan myös **staattiseksi tiedoksi**, koska se sisältää tilannekuvan siitä, mitä tällä hetkellä tiedämme ongelmasta – niin sanotun *ongelmatilan*.
+* **Tietämyskanta**: sisältää ongelma-aluetta koskevan pitkäaikaisen tiedon. Se poimitaan käsin ihmisasiantuntijoilta, eikä se muutu konsultaatiosta toiseen. Koska sen avulla voidaan siirtyä ongelmatilasta toiseen, sitä kutsutaan myös **dynaamiseksi tiedoksi**.
+* **Päättelykone**: ohjaa koko prosessia, jossa etsitään ongelmatilan avaruudesta ja esitetään tarvittaessa kysymyksiä käyttäjälle. Se vastaa myös kussakin tilassa sovellettavien sääntöjen löytämisestä.
 
-Esimerkkinä otetaan seuraava asiantuntijajärjestelmä eläimen tunnistamiseen sen fyysisten ominaisuuksien perusteella:
+Tarkastellaan esimerkkinä seuraavaa asiantuntijajärjestelmää, joka määrittää eläimen sen fyysisten ominaisuuksien perusteella:
 
-![AND-OR puu](../../../../translated_images/fi/AND-OR-Tree.5592d2c70187f283.webp)
+![JA-TAI-puu](../../../../translated_images/fi/AND-OR-Tree.5592d2c70187f283.webp)
 
-> Kuva: [Dmitry Soshnikov](http://soshnikov.com)
+> Kuvan tekijä: [Dmitry Soshnikov](http://soshnikov.com)
 
-Tätä kaaviota kutsutaan **AND-OR -puuksi**, ja se on graafinen esitys joukosta tuotantosääntöjä. Puun piirtäminen on hyödyllistä alussa, kun tieto poimitaan asiantuntijalta. Tiedon edustamiseksi tietokoneessa on kätevämpää käyttää sääntöjä:
+Tätä kaaviota kutsutaan **JA-TAI-puuksi**, ja se on tuotantosääntöjoukon graafinen esitys. Puun piirtäminen on hyödyllistä asiantuntijalta tiedon keräämisen alkuvaiheessa. Tiedon esittämiseen tietokoneessa on kätevämpää käyttää sääntöjä:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-Voit huomata, että jokainen sääntöjen vasemman puolen ehto ja toiminto ovat pohjimmiltaan objekti-attribuutti-arvo (OAV) -kolmikot. **Työmuisti** sisältää OAV-kolmikot, jotka vastaavat parhaillaan ratkaistavaa ongelmaa. **Sääntömoottori** etsii sääntöjä, joiden ehto täyttyy, ja soveltaa niitä lisäämällä uuden kolmikon työmuistiin.
+Huomaa, että säännön vasemmalla puolella oleva kukin ehto ja toiminto ovat pohjimmiltaan olio–ominaisuus–arvo- (OAV-) kolmikoita. **Työmuisti** sisältää joukon OAV-kolmikoita, jotka liittyvät parhaillaan ratkaistavaan ongelmaan. **Sääntömoottori** etsii sääntöjä, joiden ehdot täyttyvät, ja soveltaa niitä lisäämällä työmuistiin uuden kolmikon.
 
-> ✅ Kirjoita oma AND-OR -puusi aiheesta, josta pidät!
+> ✅ Piirrä oma JA-TAI-puu haluamastasi aiheesta!
 
-### Eteenpäin- vs. Taaksepäin-päättely
+### Eteenpäin- ja taaksepäin päättely
 
-Edellä kuvattu prosessi on nimeltään **eteenpäin-päättely**. Se alkaa jostain ongelman alkuperäisestä tiedosta työmuistissa ja suorittaa seuraavan päättelysilmukan:
+Edellä kuvattua prosessia kutsutaan **eteenpäin päättelyksi**. Se alkaa ongelmaa koskevasta alustavasta tiedosta työmuistissa ja suorittaa sitten seuraavan päättelysilmukan:
 
-1. Jos tavoiteattribuutti on työmuistissa - lopeta ja anna tulos
-2. Etsi kaikki säännöt, joiden ehto tällä hetkellä täyttyy - saadaan **konfliktijoukko** sääntöjä
-3. Suorita **konfliktinratkaisu** - valitse yksi sääntö, jota sovelletaan tässä vaiheessa. Konfliktinratkaisuun voi olla erilaisia strategioita:
-   - Valitse ensimmäinen soveltuva sääntö tietokannasta
+1. Jos tavoiteominaisuus on työmuistissa, pysäytä prosessi ja anna tulos
+2. Etsi kaikki säännöt, joiden ehdot täyttyvät tällä hetkellä – muodosta **ristiriitajoukko** säännöistä.
+3. Suorita **ristiriidanratkaisu** – valitse yksi sääntö suoritettavaksi tässä vaiheessa. Ristiriidan ratkaisemiseen voidaan käyttää erilaisia strategioita:
+   - Valitse tietämyskannasta ensimmäinen soveltuva sääntö
    - Valitse satunnainen sääntö
-   - Valitse *tarkempi* sääntö, eli sellainen, joka täyttää eniten ehtoja vasemmalla puolella (LHS)
-4. Sovella valittua sääntöä ja lisää uusi tieto ongelmatilaan
-5. Toista kohdasta 1
+   - Valitse *yksityiskohtaisempi* sääntö eli sääntö, joka täyttää eniten ehtoja ”vasemmalla puolella” (LHS)
+4. Sovella valittua sääntöä ja lisää ongelmatilaan uusi tiedon osa
+5. Toista vaiheesta 1.
 
-Joissakin tapauksissa saatamme haluta aloittaa ongelmasta tyhjällä tiedolla ja esittää kysymyksiä, jotka auttavat meitä pääsemään johtopäätökseen. Esimerkiksi lääketieteellisessä diagnoosissa emme yleensä tee kaikkia tutkimuksia ennakkoon, vaan teemme ne tarpeen mukaan.
+Joissakin tapauksissa saatamme kuitenkin haluta aloittaa ilman mitään ongelmaa koskevaa tietoa ja esittää kysymyksiä, jotka auttavat pääsemään johtopäätökseen. Esimerkiksi lääketieteellisessä diagnoosissa emme yleensä tee kaikkia lääketieteellisiä analyysejä etukäteen ennen potilaan diagnosoinnin aloittamista. Sen sijaan haluamme tehdä analyysejä silloin, kun päätös on tehtävä.
 
-Tästä voidaan mallintaa prosessi **taaksepäin-päättelyllä**. Se ohjautuu **tavoitteesta** – etsimämme attribuuttiarvosta:
+Tämä prosessi voidaan mallintaa käyttämällä **taaksepäin päättelyä**. Sitä ohjaa **tavoite** – etsittävä ominaisuuden arvo:
 
-1. Valitse kaikki säännöt, jotka voivat antaa tavoitteen arvon (eli joissa tavoite on oikealla puolella (RHS)) – konfliktijoukko
-1. Jos tälle attribuutille ei ole sääntöjä tai on sääntö, että arvo kysytään käyttäjältä – kysy arvo käyttäjältä, muutoin:
-1. Käytä konfliktinratkaisustrategiaa valitaksesi yhden säännön, jota käytämme *hypoteesina* – yritämme todistaa sen
-1. Toista rekursiivisesti prosessi kaikille säännön vasemman puolen attribuuteille tavoitteina
-1. Jos prosessi epäonnistuu jossain vaiheessa – käytä toista sääntöä kohdassa 3
+1. Valitse kaikki säännöt, joilla tavoitteen arvo voidaan saada (eli säännöt, joissa tavoite on RHS-puolella (”oikealla puolella”)) – näin muodostuu ristiriitajoukko
+1. Jos tälle ominaisuudelle ei ole sääntöjä tai säännön mukaan arvoa pitäisi kysyä käyttäjältä, kysy se. Muussa tapauksessa:
+1. Valitse ristiriidanratkaisustrategialla yksi sääntö, jota käytetään *hypoteesina* – yritämme todistaa sen
+1. Toista prosessi rekursiivisesti säännön LHS-puolen kaikille ominaisuuksille ja yritä todistaa ne tavoitteina
+1. Jos prosessi epäonnistuu jossakin vaiheessa, käytä jotakin toista sääntöä vaiheessa 3.
 
-> ✅ Millaisissa tilanteissa eteenpäin-päättely on sopivampi? Entä taaksepäin-päättely?
+> ✅ Missä tilanteissa eteenpäin päättely on sopivampaa? Entä taaksepäin päättely?
 
-### Asiantuntijajärjestelmien toteutus
+### Asiantuntijajärjestelmien toteuttaminen
 
-Asiantuntijajärjestelmät voidaan toteuttaa erilaisin työkaluin:
+Asiantuntijajärjestelmiä voidaan toteuttaa eri työkaluilla:
 
-* Ohjelmoimalla ne suoraan jollain korkean tason ohjelmointikielellä. Tämä ei ole paras ratkaisu, koska tietopohjaisen järjestelmän tärkein etu on, että tieto on erotettu päättelystä, ja ongelma-alueen asiantuntija voisi periaatteessa kirjoittaa sääntöjä ymmärtämättä päättelyprosessin yksityiskohtia.
-* Käyttämällä **asiantuntijajärjestelmäkuorta**, eli järjestelmää, joka on erityisesti suunniteltu täytettäväksi tiedolla jonkin tiedon esityskielen avulla.
+* Ohjelmoimalla ne suoraan jollakin korkean tason ohjelmointikielellä. Tämä ei ole paras idea, sillä tietopohjaisen järjestelmän tärkein etu on tiedon erottaminen päättelystä. Lisäksi ongelma-alueen asiantuntijan pitäisi mahdollisesti pystyä kirjoittamaan sääntöjä ymmärtämättä päättelyprosessin yksityiskohtia.
+* Käyttämällä **asiantuntijajärjestelmäkuorta**, eli järjestelmää, joka on suunniteltu täytettäväksi tiedolla jollakin tiedon esityskielellä.
 
-## ✍️ Harjoitus: Eläimen tunnistus
+## ✍️ Harjoitus: eläimen päättely
 
-Katso [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) esimerkki eteen- ja taaksepäin-päättelyä käyttävän asiantuntijajärjestelmän toteutuksesta.
+Katso [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) esimerkki eteenpäin ja taaksepäin päättelyä käyttävän asiantuntijajärjestelmän toteutuksesta.
 
-> **Huomio**: Tämä esimerkki on melko yksinkertainen ja antaa vain käsityksen siitä, miltä asiantuntijajärjestelmä näyttää. Kun alat luoda tällaista järjestelmää, huomaat *älykkään* käyttäytymisen vasta, kun sääntöjä on käytössä noin 200+. Tällöin säännöistä tulee liian monimutkaisia muistaa kokonaisuudessaan, ja alat ihmetellä järjestelmän tekemiä päätöksiä. Tietopohjaisen järjestelmän tärkeä ominaisuus on kuitenkin se, että voit aina *selittää* tarkalleen, miten mikä tahansa päätös on tehty.
+> **Huomaa**: Tämä esimerkki on melko yksinkertainen, ja se antaa vain käsityksen siitä, miltä asiantuntijajärjestelmä näyttää. Kun alat luoda tällaista järjestelmää, huomaat sen toimivan *älykkäästi* vasta, kun sääntöjä on tarpeeksi, noin 200 tai enemmän. Jossakin vaiheessa säännöistä tulee liian monimutkaisia, jotta ne kaikki voisi pitää mielessä, ja silloin saatat alkaa ihmetellä, miksi järjestelmä tekee tiettyjä päätöksiä. Tietopohjaisten järjestelmien tärkeä ominaisuus on kuitenkin se, että voit aina *selittää* täsmälleen, miten kukin päätös tehtiin.
 
 ## Ontologiat ja semanttinen web
 
-20. vuosisadan lopulla käynnistettiin aloite käyttää tiedon esittämistä merkitsemään Internet-resursseja siten, että olisi mahdollista löytää hyvin spesifeihin kyselyihin vastaavia resursseja. Tätä liikettä kutsuttiin **semanttiseksi webiksi** ja se perustui useisiin käsitteisiin:
+1900-luvun lopulla käynnistettiin aloite, jossa tiedon esittämistä käytettiin internetresurssien merkitsemiseen, jotta hyvin täsmällisiä kyselyitä vastaavat resurssit voitaisiin löytää. Tätä aloitetta kutsuttiin **semanttiseksi webiksi**, ja se perustui useisiin käsitteisiin:
 
-- Erityinen tiedon esitys perustuen **[deskriptiiviseen logiikkaan](https://en.wikipedia.org/wiki/Description_logic)** (DL). Se on samankaltainen kuin kehystieto, koska rakentaa hierarkian objekteista ominaisuuksineen, mutta sillä on muodolliset loogiset semantiikat ja päättely. DL:llä on kokonainen perhe, joka tasapainottaa ilmaisukykyä ja päättelyn algoritmista monimutkaisuutta.
-- Hajautettu tiedon esitys, jossa kaikki käsitteet esitetään globaalilla URI-tunnisteella, mahdollistaen internetin laajuiset tiedon hierarkiat.
-- XML-pohjaisten kielten perhe tiedon kuvaamiseen: RDF (Resource Description Framework), RDFS (RDF Schema), OWL (Ontology Web Language).
+- Erityinen tiedon esitystapa, joka perustuu **[kuvauslogiikoihin](https://en.wikipedia.org/wiki/Description_logic)** (DL). Se muistuttaa kehystietämystä, koska siinä rakennetaan ominaisuuksia sisältävien olioiden hierarkia, mutta sillä on formaali looginen semantiikka ja päättely. Kuvauslogiikoita on kokonainen perhe, jonka jäsenet tasapainottavat ilmaisukykyä ja päättelyn algoritmista monimutkaisuutta.
+- Hajautettu tiedon esitystapa, jossa kaikki käsitteet esitetään globaalilla tunnisteella, jota kutsutaan IRI:ksi. Näin voidaan luoda internetin laajuisia tietohierarkioita.
+- Tietämyksen kuvaamiseen tarkoitettujen standardien perhe: RDF (Resurssikuvauskehys), RDFS (RDF-skeema)ja OWL (verkko-ontologiakieli). RDF voidaan kirjoittaa useissa tekstimuodoissa, kuten Turtle- ja RDF/XML-muodoissa, joten se ei rajoitu XML:ään.
 
-Yksi keskeinen käsite semanttisessa webissä on **ontologia**. Se tarkoittaa eksplisiittistä ongelma-alueen määrittelyä jonkin muodollisen tiedon esityksen avulla. Yksinkertaisin ontologia voi olla pelkkä hierarkia ongelma-alueen objekteista, mutta monimutkaisemmissa ontologioissa on sääntöjä, joita voidaan käyttää päättelyyn.
+Semanttisen webin keskeinen käsite on **ontologia**. Se tarkoittaa ongelma-alueen eksplisiittistä määrittelyä jollakin muodollisella tiedonesityksellä. Yksinkertaisin ontologia voi olla pelkkä ongelma-alueen kohteiden hierarkia, mutta monimutkaisempiin ontologioihin sisältyy myös päättelyyn käytettäviä sääntöjä.
 
-Semanttisessa webissä kaikki esitykset perustuvat tripletteihin. Jokainen objekti ja jokainen suhde tunnistetaan yksiselitteisesti URI:n avulla. Esimerkiksi, jos haluamme ilmaista, että tämä AI Curriculum on kehittänyt Dmitry Soshnikov 1. tammikuuta 2022 – käytämme seuraavia triplettejä:
+RDF tallentaa jokaisen tosiasian **kolmikkona:**: subjekti, predikaatti, objekti. Subjektit ja predikaatit tunnistetaan yleensä IRI-tunnisteilla, jotka muistuttavat verkko-osoitteita. Objekti voi olla IRI tai tavallinen arvo, kuten päivämäärä. Esimerkiksi seuraavat havainnollistavat kolmikot ilmaisevat luontipäivän ja luojan:
 
-<img src="../../../../translated_images/fi/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/fi/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Tässä `http://www.example.com/terms/creation-date` ja `http://purl.org/dc/elements/1.1/creator` ovat joitakin tunnettuja ja yleisesti hyväksyttyjä URI:ita, jotka kuvaavat käsitteitä *tekijä* ja *luontipäivä*.
+> ✅ Tunniste `example.com` on havainnollistava luontipäivän tunniste, ei standardoitu termi. Luojan tunniste on Dublin Core -sanaston termi.
 
-Monimutkaisemmassa tapauksessa, jos haluamme määritellä listan tekijöistä, voimme käyttää RDF:ssä määriteltyjä tietorakenteita.
+RDF-kolmikot muistuttavat aiemmin tässä oppitunnissa esiteltyjä kohde–attribuutti–arvo-kolmikoita, mutta niiden nimet ovat erilaiset. RDF:n subjekti vastaa aiempaa kohdetta, predikaatti attribuuttia ja RDF:n objekti arvoa.
 
-<img src="../../../../translated_images/fi/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+Monimutkaisemmassa tapauksessa voimme käyttää joitakin RDF:ssä määriteltyjä tietorakenteita, jos haluamme määrittää luojien luettelon.
+
+<img src="../../../../translated_images/fi/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
 > Yllä olevat kaaviot: [Dmitry Soshnikov](http://soshnikov.com)
 
-Semanttisen webin rakentamisen edistyminen hidastui jossain määrin hakukoneiden ja luonnollisen kielen käsittelytekniikoiden menestyksen myötä, jotka mahdollistavat jäsennellyn tiedon poimimisen tekstistä. Kuitenkin joillakin alueilla tehdään edelleen merkittäviä ponnistuksia ontologioiden ja tietokantojen ylläpitämiseksi. Muutamia huomionarvoisia projekteja:
+Semanttisen webin kehitystä hidasti jossain määrin hakukoneiden ja luonnollisen kielen käsittelytekniikoiden menestys. Niiden avulla tekstistä voidaan poimia rakenteista tietoa. Joillakin aloilla ontologioiden ja tietämyskantojen ylläpitämiseksi tehdään kuitenkin edelleen merkittäviä ponnisteluja. Tässä muutamia mainitsemisen arvoisia projekteja:
 
-* [WikiData](https://wikidata.org/) on koneellisesti luettava tietokantojen kokoelma, joka liittyy Wikipediaan. Suurin osa tiedoista on louhittu Wikipedia *InfoBoxeista*, Wikipedia-sivujen sisäisistä rakenteellisista sisällöistä. Voit [tehdä hakuja](https://query.wikidata.org/) wikidataan SPARQL-kyselykielellä, joka on semanttisen webin erikoiskieli. Tässä on esimerkkikysely, joka näyttää ihmisten yleisimmät silmien värit:
+* [WikiData](https://wikidata.org/) on Wikipediaan liittyvä koneellisesti luettavien tietämyskantojen kokoelma. Suurin osa tiedoista on poimittu Wikipediasta *tietolaatikoista*, eli Wikipedian sivujen rakenteisen sisällön osista. Voit [tehdä kyselyitä](https://query.wikidata.org/) Wikidataan SPARQL-kielellä, joka on Semanttisen webin erityinen kyselykieli. Tässä on esimerkkikysely, joka näyttää ihmisten suosituimmat silmien värit:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,45 +199,46 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) on toinen WikiDataa vastaava hanke.
+* [DBpedia](https://www.dbpedia.org/) on toinen samankaltainen hanke kuin WikiData.
 
-> ✅ Jos haluat kokeilla oman ontologian rakentamista tai olemassa olevan avaamista, on olemassa erinomainen visuaalinen ontologian muokkaustyökalu nimeltä [Protégé](https://protege.stanford.edu/). Lataa se tai käytä sitä verkossa.
+> ✅ Jos haluat kokeilla omien ontologioiden rakentamista tai olemassa olevien avaamista, siihen on erinomainen visuaalinen ontologiaeditori nimeltä [Protégé](https://protege.stanford.edu/). Lataa se tai käytä sitä verkossa.
 
-<img src="../../../../translated_images/fi/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/fi/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Web Protégé -editori auki Romanovien perheen ontologian kanssa. Kuvakaappaus Dmitry Soshnikov*
+*Web Protégé -editori, jossa on avoinna Romanovien suvun ontologia. Kuvakaappaus: Dmitry Soshnikov*
 
-## ✍️ Harjoitus: Perheontologia
+## ✍️ Harjoitus: sukuontologia
 
-Katso [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) esimerkki semanttisen webin tekniikoiden käytöstä perhesuhteiden päättelyssä. Otamme perheen sukupuun, joka on esitetty yleisessä GEDCOM-muodossa, ja perhesuhteiden ontologian, ja rakennamme kaavion kaikista perhesuhteista annetulle yksilöjoukolle.
 
-## Microsoft Concept Graph
+Katso [sukuontologian muistikirjasta](FamilyOntology.ipynb) esimerkki siitä, miten Semanttisen webin tekniikoilla voidaan päätellä sukulaissuhteita. Käytämme GEDCOM-muodossa esitettyä sukupuuta ja sukulaissuhteiden ontologiaa sekä muodostamme niiden avulla graafin kaikkien sukulaisuussuhteiden löytämiseksi valitulle henkilöjoukolle.
 
-Useimmissa tapauksissa ontologiat luodaan huolellisesti käsin. On kuitenkin mahdollista myös **louhia** ontologioita rakenteettomasta datasta, esimerkiksi luonnollisen kielen teksteistä.
+## Microsoftin käsitegraafi
 
-Tällainen yritys tehtiin Microsoft Researchin toimesta, mikä johti [Microsoft Concept Graphiin](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+Useimmissa tapauksissa ontologiat luodaan huolellisesti käsin. Ontologioita on kuitenkin mahdollista myös **louhia** jäsentämättömästä aineistosta, esimerkiksi luonnollisen kielen teksteistä.
 
-Se on suuri joukko käsitteitä, jotka on ryhmitelty `on-tyyppiä`-perintäsuhteen avulla. Se mahdollistaa kysymyksiin kuten "Mikä on Microsoft?" vastaamisen: vastaus voi olla esimerkiksi "yritys todennäköisyydellä 0,87 ja brändi todennäköisyydellä 0,75".
+Microsoft Research teki yhden tällaisen kokeilun, jonka tuloksena syntyi [Microsoft Concept Graph](https://www.microsoft.com/en-us/research/project/probase/) (Probasen tutkimusprojekti).
 
-Grafi on saatavilla REST-rajapintana tai suurena ladattavana tekstinä, joka listaa kaikki käsiteparit.
+Se on suuri kokoelma entiteettejä, jotka on ryhmitelty `is-a` periytymissuhteen avulla. Sen avulla voidaan vastata esimerkiksi kysymykseen ”Mikä Microsoft on?” Vastaukseksi saadaan jotain tällaista: ”yritys 0,87:n todennäköisyydellä ja brändi 0,75:n todennäköisyydellä”.
 
-## ✍️ Harjoitus: Käsitegrafi
+Alkuperäiseen projektiin kuului myös ladattava tekstitiedosto entiteettipareista. Alla olevassa harjoituksessa käytetään ConceptNetiä alkuperäisen Microsoft Concept Graph -rajapinnan sijasta.
 
-Kokeile [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) -muistikirjaa nähdäksesi, kuinka voimme käyttää Microsoft Concept Graphia ryhmittelemään uutisartikkeleita eri kategorioihin.
+## ✍️ Harjoitus: käsitegraafi
+
+Kokeile [käsitegraafin muistikirjaa](MSConceptGraph.ipynb) ja tutki, miten ConceptNetin suhteet voivat auttaa ryhmittelemään uutisartikkeleita eri kategorioihin.
 
 ## Yhteenveto
 
-Nykyään tekoäly mielletään usein lähinnä *koneoppimisen* tai *neuroverkkojen* synonyymiksi. Ihmisellä on kuitenkin myös eksplisiittinen päättelykyky, jota neuroverkot eivät vielä käsittele. Käytännön projekteissa eksplisiittistä päättelyä käytetään edelleen tehtävissä, jotka vaativat selityksiä tai järjestelmän käyttäytymisen hallittua muuttamista.
+Nykyään tekoälyä pidetään usein synonyymina käsitteelle *koneoppiminen* tai *neuroverkot*. Ihmisellä on kuitenkin myös kyky eksplisiittiseen päättelyyn, jota neuroverkot eivät tällä hetkellä osaa käsitellä. Käytännön projekteissa eksplisiittistä päättelyä käytetään yhä tehtävissä, joissa tarvitaan selityksiä tai järjestelmän toimintaa on voitava muuttaa hallitusti.
 
 ## 🚀 Haaste
 
-Perheontologian muistikirjassa tämän oppitunnin yhteydessä on mahdollisuus kokeilla muita perhesuhteita. Yritä löytää uusia yhteyksiä ihmisten välillä sukupuussa.
+Tähän oppituntiin liittyvässä sukuontologian muistikirjassa voit kokeilla myös muita sukulaisuussuhteita. Yritä löytää uusia yhteyksiä sukupuun ihmisten väliltä.
 
 ## [Luentojälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Kertaaminen & Itsenäinen opiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Tee hieman tutkimusta internetissä ja tutustu alueisiin, joissa ihmiset ovat yrittäneet kvantifioida ja koodata tietoa. Tutustu Bloomin taksonomiaan ja palaa historiaan oppiaksesi, kuinka ihmiset ovat yrittäneet ymmärtää maailmaansa. Tutki Linnaeuksen työtä eliöiden taksonomian luomiseksi ja seuraa, miten Dmitri Mendeleev loi tavan kemiallisten alkuaineiden kuvaamiseen ja ryhmittelyyn. Mitä muita mielenkiintoisia esimerkkejä löydät?
+Tutki internetistä, millä aloilla ihmiset ovat yrittäneet mitata ja kodifioida tietoa. Tutustu Bloomin taksonomiaan ja perehdy historiaan nähdäksesi, miten ihmiset ovat yrittäneet ymmärtää maailmaansa. Tutki Linnaeuksen työtä eliöiden taksonomian luomiseksi ja tarkastele, miten Dmitri Mendelejev loi tavan kuvata ja ryhmitellä alkuaineita. Mitä muita kiinnostavia esimerkkejä löydät?
 
 **Tehtävä**: [Rakenna ontologia](assignment.md)
 
@@ -243,5 +246,5 @@ Tee hieman tutkimusta internetissä ja tutustu alueisiin, joissa ihmiset ovat yr
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Vastuuvapauslauseke**:
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattisissa käännöksissä saattaa esiintyä virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen omalla kielellä tulee pitää virallisena lähteenä. Tärkeässä tiedossa suositellaan ammattimaista ihmiskääntäjän tekemää käännöstä. Emme ota vastuuta tämän käännöksen käytöstä mahdollisesti aiheutuvista väärinymmärryksistä tai tulkinnoista.
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

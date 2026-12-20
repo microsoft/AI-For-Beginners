@@ -1,123 +1,129 @@
-# Frameworky pre neurónové siete
+# Frameworky neurónových sietí
 
-Ako sme sa už naučili, na efektívne trénovanie neurónových sietí musíme urobiť dve veci:
+Ako sme sa už naučili, aby sme mohli neurónové siete efektívne trénovať, musíme robiť dve veci:
 
-* Pracovať s tenzormi, napr. násobiť, sčítať a počítať niektoré funkcie ako sigmoid alebo softmax
-* Počítať gradienty všetkých výrazov, aby sme mohli vykonávať optimalizáciu pomocou gradientného zostupu
+* Pracovať s tenzormi, napríklad ich násobiť, sčítavať a počítať funkcie, ako sú sigmoid alebo softmax
+* Počítať gradienty všetkých výrazov, aby sme mohli optimalizovať pomocou gradientného zostupu
 
 ## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/9)
 
-Kým knižnica `numpy` dokáže vykonávať prvú časť, potrebujeme mechanizmus na výpočet gradientov. V [našom frameworku](../04-OwnFramework/OwnFramework.ipynb), ktorý sme vyvinuli v predchádzajúcej sekcii, sme museli manuálne programovať všetky derivácie funkcií v metóde `backward`, ktorá vykonáva spätnú propagáciu. Ideálne by mal framework umožniť výpočet gradientov *akéhokoľvek výrazu*, ktorý môžeme definovať.
+Hoci `numpy` knižnica dokáže vykonať prvú časť, na výpočet gradientov potrebujeme nejaký mechanizmus. V [našom frameworku](../04-OwnFramework/OwnFramework.ipynb) ktorý sme vyvinuli v predchádzajúcej časti, sme museli všetky derivačné funkcie naprogramovať ručne v `backward` metóde, ktorá vykonáva spätnú propagáciu. V ideálnom prípade by nám framework mal umožňovať počítať gradienty *ľubovoľného výrazu* ktorý dokážeme definovať.
 
-Ďalšou dôležitou vecou je schopnosť vykonávať výpočty na GPU alebo iných špecializovaných výpočtových jednotkách, ako napríklad [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Trénovanie hlbokých neurónových sietí vyžaduje *veľké množstvo* výpočtov, a možnosť paralelizovať tieto výpočty na GPU je veľmi dôležitá.
+Ďalšou dôležitou vecou je možnosť vykonávať výpočty na GPU alebo na iných špecializovaných výpočtových jednotkách, ako je napríklad [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Tréning hlbokých neurónových sietí si vyžaduje *veľa* výpočtov a možnosť paralelizovať ich na GPU je veľmi dôležitá.
 
-> ✅ Termín 'paralelizovať' znamená rozložiť výpočty na viaceré zariadenia.
+> ✅ **Paralelizovať** výpočet znamená vykonávať nezávislé časti súčasne, napríklad na mnohých výpočtových jednotkách v rámci GPU alebo na viacerých zariadeniach.
 
-V súčasnosti sú najpopulárnejšie frameworky pre neurónové siete: [TensorFlow](http://TensorFlow.org) a [PyTorch](https://pytorch.org/). Oba poskytujú nízkoúrovňové API na prácu s tenzormi na CPU aj GPU. Na vrchole nízkoúrovňového API existuje aj vysokoúrovňové API, nazývané [Keras](https://keras.io/) a [PyTorch Lightning](https://pytorchlightning.ai/) zodpovedajúco.
+Dva široko používané frameworky neurónových sietí sú [TensorFlow](https://www.tensorflow.org/) a [PyTorch](https://pytorch.org/). Oba poskytujú operácie s tenzormi a automatické derivovanie. [Keras](https://keras.io/keras_3/) ponúka rozhrania vyššej úrovne na tvorbu a trénovanie modelov; Keras 3 môže používať TensorFlow, PyTorch alebo JAX ako svoj backend. [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/) poskytuje nástroje vyššej úrovne na trénovanie v PyTorch.
 
-Nízkoúrovňové API | [TensorFlow](http://TensorFlow.org) | [PyTorch](https://pytorch.org/)
-------------------|-------------------------------------|--------------------------------
-Vysokoúrovňové API| [Keras](https://keras.io/) | [PyTorch Lightning](https://pytorchlightning.ai/)
+Rozhranie nízkej úrovne | [TensorFlow](https://www.tensorflow.org/) | [PyTorch](https://pytorch.org/)
+--------------|-------------------------------------|--------------------------------
+Rozhranie vysokej úrovne| [Keras](https://keras.io/) | [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/)
 
-**Nízkoúrovňové API** v oboch frameworkoch umožňujú vytvárať tzv. **výpočtové grafy**. Tento graf definuje, ako vypočítať výstup (zvyčajne funkciu straty) s danými vstupnými parametrami, a môže byť posunutý na výpočet na GPU, ak je dostupný. Existujú funkcie na diferenciáciu tohto výpočtového grafu a výpočet gradientov, ktoré môžu byť následne použité na optimalizáciu parametrov modelu.
+> Keras 3 môže fungovať aj s PyTorch alebo JAX, takže táto tabuľka uvádza bežné kombinácie, nie jediné možné.
 
-**Vysokoúrovňové API** považujú neurónové siete za **sekvenciu vrstiev** a uľahčujú konštrukciu väčšiny neurónových sietí. Trénovanie modelu zvyčajne vyžaduje prípravu dát a následné zavolanie funkcie `fit`, ktorá vykoná prácu.
+**Rozhrania nízkej úrovne** v oboch frameworkoch umožňujú vytvárať takzvané **výpočtové grafy**. Tento graf určuje, ako vypočítať výstup (zvyčajne stratovú funkciu) pre zadané vstupné parametre; výpočet možno presunúť na GPU, ak je k dispozícii. Existujú funkcie na derivovanie tohto výpočtového grafu a výpočet gradientov, ktoré potom možno použiť na optimalizáciu parametrov modelu.
 
-Vysokoúrovňové API umožňuje rýchlo konštruovať typické neurónové siete bez starostí o množstvo detailov. Na druhej strane, nízkoúrovňové API poskytuje oveľa väčšiu kontrolu nad procesom trénovania, a preto sa často používa vo výskume, keď pracujete s novými architektúrami neurónových sietí.
+**Rozhrania vysokej úrovne** uľahčujú zostavovanie a trénovanie neurónových sietí. Jednoduchý model môže byť postupnosťou vrstiev, zatiaľ čo zložitejšie modely môžu obsahovať vetvenia alebo zdieľané vrstvy. Keras poskytuje `fit` metódu; iné knižnice môžu svoje rozhrania na trénovanie organizovať odlišne.
 
-Je tiež dôležité pochopiť, že môžete používať obe API spoločne, napr. môžete vyvinúť vlastnú architektúru vrstvy pomocou nízkoúrovňového API a potom ju použiť vo väčšej sieti konštruovanej a trénovanej pomocou vysokoúrovňového API. Alebo môžete definovať sieť pomocou vysokoúrovňového API ako sekvenciu vrstiev a potom použiť vlastný nízkoúrovňový tréningový cyklus na vykonanie optimalizácie. Obe API používajú rovnaké základné koncepty a sú navrhnuté tak, aby spolu dobre fungovali.
+Rozhranie vysokej úrovne umožňuje veľmi rýchlo zostaviť bežné neurónové siete bez toho, aby ste sa museli zaoberať množstvom podrobností. Rozhranie nízkej úrovne zároveň ponúka oveľa väčšiu kontrolu nad procesom trénovania, preto sa často používa vo výskume pri práci s novými architektúrami neurónových sietí.
+
+Dôležité je tiež uvedomiť si, že obe rozhrania môžete používať spoločne. Napríklad môžete pomocou rozhrania nízkej úrovne vyvinúť vlastnú architektúru vrstvy siete a potom ju použiť vo väčšej sieti zostavenej a natrénovanej pomocou rozhrania vysokej úrovne. Alebo môžete pomocou rozhrania vysokej úrovne definovať sieť ako postupnosť vrstiev a potom na optimalizáciu použiť vlastnú tréningovú slučku nízkej úrovne. Obe rozhrania využívajú rovnaké základné koncepty a sú navrhnuté tak, aby spolu dobre fungovali.
 
 ## Učenie
 
-V tomto kurze ponúkame väčšinu obsahu pre PyTorch aj TensorFlow. Môžete si vybrať preferovaný framework a prejsť iba zodpovedajúce notebooky. Ak si nie ste istí, ktorý framework si vybrať, prečítajte si diskusie na internete o **PyTorch vs. TensorFlow**. Môžete sa tiež pozrieť na oba frameworky, aby ste získali lepšie pochopenie.
+V tomto kurze ponúkame väčšinu obsahu pre PyTorch aj TensorFlow. Môžete si vybrať preferovaný framework a prejsť si iba príslušné notebooky. Ak si nie ste istí, ktorý framework si vybrať, prečítajte si na internete diskusie o **PyTorch verzus TensorFlow**. Pre lepšie pochopenie sa môžete pozrieť aj na oba frameworky.
 
-Kde je to možné, použijeme vysokoúrovňové API pre jednoduchosť. Veríme však, že je dôležité pochopiť, ako neurónové siete fungujú od základov, preto na začiatku začíname prácou s nízkoúrovňovým API a tenzormi. Ak sa však chcete rýchlo pohnúť a nechcete tráviť veľa času učením týchto detailov, môžete ich preskočiť a ísť priamo do notebookov s vysokoúrovňovým API.
+Všade, kde je to možné, budeme kvôli jednoduchosti používať rozhrania vysokej úrovne. Veríme však, že je dôležité pochopiť, ako neurónové siete fungujú od základov, preto na začiatku pracujeme s rozhraním nízkej úrovne a tenzormi. Ak však chcete rýchlo začať a nechcete venovať veľa času učeniu sa týchto podrobností, môžete ich preskočiť a prejsť rovno k notebookom s rozhraním vysokej úrovne.
 
 ## ✍️ Cvičenia: Frameworky
 
-Pokračujte vo svojom učení v nasledujúcich notebookoch:
+Pokračujte v učení v nasledujúcich notebookoch:
 
-Nízkoúrovňové API | [TensorFlow+Keras Notebook](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
-------------------|-------------------------------------|--------------------------------
-Vysokoúrovňové API| [Keras](IntroKeras.ipynb) | *PyTorch Lightning*
+Rozhranie nízkej úrovne | [Notebook TensorFlow+Keras](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
+--------------|-------------------------------------|--------------------------------
+Rozhranie vysokej úrovne| [Keras](IntroKeras.ipynb) | [PyTorch Lightning](IntroPyTorchLightning.ipynb)
 
-Po zvládnutí frameworkov si zopakujme koncept pretrénovania.
+Keď zvládneme frameworky, zopakujme si pojem preučenia.
 
-# Pretrénovanie (Overfitting)
+# Preučenie
 
-Pretrénovanie je mimoriadne dôležitý koncept v strojovom učení, a je veľmi dôležité ho správne pochopiť!
+Preučenie je v strojovom učení mimoriadne dôležitý koncept a je veľmi dôležité mu správne porozumieť!
 
-Zvážte nasledujúci problém aproximácie 5 bodov (reprezentovaných `x` na grafoch nižšie):
+Uvažujme nasledujúci problém aproximácie 5 bodov (znázornených pomocou `x` na grafoch nižšie):
 
-![linear](../../../../../translated_images/sk/overfit1.f24b71c6f652e59e.webp) | ![overfit](../../../../../translated_images/sk/overfit2.131f5800ae10ca5e.webp)
+![lineárny](../../../../../translated_images/sk/overfit1.f24b71c6f652e59e.webp) | ![preučený](../../../../../translated_images/sk/overfit2.131f5800ae10ca5e.webp)
 -------------------------|--------------------------
 **Lineárny model, 2 parametre** | **Nelineárny model, 7 parametrov**
-Chyba trénovania = 5.3 | Chyba trénovania = 0
-Chyba validácie = 5.1 | Chyba validácie = 20
+Chyba pri trénovaní = 5,3 | Chyba pri trénovaní = 0
+Chyba pri validácii = 5,1 | Chyba pri validácii = 20
 
-* Naľavo vidíme dobrú aproximáciu priamkou. Pretože počet parametrov je primeraný, model správne pochopí rozloženie bodov.
-* Napravo je model príliš výkonný. Pretože máme iba 5 bodov a model má 7 parametrov, dokáže sa prispôsobiť tak, aby prešiel všetkými bodmi, čím sa chyba trénovania stane 0. To však zabraňuje modelu pochopiť správny vzor v dátach, a preto je chyba validácie veľmi vysoká.
+* Vľavo vidíme dobrú aproximáciu priamkou. Počet parametrov je primeraný, takže model správne zachytáva rozloženie bodov.
+* Vpravo je model príliš výkonný. Keďže máme iba 5 bodov a model má 7 parametrov, dokáže sa prispôsobiť tak, aby prechádzal všetkými bodmi, čím dosiahne nulovú chybu pri trénovaní. Modelu to však bráni pochopiť správny vzor v dátach, a preto je chyba pri validácii veľmi vysoká.
 
-Je veľmi dôležité nájsť správnu rovnováhu medzi bohatstvom modelu (počet parametrov) a počtom trénovacích vzoriek.
+Je veľmi dôležité nájsť správnu rovnováhu medzi zložitosťou modelu (počtom parametrov) a počtom tréningových vzoriek.
 
-## Prečo dochádza k pretrénovaniu
+## Prečo dochádza k preučeniu
 
-  * Nedostatok trénovacích dát
+  * Nedostatok tréningových dát
   * Príliš výkonný model
   * Príliš veľa šumu vo vstupných dátach
 
-## Ako detekovať pretrénovanie
+## Ako rozpoznať preučenie
 
-Ako môžete vidieť na grafe vyššie, pretrénovanie možno detekovať veľmi nízkou chybou trénovania a vysokou chybou validácie. Normálne počas trénovania vidíme, že chyby trénovania aj validácie začínajú klesať, a potom v určitom bode chyba validácie môže prestať klesať a začať stúpať. Toto bude znak pretrénovania a indikátor, že by sme mali pravdepodobne zastaviť trénovanie (alebo aspoň urobiť snímku modelu).
+Ako vidno na grafe vyššie, preučenie možno rozpoznať podľa veľmi nízkej chyby pri trénovaní a vysokej chyby pri validácii. Počas trénovania zvyčajne vidíme, že chyby pri trénovaní aj validácii najprv klesajú. Potom sa v určitom okamihu môže chyba pri validácii prestať znižovať a začať rásť. To bude známkou preučenia a indikáciou, že by sme v tomto bode mali tréning pravdepodobne zastaviť (alebo aspoň uložiť snímku modelu).
 
-![overfitting](../../../../../translated_images/sk/Overfitting.408ad91cd90b4371.webp)
+![preučenie](../../../../../translated_images/sk/Overfitting.408ad91cd90b4371.webp)
 
-## Ako predísť pretrénovaniu
+## Ako predchádzať preučeniu
 
-Ak vidíte, že dochádza k pretrénovaniu, môžete urobiť jedno z nasledujúcich:
+Ak zistíte, že dochádza k preučeniu, môžete urobiť jednu z nasledujúcich vecí:
 
- * Zvýšiť množstvo trénovacích dát
- * Znížiť komplexnosť modelu
- * Použiť nejakú [regularizačnú techniku](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), ako napríklad [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#Dropout), ktorú si neskôr rozoberieme.
+ * Zvýšiť množstvo tréningových dát
+ * Znížiť zložitosť modelu
+ * Použiť nejakú [regularizačnú techniku](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), napríklad [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#dropout), ktorému sa budeme venovať neskôr.
 
-## Pretrénovanie a kompromis medzi biasom a varianciou
+## Preučenie a kompromis medzi vychýlením a rozptylom
 
-Pretrénovanie je vlastne prípad všeobecnejšieho problému v štatistike nazývaného [kompromis medzi biasom a varianciou](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Ak zvážime možné zdroje chyby v našom modeli, môžeme vidieť dva typy chýb:
+Preučenie je vlastne prípadom všeobecnejšieho štatistického problému, ktorý sa nazýva [kompromis medzi vychýlením a rozptylom](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Ak zvážime možné zdroje chyby v našom modeli, môžeme rozlíšiť dva typy chýb:
 
-* **Chyby biasu** sú spôsobené tým, že náš algoritmus nedokáže správne zachytiť vzťah medzi trénovacími dátami. Môže to byť výsledok toho, že náš model nie je dostatočne výkonný (**podtrénovanie**).
-* **Chyby variancie**, ktoré sú spôsobené tým, že model aproximuje šum vo vstupných dátach namiesto zmysluplného vzťahu (**pretrénovanie**).
+* **Chyby spôsobené vychýlením** vznikajú, keď náš algoritmus nedokáže správne zachytiť vzťah v tréningových dátach. Môžu byť dôsledkom toho, že náš model nie je dostatočne výkonný (**nedotrénovanie**).
+* **Chyby spôsobené rozptylom**, vznikajú, keď model namiesto zmysluplného vzťahu aproximuje šum vo vstupných dátach (**preučenie**).
 
-Počas trénovania chyba biasu klesá (keď sa náš model učí aproximovať dáta) a chyba variancie stúpa. Je dôležité zastaviť trénovanie - buď manuálne (keď detekujeme pretrénovanie) alebo automaticky (zavedením regularizácie) - aby sme predišli pretrénovaniu.
+Z hľadiska vychýlenia a rozptylu platí, že model s vysokým rozptylom sa prispôsobuje šumu v tréningových dátach. Chyba pri trénovaní preto môže naďalej klesať, zatiaľ čo chyba pri validácii začne rásť. **Včasné zastavenie** znamená ukončiť trénovanie, keď sa chyba pri validácii prestane zlepšovať. Ďalším spôsobom, ako obmedziť preučenie, je regularizácia. Ani jeden z týchto postupov nezaručuje, že model bude dobre generalizovať.
 
 ## Záver
 
-V tejto lekcii ste sa naučili rozdiely medzi rôznymi API pre dva najpopulárnejšie AI frameworky, TensorFlow a PyTorch. Okrem toho ste sa naučili o veľmi dôležitej téme, pretrénovaní.
+V tejto lekcii ste sa dozvedeli o rozdieloch medzi rôznymi rozhraniami dvoch najpopulárnejších frameworkov umelej inteligencie, TensorFlow a PyTorch. Okrem toho ste sa oboznámili s veľmi dôležitou témou – preučením.
 
 ## 🚀 Výzva
 
-V sprievodných notebookoch nájdete 'úlohy' na konci; prejdite si notebooky a splňte úlohy.
+V sprievodných notebookoch nájdete v spodnej časti „úlohy“; prejdite si notebooky a vypracujte ich.
 
 ## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ai/quiz/10)
 
-## Prehľad & Samoštúdium
+## Opakovanie a samoštúdium
 
 Preskúmajte nasledujúce témy:
 
 - TensorFlow
 - PyTorch
-- Pretrénovanie
+- Preučenie
 
 Položte si nasledujúce otázky:
 
 - Aký je rozdiel medzi TensorFlow a PyTorch?
-- Aký je rozdiel medzi pretrénovaním a podtrénovaním?
+- Aký je rozdiel medzi preučením a nedotrénovaním?
 
-## [Úloha](lab/README.md)
+## [Zadanie](lab/README.md)
 
-V tomto laboratóriu máte za úlohu vyriešiť dva klasifikačné problémy pomocou jedno- a viacvrstvových plne prepojených sietí s použitím PyTorch alebo TensorFlow.
+V tomto laboratórnom cvičení máte pomocou PyTorch alebo TensorFlow vyriešiť dva klasifikačné problémy s použitím plne prepojených sietí s jednou alebo viacerými vrstvami.
 
-* [Inštrukcie](lab/README.md)
+* [Pokyny](lab/README.md)
 * [Notebook](lab/LabFrameworks.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

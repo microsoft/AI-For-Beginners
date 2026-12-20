@@ -1,16 +1,16 @@
 # NER
 
-[AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) のラボ課題。
+を対象としたラボ課題： [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
 
 ## 課題
 
-このラボでは、医療用語の固有表現認識（NER）モデルをトレーニングする必要があります。
+このラボでは、医療用語を対象とする固有表現認識モデルを訓練します。
 
 ## データセット
 
-NERモデルをトレーニングするには、医療エンティティが適切にラベル付けされたデータセットが必要です。[BC5CDRデータセット](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) には、1500以上の論文から抽出された疾患および化学物質のエンティティがラベル付けされています。このデータセットは、ウェブサイトで登録後にダウンロードできます。
+NERモデルを訓練するには、医療エンティティが適切にラベル付けされたデータセットが必要です。 [BC5CDRデータセット](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) には、1500本以上の論文から抽出された、疾患および化学物質のエンティティがラベル付けされています。データセットは、ウェブサイトに登録するとダウンロードできます。
 
-BC5CDRデータセットは以下のような形式です：
+BC5CDRデータセットは次のような形式です。
 
 ```
 6794356|t|Tricuspid valve regurgitation and lithium carbonate toxicity in a newborn infant.
@@ -21,30 +21,34 @@ BC5CDRデータセットは以下のような形式です：
 ...
 ```
 
-このデータセットでは、最初の2行に論文のタイトルと要約があり、その後に個々のエンティティが続きます。エンティティには、タイトル＋要約ブロック内での開始位置と終了位置が記載されています。さらに、エンティティの種類に加えて、特定の医療オントロジー内でのオントロジーIDも取得できます。
+このデータセットでは、最初の2行に論文のタイトルと要約があり、その後に個々のエンティティと、タイトルと要約を合わせたテキスト内での開始位置と終了位置が記載されています。エンティティの種類に加えて、医療オントロジー内でのそのエンティティのオントロジーIDも得られます。
 
-このデータをBIOエンコーディングに変換するためのPythonコードを書く必要があります。
+これをBIOエンコーディングに変換するPythonコードを書く必要があります。
 
 ## ネットワーク
 
-NERの最初の試みとしては、レッスン中に見た例のようにLSTMネットワークを使用することができます。しかし、NLPタスクでは、[トランスフォーマーアーキテクチャ](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model))、特に[BERT言語モデル](https://en.wikipedia.org/wiki/BERT_(language_model))がはるかに良い結果を示します。事前トレーニングされたBERTモデルは言語の一般的な構造を理解しており、比較的小さなデータセットと計算コストで特定のタスクに微調整することができます。
+NERへの最初の取り組みは、レッスン中に見た例のように、LSTMネットワークを使って行えます。しかし、NLPタスクでは、 [トランスフォーマーアーキテクチャ](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model))、特に [BERT言語モデル](https://en.wikipedia.org/wiki/BERT_(language_model)) のほうがはるかに優れた結果を示します。事前学習済みのBERTモデルは言語の一般的な構造を理解しており、比較的小さなデータセットと少ない計算コストで特定のタスクに向けてファインチューニングできます。
 
-医療シナリオにNERを適用する予定であるため、医療テキストでトレーニングされたBERTモデルを使用するのが理にかなっています。Microsoft Researchは、[PubMed](https://pubmed.ncbi.nlm.nih.gov/)リポジトリのテキストを使用して微調整された[PubMedBERT][PubMedBERT] ([publication][PubMedBERT-Pub]) という事前トレーニング済みモデルを公開しています。
+医療分野へのNERの適用を予定しているため、医療テキストで訓練されたBERTモデルを使うのが妥当です。Microsoft Researchは、事前学習済みモデルを公開しており、そのモデルは [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (以前は *PubMedBERT*; と呼ばれていました。詳しくは [論文](https://arxiv.org/abs/2007.15779))をご覧ください。このモデルは、 [PubMed](https://pubmed.ncbi.nlm.nih.gov/) リポジトリの要約を使い、スクラッチから事前学習されました。
 
-トランスフォーマーモデルをトレーニングするための事実上の標準は、[Hugging Face Transformers](https://huggingface.co/) ライブラリです。このライブラリには、PubMedBERTを含むコミュニティが管理する事前トレーニング済みモデルのリポジトリも含まれています。このモデルをロードして使用するには、ほんの数行のコードが必要です：
+その <em>事実上の</em> トランスフォーマーモデルの訓練における標準は、 [Hugging Face Transformers](https://huggingface.co/) ライブラリです。また、BiomedBERTを含む、コミュニティが管理する事前学習済みモデルのリポジトリも備えています。このモデルの読み込みと使用には、数行のコードで十分です。
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-これにより、`classes`の数に基づいてトークン分類タスク用に構築された`model`本体と、入力テキストをトークンに分割できる`tokenizer`オブジェクトが得られます。データセットをBIO形式に変換し、PubMedBERTのトークン化を考慮する必要があります。[このPythonコード](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88)を参考にすることができます。
+これにより、 `model` トークン分類タスク向けに構築されたモデル自体を、 `classes` クラス数と、 `tokenizer` 入力テキストをトークンに分割できるオブジェクトを取得できます。BiomedBERTのトークン化を考慮しながら、データセットをBIO形式に変換する必要があります。 [このPythonコードの一部](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) を参考にしてください。
 
-## 学び
+## まとめ
 
-この課題は、大量の自然言語テキストから洞察を得たい場合に実際に直面する可能性が高いタスクに非常に近いものです。今回の場合、トレーニングしたモデルを[COVID関連論文のデータセット](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge)に適用し、どのような洞察が得られるかを確認することができます。[このブログ記事](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/)や[この論文](https://www.mdpi.com/2504-2289/6/1/4)では、NERを使用してこの論文コーパスで行える研究について説明しています。
+このタスクは、大量の自然言語テキストからより多くの知見を得たい場合に直面する可能性の高い、実際のタスクに非常に近いものです。今回の場合、訓練したモデルを [COVID関連論文のデータセット](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) に適用し、どのような知見が得られるかを確認できます。 [このブログ記事](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) と [この論文](https://www.mdpi.com/2504-2289/6/1/4) では、NERを使って論文コーパスからどのような研究ができるかを説明しています。
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された原文が公式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

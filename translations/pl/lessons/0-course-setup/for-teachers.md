@@ -1,26 +1,30 @@
-# Dla Edukatorów
+# Dla nauczycieli
 
-Chcesz wykorzystać ten program nauczania w swojej klasie? Śmiało, zapraszamy!
+Czy chcesz wykorzystać ten program nauczania w swojej klasie? Zachęcamy do tego!
 
-W rzeczywistości możesz używać go bezpośrednio w GitHub, korzystając z GitHub Classroom.
+Możesz go wykorzystać bezpośrednio w GitHubie, korzystając z GitHub Classroom.
 
-Aby to zrobić, zrób fork tego repozytorium. Będziesz musiał utworzyć repozytorium dla każdej lekcji, więc konieczne będzie wyodrębnienie każdego folderu do osobnego repozytorium. Dzięki temu [GitHub Classroom](https://classroom.github.com/classrooms) będzie mógł obsłużyć każdą lekcję oddzielnie.
+Aby to zrobić, utwórz fork tego repozytorium. Musisz utworzyć repozytorium dla każdej lekcji, więc trzeba wyodrębnić każdy folder i umieścić go w osobnym repozytorium. Dzięki temu [GitHub Classroom](https://classroom.github.com/classrooms) może pobrać każdą lekcję osobno. 
 
-Te [pełne instrukcje](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) pokażą Ci, jak skonfigurować swoją klasę.
+Te [pełne instrukcje](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) pomogą Ci zorientować się, jak skonfigurować swoją klasę.
 
-## Korzystanie z repozytorium w obecnej formie
+## Korzystanie z repozytorium w obecnej postaci
 
-Jeśli chcesz korzystać z tego repozytorium w jego obecnej formie, bez użycia GitHub Classroom, również jest to możliwe. Musisz poinformować swoich uczniów, którą lekcję mają wspólnie przerobić.
+Możesz również korzystać z tego repozytorium w obecnej postaci, bez używania GitHub Classroom. Trzeba będzie ustalić z uczniami, nad którą lekcją będziecie wspólnie pracować.
 
-W formacie online (Zoom, Teams lub inne) możesz utworzyć pokoje grupowe na quizy i mentorować uczniów, aby przygotowali się do nauki. Następnie zaproś uczniów do udziału w quizach i przesyłania odpowiedzi jako 'issues' w określonym czasie. Możesz zrobić to samo z zadaniami, jeśli chcesz, aby uczniowie pracowali wspólnie w otwartej przestrzeni.
+W formacie online (Zoom, Teams lub inne) możesz utworzyć pokoje do pracy w grupach na czas quizów i pomagać uczniom przygotować się do nauki. Następnie zaproś uczniów do rozwiązania quizów i przesłania odpowiedzi jako „issues” w wyznaczonym czasie. Możesz zrobić to samo z zadaniami, jeśli chcesz, aby uczniowie wspólnie pracowali nad nimi w otwartej przestrzeni.
 
-Jeśli wolisz bardziej prywatny format, poproś uczniów, aby zrobili fork programu nauczania, lekcja po lekcji, do swoich własnych prywatnych repozytoriów GitHub i dali Ci dostęp. Wtedy mogą wykonywać quizy i zadania prywatnie, przesyłając je do Ciebie jako 'issues' w repozytorium Twojej klasy.
+Jeśli wolisz bardziej prywatną formę, poproś uczniów, aby utworzyli fork programu nauczania, lekcja po lekcji, we własnych repozytoriach GitHub ustawionych jako prywatne, i przyznali Ci do nich dostęp. Dzięki temu będą mogli rozwiązywać quizy i zadania prywatnie oraz przesyłać je do Ciebie za pomocą issues w repozytorium klasowym.
 
-Istnieje wiele sposobów, aby to działało w formacie klasy online. Daj nam znać, co działa najlepiej dla Ciebie!
+Istnieje wiele sposobów na prowadzenie zajęć online z wykorzystaniem tego programu nauczania. Daj nam znać, co sprawdza się najlepiej w Twoim przypadku!
 
-## Prosimy o Twoje opinie
+## Podziel się z nami swoimi przemyśleniami
 
-Chcemy, aby ten program nauczania był jak najbardziej użyteczny dla Ciebie i Twoich uczniów. Podziel się z nami swoimi uwagami na forach dyskusyjnych!
+Chcemy, aby ten program nauczania sprawdzał się w pracy z Tobą i Twoimi uczniami. Podziel się swoją opinią na forach dyskusyjnych!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy mieć na uwadze, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

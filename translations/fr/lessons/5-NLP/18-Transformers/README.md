@@ -1,112 +1,116 @@
-# Mécanismes d'Attention et Transformers
+# Mécanismes d’attention et transformeurs
 
 ## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-L'un des problèmes les plus importants dans le domaine du NLP est **la traduction automatique**, une tâche essentielle qui sous-tend des outils tels que Google Traduction. Dans cette section, nous nous concentrerons sur la traduction automatique, ou, plus généralement, sur toute tâche de *séquence à séquence* (également appelée **transduction de phrase**).
+L’un des problèmes les plus importants dans le domaine du TAL est **la traduction automatique**, une tâche essentielle à la base d’outils comme Google Traduction. Dans cette section, nous nous concentrerons sur la traduction automatique ou, plus généralement, sur toute tâche de *séquence à séquence* tâche (qui est également appelée **transduction de phrases**).
 
-Avec les RNNs, la séquence à séquence est mise en œuvre par deux réseaux récurrents, où un réseau, l'**encodeur**, condense une séquence d'entrée en un état caché, tandis qu'un autre réseau, le **décodeur**, déploie cet état caché en un résultat traduit. Cette approche présente quelques problèmes :
+Avec les RNN, la séquence à séquence est mise en œuvre à l’aide de deux réseaux récurrents, dont le premier, l’ **encodeur**, compresse une séquence d’entrée en un état caché, tandis que l’autre réseau, le **décodeur**, déploie cet état caché pour produire un résultat traduit. Cette approche pose quelques problèmes :
 
-* L'état final du réseau encodeur a du mal à se souvenir du début d'une phrase, ce qui entraîne une qualité médiocre du modèle pour les phrases longues.
-* Tous les mots d'une séquence ont le même impact sur le résultat. En réalité, cependant, certains mots spécifiques de la séquence d'entrée ont souvent plus d'impact sur les sorties séquentielles que d'autres.
+* L’état final du réseau encodeur peine à mémoriser le début d’une phrase, ce qui entraîne une faible qualité du modèle pour les phrases longues
+* Tous les mots d’une séquence ont la même incidence sur le résultat. En réalité, cependant, certains mots de la séquence d’entrée ont souvent plus d’incidence que d’autres sur les sorties séquentielles.
 
-Les **mécanismes d'attention** offrent un moyen de pondérer l'impact contextuel de chaque vecteur d'entrée sur chaque prédiction de sortie du RNN. Cela est mis en œuvre en créant des raccourcis entre les états intermédiaires du RNN d'entrée et du RNN de sortie. Ainsi, lors de la génération du symbole de sortie y<sub>t</sub>, nous prenons en compte tous les états cachés d'entrée h<sub>i</sub>, avec différents coefficients de poids &alpha;<sub>t,i</sub>.
+**Les mécanismes d’attention** permettent de pondérer l’incidence contextuelle de chaque vecteur d’entrée sur chaque prédiction de sortie du RNN. Pour ce faire, on crée des raccourcis entre les états intermédiaires du RNN d’entrée et ceux du RNN de sortie. Ainsi, lors de la génération du symbole de sortie y<sub>t</sub>, nous tenons compte de tous les états cachés d’entrée h<sub>i</sub>, auxquels sont attribués différents coefficients de pondération &alpha;<sub>t,i</sub>.
 
-![Image montrant un modèle encodeur/décodeur avec une couche d'attention additive](../../../../../translated_images/fr/encoder-decoder-attention.7a726296894fb567.webp)
+![Image représentant un modèle encodeur/décodeur avec une couche d’attention additive](../../../../../translated_images/fr/encoder-decoder-attention.7a726296894fb567.webp)
 
-> Le modèle encodeur-décodeur avec mécanisme d'attention additive dans [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), cité de [ce blog](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> Le modèle encodeur-décodeur avec mécanisme d’attention additive présenté dans [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), cité dans [cet article de blogue](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-La matrice d'attention {&alpha;<sub>i,j</sub>} représente le degré auquel certains mots d'entrée jouent un rôle dans la génération d'un mot donné dans la séquence de sortie. Voici un exemple de cette matrice :
+La matrice d’attention {&alpha;<sub>i,j</sub>} représenterait le degré auquel certains mots d’entrée contribuent à la génération d’un mot donné dans la séquence de sortie. Voici un exemple d’une telle matrice :
 
-![Image montrant un alignement trouvé par RNNsearch-50, tirée de Bahdanau - arviz.org](../../../../../translated_images/fr/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Image montrant un alignement type obtenu par RNNsearch-50, tirée de Bahdanau - arviz.org](../../../../../translated_images/fr/bahdanau-fig3.09ba2d37f202a6af.webp)
 
 > Figure tirée de [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Fig.3)
 
-Les mécanismes d'attention sont responsables de l'état de l'art actuel ou presque actuel en NLP. Cependant, l'ajout d'attention augmente considérablement le nombre de paramètres du modèle, ce qui a entraîné des problèmes de mise à l'échelle avec les RNNs. Une contrainte clé de la mise à l'échelle des RNNs est que la nature récurrente des modèles rend difficile le traitement par lots et la parallélisation de l'entraînement. Dans un RNN, chaque élément d'une séquence doit être traité dans un ordre séquentiel, ce qui signifie qu'il ne peut pas être facilement parallélisé.
+Les mécanismes d’attention sont à l’origine d’une grande partie des résultats de pointe actuels ou presque en TAL. L’ajout de l’attention augmente toutefois considérablement le nombre de paramètres du modèle, ce qui a entraîné des problèmes de passage à l’échelle avec les RNN. Une contrainte majeure à la mise à l’échelle des RNN est que leur nature récurrente complique le traitement par lots et la parallélisation de l’entraînement. Dans un RNN, chaque élément d’une séquence doit être traité dans un ordre séquentiel, ce qui empêche de le paralléliser facilement.
 
-![Encodeur Décodeur avec Attention](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Un encodeur lit des caractères chinois tandis qu’un décodeur produit la phrase anglaise « Knowledge is power ».](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
 > Figure tirée du [blog de Google](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-L'adoption des mécanismes d'attention combinée à cette contrainte a conduit à la création des modèles Transformers, désormais à la pointe de la technologie, que nous connaissons et utilisons aujourd'hui, tels que BERT et Open-GPT3.
+L’adoption des mécanismes d’attention, combinée à cette contrainte, a conduit à la création des modèles Transformer que nous connaissons et utilisons aujourd’hui, de BERT (2018) à la famille de grands modèles de langage GPT.
 
-## Modèles Transformers
+## Modèles Transformer
 
-L'une des idées principales derrière les transformers est d'éviter la nature séquentielle des RNNs et de créer un modèle parallélisable pendant l'entraînement. Cela est réalisé en mettant en œuvre deux idées :
+L’une des principales idées derrière les transformeurs est d’éviter la nature séquentielle des RNN et de créer un modèle dont l’entraînement peut être parallélisé. Pour ce faire, deux idées sont mises en œuvre :
 
-* l'encodage positionnel
-* l'utilisation du mécanisme d'auto-attention pour capturer des motifs au lieu des RNNs (ou CNNs) (c'est pourquoi l'article qui introduit les transformers s'intitule *[Attention is all you need](https://arxiv.org/abs/1706.03762)*).
+* l’encodage positionnel
+* utiliser le mécanisme d’auto-attention pour saisir des motifs plutôt que des RNN (ou des CNN) (c’est pourquoi l’article qui présente les transformeurs s’intitule *[Attention is all you need](https://arxiv.org/abs/1706.03762)*
 
-### Encodage/Embedding Positionnel
+### Encodage positionnel/Plongements
 
-L'idée de l'encodage positionnel est la suivante :
-1. Lors de l'utilisation des RNNs, la position relative des tokens est représentée par le nombre d'étapes, et n'a donc pas besoin d'être explicitement représentée.
-2. Cependant, une fois que nous passons à l'attention, nous devons connaître les positions relatives des tokens dans une séquence.
-3. Pour obtenir l'encodage positionnel, nous augmentons notre séquence de tokens avec une séquence de positions des tokens dans la séquence (c'est-à-dire une séquence de nombres 0,1, ...).
-4. Nous mélangeons ensuite la position du token avec un vecteur d'embedding du token. Pour transformer la position (entier) en vecteur, nous pouvons utiliser différentes approches :
+L’idée de l’encodage positionnel est la suivante. 
+1. Avec les RNN, la position relative des jetons est représentée par le nombre d’étapes et n’a donc pas besoin d’être représentée explicitement. 
+2. Cependant, lorsque nous passons à l’attention, nous devons connaître les positions relatives des jetons dans une séquence. 
+3. Pour obtenir un encodage positionnel, nous augmentons notre séquence de jetons en lui associant une séquence de positions des jetons (c’est-à-dire une séquence de nombres 0, 1, 2, ... ; la figure ci-dessous commence à compter à partir de 1, ce qui revient au même).
+4. Nous combinons ensuite la position du jeton avec un vecteur de plongement du jeton. Pour transformer la position (entière) en vecteur, nous pouvons utiliser différentes approches :
 
-* Embedding entraînable, similaire à l'embedding des tokens. C'est l'approche que nous considérons ici. Nous appliquons des couches d'embedding à la fois sur les tokens et leurs positions, ce qui donne des vecteurs d'embedding de mêmes dimensions, que nous additionnons ensuite.
-* Fonction d'encodage positionnel fixe, comme proposé dans l'article original.
+* Un plongement entraînable, similaire au plongement des jetons. C’est l’approche que nous adoptons ici. Nous appliquons des couches de plongement aux jetons et à leurs positions, ce qui produit des vecteurs de plongement de mêmes dimensions, que nous additionnons ensuite.
+* Une fonction d’encodage positionnel fixe, telle que proposée dans l’article original.
 
-<img src="../../../../../translated_images/fr/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/fr/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
-> Image par l'auteur
+> Image de l’auteur
 
-Le résultat obtenu avec l'embedding positionnel intègre à la fois le token original et sa position dans une séquence.
+Le résultat obtenu avec le plongement positionnel représente à la fois le jeton d’origine et sa position dans une séquence.
 
-### Auto-Attention Multi-Tête
+### Auto-attention à plusieurs têtes
 
-Ensuite, nous devons capturer certains motifs dans notre séquence. Pour ce faire, les transformers utilisent un mécanisme d'**auto-attention**, qui est essentiellement une attention appliquée à la même séquence en tant qu'entrée et sortie. L'application de l'auto-attention nous permet de prendre en compte le **contexte** dans la phrase et de voir quels mots sont interconnectés. Par exemple, cela nous permet de voir quels mots sont référencés par des coréférences, comme *il*, et de prendre également le contexte en compte :
+Ensuite, nous devons saisir certains motifs dans notre séquence. Pour ce faire, les transformeurs utilisent un mécanisme d’ **auto-attention** qui consiste essentiellement à appliquer l’attention à une même séquence en entrée et en sortie. L’auto-attention nous permet de prendre en compte le **contexte** dans la phrase et de voir quels mots sont liés les uns aux autres. Par exemple, elle nous permet de déterminer quels mots sont désignés par des coréférences, comme *il*, et également de tenir compte du contexte :
 
-![](../../../../../translated_images/fr/CoreferenceResolution.861924d6d384a7d6.webp)
+![Dans « The animal didn't cross the street because it was too tired », l’attention portée à « it » est la plus forte sur « animal ». Lorsque « tired » est remplacé par « wide », elle est la plus forte sur « street ».](../../../../../translated_images/fr/CoreferenceResolution.861924d6d384a7d6.webp)
 
 > Image tirée du [blog de Google](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-Dans les transformers, nous utilisons l'**attention multi-tête** afin de donner au réseau la capacité de capturer plusieurs types de dépendances différents, par exemple les relations de mots à long terme vs à court terme, les coréférences vs autre chose, etc.
+Dans les transformeurs, nous utilisons l’ **attention à plusieurs têtes** pour permettre au réseau de saisir plusieurs types de dépendances, par exemple les relations à long terme ou à court terme entre les mots, la coréférence ou d’autres types de relations, etc.
 
-[Notebook TensorFlow](TransformersTF.ipynb) contient plus de détails sur l'implémentation des couches de transformers.
+[Notebook TensorFlow](TransformersTF.ipynb) contient plus de détails sur la mise en œuvre des couches Transformer.
 
-### Attention Encodeur-Décodeur
+### Attention encodeur-décodeur
 
-Dans les transformers, l'attention est utilisée à deux endroits :
+Dans les transformeurs, l’attention est utilisée à deux endroits :
 
-* Pour capturer des motifs dans le texte d'entrée en utilisant l'auto-attention.
-* Pour effectuer la traduction de séquence - c'est la couche d'attention entre l'encodeur et le décodeur.
+* Pour saisir les motifs du texte d’entrée à l’aide de l’auto-attention
+* Pour effectuer la traduction de séquence : il s’agit de la couche d’attention entre l’encodeur et le décodeur.
 
-L'attention encodeur-décodeur est très similaire au mécanisme d'attention utilisé dans les RNNs, comme décrit au début de cette section. Ce diagramme animé explique le rôle de l'attention encodeur-décodeur.
+L’attention encodeur-décodeur est très similaire au mécanisme d’attention utilisé dans les RNN, décrit au début de cette section. Ce schéma animé explique le rôle de l’attention encodeur-décodeur.
 
-![GIF animé montrant comment les évaluations sont effectuées dans les modèles transformers.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![GIF animé montrant comment les évaluations sont effectuées dans les modèles Transformer.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Étant donné que chaque position d'entrée est mappée indépendamment à chaque position de sortie, les transformers peuvent mieux paralléliser que les RNNs, ce qui permet des modèles de langage beaucoup plus grands et plus expressifs. Chaque tête d'attention peut être utilisée pour apprendre différentes relations entre les mots, ce qui améliore les tâches de traitement du langage naturel en aval.
+Comme chaque position d’entrée est associée indépendamment à chaque position de sortie, les transformeurs se parallélisent mieux que les RNN, ce qui permet de créer des modèles de langage beaucoup plus grands et expressifs. Chaque tête d’attention peut apprendre différentes relations entre les mots, ce qui améliore les tâches de traitement automatique du langage naturel en aval.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) est un réseau transformer multi-couches très large avec 12 couches pour *BERT-base*, et 24 pour *BERT-large*. Le modèle est d'abord pré-entraîné sur un large corpus de données textuelles (WikiPedia + livres) en utilisant un entraînement non supervisé (prédiction des mots masqués dans une phrase). Pendant le pré-entraînement, le modèle absorbe des niveaux significatifs de compréhension du langage qui peuvent ensuite être exploités avec d'autres ensembles de données via un ajustement fin. Ce processus est appelé **apprentissage par transfert**.
+**BERT** (Représentations d’encodeur bidirectionnel issues de transformeurs) est un très grand réseau Transformer à plusieurs couches, avec 12 couches pour *BERT-base*, et 24 pour *BERT-large*. Le modèle est d’abord préentraîné sur un vaste corpus de données textuelles (Wikipédia + livres) au moyen d’un apprentissage non supervisé (consistant à prédire les mots masqués dans une phrase). Pendant le préentraînement, le modèle acquiert une compréhension approfondie de la langue, qui peut ensuite être exploitée avec d’autres jeux de données grâce à un ajustement fin. Ce processus est appelé **apprentissage par transfert**.
 
-![image tirée de http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/fr/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![BERT reçoit une phrase contenant un mot masqué et prédit ce mot à partir de la sortie à la position masquée.](../../../../../translated_images/fr/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
 > Image [source](http://jalammar.github.io/illustrated-bert/)
 
-## ✍️ Exercices : Transformers
+## ✍️ Exercices : transformeurs
 
 Poursuivez votre apprentissage dans les notebooks suivants :
 
-* [Transformers en PyTorch](TransformersPyTorch.ipynb)
-* [Transformers en TensorFlow](TransformersTF.ipynb)
+* [Transformeurs avec PyTorch](TransformersPyTorch.ipynb)
+* [Transformeurs avec TensorFlow](TransformersTF.ipynb)
 
 ## Conclusion
 
-Dans cette leçon, vous avez appris les Transformers et les mécanismes d'attention, des outils essentiels dans la boîte à outils du NLP. Il existe de nombreuses variantes des architectures Transformers, notamment BERT, DistilBERT, BigBird, OpenGPT3 et bien d'autres, qui peuvent être ajustées. Le [package HuggingFace](https://github.com/huggingface/) fournit un dépôt pour entraîner plusieurs de ces architectures avec PyTorch et TensorFlow.
+Dans cette leçon, vous avez découvert les transformeurs et les mécanismes d’attention, des outils essentiels de la boîte à outils du TAL. Il existe de nombreuses variantes d’architectures Transformer, notamment BERT, DistilBERT, BigBird, GPT et d’autres, qui peuvent être ajustées finement. Le package [HuggingFace](https://github.com/huggingface/) fournit un dépôt permettant d’entraîner bon nombre de ces architectures avec PyTorch. Transformers v5 ne prend plus en charge TensorFlow ; le [notebook TensorFlow](TransformersTF.ipynb) met donc en œuvre un bloc Transformer avec Keras et n’utilise pas les modèles Hugging Face.
 
 ## 🚀 Défi
 
 ## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Révision & Auto-étude
+## Révision et étude autonome
 
-* [Article de blog](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), expliquant l'article classique [Attention is all you need](https://arxiv.org/abs/1706.03762) sur les transformers.
-* [Une série d'articles de blog](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) sur les transformers, expliquant l'architecture en détail.
+* [Article de blogue](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), qui explique l’article classique [Attention is all you need](https://arxiv.org/abs/1706.03762) sur les transformeurs.
+* [Une série d’articles de blogue](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) sur les transformeurs, qui explique l’architecture en détail.
 
 ## [Devoir](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

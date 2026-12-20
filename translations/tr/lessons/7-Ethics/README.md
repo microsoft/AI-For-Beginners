@@ -1,43 +1,47 @@
-# Etik ve Sorumlu Yapay Zeka
+# Etik ve Sorumlu Yapay Zekâ
 
-Bu kursu neredeyse tamamladınız ve umarım şu ana kadar yapay zekanın, verilerdeki ilişkileri bulmamıza ve insan davranışının bazı yönlerini taklit eden modelleri eğitmemize olanak tanıyan bir dizi resmi matematiksel yönteme dayandığını açıkça görüyorsunuzdur. Tarihin bu noktasında, yapay zekayı verilerden desenler çıkarmak ve bu desenleri yeni problemleri çözmek için uygulamak adına çok güçlü bir araç olarak görüyoruz.
+Bu kursu neredeyse tamamladınız. Umarım artık yapay zekânın, verilerdeki ilişkileri bulmamıza ve modelleri insan davranışının bazı yönlerini taklit edecek şekilde eğitmemize olanak tanıyan çeşitli biçimsel matematiksel yöntemlere dayandığını açıkça görüyorsunuzdur. Tarihin bu noktasında yapay zekâyı, verilerden örüntüler çıkarmak ve bu örüntüleri yeni sorunları çözmek için uygulamak üzere çok güçlü bir araç olarak görüyoruz.
 
-## [Ders Öncesi Test](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-Ancak, bilim kurgu hikayelerinde genellikle yapay zekanın insanlık için bir tehlike oluşturduğu senaryolarla karşılaşırız. Bu hikayeler genellikle bir tür yapay zeka isyanı etrafında döner; yapay zekanın insanlara karşı çıkmaya karar verdiği durumlar. Bu, yapay zekanın bir tür duyguya sahip olduğunu veya geliştiricileri tarafından öngörülemeyen kararlar alabildiğini ima eder.
+Bununla birlikte, bilim kurguda yapay zekânın insanlık için tehlike oluşturduğu hikâyelerle sık sık karşılaşırız. Bu hikâyeler genellikle, yapay zekânın insanlarla karşı karşıya gelmeye karar verdiği bir tür yapay zekâ isyanı etrafında şekillenir. Bu da yapay zekânın bir tür duygusu olduğunu veya geliştiricilerinin öngöremediği kararlar alabildiğini ima eder.
 
-Bu kursta öğrendiğimiz yapay zeka türü, büyük matris aritmetiğinden başka bir şey değildir. Problemlerimizi çözmemize yardımcı olan çok güçlü bir araçtır ve diğer güçlü araçlar gibi - hem iyi hem de kötü amaçlar için kullanılabilir. Önemli olan, bu aracın *yanlış kullanılabileceğidir*.
+Gerçek riskler daha sıradandır. Bu kurstaki birçok model örüntüleri öğrenmek için sayısal hesaplamalar kullanırken, diğer yapay zekâ sistemleri sembolik kurallardan yararlanır. Her iki tür de kötüye kullanım, hatalar veya tasarım tercihleri nedeniyle, kimse zarar vermek istemese bile zarar verebilir.
 
-## Sorumlu Yapay Zeka İlkeleri
+## Sorumlu Yapay Zekâ İlkeleri
 
-Yapay zekanın kazara veya kasıtlı olarak yanlış kullanılmasını önlemek için Microsoft, önemli [Sorumlu Yapay Zeka İlkeleri](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste) belirlemiştir. Bu ilkelerin temelini oluşturan kavramlar şunlardır:
+Yapay zekânın kazara veya kasıtlı olarak kötüye kullanılmasını önlemek için Microsoft, önemli [Sorumlu Yapay Zekâ İlkeleri](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste)ilkelerini belirtir. Bu altı ilke şunlardır:
 
-* **Adalet**, *model önyargıları* gibi önemli bir problemle ilgilidir. Bu önyargılar, eğitim için önyargılı verilerin kullanılmasıyla ortaya çıkabilir. Örneğin, bir kişinin yazılım geliştirici işine girme olasılığını tahmin etmeye çalıştığımızda, modelin erkeklere daha fazla öncelik verme olasılığı yüksektir - çünkü eğitim veri seti muhtemelen erkeklere yönelik bir önyargıya sahipti. Eğitim verilerini dikkatlice dengelemeli, modeli incelemeli ve önyargıları önlemek için daha alakalı özellikleri dikkate aldığından emin olmalıyız.
-* **Güvenilirlik ve Güvenlik**. Yapay zeka modelleri doğası gereği hata yapabilir. Bir sinir ağı olasılıkları döndürür ve karar verirken bunu dikkate almamız gerekir. Her modelin belirli bir hassasiyeti ve hatırlama oranı vardır ve yanlış tavsiyelerin neden olabileceği zararı önlemek için bunu anlamamız gerekir.
-* **Gizlilik ve Güvenlik**, yapay zekaya özgü bazı sonuçlara sahiptir. Örneğin, bir modeli eğitmek için bazı verileri kullandığımızda, bu veriler bir şekilde modelin içine "entegre" olur. Bir yandan bu güvenlik ve gizliliği artırır, diğer yandan modelin hangi verilerle eğitildiğini hatırlamamız gerekir.
-* **Kapsayıcılık**, yapay zekayı insanları değiştirmek için değil, insanları desteklemek ve işimizi daha yaratıcı hale getirmek için inşa ettiğimiz anlamına gelir. Bu aynı zamanda adaletle de ilgilidir, çünkü az temsil edilen topluluklarla çalışırken topladığımız veri setlerinin çoğu muhtemelen önyargılı olacaktır ve bu toplulukların yapay zeka tarafından doğru bir şekilde ele alındığından emin olmamız gerekir.
-* **Şeffaflık**. Bu, yapay zekanın kullanıldığını her zaman açıkça belirttiğimizden emin olmayı içerir. Ayrıca, mümkün olduğunda, *yorumlanabilir* yapay zeka sistemleri kullanmak isteriz.
-* **Hesap Verebilirlik**. Yapay zeka modelleri bazı kararlar verdiğinde, bu kararların sorumluluğunun kimde olduğu her zaman net değildir. Yapay zeka kararlarının sorumluluğunun nerede olduğunu anladığımızdan emin olmamız gerekir. Çoğu durumda, önemli kararlar alınırken insanları sürece dahil etmek isteriz, böylece gerçek insanlar sorumlu tutulabilir.
+* **Adillik**: Yapay zekâ sistemleri herkese adil davranmalıdır. Geçmişteki işe alım kararlarıyla eğitilen bir işe alım modeli, geçmişteki ayrımcılığı tekrarlayabilir. Eğitim verilerini ve farklı insan grupları için elde edilen sonuçları kontrol edin ve bu durumdan etkilenen kişileri sürece dahil edin. Yalnızca verileri dengelemek bir sistemi adil kılmaz.
+* **Güvenilirlik ve emniyet**: Yapay zekâ sistemleri güvenilir ve emniyetli biçimde çalışmalıdır. Modeller hata yapar ve test edildikleri verilerden farklı verilerle karşılaştıklarında farklı davranabilir. Modeli, kullanılacağı ortamda test edin. Nasıl başarısız olabileceğini düşünün ve olası zararla orantılı koruyucu önlemler ekleyin. Bir modelin puanı her zaman gerçek bir olasılık değildir: “%90 eminim” diyen bir model, zamanın %90'ından daha azında doğru olabilir.
+* **Gizlilik ve güvenlik**: Yapay zekâ sistemleri güvenli olmalı ve gizliliğe saygı göstermelidir. Bir model, eğitim verilerinin bazı bölümlerini ezberleyip daha sonra açığa çıkarabilir. Yalnızca ihtiyaç duyduğunuz hassas verileri toplayın, bu verilere kimlerin erişebileceğini denetleyin ve sistemin tüm yaşam döngüsündeki riskleri gözden geçirin. Bir modeli verilerle eğitmek, o verileri özel hâle getirmez.
+* **Kapsayıcılık**: Yapay zekâ sistemleri, geçmişleri ne olursa olsun herkesi güçlendirmeli ve tüm insanları sürece dahil etmelidir. Bir sistemi tasarlarken ve test ederken, engelli kişiler de dahil olmak üzere farklı ihtiyaçlara ve geçmişlere sahip kişileri sürece dahil edin. Sistemin erişilebilir olduğunu ve verilerde nadiren yer alan gruplar için iyi çalıştığını kontrol edin.
+* **Şeffaflık**: Yapay zekâ sistemleri anlaşılır olmalıdır. İnsanlara yapay zekânın ne zaman kullanıldığını, ne amaçla kullanıldığını ve sınırlarının neler olduğunu bildirin. Yorumlanabilir model, insanların kararlarını açıklayabildiği modeldir. Bu yardımcı olur, ancak tek başına bir sistemin güvenli veya adil olduğunu göstermez.
+* **Hesap verebilirlik**: Yapay zekâ sistemleri konusunda insanlar hesap verebilir olmalıdır. Kararlardan, izlemeden ve sorunları çözmekten hangi kişi ve kuruluşların sorumlu olduğunu belirleyin. İnsan gözetimi, ancak bu kişiler bir sonuca itiraz etme veya onu düzeltme yetkisine sahip olduğunda işe yarar. İş akışına bir kişi eklemek tek başına yeterli değildir.
 
-## Sorumlu Yapay Zeka Araçları
+## Sorumlu Yapay Zekâ Araçları
 
-Microsoft, bir dizi araç içeren [Sorumlu Yapay Zeka Araç Kutusu](https://github.com/microsoft/responsible-ai-toolbox) geliştirmiştir:
+Microsoft, aşağıdaki araçları içeren [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) aracını geliştirmiştir:
 
-* Yorumlanabilirlik Panosu (InterpretML)
-* Adalet Panosu (FairLearn)
-* Hata Analizi Panosu
-* Sorumlu Yapay Zeka Panosu, şunları içerir:
+* Interpretability Dashboard (InterpretML)
+* Fairness Dashboard (FairLearn)
+* Error Analysis Dashboard
+* Şunları içeren Responsible AI Dashboard
 
-   - EconML - Nedensel Analiz için bir araç, "ne olurdu" sorularına odaklanır
-   - DiCE - Karşıt Analiz için bir araç, modelin kararını etkilemek için hangi özelliklerin değiştirilmesi gerektiğini görmenizi sağlar
+   - EconML - ne olurdu türündeki sorulara odaklanan Nedensel Analiz aracı
+   - DiCE - Karşıolgusal Analiz aracı, modelin kararını etkilemek için hangi özelliklerin değiştirilmesi gerektiğini görmenizi sağlar
 
-Yapay Zeka Etiği hakkında daha fazla bilgi için, ödevler içeren Makine Öğrenimi Müfredatındaki [bu derse](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) göz atabilirsiniz.
+Yapay Zekâ Etiği hakkında daha fazla bilgi için lütfen [bu derse](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) ödevler de içeren Makine Öğrenimi Müfredatı'ndaki göz atın.
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-Sorumlu yapay zeka hakkında daha fazla bilgi edinmek için bu [Öğrenme Yolunu](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste) tamamlayın.
+Sorumlu yapay zekâ hakkında daha fazla bilgi edinmek için bu [Learn modülünü](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) tamamlayın.
 
-## [Ders Sonrası Test](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

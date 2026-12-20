@@ -1,12 +1,12 @@
-# Klassifikation von Haustiergesichtern
+# Klassifizierung von Haustiergesichtern
 
-Laboraufgabe aus dem [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboraufgabe aus dem [KI-für-Anfänger-Lehrplan](https://github.com/microsoft/ai-for-beginners).
 
 ## Aufgabe
 
-Stellen Sie sich vor, Sie müssen eine Anwendung für eine Tierpension entwickeln, um alle Haustiere zu katalogisieren. Eine großartige Funktion einer solchen Anwendung wäre die automatische Erkennung der Rasse anhand eines Fotos. Dies kann erfolgreich mit neuronalen Netzwerken durchgeführt werden.
+Stell dir vor, du müsstest eine Anwendung für eine Tierpension entwickeln, um alle Haustiere zu katalogisieren. Eine großartige Funktion einer solchen Anwendung wäre die automatische Erkennung der Rasse anhand eines Fotos. Das lässt sich mithilfe neuronaler Netze zuverlässig umsetzen.
 
-Sie müssen ein konvolutionales neuronales Netzwerk trainieren, um verschiedene Katzen- und Hunderassen mithilfe des **Pet Faces**-Datensatzes zu klassifizieren.
+Du musst ein faltendes neuronales Netzwerk trainieren, um verschiedene Rassen von Katzen und Hunden anhand des **Pet Faces** Datensatzes.
 
 ## Der Datensatz
 
@@ -14,7 +14,7 @@ Wir verwenden den [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/dat
 
 ![Datensatz, mit dem wir arbeiten werden](../../../../../../translated_images/de/data.50b2a9d5484bdbf0.webp)
 
-Um den Datensatz herunterzuladen, verwenden Sie diesen Code-Schnipsel:
+Verwende zum Herunterladen des Datensatzes dieses Code-Snippet:
 
 ```python
 !wget https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz
@@ -22,17 +22,19 @@ Um den Datensatz herunterzuladen, verwenden Sie diesen Code-Schnipsel:
 !rm images.tar.gz
 ```
 
-**Hinweis:** Die Bilder des Oxford-IIIT Pet Dataset sind nach Dateinamen organisiert (z. B. `Abyssinian_1.jpg`, `Bengal_2.jpg`). Das Notebook enthält Code, um diese Bilder in rassespezifische Unterverzeichnisse zu organisieren, um die Klassifikation zu erleichtern.
+**Hinweis:** Die Bilder des Oxford-IIIT Pet Dataset sind nach Dateinamen organisiert (z. B., `Abyssinian_1.jpg`, `Bengal_2.jpg`). Das Notebook enthält Code, mit dem diese Bilder zur einfacheren Klassifizierung in rassespezifische Unterverzeichnisse einsortiert werden.
 
-## Start-Notebook
+## Notebook starten
 
-Beginnen Sie das Labor, indem Sie [PetFaces.ipynb](PetFaces.ipynb) öffnen.
+Starte das Labor, indem du [PetFaces.ipynb](PetFaces.ipynb)
 
 ## Fazit
 
-Sie haben ein relativ komplexes Problem der Bildklassifikation von Grund auf gelöst! Es gab eine Vielzahl von Klassen, und dennoch konnten Sie eine angemessene Genauigkeit erzielen! Es ist auch sinnvoll, die Top-k-Genauigkeit zu messen, da es leicht ist, einige Klassen zu verwechseln, die selbst für Menschen nicht eindeutig unterscheidbar sind.
+Du hast ein relativ komplexes Problem der Bildklassifizierung von Grund auf gelöst! Es gab ziemlich viele Klassen, und trotzdem konntest du eine angemessene Genauigkeit erzielen! Außerdem ist es sinnvoll, die Top-k-Genauigkeit zu messen, da einige Klassen leicht verwechselt werden können, wenn sie sich selbst für Menschen nicht eindeutig unterscheiden lassen.
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

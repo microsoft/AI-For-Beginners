@@ -1,14 +1,34 @@
+# Trenowanie Mountain Car, aby wydostał się z doliny
+
+Zadanie laboratoryjne z programu nauczania [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+
+## Zadanie
+
+Twoim celem jest wytrenowanie agenta RL do sterowania [Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/) w Gymnasium.
+
+<img alt="Mountain Car" src="../../../../../../translated_images/pl/mountaincar.f7b7a7f6d4f9933b.webp" width="300"/>
+
 ## Środowisko
 
-Środowisko Mountain Car składa się z samochodu uwięzionego w dolinie. Twoim celem jest wyskoczyć z doliny i dotrzeć do flagi. Możesz wykonywać następujące akcje: przyspieszać w lewo, w prawo lub nic nie robić. Możesz obserwować pozycję samochodu na osi x oraz jego prędkość.
+Mountain Car to samochód uwięziony w dolinie. Celem jest dotarcie do flagi na prawym zboczu. Dostępne działania to przyspieszanie w lewo, przyspieszanie w prawo lub brak przyspieszania. Obserwacje obejmują położenie i prędkość. Za każdy krok przyznawana jest nagroda -1; epizod kończy się po osiągnięciu celu lub zostaje przerwany po upływie limitu czasu.
 
-## Rozpoczęcie pracy z notebookiem
+## Notatnik startowy
 
-Rozpocznij pracę z laboratorium, otwierając [MountainCar.ipynb](../../../../../../lessons/6-Other/22-DeepRL/lab/MountainCar.ipynb)
+Rozpocznij laboratorium, otwierając [MountainCar.ipynb](MountainCar.ipynb)
 
-## Wnioski
+## Co należy zrobić
 
-Podczas tego laboratorium powinieneś nauczyć się, że dostosowanie algorytmów RL do nowego środowiska jest często dość proste, ponieważ OpenAI Gym ma ten sam interfejs dla wszystkich środowisk, a algorytmy w dużej mierze nie zależą od charakteru środowiska. Możesz nawet przeorganizować kod w Pythonie w taki sposób, aby przekazywać dowolne środowisko do algorytmu RL jako parametr.
+Dostosuj kod CartPole z lekcji do środowiska Mountain Car. Gymnasium udostępnia wszystkim środowiskom ten sam interfejs, ale algorytm nadal musi być dopasowany do obserwacji, działań, nagród i warunków zakończenia danego środowiska. Mountain Car ma dwie obserwacje (położenie i prędkość) oraz trzy akcje, a jego nagrody różnią się od nagród w CartPole.
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy mieć na uwadze, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+Po zakończeniu przetestuj wytrenowaną politykę w wielu osobnych epizodach i porównaj ją z losowym punktem odniesienia z notatnika. Zapisz użyte ziarna i ustawienia, aby inni mogli powtórzyć ten przebieg.
+
+## Najważniejsze wnioski
+
+Gymnasium udostępnia wszystkim środowiskom ten sam interfejs, więc wypróbowanie algorytmu RL w nowym środowisku jest często proste. Nadal musisz sprawdzić, czy algorytm pasuje do obserwacji, działań i nagród w danym środowisku.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

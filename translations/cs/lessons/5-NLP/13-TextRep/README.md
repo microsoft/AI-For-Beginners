@@ -1,76 +1,80 @@
-# Reprezentace textu jako tenzory
+# Reprezentace textu jako tenzorů
 
-## [Kvíz před přednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/25)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ai/quiz/25)
 
 ## Klasifikace textu
 
-V první části této sekce se zaměříme na úkol **klasifikace textu**. Použijeme dataset [AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset), který obsahuje zpravodajské články, například:
+V první části této sekce se zaměříme na úlohu **klasifikace textu** . Použijeme [datovou sadu AG News](https://www.kaggle.com/amananandrai/ag-news-classification-dataset) , která obsahuje například následující zpravodajské články:
 
-* Kategorie: Věda/Technologie  
-* Titulek: Ky. Společnost získala grant na studium peptidů (AP)  
-* Text: AP - Společnost založená chemickým výzkumníkem z University of Louisville získala grant na vývoj...
+* Kategorie: Věda/Tech
+* Název: Firma z Kentucky získala grant na výzkum peptidů (AP)
+* Text: AP – Firma založená výzkumníkem v oboru chemie na Univerzitě v Louisville získala grant na vývoj...
 
 Naším cílem bude klasifikovat zpravodajský článek do jedné z kategorií na základě textu.
 
 ## Reprezentace textu
 
-Pokud chceme řešit úkoly z oblasti zpracování přirozeného jazyka (NLP) pomocí neuronových sítí, potřebujeme způsob, jak reprezentovat text jako tenzory. Počítače již reprezentují textové znaky jako čísla, která mapují na fonty na obrazovce pomocí kódování, jako je ASCII nebo UTF-8.
+Pokud chceme řešit úlohy zpracování přirozeného jazyka (NLP) pomocí neuronových sítí, potřebujeme nějaký způsob, jak reprezentovat text jako tenzory. Počítače už nyní reprezentují textové znaky jako čísla, která se pomocí kódování, jako je ASCII nebo UTF-8, mapují na písma zobrazovaná na obrazovce.
 
-<img alt="Obrázek zobrazující diagram mapující znak na ASCII a binární reprezentaci" src="../../../../../translated_images/cs/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
+<img alt="Image showing diagram mapping a character to an ASCII and binary representation" src="../../../../../translated_images/cs/ascii-character-map.18ed6aa7f3b0a7ff.webp" width="50%"/>
 
 > [Zdroj obrázku](https://www.seobility.net/en/wiki/ASCII)
 
-Jako lidé rozumíme tomu, co každý znak **reprezentuje**, a jak všechny znaky dohromady tvoří slova ve větě. Počítače však samy o sobě takové porozumění nemají, a neuronová síť se musí význam naučit během tréninku.
+Jako lidé chápeme, co jednotlivá písmena **představují**, a jak se všechny znaky spojují do slov ve větě. Počítače samy o sobě však takové porozumění nemají a neuronová síť se musí význam naučit během trénování.
 
-Proto můžeme použít různé přístupy při reprezentaci textu:
+Při reprezentaci textu proto můžeme použít různé přístupy:
 
-* **Reprezentace na úrovni znaků**, kdy text reprezentujeme tak, že každý znak považujeme za číslo. Pokud máme *C* různých znaků v našem textovém korpusu, slovo *Hello* by bylo reprezentováno jako tenzor 5x*C*. Každé písmeno by odpovídalo sloupci tenzoru v jednorozměrném kódování (one-hot encoding).  
-* **Reprezentace na úrovni slov**, kdy vytvoříme **slovník** všech slov v našem textu a poté slova reprezentujeme pomocí jednorozměrného kódování. Tento přístup je o něco lepší, protože jednotlivé znaky samy o sobě nemají velký význam, a použitím vyšších sémantických konceptů - slov - úkol pro neuronovou síť zjednodušujeme. Nicméně vzhledem k velké velikosti slovníku musíme pracovat s vysoce dimenzionálními řídkými tenzory.
+* **Reprezentace na úrovni znaků**, kdy text reprezentujeme tak, že každý znak považujeme za číslo. Pokud máme *C* různých znaků v textovém korpusu, slovo *Hello* by bylo reprezentováno tenzorem o rozměrech 5×*C* . Každé písmeno by odpovídalo sloupci tenzoru v reprezentaci one-hot.
+* **Reprezentace na úrovni slov**, při níž vytvoříme **slovník** všech slov v textu a potom slova reprezentujeme pomocí kódování one-hot. Tento přístup je o něco lepší, protože jednotlivá písmena sama o sobě nemají velký význam, a použitím sémantických konceptů vyšší úrovně – slov – tak neuronové síti úlohu zjednodušíme. Vzhledem k velké velikosti slovníku se však musíme vypořádat s řídkými tenzory o vysoké dimenzi.
 
-Bez ohledu na způsob reprezentace musíme nejprve převést text na sekvenci **tokenů**, přičemž jeden token může být znak, slovo nebo někdy i část slova. Poté token převedeme na číslo, obvykle pomocí **slovníku**, a toto číslo může být předáno neuronové síti pomocí jednorozměrného kódování.
+Bez ohledu na reprezentaci musíme text nejprve převést na posloupnost **tokenů**, , přičemž tokenem může být znak, slovo nebo někdy i část slova. Poté token převedeme na číslo, obvykle pomocí **slovníku**, a toto číslo lze do neuronové sítě zadat pomocí kódování one-hot.
 
-## N-Gramy
+## N-gramy
 
-V přirozeném jazyce lze přesný význam slov určit pouze v kontextu. Například významy *neuronová síť* a *rybářská síť* jsou zcela odlišné. Jedním ze způsobů, jak toto zohlednit, je vytvořit model na základě dvojic slov a považovat dvojice slov za samostatné tokeny slovníku. Tímto způsobem bude věta *Rád chodím na ryby* reprezentována následující sekvencí tokenů: *Rád chodím*, *chodím na*, *na ryby*. Problémem tohoto přístupu je, že velikost slovníku se výrazně zvětšuje a kombinace jako *na ryby* a *na nákupy* jsou reprezentovány různými tokeny, které nesdílejí žádnou sémantickou podobnost, přestože obsahují stejné sloveso.
+V přirozeném jazyce lze přesný význam slov určit pouze z kontextu. Například významy výrazů *neuronová síť* a *rybářská síť* se zcela liší. Jedním ze způsobů, jak to zohlednit, je založit model na dvojicích slov a považovat dvojice slov za samostatné tokeny slovníku. Věta *Rád chodím na ryby* bude tímto způsobem reprezentována následující posloupností tokenů: *Rád chodím*, *chodím na*, *na ryby*, *ryby*. Problémem tohoto přístupu je, že velikost slovníku výrazně narůstá a kombinace jako *chodím na ryby* a *chodím nakupovat* jsou reprezentovány různými tokeny, které spolu nesdílejí žádnou sémantickou podobnost, přestože obsahují stejné sloveso.  
 
-V některých případech můžeme zvážit použití tri-gramů -- kombinací tří slov. Tento přístup se proto často nazývá **n-gramy**. Také má smysl používat n-gramy s reprezentací na úrovni znaků, kdy n-gramy přibližně odpovídají různým slabikám.
+V některých případech můžeme použít také trigramy – kombinace tří slov. Tento přístup se proto často nazývá **n-gramy**. Dává také smysl používat n-gramy s reprezentací na úrovni znaků; v takovém případě budou n-gramy zhruba odpovídat různým slabikám.
 
-## Bag-of-Words a TF/IDF
+## Pytel slov a TF/IDF
 
-Při řešení úkolů, jako je klasifikace textu, potřebujeme být schopni reprezentovat text jedním vektorem pevné velikosti, který použijeme jako vstup pro konečný hustý klasifikátor. Jedním z nejjednodušších způsobů, jak toho dosáhnout, je kombinovat všechny jednotlivé reprezentace slov, například jejich sečtením. Pokud sečteme jednorozměrné kódování každého slova, získáme vektor frekvencí, který ukazuje, kolikrát se každé slovo v textu objevuje. Taková reprezentace textu se nazývá **bag of words** (BoW).
+Při řešení úloh, jako je klasifikace textu, musíme umět reprezentovat text jedním vektorem pevné velikosti, který použijeme jako vstup do výsledného klasifikátoru s plně propojenou vrstvou. Jedním z nejjednodušších způsobů je spojit jednotlivé reprezentace slov, například jejich sečtením. Pokud sečteme kódování one-hot jednotlivých slov, získáme vektor četností, který ukazuje, kolikrát se každé slovo v textu vyskytuje. Taková reprezentace textu se nazývá **pytel slov** (BoW).
 
 <img src="../../../../../translated_images/cs/bow.3811869cff59368d.webp" width="90%"/>
 
-> Obrázek od autora
+> Obrázek vytvořil autor
 
-BoW v podstatě reprezentuje, která slova se v textu objevují a v jakém množství, což může být dobrým indikátorem toho, o čem text je. Například zpravodajský článek o politice pravděpodobně obsahuje slova jako *prezident* a *země*, zatímco vědecká publikace by mohla obsahovat slova jako *kolider*, *objeveno* atd. Frekvence slov tak mohou být v mnoha případech dobrým indikátorem obsahu textu.
+Reprezentace BoW v podstatě zachycuje, která slova se v textu vyskytují a v jakém množství, což může skutečně napovědět, o čem text pojednává. Například politický zpravodajský článek bude pravděpodobně obsahovat slova jako *prezident* a *země*, zatímco vědecká publikace by mohla obsahovat například slova *urychlovač*, *objeven*, atd. Četnosti slov tak mohou být v mnoha případech dobrým ukazatelem obsahu textu.
 
-Problémem BoW je, že určitá běžná slova, jako *a*, *je* atd., se objevují ve většině textů a mají nejvyšší frekvence, což může zakrýt slova, která jsou skutečně důležitá. Můžeme snížit důležitost těchto slov tím, že vezmeme v úvahu frekvenci, s jakou se slova objevují v celé kolekci dokumentů. To je hlavní myšlenka přístupu TF/IDF, který je podrobněji popsán v přiložených noteboocích k této lekci.
+Problémem BoW je, že některá běžná slova, jako *a*, *je*, atd., se vyskytují ve většině textů a mají nejvyšší četnosti, čímž zastírají slova, která jsou skutečně důležitá. Význam těchto slov můžeme snížit tím, že zohledníme četnost jejich výskytu v celé kolekci dokumentů. To je hlavní myšlenka přístupu TF/IDF, který je podrobněji popsán v noteboocích přiložených k této lekci.
 
-Nicméně žádný z těchto přístupů nemůže plně zohlednit **sémantiku** textu. K tomu potřebujeme výkonnější modely neuronových sítí, které probereme později v této sekci.
+Žádný z těchto přístupů však nedokáže plně zachytit **sémantiku** textu. K tomu potřebujeme výkonnější modely neuronových sítí, o nichž budeme hovořit později v této sekci.
 
 ## ✍️ Cvičení: Reprezentace textu
 
-Pokračujte ve svém učení v následujících noteboocích:
+Pokračujte ve studiu v následujících noteboocích:
 
-* [Reprezentace textu s PyTorch](TextRepresentationPyTorch.ipynb)  
-* [Reprezentace textu s TensorFlow](TextRepresentationTF.ipynb)  
+* [Reprezentace textu pomocí PyTorch](TextRepresentationPyTorch.ipynb)
+* [Reprezentace textu pomocí TensorFlow](TextRepresentationTF.ipynb)
 
 ## Závěr
 
-Doposud jsme studovali techniky, které mohou přidat váhu frekvencím různých slov. Ty však nejsou schopny reprezentovat význam nebo pořadí. Jak slavný lingvista J. R. Firth řekl v roce 1935: "Úplný význam slova je vždy kontextový a žádná studie významu bez kontextu nemůže být brána vážně." Později v kurzu se naučíme, jak zachytit kontextové informace z textu pomocí jazykového modelování.
+Dosud jsme se zabývali technikami, které dokážou přiřadit různým slovům váhu podle jejich četnosti. Nedokážou však reprezentovat význam ani pořadí. Jak řekl slavný lingvista J. R. Firth v roce 1935: „Úplný význam slova vždy závisí na kontextu a žádné zkoumání významu mimo kontext nelze brát vážně.“ Později v kurzu se naučíme, jak pomocí jazykového modelování zachytit kontextové informace z textu.
 
 ## 🚀 Výzva
 
-Vyzkoušejte další cvičení s bag-of-words a různými datovými modely. Můžete se inspirovat touto [soutěží na Kaggle](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
+Vyzkoušejte další cvičení s využitím pytle slov a různých datových modelů. Inspirací vám může být tato [soutěž na Kaggle](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/overview/part-1-for-beginners-bag-of-words)
 
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ai/quiz/26)
+## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ai/quiz/26)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-Procvičte si své dovednosti s textovými embeddingy a technikami bag-of-words na [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
+Procvičte si práci s textovými embeddingy a technikami pytle slov na [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-pytorch/?WT.mc_id=academic-77998-cacaste)
 
-## [Úkol: Notebooks](assignment.md)
+## [Zadání: Notebooky](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

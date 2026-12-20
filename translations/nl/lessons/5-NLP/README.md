@@ -1,51 +1,60 @@
-# Natuurlijke Taalverwerking
+# Natuurlijke taalverwerking
 
-![Samenvatting van NLP-taken in een krabbeltje](../../../../translated_images/nl/ai-nlp.b22dcb8ca4707cea.webp)
+![Samenvatting van NLP-taken in een doodle](../../../../translated_images/nl/ai-nlp.b22dcb8ca4707cea.webp)
 
-In deze sectie zullen we ons richten op het gebruik van neurale netwerken om taken gerelateerd aan **natuurlijke taalverwerking (NLP)** aan te pakken. Er zijn veel NLP-problemen die we willen dat computers kunnen oplossen:
+In dit gedeelte richten we ons op het gebruik van neurale netwerken voor taken die verband houden met **natuurlijke taalverwerking (NLP)**. Er zijn veel NLP-problemen die we door computers willen laten oplossen:
 
-* **Tekstclassificatie** is een typisch classificatieprobleem dat betrekking heeft op tekstreeksen. Voorbeelden zijn het classificeren van e-mailberichten als spam versus geen spam, of het categoriseren van artikelen als sport, zaken, politiek, enz. Ook wanneer we chatbots ontwikkelen, moeten we vaak begrijpen wat een gebruiker wilde zeggen -- in dit geval hebben we te maken met **intentieclassificatie**. Vaak moeten we bij intentieclassificatie omgaan met veel categorieën.
-* **Sentimentanalyse** is een typisch regressieprobleem, waarbij we een getal (een sentiment) moeten toekennen dat overeenkomt met hoe positief/negatief de betekenis van een zin is. Een geavanceerdere versie van sentimentanalyse is **aspectgebaseerde sentimentanalyse** (ABSA), waarbij we sentiment niet aan de gehele zin toekennen, maar aan verschillende delen ervan (aspecten), bv. *In dit restaurant vond ik de keuken leuk, maar de sfeer was verschrikkelijk*.
-* **Named Entity Recognition** (NER) verwijst naar het probleem van het extraheren van bepaalde entiteiten uit tekst. Bijvoorbeeld, we moeten begrijpen dat in de zin *Ik moet morgen naar Parijs vliegen* het woord *morgen* verwijst naar DATUM, en *Parijs* een LOCATIE is.  
-* **Trefwoordanalyse** lijkt op NER, maar we moeten automatisch woorden extraheren die belangrijk zijn voor de betekenis van de zin, zonder vooraf te trainen voor specifieke entiteitstypen.
-* **Tekstclustering** kan nuttig zijn wanneer we vergelijkbare zinnen willen groeperen, bijvoorbeeld, soortgelijke verzoeken in technische ondersteuningsgesprekken.
-* **Vraagbeantwoording** verwijst naar het vermogen van een model om een specifieke vraag te beantwoorden. Het model ontvangt een tekstpassage en een vraag als input, en moet een plek in de tekst aanwijzen waar het antwoord op de vraag staat (of soms het antwoord genereren).
-* **Tekstgeneratie** is het vermogen van een model om nieuwe tekst te genereren. Het kan worden beschouwd als een classificatietaak die de volgende letter/het volgende woord voorspelt op basis van een *tekstprompt*. Geavanceerde tekstgeneratiemodellen, zoals GPT-3, kunnen ook andere NLP-taken oplossen zoals classificatie met behulp van een techniek genaamd [prompt programming](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0) of [prompt engineering](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29)
-* **Tekstsamenvatting** is een techniek waarbij we willen dat een computer lange tekst "leest" en samenvat in een paar zinnen.
+* **Tekstclassificatie** is een typisch classificatieprobleem met betrekking tot tekstsequenties. Voorbeelden zijn het classificeren van e-mailberichten als spam of geen spam, of het categoriseren van artikelen als sport, zakelijk, politiek enzovoort. Ook moeten we bij het ontwikkelen van chatbots vaak begrijpen wat een gebruiker wilde zeggen — in dit geval hebben we te maken met **intentieclassificatie**. Bij intentieclassificatie moeten we vaak met veel categorieën omgaan.
+* **Sentimentanalyse** bepaalt het sentiment van een tekst. Dit kan een classificatietaak zijn (bijvoorbeeld positief of negatief) of een regressietaak (waarbij een continue score wordt voorspeld). Bij **aspectgebaseerde sentimentanalyse** (ABSA)kennen we sentiment toe aan verschillende aspecten, bijvoorbeeld: *In dit restaurant vond ik de keuken lekker, maar de sfeer was verschrikkelijk*.
+* **Herkenning van benoemde entiteiten** (NER) verwijst naar het probleem van het extraheren van bepaalde entiteiten uit tekst. We willen bijvoorbeeld begrijpen dat in de zin *Ik moet morgen naar Parijs vliegen* het woord *morgen* verwijst naar DATE, en *Parijs* een LOCATION is.  
+* **Trefwoorden extraheren** lijkt op NER, maar we willen automatisch woorden extraheren die belangrijk zijn voor de betekenis van de zin, zonder vooraf te trainen op specifieke typen entiteiten.
+* **Tekstclustering** kan nuttig zijn als we vergelijkbare zinnen willen groeperen, bijvoorbeeld vergelijkbare verzoeken in gesprekken met de technische ondersteuning.
+* **Vraagbeantwoording** verwijst naar het vermogen van een model om een specifieke vraag te beantwoorden. Het model krijgt een tekstfragment en een vraag als invoer en moet aangeven op welke plek in de tekst het antwoord op de vraag staat (of soms de antwoordtekst genereren).
+* **Tekstgeneratie** is het vermogen van een model om nieuwe tekst te genereren. Dit kan worden beschouwd als een classificatietaak die de volgende letter voorspelt/of het volgende woord op basis van een *tekstprompt*. Geavanceerde tekstgeneratiemodellen, bekend als grote taalmodellen (de GPT-familie is hiervan een voorbeeld, zie [les 20](./20-LangModels/README.md)), kunnen andere NLP-taken oplossen, zoals classificatie, met behulp van een techniek die [promptprogrammering](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0) of [prompt engineering](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29)
+* **Tekstsamenvatting** is een techniek waarbij we een computer lange tekst laten ‘lezen’ en die in een paar zinnen laten samenvatten.
 * **Machinevertaling** kan worden gezien als een combinatie van tekstbegrip in de ene taal en tekstgeneratie in een andere taal.
 
-Aanvankelijk werden de meeste NLP-taken opgelost met traditionele methoden zoals grammatica's. Zo werden in machinevertaling parsers gebruikt om de oorspronkelijke zin te transformeren in een syntaxisboom, vervolgens werden hogere semantische structuren geëxtraheerd om de betekenis van de zin te representeren, en op basis van die betekenis en grammatica van de doeltaal werd het resultaat gegenereerd. Tegenwoordig worden veel NLP-taken effectiever opgelost met neurale netwerken.
+Aanvankelijk werden de meeste NLP-taken opgelost met traditionele methoden, zoals grammatica's. Bij machinevertaling werden bijvoorbeeld parsers gebruikt om de oorspronkelijke zin om te zetten in een syntaxisboom. Vervolgens werden structuren op een hoger semantisch niveau geëxtraheerd om de betekenis van de zin weer te geven. Op basis van die betekenis en de grammatica van de doeltaal werd daarna het resultaat gegenereerd. Tegenwoordig worden veel NLP-taken effectiever opgelost met neurale netwerken.
 
-> Veel klassieke NLP-methoden zijn geïmplementeerd in de [Natural Language Processing Toolkit (NLTK)](https://www.nltk.org) Python-bibliotheek. Er is een uitstekende [NLTK-boek](https://www.nltk.org/book/) online beschikbaar dat behandelt hoe verschillende NLP-taken kunnen worden opgelost met NLTK.
+> Veel klassieke NLP-methoden zijn geïmplementeerd in [Natural Language Processing Toolkit (NLTK)](https://www.nltk.org) een Python-bibliotheek. Er is een uitstekend [NLTK Book](https://www.nltk.org/book/) online beschikbaar, waarin wordt uitgelegd hoe verschillende NLP-taken met NLTK kunnen worden opgelost.
 
-In onze cursus zullen we ons voornamelijk richten op het gebruik van neurale netwerken voor NLP, en we zullen NLTK gebruiken waar nodig.
+In onze cursus richten we ons vooral op het gebruik van neurale netwerken voor NLP, en gebruiken we NLTK waar nodig.
 
-We hebben al geleerd hoe we neurale netwerken gebruiken voor tabulaire data en afbeeldingen. Het belangrijkste verschil tussen die datatypes en tekst is dat tekst een sequentie van variabele lengte is, terwijl bij afbeeldingen de inputgrootte van tevoren bekend is. Terwijl convolutionele netwerken patronen kunnen extraheren uit inputdata, zijn patronen in tekst complexer. Bijvoorbeeld, een ontkenning kan losstaan van het onderwerp en toch een bepaald patroon vormen over meerdere woorden (bv. *Ik hou niet van sinaasappels* versus *Ik hou niet van die grote kleurrijke smakelijke sinaasappels*), en dat zou nog steeds als één patroon moeten worden geïnterpreteerd. Daarom moeten we om taal te verwerken nieuwe soorten neurale netwerken introduceren, zoals *recurrente netwerken* en *transformers*.
+We hebben al geleerd hoe we neurale netwerken kunnen gebruiken voor tabelgegevens en afbeeldingen. Het belangrijkste verschil tussen deze soorten gegevens en tekst is dat tekst een sequentie met variabele lengte is, terwijl de invoergrootte bij afbeeldingen vooraf bekend is. Convolutionele netwerken kunnen patronen uit invoergegevens halen, maar patronen in tekst zijn complexer. Zo kan de ontkenning, ongeacht hoeveel woorden ertussen staan, gescheiden zijn van het onderwerp (bijv. *Ik hou niet van sinaasappels*, tegenover *Ik hou niet van die grote, kleurrijke, lekkere sinaasappels*), en toch moet dat als één patroon worden geïnterpreteerd. Om taal te verwerken, moeten we daarom nieuwe typen neurale netwerken introduceren, zoals *recurrente netwerken* en *transformers*.
 
 ## Bibliotheken installeren
 
-Als je een lokale Python-installatie gebruikt om deze cursus te volgen, moet je mogelijk alle benodigde bibliotheken voor NLP installeren met de volgende commando's:
+De vereisten voor PyTorch (`requirements-pytorch.txt`) en de vereisten voor TensorFlow (`requirements-tf.txt`) zijn bijgewerkt voor de huidige notebooks. Met name:
 
-**Voor PyTorch**
-```bash
-pip install -r requirements-pytorch.txt
-```
-**Voor TensorFlow**
-```bash
-pip install -r requirements-tf.txt
-```
+* De PyTorch-notebooks gebruiken niet langer `torchtext`, waarvan de [ontwikkeling is stopgezet](https://docs.pytorch.org/text/stable/). Ze laden gegevens en bouwen woordenschatten op met de kleine `nlpdata.py` helper in de map van elke les, en de GloVe-vectoren in het embeddings-notebook zijn afkomstig van `gensim.downloader`.
+* De TensorFlow-notebooks gebruiken Keras 3 met de versies die zijn vastgelegd in [requirements-tf.txt](../../../../lessons/5-NLP/requirements-tf.txt) (TensorFlow 2.21, Keras 3.15, Gensim 4). In het bestand staat Hugging Face Transformers niet vermeld: [Transformers v5 verwijdert de TensorFlow-backend](https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md#removal-of-tensorflow-and-jax), dus bouwt het TensorFlow-transformer-notebook zelf een transformerblok en worden Hugging Face BERT-modellen niet gefinetuned; gebruik daarvoor het PyTorch-notebook.
+* `tensorflow_text` heeft geen Windows-wheels en wordt daarom alleen op Linux en macOS geïnstalleerd. Geen van de TensorFlow-notebooks heeft het nodig.
+* `tensorflow-datasets` importeert `importlib_resources` maar vermeldt het alleen voor Python-versies lager dan 3.9 als vereiste. Daarom staat het zowel in dit bestand als in de cursusvereisten. Ook wordt PyArrow 25.0.0 vastgezet om compatibiliteit met de NumPy 1.26-omgeving van de cursus te behouden. De hoofdvereisten gebruiken nu dezelfde TensorFlow 2.21-reeks; oudere TensorFlow 2.17-omgevingen kunnen een protobuf-conflict hebben (zie [troubleshoot.md](../../troubleshoot.md)).
+* Het TensorFlow-notebook voor herkenning van benoemde entiteiten heeft het `ner_dataset.csv` bestand nodig van [Kaggle](https://www.kaggle.com/datasets/abhinavwalia95/entity-annotated-corpus), dat je naar de notebookmap moet downloaden.
 
-> Je kunt NLP met TensorFlow proberen op [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste)
+Gebruik een geïsoleerde omgeving en controleer de afhankelijkheden voor het notebook dat je kiest. De twee frameworks hebben afzonderlijke vereisten.
 
-## GPU-waarschuwing
+**VOLLEDIG UITGEVOERD:** De huidige TensorFlow-vereisten zijn samen met de cursus- en Binder-vereisten geïnstalleerd in Linux Docker met Python 3.11.18 en 3.12.16, NumPy 1.26.4 en SciPy 1.13.1. Vanuit de hoofdmap van de repository `python -m unittest discover -s etc/dependency-tests -p "test_*.py" -v` zijn alle acht offline controles geslaagd, waaronder gegevensvoorbereiding, tokenisatie, training en het opslaan van modellen.
 
-In deze sectie zullen we in sommige voorbeelden vrij grote modellen trainen.
-* **Gebruik een computer met GPU-ondersteuning**: Het is aan te raden je notebooks op een computer met GPU-ondersteuning uit te voeren om wachttijden bij grote modellen te verkorten.
-* **GPU-geheugenbeperkingen**: Het draaien op een GPU kan ertoe leiden dat je GPU-geheugen opraken, vooral bij training van grote modellen.
-* **GPU-geheugengebruik**: De hoeveelheid GPU-geheugen die tijdens training wordt verbruikt, hangt af van verschillende factoren, waaronder de minibatchgrootte.
-* **Minimaliseer minibatchgrootte**: Als je GPU-geheugenproblemen ondervindt, overweeg dan om de minibatchgrootte in je code te verkleinen als mogelijke oplossing.
-* **Vrijgave van GPU-geheugen in TensorFlow**: Oudere versies van TensorFlow geven mogelijk GPU-geheugen niet correct vrij bij het trainen van meerdere modellen binnen één Python-kernel. Om het GPU-geheugengebruik effectief te beheren, kun je TensorFlow zo instellen dat het GPU-geheugen alleen naar behoefte toewijst.
-* **Code-invoeging**: Om TensorFlow in te stellen om het GPU-geheugen alleen toe te wijzen als dat nodig is, voeg je de volgende code toe aan je notebooks:
+**SMOKETEST UITGEVOERD:** Eerdere versies van deze vereisten zijn geïnstalleerd met Python 3.13. Daarin zijn de zes TensorFlow Datasets-notebooks en de zeven PyTorch-notebooks uitgevoerd tot en met hun eerste zes codecellen.
+
+**NIET UITGEVOERD:** De NLP-notebooks zijn niet volledig opnieuw uitgevoerd met de bijgewerkte stack. Sommige downloaden datasets of vooraf getrainde modellen (het embeddings-notebook downloadt ongeveer 1,7 GB), waarvoor mogelijk veel schijfruimte en netwerktoegang nodig zijn.
+
+> Je kunt NLP met TensorFlow uitproberen op [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste)
+
+## Opmerkingen over de PyTorch-helpercode
+
+De PyTorch-helpers reserveren index 0 voor opvulling en index 1 voor onbekende woorden in de datasetwoordenschat. Als je een externe woordenschat gebruikt zonder `<unk>`geef dan een `unk` index door aan `encode` en zorg ervoor dat het model een overeenkomstige embeddingrij heeft. De gerapporteerde epoch loss is het steekproefgewogen gemiddelde van scalaire batchverliezen; losses die over de batch zijn opgeteld, worden gedeeld door het aantal voorbeelden.
+
+## Waarschuwing voor GPU's
+
+In dit gedeelte trainen we in sommige voorbeelden behoorlijk grote modellen.
+* **Gebruik een computer met GPU**: Het is raadzaam je notebooks uit te voeren op een computer met GPU om wachttijden te verkorten wanneer je met grote modellen werkt.
+* **Beperkingen van GPU-geheugen**: Werken met een GPU kan ertoe leiden dat het GPU-geheugen vol raakt, vooral bij het trainen van grote modellen.
+* **GPU-geheugengebruik**: De hoeveelheid GPU-geheugen die tijdens de training wordt gebruikt, hangt af van verschillende factoren, waaronder de minibatchgrootte.
+* **Verklein de minibatchgrootte**: Als je problemen met GPU-geheugen ondervindt, kun je als mogelijke oplossing de minibatchgrootte in je code verkleinen.
+* **GPU-geheugen vrijmaken in TensorFlow**: Oudere versies van TensorFlow geven GPU-geheugen mogelijk niet correct vrij wanneer meerdere modellen binnen één Python-kernel worden getraind. Je kunt het GPU-geheugengebruik beheren door TensorFlow zo in te stellen dat het alleen GPU-geheugen toewijst wanneer dat nodig is.
+* **Code toevoegen**: Voeg de volgende code toe aan je notebooks om TensorFlow alleen GPU-geheugen te laten toewijzen wanneer dat nodig is:
 
 ```python
 physical_devices = tf.config.list_physical_devices('GPU') 
@@ -53,17 +62,19 @@ if len(physical_devices)>0:
     tf.config.experimental.set_memory_growth(physical_devices[0], True) 
 ```
 
-Als je NLP wilt leren vanuit een klassieke ML-perspectief, bezoek dan [deze reeks lessen](https://github.com/microsoft/ML-For-Beginners/tree/main/6-NLP)
+Als je NLP vanuit een klassiek ML-perspectief wilt leren, bezoek dan [deze lessenreeks](https://github.com/microsoft/ML-For-Beginners/tree/main/6-NLP)
 
-## In deze sectie
-In deze sectie zullen we leren over:
+## In dit gedeelte
+In dit gedeelte leren we over:
 
-* [Tekst representeren als tensors](13-TextRep/README.md)
-* [Woordinbeddingen](14-Embeddings/README.md)
+* [Tekst weergeven als tensors](13-TextRep/README.md)
+* [Word Embeddings](14-Embeddings/README.md)
 * [Taalmodellering](15-LanguageModeling/README.md)
 * [Recurrente neurale netwerken](16-RNN/README.md)
 * [Generatieve netwerken](17-GenerativeNetworks/README.md)
 * [Transformers](18-Transformers/README.md)
+* [Herkenning van benoemde entiteiten](19-NER/README.md)
+* [Vooraf getrainde grote taalmodellen](20-LangModels/README.md)
 
 ---
 

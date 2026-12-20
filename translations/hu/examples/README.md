@@ -1,83 +1,83 @@
-# Kezdőknek Szóló AI Példák
+# Kezdőbarát MI-példák
 
-Üdvözlünk! Ez a könyvtár egyszerű, önálló példákat tartalmaz, hogy segítsen elindulni az AI és a gépi tanulás világában. Minden példa kezdőbarát, részletes megjegyzésekkel és lépésről lépésre történő magyarázatokkal.
+Üdvözlünk! Ez a könyvtár egyszerű, önálló példákat tartalmaz, amelyek segítenek elkezdeni az MI és a gépi tanulás használatát. Minden példa kezdők számára is könnyen követhető, részletes megjegyzésekkel és lépésről lépésre haladó magyarázatokkal.
 
-## 📚 Példák Áttekintése
+## 📚 Példák áttekintése
 
-| Példa | Leírás | Nehézség | Előfeltételek |
+| Példa | Leírás | Nehézségi szint | Előfeltételek |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Az első AI programod – egyszerű minta felismerés | ⭐ Kezdő | Python alapjai |
-| [Simple Neural Network](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Hozz létre egy neurális hálózatot a semmiből | ⭐⭐ Kezdő+ | Python, alap matematikai ismeretek |
-| [Image Classifier](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Kép osztályozás előre betanított modellel | ⭐⭐ Kezdő+ | Python, numpy |
-| [Text Sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Szövegérzelem elemzése (pozitív/negatív) | ⭐⭐ Kezdő+ | Python |
+| [Helló, MI-világ](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Az első MI-programod – egyszerű mintafelismerés | ⭐ Kezdő | Python-alapok |
+| [Egyszerű neurális hálózat](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Neurális hálózat készítése az alapoktól | ⭐⭐ Kezdő+ | Python, alapvető matematika |
+| [Képosztályozó](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Képek osztályozása előre betanított modellel | ⭐⭐ Kezdő+ | Python, numpy |
+| [Szövegek hangulatelemzése](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Szövegek hangulatának elemzése (pozitív/negatív) | ⭐⭐ Kezdő+ | Python |
 
-## 🚀 Kezdjünk neki
+## 🚀 Első lépések
 
 ### Előfeltételek
 
-Győződj meg róla, hogy telepítve van a Python (3.8 vagy újabb verzió ajánlott). Telepítsd a szükséges csomagokat:
+Győződj meg róla, hogy telepítve van a Python (A 3.8-as vagy újabb verzió ajánlott). Telepítsd a szükséges csomagokat:
 
 ```bash
-# Python szkriptekhez
+# For Python scripts
 pip install numpy
 
-# Jupyter jegyzetfüzetekhez (kép osztályozó)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
-Vagy használd a conda környezetet a fő tananyagból:
+Vagy használd a tananyag fő részében található conda-környezetet:
 
 ```bash
 conda env create --name ai4beg --file ../environment.yml
 conda activate ai4beg
 ```
 
-### Példák futtatása
+### A példák futtatása
 
-**Python szkriptekhez (.py fájlok):**
+**Python-szkriptek esetén (.py fájlok):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**Jupyter jegyzetfüzetekhez (.ipynb fájlok):**
+**Jupyter-jegyzetfüzetek esetén (.ipynb fájlok):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
 ## 📖 Tanulási útvonal
 
-Ajánljuk, hogy a példákat sorrendben kövesd:
+Javasoljuk, hogy a példákat sorrendben vedd végig:
 
-1. **Kezdd a "Hello AI World"-del** – Ismerd meg az alapvető minta felismerést
-2. **Építs egy egyszerű neurális hálózatot** – Értsd meg, hogyan működnek a neurális hálózatok
-3. **Próbáld ki a kép osztályozót** – Nézd meg az AI működését valós képekkel
-4. **Elemzd a szövegérzelmeket** – Fedezd fel a természetes nyelvfeldolgozást
+1. **Kezdd ezzel: „Helló, MI-világ"** - Ismerd meg a mintafelismerés alapjait
+2. **Készíts egy egyszerű neurális hálózatot** - Értsd meg, hogyan működnek a neurális hálózatok
+3. **Próbáld ki a képosztályozót** - Lásd működés közben az MI-t valódi képekkel
+4. **Elemezd a szövegek hangulatát** - Fedezd fel a természetesnyelv-feldolgozást
 
 ## 💡 Tippek kezdőknek
 
-- **Olvasd el alaposan a kód megjegyzéseit** – Elmagyarázzák, mit csinál minden sor
-- **Kísérletezz!** – Próbálj meg értékeket változtatni és figyeld meg, mi történik
-- **Ne aggódj, ha nem értesz mindent elsőre** – A tanulás időt vesz igénybe
-- **Tegyél fel kérdéseket** – Használd a [Vita fórumot](https://github.com/microsoft/AI-For-Beginners/discussions)
+- **Olvasd el figyelmesen a kódban található megjegyzéseket** - Ezek elmagyarázzák az egyes sorok működését
+- **Kísérletezz!** - Próbálj meg változtatni az értékeken, és figyeld meg, mi történik
+- **Ne aggódj, ha nem értesz meg mindent** - A tanuláshoz idő kell
+- **Tegyél fel kérdéseket** - Használd a [vitafórumot](https://github.com/microsoft/AI-For-Beginners/discussions)
 
 ## 🔗 Következő lépések
 
-Miután elvégezted ezeket a példákat, fedezd fel a teljes tananyagot:
-- [Bevezetés az AI-ba](../lessons/1-Intro/README.md)
+A példák elvégzése után fedezd fel a teljes tananyagot:
+- [Bevezetés a mesterséges intelligenciába](../lessons/1-Intro/README.md)
 - [Neurális hálózatok](../lessons/3-NeuralNetworks/README.md)
 - [Számítógépes látás](../lessons/4-ComputerVision/README.md)
-- [Természetes nyelvfeldolgozás](../lessons/5-NLP/README.md)
+- [Természetesnyelv-feldolgozás](../lessons/5-NLP/README.md)
 
-## 🤝 Hozzájárulás
+## 🤝 Közreműködés
 
-Hasznosnak találtad ezeket a példákat? Segíts nekünk fejleszteni őket:
+Hasznosnak találtad ezeket a példákat? Segíts a fejlesztésükben:
 - Jelents hibákat vagy javasolj fejlesztéseket
-- Adj hozzá több példát kezdőknek
-- Fejleszd a dokumentációt és a megjegyzéseket
+- Adj hozzá további, kezdőknek szóló példákat
+- Javítsd a dokumentációt és a megjegyzéseket
 
 ---
 
-*Emlékezz: minden szakértő egyszer kezdő volt. Jó tanulást! 🎓*
+*Ne feledd: minden szakértő volt egyszer kezdő. Jó tanulást!! 🎓*
 
 ---
 

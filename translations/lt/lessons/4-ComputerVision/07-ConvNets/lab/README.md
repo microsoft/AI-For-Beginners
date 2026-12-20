@@ -1,16 +1,16 @@
-# Naminių gyvūnų veidų klasifikacija
+# Augintinių veidų klasifikavimas
 
-Laboratorinis darbas iš [AI pradedantiesiems mokymo programos](https://github.com/microsoft/ai-for-beginners).
+Praktinė užduotis iš [Dirbtinio intelekto pradedantiesiems mokymo programos](https://github.com/microsoft/ai-for-beginners).
 
 ## Užduotis
 
-Įsivaizduokite, kad jums reikia sukurti programą gyvūnų darželiui, kad būtų galima kataloguoti visus gyvūnus. Viena iš puikių tokios programos funkcijų būtų automatiškai nustatyti veislę iš nuotraukos. Tai galima sėkmingai atlikti naudojant neuroninius tinklus.
+Įsivaizduokite, kad reikia sukurti programą gyvūnų darželiui, kurioje būtų kataloguojami visi augintiniai. Viena puiki tokios programos funkcija būtų automatiškai nustatyti veislę iš nuotraukos. Tai galima sėkmingai atlikti naudojant neuroninius tinklus.
 
-Jums reikia išmokyti konvoliucinį neuroninį tinklą klasifikuoti skirtingas kačių ir šunų veisles naudojant **Pet Faces** duomenų rinkinį.
+Turite išmokyti konvoliucinį neuroninį tinklą klasifikuoti skirtingų veislių kates ir šunis, naudodami **Pet Faces** duomenų rinkinį.
 
 ## Duomenų rinkinys
 
-Naudosime [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), kuriame yra 37 skirtingų šunų ir kačių veislių nuotraukos.
+Naudosime [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), kuriame yra 37 skirtingų veislių šunų ir kačių vaizdai.
 
 ![Duomenų rinkinys, su kuriuo dirbsime](../../../../../../translated_images/lt/data.50b2a9d5484bdbf0.webp)
 
@@ -22,17 +22,19 @@ Norėdami atsisiųsti duomenų rinkinį, naudokite šį kodo fragmentą:
 !rm images.tar.gz
 ```
 
-**Pastaba:** Oxford-IIIT Pet Dataset nuotraukos yra organizuotos pagal failo pavadinimą (pvz., `Abyssinian_1.jpg`, `Bengal_2.jpg`). Užrašų knygelėje yra kodas, kuris organizuoja šias nuotraukas į veislei specifinius aplankus, kad būtų lengviau klasifikuoti.
+**Pastaba:** Oxford-IIIT Pet Dataset vaizdai išdėstyti pagal failų pavadinimus (pvz., `Abyssinian_1.jpg`, `Bengal_2.jpg`). Užrašinėje pateiktas kodas šiuos vaizdus suskirsto į atskirus kiekvienos veislės poaplankius, kad juos būtų lengviau klasifikuoti.
 
-## Pradžios užrašų knygelė
+## Darbo pradžia užrašinėje
 
-Pradėkite laboratorinį darbą atidarydami [PetFaces.ipynb](PetFaces.ipynb)
+Pradėkite laboratorinį darbą atidarę [PetFaces.ipynb](PetFaces.ipynb)
 
-## Rezultatas
+## Apibendrinimas
 
-Jūs išsprendėte gana sudėtingą vaizdų klasifikavimo problemą nuo nulio! Buvo nemažai klasių, tačiau vis tiek pavyko pasiekti pagrįstą tikslumą! Taip pat verta matuoti top-k tikslumą, nes kai kurias klases lengva supainioti, ypač tas, kurios net žmonėms nėra aiškiai skirtingos.
+Jūs nuo nulio išsprendėte gana sudėtingą vaizdų klasifikavimo užduotį! Klasių buvo gana daug, tačiau vis tiek pavyko pasiekti gana gerą tikslumą! Taip pat verta matuoti tikslumą pagal k geriausių rezultatų, nes kai kurias klases, kurios net žmonėms atrodo labai panašios, lengva supainioti.
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

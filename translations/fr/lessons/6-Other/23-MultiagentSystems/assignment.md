@@ -1,8 +1,12 @@
-# Devoir NetLogo
+# Travail sur NetLogo
 
-Prenez l'un des modèles de la bibliothèque de NetLogo et utilisez-le pour simuler une situation réelle aussi fidèlement que possible. Un bon exemple serait de modifier le modèle Virus dans le dossier Alternative Visualizations pour montrer comment il peut être utilisé pour modéliser la propagation du COVID-19. Pouvez-vous créer un modèle qui imite la propagation réelle d'un virus ?
+Prenez l’un des modèles de la bibliothèque de NetLogo et utilisez-le pour explorer une situation réelle. Par exemple, ouvrez le **Virus** modèle (dans la bibliothèque des modèles, sous *Biologie*) et adaptez-le pour étudier comment la variation des taux de contact affecte une épidémie simulée. Expliquez les hypothèses de votre modèle et ce qu’il ne prend pas en compte. Une simulation simple ne permet pas de prédire de façon fiable une véritable épidémie.
 
-Montrez votre travail en sauvegardant une copie et en réalisant une démonstration vidéo expliquant comment le modèle est lié à une situation du monde réel.
+Enregistrez une copie et expliquez le lien entre le modèle et la situation réelle. Vous pouvez créer une vidéo de démonstration sous-titrée ou proposer un guide écrit accessible, accompagné de captures d’écran et de descriptions.
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

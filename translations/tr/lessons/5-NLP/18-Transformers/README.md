@@ -1,112 +1,116 @@
-# Dikkat Mekanizmaları ve Transformerlar
+# Dikkat Mekanizmaları ve Transformer'lar
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ai/quiz/35)
+## [Ders öncesi sınav](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-NLP alanındaki en önemli problemlerden biri **makine çevirisi**dir; bu, Google Translate gibi araçların temelini oluşturan önemli bir görevdir. Bu bölümde, makine çevirisine, daha genel olarak ise herhangi bir *diziden-diziye* (sequence-to-sequence) göreve odaklanacağız (bu aynı zamanda **cümle dönüşümü** olarak da adlandırılır).
+NLP alanındaki en önemli sorunlardan biri **makine çevirisidir**, Google Translate gibi araçların temelini oluşturan önemli bir görevdir. Bu bölümde makine çevirisine ya da daha genel olarak herhangi bir *diziden diziye* görevine (aynı zamanda **cümle dönüşümü**).
 
-RNN'lerle diziden-diziye yaklaşımı, iki tekrarlayan ağ tarafından uygulanır. Bu ağlardan biri olan **encoder**, bir giriş dizisini gizli bir duruma sıkıştırırken, diğer ağ olan **decoder**, bu gizli durumu çözerek çevrilmiş bir sonuç üretir. Ancak bu yaklaşımda birkaç sorun vardır:
+RNN'lerde diziden diziye dönüşüm, biri **kodlayıcı**, bir girdi dizisini gizli bir duruma indirgeyen, diğeri ise **kod çözücü**, bu gizli durumu çevrilmiş bir sonuca açan iki tekrarlayan ağla uygulanır. Bu yaklaşımın birkaç sorunu vardır:
 
-* Encoder ağının son durumu, bir cümlenin başlangıcını hatırlamakta zorlanır, bu da uzun cümleler için modelin kalitesinin düşmesine neden olur.
-* Bir dizideki tüm kelimeler sonuca aynı etkiyi yapar. Ancak gerçekte, giriş dizisindeki belirli kelimeler genellikle ardışık çıktılar üzerinde diğerlerinden daha fazla etkiye sahiptir.
+* Kodlayıcı ağın son durumu, bir cümlenin başlangıcını hatırlamakta zorlanır; bu da uzun cümleler için modelin kalitesinin düşmesine neden olur
+* Bir dizideki tüm sözcüklerin sonuç üzerindeki etkisi aynıdır. Oysa gerçekte, girdi dizisindeki belirli sözcükler çoğu zaman ardışık çıktıları diğerlerinden daha fazla etkiler.
 
-**Dikkat Mekanizmaları**, RNN'nin her bir çıktı tahmininde her bir giriş vektörünün bağlamsal etkisini ağırlıklandırmanın bir yolunu sağlar. Bu, giriş RNN'nin ara durumları ile çıkış RNN arasında kısayollar oluşturarak uygulanır. Bu şekilde, çıktı sembolü y<sub>t</sub>'yi oluştururken, farklı ağırlık katsayıları &alpha;<sub>t,i</sub> ile tüm giriş gizli durumlarını h<sub>i</sub> dikkate alırız.
+**Dikkat mekanizmaları** RNN'nin her çıktı tahmininde her girdi vektörünün bağlamsal etkisini ağırlıklandırmaya olanak tanır. Bu, girdi RNN'sinin ve çıktı RNN'sinin ara durumları arasında kestirme bağlantılar oluşturularak uygulanır. Böylece y çıktı sembolü üretilirken<sub>t</sub>, tüm girdi gizli durumları h<sub>i</sub>farklı ağırlık katsayılarıyla dikkate alınır &alpha;<sub>t,i</sub>.
 
-![Eklenecek bir dikkat katmanı ile encoder/decoder modelini gösteren görsel](../../../../../translated_images/tr/encoder-decoder-attention.7a726296894fb567.webp)
+![Kodlayıcıyı gösteren görsel/toplamsal dikkat katmanına sahip kod çözücü modeli](../../../../../translated_images/tr/encoder-decoder-attention.7a726296894fb567.webp)
 
-> [Bahdanau ve diğerleri, 2015](https://arxiv.org/pdf/1409.0473.pdf) tarafından önerilen eklemeli dikkat mekanizması ile encoder-decoder modeli, [bu blog yazısından](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html) alıntılanmıştır.
+> Toplamsal dikkat mekanizmasına sahip kodlayıcı-kod çözücü modeli, şu çalışmadan: [Bahdanau ve diğerleri, 2015](https://arxiv.org/pdf/1409.0473.pdf), şu blog yazısından alıntılanmıştır: [bu blog yazısı](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-Dikkat matrisi {&alpha;<sub>i,j</sub>} belirli giriş kelimelerinin çıktı dizisindeki bir kelimenin oluşturulmasında oynadığı rolü temsil eder. Aşağıda böyle bir matrisin örneği verilmiştir:
+Dikkat matrisi {&alpha;<sub>i,j</sub>} belirli girdi sözcüklerinin, çıktı dizisinde belirli bir sözcüğün üretilmesinde ne ölçüde rol oynadığını gösterir. Aşağıda böyle bir matrise örnek verilmiştir:
 
-![Bahdanau - arviz.org'dan alınan örnek hizalamayı gösteren görsel](../../../../../translated_images/tr/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Bahdanau'dan alınan RNNsearch-50'nin bulduğu örnek hizalamayı gösteren görsel - arviz.org](../../../../../translated_images/tr/bahdanau-fig3.09ba2d37f202a6af.webp)
 
-> [Bahdanau ve diğerleri, 2015](https://arxiv.org/pdf/1409.0473.pdf) (Şekil 3) tarafından önerilen şekil.
+> Şekil [Bahdanau ve diğerleri, 2015](https://arxiv.org/pdf/1409.0473.pdf) (Şekil 3)
 
-Dikkat mekanizmaları, NLP'deki mevcut veya yakın zamanda mevcut olan en iyi performansın büyük bir kısmından sorumludur. Ancak dikkat eklemek, model parametrelerinin sayısını büyük ölçüde artırır ve bu da RNN'lerde ölçekleme sorunlarına yol açar. RNN'lerin ölçeklenmesindeki temel bir kısıtlama, modellerin tekrarlayan doğasının eğitim sırasında toplu işlem ve paralelleştirmeyi zorlaştırmasıdır. Bir RNN'de bir dizinin her bir öğesi sıralı olarak işlenmelidir, bu da kolayca paralelleştirilemeyeceği anlamına gelir.
+Dikkat mekanizmaları, NLP'de günümüzdeki veya günümüze yakın en ileri başarıların büyük bölümünden sorumludur. Ancak dikkat eklemek, model parametrelerinin sayısını büyük ölçüde artırır ve bu da RNN'lerde ölçeklendirme sorunlarına yol açar. RNN'leri ölçeklendirmenin önündeki temel engellerden biri, modellerin tekrarlayan yapısının eğitimi toplu işlemeyle ve paralel hâle getirmeyi zorlaştırmasıdır. Bir RNN'de dizinin her öğesinin sıralı olarak işlenmesi gerekir; bu da işlemin kolayca paralelleştirilemeyeceği anlamına gelir.
 
-![Dikkat ile Encoder Decoder](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Bir kodlayıcı Çince karakterleri okurken, kod çözücü İngilizce "Knowledge is power" ifadesini üretir.](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
-> [Google'ın Blogundan](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html) alınan şekil.
+> Şekil kaynağı: [Google'ın Blogu](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-Dikkat mekanizmalarının benimsenmesi ve bu kısıtlama, bugün bildiğimiz ve kullandığımız BERT'ten Open-GPT3'e kadar olan en iyi performanslı Transformer Modellerinin oluşturulmasına yol açtı.
+Dikkat mekanizmalarının benimsenmesi ve bu kısıt, BERT'ten (2018) GPT ailesi büyük dil modellerine kadar bugün bildiğimiz ve kullandığımız Transformer modellerinin ortaya çıkmasına yol açtı.
 
-## Transformer Modelleri
+## Transformer modelleri
 
-Transformerların arkasındaki temel fikirlerden biri, RNN'lerin sıralı doğasından kaçınmak ve eğitim sırasında paralelleştirilebilir bir model oluşturmaktır. Bu, iki fikirle gerçekleştirilir:
+Transformer'ların ardındaki temel fikirlerden biri, RNN'lerin sıralı yapısından kaçınmak ve eğitim sırasında paralelleştirilebilen bir model oluşturmaktır. Bu, iki fikrin uygulanmasıyla sağlanır:
 
-* pozisyonel kodlama
-* RNN'ler (veya CNN'ler) yerine desenleri yakalamak için kendine dikkat mekanizmasının kullanılması (bu nedenle transformerları tanıtan makale *[Attention is all you need](https://arxiv.org/abs/1706.03762)* olarak adlandırılmıştır)
+* konumsal kodlama
+* RNN'ler yerine örüntüleri yakalamak için öz-dikkat mekanizmasının kullanılması (veya CNN'ler) (bu nedenle Transformer'ları tanıtan makalenin adı *[İhtiyacınız olan tek şey dikkattir](https://arxiv.org/abs/1706.03762)*
 
-### Pozisyonel Kodlama/Gömme
+### Konumsal Kodlama/Gömme
 
-Pozisyonel kodlama fikri şu şekildedir:
-1. RNN'ler kullanıldığında, tokenların göreceli pozisyonu adım sayısı ile temsil edilir ve bu nedenle açıkça temsil edilmesine gerek yoktur.
-2. Ancak dikkat mekanizmasına geçtiğimizde, bir dizideki tokenların göreceli pozisyonlarını bilmemiz gerekir.
-3. Pozisyonel kodlama elde etmek için, token dizimizi dizideki token pozisyonlarının bir dizisiyle (örneğin, 0,1, ...) genişletiriz.
-4. Daha sonra token pozisyonunu bir token gömme vektörüyle karıştırırız. Pozisyonu (tam sayı) bir vektöre dönüştürmek için farklı yaklaşımlar kullanabiliriz:
+Konumsal kodlama fikri şöyledir. 
+1. RNN'ler kullanılırken belirteçlerin göreli konumu adım sayısıyla temsil edilir ve bu nedenle açıkça belirtilmesi gerekmez. 
+2. Ancak dikkate geçtiğimizde, bir dizi içindeki belirteçlerin göreli konumlarını bilmemiz gerekir. 
+3. Konumsal kodlama elde etmek için belirteç dizimizi, dizi içindeki belirteç konumlarından oluşan bir diziyle genişletiriz (yani 0, 1, 2, ... sayılarından oluşan bir diziyle; aşağıdaki şekil 1'den başlayarak sayıyor, ancak aynı şekilde çalışıyor).
+4. Ardından belirteç konumunu bir belirteç gömme vektörüyle birleştiririz. Konum (tamsayısını) bir vektöre dönüştürmek için farklı yaklaşımlar kullanabiliriz:
 
-* Token gömmeye benzer şekilde eğitilebilir gömme. Burada bu yaklaşımı ele alıyoruz. Hem tokenlar hem de pozisyonları üzerinde gömme katmanları uygularız, aynı boyutlarda gömme vektörleri elde ederiz ve bunları toplarız.
-* Orijinal makalede önerildiği gibi sabit pozisyon kodlama fonksiyonu.
+* Belirteç gömmeye benzer, eğitilebilir gömme. Burada ele aldığımız yaklaşım budur. Hem belirteçlere hem de konumlarına gömme katmanları uygularız; böylece aynı boyutlarda gömme vektörleri elde eder ve bunları toplarız.
+* Özgün makalede önerildiği gibi sabit konum kodlama işlevi.
 
-<img src="../../../../../translated_images/tr/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/tr/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
-> Görsel yazar tarafından oluşturulmuştur.
+> Görselin sahibi: yazar
 
-Pozisyonel gömme ile elde ettiğimiz sonuç, hem orijinal tokenı hem de dizideki pozisyonunu gömer.
+Konumsal gömme ile elde ettiğimiz sonuç, hem özgün belirteci hem de onun bir dizi içindeki konumunu temsil eder.
 
-### Çoklu Başlı Kendine Dikkat
+### Çok Başlı Öz-Dikkat
 
-Sonraki adımda, dizimizdeki bazı desenleri yakalamamız gerekir. Bunu yapmak için transformerlar **kendine dikkat** mekanizmasını kullanır; bu, giriş ve çıkış olarak aynı diziye uygulanan dikkattir. Kendine dikkat uygulamak, cümle içindeki **bağlamı** dikkate almamızı ve hangi kelimelerin birbirleriyle ilişkili olduğunu görmemizi sağlar. Örneğin, *it* gibi zamirlerin hangi kelimelere atıfta bulunduğunu görmemizi ve bağlamı dikkate almamızı sağlar:
+Sonraki adım, dizimizdeki örüntüleri yakalamaktır. Bunu yapmak için Transformer'lar bir **öz-dikkat** mekanizması kullanır; bu, esasen girdi ve çıktının aynı dizi olduğu durumda uygulanan dikkattir. Öz-dikkat uygulamak, cümle içindeki **bağlamı** dikkate almamızı ve hangi sözcüklerin birbiriyle ilişkili olduğunu görmemizi sağlar. Örneğin, *it*, gibi eş gönderim ifadelerinin hangi sözcüklere gönderme yaptığını görmemizi ve ayrıca bağlamı dikkate almamızı sağlar:
 
-![](../../../../../translated_images/tr/CoreferenceResolution.861924d6d384a7d6.webp)
+!["The animal didn't cross the street because it was too tired" cümlesinde "it" sözcüğüne yönelik dikkat en çok "animal" sözcüğündedir. "tired" sözcüğü "wide" olarak değiştirildiğinde dikkat en çok "street" sözcüğüne yönelir.](../../../../../translated_images/tr/CoreferenceResolution.861924d6d384a7d6.webp)
 
-> [Google Blogundan](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html) alınan görsel.
+> Görselin kaynağı: [Google Blogu](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-Transformerlarda, ağın uzun vadeli ve kısa vadeli kelime ilişkileri, zamir referansları gibi farklı bağımlılık türlerini yakalama gücünü vermek için **Çoklu Başlı Dikkat** kullanırız.
+Transformer'larda, ağa **Çok Başlı Dikkat** kullanarak farklı bağımlılık türlerini (ör. uzun ve kısa vadeli sözcük ilişkileri, eş gönderim veya başka ilişkiler) yakalama gücü kazandırırız.
 
-[TensorFlow Notebook](TransformersTF.ipynb) transformer katmanlarının uygulanması hakkında daha fazla ayrıntı içerir.
+[TensorFlow Not Defteri](TransformersTF.ipynb) Transformer katmanlarının uygulanışı hakkında daha fazla ayrıntı içerir.
 
-### Encoder-Decoder Dikkati
+### Kodlayıcı-Kod Çözücü Dikkati
 
-Transformerlarda dikkat iki yerde kullanılır:
+Transformer'larda dikkat iki yerde kullanılır:
 
-* Giriş metni içindeki desenleri kendine dikkat ile yakalamak için
-* Dizi çevirisi yapmak için - bu, encoder ve decoder arasındaki dikkat katmanıdır.
+* Öz-dikkat kullanarak girdi metnindeki örüntüleri yakalamak
+* Dizi çevirisi yapmak için; bu, kodlayıcıyla kod çözücü arasındaki dikkat katmanıdır.
 
-Encoder-decoder dikkati, bu bölümün başında RNN'lerde kullanılan dikkat mekanizmasına çok benzerdir. Bu animasyonlu diyagram, encoder-decoder dikkatinin rolünü açıklar.
+Kodlayıcı-kod çözücü dikkati, bu bölümün başında açıklanan RNN'lerde kullanılan dikkat mekanizmasına çok benzer. Bu animasyonlu diyagram, kodlayıcı-kod çözücü dikkatinin rolünü açıklar.
 
 ![Transformer modellerinde değerlendirmelerin nasıl yapıldığını gösteren animasyonlu GIF.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Her giriş pozisyonu bağımsız olarak her çıkış pozisyonuna eşlendiğinden, transformerlar RNN'lere göre daha iyi paralelleştirilebilir, bu da çok daha büyük ve daha ifade gücü yüksek dil modellerini mümkün kılar. Her dikkat başlığı, kelimeler arasındaki farklı ilişkileri öğrenmek için kullanılabilir ve bu da doğal dil işleme görevlerini iyileştirir.
+Her girdi konumu her çıktı konumuna bağımsız olarak eşlendiğinden Transformer'lar RNN'lerden daha iyi paralelleştirilebilir; bu da çok daha büyük ve ifade gücü daha yüksek dil modellerinin oluşturulmasını sağlar. Her dikkat başlığı, sözcükler arasındaki farklı ilişkileri öğrenmek için kullanılabilir ve bu da sonraki Doğal Dil İşleme görevlerini iyileştirir.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers), *BERT-base* için 12 katman ve *BERT-large* için 24 katman içeren çok büyük bir çok katmanlı transformer ağıdır. Model, büyük bir metin veri kümesi (WikiPedia + kitaplar) üzerinde denetimsiz eğitim (bir cümledeki maskelenmiş kelimeleri tahmin etme) kullanılarak önceden eğitilir. Ön eğitim sırasında model, dil anlayışının önemli seviyelerini emer ve bu daha sonra diğer veri kümeleriyle ince ayar yapılarak kullanılabilir. Bu sürece **transfer öğrenme** denir.
+**BERT** (Transformer'lardan Çift Yönlü Kodlayıcı Temsilleri) 12 katmanlı, çok büyük ve çok katmanlı bir Transformer ağıdır; *BERT-base*, ve *BERT-large*. için ise 24 katmana sahiptir. Model önce büyük bir metin derlemesi üzerinde (Vikipedi + kitaplar) denetimsiz eğitimle, (bir cümledeki maskelenmiş sözcükleri tahmin ederek)önceden eğitilir. Ön eğitim sırasında model, daha sonra ince ayar yoluyla başka veri kümelerinde kullanılabilecek önemli ölçüde dil anlayışı edinir. Bu sürece **aktararak öğrenme**.
 
-![http://jalammar.github.io/illustrated-bert/ adresinden alınan görsel](../../../../../translated_images/tr/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![denir. BERT, maskelenmiş bir sözcük içeren bir cümle alır ve maskelenmiş konumdaki çıktıyı kullanarak sözcüğü tahmin eder.](../../../../../translated_images/tr/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
 > Görsel [kaynağı](http://jalammar.github.io/illustrated-bert/)
 
-## ✍️ Egzersizler: Transformerlar
+## ✍️ Alıştırmalar: Transformer'lar
 
-Aşağıdaki notebooklarda öğreniminize devam edin:
+Öğrenmeye şu not defterlerinde devam edin:
 
-* [PyTorch ile Transformerlar](TransformersPyTorch.ipynb)
-* [TensorFlow ile Transformerlar](TransformersTF.ipynb)
+* [PyTorch'ta Transformer'lar](TransformersPyTorch.ipynb)
+* [TensorFlow'da Transformer'lar](TransformersTF.ipynb)
 
 ## Sonuç
 
-Bu derste, NLP araç kutusundaki temel araçlar olan Transformerlar ve Dikkat Mekanizmaları hakkında bilgi edindiniz. BERT, DistilBERT, BigBird, OpenGPT3 ve daha fazlası gibi birçok Transformer mimarisi varyasyonu vardır ve bunlar ince ayar yapılabilir. [HuggingFace paketi](https://github.com/huggingface/) hem PyTorch hem de TensorFlow ile bu mimarilerin çoğunu eğitmek için bir depo sağlar.
+Bu derste, NLP araç kutusunun temel araçları olan Transformer'lar ve Dikkat Mekanizmaları hakkında bilgi edindiniz. BERT, DistilBERT, BigBird, GPT ve daha fazlası gibi ince ayar yapılabilen birçok Transformer mimarisi çeşidi vardır. [HuggingFace paketi](https://github.com/huggingface/) bu mimarilerin birçoğunu PyTorch ile eğitmek için bir depo sunar. Transformers v5 artık TensorFlow'u desteklemediğinden, [TensorFlow not defteri](TransformersTF.ipynb) Keras ile bir Transformer bloğu uygular ve Hugging Face modellerini kullanmaz.
 
-## 🚀 Meydan Okuma
+## 🚀 Meydan okuma
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ai/quiz/36)
+## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-* Transformerları açıklayan klasik [Attention is all you need](https://arxiv.org/abs/1706.03762) makalesini açıklayan [blog yazısı](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/).
-* Transformerları detaylı bir şekilde açıklayan [bir dizi blog yazısı](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452).
+* [Blog yazısı](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), Transformer'larla ilgili klasik [İhtiyacınız olan tek şey dikkattir](https://arxiv.org/abs/1706.03762) makalesini açıklıyor.
+* [Bir dizi blog yazısı](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) Transformer mimarisini ayrıntılı olarak açıklıyor.
 
 ## [Ödev](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

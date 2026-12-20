@@ -1,21 +1,25 @@
-# Kuinka Suorittaa Koodi
+# Kuinka koodi suoritetaan
 
-Tämä opetussuunnitelma sisältää paljon suoritettavia esimerkkejä ja harjoituksia, joita haluat ehkä suorittaa. Tämän tekemiseen tarvitset mahdollisuuden suorittaa Python-koodia Jupyter-muistikirjoissa, jotka ovat osa tätä opetussuunnitelmaa. Koodin suorittamiseen sinulla on useita vaihtoehtoja:
+Tämä opetuskokonaisuus sisältää paljon suoritettavia esimerkkejä ja harjoituksia, joita haluat ehkä ajaa. Tätä varten sinun on voitava suorittaa Python-koodia tämän opetuskokonaisuuden osana toimitettavissa Jupyter-muistikirjoissa. Koodin suorittamiseen on useita vaihtoehtoja:
 
-## Suorita paikallisesti omalla tietokoneellasi
+## Suorittaminen paikallisesti tietokoneellasi
 
-Koodin suorittamiseen paikallisesti tarvitaan Python asennettuna. Yksi suositus on asentaa **[miniconda](https://conda.io/en/latest/miniconda.html)** - se on melko kevyt asennus, joka tukee `conda`-paketinhallintaa eri Python **virtuaaliympäristöissä**.
+Jotta voit suorittaa koodin paikallisesti tietokoneellasi, tarvitset Python-asennuksen. Yksi suositus on asentaa **[miniconda](https://conda.io/en/latest/miniconda.html)** – se on melko kevyt asennus, joka tukee `conda` paketinhallintaa eri Python **virtuaaliympäristöille**.
 
-Kun olet asentanut minicondan, kloonaa repositorio ja luo kurssille oma virtuaaliympäristö:
+Kun olet asentanut minicondan, kloonaa repositorio ja luo tälle kurssille käytettävä virtuaaliympäristö:
 
 ```bash
-git clone http://github.com/microsoft/ai-for-beginners
+git clone https://github.com/microsoft/ai-for-beginners
 cd ai-for-beginners
 conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-> **Windows-muistutus**: Jos ympäristön luominen epäonnistuu `gdk-pixbuf` asennuksen yhteydessä ja saat `UnicodeDecodeError`, joka mainitsee `gbk`-koodekin, ota Pythonin UTF-8 -tila käyttöön terminaalissasi ja yritä uudelleen. Käytä kyseessä olevan terminaalin syntaksia:
+Kurssilla käytetään TensorFlow 2.21:tä sekä NumPy 1.26:ta, SciPy 1.13:a ja pandas 2.2.2:ta. Tiedosto `environment.yml` lukitsee Python 3.12:n, ja Binder-ympäristö käyttää versiota 3.11. Jos luot sen sijaan oman ympäristösi, käytä Python 3.11:tä tai 3.12:ta, jotta kaikki lukitut paketit voidaan asentaa yhdessä.
+
+Joissakin oppitunneissa käytetään TensorFlow'n tai PyTorchin muita versioita, ja muutamissa tästä mainitaan README-tiedostossa tai muistikirjassa. Lue tällainen huomautus ennen lisäpakettien asentamista. Jos oppitunti tarvitsee eri versioita, luo sille erillinen ympäristö sen sijaan, että päivittäisit paketteja ympäristössä `ai4beg`.
+
+> **Windows-huomautus**: Jos ympäristön luominen epäonnistuu asennettaessa `gdk-pixbuf` ja näyttöön tulee virheilmoitus `UnicodeDecodeError` jossa mainitaan `gbk` -koodekki, ota Pythonin UTF-8-tila käyttöön päätteessä ja yritä uudelleen. Käytä käyttämällesi päätteelle sopivaa syntaksia:
 >
 > **PowerShell:**
 >
@@ -31,67 +35,85 @@ conda activate ai4beg
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> **Bash, mukaan lukien Git Bash:**
+> **Bash, myös Git Bash:**
 >
 > ```bash
 > export PYTHONUTF8=1
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> Jos epäonnistunut yritys jätti `ai4beg`-ympäristön jälkeensä, poista se käytöstä ja poista kyseinen ympäristö ennen uutta yrittämistä. Käytä ensin `conda deactivate`, kun ympäristö on aktiivinen:
+> Jos epäonnistunut yritys jätti `ai4beg` ympäristön jäljelle, poista se käytöstä ja poista kyseinen ympäristö ennen uutta yritystä. Käytä `conda deactivate` ensin, jos jokin ympäristö on aktiivinen:
 >
 > ```text
 > conda deactivate
 > conda env remove --name ai4beg
 > ```
 
-### Visual Studio Code ja Python-laajennus
+### Visual Studio Coden käyttö Python-laajennuksen kanssa
 
-Tätä opetussuunnitelmaa on parasta käyttää avaamalla se [Visual Studio Codessa](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) yhdessä [Python-laajennuksen](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) kanssa.
+Avaa opetuskokonaisuus ohjelmassa [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) ja käytä sen [Python-laajennusta](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) sekä [Jupyter-laajennusta](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-> **Huom:** Kun kloonaat ja avaat hakemiston VS Codessa, se ehdottaa automaattisesti Python-laajennusten asentamista. Sinun pitää myös asentaa miniconda yllä kuvatulla tavalla.
+Avaa muistikirja ja valitse **Select Kernel** sen oikeasta yläkulmasta valitaksesi
+oman `ai4beg` ympäristösi. Ydin on Python-prosessi, joka suorittaa muistikirjan
+soluja; oikean ytimen valitseminen tuo asentamasi paketit käyttöön.
+Katso [VS Coden muistikirjaopasta](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) jos ympäristö ei näy.
 
-> **Huom:** Jos VS Code ehdottaa repositorion uudelleen avaamista containerissa, sinun tulisi kieltäytyä, jos haluat käyttää paikallista Python-asennusta.
+> **Huomautus**: Jos VS Code ehdottaa, että avaat repositorion uudelleen kontissa, kieltäydy tästä, jotta voit käyttää paikallista Python-asennusta. 
 
-### Jupyterin käyttäminen selaimessa
+### Jupyterin käyttö selaimessa
 
-Voit myös käyttää Jupyter-ympäristöä selaimessa omalla tietokoneellasi. Sekä klassinen Jupyter että JupyterHub tarjoavat kätevän kehitysympäristön, jossa on automaattinen täydennys, koodin korostus jne.
+Voit käyttää Jupyter Notebookia tai JupyterLabia myös selaimessa omalla tietokoneellasi.
+Molemmat tarjoavat vuorovaikutteisen ympäristön muistikirjan solujen muokkaamiseen ja suorittamiseen.
 
-Jupyterin käynnistämiseksi paikallisesti mene kurssihakemistoon ja suorita:
+Käynnistä Jupyter paikallisesti aktivoimalla ympäristösi komennolla `conda activate ai4beg`, siirtymällä kurssin hakemistoon ja suorittamalla:
 
 ```bash
 jupyter notebook
 ```
 tai
 ```bash
-jupyterhub
+jupyter lab
 ```
-Sen jälkeen voit siirtyä mihin tahansa `.ipynb`-tiedostoon, avata sen ja aloittaa työskentelyn.
+Sen jälkeen voit siirtyä mihin tahansa `.ipynb` tiedostoon, avata sen ja aloittaa työskentelyn.
 
-### Suorittaminen containerissa
+Suorita solut ylhäältä alas uudessa ytimessä, kun tarkistat esimerkkiä. Vanhat tulosteet eivät kerro, toimiiko nykyinen koodi. Tarkista koodi ennen sen suorittamista äläkä avaa muistikirjoja tai ladattuja malleja lähteistä, joihin et luota.
 
-Vaihtoehtona Python-asennukselle on suorittaa koodi containerissa. Repomme sisältää erityisen `.devcontainer`-kansion, joka ohjeistaa containerin rakentamista tätä repositoriota varten, ja VS Code tarjoaa mahdollisuuden avata koodin uudelleen containerissa. Tämä vaatii Dockerin asentamisen ja on myös monimutkaisempi, joten suositamme tätä kokeneemmille käyttäjille.
+> **Avustajille**: muistikirjojen testaamista ja tulosten tallentamista varten katso [muistikirjojen suorituksen opas](../../etc/notebook-tests/README.md).
+
+### Suorittaminen kontissa
+
+Yksi vaihtoehto Pythonin asentamiselle on suorittaa koodi kontissa. Koska repositoriossamme on erityinen `.devcontainer` kansio, jossa määritellään, miten tälle repositoriolle muodostetaan kontti, VS Code tarjoaa mahdollisuuden avata koodi uudelleen kontissa. Tämä edellyttää Dockerin asentamista ja on myös monimutkaisempaa, joten suosittelemme tätä kokeneemmille käyttäjille.
 
 ## Suorittaminen pilvessä
 
-Jos et halua asentaa Pythonia paikallisesti ja sinulla on pääsy pilvipalveluihin, hyvä vaihtoehto on suorittaa koodi pilvessä. Tämä onnistuu usealla eri tavalla:
+Jos et halua asentaa Pythonia paikallisesti ja sinulla on käytettävissäsi pilvipalveluresursseja, hyvä vaihtoehto on suorittaa koodi pilvessä. Voit tehdä tämän usealla tavalla:
 
-* Käyttämällä **[GitHub Codespaces](https://github.com/features/codespaces)**, joka on sinulle GitHubissa luotu virtuaaliympäristö, johon pääsee VS Code -selainsovelluksen kautta. Jos sinulla on pääsy Codespaceseihin, voit yksinkertaisesti klikata **Code**-painiketta repossa, käynnistää codespacen ja aloittaa nopeasti.
-* Käyttämällä **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) tarjoaa ilmaisia laskentaresursseja pilvessä, joiden avulla voit kokeilla GitHub-koodia. Etusivulla on painike repositorion avaamiseen Binderissä - tämä vie sinut nopeasti binder-sivustolle, joka rakentaa taustalle containerin ja käynnistää Jupyter verkkokäyttöliittymän saumattomasti.
+* Käyttämällä **[GitHub Codespaces](https://github.com/features/codespaces)**, joka on sinulle GitHubissa luotu virtuaaliympäristö, johon pääsee VS Code -selainkäyttöliittymän kautta. Jos sinulla on Codespaces käytettävissäsi, napsauta vain repositoriossa olevaa **Code** painiketta, käynnistä codespace ja pääset nopeasti alkuun.
+* Käyttämällä **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) tarjoaa maksuttomia pilvipalveluresursseja, joiden avulla voit kokeilla GitHubissa olevaa koodia. Etusivulla on painike, jolla repositorion voi avata Binderissa. Tämä vie sinut nopeasti Binder-sivustolle, joka luo taustalla kontin ja käynnistää sinulle vaivattomasti Jupyter-verkkokäyttöliittymän.
 
-> **Huom:** Binder estää joidenkin verkkopalveluiden pääsyn väärinkäytösten estämiseksi. Tämä saattaa estää joidenkin koodien toimimisen, jotka lataavat malleja ja/tai aineistoja yleisestä Internetistä. Saatat tarvita joitain kiertoteitä. Lisäksi Binderin tarjoamat laskentaresurssit ovat melko perustasoa, joten koulutus on hidasta, erityisesti myöhemmissä, monimutkaisemmissa oppitunneissa.
+> **Huomautus**: Binder estää pääsyn joihinkin verkkoresursseihin, joten muistikirjat, jotka lataavat malleja tai tietojoukkoja, eivät ehkä toimi siellä. Käytä sen sijaan yhteensopivaa paikallista ympäristöä tai pilvipalvelua, johon sinulla on pääsy, äläkä yritä kiertää rajoituksia. Binderin laskentaresurssit ovat myös rajalliset, joten koulutus voi olla myöhemmissä oppitunneissa hidasta.
 
-## Suorittaminen pilvessä GPU:lla
+## Suorittaminen pilvessä GPU:ta käyttäen
 
-Joistakin tämän opetussuunnitelman myöhemmistä oppitunneista olisi hyötyä GPU-tuesta. Mallien koulutus voi muuten olla tuskastuttavan hidasta. Sinulla on muutamia vaihtoehtoja, erityisesti jos sinulla on pääsy pilveen esimerkiksi [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste) kautta tai oppilaitoksesi kautta:
+Jotkin tämän opetuskokonaisuuden myöhemmistä oppitunneista hyötyisivät huomattavasti GPU-tuesta. Esimerkiksi mallien koulutus voi muuten olla tuskastuttavan hidasta. Käytettävissäsi on muutamia vaihtoehtoja, etenkin jos sinulla on pääsy pilvipalveluihin joko [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste)-palvelun tai oppilaitoksesi kautta:
 
-* Luo [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) ja yhdistä siihen Jupyteriä käyttäen. Voit sitten kloonata repoon suoraan koneelle ja aloittaa opiskelun. NC-sarjan VM:illä on GPU-tuki.
+* Luo [Data Science Virtual Machine](https://azure.microsoft.com/products/virtual-machines/data-science-virtual-machines/?WT.mc_id=academic-77998-cacaste) ja muodosta siihen yhteys Jupyterin kautta. Voit sitten kloonata repositorion suoraan koneelle ja aloittaa opiskelun. NC-sarjan virtuaalikoneissa on GPU-tuki.
 
-> **Huom:** Joihinkin tilauksiin, mukaan lukien Azure for Students, ei kuulu GPU-tukea valmiina. Saatat joutua pyytämään lisä-GPU-ytimiä teknisen tuen kautta.
+> **Huomautus**: Jotkin tilaukset, kuten Azure for Students, eivät tarjoa GPU-tukea automaattisesti. Sinun on ehkä pyydettävä lisää GPU-ytimiä teknisen tuen pyynnöllä.
 
-* Luo [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) ja käytä sitten siellä Notebook-ominaisuutta. [Tämä video](https://azure-for-academics.github.io/quickstart/azureml-papers/) näyttää, kuinka kloonataan repositorio Azure ML -muistikirjaan ja aloitetaan sen käyttö.
+* Luo [Azure Machine Learning -työtila](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) ja käytä sitten sen Notebook-ominaisuutta. [Tämä video](https://azure-for-academics.github.io/quickstart/azureml-papers/) näyttää, miten repositorio kloonataan Azure ML -muistikirjaan ja miten sen käyttö aloitetaan.
 
-Voit myös käyttää Google Colabia, joka tarjoaa ilmaisen GPU-tuen, ja ladata Jupyter-muistikirjoja sinne suoritettavaksi yksi kerrallaan.
+Voit käyttää myös Google Colabia, jossa on jonkin verran maksutonta GPU-tukea, ja ladata Jupyter-muistikirjoja sinne suoritettavaksi yksi kerrallaan.
+
+**Ennen kuin luotat GPU:hun**
+
+* GPU:n saatavuus riippuu laitteistostasi, palvelukiintiöistä ja tilauksestasi. Tarkista hinnoittelu ja pysäytä pilvilaskenta, kun olet valmis.
+* TensorFlow 2.11 ja sitä uudemmat versiot eivät voi käyttää CUDA-GPU:ta natiivissa Windowsissa. Käytä WSL2:ta tai Linuxia tai suorita CPU:lla.
+* Noudata [TensorFlow'n asennusopasta](https://www.tensorflow.org/install/pip) tai [PyTorchin asennusvalitsinta](https://pytorch.org/get-started/locally/) omalle alustallesi. Älä sekoita CUDA-pakettien versioita.
+
+## Valinnaiset kielimallien lisäosat
+
+Jupyterin suorituspaikka ja kielimallin suorituspaikka ovat erillisiä valintoja. Voit suorittaa kurssin ydinosan omalla tietokoneellasi ilman Azure-tiliä, tilausta tai mallin API-avainta. Jos haluat kokeilla kielimallia oppituntien yhteydessä, tarjolla on kaksi valinnaista lisäosaa: [Foundry Local](../X-Extras/X2-FoundryLocal/README.md) suorittaa mallin tietokoneellasi, ja [Microsoft Foundry](../X-Extras/X3-Foundry/README.md) käyttää mallin käyttöönottoa omassa Azure-tilauksessasi, mistä voi aiheutua kustannuksia.
 
 ---
 

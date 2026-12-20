@@ -1,317 +1,245 @@
 # AGENTS.md
 
-## Resumen del Proyecto
+Instrucciones para agentes de programación con IA y para las personas que trabajan con ellos en **AI for Beginners**. Lee este archivo antes de cambiar nada. Quienes contribuyan manualmente también deben leer [CONTRIBUTING.md](./CONTRIBUTING.md) también.
 
-AI for Beginners es un plan de estudios completo de 12 semanas y 24 lecciones que cubre los fundamentos de la Inteligencia Artificial. Este repositorio educativo incluye lecciones prácticas utilizando Jupyter Notebooks, cuestionarios y laboratorios prácticos. El plan de estudios abarca:
+Última revisión: 2026-12-12. Si una fuente con fecha más reciente, como (la página del ciclo de vida de un proveedor o las notas de publicación de una biblioteca,) contradice este archivo, prevalece la fuente más reciente. Luego actualiza este archivo.
 
-- IA simbólica con Representación del Conocimiento y Sistemas Expertos
-- Redes Neuronales y Aprendizaje Profundo con TensorFlow y PyTorch
-- Técnicas y arquitecturas de Visión por Computadora
-- Procesamiento de Lenguaje Natural (NLP), incluyendo transformers y BERT
-- Temas especializados: Algoritmos Genéticos, Aprendizaje por Refuerzo, Sistemas Multiagente
-- Ética en IA y principios de IA Responsable
+## Reglas que siempre se aplican
 
-**Tecnologías clave:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (para la aplicación de cuestionarios)
+1. **Solo inglés. Nunca edites las traducciones.** Todas las traducciones se generan automáticamente con [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). No crees, edites, cambies de nombre, muevas ni elimines ningún archivo traducido. Envía comentarios sobre un idioma al proyecto Co-op Translator, no a este repositorio. Consulta [Las traducciones se generan automáticamente](#translations-are-generated-automatically).
+2. **No uses modelos obsoletos.** Ningún modelo incluido en un ejemplo, ejercicio, laboratorio o instrucción puede estar obsoleto, retirado, ser heredado o estar en vista previa. Lo ideal es que cada modelo tenga al menos seis meses de disponibilidad publicada. Cuando encuentres un modelo obsoleto, sustitúyelo y vuelve a ejecutar y corregir todos los ejemplos de código y ejercicios que lo usaban hasta que funcionen. Consulta [Los modelos deben estar actualizados y contar con soporte](#models-must-be-current-and-supported).
+3. **Indica qué ejecutaste.** Ejecuta lo que cambies. Etiqueta cada comprobación como `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` o `NOT RUN`, y nunca presentes una como si fuera la otra. Consulta [Evidencias](#evidence-what-ran-and-what-did-not).
+4. **Escribe para principiantes.** Usa palabras sencillas y pasos breves, y explica cada término la primera vez que aparezca.
+5. **Mantén los secretos y las fuentes privadas fuera del repositorio.** No incluyas claves, tokens, puntos de conexión, datos personales ni URL de fuentes privadas de paquetes en código, notebooks, resultados guardados ni documentos.
+6. **Pregunta antes** de añadir una dependencia, eliminar una lección o un notebook, cambiar la estructura del curso o editar cualquier contenido dentro de `.github/`.
+7. **No hagas push, merge, cierres ni comentarios en GitHub** salvo que la persona para la que trabajas te lo pida.
 
-**Arquitectura:** Repositorio de contenido educativo con Jupyter Notebooks organizados por áreas temáticas, complementado con una aplicación de cuestionarios basada en Vue.js y soporte multilingüe extenso.
+## Descripción general del proyecto
 
-## Comandos de Configuración
+AI for Beginners es un plan de estudios gratuito de 12 semanas y 24 lecciones. Cada lección combina material de lectura y notebooks de Jupyter (muchos de ellos tanto en PyTorch como en TensorFlow/Keras), laboratorios para algunos temas y un cuestionario. Los estudiantes son principiantes y muchos están trabajando en su primer proyecto.
 
-### Entorno de Desarrollo Principal (Python/Jupyter)
+Temas: IA simbólica y sistemas expertos, redes neuronales, visión artificial, procesamiento del lenguaje natural, algoritmos genéticos, aprendizaje por refuerzo, sistemas multiagente y ética de la IA. Los extras opcionales que llaman a modelos alojados lo indican al principio de la lección, porque pueden tener un costo.
 
-El plan de estudios está diseñado para ejecutarse con Python y Jupyter Notebooks. El enfoque recomendado es usar miniconda:
+Tecnologías principales: Python, Jupyter, PyTorch y TensorFlow con Keras, OpenCV, scikit-learn, Gensim y Hugging Face Transformers. La aplicación de cuestionarios usa Vue 3, Vite y Playwright. El sitio de documentación se crea con Docsify a partir de `index.html` y se publica en <https://microsoft.github.io/AI-For-Beginners/>.
 
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
+## Mapa del repositorio
 
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Alternativa: Usar devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Configuración de la Aplicación de Cuestionarios
-
-La aplicación de cuestionarios es una aplicación separada de Vue.js ubicada en `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Flujo de Trabajo de Desarrollo
-
-### Trabajando con Jupyter Notebooks
-
-1. **Desarrollo Local:**
-   - Activar el entorno conda: `conda activate ai4beg`
-   - Iniciar Jupyter: `jupyter notebook` o `jupyter lab`
-   - Navegar a las carpetas de lecciones y abrir archivos `.ipynb`
-   - Ejecutar las celdas de manera interactiva para seguir las lecciones
-
-2. **VS Code con Extensión de Python:**
-   - Abrir el repositorio en VS Code
-   - Instalar la extensión de Python
-   - VS Code detecta automáticamente y utiliza el entorno conda
-   - Abrir archivos `.ipynb` directamente en VS Code
-
-3. **Desarrollo en la Nube:**
-   - **GitHub Codespaces:** Haz clic en "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Usa el badge de Binder en el README para lanzarlo en el navegador
-   - Nota: Binder tiene recursos limitados y algunas restricciones de acceso web
-
-### Soporte de GPU para Lecciones Avanzadas
-
-Las lecciones posteriores se benefician significativamente de la aceleración por GPU:
-
-- **Azure Data Science VM:** Usar VMs de la serie NC con soporte de GPU
-- **Azure Machine Learning:** Usar características de notebooks con computación GPU
-- **Google Colab:** Subir notebooks individualmente (tiene soporte gratuito de GPU)
-
-### Desarrollo de la Aplicación de Cuestionarios
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Instrucciones de Pruebas
-
-Este es un repositorio educativo enfocado en contenido de aprendizaje más que en pruebas de software. No hay un conjunto de pruebas tradicional.
-
-### Métodos de Validación:
-
-1. **Jupyter Notebooks:** Ejecutar las celdas secuencialmente para verificar que los ejemplos de código funcionen
-2. **Pruebas de la Aplicación de Cuestionarios:** Pruebas manuales a través del servidor de desarrollo
-3. **Validación de Traducciones:** Revisar el contenido traducido en la carpeta `translations/`
-4. **Linting de la Aplicación de Cuestionarios:** `npm run lint` en `etc/quiz-app/`
-
-### Ejecución de Ejemplos de Código:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Estilo de Código
-
-### Estilo de Código Python
-
-- Convenciones estándar de Python para código educativo
-- Código claro y legible que prioriza el aprendizaje sobre la optimización
-- Comentarios explicando conceptos clave
-- Compatible con Jupyter Notebook: las celdas deben ser autónomas siempre que sea posible
-- No se requieren reglas estrictas de linting para el contenido de las lecciones
-
-### JavaScript/Vue.js (Aplicación de Cuestionarios)
-
-- Configuración de ESLint en `etc/quiz-app/package.json`
-- Ejecutar `npm run lint` para verificar y corregir problemas automáticamente
-- Convenciones de Vue 2.x
-- Arquitectura basada en componentes
-
-### Organización de Archivos
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Construcción y Despliegue
+| Parte | Carpeta | Lecciones |
+|---|---|---|
+| Configuración | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Introducción | `lessons/1-Intro/` | 01 Introducción e historia de la IA |
+| II. IA simbólica | `lessons/2-Symbolic/` | 02 Representación del conocimiento y sistemas expertos |
+| III. Redes neuronales | `lessons/3-NeuralNetworks/` | 03 Perceptrón, 04 Tu propio framework, 05 PyTorch, Keras y sobreajuste |
+| IV. Visión artificial | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN, 08 Aprendizaje por transferencia, 09 Autoencoders y VAE, 10 GAN y transferencia de estilo, 11 Detección de objetos, 12 Segmentación, 12a laboratorio opcional de imágenes de MAI (`X1-MAIVision`, alojado, con costo) |
+| V. Procesamiento del lenguaje natural | `lessons/5-NLP/` | 13 Representación de texto, 14 Embeddings, 15 Modelado del lenguaje, 16 RNN, 17 Redes generativas, 18 Transformers y BERT, 19 Reconocimiento de entidades nombradas, 20 Modelos de lenguaje grandes |
+| VI. Otras técnicas | `lessons/6-Other/` | 21 Algoritmos genéticos, 22 Aprendizaje profundo por refuerzo, 23 Sistemas multiagente |
+| VII. Ética | `lessons/7-Ethics/` | 24 Ética de la IA e IA responsable |
+| VIII. Extras | `lessons/X-Extras/` | 25 Redes multimodales, CLIP y VQGAN (`X1-MultiModal`). Laboratorios opcionales: Foundry Local (`X2-FoundryLocal`, se ejecuta en tu propio equipo), Microsoft Foundry (`X3-Foundry`, alojado, con costo) y embeddings con un modelo local (`X4-Embeddings`) |
 
-### Contenido de Jupyter
+Una carpeta de lección normalmente contiene un archivo `README.md`, uno o más notebooks (`*.ipynb`), y a veces una `lab/` carpeta con su propio archivo `README.md`. El archivo raíz [README.md](./README.md) contiene la tabla de lecciones autorizada con enlaces.
 
-No se requiere proceso de construcción: los Jupyter Notebooks se ejecutan directamente.
+## Las traducciones se generan automáticamente
 
-### Aplicación de Cuestionarios
+Todas las traducciones de este curso se realizan automáticamente con [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) a partir del contenido original en inglés. Trata cada archivo traducido como contenido generado.
+
+**No hagas cambios manuales en las traducciones.** Nunca crees, edites, cambies de nombre, muevas, reformatees ni elimines:
+
+- `translations/` ni `translated_images/` en la raíz del repositorio.
+- Cualquier otra carpeta llamada `translations`, por ejemplo `lessons/1-Intro/translations/` y `etc/quiz-app/src/assets/translations/`. La última también contiene los datos generados del cuestionario en inglés, en su carpeta `en/` .
+- Cualquier archivo cuyo nombre incluya un código de idioma, por ejemplo `README.ja.md`.
+
+Las ediciones manuales se sobrescriben la próxima vez que se ejecute el traductor y hacen que los idiomas se desincronicen.
+
+| Encontraste | Qué hacer |
+|---|---|
+| Un error en una lección, notebook o pregunta del cuestionario en inglés | Corrige el contenido original en inglés mediante una solicitud de incorporación de cambios aquí. Las traducciones se actualizarán automáticamente. |
+| Redacción incorrecta o poco natural, formato dañado o texto sin traducir en un idioma | No corrijas el archivo traducido. Abre una incidencia en [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Usa el formulario **Comentarios sobre la traducción** . |
+| Una solicitud de un nuevo idioma | Abre una incidencia en Azure/co-op-translator con el formulario **Solicitud de compatibilidad con un idioma** . Los [idiomas compatibles](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) se enumeran allí. |
+| El JSON generado del cuestionario parece incorrecto o desactualizado | Edita el contenido original en inglés `etc/quiz-src/questions-en.txt`. Indica en la solicitud de incorporación de cambios que una persona encargada del mantenimiento debe regenerar el JSON con `etc/quiz-src/qzmkjson.py`. No edites el JSON. |
+
+Reglas para agentes:
+
+- Excluye estas carpetas de todas las búsquedas, reemplazos, formateadores, comprobaciones de enlaces, ejecuciones de notebooks y capturas de estado. En conjunto contienen más del 90 % de los archivos bajo seguimiento, así que una búsqueda sin filtros en todo el repositorio es lenta y produce mucho ruido.
+- Si alguien te pide que edites un archivo traducido, explica esta política y remítele a las incidencias de Co-op Translator.
+- Antes de terminar, ejecuta `git diff --name-only origin/main...HEAD` y confirma que ninguna ruta contenga `translations` ni `translated_images`.
+- Para clonar el repositorio sin las traducciones, usa la extracción dispersa que se muestra en el README raíz.
+
+## Los modelos deben estar actualizados y contar con soporte
+
+Este curso enseña con modelos reales, así que una lección que menciona un modelo retirado no es válida. Estas reglas se aplican a todos los modelos que un **ejemplo de código, ejercicio, laboratorio, tarea o instrucción «pruébalo»** pida usar al estudiante, tanto si están alojados como si se ejecutan localmente.
+
+### Requisitos
+
+1. **No obsoleto.** Según la documentación del ciclo de vida del propio proveedor, un modelo no debe estar obsoleto, en proceso de obsolescencia, retirado, ser heredado ni estar en vista previa. Solo se aceptan modelos con disponibilidad general.
+2. **Idealmente, con al menos seis meses de disponibilidad.** El proveedor debería indicar que el modelo seguirá disponible durante al menos seis meses después de la fecha en que lo compruebes. La fecha de comprobación más seis meses naturales es el límite, y las fechas de obsolescencia y retirada del modelo deben ser posteriores. Para una comprobación realizada el 2026-12-11, el límite es el 2027-06-11. Si queda menos tiempo, elige otro modelo. Consérvalo únicamente si una persona encargada del mantenimiento lo aprueba en la solicitud de incorporación de cambios y la lección indica cuándo se retirará.
+3. **Evidencias, no memoria.** Tu conocimiento de los nombres, versiones y fechas de retirada de los modelos está desactualizado. Consulta la página actual del ciclo de vida del proveedor y registra el nombre y la versión exactos del modelo, la región y el tipo de implementación cuando sean pertinentes, el enlace a la fuente, la fecha de comprobación, la etapa y las fechas de obsolescencia y retirada. Si el proveedor no publica fechas, marca el modelo como `UNVERIFIED` y prefiere otro que sí las indique.
+4. **Identificadores exactos.** Indica el nombre y la versión exactos del modelo. No dependas de `latest`, `default` ni de `auto` alias, ni de un nombre de implementación que pueda apuntar silenciosamente a otro modelo.
+5. **Modelos en el código, capacidades en la prosa.** En el texto explicativo, describe lo que hace un tipo de modelo y enlaza al catálogo de modelos del proveedor. Cuando una lección deba mencionar un modelo, añade «comprobado el <date>» junto a él.
+6. **También cuentan los modelos de pesos abiertos y las bibliotecas.** Un punto de control solo está disponible si aún puedes descargar la versión fijada y cargarla con la versión fijada de la biblioteca. Una biblioteca que haya dejado de ofrecer compatibilidad, un enlace de descarga eliminado o un paquete sin mantenimiento son dependencias obsoletas. Usa la API actual de la biblioteca para cargar los pesos.
+
+### Las menciones históricas no son ejemplos
+
+Si una oración habla de historia («GPT-3 apareció en 2020»), conserva el nombre original. Si el lector podría confundirlo con algo que deba usar hoy, indica que es histórico o que se retiró. Si una lección menciona un modelo como ejemplo que el estudiante puede ejecutar o copiar, actualízalo y verifica el ejemplo.
+
+### Cuando encuentres un modelo obsoleto
+
+1. **Busca todos los usos** en el contenido en inglés: código de notebooks y resultados guardados, scripts, texto de lecciones, laboratorios y tareas, preguntas del cuestionario en `etc/quiz-src/questions-en.txt`, diagramas y sus descripciones, archivos de requisitos, configuración y valores predeterminados ocultos dentro de una llamada a una biblioteca. Excluye las carpetas traducidas.
+2. **Elige un reemplazo** según la documentación del propio proveedor: con disponibilidad general, idealmente con seis meses o más de disponibilidad restante y, siempre que sea posible, con la misma vía de acceso y el mismo perfil de costo. Si cambian la vía de acceso o el costo, indícalo en la lección.
+3. **Actualiza todo lo que mencione el modelo:** código, prosa, resultados esperados, capturas de pantalla, diagramas y sus textos alternativos, preguntas y respuestas del cuestionario, nombres codificados, límites y precios.
+4. **Vuelve a validar hasta que funcione.** Ejecuta todos los ejemplos de código, notebooks, ejercicios y laboratorios que usen el reemplazo, de principio a fin, en un entorno nuevo. No omitas celdas ni conserves resultados guardados obsoletos. Comprueba que los resultados coincidan con lo que dice el texto, que funcionen tanto el código inicial del ejercicio como las soluciones y que aún se pueda alcanzar el objetivo del laboratorio. Un ejemplo no está terminado hasta que funcione por completo. Si no puedes ejecutarlo porque (requiere acceso de pago o restringido), indícalo como `NOT RUN`, explica por qué y pide a una persona encargada del mantenimiento que lo ejecute antes de la fusión. Nunca escribas «debería funcionar».
+5. **Ejecuta la comprobación previa del ciclo de vida** y pega su registro de revisión en la solicitud de incorporación de cambios.
+6. **Registra el cambio** en [changelog.md](./changelog.md) y actualiza las fechas de «comprobado el».
+
+### Herramientas de comprobación previa
+
+Las herramientas de [etc/model-preflight](./etc/model-preflight/README.md) solo usan la biblioteca estándar de Python y no realizan llamadas de red. Proporciona a la comprobación previa del ciclo de vida dos archivos JSON: un inventario de los ejemplos y los registros del ciclo de vida copiados de la documentación del proveedor:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Sitio de Documentación
+La fecha de referencia es hoy (UTC). Añade `--reference-date YYYY-MM-DD` para repetir una comprobación anterior. El código de salida 0 significa ACCEPTED, 1 significa REJECTED y 2 significa NOT EXECUTED (no se demostró nada; esto no es una aprobación). La herramienta rechaza los modelos cuya fecha de obsolescencia o retirada sea igual o anterior al límite, y solo acepta modelos con disponibilidad general. `etc/model-preflight/foundry_local_preflight.py` comprueba si se puede usar un alias de Foundry Local en una lección. Un resultado aceptado es un registro fechado, no una garantía: vuelve a ejecutarlo antes de la fusión, todos los meses y justo después de cualquier aviso del proveedor. Intencionadamente, no hay una lista de modelos aprobados.
 
-El repositorio utiliza Docsify para la documentación:
-- `index.html` sirve como punto de entrada
-- No se requiere construcción: se sirve directamente a través de GitHub Pages
-- Acceso en: https://microsoft.github.io/AI-For-Beginners/
+## Configuración y ejecución
 
-## Directrices para Contribuir
+- Usa Python 3.11 o 3.12. Las versiones fijadas de TensorFlow, Keras y Gensim no se instalan en otras versiones (consulta [troubleshoot.md](./troubleshoot.md)). Sigue [how-to-run.md](./lessons/0-course-setup/how-to-run.md) para crear el entorno del curso a partir de `environment.yml` y `requirements.txt`. Usa `.devcontainer/` para Codespaces y `binder/` para Binder, que tiene recursos limitados.
+- Usa un entorno independiente para cada conjunto de dependencias incompatibles; por ejemplo, para las lecciones de TensorFlow y Keras y las lecciones de NLP con PyTorch. No las combines para ejecutarlo todo con un solo comando.
+- Las lecciones pueden tener su propio `requirements.txt`. Instálalo antes de ejecutar esa lección.
+- Los cuadernos descargan datos y modelos la primera vez que se ejecutan, pueden escribir archivos en la carpeta de la lección y pueden tardar mucho en una CPU. Lee primero el código, ejecuta un cuaderno pesado a la vez y establece un límite de tiempo para cada celda. No confirmes los datos descargados.
+- Ayuda para GPU: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` y `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow no usa la GPU en Windows nativo. Usa WSL2, Azure Machine Learning o Google Colab para trabajar con GPU.
+- Encontrarás más soluciones en [troubleshoot.md](./troubleshoot.md).
 
-### Proceso de Pull Request
+## Pruebas y CI
 
-1. **Formato del Título:** Títulos claros y descriptivos que describan el cambio
-2. **Requisito de CLA:** Se debe firmar el CLA de Microsoft (verificación automatizada)
-3. **Directrices de Contenido:**
-   - Mantener el enfoque educativo y accesible para principiantes
-   - Probar todos los ejemplos de código en los notebooks
-   - Asegurarse de que los notebooks se ejecuten de principio a fin
-   - Actualizar traducciones si se modifica contenido en inglés
-4. **Cambios en la Aplicación de Cuestionarios:** Ejecutar `npm run lint` antes de hacer commit
+Ejecuta los comandos desde la raíz del repositorio.
 
-### Contribuciones de Traducción
+| Qué | Comando | Requisitos |
+|---|---|---|
+| Pruebas del arnés de cuadernos | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Pruebas de verificación previa de modelos | `python -m unittest discover -s etc/model-preflight/tests -v` | Solo biblioteca estándar. Se ejecuta correctamente con Python de la versión 3.10 a la 3.15. |
+| Pruebas de los auxiliares de NLP | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Se omite una prueba opcional de paridad, a menos que torchtext esté instalado. |
+| Pruebas del comprobador de compatibilidad | `python -m unittest discover -s etc/compat-check/tests -v` | Solo biblioteca estándar. El comprobador necesita acceso a la red para consultar el índice de paquetes. Consulta [etc/compat-check/README.md](./etc/compat-check/README.md). |
+| Pruebas del laboratorio de imágenes de MAI | `cd lessons/4-ComputerVision/X1-MAIVision`, luego `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` en esa carpeta. Las pruebas no requieren conexión y usan un servidor simulado. |
+| Pruebas del laboratorio de Foundry Local | `cd lessons/X-Extras/X2-FoundryLocal`, luego `python -W error -m unittest discover -s tests -v` | Solo biblioteca estándar. Las pruebas no requieren conexión y usan un modelo simulado. |
+| Pruebas del laboratorio de Microsoft Foundry | `cd lessons/X-Extras/X3-Foundry`, luego `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` en esa carpeta, con Python de la versión 3.11 a la 3.14. Las pruebas no requieren conexión: no necesitan cuenta de Azure, inicio de sesión ni red. |
+| Pruebas del laboratorio de incrustaciones | `cd lessons/X-Extras/X4-Embeddings`, luego `python -W error -m unittest discover -s tests -v` | Solo biblioteca estándar. Las pruebas no requieren conexión y usan un SDK simulado. |
+| Aplicación de cuestionarios | `cd etc/quiz-app`, luego `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Las traducciones se automatizan mediante GitHub Actions usando co-op-translator
-- Las traducciones manuales van en `translations/<language-code>/`
-- Traducciones de cuestionarios en `etc/quiz-app/src/assets/translations/`
-- Idiomas soportados: más de 40 idiomas (ver README para la lista completa)
-
-### Áreas Activas de Contribución
-
-Ver `etc/CONTRIBUTING.md` para necesidades actuales:
-- Secciones de Aprendizaje por Refuerzo Profundo
-- Mejoras en Detección de Objetos
-- Ejemplos de Reconocimiento de Entidades Nombradas
-- Muestras de entrenamiento de embeddings personalizados
-
-## Configuración del Entorno
-
-### Dependencias Requeridas
+Ejecuta un cuaderno y guarda evidencia con el arnés. Usa el Python que lo inicia, guarda copias ejecutadas y un informe JSON, y no es un entorno aislado, así que lee primero el cuaderno. Elige una `--output` carpeta fuera del repositorio:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Variables de Entorno
+Añade `--mode smoke --max-cells 2` para una comprobación rápida de importaciones y `--timeout <seconds>` para limitar cada celda. Consulta [etc/notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-No se requieren variables de entorno especiales para el uso básico.
+GitHub Actions en `.github/workflows/`: `codeql.yml` (CodeQL para Actions, JavaScript/TypeScript y Python), `notebook-security.yml` (un análisis de seguridad de Ruff para los cuadernos), `quiz-security.yml` (pruebas de instalación, auditoría y Playwright para la aplicación de cuestionarios) y `scorecard.yml` (OpenSSF Scorecard). Dependabot propone actualizaciones para GitHub Actions, npm y pip. No incorpores ninguna actualización de dependencias a menos que sus comprobaciones se superen; consulta a una persona mantenedora si se trata de una versión principal.
 
-Para despliegues en Azure (aplicación de cuestionarios):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (configurado automáticamente por Azure)
+## Evidencia: qué se ejecutó y qué no
 
-## Depuración y Resolución de Problemas
+Asigna a cada comprobación que informes exactamente una de estas etiquetas:
 
-### Problemas Comunes
+| Etiqueta | Significado |
+|---|---|
+| `EXECUTED-FULL` | Todas las celdas de código o los scripts se ejecutaron de principio a fin en el entorno que indicaste, sin omitir ninguna celda, y leíste los resultados. |
+| `EXECUTED-SMOKE` | Solo se ejecutaron las primeras celdas, o se usó un conjunto de datos o un número de épocas reducido. Esto demuestra que las importaciones y la configuración funcionan. No demuestra que el entrenamiento o la evaluación funcionen. |
+| `STATIC-ONLY` | Leíste, analizaste estáticamente o buscaste en el código, pero no lo ejecutaste. |
+| `NOT RUN` | No se ejecutó. Indica por qué. |
 
-**Problema:** Falla la creación del entorno conda
-- **Solución:** Actualizar conda primero: `conda update conda -y`
-- Asegurarse de tener suficiente espacio en disco (se recomiendan 50GB)
+Reglas:
 
-**Problema:** Kernel de Jupyter no encontrado
-- **Solución:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Indica el comando, el sistema operativo, la versión de Python y las versiones de los paquetes principales. Que algo funcione en un entorno no demuestra que funcione en otro.
+- Que se ejecute un cuaderno no demuestra que un modelo sea bueno. Lee las métricas y los gráficos.
+- Usa semillas para los números aleatorios para que otra ejecución produzca el mismo resultado, o indica que no será así.
+- Los resultados guardados en los cuadernos deben proceder de una ejecución real del código actual. No edites los resultados a mano. Si no puedes volver a ejecutar un cuaderno, deja sus resultados como están e indícalo.
+- Si dos fuentes discrepan, prevalece la fuente más reciente con fecha. Cita su fecha.
 
-**Problema:** GPU no detectada en los notebooks
-- **Solución:** 
-  - Verificar instalación de CUDA: `nvidia-smi`
-  - Comprobar GPU en PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Comprobar GPU en TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Estilo y convenciones
 
-**Problema:** La aplicación de cuestionarios no inicia
-- **Solución:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Tono.** Amable y directo. Frases cortas. Define cada término la primera vez que aparece. Prefiere un ejemplo concreto antes que una abstracción.
+- **Código.** La claridad y la legibilidad priman sobre la astucia o la velocidad. Añade comentarios que expliquen la idea, no la sintaxis. Procura que las celdas de los cuadernos sean independientes. No uses rutas absolutas. Haz que el código se ejecute en Windows, macOS y Linux: prefiere Python (`urllib`, `zipfile`) a comandos de shell como `!wget`.
+- **Cuadernos.** Mantén el `nbformat` existente y el orden de las celdas. Mantén pequeños los cambios y no vuelvas a guardar un cuaderno entero solo para cambiar una celda. Después de editar un cuaderno fuera de Jupyter, comprueba que siga siendo válido con `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Usa enlaces relativos dentro del repositorio y textos descriptivos para los enlaces; nunca uses «haz clic aquí». Cada imagen necesita un texto alternativo que describa lo que muestra. Mantén los encabezados en orden. Usa finales de línea LF.
+- **Aplicación de cuestionarios.** ESLint está configurado en `etc/quiz-app`. Ejecuta `npm run lint` antes de confirmar los cambios.
+- **Enlaces.** Comprueba que los enlaces sigan funcionando antes de añadirlos o mantenerlos. Sustituye los enlaces rotos por una fuente válida, o elimínalos y explica por qué.
 
-**Problema:** Binder se agota o bloquea descargas
-- **Solución:** Usar GitHub Codespaces o configuración local para mejor acceso a recursos
+## Errores comunes al actualizar un cuaderno antiguo
 
-### Problemas de Memoria
+- **Los comandos de shell.** `!wget`, `!tar` y `!ls` no funcionan en Windows.
+- **Fuentes de datos inactivas.** Muchos conjuntos de datos y pesos cambiaron de ubicación. Prueba la descarga desde una carpeta limpia.
+- **Resultados sin semillas.** La precisión que cambia en cada ejecución confunde a quienes empiezan y hace imposible la revisión.
+- **Keras 3.** El `keras.layers.experimental.preprocessing` módulo `keras.layers.TextVectorization` y las demás capas actuales.
+- **De Gym a Gymnasium.** `reset()` devuelve `(observation, info)` y `step()` devuelve cinco valores, `terminated` y `truncated` en lugar de `done`.
+- **NumPy.** `np.int`, `np.float` y `np.bool` se eliminaron. Usa `int`, `float` y `bool`.
+- **TorchVision.** Usa `weights=...` en lugar del obsoleto `pretrained=True`.
+- **Gensim 4.** `size` pasó a ser `vector_size`, `iter` pasó a ser `epochs` y `wv.vocab` pasó a ser `wv.key_to_index`.
+- **torchtext.** Ya no se mantiene y no tiene compilaciones para las versiones actuales de PyTorch. La lección 13 usa el auxiliar de la biblioteca estándar `lessons/5-NLP/13-TextRep/nlpdata.py` en su lugar.
+- **Resultados desactualizados.** El texto que describe un resultado antiguo o un gráfico de una ejecución anterior es un error.
 
-Algunas lecciones requieren una cantidad significativa de RAM (se recomiendan 8GB+):
-- Usar VMs en la nube para lecciones que consumen muchos recursos
-- Cerrar otras aplicaciones al entrenar modelos
-- Reducir tamaños de lote en los notebooks si se agota la memoria
+## Solicitudes de incorporación de cambios
 
-## Notas Adicionales
+- Abre solicitudes de incorporación de cambios contra `main`. Limita cada una a un único cambio lógico y explica por qué lo hiciste. Enlaza la incidencia relacionada. Escribe «Relacionado con #123», a menos que el cambio resuelva la incidencia por completo.
+- Indica en la descripción qué modelos comprobaste, junto con el registro de verificación previa, y qué comprobaciones ejecutaste, junto con sus etiquetas de evidencia.
+- Solo archivos en inglés. Las solicitudes de incorporación de cambios que modifiquen archivos traducidos se cerrarán y se remitirá a quien las haya creado a la política de traducción.
+- Fija las dependencias en versiones exactas. Mantén `requirements.txt` y `.devcontainer/requirements.txt` idénticos. Binder tiene su propio `binder/requirements.txt`. Usa los registros públicos (PyPI y npm) en los archivos de requisitos y de bloqueo. Nunca confirmes credenciales ni URL de fuentes de paquetes privadas.
+- No edites el JSON generado de los cuestionarios. Edita `etc/quiz-src/questions-en.txt` e indícalo en la solicitud de incorporación de cambios.
+- Todo lo que esté en `.github/`y `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` y `CODE_OF_CONDUCT.md`requiere la revisión de una persona mantenedora. Nunca incorpores por tu cuenta un cambio de este tipo.
+- Añade una línea a [changelog.md](./changelog.md) cuando el cambio sea perceptible para quienes aprenden.
+- Los cambios grandes requieren primero una incidencia: una lección o un proyecto nuevos, una dependencia o herramienta nueva, cambios en el sitio o la compilación, y reescrituras que abarquen varias lecciones.
 
-### Para Instructores del Curso
+## Documentos de mantenimiento
 
-- Ver `lessons/0-course-setup/for-teachers.md` para orientación sobre enseñanza
-- Las lecciones son autónomas y pueden enseñarse en secuencia o seleccionarse individualmente
-- Tiempo estimado: 12 semanas con 2 lecciones por semana
+| Archivo | Propósito |
+|---|---|
+| [changelog.md](./changelog.md) | Qué cambió, empezando por lo más reciente, con enlaces a las lecciones. |
+| [study_guide.md](./study_guide.md) | Una guía para quienes aprenden con rutas, tiempos de planificación y problemas comunes. Actualízala cuando cambien las lecciones, el material adicional o los pasos de configuración. |
+| [troubleshoot.md](./troubleshoot.md) | Soluciones a problemas de configuración y ejecución para quienes aprenden. |
+| [etc/CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Temas en los que se agradecen especialmente las contribuciones. |
+| [etc/TRANSLATIONS.md](./etc/TRANSLATIONS.md) | La política de traducción. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Dónde obtener ayuda, cómo informar de una vulnerabilidad y cuáles son las expectativas de la comunidad. |
 
-### Recursos en la Nube
+## Antes de terminar
 
-- **Azure for Students:** Créditos gratuitos disponibles para estudiantes
-- **Microsoft Learn:** Rutas de aprendizaje complementarias enlazadas a lo largo del curso
-- **Binder:** Gratuito pero con recursos limitados y algunas restricciones de red
+- [ ] Solo se modificaron archivos en inglés y ninguna ruta contiene `translations` ni `translated_images`.
+- [ ] Todos los modelos de las muestras modificadas están actualizados y cuentan con evidencia. Se vuelve a validar cualquier modelo sustituido y se ejecutan todas las muestras y los ejercicios que lo usaban.
+- [ ] Cada comprobación se informa con su etiqueta de evidencia.
+- [ ] `git diff --check` está limpio y todos los enlaces nuevos funcionan.
+- [ ] No hay secretos, puntos de conexión ni datos personales en el código, los cuadernos o los resultados guardados.
+- [ ] El registro de cambios está actualizado si el cambio será perceptible para quienes aprenden.
 
-### Opciones de Ejecución de Código
+## Ayuda y gobernanza
 
-1. **Local (Recomendado):** Control total, mejor rendimiento, soporte GPU
-2. **GitHub Codespaces:** VS Code basado en la nube, bueno para acceso rápido
-3. **Binder:** Jupyter basado en navegador, gratuito pero limitado
-4. **Azure ML Notebooks:** Opción empresarial con soporte GPU
-5. **Google Colab:** Subir notebooks individualmente, disponible nivel gratuito de GPU
-
-### Trabajando con Notebooks
-
-- Los notebooks están diseñados para ejecutarse celda por celda para aprendizaje
-- Muchos notebooks descargan conjuntos de datos en la primera ejecución (puede tomar tiempo)
-- Algunos modelos requieren GPU para tiempos de entrenamiento razonables
-- Se utilizan modelos preentrenados cuando es posible para reducir requisitos de cómputo
-
-### Consideraciones de Rendimiento
-
-- Las lecciones posteriores de visión por computadora (CNNs, GANs) se benefician de GPU
-- Las lecciones de transformers en NLP pueden requerir una cantidad significativa de RAM
-- Entrenar desde cero es educativo pero consume tiempo
-- Los ejemplos de aprendizaje por transferencia minimizan el tiempo de entrenamiento
+Usa GitHub Issues para informar de errores y hacer solicitudes, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) y el [Discord de Microsoft Foundry](https://discord.gg/nTYy5BXMWG) para hacer preguntas, y [SECURITY.md](./SECURITY.md) para informar de una vulnerabilidad de forma privada. Este proyecto sigue el [Código de conducta de código abierto de Microsoft](./CODE_OF_CONDUCT.md). Las contribuciones requieren el Acuerdo de licencia de contribuidor de Microsoft.
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

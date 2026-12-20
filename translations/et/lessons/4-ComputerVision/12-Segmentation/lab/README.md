@@ -1,24 +1,26 @@
-# Inimkeha segmentimine
+# Inimkeha segmenteerimine
 
-Laboriülesanne [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) programmist.
+Laboriülesanne kursusest [Tehisintellekti õppekava algajatele](https://github.com/microsoft/ai-for-beginners).
 
 ## Ülesanne
 
-Videotöötluses, näiteks ilmateadetes, on sageli vaja inimese kujutis kaamerast välja lõigata ja asetada see mõne muu kaadri peale. Tavaliselt tehakse seda **kroma võtme** tehnikate abil, kus inimene filmitakse ühtlase värviga tausta ees, mis seejärel eemaldatakse. Selles laboris treenime närvivõrgu mudelit, et lõigata välja inimese siluett.
+Näiteks videotootmises, näiteks ilmateadetes, peame sageli kaamerapildist inimese välja lõikama ja asetama mõne muu videomaterjali peale. Tavaliselt tehakse seda **kromavõtte** tehnikate abil: inimest filmitakse ühtlase värviga tausta ees, mis seejärel eemaldatakse. Selles praktikumis treenime närvivõrgumudelit inimese silueti eraldamiseks.
 
 ## Andmestik
 
-Kasutame [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) andmestikku Kaggle'ist. Laadi andmestik Kaggle'ist käsitsi alla.
+Kasutame [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) Kaggle’ist. Laadige andmestik Kaggle’ist käsitsi alla.
 
-## Alustamine
+## Märkmiku avamine
 
-Alusta laborit, avades [BodySegmentation.ipynb](BodySegmentation.ipynb)
+Alustage laborit, avades [BodySegmentation.ipynb](BodySegmentation.ipynb)
 
-## Õppetund
+## Kokkuvõte
 
-Keha segmentimine on vaid üks levinud ülesannetest, mida saab teha inimeste piltidega. Teised olulised ülesanded hõlmavad **skeleti tuvastamist** ja **poosi tuvastamist**. Vaata [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) teeki, et näha, kuidas neid ülesandeid saab rakendada.
+Inimkeha segmenteerimine on vaid üks levinud ülesannetest, mida saame teha inimeste piltidega. Teiste oluliste ülesannete hulka kuuluvad **skeleti tuvastamine** ja **poosi tuvastamine**. Tutvuge [OpenPose’i](https://github.com/CMU-Perceptual-Computing-Lab/openpose) teegiga, et näha, kuidas neid ülesandeid rakendada.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

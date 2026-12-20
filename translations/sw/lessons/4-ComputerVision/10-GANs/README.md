@@ -1,101 +1,109 @@
-# Mitandao ya Kizazi ya Kihasama
+# Mitandao Zalishi Pinzani
 
-Katika sehemu iliyopita, tulijifunza kuhusu **miundo ya kizazi**: miundo inayoweza kuzalisha picha mpya zinazofanana na zile zilizopo kwenye seti ya mafunzo. VAE ilikuwa mfano mzuri wa muundo wa kizazi.
+Katika sehemu iliyotangulia, tulijifunza kuhusu **miundo zalishi**: miundo inayoweza kutengeneza picha mpya zinazofanana na zile zilizo kwenye seti ya data ya mafunzo. VAE ilikuwa mfano mzuri wa modeli zalishi.
 
-## [Maswali ya awali ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/19)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/19)
 
-Hata hivyo, tukijaribu kuzalisha kitu chenye maana zaidi, kama mchoro wa ubora wa juu, kwa kutumia VAE, tutaona kuwa mafunzo hayafanikii vizuri. Kwa matumizi haya, tunapaswa kujifunza kuhusu usanifu mwingine maalum unaolenga miundo ya kizazi - **Mitandao ya Kizazi ya Kihasama**, au GANs.
+Hata hivyo, tukijaribu kutengeneza kitu chenye maana kweli, kama mchoro wa ubora unaokubalika, kwa kutumia VAE, tutaona kwamba mafunzo hayaungani vizuri. Kwa matumizi haya, tunapaswa kujifunza kuhusu usanifu mwingine ulioundwa mahususi kwa ajili ya miundo zalishi — **Mitandao Zalishi Pinzani**, au GAN.
 
-Wazo kuu la GAN ni kuwa na mitandao miwili ya neva ambayo itafundishwa dhidi ya kila mmoja:
+Wazo kuu la GAN ni kuwa na mitandao miwili ya neva itakayofunzwa kwa kushindana:
 
-<img src="../../../../../translated_images/sw/gan_architecture.8f3a5ab62b8d5d69.webp" width="70%"/>
-
-> Picha na [Dmitry Soshnikov](http://soshnikov.com)
-
-> ✅ Maneno machache ya msamiati:
-> * **Generator** ni mtandao unaochukua vector ya nasibu, na kuzalisha picha kama matokeo.
-> * **Discriminator** ni mtandao unaochukua picha, na unapaswa kusema kama ni picha halisi (kutoka seti ya mafunzo), au ilizalishwa na generator. Kimsingi ni mtambuzi wa picha.
-
-### Discriminator
-
-Usanifu wa discriminator hauhitofautiani na mtandao wa kawaida wa uainishaji wa picha. Katika hali rahisi inaweza kuwa uainishaji wa tabaka zilizounganishwa kikamilifu, lakini mara nyingi itakuwa [mtandao wa convolutional](../07-ConvNets/README.md).
-
-> ✅ GAN inayotegemea mitandao ya convolutional inaitwa [DCGAN](https://arxiv.org/pdf/1511.06434.pdf)
-
-Discriminator ya CNN ina tabaka zifuatazo: convolution+pooling kadhaa (zikiwa na ukubwa wa anga unaopungua) na, tabaka moja au zaidi zilizounganishwa kikamilifu ili kupata "vector ya sifa", uainishaji wa mwisho wa binary.
-
-> ✅ 'Pooling' katika muktadha huu ni mbinu inayopunguza ukubwa wa picha. "Tabaka za pooling hupunguza vipimo vya data kwa kuunganisha matokeo ya makundi ya neurons katika tabaka moja kuwa neuron moja katika tabaka inayofuata." - [chanzo](https://wikipedia.org/wiki/Convolutional_neural_network#Pooling_layers)
-
-### Generator
-
-Generator ni ngumu kidogo. Unaweza kuichukulia kama discriminator iliyogeuzwa. Kuanzia na vector ya latent (badala ya vector ya sifa), ina tabaka zilizounganishwa kikamilifu ili kuibadilisha kuwa ukubwa/umbo linalohitajika, ikifuatiwa na deconvolution+upscaling. Hii ni sawa na sehemu ya *decoder* ya [autoencoder](../09-Autoencoders/README.md).
-
-> ✅ Kwa sababu tabaka ya convolution inatekelezwa kama kichujio cha mstari kinachopita kwenye picha, deconvolution kimsingi ni sawa na convolution, na inaweza kutekelezwa kwa kutumia mantiki sawa ya tabaka.
-
-<img src="../../../../../translated_images/sw/gan_arch_detail.46b95fd366f8e543.webp" width="70%"/>
+<img src="../../../../../translated_images/sw/gan_architecture.8f3a5ab62b8d5d69.webp" width="70%" alt="GAN architecture: a generator turns a noise vector into a fake painting; the discriminator must tell fake paintings from real ones."/>
 
 > Picha na [Dmitry Soshnikov](http://soshnikov.com)
 
-### Mafunzo ya GAN
+> ✅ Msamiati kidogo:
+> * **Jenereta** ni mtandao unaopokea vekta fulani nasibu na kutoa picha kama matokeo
+> * **Mtenganishaji** ni mtandao unaopokea picha na unapaswa kubaini kama picha hiyo ni halisi (kutoka kwenye seti ya data ya mafunzo), au imetengenezwa na jenereta. Kimsingi, ni kiainishaji cha picha.
 
-GANs zinaitwa **kihasama** kwa sababu kuna ushindani wa mara kwa mara kati ya generator na discriminator. Wakati wa ushindani huu, generator na discriminator zote zinaboreshwa, hivyo mtandao hujifunza kuzalisha picha bora zaidi.
+### Mtenganishaji
 
-Mafunzo hufanyika kwa hatua mbili:
+Usanifu wa mtenganishaji hautofautiani na mtandao wa kawaida wa uainishaji wa picha. Katika hali rahisi zaidi, unaweza kuwa kiainishaji kilichounganishwa kikamilifu, lakini kuna uwezekano mkubwa zaidi ukawa [mtandao wa konvolusheni](../07-ConvNets/README.md).
 
-* **Mafunzo ya discriminator**. Kazi hii ni rahisi: tunazalisha kundi la picha kwa kutumia generator, tukiziwekea lebo 0, ambayo inasimama kwa picha bandia, na kuchukua kundi la picha kutoka seti ya maingizo (zikiwa na lebo 1, picha halisi). Tunapata *discriminator loss*, na kufanya backprop.
-* **Mafunzo ya generator**. Hii ni ngumu kidogo, kwa sababu hatujui matokeo yanayotarajiwa kwa generator moja kwa moja. Tunachukua mtandao mzima wa GAN unaojumuisha generator ikifuatiwa na discriminator, tunailisha na vectors za nasibu, na tunatarajia matokeo kuwa 1 (yanayolingana na picha halisi). Kisha tunagandisha vigezo vya discriminator (hatutaki ifundishwe katika hatua hii), na kufanya backprop.
+> ✅ GAN inayotegemea mitandao ya konvolusheni huitwa [DCGAN](https://arxiv.org/pdf/1511.06434.pdf)
 
-Wakati wa mchakato huu, hasara za generator na discriminator hazishuki sana. Katika hali bora, zinapaswa kuzunguka, zikionyesha mitandao yote miwili ikiboresha utendaji wake.
+Mtenganishaji wa CNN huwa na tabaka zifuatazo: konvolusheni kadhaa pamoja na pooling (zinazopunguza ukubwa wa kieneo) na, tabaka moja au zaidi zilizounganishwa kikamilifu ili kupata “vekta ya vipengele”, kisha kiainishaji cha mwisho cha jozi.
 
-## ✍️ Mazoezi: GANs
+> ✅ “Pooling” katika muktadha huu ni mbinu ya kupunguza ukubwa wa picha. “Tabaka za pooling hupunguza vipimo vya data kwa kuunganisha matokeo ya makundi ya nyuroni katika tabaka moja na kuyafanya nyuroni moja katika tabaka linalofuata.” — [chanzo](https://wikipedia.org/wiki/Convolutional_neural_network#Pooling_layers)
 
-* [Notebook ya GAN katika TensorFlow/Keras](GANTF.ipynb)
-* [Notebook ya GAN katika PyTorch](GANPyTorch.ipynb)
+### Jenereta
 
-### Changamoto za Mafunzo ya GAN
+Jenereta ina ugumu kidogo zaidi. Unaweza kuichukulia kama mtenganishaji uliogeuzwa. Ikianzia kwenye vekta fiche (badala ya vekta ya vipengele), ina tabaka lililounganishwa kikamilifu ili kulibadilisha kuwa ukubwa unaohitajika/umbo, kisha konvolusheni za kinyume pamoja na ukuzaji. Hii inafanana na sehemu ya *dekoda* ya [kisimbuaji-otomatiki](../09-Autoencoders/README.md).
 
-GANs zinajulikana kuwa ngumu sana kufundisha. Hapa kuna changamoto chache:
+> ✅ Kwa kuwa tabaka la konvolusheni hutekelezwa kama kichujio cha mstari kinachopita kwenye picha, konvolusheni ya kinyume kimsingi inafanana na konvolusheni, na inaweza kutekelezwa kwa kutumia mantiki ileile ya tabaka.
 
-* **Mode Collapse**. Kwa neno hili tunamaanisha kuwa generator inajifunza kuzalisha picha moja yenye mafanikio inayomdanganya discriminator, na si aina mbalimbali za picha tofauti.
-* **Unyeti kwa hyperparameters**. Mara nyingi unaweza kuona kuwa GAN haifanikii kabisa, na kisha ghafla kupungua kwa kiwango cha kujifunza kunasababisha mafanikio.
-* Kuweka **usawa** kati ya generator na discriminator. Katika hali nyingi hasara ya discriminator inaweza kushuka hadi sifuri haraka, ambayo husababisha generator kushindwa kuendelea kujifunza. Ili kushinda hili, tunaweza kujaribu kuweka viwango tofauti vya kujifunza kwa generator na discriminator, au kuruka mafunzo ya discriminator ikiwa hasara tayari ni ndogo sana.
-* Mafunzo kwa **azimio la juu**. Kuonyesha tatizo sawa na autoencoders, tatizo hili linatokea kwa sababu ya kujenga tabaka nyingi za mtandao wa convolutional husababisha artifacts. Tatizo hili kwa kawaida linatatuliwa kwa kinachoitwa **progressive growing**, ambapo tabaka chache za kwanza zinafundishwa kwenye picha za azimio la chini, na kisha tabaka zinafunguliwa au kuongezwa. Suluhisho jingine litakuwa kuongeza miunganisho ya ziada kati ya tabaka na kufundisha maazimio kadhaa kwa wakati mmoja - angalia karatasi hii ya [Multi-Scale Gradient GANs](https://arxiv.org/abs/1903.06048) kwa maelezo zaidi.
+<img src="../../../../../translated_images/sw/gan_arch_detail.46b95fd366f8e543.webp" width="70%" alt="DCGAN in detail: the generator reshapes 100 random numbers and applies two deconvolution layers to make a flower painting; the discriminator passes an image through convolution layers to a feature vector and a classifier."/>
+
+> Picha na [Dmitry Soshnikov](http://soshnikov.com)
+
+### Kufunza GAN
+
+GAN huitwa **pinzani** kwa sababu kuna ushindani wa mara kwa mara kati ya jenereta na mtenganishaji. Wakati wa ushindani huu, jenereta na mtenganishaji wote huboreka, hivyo mtandao hujifunza kutengeneza picha bora zaidi hatua kwa hatua.
+
+Mafunzo hufanyika katika hatua mbili:
+
+* **Kufunza mtenganishaji**. Kazi hii ni rahisi kiasi: jenereta hutengeneza kundi la picha, tunaziwekea lebo 0, ikimaanisha picha bandia, kisha tunachukua kundi la picha kutoka kwenye seti ya data ya ingizo (zenye lebo 1, picha halisi). Tunapata *hasara ya mtenganishaji*, na kufanya uenezaji wa nyuma.
+* **Kufunza jenereta**. Hili lina ugumu kidogo zaidi, kwa sababu hatujui moja kwa moja matokeo yanayotarajiwa kutoka kwa jenereta. Tunachukua mtandao mzima wa GAN, unaojumuisha jenereta ikifuatiwa na mtenganishaji, tunaupa vekta kadhaa nasibu, na tunatarajia matokeo yawe 1 (inayolingana na picha halisi). Kisha tunasitisha masasisho ya vigezo vya mtenganishaji (hatutaki ufundishwe katika hatua hii), na kufanya uenezaji wa nyuma.
+
+Wakati wa mchakato huu, hasara za jenereta na mtenganishaji hazipungui kwa kiasi kikubwa. Katika hali bora, zinapaswa kuyumba, kuonyesha kwamba mitandao yote miwili inaboresha utendaji wake.
+
+## ✍️ Mazoezi: GAN
+
+* [Daftari la GAN katika TensorFlow/Keras](GANTF.ipynb)
+* [Daftari la GAN katika PyTorch](GANPyTorch.ipynb)
+
+### Matatizo ya kufunza GAN
+
+GAN zinajulikana kuwa ngumu hasa kufunza. Haya hapa ni baadhi ya matatizo:
+
+* **Kuporomoka kwa Modi**. Jenereta hutengeneza aina chache tu za picha zinazoweza kumdanganya mtenganishaji, badala ya kuwakilisha utofauti wa data ya mafunzo.
+* **Uathirikaji kwa vigezo vya uboreshaji**. Mara nyingi unaweza kuona kwamba GAN haiungani kabisa, kisha kupunguza ghafla kiwango cha ujifunzaji kunasababisha muunganiko.
+* Kudumisha **usawa** kati ya jenereta na mtenganishaji. Katika hali nyingi, hasara ya mtenganishaji inaweza kushuka hadi sifuri haraka kiasi, na hivyo kuzuia jenereta isiendelee kufunzwa. Ili kukabiliana na hili, tunaweza kujaribu kuweka viwango tofauti vya ujifunzaji kwa jenereta na mtenganishaji, au kuruka mafunzo ya mtenganishaji ikiwa hasara tayari iko chini sana.
+* Kufunza picha za **ubora wa juu**. Kama ilivyo kwa visimbuaji-otomatiki, tatizo hili husababishwa na ukweli kwamba kuunda upya tabaka nyingi mno za mtandao wa konvolusheni husababisha hitilafu za picha. Tatizo hili hutatuliwa kwa kawaida kwa kutumia mbinu inayoitwa **ukuaji wa hatua kwa hatua**, ambapo mwanzoni tabaka chache hufunzwa kwa picha za ubora wa chini, kisha tabaka “hufunguliwa” au kuongezwa. Suluhisho jingine ni kuongeza miunganisho ya ziada kati ya tabaka na kufunza maazimio kadhaa kwa wakati mmoja — angalia makala hii ya [Multi-Scale Gradient GANs](https://arxiv.org/abs/1903.06048) kwa maelezo zaidi.
 
 ## Uhamishaji wa Mtindo
 
-GANs ni njia nzuri ya kuzalisha picha za kisanii. Mbinu nyingine ya kuvutia ni kinachoitwa **uhamishaji wa mtindo**, ambayo inachukua moja **picha ya maudhui**, na kuichora upya kwa mtindo tofauti, ikitumia vichujio kutoka **picha ya mtindo**.
+GAN ni njia bora ya kutengeneza picha za kisanii. Mbinu nyingine ya kuvutia huitwa **uhamishaji wa mtindo**, ambayo huchukua picha moja ya **maudhui**, na kuichora upya kwa mtindo tofauti, kwa kutumia vichujio kutoka kwenye picha ya **mtindo**. 
 
-Njia inavyofanya kazi ni kama ifuatavyo:
-* Tunaanza na picha ya kelele ya nasibu (au na picha ya maudhui, lakini kwa ajili ya kuelewa ni rahisi kuanza na kelele ya nasibu)
-* Lengo letu litakuwa kuunda picha ambayo itakuwa karibu na picha ya maudhui na picha ya mtindo. Hii itaamuliwa na kazi mbili za hasara:
-   - **Hasara ya maudhui** inahesabiwa kulingana na sifa zilizotolewa na CNN katika tabaka fulani kutoka picha ya sasa na picha ya maudhui.
-   - **Hasara ya mtindo** inahesabiwa kati ya picha ya sasa na picha ya mtindo kwa njia ya busara kwa kutumia matriki za Gram (maelezo zaidi katika [notebook ya mfano](StyleTransfer.ipynb)).
-* Ili kufanya picha iwe laini na kuondoa kelele, tunatambulisha pia **Hasara ya mabadiliko**, ambayo inahesabu umbali wa wastani kati ya pikseli za jirani.
-* Mzunguko mkuu wa uboreshaji unarekebisha picha ya sasa kwa kutumia gradient descent (au algorithm nyingine ya uboreshaji) ili kupunguza hasara ya jumla, ambayo ni jumla ya uzito wa hasara zote tatu.
+Hivi ndivyo inavyofanya kazi:
+* Tunaanza na picha ya kelele nasibu (au picha ya maudhui, lakini kwa urahisi wa kuelewa ni rahisi zaidi kuanza na kelele nasibu)
+* Lengo letu ni kuunda picha inayofanana kwa karibu na picha ya maudhui na picha ya mtindo. Hili hupimwa kwa kutumia vitendaji viwili vya hasara:
+   - **Hasara ya maudhui** hukokotolewa kutokana na vipengele vinavyotolewa na CNN katika baadhi ya tabaka, kutoka kwenye picha ya sasa na picha ya maudhui
+   - **Hasara ya mtindo** hukokotolewa kati ya picha ya sasa na picha ya mtindo kwa mbinu ya werevu inayotumia matriki za Gram (maelezo zaidi katika [daftari la mfano](StyleTransfer.ipynb))
+* Ili kulainisha picha na kuondoa kelele, pia tunajumuisha **Hasara ya Utofauti**, ambayo hukokotoa wastani wa umbali kati ya pikseli jirani
+* Mzunguko mkuu wa uboreshaji hurekebisha picha ya sasa kwa kutumia mteremko wa gradient (au algoriti nyingine ya uboreshaji) ili kupunguza hasara ya jumla, ambayo ni jumla yenye uzani ya hasara zote tatu. 
 
 ## ✍️ Mfano: [Uhamishaji wa Mtindo](StyleTransfer.ipynb)
 
-## [Maswali ya baada ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/20)
+## Njia ya kisasa: miundo ya picha inayopangishwa
+
+Leo, jenereta nyingi za picha na vihariri hujengwa kwa kutumia miundo ya usambazaji badala ya GAN. Modeli ya usambazaji huanza na kelele nasibu na kuiondoa hatua kwa hatua, ikiongozwa na agizo la maandishi. Ukitaka kujaribu modeli ya aina hii inayopangishwa, [maabara ya miundo ya picha ya MAI](../X1-MAIVision/README.md) ya hiari inaonyesha jinsi ya kutengeneza na kuhariri picha. Inahitaji akaunti ya Azure, hugharimu pesa kwa kila picha, na ilijaribiwa moja kwa moja kwa modeli moja tarehe 2026-12-11. Haichukui nafasi ya somo hili: hapa utajifunza jinsi jenereta na mtenganishaji zinavyofunzwa kwa kushindana.
+
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ai/quiz/20)
 
 ## Hitimisho
 
-Katika somo hili, umejifunza kuhusu GANs na jinsi ya kuzifundisha. Pia umejifunza kuhusu changamoto maalum ambazo aina hii ya Mtandao wa Neva inaweza kukutana nazo, na mikakati ya jinsi ya kuzishinda.
+Katika somo hili, umejifunza kuhusu GAN na jinsi ya kuzifunza. Pia umejifunza kuhusu changamoto maalumu ambazo aina hii ya mtandao wa neva inaweza kukumbana nazo, na baadhi ya mikakati ya kuzitatua.
 
 ## 🚀 Changamoto
 
-Pitisha [notebook ya Uhamishaji wa Mtindo](StyleTransfer.ipynb) ukitumia picha zako mwenyewe.
+Fanya mazoezi katika [daftari la Uhamishaji wa Mtindo](StyleTransfer.ipynb) kwa kutumia picha zako mwenyewe.
 
 ## Mapitio na Kujisomea
 
-Kwa marejeleo, soma zaidi kuhusu GANs katika rasilimali hizi:
+Kwa marejeo, soma zaidi kuhusu GAN katika nyenzo hizi:
 
-* Marco Pasini, [Masomo 10 Niliyoyajifunza Kufundisha GANs kwa Mwaka Mmoja](https://towardsdatascience.com/10-lessons-i-learned-training-generative-adversarial-networks-gans-for-a-year-c9071159628)
-* [StyleGAN](https://en.wikipedia.org/wiki/StyleGAN), usanifu wa GAN wa *de facto* wa kuzingatia.
-* [Kuunda Sanaa ya Kizazi kwa kutumia GANs kwenye Azure ML](https://soshnikov.com/scienceart/creating-generative-art-using-gan-on-azureml/)
+* Marco Pasini, [Mambo 10 Niliyojifunza Nilipokuwa Nikifunza GAN kwa Mwaka Mmoja](https://towardsdatascience.com/10-lessons-i-learned-training-generative-adversarial-networks-gans-for-a-year-c9071159628)
+* [StyleGAN](https://en.wikipedia.org/wiki/StyleGAN), usanifu wa *kiwango halisi* wa GAN unaopaswa kuzingatiwa
+* [Kutengeneza Sanaa Zalishi kwa kutumia GAN kwenye Azure ML](https://soshnikov.com/scienceart/creating-generative-art-using-gan-on-azureml/)
 
-## Kazi
+## Kazi ya Nyumbani
 
-Rudia moja ya notebook mbili zinazohusiana na somo hili na fundisha tena GAN kwa kutumia picha zako mwenyewe. Unaweza kuunda nini?
+Rudia mojawapo ya madaftari mawili yanayohusiana na somo hili na ufundishe upya GAN kwa kutumia picha zako mwenyewe. Unaweza kutengeneza nini?
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

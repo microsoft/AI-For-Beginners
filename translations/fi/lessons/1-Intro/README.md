@@ -1,161 +1,163 @@
-# Johdanto tekoälyyn
+# Johdatus tekoälyyn
 
-![Yhteenveto tekoälyn johdannon sisällöstä piirroksena](../../../../translated_images/fi/ai-intro.bf28d1ac4235881c.webp)
+![Yhteenveto tekoälyä käsittelevästä sisällöstä piirroksessa](../../../../translated_images/fi/ai-intro.bf28d1ac4235881c.webp)
 
-> Piirros: [Tomomi Imura](https://twitter.com/girlie_mac)
+> Muistiinpanopiirros: [Tomomi Imura](https://twitter.com/girlie_mac)
 
-## [Esiluentovisa](https://ff-quizzes.netlify.app/en/ai/quiz/1)
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ai/quiz/1)
 
-**Tekoäly** on jännittävä tieteenala, joka tutkii, kuinka voimme saada tietokoneet osoittamaan älykästä käyttäytymistä, esimerkiksi tekemään asioita, joissa ihmiset ovat hyviä.
+**Tekoäly** (lyhyesti AI) on kiehtova tieteenala, joka tutkii, miten tietokoneet voidaan saada käyttäytymään älykkäästi eli tekemään esimerkiksi asioita, joissa ihmiset ovat hyviä.
 
-Alun perin tietokoneet keksittiin [Charles Babbagen](https://en.wikipedia.org/wiki/Charles_Babbage) toimesta käsittelemään numeroita ennalta määritellyn menettelyn - algoritmin - mukaisesti. Vaikka modernit tietokoneet ovat huomattavasti kehittyneempiä kuin 1800-luvulla ehdotettu alkuperäinen malli, ne noudattavat yhä samaa ohjattujen laskentojen periaatetta. Näin ollen tietokone voidaan ohjelmoida tekemään jotain, jos tiedämme tarkalleen, mitä vaiheita tavoitteen saavuttamiseksi tarvitaan.
+Alun perin tietokoneet keksi [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) suorittamaan laskutoimituksia tarkasti määriteltyjen menettelyjen eli algoritmien mukaisesti. Vaikka nykyiset tietokoneet ovat huomattavasti kehittyneempiä kuin 1800-luvulla ehdotettu alkuperäinen malli, ne noudattavat edelleen samaa hallitun laskennan periaatetta. Siksi tietokoneen voi ohjelmoida tekemään jotakin, jos tiedämme täsmälleen, mitä vaiheita tavoitteen saavuttaminen edellyttää.
 
-![Henkilön valokuva](../../../../translated_images/fi/dsh_age.d212a30d4e54fb5f.webp)
+![Valokuva henkilöstä](../../../../translated_images/fi/dsh_age.d212a30d4e54fb5f.webp)
 
-> Kuva: [Vickie Soshnikova](http://twitter.com/vickievalerie)
+> Valokuvan ottanut [Vickie Soshnikova](http://twitter.com/vickievalerie)
 
-> ✅ Henkilön iän määrittäminen valokuvasta on tehtävä, jota ei voida ohjelmoida suoraan, koska emme tiedä, miten päädymme päähämme tulevaan lukuun, kun teemme sen.
+> ✅ Ihmisen iän arvioimista valokuvasta on vaikea kuvata kattavana joukkona täsmällisiä sääntöjä. Arvio voi olla väärä tai puolueellinen, joten sitä ei pidä pitää henkilön varmennettuna ikänä.
 
 ---
 
-On kuitenkin tehtäviä, joita emme osaa ratkaista suoraan. Mietitäänpä henkilön iän määrittämistä valokuvasta. Opimme tekemään sen, koska olemme nähneet monia esimerkkejä eri-ikäisistä ihmisistä, mutta emme osaa selittää tarkasti, miten teemme sen, emmekä voi ohjelmoida tietokonetta tekemään sitä. Juuri tällaiset tehtävät kiinnostavat **tekoälyä** (lyhennettynä AI).
+On kuitenkin tehtäviä, joille on vaikea kirjoittaa kattavia sääntöjä. Ajatellaan esimerkiksi ihmisen iän arvioimista valokuvasta. Käsin kirjoitettujen sääntöjen sijaan tietokone voi oppia monista valokuvista, joiden yhteydessä on ilmoitettu oikea ikä. Tätä lähestymistapaa kutsutaan **koneoppimiseksi**, ja siihen tutustutaan myöhemmin tässä oppitunnissa. Sen arviotkin voivat silti olla epätarkkoja.
 
-✅ Mieti joitakin tehtäviä, jotka voisit siirtää tietokoneen hoidettavaksi tekoälyn avulla. Pohdi esimerkiksi rahoituksen, lääketieteen ja taiteen aloja – miten nämä alat hyötyvät tekoälystä nykyään?
+✅ Mieti tehtäviä, jotka voisit antaa tietokoneen hoidettaviksi ja joissa tekoälystä olisi hyötyä. Pohdi rahoituksen, lääketieteen ja taiteen aloja: miten ne hyötyvät tekoälystä nykyään?
 
-## Heikko tekoäly vs. vahva tekoäly
+## Heikko tekoäly ja vahva tekoäly
 
 Heikko tekoäly | Vahva tekoäly
 ---------------------------------------|-------------------------------------
-Heikko tekoäly viittaa tekoälyjärjestelmiin, jotka on suunniteltu ja koulutettu tiettyyn tehtävään tai kapeaan tehtäväjoukkoon. | Vahva tekoäly, eli yleinen tekoäly (AGI), viittaa tekoälyjärjestelmiin, joilla on ihmisen tasoinen älykkyys ja ymmärrys.
-Nämä tekoälyjärjestelmät eivät ole yleisesti älykkäitä; ne ovat erinomaisia suorittamaan ennalta määritellyn tehtävän, mutta niiltä puuttuu todellinen ymmärrys tai tietoisuus. | Nämä tekoälyjärjestelmät pystyvät suorittamaan mitä tahansa älyllistä tehtävää, jonka ihminen voi tehdä, sopeutumaan eri aloille ja omaavat jonkinlaisen tietoisuuden tai itsetietoisuuden.
-Esimerkkejä heikosta tekoälystä ovat virtuaaliassistentit, kuten Siri tai Alexa, suoratoistopalveluiden suositusalgoritmit ja asiakaspalveluun suunnitellut chatbotit. | Vahvan tekoälyn saavuttaminen on tekoälytutkimuksen pitkän aikavälin tavoite ja vaatisi tekoälyjärjestelmien kehittämistä, jotka voivat järkeillä, oppia, ymmärtää ja sopeutua laajasti erilaisiin tehtäviin ja konteksteihin.
-Heikko tekoäly on erittäin erikoistunut eikä omaa ihmisen kaltaisia kognitiivisia kykyjä tai yleisiä ongelmanratkaisukykyjä kapean alansa ulkopuolella. | Vahva tekoäly on tällä hetkellä teoreettinen käsite, eikä mikään tekoälyjärjestelmä ole saavuttanut tätä yleisen älykkyyden tasoa.
+Heikolla tekoälyllä tarkoitetaan tekoälyjärjestelmiä, jotka on suunniteltu ja koulutettu tiettyä tehtävää tai rajattua tehtäväjoukkoa varten.|Vahvalla tekoälyllä eli yleisellä tekoälyllä (AGI)tarkoitetaan tekoälyjärjestelmiä, joilla on ihmisen tasoinen älykkyys ja ymmärrys.
+Nämä tekoälyjärjestelmät pystyvät suorittamaan tehtäviä, joita varten ne on rakennettu tai koulutettu, usein erittäin hyvin, mutta se ei yksin osoita ihmisen tasoista yleistä älykkyyttä.|Määritelmät vaihtelevat, mutta AGI:llä tarkoitetaan yleensä kykyä oppia ja suorittaa monenlaisia älyllisiä tehtäviä. Tietoisuus on erillinen ja kiistanalainen kysymys, eikä sitä pidetä yksimielisesti vaatimuksena.
+Heikon tekoälyn esimerkkejä ovat virtuaaliavustajat, kuten Siri ja Alexa, suoratoistopalvelujen käyttämät suosittelualgoritmit sekä tiettyjä asiakaspalvelutehtäviä varten suunnitellut chatbotit.|Vahvan tekoälyn saavuttaminen on tekoälytutkimuksen pitkän aikavälin tavoite. Se edellyttäisi sellaisten tekoälyjärjestelmien kehittämistä, jotka pystyvät päättelemään, oppimaan, ymmärtämään ja mukautumaan monenlaisiin tehtäviin ja tilanteisiin.
+Heikko tekoäly on pitkälle erikoistunutta, eikä sillä ole ihmisen kaltaisia kognitiivisia kykyjä tai yleisiä ongelmanratkaisutaitoja oman rajatun toimialueensa ulkopuolella.|Vahva tekoäly on tällä hetkellä teoreettinen käsite, eikä yksikään tekoälyjärjestelmä ole saavuttanut tällaista yleisen älykkyyden tasoa.
 
-Lisätietoja löytyy **[Artificial General Intelligence](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI) -artikkelista.
-
+Lisätietoja on aiheesta **[Yleinen tekoäly](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
 ## Älykkyyden määritelmä ja Turingin testi
 
-Yksi ongelma käsiteltäessä termiä **[älykkyys](https://en.wikipedia.org/wiki/Intelligence)** on, ettei sille ole selkeää määritelmää. Voidaan väittää, että älykkyys liittyy **abstraktiin ajatteluun** tai **itsetietoisuuteen**, mutta emme pysty määrittelemään sitä kunnolla.
+Yksi ongelmista, joita kohdataan käsiteltäessä käsitettä **[älykkyys](https://en.wikipedia.org/wiki/Intelligence)** on se, ettei käsitteelle ole selkeää määritelmää. Älykkyyden voi väittää liittyvän **abstraktiin ajatteluun**, tai **itsetietoisuuteen**, mutta emme pysty määrittelemään sitä kunnolla.
 
-![Kissan valokuva](../../../../translated_images/fi/photo-cat.8c8e8fb760ffe457.webp)
+![Kuva kissasta](../../../../translated_images/fi/photo-cat.8c8e8fb760ffe457.webp)
 
-> [Kuva](https://unsplash.com/photos/75715CVEJhI) [Amber Kipp](https://unsplash.com/@sadmax) Unsplashista
+> [Kuva:](https://unsplash.com/photos/75715CVEJhI) valokuvaaja [Amber Kipp](https://unsplash.com/@sadmax) Unsplashista
 
-Havainnollistaaksesi termin *älykkyys* epäselvyyttä, yritä vastata kysymykseen: "Onko kissa älykäs?". Eri ihmiset antavat tähän kysymykseen erilaisia vastauksia, koska ei ole yleisesti hyväksyttyä testiä, joka todistaisi väitteen todeksi tai epätodeksi. Ja jos luulet, että sellainen on – kokeilepa laittaa kissasi älykkyystestiin...
+Havainnollistaaksesi käsitteen *älykkyys*, monitulkintaisuutta, yritä vastata kysymykseen: ”Onko kissa älykäs?” Eri ihmiset vastaavat tähän kysymykseen yleensä eri tavoin, sillä ei ole yleisesti hyväksyttyä testiä, jolla väitteen paikkansapitävyys voitaisiin todistaa. Ja jos uskot sellaisen olevan olemassa, kokeilepa tehdä kissallesi älykkyystesti...
 
-✅ Mieti hetki, miten määrittelet älykkyyden. Onko varis, joka osaa ratkaista labyrintin saadakseen ruokaa, älykäs? Onko lapsi älykäs?
+✅ Mieti hetki, miten määrittelet älykkyyden. Onko labyrintin ratkaiseva ja ruoanhakureitin löytävä varis älykäs? Entä lapsi?
 
 ---
 
-Puhuessamme AGI:sta tarvitsemme jonkin tavan todeta, olemmeko luoneet aidosti älykkään järjestelmän. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) ehdotti menetelmää nimeltä **[Turingin testi](https://en.wikipedia.org/wiki/Turing_test)**, joka toimii myös älykkyyden määritelmänä. Testissä verrataan annettua järjestelmää johonkin luontaisesti älykkääseen – oikeaan ihmiseen, ja koska mikä tahansa automaattinen vertailu voidaan ohittaa tietokoneohjelmalla, käytämme ihmistuomaria. Jos ihminen ei pysty erottamaan oikeaa henkilöä ja tietokonejärjestelmää tekstipohjaisessa keskustelussa, järjestelmää pidetään älykkäänä.
+AGI:stä keskustellessaan tutkijat pohtivat, miten järjestelmän kykyjä voisi arvioida. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) esitti jäljittelyleikin, jota nykyään kutsutaan yleisesti **[Turingin testiksi](https://en.wikipedia.org/wiki/Turing_test)**. Eräässä testin versiossa ihmistuomari yrittää tekstikeskustelun avulla erottaa tietokoneen ihmisestä. Tulos mittaa suoriutumista kyseisessä tilanteessa, mutta se ei yksin osoita yleistä älykkyyttä tai tietoisuutta.
 
-> Pietarissa kehitetty chatbot [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman) pääsi lähelle Turingin testin läpäisemistä vuonna 2014 käyttämällä ovelaa persoonallisuustemppua. Se ilmoitti heti alussa olevansa 13-vuotias ukrainalainen poika, mikä selitti tiedon puutteet ja tekstin epäjohdonmukaisuudet. Bottia pidettiin ihmisenä 30 % tuomareista viiden minuutin keskustelun jälkeen, mikä oli Turingin mukaan koneen saavutettavissa vuoteen 2000 mennessä. On kuitenkin ymmärrettävä, ettei tämä tarkoita, että olisimme luoneet älykkään järjestelmän tai että tietokonejärjestelmä olisi huijannut ihmistuomaria – järjestelmä ei huijannut ihmisiä, vaan bottien luojat tekivät sen!
+> Chatbot-niminen [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), jota kehitettiin Pietarissa, pääsi lähelle Turingin testin läpäisemistä vuonna 2014 hyödyntämällä ovelaa persoonallisuustemppua. Se kertoi aluksi olevansa 13-vuotias ukrainalaispoika, mikä selittäisi tiedonpuutetta ja joitakin tekstin ristiriitaisuuksia. Bottiin uskoi 30 prosenttia tuomareista viiden minuutin keskustelun jälkeen. Turing arveli, että kone pystyisi läpäisemään tällaisen testin vuoteen 2000 mennessä. On kuitenkin ymmärrettävä, ettei tämä tarkoita, että olisimme luoneet älykkään järjestelmän tai että tietokone olisi huijannut ihmiskuulustelijaa: järjestelmä ei huijannut ihmisiä, vaan sen tekivät botin luojat.!
 
-✅ Oletko koskaan tullut huijatuksi chatbotin toimesta luulemaan, että puhut ihmisen kanssa? Miten se vakuutti sinut?
+✅ Onko chatbot joskus saanut sinut luulemaan, että puhut ihmiselle? Miten se sai sinut vakuuttuneeksi?
 
-## Eri lähestymistavat tekoälyyn
+## Tekoälyn erilaiset lähestymistavat
 
-Jos haluamme tietokoneen käyttäytyvän kuin ihminen, meidän on jollain tavalla mallinnettava tietokoneeseen oma ajattelutapamme. Siksi meidän on yritettävä ymmärtää, mikä tekee ihmisestä älykkään.
+Jos haluamme tietokoneen käyttäytyvän ihmisen tavoin, meidän on jotenkin mallinnettava tietokoneessa ajattelutapamme. Siksi meidän on yritettävä ymmärtää, mikä tekee ihmisestä älykkään.
 
-> Jotta voisimme ohjelmoida älykkyyden koneeseen, meidän on ymmärrettävä, miten omat päätöksentekoprosessimme toimivat. Jos teet hieman itsetutkiskelua, huomaat, että jotkin prosessit tapahtuvat alitajuisesti – esimerkiksi erotamme kissan koirasta ajattelematta sitä – kun taas toiset vaativat järkeilyä.
+> Jotta voimme ohjelmoida koneeseen älykkyyttä, meidän on ymmärrettävä, miten omat päätöksentekoprosessimme toimivat. Jos tarkastelet hetken omaa ajatteluasi, huomaat, että jotkin prosessit tapahtuvat tiedostamatta – esimerkiksi pystymme erottamaan kissan koirasta ajattelematta asiaa – kun taas toiset edellyttävät päättelyä.
 
 Tähän ongelmaan on kaksi mahdollista lähestymistapaa:
 
-Ylhäältä alas -lähestymistapa (symbolinen järkeily) | Alhaalta ylös -lähestymistapa (neuroverkot)
+Ylhäältä alas -lähestymistapa (Symbolinen päättely) | Alhaalta ylös -lähestymistapa (Neuroverkot)
 ---------------------------------------|-------------------------------------
-Ylhäältä alas -lähestymistapa mallintaa, miten ihminen järkeilee ratkaistakseen ongelman. Se sisältää **tiedon** keräämisen ihmiseltä ja sen esittämisen tietokoneen ymmärtämässä muodossa. Lisäksi meidän on kehitettävä tapa mallintaa **järkeily** tietokoneessa. | Alhaalta ylös -lähestymistapa mallintaa ihmisaivojen rakennetta, joka koostuu suuresta määrästä yksinkertaisia yksiköitä, joita kutsutaan **neuroneiksi**. Jokainen neuroni toimii painotettuna keskiarvona syötteistään, ja voimme kouluttaa neuroniverkkoa ratkaisemaan hyödyllisiä ongelmia tarjoamalla sille **koulutusdataa**.
+Ylhäältä alas -lähestymistavassa mallinnetaan sitä, miten ihminen päättelee ratkaistessaan ongelmaa. Siinä poimitaan ihmiseltä **tietoa** ja esitetään se tietokoneen ymmärtämässä muodossa. Lisäksi meidän on kehitettävä tapa mallintaa **päättelyä** tietokoneessa. | Alhaalta ylös -lähestymistavassa mallinnetaan ihmisaivojen rakennetta, joka koostuu valtavasta määrästä yksinkertaisia yksiköitä eli **hermosoluja**. Kukin hermosolu toimii kuin syötteidensä painotettu keskiarvo. Voimme kouluttaa hermosoluverkoston ratkaisemaan hyödyllisiä ongelmia antamalla sille **opetusdataa**.
 
-On myös muita mahdollisia lähestymistapoja älykkyyteen:
+Älykkyyteen on myös muita mahdollisia lähestymistapoja:
 
-* **Emergentti**, **synergeettinen** tai **moniagenttinen lähestymistapa** perustuu siihen, että monimutkainen älykäs käyttäytyminen voi syntyä suuren määrän yksinkertaisten agenttien vuorovaikutuksesta. [Evoluutiokybernetiikan](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics) mukaan älykkyys voi *syntyä* yksinkertaisemmasta, reaktiivisesta käyttäytymisestä *metasysteemitransition* prosessissa.
+* Niin sanottu **emergentti**, **synerginen** tai **moniagenttinen lähestymistapa** perustuu siihen, että monimutkaista älykästä käyttäytymistä voi syntyä, kun suuri määrä yksinkertaisia agentteja toimii vuorovaikutuksessa. Evolutiivisen kybernetiikan mukaan [evolutiivinen kybernetiikka](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics)älykkyys voi *syntyä* yksinkertaisemmasta, reaktiivisesta käyttäytymisestä prosessissa, jota kutsutaan *metasysteemin siirtymäksi*.
 
-* **Evolutiivinen lähestymistapa** tai **geneettinen algoritmi** on optimointiprosessi, joka perustuu evoluution periaatteisiin.
+* Niin sanottu **evolutiivinen lähestymistapa**, tai **geneettinen algoritmi** on evoluution periaatteisiin perustuva optimointiprosessi.
 
-Käsittelemme näitä lähestymistapoja myöhemmin kurssilla, mutta keskitymme nyt kahteen pääsuuntaan: ylhäältä alas ja alhaalta ylös.
+Tutustumme näihin lähestymistapoihin myöhemmin kurssilla, mutta keskitymme nyt kahteen pääsuuntaukseen: ylhäältä alas- ja alhaalta ylös -lähestymistapaan.
 
 ### Ylhäältä alas -lähestymistapa
 
-**Ylhäältä alas -lähestymistavassa** yritämme mallintaa järkeilyämme. Koska voimme seurata ajatuksiamme järkeillessämme, voimme yrittää formalisoida tämän prosessin ja ohjelmoida sen tietokoneeseen. Tätä kutsutaan **symboliseksi järkeilyksi**.
+Ylhäältä alas -lähestymistavassa **ylhäältä alas -lähestymistapa**, pyrimme mallintamaan päättelyämme. Koska pystymme seuraamaan ajatuksiamme päätellessämme, voimme yrittää muodostaa tästä prosessista täsmällisen kuvauksen ja ohjelmoida sen tietokoneeseen. Tätä kutsutaan **symboliseksi päättelyksi**.
 
-Ihmisillä on taipumus käyttää päässään sääntöjä, jotka ohjaavat heidän päätöksentekoprosessejaan. Esimerkiksi lääkäri diagnosoi potilasta ja saattaa huomata, että henkilöllä on kuumetta, mikä viittaa tulehdukseen kehossa. Soveltamalla laajaa sääntökokoelmaa tiettyyn ongelmaan lääkäri voi päätyä lopulliseen diagnoosiin.
+Ihmisillä on usein mielessään sääntöjä, jotka ohjaavat päätöksentekoa. Kun lääkäri esimerkiksi tekee diagnoosia, hän saattaa huomata potilaalla kuumetta ja päätellä, että kehossa saattaa olla tulehdus. Soveltamalla suureen määrään sääntöjä tietyssä ongelmassa lääkäri voi päätyä lopulliseen diagnoosiin.
 
-Tämä lähestymistapa nojaa vahvasti **tiedon esittämiseen** ja **järkeilyyn**. Tiedon kerääminen ihmisen asiantuntijalta voi olla vaikein osa, koska lääkäri ei monissa tapauksissa tiedä tarkalleen, miksi hän päätyy tiettyyn diagnoosiin. Joskus ratkaisu vain ilmestyy hänen mieleensä ilman tietoista ajattelua. Joitakin tehtäviä, kuten henkilön iän määrittämistä valokuvasta, ei voida lainkaan pelkistää tiedon käsittelyyn.
+Tämä lähestymistapa nojaa vahvasti **tiedon esittämiseen** ja **päättelyyn**. Tiedon poimiminen ihmisasiantuntijalta voi olla vaikeaa, sillä ihmiset eivät aina osaa selittää päätöksensä jokaista vaihetta. Täydellisen ja luotettavan sääntökokonaisuuden kirjoittaminen voi olla erityisen haastavaa esimerkiksi silloin, kun ikää arvioidaan valokuvasta.
 
 ### Alhaalta ylös -lähestymistapa
 
-Vaihtoehtoisesti voimme yrittää mallintaa aivojemme yksinkertaisimpia elementtejä – neuronia. Voimme rakentaa tietokoneeseen niin sanotun **keinotekoisen neuroverkon** ja yrittää opettaa sitä ratkaisemaan ongelmia antamalla sille esimerkkejä. Tämä prosessi on samanlainen kuin vastasyntyneen lapsen oppiminen ympäristöstään tekemällä havaintoja.
+Vaihtoehtoisesti voimme yrittää mallintaa aivojemme yksinkertaisimpia osia – hermosolua. Voimme rakentaa tietokoneeseen niin sanotun **keinotekoisen neuroverkon** ja yrittää sitten opettaa sen ratkaisemaan ongelmia antamalla sille esimerkkejä. Tämä muistuttaa sitä, miten vastasyntynyt lapsi oppii ympäristöstään havainnoimalla sitä.
 
-✅ Tee hieman tutkimusta siitä, miten vauvat oppivat. Mitkä ovat vauvan aivojen peruselementit?
+✅ Tutki hieman, miten vauvat oppivat. Mitkä ovat vauvan aivojen perusosat?
 
 > | Entä koneoppiminen?         |      |
 > |--------------|-----------|
-> | Tekoälyn osa-alue, jossa tietokone oppii ratkaisemaan ongelman jonkin datan perusteella, kutsutaan **koneoppimiseksi**. Emme käsittele perinteistä koneoppimista tässä kurssissa – suosittelemme erillistä [Koneoppiminen aloittelijoille](http://aka.ms/ml-beginners) -opetussuunnitelmaa. |   ![Koneoppiminen aloittelijoille](../../../../translated_images/fi/ml-for-beginners.9e4fed176fd5817d.webp)    |
+> | Tekoälyn osa-aluetta, jossa tietokone oppii ratkaisemaan ongelmia datan perusteella, kutsutaan **koneoppimiseksi**. Emme käsittele tällä kurssilla perinteistä koneoppimista. Tutustu sen sijaan erilliseen [Koneoppimista aloittelijoille](http://aka.ms/ml-beginners) -opintokokonaisuuteen. |   ![Koneoppimista aloittelijoille](../../../../translated_images/fi/ml-for-beginners.9e4fed176fd5817d.webp)    |
 
-## Lyhyt katsaus tekoälyn historiaan
+## Lyhyt tekoälyn historia
 
-Tekoäly syntyi tieteenalana 1900-luvun puolivälissä. Aluksi symbolinen järkeily oli vallitseva lähestymistapa, ja se johti useisiin merkittäviin saavutuksiin, kuten asiantuntijajärjestelmiin – tietokoneohjelmiin, jotka pystyivät toimimaan asiantuntijana tietyillä rajatuilla ongelma-alueilla. Pian kuitenkin huomattiin, että tällainen lähestymistapa ei skaalaudu hyvin. Tiedon kerääminen asiantuntijalta, sen esittäminen tietokoneessa ja tietokannan pitäminen ajan tasalla osoittautui erittäin monimutkaiseksi ja liian kalliiksi monissa tapauksissa. Tämä johti niin sanottuun [tekoälytalveen](https://en.wikipedia.org/wiki/AI_winter) 1970-luvulla.
+Tekoälystä tuli tieteenala 1900-luvun puolivälissä. Aluksi symbolinen päättely oli vallitseva lähestymistapa, ja se johti useisiin merkittäviin saavutuksiin, kuten asiantuntijajärjestelmiin – tietokoneohjelmiin, jotka pystyivät toimimaan asiantuntijan tavoin joillakin rajatuilla ongelma-alueilla. Pian kuitenkin huomattiin, ettei tällainen lähestymistapa skaalaudu hyvin. Asiantuntijan tiedon poimiminen, sen esittäminen tietokoneessa ja tietokannan pitäminen ajan tasalla osoittautuivat hyvin monimutkaisiksi tehtäviksi, jotka olivat monissa tapauksissa liian kalliita käytännön toteutukseen. Tämä johti niin sanottuun [tekoälyn talveen](https://en.wikipedia.org/wiki/AI_winter) 1970-luvulla.
 
-<img alt="Tekoälyn historian lyhyt katsaus" src="../../../../translated_images/fi/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
+<img alt="Brief History of AI" src="../../../../translated_images/fi/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
 
-> Kuva: [Dmitry Soshnikov](http://soshnikov.com)
+> Kuvan tekijä: [Dmitry Soshnikov](http://soshnikov.com)
 
-Ajan myötä laskentaresurssit halpenivat ja dataa tuli enemmän saataville, joten neuroverkkoihin perustuvat lähestymistavat alkoivat osoittaa suurta suorituskykyä kilpaillessaan ihmisten kanssa monilla alueilla, kuten tietokonenäössä tai puheen ymmärtämisessä. Viime vuosikymmenen aikana termiä tekoäly on enimmäkseen käytetty synonyyminä neuroverkoille, koska suurin osa tekoälyn menestyksistä, joista kuulemme, perustuu niihin.
+Ajan myötä laskentateho halpeni ja dataa tuli saataville enemmän. Siksi neuroverkkopohjaiset lähestymistavat alkoivat osoittaa erinomaista suorituskykyä ihmisiin verrattuna monilla aloilla, kuten konenäössä ja puheen ymmärtämisessä. Viime vuosikymmenen aikana käsitettä tekoäly on käytetty pääasiassa neuroverkkojen synonyymina, sillä useimmat kuulemamme tekoälyn menestystarinat perustuvat niihin.
 
-Voimme havaita, kuinka lähestymistavat ovat muuttuneet esimerkiksi shakkia pelaavan tietokoneohjelman luomisessa:
+Lähestymistapojen muutosta voi tarkastella esimerkiksi shakkia pelaavan tietokoneohjelman kehityksessä:
 
-* Varhaiset shakkiohjelmat perustuivat hakuun – ohjelma yritti eksplisiittisesti arvioida vastustajan mahdollisia siirtoja tietyn määrän seuraavia siirtoja varten ja valitsi optimaalisen siirron perustuen optimaaliseen asemaan, joka voidaan saavuttaa muutamassa siirrossa. Tämä johti niin sanotun [alfa-beeta-karsinnan](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) hakualgoritmin kehittämiseen.
-* Hakustrategiat toimivat hyvin pelin loppuvaiheessa, jossa hakutila on rajattu pieneen määrään mahdollisia siirtoja. Pelin alussa hakutila on kuitenkin valtava, ja algoritmia voidaan parantaa oppimalla olemassa olevista ihmispelaajien välisistä peleistä. Myöhemmät kokeilut hyödynsivät niin sanottua [tapauspohjaista järkeilyä](https://en.wikipedia.org/wiki/Case-based_reasoning), jossa ohjelma etsi tietokannasta tapauksia, jotka ovat hyvin samanlaisia kuin pelin nykyinen asema.
-* Modernit ohjelmat, jotka voittavat ihmispelaajat, perustuvat neuroverkkoihin ja [vahvistusoppimiseen](https://en.wikipedia.org/wiki/Reinforcement_learning), jossa ohjelmat oppivat pelaamaan yksinomaan pelaamalla pitkään itseään vastaan ja oppimalla omista virheistään – aivan kuten ihmiset oppivat pelatessaan shakkia. Tietokoneohjelma voi kuitenkin pelata paljon enemmän pelejä paljon lyhyemmässä ajassa ja siten oppia paljon nopeammin.
+* Varhaiset shakkiohjelmat perustuivat hakuihin: ohjelma yritti nimenomaisesti arvioida vastustajan mahdollisia siirtoja tietylle määrälle seuraavia siirtoja ja valitsi optimaalisen siirron sen perusteella, millaiseen asemaan muutamalla siirrolla voitiin päästä. Tämä johti niin sanotun [alpha-beta-karsinnan](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) hakualgoritmin kehittämiseen.
+* Hakustrategiat toimivat hyvin pelin loppupuolella, kun mahdollisten siirtojen pieni määrä rajaa hakutilaa. Pelin alussa hakutila on kuitenkin valtava, ja algoritmia voidaan parantaa oppimalla ihmispelaajien aiemmista otteluista. Myöhemmissä kokeiluissa käytettiin niin sanottua [tapauspohjaista päättelyä](https://en.wikipedia.org/wiki/Case-based_reasoning), jossa ohjelma etsi tietokannasta tapauksia, jotka muistuttivat mahdollisimman paljon pelin nykyistä asemaa.
+* Nykyaikaiset ihmiset voittavat ohjelmat perustuvat neuroverkkoihin ja [vahvistusoppimiseen](https://en.wikipedia.org/wiki/Reinforcement_learning), jossa ohjelmat oppivat pelaamaan pelaamalla pitkään itseään vastaan ja oppimalla omista virheistään – aivan kuten ihmiset oppivat pelaamaan shakkia. Tietokoneohjelma pystyy kuitenkin pelaamaan paljon enemmän pelejä huomattavasti lyhyemmässä ajassa, joten se voi oppia paljon nopeammin.
 
-✅ Tee hieman tutkimusta muista peleistä, joita tekoäly on pelannut.
+✅ Tutki hieman muita pelejä, joita tekoäly on pelannut.
 
-Samoin voimme nähdä, kuinka lähestymistapa "puhuvien ohjelmien" (jotka saattavat läpäistä Turingin testin) luomiseen on muuttunut:
+Samoin voimme nähdä, miten ”puhuvien ohjelmien” luomiseen liittyvä lähestymistapa (eli ohjelmien, jotka saattaisivat läpäistä Turingin testin,) on muuttunut:
 
-* Tämän tyyppiset varhaiset ohjelmat, kuten [Eliza](https://en.wikipedia.org/wiki/ELIZA), perustuivat hyvin yksinkertaisiin kielioppisääntöihin ja syötteen lauseen uudelleenmuotoiluun kysymykseksi.
-* Modernit avustajat, kuten Cortana, Siri tai Google Assistant, ovat kaikki hybridijärjestelmiä, jotka käyttävät neuroverkkoja muuntamaan puheen tekstiksi ja tunnistamaan tarkoituksemme, ja sitten hyödyntävät järkeilyä tai eksplisiittisiä algoritmeja suorittaakseen tarvittavat toiminnot.
-* Tulevaisuudessa voimme odottaa täysin neuroverkkoihin perustuvaa mallia, joka käsittelee dialogia itsenäisesti. Viimeaikaiset GPT- ja [Turing-NLG](https://www.microsoft.com/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft) -neuroverkkojen perheet osoittavat suurta menestystä tässä.
+* Tällaiset varhaiset ohjelmat, kuten [Eliza](https://en.wikipedia.org/wiki/ELIZA), perustuivat hyvin yksinkertaisiin kielioppisääntöihin ja syötetyn lauseen muotoilemiseen uudelleen kysymykseksi.
+* Ääniavustajat, kuten Siri ja Alexa, ovat hybridijärjestelmiä. Ne muuntavat puheen tekstiksi ja tunnistavat tarkoituksemme neuroverkkojen avulla sekä suorittavat sitten tarvittavat toiminnot jonkin päättelyn tai eksplisiittisten algoritmien avulla. Tämän alan tuotteet muuttuvat nopeasti: Microsoft lopetti Cortanan käytön vuosina 2023 ja 2024, ja Google alkoi korvata Google Assistantia Geminillä puhelimissa syyskuussa 2026.
+* Nykyaikaiset suuret kielimallit pystyvät tuottamaan keskustelua monista aiheista. Sovelluksissa niitä voidaan yhdistää työkaluihin tai muihin osiin, mutta sujuvatkin vastaukset voivat olla virheellisiä.
 
-<img alt="Turingin testin kehitys" src="../../../../translated_images/fi/turing-test-evol.4184696701293ead.webp" width="70%"/>
-> Kuva: Dmitry Soshnikov, [valokuva](https://unsplash.com/photos/r8LmVbUKgns) [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
+<img alt="the Turing test's evolution" src="../../../../translated_images/fi/turing-test-evol.4184696701293ead.webp" width="70%"/>
 
-## Viimeaikainen tekoälytutkimus
+> Kuvan tekijä: Dmitry Soshnikov, [valokuva:](https://unsplash.com/photos/r8LmVbUKgns) valokuvaaja [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
 
-Neuroverkkojen tutkimuksen valtava kasvu alkoi noin vuonna 2010, kun suuret julkiset tietoaineistot alkoivat tulla saataville. Suuri kokoelma kuvia nimeltä [ImageNet](https://en.wikipedia.org/wiki/ImageNet), joka sisältää noin 14 miljoonaa merkittyä kuvaa, synnytti [ImageNet Large Scale Visual Recognition Challenge](https://image-net.org/challenges/LSVRC/).
+## Tekoälyn viimeaikainen tutkimus
 
-![ILSVRC Tarkkuus](../../../../lessons/1-Intro/images/ilsvrc.gif)
+Neuroverkkojen tutkimus alkoi kasvaa voimakkaasti noin vuonna 2010, kun suuria julkisia tietoaineistoja alkoi tulla saataville. Valtava kuvakokoelma nimeltä [ImageNet](https://en.wikipedia.org/wiki/ImageNet), joka sisältää noin 14 miljoonaa merkittyä kuvaa, synnytti [ImageNet Large Scale Visual Recognition Challenge](https://image-net.org/challenges/LSVRC/).
 
-> Kuva: [Dmitry Soshnikov](http://soshnikov.com)
+![ILSVRC-tarkkuus](../../../../lessons/1-Intro/images/ilsvrc.gif)
 
-Vuonna 2012 [konvoluutioneuroverkkoja](../4-ComputerVision/07-ConvNets/README.md) käytettiin ensimmäistä kertaa kuvien luokittelussa, mikä johti merkittävään virheiden vähenemiseen (lähes 30 prosentista 16,4 prosenttiin). Vuonna 2015 Microsoft Researchin ResNet-arkkitehtuuri [saavutti ihmistasoisen tarkkuuden](https://doi.org/10.1109/ICCV.2015.123).
+> Kuvan tekijä [Dmitry Soshnikov](http://soshnikov.com)
 
-Sen jälkeen neuroverkot ovat osoittaneet erittäin menestyksekästä toimintaa monissa tehtävissä:
+Vuonna 2012, [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) osoitti syvien [konvoluutiohermoverkkojen](../4-ComputerVision/07-ConvNets/README.md) tehokkuuden ImageNet-luokittelussa. CNN:iä oli käytetty kuvien luokitteluun jo ennen vuotta 2012. Vuonna 2015 ResNet-arkkitehtuuri paransi ImageNet-luokittelun vertailutulosta entisestään ([ResNet-artikkeli](https://doi.org/10.1109/CVPR.2016.90)).
+
+Sen jälkeen neuroverkot ovat menestyneet erittäin hyvin monissa tehtävissä:
 
 ---
 
-Vuosi | Ihmistaso saavutettu
+Vuosi | Raportoidut vertailut ihmisiin vertailuarvioinneissa
 -----|--------
 2015 | [Kuvien luokittelu](https://doi.org/10.1109/ICCV.2015.123)
-2016 | [Puheentunnistus keskusteluissa](https://arxiv.org/abs/1610.05256)
+2016 | [Keskustelevan puheen tunnistus](https://arxiv.org/abs/1610.05256)
 2018 | [Automaattinen konekäännös](https://arxiv.org/abs/1803.05567) (kiinasta englantiin)
-2020 | [Kuvatekstitys](https://arxiv.org/abs/2009.13682)
+2020 | [Kuvatekstien luominen](https://arxiv.org/abs/2009.13682)
 
-Viime vuosina olemme nähneet suuria menestyksiä suurten kielimallien, kuten BERT ja GPT-3, kanssa. Tämä on tapahtunut pääasiassa siksi, että saatavilla on paljon yleistä tekstidataa, jonka avulla voimme kouluttaa malleja ymmärtämään tekstien rakennetta ja merkitystä, esikouluttaa niitä yleisillä tekstikokoelmilla ja sitten erikoistaa näitä malleja tarkempiin tehtäviin. Opimme lisää [luonnollisen kielen käsittelystä](../5-NLP/README.md) myöhemmin tässä kurssissa.
+Nämä vertailut koskevat tiettyjä tietojoukkoja, arviointimenetelmiä ja tehtäviä; ne eivät tarkoita, että järjestelmä vastaisi ihmisen kykyjä kaikissa tilanteissa.
+
+Suuret kielimallit, kuten BERT ja GPT, koulutetaan suurilla tekstikokoelmilla, ja niitä voidaan mukauttaa tarkempiin tehtäviin. Niiden tuotoksia on arvioitava, varsinkin kun virheet voivat aiheuttaa haittaa. Opimme lisää aiheesta [Luonnollisen kielen käsittely](../5-NLP/README.md) myöhemmin tällä kurssilla.
 
 ## 🚀 Haaste
 
-Tee kierros internetissä ja selvitä, missä mielestäsi tekoälyä käytetään tehokkaimmin. Onko se karttasovelluksessa, puheesta tekstiksi -palvelussa vai videopelissä? Tutki, miten järjestelmä on rakennettu.
+Tutki internetiä ja selvitä, missä tekoälyä mielestäsi käytetään tehokkaimmin. Onko se karttasovelluksessa, jossakin puheesta tekstiksi -palvelussa vai videopelissä? Selvitä, miten järjestelmä on rakennettu.
 
 ## [Luentojälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ai/quiz/2)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Käy läpi tekoälyn ja koneoppimisen historia lukemalla [tämä oppitunti](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Valitse jokin elementti tämän tai kyseisen oppitunnin luonnosmuistiosta ja tutki sitä syvällisemmin ymmärtääksesi sen kehitykseen vaikuttanutta kulttuurista kontekstia.
+Kertaa tekoälyn ja koneoppimisen historia lukemalla läpi [tämä oppitunti](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Tutki tarkemmin jotakin tämän oppitunnin alussa olevan sketchnoten tai tämän oppitunnin elementtiä ymmärtääksesi sen kehitykseen vaikuttanutta kulttuurista kontekstia.
 
-**Tehtävä**: [Game Jam](assignment.md)
+**Tehtävä**: [Pelijamit](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,20 @@
-# Wsparcie
+# Pomoc techniczna
 
-## Jak zgłaszać problemy i uzyskiwać pomoc  
+## Jak zgłaszać problemy i uzyskać pomoc  
 
-Ten projekt korzysta z GitHub Issues do śledzenia błędów i próśb o nowe funkcje. Przed zgłoszeniem nowego problemu przeszukaj istniejące zgłoszenia, aby uniknąć duplikatów. W przypadku nowych problemów zgłoś swój błąd lub prośbę o funkcję jako nowe zgłoszenie.
+Ten projekt używa GitHub Issues do śledzenia błędów i próśb o nowe funkcje. Prosimy wyszukać istniejące 
+zgłoszenia przed dodaniem nowych, aby uniknąć duplikatów. W przypadku nowych zgłoszeń zgłoś błąd lub 
+prośbę o nową funkcję jako nowe zgłoszenie.
 
-W celu uzyskania pomocy i pytań dotyczących korzystania z tego projektu, skorzystaj z tablic dyskusyjnych.
+W sprawach dotyczących pomocy i pytań o korzystanie z tego projektu skorzystaj z forów dyskusyjnych.
 
-## Polityka wsparcia Microsoft  
+## Zasady pomocy technicznej firmy Microsoft  
 
-Wsparcie dla tego projektu jest ograniczone do zasobów wymienionych powyżej.
+Pomoc techniczna dotycząca tego projektu jest ograniczona do zasobów wymienionych powyżej.
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

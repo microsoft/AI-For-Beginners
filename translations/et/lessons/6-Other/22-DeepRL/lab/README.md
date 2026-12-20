@@ -1,26 +1,34 @@
-# Mäeauto treenimine põgenemiseks
+# Mountain Cari põgenema treenimine
 
-Laboriülesanne [AI algajatele õppekavast](https://github.com/microsoft/ai-for-beginners).
+Laboriülesanne [AI for Beginnersi õppekavast](https://github.com/microsoft/ai-for-beginners).
 
 ## Ülesanne
 
-Sinu eesmärk on treenida RL-agent juhtima [Mountain Car](https://www.gymlibrary.ml/environments/classic_control/mountain_car/) OpenAI keskkonnas.
+Sinu eesmärk on treenida RL-agent juhtima [Mountain Cari](https://gymnasium.farama.org/environments/classic_control/mountain_car/) Gymnasiumi keskkonnas.
 
 <img alt="Mountain Car" src="../../../../../../translated_images/et/mountaincar.f7b7a7f6d4f9933b.webp" width="300"/>
 
 ## Keskkond
 
-Mountain Car keskkond koosneb autost, mis on lõksus orus. Sinu eesmärk on hüpata orust välja ja jõuda lipuni. Tegevused, mida saad teha, on kiirendada vasakule, paremale või mitte midagi teha. Saad jälgida auto asukohta x-teljel ja kiirust.
+Mountain Car koosneb oru põhja lõksu jäänud autost. Eesmärk on jõuda paremal asuva mäe tipus oleva lipuni. Tegevused on kiirendada vasakule, kiirendada paremale või mitte kiirendada. Vaatlused on asukoht ja kiirus. Iga samm annab preemiaks -1; episood lõpeb eesmärgi saavutamisel või katkestatakse ajapiirangu saabumisel.
 
-## Alustav märkmik
+## Alustamise märkmik
 
 Alusta laborit, avades [MountainCar.ipynb](MountainCar.ipynb)
 
-## Õppetund
+## Mida teha
 
-Selle labori käigus peaksid õppima, et RL-algoritmide kohandamine uue keskkonnaga on sageli üsna lihtne, kuna OpenAI Gymil on kõigi keskkondade jaoks sama liides ja algoritmid ei sõltu suurel määral keskkonna olemusest. Saad isegi Python-koodi ümber struktureerida nii, et RL-algoritmile saab keskkonna parameetrina edasi anda.
+Kohanda õppetunnis kasutatud CartPole'i kood Mountain Carile. Gymnasium pakub igale keskkonnale sama liidest, kuid sinu algoritm peab siiski sobima iga keskkonna vaatluste, tegevuste, preemiate ja lõpetamistingimustega. Mountain Caril on kaks vaatlust (asukoht ja kiirus) ning kolm tegevust, ja selle preemiad erinevad CartPole'i omadest.
+
+Kui oled lõpetanud, testi oma treenitud poliitikat paljudes eraldi episoodides ja võrdle seda märkmikus oleva juhusliku lähtevariandiga. Pane kirja seemned ja seaded, et teised saaksid sinu katset korrata.
+
+## Kokkuvõte
+
+Gymnasium pakub igale keskkonnale sama liidest, seega on RL-algoritmi proovimine uues keskkonnas sageli lihtne. Pead siiski kontrollima, kas algoritm sobib keskkonna vaatluste, tegevuste ja preemiatega.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

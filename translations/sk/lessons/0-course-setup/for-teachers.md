@@ -1,26 +1,30 @@
 # Pre pedagógov
 
-Chceli by ste použiť tento učebný plán vo svojej triede? Neváhajte!
+Chceli by ste tieto učebné osnovy používať vo svojej triede? Pokojne tak urobte!
 
-V skutočnosti ho môžete použiť priamo na GitHube pomocou GitHub Classroom.
+V skutočnosti ich môžete používať priamo v Githube prostredníctvom GitHub Classroom.
 
-Na to si forknite toto repozitórium. Budete potrebovať vytvoriť repozitórium pre každú lekciu, takže budete musieť extrahovať každý priečinok do samostatného repozitória. Týmto spôsobom môže [GitHub Classroom](https://classroom.github.com/classrooms) spracovať každú lekciu samostatne.
+Ak to chcete urobiť, vytvorte si fork tohto repozitára. Budete musieť vytvoriť repozitár pre každú lekciu, takže každú zložku budete musieť vyňať a uložiť do samostatného repozitára. Takto [GitHub Classroom](https://classroom.github.com/classrooms) dokáže samostatne sprístupniť každú lekciu. 
 
-Tieto [podrobné pokyny](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vám poskytnú predstavu, ako nastaviť svoju triedu.
+Tieto [podrobné pokyny](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vám objasnia, ako si nastaviť triedu.
 
-## Použitie repozitória v aktuálnej podobe
+## Používanie repozitára v súčasnej podobe
 
-Ak by ste chceli použiť toto repozitórium tak, ako je, bez použitia GitHub Classroom, aj to je možné. Budete musieť komunikovať so svojimi študentmi, ktorou lekciou sa majú spoločne zaoberať.
+Ak chcete používať tento repozitár tak, ako je, bez GitHub Classroom, dá sa to tiež. So študentmi sa budete musieť dohodnúť, ktorú lekciu budete spoločne preberať.
 
-V online formáte (Zoom, Teams alebo iné) môžete vytvoriť skupinové miestnosti pre kvízy a mentorovať študentov, aby sa pripravili na učenie. Potom pozvite študentov na kvízy a požiadajte ich, aby svoje odpovede odoslali ako 'issues' v určitom čase. To isté môžete urobiť s úlohami, ak chcete, aby študenti pracovali spolu verejne.
+V online prostredí (napríklad cez Zoom, Teams alebo inú platformu) môžete vytvoriť skupinové miestnosti na kvízy a viesť študentov tak, aby sa pripravili na učenie. Potom študentov vyzvite, aby vypracovali kvízy a v určenom čase odovzdali svoje odpovede ako „issues“. To isté môžete urobiť aj so zadaniami, ak chcete, aby študenti spolupracovali verejne.
 
-Ak preferujete súkromnejší formát, požiadajte svojich študentov, aby si forkovali učebný plán, lekciu po lekcii, do svojich vlastných GitHub repozitórií ako súkromné repozitóriá, a dajte vám prístup. Potom môžu dokončiť kvízy a úlohy súkromne a odoslať ich vám prostredníctvom issues vo vašom triednom repozitóriu.
+Ak uprednostňujete súkromnejšiu formu, požiadajte študentov, aby si postupne pre každú lekciu vytvorili fork učebných osnov do vlastných súkromných repozitárov na GitHube a poskytli vám k nim prístup. Potom môžu súkromne vypracovať kvízy a zadania a odovzdať vám ich prostredníctvom issues vo vašom triednom repozitári.
 
-Existuje mnoho spôsobov, ako to môže fungovať v online triede. Dajte nám prosím vedieť, čo vám funguje najlepšie!
+Existuje mnoho spôsobov, ako to zariadiť v online triede. Dajte nám vedieť, čo vám najviac vyhovuje!
 
-## Prosíme, dajte nám vedieť váš názor
+## Podeľte sa s nami o svoje názory
 
-Chceme, aby tento učebný plán fungoval pre vás a vašich študentov. Prosíme, poskytnite nám spätnú väzbu na diskusných fórach!
+Chceme, aby tieto učebné osnovy vyhovovali vám aj vašim študentom. Podeľte sa s nami o spätnú väzbu v diskusných fórach!
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,79 +2,83 @@
 
 ## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/41)
 
-**Genetické algoritmy** (GA) sú založené na **evolučnom prístupe** k umelej inteligencii, kde sa využívajú metódy evolúcie populácie na získanie optimálneho riešenia pre daný problém. Navrhol ich v roku 1975 [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland).
+**Genetické algoritmy** (GA) sú založené na **evolučnom prístupe** k umelej inteligencii, v ktorom sa populácia kandidátnych riešení vyvíja a hľadá dobré riešenie. Genetické algoritmy nezaručujú optimálny výsledok. Túto metódu navrhol v roku 1975 [John Henry Holland](https://wikipedia.org/wiki/John_Henry_Holland).
 
 Genetické algoritmy sú založené na nasledujúcich myšlienkach:
 
-* Platné riešenia problému môžu byť reprezentované ako **gény**
-* **Kombinácia (crossover)** umožňuje spojiť dve riešenia a získať nové platné riešenie
-* **Selektovanie** sa používa na výber optimálnejších riešení pomocou nejakej **fitness funkcie**
-* **Mutácie** sa zavádzajú na destabilizáciu optimalizácie a na vyhnutie sa lokálnemu minimu
+* Platné riešenia problému možno reprezentovať ako **gény**
+* **Kríženie** nám umožňuje skombinovať dve riešenia a vytvoriť tak nové platné riešenie
+* **Výber** sa používa na výber optimálnejších riešení pomocou určitej **účelovej funkcie**
+* **Mutácie** sa zavádzajú s cieľom narušiť optimalizáciu a dostať nás z lokálneho minima
 
-Ak chcete implementovať genetický algoritmus, potrebujete:
+Ak chcete implementovať genetický algoritmus, potrebujete toto:
 
-* Nájsť spôsob kódovania riešení problému pomocou **génov** g&in;&Gamma;
-* Na množine génov &Gamma; definovať **fitness funkciu** fit: &Gamma;&rightarrow;**R**. Menšie hodnoty funkcie zodpovedajú lepším riešeniam.
-* Definovať mechanizmus **kombinácie** na spojenie dvoch génov a získanie nového platného riešenia crossover: &Gamma;<sup>2</sub>&rightarrow;&Gamma;.
-* Definovať mechanizmus **mutácie** mutate: &Gamma;&rightarrow;&Gamma;.
+ * Nájsť spôsob, ako zakódovať riešenia nášho problému pomocou **génov** g&in;&Gamma;
+ * Na množine génov &Gamma; musíme definovať **účelovú funkciu** fit: &Gamma;&rightarrow;**R**. Menšie hodnoty funkcie zodpovedajú lepším riešeniam.
+ * Definovať **kríženie** mechanizmus na skombinovanie dvoch génov a vytvorenie nového platného riešenia kríženie: &Gamma;<sup>2</sup>&rightarrow;&Gamma;.
+ * Definovať **mutáciu** mechanizmus na mutáciu mutate: &Gamma;&rightarrow;&Gamma;.
 
-V mnohých prípadoch sú kombinácia a mutácia pomerne jednoduché algoritmy na manipuláciu s génmi ako číselnými sekvenciami alebo bitovými vektormi.
+V mnohých prípadoch sú kríženie a mutácia pomerne jednoduché algoritmy na úpravu génov reprezentovaných číselnými postupnosťami alebo bitovými vektormi.
 
-Konkrétna implementácia genetického algoritmu sa môže líšiť podľa prípadu, ale celková štruktúra je nasledovná:
+Konkrétna implementácia genetického algoritmu sa môže v jednotlivých prípadoch líšiť, no jeho celková štruktúra je takáto:
 
 1. Vyberte počiatočnú populáciu G&subset;&Gamma;
-2. Náhodne vyberte jednu z operácií, ktorá sa vykoná v tomto kroku: kombinácia alebo mutácia
-3. **Kombinácia**:
-   * Náhodne vyberte dva gény g<sub>1</sub>, g<sub>2</sub> &in; G
-   * Vypočítajte kombináciu g=crossover(g<sub>1</sub>,g<sub>2</sub>)
-   * Ak fit(g)<fit(g<sub>1</sub>) alebo fit(g)<fit(g<sub>2</sub>) - nahraďte príslušný gén v populácii génom g.
-4. **Mutácia** - vyberte náhodný gén g&in;G a nahraďte ho mutate(g)
-5. Opakujte od kroku 2, kým nedosiahnete dostatočne malú hodnotu fit, alebo kým sa nedosiahne limit počtu krokov.
+2. Náhodne vyberte jednu z operácií, ktoré sa vykonajú v tomto kroku: kríženie alebo mutácia
+3. **Kríženie**:
+  * Náhodne vyberte dva gény g<sub>1</sub>, g<sub>2</sub> &in; G
+  * Vypočítajte kríženie g=crossover(g<sub>1</sub>,g<sub>2</sub>)
+  * Ak fit(g)<fit(g<sub>1</sub>) alebo fit(g)<fit(g<sub>2</sub>) - nahraďte zodpovedajúci gén v populácii génom g.
+4. **Mutácia** - vyberte náhodný gén g&in;G a nahraďte ho výsledkom mutate(g)
+5. Opakujte od kroku 2, kým nedosiahneme dostatočne malú hodnotu fit alebo kým sa nedosiahne limit počtu krokov.
 
 ## Typické úlohy
 
-Úlohy, ktoré sa typicky riešia pomocou genetických algoritmov, zahŕňajú:
+Medzi úlohy, ktoré sa zvyčajne riešia genetickými algoritmami, patria:
 
-1. Optimalizácia rozvrhov
+1. Optimalizácia rozvrhu
 1. Optimálne balenie
 1. Optimálne rezanie
 1. Urýchlenie vyčerpávajúceho vyhľadávania
 
 ## ✍️ Cvičenia: Genetické algoritmy
 
-Pokračujte v učení v nasledujúcich notebookoch:
+Pokračujte v štúdiu v nasledujúcich notebookoch:
 
-Prejdite na [tento notebook](Genetic.ipynb), kde nájdete dva príklady použitia genetických algoritmov:
+Prejdite do [tohto notebooku](Genetic.ipynb) a pozrite si dva príklady použitia genetických algoritmov:
 
 1. Spravodlivé rozdelenie pokladu
-1. Problém 8 dám
+1. Problém ôsmich dám
 
 ## Záver
 
-Genetické algoritmy sa používajú na riešenie mnohých problémov, vrátane logistiky a vyhľadávacích problémov. Táto oblasť je inšpirovaná výskumom, ktorý spája témy z psychológie a informatiky.
+Genetické algoritmy sa používajú na riešenie mnohých problémov vrátane logistických problémov a problémov vyhľadávania. Táto oblasť je inšpirovaná výskumom, ktorý spojil témy z psychológie a informatiky. 
 
 ## 🚀 Výzva
 
-"Genetické algoritmy sú jednoduché na implementáciu, ale ich správanie je ťažké pochopiť." [zdroj](https://wikipedia.org/wiki/Genetic_algorithm) Urobte si výskum a nájdite implementáciu genetického algoritmu, napríklad na riešenie Sudoku, a vysvetlite, ako funguje, vo forme náčrtu alebo diagramu.
+„Genetické algoritmy sa implementujú jednoducho, no ich správanie sa ťažko chápe.“ [zdroj](https://wikipedia.org/wiki/Genetic_algorithm) Preskúmajte implementáciu genetického algoritmu, napríklad na riešenie sudoku, a vysvetlite, ako funguje, pomocou náčrtu alebo vývojového diagramu.
 
 ## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ai/quiz/42)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samoštúdium
 
-Pozrite si [toto skvelé video](https://www.youtube.com/watch?v=qv6UVOQ0F44), ktoré hovorí o tom, ako sa počítač môže naučiť hrať Super Mario pomocou neurónových sietí trénovaných genetickými algoritmami. Viac sa o učení počítača hrať takéto hry dozvieme [v ďalšej sekcii](../22-DeepRL/README.md).
+Pozrite si [toto skvelé video](https://www.youtube.com/watch?v=qv6UVOQ0F44) o tom, ako sa počítač môže naučiť hrať Super Mario pomocou neurónových sietí trénovaných genetickými algoritmami. Viac sa o tom, ako naučiť počítač hrať takéto hry, dozvieme [v nasledujúcej časti](../22-DeepRL/README.md).
 
-## [Úloha: Diofantická rovnica](Diophantine.ipynb)
+## [Zadanie: Diofantická rovnica](Diophantine.ipynb)
 
-Vašou úlohou je vyriešiť tzv. **Diofantickú rovnicu** - rovnicu s celočíselnými koreňmi. Napríklad zvážte rovnicu a+2b+3c+4d=30. Musíte nájsť celočíselné korene, ktoré túto rovnicu spĺňajú.
+Vaším cieľom je vyriešiť takzvanú **diofantickú rovnicu** - rovnicu s celočíselnými koreňmi. Zvážte napríklad rovnicu a+2b+3c+4d=30. Musíte nájsť celočíselné korene, ktoré túto rovnicu spĺňajú.
 
-*Táto úloha je inšpirovaná [týmto článkom](https://habr.com/post/128704/).*
+*Toto zadanie je inšpirované [týmto príspevkom](https://habr.com/post/128704/).*
 
 Tipy:
 
-1. Môžete uvažovať korene v intervale [0;30]
-1. Ako gén zvážte použitie zoznamu hodnôt koreňov
+1. Korene môžete hľadať v intervale [0;30]
+1. Ako gén môžete použiť zoznam hodnôt koreňov
 
 Použite [Diophantine.ipynb](Diophantine.ipynb) ako východiskový bod.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

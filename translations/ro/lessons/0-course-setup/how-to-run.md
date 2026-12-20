@@ -1,21 +1,25 @@
-# Cum să Rulezi Codul
+# Cum să rulați codul
 
-Acest curriculum conține multe exemple și laboratoare executabile pe care le vei dori să le rulezi. Pentru a face acest lucru, ai nevoie de capacitatea de a executa cod Python în Jupyter Notebooks furnizate ca parte a acestui curriculum. Ai mai multe opțiuni pentru a rula codul:
+Acest curriculum conține multe exemple executabile și laboratoare pe care veți dori să le rulați. Pentru aceasta, aveți nevoie de posibilitatea de a executa cod Python în Jupyter Notebooks furnizate ca parte a acestui curriculum. Aveți mai multe opțiuni pentru a rula codul:
 
-## Rulează local pe calculatorul tău
+## Rulare locală pe computer
 
-Pentru a rula codul local pe calculatorul tău, este necesară o instalare Python. O recomandare este să instalezi **[miniconda](https://conda.io/en/latest/miniconda.html)** - este o instalare destul de ușoară care suportă managerul de pachete `conda` pentru diferite **medii virtuale** Python.
+Pentru a rula codul local pe computer, este necesară o instalare Python. O recomandare este să instalați **[miniconda](https://conda.io/en/latest/miniconda.html)** - este o instalare destul de ușoară care oferă suport pentru `conda` managerul de pachete pentru diferite medii Python **virtuale**.
 
-După ce instalezi miniconda, clonează depozitul și creează un mediu virtual care să fie folosit pentru acest curs:
+După ce instalați miniconda, clonați depozitul și creați un mediu virtual pentru acest curs:
 
 ```bash
-git clone http://github.com/microsoft/ai-for-beginners
+git clone https://github.com/microsoft/ai-for-beginners
 cd ai-for-beginners
 conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-> **Notă Windows**: Dacă crearea mediului eșuează în timp ce instalezi `gdk-pixbuf` cu un `UnicodeDecodeError` care menționează codec-ul `gbk`, activează modul UTF-8 al Python în terminalul tău și încearcă din nou. Folosește sintaxa pentru terminalul pe care îl utilizezi:
+Cursul folosește TensorFlow 2.21 cu NumPy 1.26, SciPy 1.13 și pandas 2.2.2. Fișierul `environment.yml` fixează versiunea Python 3.12, iar mediul Binder folosește versiunea 3.11. Dacă vă creați propriul mediu, folosiți Python 3.11 sau 3.12, astfel încât toate pachetele cu versiuni fixate să poată fi instalate împreună.
+
+Unele lecții au fost scrise pentru alte versiuni de TensorFlow sau PyTorch, iar câteva menționează acest lucru în fișierul README sau în notebook. Citiți orice astfel de notă înainte de a instala pachete suplimentare. Dacă o lecție necesită versiuni diferite, creați un mediu separat pentru ea în loc să actualizați pachetele în `ai4beg`.
+
+> **Notă pentru Windows**: Dacă crearea mediului eșuează în timpul instalării `gdk-pixbuf` cu un `UnicodeDecodeError` care menționează `gbk` codec-ul, activați modul UTF-8 al Python în terminal și încercați din nou. Folosiți sintaxa corespunzătoare terminalului pe care îl utilizați:
 >
 > **PowerShell:**
 >
@@ -38,60 +42,78 @@ conda activate ai4beg
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> Dacă o încercare eșuată a lăsat în urmă mediul `ai4beg`, dezactivează-l și elimină acel mediu înainte de a încerca din nou. Folosește mai întâi `conda deactivate` când un mediu este activ:
+> Dacă o încercare eșuată a lăsat mediul `ai4beg` în urmă, dezactivați-l și eliminați acel mediu înainte de a încerca din nou. Folosiți `conda deactivate` mai întâi când un mediu este activ:
 >
 > ```text
 > conda deactivate
 > conda env remove --name ai4beg
 > ```
 
-### Folosind Visual Studio Code cu Extensia Python
+### Utilizarea Visual Studio Code cu extensia Python
 
-Acest curriculum este folosit cel mai bine deschizându-l în [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) cu [Extensia Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste).
+Deschideți curriculumul în [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) cu [extensia Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) și [extensia Jupyter](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-> **Notă**: Odată ce clonezi și deschizi directorul în VS Code, acesta îți va sugera automat să instalezi extensiile Python. Va trebui să instalezi și miniconda, așa cum este descris mai sus.
+Deschideți un notebook și folosiți **Selectare nucleu** în colțul din dreapta sus pentru a alege
+propriul `ai4beg` mediu. Un kernel este procesul Python care execută celulele notebookului; selectarea celui corect face disponibile pachetele instalate.
+celulele; selectarea celui corect face disponibile pachetele instalate.
+Consultați [ghidul pentru notebookuri din VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) dacă mediul nu apare.
 
-> **Notă**: Dacă VS Code îți sugerează să redeschizi depozitul într-un container, ar trebui să refuzi acest lucru pentru a utiliza instalarea locală Python.
+> **Notă**: Dacă VS Code vă sugerează să redeschideți depozitul într-un container, refuzați pentru a utiliza instalarea Python locală. 
 
-### Folosind Jupyter în Browser
+### Utilizarea Jupyter în browser
 
-Poți folosi de asemenea un mediu Jupyter din browser pe calculatorul tău. Atât Jupyter clasic, cât și JupyterHub oferă un mediu de dezvoltare convenabil cu completare automată, evidențierea codului etc.
+De asemenea, puteți utiliza Jupyter Notebook sau JupyterLab într-un browser de pe propriul computer.
+Ambele oferă un mediu interactiv pentru editarea și rularea celulelor notebookului.
 
-Pentru a porni Jupyter local, mergi în directorul cursului și execută:
+Pentru a porni Jupyter local, activați mediul cu `conda activate ai4beg`, accesați directorul cursului și rulați:
 
 ```bash
 jupyter notebook
 ```
 sau
 ```bash
-jupyterhub
+jupyter lab
 ```
-Poți apoi naviga la oricare dintre fișierele `.ipynb`, să le deschizi și să începi să lucrezi.
+Apoi puteți naviga la oricare dintre `.ipynb` fișiere, le puteți deschide și începe să lucrați.
 
-### Rulare în container
+Rulați celulele de sus în jos într-un kernel nou atunci când verificați un exemplu. Rezultatele vechi nu arată dacă codul curent rulează. Revizuiți codul înainte de a-l rula și nu deschideți notebookuri sau modele descărcate din surse în care nu aveți încredere.
 
-O alternativă la instalarea Python ar fi să rulezi codul într-un container. Deoarece depozitul nostru oferă un folder special `.devcontainer` care oferă instrucțiuni de construire a unui container pentru acest repo, VS Code oferă oportunitatea de a redeschide codul într-un container. Aceasta va necesita instalarea Docker și ar fi mai complexă, deci recomandăm această opțiune utilizatorilor mai experimentați.
+> **Pentru colaboratori**: pentru a testa notebookurile și a înregistra rezultatele, consultați [ghidul de execuție a notebookurilor](../../etc/notebook-tests/README.md).
 
-## Rulare în Cloud
+### Rulare într-un container
 
-Dacă nu dorești să instalezi Python local și ai acces la unele resurse cloud - o alternativă bună ar fi să rulezi codul în cloud. Există mai multe moduri de a face acest lucru:
+O alternativă la instalarea Python ar fi rularea codului într-un container. Deoarece depozitul nostru furnizează un director special `.devcontainer` care indică modul de construire a unui container pentru acest depozit, VS Code oferă posibilitatea de a redeschide codul într-un container. Acest lucru necesită instalarea Docker și este, de asemenea, mai complex, așadar recomandăm această variantă utilizatorilor mai experimentați.
 
-* Folosind **[GitHub Codespaces](https://github.com/features/codespaces)**, care este un mediu virtual creat pentru tine pe GitHub, accesibil printr-o interfață de browser VS Code. Dacă ai acces la Codespaces, poți pur și simplu să apeși butonul **Code** în repo, să pornești un codespace și să începi să lucrezi în cel mai scurt timp.
-* Folosind **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) oferă resurse gratuite de calcul puse la dispoziție în cloud pentru persoane ca tine care vor să testeze cod pe GitHub. Există un buton pe pagina principală pentru a deschide depozitul în Binder - acest lucru ar trebui să te ducă rapid pe site-ul Binder, unde se va construi un container de bază și se va porni o interfață web Jupyter fără probleme.
+## Rulare în cloud
 
-> **Notă**: Pentru a preveni utilizarea necorespunzătoare, Binder are accesul la unele resurse web blocat. Acest lucru poate împiedica funcționarea unor părți din cod, care descarcă modele și/sau seturi de date de pe Internetul public. Este posibil să trebuiască să găsești unele soluții alternative. De asemenea, resursele de calcul oferite de Binder sunt destul de de bază, deci antrenarea va fi lentă, mai ales în lecțiile ulterioare, mai complexe.
+Dacă nu doriți să instalați Python local și aveți acces la anumite resurse cloud, o alternativă bună ar fi să rulați codul în cloud. Puteți face acest lucru în mai multe moduri:
 
-## Rularea în Cloud cu GPU
+* Utilizarea **[GitHub Codespaces](https://github.com/features/codespaces)**, care este un mediu virtual creat pentru dvs. pe GitHub, accesibil printr-o interfață de browser VS Code. Dacă aveți acces la Codespaces, puteți pur și simplu să faceți clic pe **butonul Code** din depozit, să porniți un codespace și să începeți imediat lucrul.
+* Utilizarea **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) oferă resurse de calcul gratuite în cloud, pentru ca persoane ca dvs. să testeze cod pe GitHub. Pe pagina principală există un buton pentru a deschide depozitul în Binder — acesta ar trebui să vă ducă rapid la site-ul Binder, care va crea un container în fundal și va porni fără probleme o interfață web Jupyter.
 
-Unele dintre lecțiile ulterioare din acest curriculum ar beneficia foarte mult de suport GPU. Antrenamentul modelelor, de exemplu, poate fi dureros de lent altfel. Există câteva opțiuni pe care le poți urma, mai ales dacă ai acces la cloud fie prin [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), fie prin instituția ta:
+> **Notă**: Binder blochează accesul la unele resurse web, așadar este posibil ca notebookurile care descarcă modele sau seturi de date să nu funcționeze acolo. Folosiți un mediu local compatibil sau un serviciu cloud la care aveți acces, în loc să încercați să ocoliți restricțiile. Binder are, de asemenea, resurse de calcul limitate, așa că antrenarea poate fi lentă în lecțiile ulterioare.
 
-* Creează [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) și conectează-te la ea prin Jupyter. Poți apoi clona depozitul direct pe mașina virtuală și începe să înveți. Mașinile virtuale din seria NC au suport GPU.
+## Rulare în cloud cu GPU
 
-> **Notă**: Unele abonamente, inclusiv Azure for Students, nu oferă suport GPU din start. Este posibil să trebuiască să soliciți procesoare GPU suplimentare printr-o cerere de suport tehnic.
+Unele dintre lecțiile ulterioare din acest curriculum ar beneficia mult de suport GPU. De exemplu, antrenarea modelelor poate fi extrem de lentă în caz contrar. Există câteva opțiuni pe care le puteți urma, mai ales dacă aveți acces la cloud fie prin [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), fie prin intermediul instituției dvs.:
 
-* Creează [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) și folosește acolo funcția Notebook. [Acest video](https://azure-for-academics.github.io/quickstart/azureml-papers/) arată cum să clonezi un depozit în notebook-ul Azure ML și să începi să îl folosești.
+* Creați [Data Science Virtual Machine](https://azure.microsoft.com/products/virtual-machines/data-science-virtual-machines/?WT.mc_id=academic-77998-cacaste) și conectați-vă la aceasta prin Jupyter. Apoi puteți clona depozitul direct pe mașină și puteți începe să învățați. Mașinile virtuale din seria NC oferă suport GPU.
 
-Poți de asemenea să folosești Google Colab, care oferă un anumit suport gratuit pentru GPU, și să încarci acolo Jupyter Notebooks pentru execuție pe rând.
+> **Notă**: Unele abonamente, inclusiv Azure for Students, nu oferă suport GPU din start. Este posibil să trebuiască să solicitați nuclee GPU suplimentare printr-o solicitare către asistența tehnică.
+
+* Creați [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) și apoi utilizați funcția Notebook de acolo. [Acest videoclip](https://azure-for-academics.github.io/quickstart/azureml-papers/) arată cum să clonați un depozit într-un notebook Azure ML și să începeți să-l utilizați.
+
+Puteți utiliza și Google Colab, care oferă o anumită capacitate GPU gratuită, și încărca acolo Jupyter Notebooks pentru a le executa unul câte unul.
+
+**Înainte de a vă baza pe un GPU**
+
+* Disponibilitatea GPU depinde de hardware, cotele serviciului și abonament. Verificați prețurile și opriți resursele de calcul din cloud când terminați.
+* TensorFlow 2.11 și versiunile ulterioare nu pot utiliza un GPU CUDA pe Windows nativ. Utilizați WSL2 sau Linux ori rulați pe CPU.
+* Urmați [ghidul de instalare TensorFlow](https://www.tensorflow.org/install/pip) sau [selectorul de instalare PyTorch](https://pytorch.org/get-started/locally/) pentru platforma dvs. Nu combinați versiuni de pachete CUDA.
+
+## Opțional: extra pentru modele lingvistice
+
+Locul în care rulează Jupyter și locul în care rulează un model lingvistic sunt alegeri separate. Puteți parcurge cursul de bază pe propriul computer fără un cont Azure, un abonament sau o cheie API pentru model. Dacă doriți să încercați un model lingvistic în paralel cu lecțiile, sunt disponibile două opțiuni suplimentare: [Foundry Local](../X-Extras/X2-FoundryLocal/README.md) rulează un model pe computerul dvs., iar [Microsoft Foundry](../X-Extras/X3-Foundry/README.md) utilizează o implementare de model în propriul abonament Azure, ceea ce poate implica costuri.
 
 ---
 

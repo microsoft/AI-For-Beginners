@@ -1,16 +1,16 @@
-# Oxford Evcil Hayvanlarının Transfer Öğrenimi ile Sınıflandırılması
+# Oxford Pets'i Transfer Öğrenimiyle Sınıflandırma
 
-[AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) kapsamında bir laboratuvar görevi.
+Laboratuvar Ödevi: [Yapay Zekâya Başlangıç Müfredatı](https://github.com/microsoft/ai-for-beginners).
 
 ## Görev
 
-Bir evcil hayvan yuvası için tüm hayvanları kataloglayacak bir uygulama geliştirmeniz gerektiğini hayal edin. Böyle bir uygulamanın harika özelliklerinden biri, bir fotoğraftan otomatik olarak türü tanımlayabilmesi olurdu. Bu görevde, [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) evcil hayvan veri setinden gerçek hayvan görüntülerini sınıflandırmak için transfer öğrenimini kullanacağız.
+Evcil hayvanlar için bir bakım evi uygulaması geliştirip tüm evcil hayvanları kataloglamanız gerektiğini düşünün. Böyle bir uygulamanın harika özelliklerinden biri, fotoğraflardan cinsi otomatik olarak belirlemek olurdu. Bu ödevde, gerçek yaşamdan evcil hayvan görüntülerini sınıflandırmak için transfer öğrenimini kullanacağız: [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) evcil hayvan veri kümesinden.
 
-## Veri Seti
+## Veri Kümesi
 
-Orijinal [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) evcil hayvan veri setini kullanacağız. Bu veri seti, 35 farklı köpek ve kedi türünü içermektedir.
+Orijinal [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) evcil hayvan veri kümesini kullanacağız; bu veri kümesi 37 farklı köpek ve kedi ırkını içerir.
 
-Veri setini indirmek için şu kod parçasını kullanabilirsiniz:
+Veri kümesini indirmek için şu kod parçacığını kullanın:
 
 ```python
 !wget https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
@@ -18,13 +18,17 @@ Veri setini indirmek için şu kod parçasını kullanabilirsiniz:
 !rm images.tar.gz
 ```
 
-## Not Defteri Başlatma
+## Başlangıç Not Defteri
 
-Laboratuvara [OxfordPets.ipynb](../../../../../../lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb) dosyasını açarak başlayın.
+Laboratuvara başlamak için şu dosyayı açın: [OxfordPets.ipynb](OxfordPets.ipynb)
 
-## Çıkarım
+## Özet
 
-Transfer öğrenimi ve önceden eğitilmiş ağlar, gerçek dünya görüntü sınıflandırma problemlerini nispeten kolay bir şekilde çözmemizi sağlar. Ancak, önceden eğitilmiş ağlar benzer türdeki görüntülerde iyi çalışır ve çok farklı görüntüleri (örneğin, tıbbi görüntüler) sınıflandırmaya başladığımızda muhtemelen çok daha kötü sonuçlar alırız.
+Transfer öğrenimi ve önceden eğitilmiş ağlar, gerçek dünyadaki görüntü sınıflandırma problemlerini nispeten kolayca çözmemizi sağlar. Ancak önceden eğitilmiş ağlar benzer türdeki görüntülerde iyi sonuç verir ve çok farklı görüntüleri sınıflandırmaya başlarsak (ör. tıbbi görüntüler), muhtemelen çok daha kötü sonuçlar alırız.
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

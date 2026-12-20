@@ -1,64 +1,68 @@
-# Znane Architektury CNN
+# Znane architektury CNN
 
 ### VGG-16
 
-VGG-16 to sieć, która osiągnęła 92,7% dokładności w klasyfikacji top-5 ImageNet w 2014 roku. Ma następującą strukturę warstw:
+VGG-16 to sieć, która w 2014 roku osiągnęła 92,7% dokładności w klasyfikacji ImageNet top-5. Ma następującą strukturę warstw:
 
-![ImageNet Layers](../../../../../translated_images/pl/vgg-16-arch1.d901a5583b3a51ba.webp)
+![Warstwy ImageNet](../../../../../translated_images/pl/vgg-16-arch1.d901a5583b3a51ba.webp)
 
-Jak widać, VGG stosuje tradycyjną architekturę piramidy, czyli sekwencję warstw konwolucyjnych i poolingowych.
+Jak widać, VGG ma tradycyjną architekturę piramidalną, czyli sekwencję warstw splotowych i warstw poolingowych.
 
-![ImageNet Pyramid](../../../../../translated_images/pl/vgg-16-arch.64ff2137f50dd49f.webp)
+![Piramida ImageNet](../../../../../translated_images/pl/vgg-16-arch.64ff2137f50dd49f.webp)
 
 > Obraz z [Researchgate](https://www.researchgate.net/figure/Vgg16-model-structure-To-get-the-VGG-NIN-model-we-replace-the-2-nd-4-th-6-th-7-th_fig2_335194493)
 
 ### ResNet
 
-ResNet to rodzina modeli zaproponowana przez Microsoft Research w 2015 roku. Główną ideą ResNet jest wykorzystanie **bloków resztkowych**:
+ResNet to rodzina modeli zaproponowana przez Microsoft Research w 2015 roku. Główną ideą ResNet jest używanie **bloków rezydualnych**:
 
-<img src="../../../../../translated_images/pl/resnet-block.aba4ccbcc0944434.webp" width="300"/>
+<img src="../../../../../translated_images/pl/resnet-block.aba4ccbcc0944434.webp" width="300" alt="Residual block: the input x goes through two weight layers with a ReLU between them to give F(x), while an identity shortcut carries x around them; the two are added to give F(x) + x, followed by a ReLU."/>
 
 > Obraz z [tego artykułu](https://arxiv.org/pdf/1512.03385.pdf)
 
-Powodem zastosowania ścieżki tożsamości jest umożliwienie warstwie przewidywania **różnicy** między wynikiem poprzedniej warstwy a wyjściem bloku resztkowego - stąd nazwa *resztkowy*. Te bloki są znacznie łatwiejsze do trenowania, a sieć można skonstruować z kilkuset takich bloków (najczęściej spotykane warianty to ResNet-52, ResNet-101 i ResNet-152).
+Powodem zastosowania przejścia identycznościowego jest to, by nasza warstwa przewidywała **różnicę** między wynikiem poprzedniej warstwy a wyjściem bloku rezydualnego — stąd nazwa *rezydualny*. Te bloki są znacznie łatwiejsze w trenowaniu, a przez ułożenie wielu takich bloków można konstruować bardzo głębokie sieci (najczęstsze warianty to ResNet-50, ResNet-101 i ResNet-152, gdzie liczba oznacza liczbę warstw).
 
-Można również pomyśleć o tej sieci jako o zdolnej do dostosowania swojej złożoności do zbioru danych. Na początku, gdy rozpoczynamy trenowanie sieci, wartości wag są małe, a większość sygnału przechodzi przez warstwy tożsamości. W miarę postępu treningu i wzrostu wartości wag, znaczenie parametrów sieci rośnie, a sieć dostosowuje się, aby zapewnić wymaganą moc wyrazu do poprawnej klasyfikacji obrazów treningowych.
+Można też myśleć o tej sieci jako o takiej, która potrafi dostosować swoją złożoność do zbioru danych. Początkowo, gdy zaczynasz trenować sieć, wartości wag są małe i większość sygnału przepływa przez warstwy przejścia identycznościowego. W miarę postępów treningu i wzrostu wartości wag rośnie znaczenie parametrów sieci, a sama sieć dostosowuje się, aby zapewnić moc reprezentacyjną potrzebną do poprawnej klasyfikacji obrazów treningowych.
 
 ### Google Inception
 
-Architektura Google Inception idzie o krok dalej i buduje każdą warstwę sieci jako kombinację kilku różnych ścieżek:
+Architektura Google Inception rozwija tę ideę jeszcze dalej: każda warstwa sieci jest połączeniem kilku różnych ścieżek:
 
-<img src="../../../../../translated_images/pl/inception.a6605b85bcbc6f52.webp" width="400"/>
+<img src="../../../../../translated_images/pl/inception.a6605b85bcbc6f52.webp" width="400" alt="Inception module: the previous layer feeds four parallel paths (a 1x1 convolution; a 1x1 then a 3x3 convolution; a 1x1 then a 5x5 convolution; 3x3 max pooling then a 1x1 convolution) whose outputs are joined by filter concatenation."/>
 
 > Obraz z [Researchgate](https://www.researchgate.net/figure/Inception-module-with-dimension-reductions-left-and-schema-for-Inception-ResNet-v1_fig2_355547454)
 
-Tutaj należy podkreślić rolę konwolucji 1x1, ponieważ na pierwszy rzut oka mogą wydawać się bez sensu. Dlaczego mielibyśmy przetwarzać obraz za pomocą filtra 1x1? Jednak należy pamiętać, że filtry konwolucyjne działają również na kilku kanałach głębokości (początkowo - kolory RGB, w kolejnych warstwach - kanały dla różnych filtrów), a konwolucja 1x1 jest używana do mieszania tych kanałów wejściowych za pomocą różnych trenowalnych wag. Można ją również traktować jako próbkowanie w dół (pooling) w wymiarze kanałów.
+Warto tu podkreślić rolę splotów 1x1, ponieważ na pierwszy rzut oka nie mają one sensu. Po co przesuwać po obrazie filtr 1x1? Trzeba jednak pamiętać, że filtry splotowe działają również na wielu kanałach głębi (pierwotnie — na kanałach kolorów RGB, a w kolejnych warstwach — na kanałach odpowiadających różnym filtrom), a splot 1x1 służy do mieszania tych kanałów wejściowych przy użyciu różnych trenowalnych wag. Można go również postrzegać jako zmniejszanie rozdzielczości (pooling) wzdłuż wymiaru kanałów.
 
 Oto [dobry wpis na blogu](https://medium.com/analytics-vidhya/talented-mr-1x1-comprehensive-look-at-1x1-convolution-in-deep-learning-f6b355825578) na ten temat oraz [oryginalny artykuł](https://arxiv.org/pdf/1312.4400.pdf).
 
 ### MobileNet
 
-MobileNet to rodzina modeli o zmniejszonym rozmiarze, odpowiednia dla urządzeń mobilnych. Używaj ich, jeśli masz ograniczone zasoby i możesz poświęcić trochę dokładności. Główną ideą stojącą za nimi jest tak zwana **konwolucja separowalna głębokościowo**, która pozwala reprezentować filtry konwolucyjne jako kompozycję konwolucji przestrzennych i konwolucji 1x1 w kanałach głębokości. Znacząco zmniejsza to liczbę parametrów, czyniąc sieć mniejszą i łatwiejszą do trenowania przy mniejszej ilości danych.
+MobileNet to rodzina modeli o zmniejszonym rozmiarze, odpowiednich dla urządzeń mobilnych. Używaj ich, gdy masz ograniczone zasoby i możesz poświęcić nieco dokładności. Ich główną ideą jest tak zwany **splot separowalny głębiowo**, , który pozwala reprezentować filtry splotowe jako połączenie splotów przestrzennych i splotu 1x1 wzdłuż kanałów głębi. Znacznie zmniejsza to liczbę parametrów, dzięki czemu sieć jest mniejsza i łatwiej ją trenować na mniejszej ilości danych.
 
 Oto [dobry wpis na blogu o MobileNet](https://medium.com/analytics-vidhya/image-classification-with-mobilenet-cc6fbb2cd470).
 
 ## Podsumowanie
 
-W tej jednostce nauczyłeś się głównej koncepcji stojącej za sieciami neuronowymi do wizji komputerowej - sieci konwolucyjnych. Architektury stosowane w rzeczywistości, które napędzają klasyfikację obrazów, wykrywanie obiektów, a nawet generowanie obrazów, są oparte na CNN, tylko z większą liczbą warstw i dodatkowymi trikami treningowymi.
+W tym module poznano główną koncepcję stojącą za sieciami neuronowymi do widzenia komputerowego — sieci splotowe. Rzeczywiste architektury wykorzystywane do klasyfikacji obrazów, wykrywania obiektów, a nawet generowania obrazów, opierają się na CNN-ach, tyle że mają więcej warstw i stosują dodatkowe sztuczki treningowe.
 
 ## 🚀 Wyzwanie
 
-W dołączonych notatnikach znajdują się uwagi na dole dotyczące sposobów osiągnięcia większej dokładności. Przeprowadź eksperymenty, aby sprawdzić, czy możesz osiągnąć wyższą dokładność.
+W dołączonych notatnikach na końcu znajdują się wskazówki, jak uzyskać większą dokładność. Przeprowadź kilka eksperymentów i sprawdź, czy uda Ci się ją poprawić.
 
 ## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ai/quiz/14)
 
-## Przegląd i Samodzielna Nauka
+## Powtórka i samodzielna nauka
 
-Chociaż CNN są najczęściej używane do zadań związanych z wizją komputerową, są ogólnie dobre w wykrywaniu wzorców o stałym rozmiarze. Na przykład, jeśli mamy do czynienia z dźwiękami, możemy również chcieć użyć CNN do wyszukiwania określonych wzorców w sygnale audio - w takim przypadku filtry byłyby jednowymiarowe (a taka CNN nazywałaby się 1D-CNN). Czasami używa się również 3D-CNN do ekstrakcji cech w przestrzeni wielowymiarowej, takich jak określone zdarzenia występujące na wideo - CNN może uchwycić pewne wzorce zmiany cech w czasie. Przeprowadź przegląd i samodzielną naukę na temat innych zadań, które można wykonać za pomocą CNN.
+Chociaż CNN-y są najczęściej używane w zadaniach związanych z widzeniem komputerowym, dobrze sprawdzają się też przy wyodrębnianiu wzorców o stałym rozmiarze. Na przykład w przypadku dźwięków możemy używać CNN-ów do wyszukiwania określonych wzorców w sygnale audio — w takim przypadku filtry byłyby jednowymiarowe (i taka CNN byłaby nazywana 1D-CNN). Czasami do wyodrębniania cech w przestrzeni wielowymiarowej stosuje się również 3D-CNN, na przykład do wykrywania określonych zdarzeń w filmie — CNN może wychwytywać pewne wzorce zmian cech w czasie. Zapoznaj się z innymi zadaniami, które można wykonywać za pomocą CNN-ów, i pogłęb swoją wiedzę na ich temat.
 
 ## [Zadanie](lab/README.md)
 
-W tym laboratorium Twoim zadaniem jest klasyfikacja różnych ras kotów i psów. Te obrazy są bardziej złożone niż zbiór danych MNIST, mają wyższe wymiary i jest więcej niż 10 klas.
+W tym laboratorium masz sklasyfikować różne rasy kotów i psów. Obrazy te są bardziej złożone i mają większe wymiary niż zbiór danych MNIST, a liczba klas przekracza 10.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

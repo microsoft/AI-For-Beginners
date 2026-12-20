@@ -1,16 +1,16 @@
-# 命名實體識別 (NER)
+# 命名實體辨識（NER）
 
-來自 [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) 的實驗作業。
+實驗作業，取自 [AI for Beginners 課程](https://github.com/microsoft/ai-for-beginners).
 
 ## 任務
 
-在這個實驗中，你需要訓練一個針對醫學術語的命名實體識別模型。
+在這個實驗中，你需要訓練一個用於辨識醫療術語的命名實體辨識模型。
 
-## 數據集
+## 資料集
 
-為了訓練 NER 模型，我們需要一個正確標註的醫學實體數據集。[BC5CDR 數據集](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) 包含來自超過 1500 篇論文的疾病和化學實體標註。你可以在其網站註冊後下載該數據集。
+要訓練 NER 模型，我們需要一個正確標註醫療實體的資料集。 [BC5CDR 資料集](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) 包含來自 1500 多篇論文、已標註的疾病與化學物質實體。你可以在其網站註冊後下載資料集。
 
-BC5CDR 數據集的格式如下：
+BC5CDR 資料集的格式如下：
 
 ```
 6794356|t|Tricuspid valve regurgitation and lithium carbonate toxicity in a newborn infant.
@@ -21,30 +21,34 @@ BC5CDR 數據集的格式如下：
 ...
 ```
 
-在這個數據集中，第一行和第二行分別是論文標題和摘要，接下來是個別的實體，包含其在標題+摘要區塊中的起始和結束位置。除了實體類型外，你還可以獲得該實體在某些醫學本體中的本體 ID。
+這個資料集的前兩行是論文標題和摘要，接著是個別實體，以及它們在標題加摘要區塊中的起始與結束位置。除了實體類型之外，你還會取得該實體在某個醫學本體中的本體 ID。
 
-你需要撰寫一些 Python 程式碼，將其轉換為 BIO 編碼格式。
+你需要撰寫一些 Python 程式碼，將資料轉換為 BIO 編碼。
 
-## 網絡架構
+## 網路架構
 
-第一次嘗試 NER 可以使用 LSTM 網絡，就像你在課堂中看到的範例一樣。然而，在 NLP 任務中，[Transformer 架構](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model))，特別是 [BERT 語言模型](https://en.wikipedia.org/wiki/BERT_(language_model))，通常能夠取得更好的結果。預訓練的 BERT 模型能夠理解語言的基本結構，並且可以用相對較小的數據集和計算成本進行特定任務的微調。
+NER 的初步嘗試可以使用 LSTM 網路，就像你在課程中看到的範例一樣。不過，在 NLP 任務中， [Transformer 架構](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model))，尤其是 [BERT 語言模型](https://en.wikipedia.org/wiki/BERT_(language_model)) 能帶來更好的成果。預先訓練的 BERT 模型理解語言的一般結構，而且只需相對少量的資料與運算成本，就能針對特定任務進行微調。
 
-由於我們計劃將 NER 應用於醫學場景，因此使用在醫學文本上訓練的 BERT 模型是合理的選擇。Microsoft Research 發布了一個名為 [PubMedBERT][PubMedBERT] 的預訓練模型（[相關論文][PubMedBERT-Pub]），該模型使用 [PubMed](https://pubmed.ncbi.nlm.nih.gov/) 資料庫中的文本進行了微調。
+由於我們打算將 NER 用於醫療領域，因此使用以醫療文本訓練的 BERT 模型是合理的。Microsoft Research 已發布一個名為 [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (先前名為 *PubMedBERT*; 請參閱 [論文](https://arxiv.org/abs/2007.15779))。它從頭開始，使用 [PubMed](https://pubmed.ncbi.nlm.nih.gov/) 資料庫中的摘要進行預先訓練。
 
-訓練 Transformer 模型的事實標準是 [Hugging Face Transformers](https://huggingface.co/) 庫。該庫還包含一個由社群維護的預訓練模型庫，包括 PubMedBERT。要加載並使用此模型，我們只需要幾行程式碼：
+訓練 Transformer 模型的 <em>事實上</em> 標準做法是使用 [Hugging Face Transformers](https://huggingface.co/) 程式庫。它也提供由社群維護的預先訓練模型，其中包括 BiomedBERT。若要載入並使用這個模型，只需要幾行程式碼：
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-這段程式碼為我們提供了用於標記分類任務的 `model`（使用 `classes` 數量的類別），以及可以將輸入文本分割為標記的 `tokenizer` 物件。你需要將數據集轉換為 BIO 格式，並考慮到 PubMedBERT 的標記化方式。你可以參考 [這段 Python 程式碼](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) 作為靈感。
+這會取得 `model` 本身，這是使用以下項目為 token 分類任務建置的： `classes` 個類別，以及 `tokenizer` 物件，它可以將輸入文字切分為 tokens。你需要將資料集轉換為 BIO 格式，並將 BiomedBERT 的斷詞方式納入考量。你可以參考 [這段 Python 程式碼](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) 作為靈感。
 
-## 收穫
+## 重點摘要
 
-這項任務非常接近於你在實際工作中可能遇到的任務，特別是當你希望從大量自然語言文本中獲取更多洞見時。在我們的案例中，我們可以將訓練好的模型應用於 [COVID 相關論文數據集](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge)，看看我們能夠獲得哪些洞見。[這篇部落格文章](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) 和 [這篇論文](https://www.mdpi.com/2504-2289/6/1/4) 描述了可以使用 NER 在這些論文語料庫上進行的研究。
+這項任務與實際情況非常接近：如果你想從大量自然語言文本中獲得更多洞見，很可能就會遇到這類任務。在我們的案例中，可以將訓練好的模型套用到 [COVID 相關論文的資料集](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) ，看看能從中獲得哪些洞見。 [這篇部落格文章](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) 以及 [這篇論文](https://www.mdpi.com/2504-2289/6/1/4) 說明了如何使用 NER，對這批論文進行研究。
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤讀概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

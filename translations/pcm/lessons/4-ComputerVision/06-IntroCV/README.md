@@ -1,31 +1,31 @@
 # Introduction to Computer Vision
 
-[Computer Vision](https://wikipedia.org/wiki/Computer_vision) na area wey dey try make computer sabi wetin dey happen for digital pictures. Dis definition dey wide well-well, because *understanding* fit mean plenty things, like to find object for picture (**object detection**), sabi wetin dey happen (**event detection**), describe picture with text, or even build scene for 3D. E still get special work wey concern human pictures: age and emotion estimation, face detection and identification, and 3D pose estimation, among others.
+[Computer Vision](https://wikipedia.org/wiki/Computer_vision) na field wey aim na make computers fit get deep understanding of digital images. This definition broad well-well, because *understanding* fit mean plenty different things, including finding an object for picture (**object detection**), understanding wetin dey happen (**event detection**), describing picture with text, or rebuilding scene for 3D. E get special tasks wey concern human images too: estimating age and emotion, detecting and identifying face, and estimating 3D pose, to mention small number.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/11)
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ai/quiz/11)
 
-One of di simplest work for computer vision na **image classification**.
+One of the simplest tasks for computer vision na **image classification**.
 
-People dey see computer vision as one part of AI. Nowadays, most of di work for computer vision dey use neural networks. We go learn more about di special type of neural networks wey dem dey use for computer vision, [convolutional neural networks](../07-ConvNets/README.md), for dis section.
+People dey often see computer vision as one branch of AI. Nowadays, dem dey solve most computer vision tasks with neural networks. We go learn more about the special kind of neural networks wey dem dey use for computer vision, [convolutional neural networks](../07-ConvNets/README.md), throughout this section.
 
-But before you go pass image enter neural network, e go make sense to use some algorithmic techniques to make di image better.
+But before you give the image to neural network, for plenty cases e make sense to use some algorithm techniques to improve the image.
 
-Plenty Python libraries dey wey fit help for image processing:
+Some Python libraries dey available for image processing:
 
-* **[imageio](https://imageio.readthedocs.io/en/stable/)** fit help you read/write different image formats. E still support ffmpeg, wey be tool wey fit change video frames to images.
-* **[Pillow](https://pillow.readthedocs.io/en/stable/index.html)** (dem dey call am PIL too) get more power, and e fit do some image manipulation like morphing, palette adjustments, and more.
-* **[OpenCV](https://opencv.org/)** na strong image processing library wey dem write with C++, and e don turn di *de facto* standard for image processing. E get Python interface wey dey easy to use.
-* **[dlib](http://dlib.net/)** na C++ library wey get plenty machine learning algorithms, including some Computer Vision algorithms. E get Python interface too, and e fit help for hard work like face and facial landmark detection.
+* **[imageio](https://imageio.readthedocs.io/en/stable/)** fit help read/and write different image formats. E still support ffmpeg, one useful tool to change video frames to images.
+* **[Pillow](https://pillow.readthedocs.io/en/stable/index.html)** (wey dem also dey call PIL) get small more power, and e support some image changes like morphing, palette adjustments, and more.
+* **[OpenCV](https://opencv.org/)** na powerful image processing library wey dem write for C++, and e don become the *standard wey people dey use for practice* for image processing. E get convenient Python interface.
+* **[dlib](http://dlib.net/)** na C++ library wey dey implement plenty machine learning algorithms, including some Computer Vision algorithms. E get Python interface too, and person fit use am for difficult tasks like detecting face and face landmarks.
 
 ## OpenCV
 
-[OpenCV](https://opencv.org/) na di *de facto* standard for image processing. E get plenty useful algorithms wey dem write with C++. You fit use OpenCV with Python too.
+[OpenCV](https://opencv.org/) dem dey see am as the *standard wey people dey use for practice* for image processing. E get plenty useful algorithms wey dem implement for C++. You fit call OpenCV from Python too.
 
-If you wan learn OpenCV well, check [dis Learn OpenCV course](https://learnopencv.com/getting-started-with-opencv/). For our curriculum, we no dey focus to learn OpenCV fully, but to show you some examples of how e fit work and wetin e fit do.
+One good place to learn OpenCV na [this Learn OpenCV course](https://learnopencv.com/getting-started-with-opencv/). For our curriculum, our aim no be to learn OpenCV, but na to show you some examples of where and how person fit use am.
 
 ### Loading Images
 
-Images for Python dey easy to represent as NumPy arrays. For example, grayscale images wey get size of 320x200 pixels go dey as 200x320 array, and color images wey get di same size go get shape of 200x320x3 (for 3 color channels). To load image, you fit use dis code:
+Person fit represent images for Python easily with NumPy arrays. For example, dem go store grayscale images wey size na 320x200 pixels for 200x320 array, and color images of the same size go get shape 200x320x3 (for 3 color channels). To load image, you fit use this code:
 
 ```python
 import cv2
@@ -35,82 +35,82 @@ im = cv2.imread('image.jpeg')
 plt.imshow(im)
 ```
 
-Normally, OpenCV dey use BGR (Blue-Green-Red) encoding for color images, but di rest Python tools dey use RGB (Red-Green-Blue). To make di image look correct, you go need change am to RGB color space, either by swapping dimensions for di NumPy array, or by using OpenCV function:
+Traditionally, OpenCV dey use BGR (Blue-Green-Red) encoding for color images, while the other Python tools dey use the more traditional RGB (Red-Green-Blue). To make the image show well, you need change am to RGB color space, either by swapping dimensions for the NumPy array, or by calling OpenCV function:
 
 ```python
 im = cv2.cvtColor(im,cv2.COLOR_BGR2RGB)
 ```
 
-Di same `cvtColor` function fit help you do other color space transformations like changing image to grayscale or to HSV (Hue-Saturation-Value) color space.
+The same `cvtColor` function fit do other color space changes too, like changing image to grayscale or HSV (Hue-Saturation-Value) color space.
 
-You fit still use OpenCV to load video frame-by-frame - example dey for di exercise [OpenCV Notebook](OpenCV.ipynb).
+You fit use OpenCV load video frame by frame too - dem give one example for the exercise [OpenCV Notebook](OpenCV.ipynb).
 
 ### Image Processing
 
-Before you go give image to neural network, e good to do some pre-processing steps. OpenCV fit do plenty things, like:
+Before you give image to neural network, you fit want do some pre-processing steps. OpenCV fit do plenty things, including:
 
-* **Resizing** di image with `im = cv2.resize(im, (320,200),interpolation=cv2.INTER_LANCZOS)`
-* **Blurring** di image with `im = cv2.medianBlur(im,3)` or `im = cv2.GaussianBlur(im, (3,3), 0)`
-* To change di **brightness and contrast** of di image, you fit use NumPy array manipulations, as dem explain [for dis Stackoverflow note](https://stackoverflow.com/questions/39308030/how-do-i-increase-the-contrast-of-an-image-in-python-opencv).
-* Use [thresholding](https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html) by calling `cv2.threshold`/`cv2.adaptiveThreshold` functions, wey dey better pass to adjust brightness or contrast.
-* Do different [transformations](https://docs.opencv.org/4.5.5/da/d6e/tutorial_py_geometric_transformations.html) for di image:
-    - **[Affine transformations](https://docs.opencv.org/4.5.5/d4/d61/tutorial_warp_affine.html)** fit help you if you wan combine rotation, resizing and skewing for di image and you sabi di source and destination location of three points for di image. Affine transformations dey keep parallel lines parallel.
-    - **[Perspective transformations](https://medium.com/analytics-vidhya/opencv-perspective-transformation-9edffefb2143)** fit help you if you sabi di source and destination positions of 4 points for di image. For example, if you snap picture of rectangular document with smartphone camera from angle, and you wan make di document look rectangular for di image.
-* Sabi movement inside di image by using **[optical flow](https://docs.opencv.org/4.5.5/d4/dee/tutorial_optical_flow.html)**.
+* **Resizing** the image with `im = cv2.resize(im, (320,200),interpolation=cv2.INTER_LANCZOS)`
+* **Blurring** the image with `im = cv2.medianBlur(im,3)` or `im = cv2.GaussianBlur(im, (3,3), 0)`
+* Changing the **brightness and contrast** of the image fit happen through NumPy array changes, as dem describe [for this Stackoverflow note](https://stackoverflow.com/questions/39308030/how-do-i-increase-the-contrast-of-an-image-in-python-opencv).
+* Using [thresholding](https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html) by calling `cv2.threshold`/`cv2.adaptiveThreshold` functions, wey people dey often prefer pass adjusting brightness or contrast.
+* Applying different [transformations](https://docs.opencv.org/4.5.5/da/d6e/tutorial_py_geometric_transformations.html) to the image:
+    - **[Affine transformations](https://docs.opencv.org/4.5.5/d4/d61/tutorial_warp_affine.html)** fit help if you need combine rotation, resizing and skewing for the image, and you know where three points dey for the source and destination images. Affine transformations dey keep parallel lines parallel.
+    - **[Perspective transformations](https://medium.com/analytics-vidhya/opencv-perspective-transformation-9edffefb2143)** fit help when you know where four points dey for the source and destination images. For example, if you use smartphone camera take picture of rectangular document from some angle, and you wan make the document itself show as rectangular image.
+* Understanding movement inside the image by using **[optical flow](https://docs.opencv.org/4.5.5/d4/dee/tutorial_optical_flow.html)**.
 
 ## Examples of using Computer Vision
 
-For our [OpenCV Notebook](OpenCV.ipynb), we show some examples of how computer vision fit help do specific work:
+For our [OpenCV Notebook](OpenCV.ipynb), we give some examples of how person fit use computer vision do particular tasks:
 
-* **Pre-processing photograph of Braille book**. We dey focus on how we fit use thresholding, feature detection, perspective transformation and NumPy manipulations to separate Braille symbols for classification by neural network.
+* **Pre-processing photograph of Braille book**. We go focus on how we fit use thresholding, feature detection, perspective transformation and NumPy changes to separate each Braille symbol so neural network fit classify dem later.
 
-![Braille Image](../../../../../translated_images/pcm/braille.341962ff76b1bd70.webp) | ![Braille Image Pre-processed](../../../../../translated_images/pcm/braille-result.46530fea020b03c7.webp) | ![Braille Symbols](../../../../../translated_images/pcm/braille-symbols.0159185ab69d5339.webp)
+![Braille Image](../../../../../translated_images/pcm/braille.341962ff76b1bd70.webp) | ![Braille Image Wey Dem Don Pre-process](../../../../../translated_images/pcm/braille-result.46530fea020b03c7.webp) | ![Braille Symbols](../../../../../translated_images/pcm/braille-symbols.0159185ab69d5339.webp)
 ----|-----|-----
 
 > Image from [OpenCV.ipynb](OpenCV.ipynb)
 
-* **Detecting motion for video using frame difference**. If camera no dey move, di frames from di camera feed suppose dey similar. Since frames dey as arrays, if you subtract di arrays for two frames wey follow each other, you go get di pixel difference, wey suppose dey small for static frames, and go big if motion dey for di image.
+* **Detecting movement for video with frame difference**. If camera no dey move, frames from the camera feed suppose resemble each other well-well. Since dem dey represent frames as arrays, if we subtract the arrays for two frames wey follow each other, we go get the pixel difference. E suppose small for frames wey no get movement, and e go increase when plenty movement happen for the image.
 
 ![Image of video frames and frame differences](../../../../../translated_images/pcm/frame-difference.706f805491a0883c.webp)
 
 > Image from [OpenCV.ipynb](OpenCV.ipynb)
 
-* **Detecting motion using Optical Flow**. [Optical flow](https://docs.opencv.org/3.4/d4/dee/tutorial_optical_flow.html) dey help us sabi how individual pixels for video frames dey move. E get two types of optical flow:
+* **Detecting movement with Optical Flow**. [Optical flow](https://docs.opencv.org/3.4/d4/dee/tutorial_optical_flow.html) dey help us understand how each pixel for video frames dey move. Optical flow get two types:
 
-   - **Dense Optical Flow** dey calculate vector field wey show where each pixel dey move go.
-   - **Sparse Optical Flow** dey use some special features for di image (like edges), and e dey build their movement from frame to frame.
+   - **Dense Optical Flow** dey calculate vector field wey show where each pixel dey move go
+   - **Sparse Optical Flow** dey use some special features for the image (for example, edges), and trace how dem dey move from one frame go the next.
 
 ![Image of Optical Flow](../../../../../translated_images/pcm/optical.1f4a94464579a83a.webp)
 
 > Image from [OpenCV.ipynb](OpenCV.ipynb)
 
-## ✍️ Example Notebooks: OpenCV [try OpenCV in Action](OpenCV.ipynb)
+## ✍️ Example Notebooks: OpenCV [try OpenCV as e dey work](OpenCV.ipynb)
 
-Make we try experiment with OpenCV by checking [OpenCV Notebook](OpenCV.ipynb)
+Make we try some things with OpenCV as we dey explore [OpenCV Notebook](OpenCV.ipynb)
 
 ## Conclusion
 
-Sometimes, work wey dey hard like movement detection or fingertip detection fit dey solved only with computer vision. So e good to sabi di basic techniques for computer vision, and wetin libraries like OpenCV fit do.
+Sometimes, person fit solve tasks wey get some complexity, like detecting movement or fingertip, with computer vision alone. So e dey helpful well-well to know the basic computer vision techniques, and wetin libraries like OpenCV fit do.
 
 ## 🚀 Challenge
 
-Watch [dis video](https://docs.microsoft.com/shows/ai-show/ai-show--2021-opencv-ai-competition--grand-prize-winners--cortic-tigers--episode-32?WT.mc_id=academic-77998-cacaste) from di AI show to learn about di Cortic Tigers project and how dem build block-based solution to make computer vision work easy via robot. Do research on other projects like dis wey dey help new learners enter di field.
+Watch [this video](https://docs.microsoft.com/shows/ai-show/ai-show--2021-opencv-ai-competition--grand-prize-winners--cortic-tigers--episode-32?WT.mc_id=academic-77998-cacaste) from the AI show to learn about the Cortic Tigers project and how dem build block-based solution to make computer vision tasks available to everybody through robot. Do some research about other projects like this wey dey help new learners start for this field.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/12)
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ai/quiz/12)
 
 ## Review & Self Study
 
-Read more about optical flow [for dis better tutorial](https://learnopencv.com/optical-flow-in-opencv/).
+Read more about optical flow [for this great tutorial](https://learnopencv.com/optical-flow-in-opencv/).
 
 ## [Assignment](lab/README.md)
 
-For dis lab, you go take video wey get simple gestures, and your work na to find up/down/left/right movements using optical flow.
+For this lab, you go use video wey get simple gestures, and your aim na to extract upward/downward/left/right movements with optical flow.
 
 <img src="../../../../../translated_images/pcm/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Palm Movement Frame"/>
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make e accurate, abeg sabi say automated translations fit get mistake or no correct well. Di original document for di native language na di main correct source. For important information, e better make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

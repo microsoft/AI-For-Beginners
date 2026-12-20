@@ -1,51 +1,60 @@
 # Pemprosesan Bahasa Semula Jadi
 
-![Ringkasan tugas NLP dalam lakaran](../../../../translated_images/ms/ai-nlp.b22dcb8ca4707cea.webp)
+![Ringkasan tugasan NLP dalam ilustrasi](../../../../translated_images/ms/ai-nlp.b22dcb8ca4707cea.webp)
 
-Dalam seksyen ini, kita akan memfokuskan pada penggunaan Rangkaian Neural untuk mengendalikan tugas-tugas berkaitan **Pemprosesan Bahasa Semula Jadi (NLP)**. Terdapat banyak masalah NLP yang mahu kita komputer dapat menyelesaikan:
+Dalam bahagian ini, kita akan menumpukan perhatian pada penggunaan Rangkaian Neural untuk menangani tugasan yang berkaitan dengan **Pemprosesan Bahasa Semula Jadi (NLP)**. Terdapat banyak masalah NLP yang kita mahu komputer dapat selesaikan:
 
-* **Klasifikasi teks** adalah masalah klasifikasi tipikal yang berkaitan dengan urutan teks. Contohnya termasuk mengklasifikasikan mesej e-mel sebagai spam vs. bukan spam, atau mengkategorikan artikel sebagai sukan, perniagaan, politik, dsb. Juga, apabila membangunkan chat bot, kita sering perlu memahami apa yang pengguna ingin katakan -- dalam kes ini kita mengendalikan **klasifikasi niat**. Selalunya, dalam klasifikasi niat kita perlu mengendalikan banyak kategori.
-* **Analisis sentimen** adalah masalah regresi tipikal, di mana kita perlu memberikan nombor (sentimen) yang sepadan dengan betapa positif/negatifnya makna sesuatu ayat. Versi analisis sentimen yang lebih maju ialah **analisis sentimen berasaskan aspek** (ABSA), di mana kita memberikan sentimen bukan kepada keseluruhan ayat, tetapi bahagian-bahagiannya yang berbeza (aspek), contohnya *Di restoran ini, saya suka masakannya, tetapi suasananya sangat buruk*.
-* **Pengecaman Entiti Bernama** (NER) merujuk kepada masalah mengekstrak entiti tertentu dari teks. Sebagai contoh, kita mungkin perlu memahami bahawa dalam frasa *Saya perlu terbang ke Paris esok* perkataan *esok* merujuk kepada TARIKH, dan *Paris* ialah LOKASI.
-* **Pengekstrakan kata kunci** adalah serupa dengan NER, tetapi kita perlu mengekstrak perkataan yang penting kepada makna ayat secara automatik, tanpa pra-latihan untuk jenis entiti tertentu.
-* **Pengelompokan teks** boleh berguna apabila kita ingin mengelompokkan ayat yang serupa, contohnya, permintaan yang serupa dalam perbualan sokongan teknikal.
-* **Menjawab soalan** merujuk kepada keupayaan model untuk menjawab soalan tertentu. Model menerima petikan teks dan soalan sebagai input, dan ia perlu menyediakan tempat dalam teks di mana jawapan kepada soalan tersebut terkandung (atau, kadang-kadang, menjana teks jawapan).
-* **Penjanaan Teks** adalah keupayaan model untuk menjana teks baru. Ia boleh dianggap sebagai tugas klasifikasi yang meramalkan huruf/kata seterusnya berdasarkan *petunjuk teks*. Model penjanaan teks yang canggih, seperti GPT-3, mampu menyelesaikan tugas NLP lain seperti klasifikasi menggunakan teknik yang dipanggil [pengaturcaraan petunjuk](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0) atau [kejuruteraan petunjuk](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29)
-* **Ringkasan teks** adalah teknik apabila kita mahu komputer "membaca" teks panjang dan meringkaskannya dalam beberapa ayat.
-* **Penterjemahan mesin** boleh dilihat sebagai gabungan kefahaman teks dalam satu bahasa, dan penjanaan teks dalam bahasa yang lain.
+* **Pengelasan teks** ialah masalah pengelasan biasa yang berkaitan dengan jujukan teks. Contohnya termasuk mengelaskan mesej e-mel sebagai spam atau bukan spam, atau mengkategorikan artikel sebagai sukan, perniagaan, politik dan sebagainya. Selain itu, semasa membangunkan bot sembang, kita sering perlu memahami maksud yang ingin disampaikan oleh pengguna -- dalam hal ini, kita berhadapan dengan **pengelasan niat**. Dalam pengelasan niat, kita sering perlu mengendalikan banyak kategori.
+* **Analisis sentimen** mengenal pasti sentimen sesuatu teks. Ini boleh menjadi tugasan pengelasan (contohnya, positif atau negatif) atau tugasan regresi (meramalkan skor berterusan). Dalam **analisis sentimen berasaskan aspek** (ABSA), kita mengaitkan sentimen dengan aspek yang berbeza, contohnya: *Di restoran ini, saya suka masakannya, tetapi suasananya teruk*.
+* **Pengecaman Entiti Bernama** (NER) merujuk kepada masalah mengekstrak entiti tertentu daripada teks. Contohnya, kita mungkin perlu memahami bahawa dalam frasa *Saya perlu terbang ke Paris esok* perkataan *esok* merujuk kepada DATE, manakala *Paris* ialah LOCATION.  
+* **Pengekstrakan kata kunci** serupa dengan NER, tetapi kita perlu mengekstrak perkataan yang penting kepada makna ayat secara automatik, tanpa latihan awal untuk jenis entiti tertentu.
+* **Pengelompokan teks** berguna apabila kita mahu mengumpulkan ayat yang serupa, contohnya permintaan yang serupa dalam perbualan sokongan teknikal.
+* **Penjawab soalan** merujuk kepada keupayaan model menjawab soalan tertentu. Model menerima petikan teks dan soalan sebagai input, lalu perlu menunjukkan bahagian dalam teks yang mengandungi jawapan kepada soalan tersebut (atau kadangkala menjana teks jawapan).
+* **Penjanaan Teks** ialah keupayaan model untuk menjana teks baharu. Ia boleh dianggap sebagai tugasan pengelasan yang meramalkan huruf seterusnya/perkataan berdasarkan sesuatu *prompt teks*. Model penjanaan teks lanjutan, yang dikenali sebagai model bahasa besar (keluarga GPT ialah satu contoh, lihat [pelajaran 20](./20-LangModels/README.md)), mampu menyelesaikan tugasan NLP lain seperti pengelasan menggunakan teknik yang dipanggil [pengaturcaraan prompt](https://towardsdatascience.com/software-3-0-how-prompting-will-change-the-rules-of-the-game-a982fbfe1e0) atau [kejuruteraan prompt](https://medium.com/swlh/openai-gpt-3-and-prompt-engineering-dcdc2c5fcd29)
+* **Peringkasan teks** ialah teknik yang digunakan apabila kita mahu komputer “membaca” teks yang panjang dan meringkaskannya dalam beberapa ayat.
+* **Terjemahan mesin** boleh dianggap sebagai gabungan pemahaman teks dalam satu bahasa dengan penjanaan teks dalam bahasa yang lain.
 
-Pada mulanya, kebanyakan tugas NLP diselesaikan menggunakan kaedah tradisional seperti tatabahasa. Contohnya, dalam penterjemahan mesin parser digunakan untuk mengubah ayat awal menjadi pohon sintaksis, kemudian struktur semantik tahap tinggi diekstrak untuk mewakili makna ayat, dan berdasarkan makna ini serta tatabahasa bahasa sasaran, hasilnya dijana. Kini, banyak tugas NLP lebih berkesan diselesaikan menggunakan rangkaian neural.
+Pada mulanya, kebanyakan tugasan NLP diselesaikan menggunakan kaedah tradisional seperti tatabahasa. Contohnya, dalam terjemahan mesin, penghurai digunakan untuk menukarkan ayat asal kepada pepohon sintaks, kemudian struktur semantik peringkat lebih tinggi diekstrak untuk mewakili makna ayat. Berdasarkan makna ini dan tatabahasa bahasa sasaran, hasil terjemahan dijana. Pada masa kini, banyak tugasan NLP dapat diselesaikan dengan lebih berkesan menggunakan rangkaian neural.
 
-> Banyak kaedah NLP klasik dilaksanakan dalam perpustakaan Python [Natural Language Processing Toolkit (NLTK)](https://www.nltk.org). Terdapat [Buku NLTK](https://www.nltk.org/book/) hebat yang tersedia dalam talian yang menerangkan bagaimana pelbagai tugas NLP boleh diselesaikan menggunakan NLTK.
+> Banyak kaedah NLP klasik dilaksanakan dalam [Toolkit Pemprosesan Bahasa Semula Jadi (NLTK)](https://www.nltk.org) pustaka Python. Terdapat [Buku NLTK](https://www.nltk.org/book/) yang hebat dan tersedia dalam talian, yang menerangkan cara pelbagai tugasan NLP boleh diselesaikan menggunakan NLTK.
 
-Dalam kursus kami, kami akan memfokuskan kebanyakannya pada penggunaan Rangkaian Neural untuk NLP, dan kami akan menggunakan NLTK jika diperlukan.
+Dalam kursus ini, kita akan menumpukan perhatian terutamanya pada penggunaan Rangkaian Neural untuk NLP, dan akan menggunakan NLTK apabila perlu.
 
-Kami sudah belajar tentang menggunakan rangkaian neural untuk mengendalikan data tabular dan imej. Perbezaan utama antara jenis data tersebut dan teks ialah teks adalah urutan dengan panjang berubah-ubah, manakala saiz input dalam kes imej diketahui terlebih dahulu. Walaupun rangkaian konvolusi boleh mengekstrak corak dari data input, corak dalam teks lebih kompleks. Contohnya, kita boleh ada penafian yang terpisah dari subjek dengan jarak bagi banyak perkataan (contohnya *Saya tidak suka oren*, vs. *Saya tidak suka oren yang besar, berwarna-warni dan sedap itu*), dan itu masih harus ditafsirkan sebagai satu corak. Oleh itu, untuk mengendalikan bahasa kita perlu memperkenalkan jenis rangkaian neural baru, seperti *rangkaian rekuren* dan *transformer*.
+Kita telah pun mempelajari penggunaan rangkaian neural untuk mengendalikan data berjadual dan imej. Perbezaan utama antara jenis data tersebut dengan teks ialah teks merupakan jujukan yang panjangnya berubah-ubah, manakala saiz input bagi imej diketahui lebih awal. Rangkaian konvolusi boleh mengekstrak corak daripada data input, tetapi corak dalam teks lebih kompleks. Contohnya, penafian boleh dipisahkan daripada subjek oleh bilangan perkataan yang tidak tetap (cth. *Saya tidak suka oren*, berbanding *Saya tidak suka oren besar yang berwarna-warni dan enak itu*), namun kedua-duanya masih perlu ditafsirkan sebagai satu corak. Oleh itu, untuk mengendalikan bahasa, kita perlu memperkenalkan jenis rangkaian neural baharu seperti *rangkaian berulang* dan *transformer*.
 
-## Pasangkan Perpustakaan
+## Pasang Pustaka
 
-Jika anda menggunakan pemasangan Python tempatan untuk menjalankan kursus ini, anda mungkin perlu memasang semua perpustakaan yang diperlukan untuk NLP menggunakan arahan berikut:
+Keperluan PyTorch (`requirements-pytorch.txt`) dan keperluan TensorFlow (`requirements-tf.txt`) telah dikemas kini untuk buku nota semasa. Khususnya:
 
-**Untuk PyTorch**
-```bash
-pip install -r requirements-pytorch.txt
-```
-**Untuk TensorFlow**
-```bash
-pip install -r requirements-tf.txt
-```
+* Buku nota PyTorch tidak lagi menggunakan `torchtext`, yang [pembangunannya telah dihentikan](https://docs.pytorch.org/text/stable/). Buku nota itu memuatkan data dan membina perbendaharaan kata menggunakan `nlpdata.py` pembantu dalam folder setiap pelajaran, manakala vektor GloVe dalam buku nota embeddings diperoleh daripada `gensim.downloader`.
+* Buku nota TensorFlow menggunakan Keras 3 dengan versi yang ditetapkan dalam [requirements-tf.txt](../../../../lessons/5-NLP/requirements-tf.txt) (TensorFlow 2.21, Keras 3.15, Gensim 4). Fail itu tidak menyenaraikan Hugging Face Transformers: [Transformers v5 menggugurkan bahagian belakang TensorFlow](https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md#removal-of-tensorflow-and-jax), jadi buku nota transformer TensorFlow membina blok transformer sendiri dan tidak melatih lanjut model BERT Hugging Face; gunakan buku nota PyTorch untuk tujuan itu.
+* `tensorflow_text` tidak mempunyai pakej roda Windows, jadi ia dipasang pada Linux dan macOS sahaja. Tiada buku nota TensorFlow yang memerlukannya.
+* `tensorflow-datasets` mengimport `importlib_resources` tetapi mengisytiharkannya hanya untuk Python versi lebih rendah daripada 3.9, jadi fail ini dan keperluan kursus kedua-duanya menyenaraikannya. Kedua-duanya juga menetapkan PyArrow 25.0.0 untuk mengekalkan keserasian dengan persekitaran NumPy 1.26 kursus ini. Keperluan peringkat akar kini menggunakan keluarga TensorFlow 2.21 yang sama; persekitaran TensorFlow 2.17 yang lebih lama mungkin mengalami konflik protobuf (lihat [troubleshoot.md](../../troubleshoot.md)).
+* Buku nota pengecaman entiti bernama TensorFlow memerlukan fail `ner_dataset.csv` daripada [Kaggle](https://www.kaggle.com/datasets/abhinavwalia95/entity-annotated-corpus), yang perlu anda muat turun ke dalam folder buku nota.
+
+Gunakan persekitaran terpencil dan semak kebergantungan bagi buku nota yang anda pilih. Kedua-dua rangka kerja mempunyai keperluan yang berasingan.
+
+**DILAKSANAKAN-PENUH:** Keperluan TensorFlow semasa dipasang bersama keperluan kursus dan Binder dalam Docker Linux menggunakan Python 3.11.18 dan 3.12.16, dengan NumPy 1.26.4 dan SciPy 1.13.1. Dari akar repositori, `python -m unittest discover -s etc/dependency-tests -p "test_*.py" -v` berjaya melepasi kesemua lapan pemeriksaan luar talian, termasuk penyediaan set data, penokenan, latihan dan penyimpanan model.
+
+**DILAKSANAKAN-UJIAN RINGKAS:** Versi terdahulu keperluan ini dipasang pada Python 3.13. Enam buku nota TensorFlow Datasets dan tujuh buku nota PyTorch berjaya menjalankan enam sel kod pertama masing-masing.
+
+**TIDAK DIJALANKAN:** Buku nota NLP tidak dijalankan semula sepenuhnya pada susunan perisian yang dikemas kini. Sesetengahnya memuat turun set data atau model pralatih (buku nota embeddings memuat turun kira-kira 1.7 GB), yang mungkin memerlukan ruang cakera dan akses rangkaian yang banyak.
 
 > Anda boleh mencuba NLP dengan TensorFlow di [Microsoft Learn](https://docs.microsoft.com/learn/modules/intro-natural-language-processing-tensorflow/?WT.mc_id=academic-77998-cacaste)
 
+## Nota tentang kod pembantu PyTorch
+
+Pembantu PyTorch menetapkan indeks 0 untuk padding dan indeks 1 untuk perkataan yang tidak diketahui dalam perbendaharaan kata set data. Apabila menggunakan perbendaharaan kata luaran tanpa `<unk>`, berikan `unk` indeks kepada `encode` dan pastikan model mempunyai baris embeddings yang sepadan. Kehilangan epoch yang dilaporkan ialah purata berwajaran sampel bagi kehilangan skalar kelompok; kehilangan yang dijumlahkan dibahagikan dengan bilangan contoh.
+
 ## Amaran GPU
 
-Dalam seksyen ini, dalam beberapa contoh kita akan melatih model yang agak besar.
-* **Gunakan Komputer yang Mempunyai GPU**: Disarankan untuk menjalankan buku nota anda pada komputer yang mempunyai GPU untuk mengurangkan masa menunggu apabila bekerja dengan model besar.
-* **Had Memori GPU**: Menjalankan pada GPU mungkin menyebabkan anda kehabisan memori GPU, terutamanya apabila melatih model besar.
-* **Penggunaan Memori GPU**: Jumlah memori GPU yang digunakan semasa latihan bergantung pada pelbagai faktor, termasuk saiz minibatch.
-* **Kurangkan Saiz Minibatch**: Jika anda menghadapi isu memori GPU, pertimbangkan untuk mengurangkan saiz minibatch dalam kod anda sebagai satu penyelesaian.
-* **Pelepasan Memori GPU TensorFlow**: Versi TensorFlow yang lebih lama mungkin tidak melepaskan memori GPU dengan betul apabila melatih beberapa model dalam satu kernel Python. Untuk menguruskan penggunaan memori GPU dengan lebih berkesan, anda boleh mengkonfigurasi TensorFlow supaya hanya memperuntukkan memori GPU bila diperlukan.
-* **Penyertaan Kod**: Untuk menetapkan TensorFlow agar memori GPU hanya berkembang apabila perlu, sertakan kod berikut dalam buku nota anda:
+Dalam bahagian ini, sesetengah contoh akan melibatkan latihan model yang agak besar.
+* **Gunakan Komputer dengan GPU**: Anda disarankan menjalankan buku nota pada komputer yang dilengkapi GPU untuk mengurangkan masa menunggu semasa bekerja dengan model besar.
+* **Had Memori GPU**: Penggunaan GPU boleh menyebabkan memori GPU kehabisan, terutamanya semasa melatih model besar.
+* **Penggunaan Memori GPU**: Jumlah memori GPU yang digunakan semasa latihan bergantung pada pelbagai faktor, termasuk saiz kelompok mini.
+* **Kurangkan Saiz Kelompok Mini**: Jika anda menghadapi masalah memori GPU, pertimbangkan untuk mengurangkan saiz kelompok mini dalam kod sebagai salah satu penyelesaian.
+* **Pembebasan Memori GPU TensorFlow**: Versi TensorFlow yang lebih lama mungkin tidak membebaskan memori GPU dengan betul apabila melatih berbilang model dalam satu kernel Python. Untuk mengurus penggunaan memori GPU dengan berkesan, anda boleh menetapkan TensorFlow supaya memperuntukkan memori GPU hanya apabila diperlukan.
+* **Penyertaan Kod**: Untuk menetapkan TensorFlow supaya memperuntukkan memori GPU secara beransur-ansur hanya apabila diperlukan, sertakan kod berikut dalam buku nota anda:
 
 ```python
 physical_devices = tf.config.list_physical_devices('GPU') 
@@ -53,17 +62,19 @@ if len(physical_devices)>0:
     tf.config.experimental.set_memory_growth(physical_devices[0], True) 
 ```
 
-Jika anda berminat untuk belajar tentang NLP dari perspektif ML klasik, lawati [rangka pelajaran ini](https://github.com/microsoft/ML-For-Beginners/tree/main/6-NLP)
+Jika anda berminat mempelajari NLP daripada perspektif ML klasik, lawati [rangkaian pelajaran ini](https://github.com/microsoft/ML-For-Beginners/tree/main/6-NLP)
 
-## Dalam Seksian Ini
-Dalam seksyen ini kita akan belajar mengenai:
+## Dalam Bahagian Ini
+Dalam bahagian ini kita akan mempelajari:
 
-* [Mewakili teks sebagai tensor](13-TextRep/README.md)
-* [Persembahan Perkataan](14-Embeddings/README.md)
+* [Mewakilkan teks sebagai tensor](13-TextRep/README.md)
+* [Pembenaman Perkataan](14-Embeddings/README.md)
 * [Pemodelan Bahasa](15-LanguageModeling/README.md)
-* [Rangkaian Neural Rekuren](16-RNN/README.md)
+* [Rangkaian Neural Berulang](16-RNN/README.md)
 * [Rangkaian Generatif](17-GenerativeNetworks/README.md)
 * [Transformer](18-Transformers/README.md)
+* [Pengecaman Entiti Bernama](19-NER/README.md)
+* [Model Bahasa Besar Pralatih](20-LangModels/README.md)
 
 ---
 

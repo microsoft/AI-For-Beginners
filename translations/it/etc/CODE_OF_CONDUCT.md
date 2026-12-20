@@ -1,12 +1,16 @@
-# Codice di Condotta Open Source di Microsoft
+# Codice di condotta Open Source di Microsoft
 
-Questo progetto ha adottato il [Codice di Condotta Open Source di Microsoft](https://opensource.microsoft.com/codeofconduct/).
+Questo progetto ha adottato il [Codice di condotta Open Source di Microsoft](https://opensource.microsoft.com/codeofconduct/).
 
 Risorse:
 
-- [Codice di Condotta Open Source di Microsoft](https://opensource.microsoft.com/codeofconduct/)
-- [FAQ sul Codice di Condotta di Microsoft](https://opensource.microsoft.com/codeofconduct/faq/)
-- Contatta [opencode@microsoft.com](mailto:opencode@microsoft.com) per domande o preoccupazioni
+- [Codice di condotta Open Source di Microsoft](https://opensource.microsoft.com/codeofconduct/)
+- [Domande frequenti sul codice di condotta Microsoft](https://opensource.microsoft.com/codeofconduct/faq/)
+- Contatta [opencode@microsoft.com](mailto:opencode@microsoft.com) per domande o dubbi
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

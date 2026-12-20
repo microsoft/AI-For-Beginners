@@ -1,107 +1,107 @@
-# Representación del Conocimiento y Sistemas Expertos
+# Representación del conocimiento y sistemas expertos
 
-![Resumen del contenido de IA Simbólica](../../../../translated_images/es/ai-symbolic.715a30cb610411a6.webp)
+![Resumen del contenido sobre IA simbólica](../../../../translated_images/es/ai-symbolic.715a30cb610411a6.webp)
 
-> Sketchnote por [Tomomi Imura](https://twitter.com/girlie_mac)
+> Apunte visual de [Tomomi Imura](https://twitter.com/girlie_mac)
 
-La búsqueda de la inteligencia artificial se basa en una búsqueda de conocimiento, para comprender el mundo de manera similar a como lo hacen los humanos. Pero, ¿cómo puedes lograr esto?
+La búsqueda de la inteligencia artificial se basa en la búsqueda del conocimiento, para comprender el mundo de manera similar a como lo hacen los seres humanos. Pero ¿cómo se puede lograr esto?
 
 ## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-En los primeros días de la IA, el enfoque de arriba hacia abajo para crear sistemas inteligentes (discutido en la lección anterior) era popular. La idea era extraer el conocimiento de las personas a alguna forma legible por máquina, y luego usarlo para resolver problemas automáticamente. Este enfoque se basaba en dos grandes ideas:
+En los primeros tiempos de la IA, era popular el enfoque descendente para crear sistemas inteligentes (que se trató en la lección anterior) . La idea consistía en extraer el conocimiento de las personas y convertirlo en algún formato legible por máquinas, y luego usarlo para resolver problemas automáticamente. Este enfoque se basaba en dos grandes ideas:
 
-* Representación del Conocimiento
+* Representación del conocimiento
 * Razonamiento
 
-## Representación del Conocimiento
+## Representación del conocimiento
 
-Uno de los conceptos importantes en la IA Simbólica es el **conocimiento**. Es importante diferenciar el conocimiento de la *información* o los *datos*. Por ejemplo, se puede decir que los libros contienen conocimiento, porque uno puede estudiar libros y volverse un experto. Sin embargo, lo que los libros en realidad contienen se llama *datos*, y al leer libros e integrar estos datos en nuestro modelo del mundo convertimos estos datos en conocimiento.
+Uno de los conceptos importantes de la IA simbólica es el **conocimiento**. Es importante diferenciar el conocimiento de la *información* y de los *datos*. Por ejemplo, se puede decir que los libros contienen conocimiento, porque se pueden estudiar y llegar a ser experto. Sin embargo, lo que contienen los libros se denomina en realidad *datos*, y, al leer libros e integrar esos datos en nuestro modelo del mundo, convertimos esos datos en conocimiento.
 
-> ✅ **Conocimiento** es algo que está contenido en nuestra mente y representa nuestra comprensión del mundo. Se obtiene mediante un proceso activo de **aprendizaje**, que integra fragmentos de información que recibimos en nuestro modelo activo del mundo.
+> ✅ **El conocimiento** es algo que tenemos en la mente y que representa nuestra comprensión del mundo. Se obtiene mediante un proceso activo de **aprendizaje** , que integra fragmentos de información que recibimos en nuestro modelo activo del mundo.
 
-Generalmente, no definimos estrictamente el conocimiento, sino que lo alineamos con otros conceptos relacionados usando la [Pirámide DIKW](https://en.wikipedia.org/wiki/DIKW_pyramid). Contiene los siguientes conceptos:
+A menudo, no definimos estrictamente el conocimiento, sino que lo relacionamos con otros conceptos afines mediante la [pirámide DIKW](https://en.wikipedia.org/wiki/DIKW_pyramid). Contiene los siguientes conceptos:
 
-* **Datos** son algo representado en medios físicos, como texto escrito o palabras habladas. Los datos existen independientemente de los humanos y pueden ser transmitidos entre personas.
-* **Información** es cómo interpretamos los datos en nuestra mente. Por ejemplo, cuando escuchamos la palabra *computadora*, tenemos alguna comprensión de qué es.
-* **Conocimiento** es la información integrada en nuestro modelo del mundo. Por ejemplo, una vez que aprendemos qué es una computadora, empezamos a tener algunas ideas sobre cómo funciona, cuánto cuesta y para qué puede usarse. Esta red de conceptos interrelacionados forma nuestro conocimiento.
-* **Sabiduría** es un nivel más de nuestra comprensión del mundo, y representa *meta-conocimiento*, por ejemplo, alguna noción de cómo y cuándo debe usarse el conocimiento.
+* **Los datos** son algo representado en medios físicos, como texto escrito o palabras habladas. Los datos existen independientemente de los seres humanos y pueden transmitirse entre personas.
+* **La información** es la manera en que interpretamos los datos en nuestra mente. Por ejemplo, cuando oímos la palabra *computadora*, tenemos cierta comprensión de lo que es.
+* **El conocimiento** es información integrada en nuestro modelo del mundo. Por ejemplo, una vez que aprendemos qué es una computadora, empezamos a tener algunas ideas sobre cómo funciona, cuánto cuesta y para qué se puede usar. Esta red de conceptos interrelacionados conforma nuestro conocimiento.
+* **La sabiduría** es otro nivel más de nuestra comprensión del mundo y representa el *metaconocimiento*, por ejemplo, cierta noción de cómo y cuándo debe usarse el conocimiento.
 
-<img src="../../../../translated_images/es/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/es/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
-*Imagen [de Wikipedia](https://commons.wikimedia.org/w/index.php?curid=37705247), Por Longlivetheux - Trabajo propio, CC BY-SA 4.0*
+*Imagen [de Wikipedia](https://commons.wikimedia.org/w/index.php?curid=37705247), por Longlivetheux - Obra propia, CC BY-SA 4.0*
 
-Así, el problema de la **representación del conocimiento** es hallar alguna forma efectiva de representar el conocimiento dentro de una computadora en forma de datos, para hacerlo automáticamente utilizable. Esto puede verse como un espectro:
+Por lo tanto, el problema de la **representación del conocimiento** consiste en encontrar una manera eficaz de representar el conocimiento dentro de una computadora en forma de datos, para que pueda utilizarse automáticamente. Esto puede verse como un espectro:
 
 ![Espectro de representación del conocimiento](../../../../translated_images/es/knowledge-spectrum.b60df631852c0217.webp)
 
-> Imagen por [Dmitry Soshnikov](http://soshnikov.com)
+> Imagen de [Dmitry Soshnikov](http://soshnikov.com)
 
-* A la izquierda, hay tipos muy simples de representaciones del conocimiento que pueden ser efectivamente usados por computadoras. La más simple es la algorítmica, cuando el conocimiento es representado por un programa de computadora. Esto, sin embargo, no es la mejor forma de representar el conocimiento, porque no es flexible. El conocimiento dentro de nuestra cabeza a menudo no es algorítmico.
-* A la derecha, hay representaciones como el texto natural. Es la más poderosa, pero no puede usarse para razonamiento automático.
+* A la izquierda hay tipos muy simples de representaciones del conocimiento que las computadoras pueden utilizar eficazmente. La más simple es la algorítmica, en la que el conocimiento se representa mediante un programa informático. Sin embargo, esta no es la mejor manera de representar el conocimiento, porque no es flexible. El conocimiento que tenemos en la mente a menudo no es algorítmico.
+* A la derecha hay representaciones como el texto en lenguaje natural. Es la más potente, pero no se puede usar para el razonamiento automático.
 
-> ✅ Piensa por un minuto cómo representas el conocimiento en tu mente y lo conviertes en notas. ¿Hay algún formato particular que funcione bien para ayudarte a retener la información?
+> ✅ Piensa un momento en cómo representas el conocimiento en tu mente y lo conviertes en apuntes. ¿Hay algún formato en particular que te resulte útil para retenerlo?
 
-## Clasificación de Representaciones de Conocimiento en Computadoras
+## Clasificación de las representaciones del conocimiento en computadoras
 
-Podemos clasificar diferentes métodos de representación del conocimiento computacional en las siguientes categorías:
+Podemos clasificar los distintos métodos de representación del conocimiento en computadoras en las siguientes categorías:
 
-* Las **representaciones en red** se basan en el hecho de que tenemos una red de conceptos interrelacionados dentro de nuestra mente. Podemos intentar reproducir esas mismas redes como un grafo dentro de una computadora: una llamada **red semántica**.
+* **Las representaciones en red** se basan en el hecho de que tenemos en la mente una red de conceptos interrelacionados. Podemos intentar reproducir esas mismas redes como un grafo dentro de una computadora: una llamada **red semántica**.
 
-1. **Tripletas Objeto-Atributo-Valor** o **pares atributo-valor**. Puesto que un grafo puede ser representado dentro de una computadora como una lista de nodos y aristas, podemos representar una red semántica mediante una lista de tripletas que contienen objetos, atributos y valores. Por ejemplo, construimos las siguientes tripletas sobre lenguajes de programación:
+1. **Las tripletas objeto-atributo-valor** o **pares atributo-valor**. Como un grafo se puede representar en una computadora mediante una lista de nodos y aristas, podemos representar una red semántica con una lista de tripletas que contengan objetos, atributos y valores. Por ejemplo, construimos las siguientes tripletas sobre lenguajes de programación:
 
 Objeto | Atributo | Valor
--------|----------|-------
-Python | es | Lenguaje no tipado
-Python | inventado-por | Guido van Rossum
-Python | sintaxis-de-bloques | indentación
-Lenguaje no tipado | no tiene | definiciones de tipo
+-------|-----------|------
+Python | es | Lenguaje de tipado dinámico
+Python | creado por | Guido van Rossum
+Python | sintaxis de bloques | sangría
+Lenguaje de tipado dinámico | asocia | tipos con valores en tiempo de ejecución
 
-> ✅ Piensa cómo las tripletas pueden usarse para representar otros tipos de conocimiento.
+> ✅ Piensa en cómo se pueden usar las tripletas para representar otros tipos de conocimiento.
 
-2. Las **representaciones jerárquicas** enfatizan el hecho de que a menudo creamos una jerarquía de objetos en nuestra mente. Por ejemplo, sabemos que el canario es un pájaro, y todos los pájaros tienen alas. También tenemos alguna idea de qué color suele ser un canario y cuál es su velocidad de vuelo.
+2. **Las representaciones jerárquicas** destacan el hecho de que a menudo creamos una jerarquía de objetos en nuestra mente. Por ejemplo, sabemos que el canario es un ave y que todas las aves tienen alas. También tenemos cierta idea del color que suele tener un canario y de su velocidad de vuelo.
 
-   - La **representación por marcos** se basa en representar cada objeto o clase de objetos como un **marco** que contiene **espacios (slots)**. Los espacios tienen posibles valores por defecto, restricciones de valor o procedimientos almacenados que pueden llamarse para obtener el valor de un espacio. Todos los marcos forman una jerarquía similar a una jerarquía de objetos en lenguajes de programación orientados a objetos.
-   - **Escenarios** son un tipo especial de marcos que representan situaciones complejas que pueden desarrollarse en el tiempo.
+   - **La representación mediante marcos** se basa en representar cada objeto o clase de objetos como un **marco** que contiene **ranuras**. Las ranuras pueden tener valores predeterminados posibles, restricciones de valor o procedimientos almacenados que se pueden llamar para obtener el valor de una ranura. Todos los marcos forman una jerarquía similar a una jerarquía de objetos en los lenguajes de programación orientados a objetos.
+   - **Los escenarios** son un tipo especial de marcos que representan situaciones complejas que pueden desarrollarse a lo largo del tiempo.
 
 **Python**
 
-Espacio | Valor | Valor por defecto | Intervalo |
---------|-------|-------------------|-----------|
+Ranura | Valor | Valor predeterminado | Intervalo |
+-----|-------|---------------|----------|
 Nombre | Python | | |
-Es-Un | Lenguaje no tipado | | |
-Estilo de variable | | CamelCase | |
+Es-un | Lenguaje de tipado dinámico | | |
+Estilo de nombres de variables | | CamelCase | |
 Longitud del programa | | | 5-5000 líneas |
-Sintaxis de bloques | Indentación | | |
+Sintaxis de bloques | Sangría | | |
 
-3. Las **representaciones procedurales** se basan en representar el conocimiento mediante una lista de acciones que pueden ejecutarse cuando ocurre cierta condición.
-   - Las reglas de producción son sentencias si-entonces que nos permiten sacar conclusiones. Por ejemplo, un médico puede tener una regla que dice que **SI** un paciente tiene fiebre alta **O** un nivel alto de proteína C reactiva en análisis de sangre **ENTONCES** tiene una inflamación. Una vez que encontramos una de las condiciones, podemos concluir inflamación y usarla en razonamientos posteriores.
-   - Los algoritmos pueden considerarse otra forma de representación procedural, aunque casi nunca se usan directamente en sistemas basados en conocimiento.
+3. **Las representaciones procedimentales** se basan en representar el conocimiento mediante una lista de acciones que se pueden ejecutar cuando se produce una condición determinada.
+   - Las reglas de producción son enunciados si-entonces que nos permiten extraer conclusiones. Por ejemplo, una regla sencilla podría decir: **SI** un animal tiene plumas **ENTONCES** clasifícalo como ave. Las reglas del mundo real suelen tener excepciones, por lo que los expertos deben revisarlas antes de que un sistema se base en ellas.
+   - Los algoritmos pueden considerarse otra forma de representación procedimental, aunque casi nunca se usan directamente en sistemas basados en conocimiento.
 
-4. La **lógica** fue originalmente propuesta por Aristóteles como una forma de representar el conocimiento humano universal.
-   - La Lógica de Predicados como teoría matemática es demasiado compleja para ser calculable, por lo que normalmente se usa algún subconjunto, como las cláusulas de Horn usadas en Prolog.
-   - La Lógica Descriptiva es una familia de sistemas lógicos usados para representar y razonar sobre jerarquías de objetos distribuidos en representaciones del conocimiento como la *web semántica*.
+4. **La lógica** fue propuesta originalmente por Aristóteles como una manera de representar el conocimiento humano universal.
+   - La lógica de predicados, como teoría matemática, es demasiado rica para ser computable; por ello, normalmente se usa algún subconjunto, como las cláusulas de Horn utilizadas en Prolog.
+   - La lógica descriptiva es una familia de sistemas lógicos que se utiliza para representar y razonar sobre jerarquías de objetos y representaciones distribuidas del conocimiento, como la *web semántica*.
 
-## Sistemas Expertos
+## Sistemas expertos
 
-Uno de los primeros éxitos de la IA simbólica fueron los llamados **sistemas expertos**: sistemas computacionales diseñados para actuar como un experto en un dominio problemático limitado. Se basaban en una **base de conocimiento** extraída de uno o más expertos humanos, y contenían un **motor de inferencia** que realizaba razonamientos sobre ella.
+Uno de los primeros éxitos de la IA simbólica fueron los llamados **sistemas expertos** : sistemas informáticos diseñados para actuar como expertos en un ámbito problemático limitado. Se basaban en una **base de conocimientos** extraída de uno o varios expertos humanos, y contenían un **motor de inferencia** que realizaba cierto razonamiento a partir de ella.
 
 ![Arquitectura humana](../../../../translated_images/es/arch-human.5d4d35f1bba3ab1c.webp) | ![Sistema basado en conocimiento](../../../../translated_images/es/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Estructura simplificada del sistema neural humano | Arquitectura de un sistema basado en conocimiento
+Estructura simplificada del sistema neuronal humano | Arquitectura de un sistema basado en conocimiento
 
-Los sistemas expertos están construidos como el sistema de razonamiento humano, que contiene **memoria a corto plazo** y **memoria a largo plazo**. De forma similar, en sistemas basados en conocimiento distinguimos los siguientes componentes:
+Los sistemas expertos se construyen a semejanza del sistema de razonamiento humano, que contiene **memoria a corto plazo** y **memoria a largo plazo**. De manera similar, en los sistemas basados en conocimiento distinguimos los siguientes componentes:
 
-* **Memoria del problema**: contiene el conocimiento sobre el problema que se está resolviendo actualmente, es decir, la temperatura o presión sanguínea de un paciente, si tiene inflamación o no, etc. Este conocimiento también se llama **conocimiento estático**, porque contiene una instantánea de lo que actualmente sabemos sobre el problema - el llamado *estado del problema*.
-* **Base de conocimiento**: representa el conocimiento a largo plazo sobre un dominio problemático. Se extrae manualmente de expertos humanos y no cambia entre consultas. Debido a que nos permite navegar de un estado a otro, también se llama **conocimiento dinámico**.
-* **Motor de inferencia**: orquesta todo el proceso de búsqueda en el espacio de estados del problema, realizando preguntas al usuario cuando es necesario. También es responsable de encontrar las reglas correctas para aplicar en cada estado.
+* **Memoria del problema**: contiene el conocimiento sobre el problema que se está resolviendo en ese momento, es decir, la temperatura o la presión arterial de un paciente, si tiene inflamación o no, etc. Este conocimiento también se denomina **conocimiento estático**, porque contiene una instantánea de lo que sabemos actualmente sobre el problema, el llamado *estado del problema*.
+* **Base de conocimientos**: representa el conocimiento a largo plazo sobre un ámbito problemático. Se extrae manualmente de expertos humanos y no cambia de una consulta a otra. Como nos permite desplazarnos de un estado del problema a otro, también se denomina **conocimiento dinámico**.
+* **Motor de inferencia**: coordina todo el proceso de búsqueda en el espacio de estados del problema y, cuando es necesario, hace preguntas al usuario. También se encarga de encontrar las reglas adecuadas para aplicar en cada estado.
 
-Como ejemplo, consideremos el siguiente sistema experto para determinar un animal según sus características físicas:
+Como ejemplo, consideremos el siguiente sistema experto para determinar un animal a partir de sus características físicas:
 
 ![Árbol AND-OR](../../../../translated_images/es/AND-OR-Tree.5592d2c70187f283.webp)
 
-> Imagen por [Dmitry Soshnikov](http://soshnikov.com)
+> Imagen de [Dmitry Soshnikov](http://soshnikov.com)
 
-Este diagrama se llama **árbol AND-OR**, y es una representación gráfica de un conjunto de reglas de producción. Dibujar un árbol es útil al inicio de la extracción del conocimiento del experto. Para representar el conocimiento dentro de la computadora es más conveniente usar reglas:
+Este diagrama se llama **árbol AND-OR**, y es una representación gráfica de un conjunto de reglas de producción. Dibujar un árbol resulta útil al principio de la extracción de conocimiento del experto. Para representar el conocimiento dentro de la computadora, es más conveniente usar reglas:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-Puedes notar que cada condición a la izquierda de la regla y la acción son esencialmente tripletas objeto-atributo-valor (OAV). La **memoria de trabajo** contiene el conjunto de tripletas OAV que corresponden al problema que se está resolviendo actualmente. Un **motor de reglas** busca reglas cuyas condiciones se satisfacen y las aplica, añadiendo otra tripleta a la memoria de trabajo.
+Puedes observar que cada condición en el lado izquierdo de la regla y la acción son esencialmente tripletas objeto-atributo-valor (OAV) . **La memoria de trabajo** contiene el conjunto de tripletas OAV correspondientes al problema que se está resolviendo. Un **motor de reglas** busca las reglas cuya condición se cumple y las aplica, añadiendo otra tripleta a la memoria de trabajo.
 
-> ✅ ¡Escribe tu propio árbol AND-OR sobre un tema que te guste!
+> ✅ Escribe tu propio árbol AND-OR sobre un tema que te guste!
 
-### Inferencia hacia adelante vs. hacia atrás
+### Inferencia hacia adelante frente a inferencia hacia atrás
 
-El proceso descrito arriba se llama **inferencia hacia adelante**. Empieza con algunos datos iniciales sobre el problema disponibles en la memoria de trabajo, y luego ejecuta el siguiente ciclo de razonamiento:
+El proceso descrito anteriormente se llama **inferencia hacia adelante**. . Comienza con algunos datos iniciales sobre el problema disponibles en la memoria de trabajo y luego ejecuta el siguiente ciclo de razonamiento:
 
 1. Si el atributo objetivo está presente en la memoria de trabajo, detenerse y dar el resultado
-2. Buscar todas las reglas cuyas condiciones se satisfacen actualmente - obtener el **conjunto de conflicto** de reglas.
-3. Realizar **resolución de conflicto** - seleccionar una regla que será ejecutada en este paso. Puede haber diferentes estrategias de resolución de conflicto:
-   - Seleccionar la primera regla aplicable en la base de conocimiento
+2. Buscar todas las reglas cuya condición se cumple actualmente y obtener el **conjunto de conflicto** de reglas.
+3. Realizar la **resolución de conflictos** : seleccionar una regla que se ejecutará en este paso. Puede haber distintas estrategias de resolución de conflictos:
+   - Seleccionar la primera regla aplicable de la base de conocimientos
    - Seleccionar una regla aleatoria
-   - Seleccionar una regla *más específica*, es decir, la que cumple con más condiciones en el "lado izquierdo" (LHS)
-4. Aplicar la regla seleccionada e insertar nueva pieza de conocimiento en el estado del problema
+   - Seleccionar una regla *más específica* , es decir, la que cumpla la mayor cantidad de condiciones en el «lado izquierdo» (LHS)
+4. Aplicar la regla seleccionada e insertar un nuevo fragmento de conocimiento en el estado del problema
 5. Repetir desde el paso 1.
 
-Sin embargo, en algunos casos podríamos querer empezar con conocimiento vacío sobre el problema y hacer preguntas que nos ayuden a llegar a la conclusión. Por ejemplo, al hacer un diagnóstico médico, normalmente no realizamos todos los análisis médicos de antemano antes de empezar a diagnosticar al paciente. Más bien queremos hacer análisis cuando sea necesario.
+Sin embargo, en algunos casos quizá queramos empezar sin ningún conocimiento sobre el problema y hacer preguntas que nos ayuden a llegar a una conclusión. Por ejemplo, al realizar un diagnóstico médico, normalmente no hacemos todos los análisis médicos por adelantado, antes de empezar a diagnosticar al paciente. Más bien, queremos realizar los análisis cuando sea necesario tomar una decisión.
 
-Este proceso puede modelarse usando **inferencia hacia atrás**. Está dirigido por el **objetivo**, es decir, el valor del atributo que queremos encontrar:
+Este proceso se puede modelar mediante la **inferencia hacia atrás**. Está guiado por el **objetivo** : el valor del atributo que buscamos encontrar:
 
-1. Seleccionar todas las reglas que nos pueden dar el valor de un objetivo (es decir, con el objetivo en el Lado Derecho ("right-hand-side")) - un conjunto de conflicto
-1. Si no hay reglas para este atributo, o hay una regla que dice que debemos consultar el valor al usuario, preguntarlo; de lo contrario:
-1. Usar la estrategia de resolución de conflicto para seleccionar una regla que usaremos como *hipótesis* - trataremos de probarla
-1. Repetir recursivamente el proceso para todos los atributos en el Lado Izquierdo (LHS) de la regla, tratando de probarlos como objetivos
-1. Si en algún momento el proceso falla, usar otra regla en el paso 3.
+1. Seleccionar todas las reglas que puedan proporcionarnos el valor de un objetivo (es decir, con el objetivo en el RHS («lado derecho»)) : un conjunto de conflicto
+1. Si no hay reglas para este atributo, o hay una regla que indica que debemos pedirle el valor al usuario, solicitarlo; de lo contrario:
+1. Usar la estrategia de resolución de conflictos para seleccionar una regla que usaremos como *hipótesis* : intentaremos demostrarla
+1. Repetir recursivamente el proceso para todos los atributos del LHS de la regla, intentando demostrarlos como objetivos
+1. Si el proceso falla en algún momento, usar otra regla en el paso 3.
 
 > ✅ ¿En qué situaciones es más apropiada la inferencia hacia adelante? ¿Y la inferencia hacia atrás?
 
-### Implementación de Sistemas Expertos
+### Implementación de sistemas expertos
 
-Los sistemas expertos pueden implementarse usando diferentes herramientas:
+Los sistemas expertos se pueden implementar con distintas herramientas:
 
-* Programándolos directamente en algún lenguaje de alto nivel. Esto no es la mejor idea, porque la ventaja principal de un sistema basado en conocimiento es que el conocimiento está separado de la inferencia, y potencialmente un experto en el dominio problemático debería ser capaz de escribir reglas sin entender los detalles del proceso de inferencia
-* Usando un **entorno de desarrollo para sistemas expertos**, es decir, un sistema diseñado específicamente para ser poblado con conocimiento usando algún lenguaje de representación del conocimiento.
+* Programándolos directamente en algún lenguaje de programación de alto nivel. No es la mejor opción, porque la principal ventaja de un sistema basado en conocimiento es que el conocimiento está separado de la inferencia y, potencialmente, un experto en el ámbito problemático debería poder escribir reglas sin comprender los detalles del proceso de inferencia
+* Usando un **entorno de sistemas expertos**, es decir, un sistema diseñado específicamente para incorporar conocimiento mediante algún lenguaje de representación del conocimiento.
 
-## ✍️ Ejercicio: Inferencia de Animales
+## ✍️ Ejercicio: inferencia sobre animales
 
-Consulta [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) para un ejemplo de implementación de un sistema experto de inferencia hacia adelante y hacia atrás.
+Consulta [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) para ver un ejemplo de implementación de un sistema experto con inferencia hacia adelante y hacia atrás.
 
-> **Nota**: Este ejemplo es bastante simple y solo da una idea de cómo es un sistema experto. Cuando empieces a crear un sistema así, notarás un comportamiento *inteligente* solo una vez alcances cierto número de reglas, alrededor de 200+. En algún punto, las reglas se vuelven demasiado complejas para recordarlas todas, y entonces puedes empezar a preguntarte por qué un sistema toma ciertas decisiones. Sin embargo, la característica importante de los sistemas basados en conocimiento es que siempre puedes *explicar* exactamente cómo se tomó cualquier decisión.
+> **Nota**: Este ejemplo es bastante sencillo y solo da una idea de cómo es un sistema experto. Cuando empieces a crear un sistema de este tipo, solo notarás un comportamiento *inteligente* cuando llegues a cierto número de reglas, alrededor de 200 o más. En algún momento, las reglas se vuelven demasiado complejas como para tenerlas todas presentes y quizá empieces a preguntarte por qué el sistema toma determinadas decisiones. Sin embargo, una característica importante de los sistemas basados en conocimiento es que siempre puedes *explicar* exactamente cómo se tomó cada decisión.
 
-## Ontologías y la Web Semántica
+## Ontologías y la web semántica
 
-A finales del siglo XX hubo una iniciativa para usar la representación del conocimiento para anotar recursos de Internet, de modo que fuera posible encontrar recursos que correspondan a consultas muy específicas. Este movimiento se llamó **Web Semántica**, y se basó en varios conceptos:
+A finales del siglo XX surgió una iniciativa para usar la representación del conocimiento con el fin de anotar los recursos de Internet, de modo que fuera posible encontrar recursos que correspondieran a consultas muy específicas. Esta iniciativa se llamó **Web semántica**, y se basaba en varios conceptos:
 
-- Una representación especial del conocimiento basada en **[lógicas descriptivas](https://en.wikipedia.org/wiki/Description_logic)** (DL). Es similar a la representación por marcos, porque construye una jerarquía de objetos con propiedades, pero tiene semántica formal lógica e inferencia. Existe una familia de DLs que balancean la expresividad y la complejidad algorítmica de la inferencia.
-- Representación distribuida del conocimiento, donde todos los conceptos están representados por un identificador URI global, haciendo posible crear jerarquías de conocimiento a lo largo de internet.
-- Una familia de lenguajes basados en XML para la descripción del conocimiento: RDF (Resource Description Framework), RDFS (RDF Schema), OWL (Ontology Web Language).
+- Una representación especial del conocimiento basada en **[lógicas descriptivas](https://en.wikipedia.org/wiki/Description_logic)** (LD). Es similar a la representación del conocimiento mediante marcos, porque construye una jerarquía de objetos con propiedades, pero tiene semántica lógica formal e inferencia. Existe toda una familia de LD que equilibra la expresividad y la complejidad algorítmica de la inferencia.
+- Representación distribuida del conocimiento, donde todos los conceptos se representan mediante un identificador global llamado IRI, lo que permite crear jerarquías de conocimiento que se extienden por Internet.
+- Una familia de estándares para la descripción del conocimiento: RDF (Marco de Descripción de Recursos), RDFS (Esquema RDF), y OWL (Lenguaje de Ontologías Web). RDF se puede escribir en varios formatos de texto, como Turtle y RDF/XML, así que no se limita a XML.
 
-Un concepto central en la Web Semántica es el concepto de **Ontología**. Se refiere a una especificación explícita de un dominio de problema utilizando alguna representación formal del conocimiento. La ontología más simple puede ser solo una jerarquía de objetos en un dominio de problema, pero ontologías más complejas incluirán reglas que pueden usarse para inferencia.
+Un concepto central de la Web Semántica es el concepto de **ontología**. Se refiere a una especificación explícita de un dominio problemático mediante alguna representación formal del conocimiento. La ontología más sencilla puede ser simplemente una jerarquía de objetos dentro de un dominio problemático, pero las ontologías más complejas incluyen reglas que pueden utilizarse para hacer inferencias.
 
-En la web semántica, todas las representaciones se basan en tripletas. Cada objeto y cada relación se identifican de manera única mediante la URI. Por ejemplo, si queremos afirmar el hecho de que este Curriculum de IA fue desarrollado por Dmitry Soshnikov el 1 de enero de 2022, aquí están las tripletas que podemos usar:
+RDF almacena cada hecho como un **triple**: sujeto, predicado y objeto. Los sujetos y los predicados suelen identificarse mediante IRI, que se parecen a direcciones web. El objeto puede ser un IRI o un valor simple, como una fecha. Por ejemplo, estos triples ilustrativos indican una fecha de creación y un creador:
 
-<img src="../../../../translated_images/es/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/es/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Aquí `http://www.example.com/terms/creation-date` y `http://purl.org/dc/elements/1.1/creator` son algunas URIs bien conocidas y universalmente aceptadas para expresar los conceptos de *creador* y *fecha de creación*.
+> ✅ El `example.com` identificador de fecha de creación es ilustrativo, no un término estandarizado. El identificador del creador es un término del vocabulario Dublin Core.
+
+Los triples RDF se parecen a las tripletas objeto-atributo-valor de una lección anterior, aunque usan nombres distintos. El sujeto RDF cumple la función del objeto anterior, el predicado cumple la función del atributo y el objeto RDF cumple la función del valor.
 
 En un caso más complejo, si queremos definir una lista de creadores, podemos usar algunas estructuras de datos definidas en RDF.
 
-<img src="../../../../translated_images/es/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+<img src="../../../../translated_images/es/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-> Diagramas arriba por [Dmitry Soshnikov](http://soshnikov.com)
+> Diagramas anteriores de [Dmitry Soshnikov](http://soshnikov.com)
 
-El progreso de construir la Web Semántica fue de alguna manera ralentizado por el éxito de los motores de búsqueda y las técnicas de procesamiento del lenguaje natural, que permiten extraer datos estructurados del texto. Sin embargo, en algunas áreas todavía existen esfuerzos significativos para mantener ontologías y bases de conocimiento. Algunos proyectos destacables:
+El avance de la construcción de la Web Semántica se vio frenado en cierta medida por el éxito de los motores de búsqueda y las técnicas de procesamiento del lenguaje natural, que permiten extraer datos estructurados del texto. Sin embargo, en algunas áreas aún se realizan esfuerzos importantes para mantener ontologías y bases de conocimiento. Estos son algunos proyectos destacables:
 
-* [WikiData](https://wikidata.org/) es una colección de bases de conocimiento legibles por máquina asociadas con Wikipedia. La mayor parte de los datos se extraen de los *InfoBoxes* de Wikipedia, fragmentos de contenido estructurado dentro de las páginas de Wikipedia. Puedes [consultar](https://query.wikidata.org/) wikidata en SPARQL, un lenguaje de consulta especial para la Web Semántica. Aquí hay una consulta de ejemplo que muestra los colores de ojos más populares entre los humanos:
+* [WikiData](https://wikidata.org/) es una colección de bases de conocimiento legibles por máquinas, asociadas con Wikipedia. La mayoría de los datos se extraen de las *cajas de información*, secciones de contenido estructurado dentro de las páginas de Wikipedia. Puedes [consultar](https://query.wikidata.org/) Wikidata con SPARQL, un lenguaje de consulta especial para la Web Semántica. Aquí tienes una consulta de ejemplo que muestra los colores de ojos más comunes entre los seres humanos:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,51 +199,52 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) es otro esfuerzo similar a WikiData.
+* [DBpedia](https://www.dbpedia.org/) es otra iniciativa similar a WikiData.
 
-> ✅ Si quieres experimentar con la construcción de tus propias ontologías, o abrir ontologías existentes, hay un gran editor visual de ontologías llamado [Protégé](https://protege.stanford.edu/). Descárgalo o úsalo en línea.
+> ✅ Si quieres experimentar con la creación de tus propias ontologías o abrir otras existentes, hay un excelente editor visual de ontologías llamado [Protégé](https://protege.stanford.edu/). Descárgalo o úsalo en línea.
 
-<img src="../../../../translated_images/es/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/es/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Editor Web Protégé abierto con la ontología de la familia Romanov. Captura de pantalla por Dmitry Soshnikov*
+*Editor Web Protégé abierto con la ontología de la familia Romanov. Captura de pantalla de Dmitry Soshnikov*
 
-## ✍️ Ejercicio: Una Ontología Familiar
+## ✍️ Ejercicio: una ontología familiar
 
-Consulta [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) para un ejemplo de uso de técnicas de la Web Semántica para razonar sobre las relaciones familiares. Tomaremos un árbol genealógico representado en el formato común GEDCOM y una ontología de relaciones familiares para construir un grafo de todas las relaciones familiares para un conjunto dado de individuos.
 
-## Microsoft Concept Graph
+Consulta el [cuaderno de la ontología familiar](FamilyOntology.ipynb) para ver un ejemplo del uso de técnicas de la Web Semántica para razonar sobre las relaciones familiares. Tomaremos un árbol genealógico representado en el formato GEDCOM habitual y una ontología de relaciones familiares, y construiremos un grafo con todas las relaciones familiares para un conjunto determinado de personas.
 
-En la mayoría de los casos, las ontologías son cuidadosamente creadas a mano. Sin embargo, también es posible **minar** ontologías a partir de datos no estructurados, por ejemplo, de textos en lenguaje natural.
+## Grafo de conceptos de Microsoft
 
-Un intento así fue realizado por Microsoft Research, y resultó en [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+En la mayoría de los casos, las ontologías se crean cuidadosamente a mano. Sin embargo, también es posible **extraer** ontologías a partir de datos no estructurados, por ejemplo, de textos en lenguaje natural.
 
-Es una gran colección de entidades agrupadas usando la relación de herencia `is-a`. Permite responder preguntas como "¿Qué es Microsoft?" — la respuesta siendo algo como "una empresa con probabilidad 0.87, y una marca con probabilidad 0.75".
+Microsoft Research llevó a cabo una iniciativa de este tipo, que dio lugar al [Grafo de conceptos de Microsoft](https://www.microsoft.com/en-us/research/project/probase/) (el proyecto de investigación Probase).
 
-El Grafo está disponible tanto como API REST, así como un gran archivo de texto descargable que lista todos los pares de entidades.
+Es una gran colección de entidades agrupadas mediante una relación de `is-a` herencia. Permite responder preguntas como «¿Qué es Microsoft?», con respuestas como «una empresa con una probabilidad de 0,87 y una marca con una probabilidad de 0,75».
 
-## ✍️ Ejercicio: Un Grafo de Conceptos
+El proyecto original también publicó un archivo de texto descargable con pares de entidades. El ejercicio siguiente usa ConceptNet en lugar de la API original de Microsoft Concept Graph.
 
-Prueba el cuaderno [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) para ver cómo podemos usar Microsoft Concept Graph para agrupar artículos de noticias en varias categorías.
+## ✍️ Ejercicio: un grafo de conceptos
+
+Prueba el [cuaderno de Concept Graph](MSConceptGraph.ipynb) para explorar cómo las relaciones de ConceptNet pueden ayudar a agrupar artículos de noticias en varias categorías.
 
 ## Conclusión
 
-Hoy en día, la IA a menudo se considera sinónimo de *Aprendizaje Automático* o *Redes Neuronales*. Sin embargo, un ser humano también exhibe razonamiento explícito, que es algo que actualmente no manejan las redes neuronales. En proyectos del mundo real, el razonamiento explícito todavía se usa para realizar tareas que requieren explicaciones, o que permiten modificar el comportamiento del sistema de una manera controlada.
+Hoy en día, a menudo se considera que la IA es sinónimo de *aprendizaje automático* o *redes neuronales*. Sin embargo, los seres humanos también utilizan el razonamiento explícito, algo que actualmente no gestionan las redes neuronales. En proyectos del mundo real, el razonamiento explícito todavía se usa para realizar tareas que requieren explicaciones o la capacidad de modificar el comportamiento del sistema de manera controlada.
 
 ## 🚀 Desafío
 
-En el cuaderno Ontología Familiar asociado a esta lección, hay una oportunidad para experimentar con otras relaciones familiares. Intenta descubrir nuevas conexiones entre personas en el árbol genealógico.
+En el cuaderno de Ontología familiar asociado a esta lección, puedes experimentar con otras relaciones familiares. Intenta descubrir nuevas conexiones entre las personas del árbol genealógico.
 
-## [Cuestionario posterior a la conferencia](https://ff-quizzes.netlify.app/en/ai/quiz/4)
+## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Revisión y Autoestudio
+## Repaso y estudio autónomo
 
-Haz una investigación en internet para descubrir áreas donde los humanos han intentado cuantificar y codificar el conocimiento. Echa un vistazo a la Taxonomía de Bloom y regresa en la historia para aprender cómo los humanos intentaron comprender su mundo. Explora el trabajo de Linneo para crear una taxonomía de organismos, y observa la forma en que Dmitri Mendeléyev creó una manera para describir y agrupar elementos químicos. ¿Qué otros ejemplos interesantes puedes encontrar?
+Investiga en Internet para descubrir ámbitos en los que las personas han intentado cuantificar y codificar el conocimiento. Echa un vistazo a la taxonomía de Bloom y retrocede en la historia para aprender cómo las personas intentaron comprender el mundo que las rodeaba. Explora el trabajo de Linneo para crear una taxonomía de organismos y observa cómo Dmitri Mendeléyev creó un sistema para describir y agrupar los elementos químicos. ¿Qué otros ejemplos interesantes encuentras?
 
-**Tarea**: [Construir una Ontología](assignment.md)
+**Tarea**: [Crear una ontología](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso legal**:
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda la traducción profesional realizada por humanos. No nos responsabilizamos por cualquier malentendido o interpretación errónea derivada del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

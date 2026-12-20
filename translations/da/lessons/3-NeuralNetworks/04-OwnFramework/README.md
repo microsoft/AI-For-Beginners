@@ -1,89 +1,93 @@
-# Introduktion til Neurale Netværk. Multi-Layered Perceptron
+# Introduktion til neurale netværk. Fl lag-perceptron
 
-I den forrige sektion lærte du om den simpleste model for neurale netværk - enlaget perceptron, en lineær to-klasse klassifikationsmodel.
+I det foregående afsnit lærte du om den enkleste neurale netværksmodel – en enkeltlagsperceptron, en lineær klassifikationsmodel med to klasser.
 
-I denne sektion vil vi udvide denne model til en mere fleksibel ramme, der giver os mulighed for at:
+I dette afsnit udvider vi modellen til en mere fleksibel ramme, der gør det muligt at:
 
-* udføre **multi-klasse klassifikation** ud over to-klasse
+* udføre **klassifikation med flere klasser** ud over klassifikation med to klasser
 * løse **regressionsproblemer** ud over klassifikation
 * adskille klasser, der ikke er lineært adskillelige
 
-Vi vil også udvikle vores egen modulære ramme i Python, som giver os mulighed for at konstruere forskellige arkitekturer for neurale netværk.
+Vi udvikler også vores egen modulære ramme i Python, som gør det muligt for os at konstruere forskellige neurale netværksarkitekturer.
 
 ## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/7)
 
-## Formalisering af Maskinlæring
+## Formalisering af maskinlæring
 
-Lad os starte med at formalisere maskinlæringsproblemet. Antag, at vi har et træningsdatasæt **X** med labels **Y**, og vi skal bygge en model *f*, der kan lave de mest præcise forudsigelser. Kvaliteten af forudsigelserne måles ved hjælp af **tab-funktionen** &lagran;. Følgende tab-funktioner bruges ofte:
+Lad os begynde med at formalisere maskinlæringsproblemet. Antag, at vi har et træningsdatasæt **X** med etiketter **Y**, og skal bygge en model *f* der giver så præcise forudsigelser som muligt. Forudsigelsernes kvalitet måles ved hjælp af **tabsfunktionen** &lagran;. Følgende tabsfunktioner bruges ofte:
 
-* For regressionsproblemer, hvor vi skal forudsige et tal, kan vi bruge **absolut fejl** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>| eller **kvadreret fejl** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* For klassifikation bruger vi **0-1 tab** (som i bund og grund er det samme som modellens **nøjagtighed**) eller **logistisk tab**.
+* Til regressionsproblemer, hvor vi skal forudsige et tal, kan vi bruge **absolut fejl** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, eller **kvadreret fejl** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Til klassifikation kan vi måle **0-1-tab**, andelen af forudsigelser, der er forkerte. For almindelig klassifikation med én etiket svarer det til 1 minus nøjagtigheden. Til træning med gradientnedstigning bruges ofte i stedet en differentiabel tabsfunktion som f.eks. **logistisk tab** .
 
-For enlaget perceptron blev funktionen *f* defineret som en lineær funktion *f(x)=wx+b* (her er *w* vægtmatricen, *x* er vektoren af inputfunktioner, og *b* er bias-vektoren). For forskellige arkitekturer af neurale netværk kan denne funktion antage en mere kompleks form.
+For en perceptron med ét lag blev funktionen *f* defineret som en lineær funktion *f(x)=wx+b* (her *w* er vægtmatricen, *x* er vektoren af inputfunktioner, og *b* er biasvektoren). For forskellige neurale netværksarkitekturer kan denne funktion have en mere kompleks form.
 
-> I tilfælde af klassifikation er det ofte ønskværdigt at få sandsynligheder for de tilsvarende klasser som netværkets output. For at konvertere vilkårlige tal til sandsynligheder (f.eks. for at normalisere outputtet) bruger vi ofte **softmax**-funktionen &sigma;, og funktionen *f* bliver *f(x)=&sigma;(wx+b)*
+> Ved klassifikation er det ofte ønskeligt, at netværket giver sandsynlighederne for de tilsvarende klasser som output. For at konvertere vilkårlige tal til sandsynligheder (f.eks. for at normalisere outputtet), bruger vi ofte **softmax** funktionen &sigma;, og funktionen *f* bliver til *f(x)=&sigma;(wx+b)*
 
-I definitionen af *f* ovenfor kaldes *w* og *b* for **parametre** &theta;=⟨*w,b*⟩. Givet datasættet ⟨**X**,**Y**⟩ kan vi beregne en samlet fejl på hele datasættet som en funktion af parametrene &theta;.
+I definitionen af *f* ovenfor *w* og *b* kaldes **parametre** &theta;=⟨*w,b*⟩. Givet datasættet ⟨**X**,**Y**⟩, kan vi beregne en samlet fejl på hele datasættet som en funktion af parametrene &theta;.
 
 > ✅ **Målet med træning af neurale netværk er at minimere fejlen ved at variere parametrene &theta;**
 
-## Gradient Descent Optimering
+## Optimering med gradientnedstigning
 
-Der findes en velkendt metode til funktionsoptimering kaldet **gradient descent**. Ideen er, at vi kan beregne en afledt (i det flerdimensionale tilfælde kaldet **gradient**) af tab-funktionen med hensyn til parametrene og variere parametrene på en måde, så fejlen mindskes. Dette kan formaliseres som følger:
+Der findes en velkendt metode til funktionsoptimering, som kaldes **gradientnedstigning**. Idéen er, at vi kan beregne en afledt (som i det flerdimensionale tilfælde kaldes **gradienten**) af tabsfunktionen med hensyn til parametrene og variere parametrene på en sådan måde, at fejlen bliver mindre. Dette kan formaliseres på følgende måde:
 
-* Initialiser parametrene med nogle tilfældige værdier w<sup>(0)</sup>, b<sup>(0)</sup>
+* Initialisér parametrene med nogle tilfældige værdier for w<sup>(0)</sup>, b<sup>(0)</sup>
 * Gentag følgende trin mange gange:
     - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
     - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Under træningen skal optimeringstrinene beregnes med hensyn til hele datasættet (husk, at tabet beregnes som en sum gennem alle træningsprøver). I praksis tager vi dog små dele af datasættet, kaldet **minibatches**, og beregner gradienter baseret på et delmængde af data. Fordi delmængden vælges tilfældigt hver gang, kaldes denne metode **stochastic gradient descent** (SGD).
+Under træningen skal optimeringstrinnene beregnes ud fra hele datasættet (husk, at tabet beregnes som en sum over alle træningseksempler). I praksis bruger vi dog små dele af datasættet, som kaldes **minibatches**, og beregner gradienter ud fra et delmængde af dataene. Da delmængden udvælges tilfældigt hver gang, kaldes metoden **stokastisk gradientnedstigning** (SGD).
 
-## Multi-Layered Perceptrons og Backpropagation
+## Flere lag i perceptroner og backpropagation
 
-Et enlaget netværk, som vi har set ovenfor, er i stand til at klassificere lineært adskillelige klasser. For at bygge en rigere model kan vi kombinere flere lag i netværket. Matematisk betyder det, at funktionen *f* får en mere kompleks form og beregnes i flere trin:
+Et netværk med ét lag kan, som vi har set ovenfor, klassificere lineært adskillelige klasser. For at opbygge en mere avanceret model kan vi kombinere flere lag i netværket. Matematisk betyder det, at funktionen *f* får en mere kompleks form og beregnes i flere trin:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
 * z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
 * f = &sigma;(z<sub>2</sub>)
 
-Her er &alpha; en **ikke-lineær aktiveringsfunktion**, &sigma; er en softmax-funktion, og parametrene er &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Her er &alpha; en **ikke-lineær aktiveringsfunktion**, &sigma; er en softmax-funktion, og parametrene &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Gradient descent-algoritmen forbliver den samme, men det bliver mere udfordrende at beregne gradienter. Ved hjælp af kædereglen for differentiation kan vi beregne afledte som:
+Algoritmen for gradientnedstigning forbliver den samme, men det bliver sværere at beregne gradienterne. Ved hjælp af kædereglen kan vi beregne de afledte som følger:
 
 * &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
 * &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Kædereglen bruges til at beregne afledte af tab-funktionen med hensyn til parametrene.
+> ✅ Kædereglen bruges til at beregne tabsfunktionens afledte med hensyn til parametrene.
 
-Bemærk, at den venstre del af alle disse udtryk er den samme, og derfor kan vi effektivt beregne afledte ved at starte fra tab-funktionen og gå "baglæns" gennem beregningsgrafen. Derfor kaldes metoden til træning af et flerlaget perceptron for **backpropagation**, eller 'backprop'.
+Bemærk, at den del, der står længst til venstre i alle disse udtryk, er den samme, og derfor kan vi effektivt beregne de afledte ved at starte med tabsfunktionen og gå "baglæns" gennem beregningsgrafen. Denne beregning af gradienten kaldes **backpropagation**, eller 'backprop'; en optimizer som f.eks. gradientnedstigning bruger derefter gradienterne til at opdatere parametrene.
 
-<img alt="beregningsgraf" src="../../../../../translated_images/da/ComputeGraphGrad.4626252c0de03507.webp"/>
+<img alt="compute graph" src="../../../../../translated_images/da/ComputeGraphGrad.4626252c0de03507.webp"/>
 
-> Image by [Dmitry Soshnikov](http://soshnikov.com)
+> Billede af [Dmitry Soshnikov](http://soshnikov.com)
 
-> ✅ Vi vil dække backpropagation meget mere detaljeret i vores notebook-eksempel.  
+> ✅ Vi gennemgår backprop i meget større detaljer i vores notebookeksempel.  
 
 ## Konklusion
 
-I denne lektion har vi bygget vores eget bibliotek til neurale netværk, og vi har brugt det til en simpel todimensionel klassifikationsopgave.
+I denne lektion har vi bygget vores eget bibliotek til neurale netværk og brugt det til en simpel todimensional klassifikationsopgave.
 
 ## 🚀 Udfordring
 
-I den medfølgende notebook vil du implementere din egen ramme til at bygge og træne flerlagede perceptrons. Du vil kunne se i detaljer, hvordan moderne neurale netværk fungerer.
+I den tilhørende notebook implementerer du din egen ramme til at bygge og træne perceptroner med flere lag. Du får mulighed for at se i detaljer, hvordan moderne neurale netværk fungerer.
 
-Gå videre til [OwnFramework](OwnFramework.ipynb)-notebooken og arbejd dig igennem den.
+Gå videre til [OwnFramework](OwnFramework.ipynb) notebooken, og arbejd dig igennem den.
 
 ## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/8)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-Backpropagation er en almindelig algoritme, der bruges i AI og ML, og det er værd at studere [mere detaljeret](https://wikipedia.org/wiki/Backpropagation)
+Backpropagation er en almindeligt anvendt algoritme inden for AI og ML, som er værd at studere [nærmere](https://wikipedia.org/wiki/Backpropagation)
 
 ## [Opgave](lab/README.md)
 
-I dette laboratorium bliver du bedt om at bruge den ramme, du har konstrueret i denne lektion, til at løse MNIST-håndskrevne cifre klassifikation.
+I denne øvelse skal du bruge den ramme, du byggede i denne lektion, til at løse opgaven med klassifikation af håndskrevne cifre fra MNIST.
 
-* [Instruktioner](lab/README.md)
+* [Vejledning](lab/README.md)
 * [Notebook](lab/MyFW_MNIST.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

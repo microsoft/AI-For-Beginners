@@ -1,36 +1,35 @@
-# Dersleri Çevirerek Katkıda Bulunun
+# Çeviriler
 
-Bu müfredattaki derslerin çevirilerini memnuniyetle karşılıyoruz!
+AI for Beginners'ın tüm çevirileri otomatik olarak [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) tarafından İngilizce kaynak metinden tamamlanır. Bu depodaki dersleri insanlar elle çevirmiyor.
 
-## Yönergeler
+## Lütfen elle değişiklik yapmayın
 
-Her ders klasöründe ve ders tanıtım klasöründe, çevrilmiş markdown dosyalarını içeren klasörler bulunmaktadır.
+Şu konumlarda dosya oluşturmayın, düzenlemeyin, yeniden adlandırmayın, taşımayın veya silmeyin:
 
-> Not: Lütfen kod örneği dosyalarındaki hiçbir kodu çevirmeyin; yalnızca README, ödevler ve sınavlar çevrilmelidir. Teşekkürler!
+- `translations/` ve `translated_images/` depo kökünde.
+- adını taşıyan başka herhangi bir klasör `translations`, `etc/quiz-app/src/assets/translations/`. Bu klasörde ayrıca İngilizce için oluşturulan sınav verileri de bulunur.
+- adında dil kodu bulunan herhangi bir dosya; örneğin `README.ja.md`.
 
-Çevrilmiş dosyalar şu adlandırma kuralını takip etmelidir:
+Çevirmen bu dosyaları İngilizce kaynaktan yeniden oluşturur; bu nedenle elle yapılan bir düzenlemenin üzerine yazılır ve diller arasındaki tutarlılık bozulur. Bu dosyaları değiştiren bir pull request, bu sayfaya yönlendirme yapılarak kapatılır.
 
-**README._[language]_.md**
+## Bunun yerine ne yapmalı?
 
-Burada _[language]_, ISO 639-1 standardına göre iki harfli dil kısaltmasıdır (örneğin, İspanyolca için `README.es.md`, Felemenkçe için `README.nl.md`).
+| Bulduğunuz sorun | Yapmanız gereken |
+|---|---|
+| İngilizce bir derste, not defterinde, ödevde veya sınav sorusunda hata | İngilizce kaynak metni burada bir pull request ile düzeltin. Çeviriler otomatik olarak güncellenir. Bkz. [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Bir dilde yanlış veya doğal olmayan ifade, bozuk biçimlendirme ya da çevrilmemiş metin | Şurada bir sorun kaydı açın: [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) ve **Çeviri geri bildirimi** formunu kullanın. |
+| Yeni bir dil talebi | Azure'da bir sorun kaydı açın/co-op-translator'da ve **Dil desteği talebi** formunu kullanın. Desteklenen [diller](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) orada listelenmiştir. |
+| Sınav uygulamasındaki bir sınav yanlış veya güncel değil | İngilizce kaynak metni düzenleyin `etc/quiz-src/questions-en.txt` ve pull request'te bunu belirtin; böylece bir sorumlu sınav verilerini yeniden oluşturabilir. |
 
-**assignment._[language]_.md**
+## Dersi çeviriler olmadan indirin
 
-README'ler gibi, lütfen ödevleri de çevirin.
+Bu depodaki dosyaların çoğu çevirilerden oluşur. Çeviriler olmadan klonlamak için, [README](../README.md).
 
-**Sınavlar**
+Her dildeki tüm öğrencilere yardımcı olduğunuz için teşekkürler.
 
-1. Çevirinizi, şu adreste bir dosya ekleyerek quiz-app'e ekleyin: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, doğru adlandırma kuralına uygun olarak (en.json, fr.json). **Ancak 'true' veya 'false' kelimelerini yerelleştirmeyin. Teşekkürler!**
+---
 
-2. Quiz-app'in App.vue dosyasındaki açılır listeye dil kodunuzu ekleyin.
-
-3. Quiz-app'in [translations index.js dosyasını](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) düzenleyerek dilinizi ekleyin.
-
-4. Son olarak, çevrilmiş README.md dosyalarınızdaki TÜM sınav bağlantılarını doğrudan çevrilmiş sınavınıza yönlendirecek şekilde düzenleyin: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 şu hale gelir: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**TEŞEKKÜRLER**
-
-Çabalarınızı gerçekten takdir ediyoruz!
-
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

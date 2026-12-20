@@ -1,69 +1,73 @@
 # Segmentasyon
 
-Daha önce, nesneleri *sınır kutuları* tahmin ederek görüntüde bulmamıza olanak tanıyan Nesne Tespiti hakkında bilgi edinmiştik. Ancak, bazı görevlerde yalnızca sınır kutularına değil, daha hassas nesne konumlandırmasına da ihtiyacımız olabilir. Bu görev **segmentasyon** olarak adlandırılır.
+Daha önce, nesnelerin sınırlayıcı kutularını tahmin ederek görüntüdeki konumlarını belirlememizi sağlayan Nesne Algılama konusunu öğrendik *sınırlayıcı kutularını*. Ancak bazı görevlerde yalnızca sınırlayıcı kutularına değil, nesnelerin daha hassas biçimde konumlandırılmasına da ihtiyaç duyarız. Bu göreve  **segmentasyon**.
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ai/quiz/23)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ai/quiz/23)
 
-Segmentasyon, **piksel sınıflandırması** olarak görülebilir; burada görüntünün **her** pikseli için sınıfını tahmin etmemiz gerekir (*arka plan* sınıflardan biri olarak kabul edilir). İki ana segmentasyon algoritması vardır:
+Segmentasyon şu şekilde düşünülebilir: **piksel sınıflandırması**, oysa **her bir** görüntü pikselinin sınıfını tahmin etmemiz gerekir (*arka planın* sınıflardan biri olduğu). İki temel segmentasyon algoritması vardır:
 
-* **Semantik segmentasyon**, yalnızca piksel sınıfını belirtir ve aynı sınıfa ait farklı nesneler arasında ayrım yapmaz.
-* **Örnek segmentasyonu**, sınıfları farklı örneklere ayırır.
+* **Anlamsal segmentasyon** yalnızca piksel sınıfını belirtir ve aynı sınıftaki farklı nesneler arasında ayrım yapmaz
+* **Örnek segmentasyonu** sınıfları farklı örneklere ayırır.
 
-Örneğin örnek segmentasyonunda bu koyunlar farklı nesneler olarak kabul edilir, ancak semantik segmentasyonda tüm koyunlar tek bir sınıf olarak temsil edilir.
+Örneğin, örnek segmentasyonunda bu koyunlar farklı nesnelerdir; anlamsal segmentasyonda ise tüm koyunlar tek bir sınıfla temsil edilir.
 
-<img src="../../../../../translated_images/tr/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="../../../../../translated_images/tr/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
 
-> Görsel [bu blog yazısından](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50) alınmıştır.
+> Görselin kaynağı: [bu blog yazısı](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
-Segmentasyon için farklı sinir ağları mimarileri vardır, ancak hepsi aynı yapıya sahiptir. Bir bakıma, daha önce öğrendiğiniz otomatik kodlayıcıya benzer, ancak burada amacımız orijinal görüntüyü değil, bir **maske**yi deşifre etmektir. Bu nedenle, bir segmentasyon ağı şu parçalardan oluşur:
+Segmentasyon için farklı sinir ağı mimarileri vardır, ancak hepsi aynı yapıya sahiptir. Bir bakıma, daha önce öğrendiğiniz otomatik kodlayıcıya benzer; ancak amacımız özgün görüntüyü parçalarına ayırmak değil, bir **maske**. Bu nedenle bir segmentasyon ağı şu bölümlerden oluşur:
 
-* **Kodlayıcı**, giriş görüntüsünden özellikler çıkarır.
-* **Kod Çözücü**, bu özellikleri sınıfların sayısına karşılık gelen aynı boyutta ve kanallara sahip bir **maske görüntüsüne** dönüştürür.
+* **Kodlayıcı** giriş görüntüsünden özellikleri çıkarır
+* **Kod çözücü** bu özellikleri, **maske görüntüsüne**, dönüştürür; bu görüntü, sınıf sayısına karşılık gelen kanal sayısına ve girişle aynı boyuta sahiptir.
 
-<img src="../../../../../translated_images/tr/segm.92442f2cb42ff4fa.webp" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="../../../../../translated_images/tr/segm.92442f2cb42ff4fa.webp" width="80%">
 
-> Görsel [bu yayından](https://arxiv.org/pdf/2001.05566.pdf) alınmıştır.
+> Görselin kaynağı: [bu yayın](https://arxiv.org/pdf/2001.05566.pdf)
 
-Segmentasyon için kullanılan kayıp fonksiyonunu özellikle belirtmeliyiz. Klasik otomatik kodlayıcılar kullanıldığında, iki görüntü arasındaki benzerliği ölçmemiz gerekir ve bunu yapmak için ortalama kare hata (MSE) kullanılabilir. Segmentasyonda, hedef maske görüntüsündeki her piksel sınıf numarasını (üçüncü boyut boyunca tek-sıcak-kodlanmış) temsil eder, bu nedenle sınıflandırma için özel kayıp fonksiyonları kullanmamız gerekir - tüm pikseller üzerinde ortalaması alınmış çapraz-entropy kaybı. Maske ikili ise - **ikili çapraz-entropy kaybı** (BCE) kullanılır.
+Segmentasyonda kullanılan kayıp fonksiyonundan özellikle söz etmeliyiz. Klasik otomatik kodlayıcıları kullanırken iki görüntü arasındaki benzerliği ölçmemiz gerekir; bunun için ortalama kare hatasını (MSE) kullanabiliriz. Segmentasyonda, hedef maske görüntüsündeki her piksel sınıf numarasını temsil eder ve bu numara (üçüncü boyut boyunca one-hot kodlamasıyla gösterilir), bu nedenle sınıflandırmaya özgü kayıp fonksiyonlarını, yani tüm pikseller üzerinden ortalaması alınan çapraz entropi kaybını kullanmamız gerekir. Maske ikiliyse **ikili çapraz entropi kaybı** (BCE) kullanılır.
 
-> ✅ Tek-sıcak kodlama, bir sınıf etiketini sınıf sayısına eşit uzunlukta bir vektöre kodlama yöntemidir. Bu teknik hakkında daha fazla bilgi için [bu makaleye](https://datagy.io/sklearn-one-hot-encode/) göz atın.
+> ✅ One-hot kodlama, bir sınıf etiketini sınıf sayısına eşit uzunlukta bir vektöre kodlama yöntemidir. Şu yazıya göz atın: [bu makale](https://datagy.io/sklearn-one-hot-encode/) , bu teknik hakkında bilgi veriyor.
 
-## Tıbbi Görüntüleme için Segmentasyon
+## Tıbbi Görüntülemede Segmentasyon
 
-Bu derste, tıbbi görüntülerde insan nevilerini (ben olarak da bilinir) tanımak için bir ağı eğiterek segmentasyonu uygulamada göreceğiz. Görüntü kaynağı olarak <a href="https://www.fc.up.pt/addi/ph2%20database.html">PH<sup>2</sup> Veritabanı</a> kullanılacaktır. Bu veri seti, üç sınıfa ait 200 görüntü içerir: tipik nevüs, atipik nevüs ve melanom. Tüm görüntüler ayrıca nevüsü çevreleyen bir **maske** içerir.
+Bu derste, ağı insan benlerini tanıyacak şekilde eğiterek segmentasyonu uygulamalı olarak göreceğiz (nevüs olarak da bilinir) tıbbi görüntülerde. Görüntülerin kaynağı, [Mendonça ve çalışma arkadaşlarının 2013 tarihli makalesinde](https://doi.org/10.1109/EMBC.2013.6610779)açıklanan PH² dermoskopik görüntü veri tabanıdır. Önceki arşiv bağlantısı artık kullanılamıyor; güncel ve yetkili bir indirme bağlantısı ile kullanım koşulları doğrulanmadı. Devam etmeden önce iki not defterindeki veri kümesi kurulum notuna bakın. Bu veri kümesi üç sınıftan 200 görüntü içerir: tipik nevüs, atipik nevüs ve melanom. Tüm görüntülerde ayrıca nevüsü çevreleyen bir **maske** bulunur.
 
-> ✅ Bu teknik özellikle bu tür tıbbi görüntüleme için uygundur, ancak başka hangi gerçek dünya uygulamalarını hayal edebilirsiniz?
+> ✅ Bu teknik, bu tür tıbbi görüntüleme için özellikle uygundur; peki gerçek dünyada başka hangi uygulamalarda kullanılabileceğini düşünüyorsunuz?
 
 <img alt="navi" src="../../../../../translated_images/tr/navi.2f20b727910110ea.webp"/>
 
-> Görsel PH<sup>2</sup> Veritabanından alınmıştır.
+> PH görüntüsü<sup>2</sup> veri tabanından
 
 Herhangi bir nevüsü arka planından ayırmak için bir model eğiteceğiz.
 
-## ✍️ Alıştırmalar: Semantik Segmentasyon
+## ✍️ Alıştırmalar: Anlamsal Segmentasyon
 
-Aşağıdaki not defterlerini açarak farklı semantik segmentasyon mimarileri hakkında daha fazla bilgi edinin, bunlarla çalışma pratiği yapın ve uygulamada nasıl çalıştıklarını görün.
+Farklı anlamsal segmentasyon mimarileri hakkında daha fazla bilgi edinmek, bunlarla çalışmayı denemek ve uygulamadaki hâllerini görmek için aşağıdaki not defterlerini açın.
 
-* [Semantik Segmentasyon Pytorch](SemanticSegmentationPytorch.ipynb)
-* [Semantik Segmentasyon TensorFlow](SemanticSegmentationTF.ipynb)
+* [Semantic Segmentation Pytorch](SemanticSegmentationPytorch.ipynb)
+* [Semantic Segmentation TensorFlow](SemanticSegmentationTF.ipynb)
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ai/quiz/24)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ai/quiz/24)
 
 ## Sonuç
 
-Segmentasyon, görüntü sınıflandırması için çok güçlü bir tekniktir ve sınır kutularının ötesine geçerek piksel düzeyinde sınıflandırma sağlar. Tıbbi görüntüleme gibi birçok uygulamada kullanılan bir tekniktir.
+Segmentasyon, sınırlayıcı kutuların ötesine geçerek piksel düzeyinde sınıflandırma yapmamızı sağlayan, görüntü sınıflandırması için çok güçlü bir tekniktir. Tıbbi görüntüleme de dâhil olmak üzere birçok uygulamada kullanılır.
 
-## 🚀 Meydan Okuma
+## 🚀 Meydan okuma
 
-Vücut segmentasyonu, insan görüntüleriyle yapabileceğimiz yaygın görevlerden sadece biridir. Diğer önemli görevler arasında **iskelet tespiti** ve **poz tespiti** bulunur. [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) kütüphanesini deneyerek poz tespitinin nasıl kullanılabileceğini görün.
+Vücut segmentasyonu, insan görüntülerinde yapabileceğimiz yaygın görevlerden yalnızca biridir. Diğer önemli görevler arasında **iskelet algılama** ve **poz algılama**. bulunur. Poz algılamanın nasıl kullanılabileceğini görmek için [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) kütüphanesini deneyin.
 
-## İnceleme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-Bu [Wikipedia makalesi](https://wikipedia.org/wiki/Image_segmentation), bu tekniğin çeşitli uygulamaları hakkında iyi bir genel bakış sunar. Bu alandaki Örnek segmentasyonu ve Panoptik segmentasyon alt alanları hakkında kendi başınıza daha fazla bilgi edinin.
+Bu [Wikipedia makalesi](https://wikipedia.org/wiki/Image_segmentation) bu tekniğin çeşitli uygulamalarına dair iyi bir genel bakış sunuyor. Bu araştırma alanındaki Örnek Segmentasyonu ve Panoptik Segmentasyon alt alanları hakkında kendi başınıza daha fazla bilgi edinin.
 
 ## [Ödev](lab/README.md)
 
-Bu laboratuvarda, Kaggle'dan [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) kullanarak **insan vücudu segmentasyonu** deneyin.
+Bu laboratuvar çalışmasında, **insan vücudu segmentasyonunu** şu veri kümesini kullanarak deneyin: [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) Kaggle'dan.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

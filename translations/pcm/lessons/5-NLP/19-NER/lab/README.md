@@ -4,11 +4,11 @@ Lab Assignment wey come from [AI for Beginners Curriculum](https://github.com/mi
 
 ## Task
 
-For dis lab, you go train named entity recognition model wey go sabi medical terms.
+For dis lab, you need train model wey go recognize named entities for medical terms.
 
-## The Dataset
+## Di Dataset
 
-To train NER model, we need dataset wey dem don label well well with medical entities. [BC5CDR dataset](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) get labeled diseases and chemicals entities wey dem collect from more than 1500 papers. You fit download di dataset after you register for dia website.
+To train NER model, we need dataset wey dem label properly with medical entities. [BC5CDR dataset](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) get diseases and chemical entities wey dem label from more than 1500 papers. You fit download di dataset afta you register for their website.
 
 BC5CDR Dataset dey look like dis:
 
@@ -21,34 +21,34 @@ BC5CDR Dataset dey look like dis:
 ...
 ```
 
-For dis dataset, di first two lines na di paper title and abstract, and after dat, you go see di individual entities, with di beginning and end positions inside di title+abstract block. Apart from di entity type, you go also get di ontology ID of di entity inside one medical ontology.
+For dis dataset, di first two lines get paper title and abstract, then individual entities dey follow, with their beginning and ending positions inside di title+abstract block. Apart from di entity type, you also get di ontology ID of dis entity inside some medical ontology.
 
-You go need write Python code wey go convert dis into BIO encoding.
+You go need write some Python code to change dis into BIO encoding.
 
-## The Network
+## Di Network
 
-Di first try for NER fit use LSTM network, like di example wey you don see for di lesson. But for NLP tasks, [transformer architecture](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), and especially [BERT language models](https://en.wikipedia.org/wiki/BERT_(language_model)) dey show better results. Pre-trained BERT models sabi di general structure of language, and dem fit fine-tune am for specific tasks with small datasets and low computational costs.
+You fit make your first try at NER with LSTM network, like di example wey you see during di lesson. But for NLP tasks, [transformer architecture](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), and especially [BERT language models](https://en.wikipedia.org/wiki/BERT_(language_model)) dey get much better results. BERT models wey dem train beforehand understand di general structure of language, and dem fit fine-tune am for specific tasks with fairly small datasets and computing costs.
 
-Since we wan use NER for medical scenario, e make sense to use BERT model wey dem don train with medical texts. Microsoft Research don release one pre-trained model wey dem call [PubMedBERT][PubMedBERT] ([publication][PubMedBERT-Pub]), wey dem fine-tune using texts from [PubMed](https://pubmed.ncbi.nlm.nih.gov/) repository.
+Since we plan to use NER for medical work, e make sense to use BERT model wey dem train on medical texts. Microsoft Research don release one model wey dem train beforehand, and dem call am [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (dem bin call am before *PubMedBERT*; check di [publication](https://arxiv.org/abs/2007.15779)). Dem train am from scratch with abstracts from di [PubMed](https://pubmed.ncbi.nlm.nih.gov/) repository.
 
-Di *de facto* standard for training transformer models na [Hugging Face Transformers](https://huggingface.co/) library. E also get repository of community-maintained pre-trained models, including PubMedBERT. To load and use dis model, you just need small lines of code:
+Di *de facto* standard wey dem dey use to train transformer models na di [Hugging Face Transformers](https://huggingface.co/) library. E also get repository of models wey community members dey maintain and train beforehand, including BiomedBERT. To load and use dis model, we only need a few lines of code:
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-Dis go give us di `model` itself, wey dem build for token classification task using `classes` number of classes, plus di `tokenizer` object wey fit split input text into tokens. You go need convert di dataset into BIO format, make e follow PubMedBERT tokenization. You fit use [dis Python code](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) as inspiration.
+Dis one give us di `model` self, wey dem build for token classification task wey use `classes` number of classes, plus di `tokenizer` object wey fit split input text into tokens. You go need change di dataset to BIO format, while you dey consider BiomedBERT tokenization. You fit use [dis small piece of Python code](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) as inspiration.
 
-## Takeaway
+## Wetin to Take Away
 
-Dis task dey very close to di kind task wey you fit get if you wan sabi more about large volumes of natural language texts. For our case, we fit use di trained model for [dataset of COVID-related papers](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) and see wetin we fit learn. [Dis blog post](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) and [dis paper](https://www.mdpi.com/2504-2289/6/1/4) dey describe di research wey fit happen on dis corpus of papers using NER.
+Dis task dey very close to di real task wey you fit face if you wan understand large amounts of natural language texts better. For our case, we fit use our trained model on di [dataset of COVID-related papers](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) and see wetin we fit learn from am. [Dis blog post](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) and [dis paper](https://www.mdpi.com/2504-2289/6/1/4) explain di research wey person fit do on dis collection of papers with NER.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even though we dey try make am accurate, abeg make you sabi say automatik transleshion fit get mistake or no dey 100% correct. Di original dokyument wey dey for im native language na di main source wey you go fit trust. For important informashon, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong meaning wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

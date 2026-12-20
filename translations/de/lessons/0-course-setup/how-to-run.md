@@ -1,21 +1,25 @@
-# Wie man den Code ausführt
+# So führst du den Code aus
 
-Dieses Curriculum enthält viele ausführbare Beispiele und Laborübungen, die Sie ausführen möchten. Dafür benötigen Sie die Möglichkeit, Python-Code in Jupyter-Notebooks auszuführen, die als Teil dieses Curriculums bereitgestellt werden. Sie haben mehrere Optionen, um den Code auszuführen:
+Dieser Lehrplan enthält viele ausführbare Beispiele und Übungen, die du ausführen möchtest. Dafür benötigst du die Möglichkeit, Python-Code in Jupyter-Notebooks auszuführen, die Teil dieses Lehrplans sind. Es gibt mehrere Möglichkeiten, den Code auszuführen:
 
-## Lokal auf Ihrem Computer ausführen
+## Lokal auf deinem Computer ausführen
 
-Um den Code lokal auf Ihrem Computer auszuführen, ist eine Python-Installation erforderlich. Eine Empfehlung ist die Installation von **[miniconda](https://conda.io/en/latest/miniconda.html)** – es ist eine eher leichte Installation, die den `conda` Paketmanager für verschiedene Python-**virtuelle Umgebungen** unterstützt.
+Um den Code lokal auf deinem Computer auszuführen, benötigst du eine Python-Installation. Eine Empfehlung ist die Installation von **[miniconda](https://conda.io/en/latest/miniconda.html)** – eine relativ schlanke Installation, die den `conda` Paketmanager zur Verwaltung verschiedener Python- **virtueller Umgebungen**.
 
-Nachdem Sie miniconda installiert haben, klonen Sie das Repository und erstellen eine virtuelle Umgebung, die für diesen Kurs verwendet wird:
+Installiere miniconda, klone anschließend das Repository und erstelle eine virtuelle Umgebung für diesen Kurs:
 
 ```bash
-git clone http://github.com/microsoft/ai-for-beginners
+git clone https://github.com/microsoft/ai-for-beginners
 cd ai-for-beginners
 conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-> **Hinweis für Windows**: Wenn die Erstellung der Umgebung beim Installieren von `gdk-pixbuf` mit einem `UnicodeDecodeError` fehlschlägt, der den `gbk` Codec erwähnt, aktivieren Sie den UTF-8-Modus von Python in Ihrem Terminal und versuchen Sie es erneut. Verwenden Sie die Syntax für das von Ihnen genutzte Terminal:
+Der Kurs verwendet TensorFlow 2.21 mit NumPy 1.26, SciPy 1.13 und pandas 2.2.2. Die `environment.yml` Datei legt Python 3.12 fest, während die Binder-Umgebung 3.11 verwendet. Wenn du stattdessen deine eigene Umgebung erstellst, verwende Python 3.11 oder 3.12, damit alle festgelegten Pakete zusammen installiert werden können.
+
+Einige Lektionen wurden für andere Versionen von TensorFlow oder PyTorch geschrieben; bei einigen steht das in der README-Datei oder im Notebook. Lies solche Hinweise, bevor du zusätzliche Pakete installierst. Wenn eine Lektion andere Versionen benötigt, erstelle dafür eine separate Umgebung, anstatt Pakete in `ai4beg`.
+
+> **Hinweis für Windows**: Wenn die Erstellung der Umgebung bei der Installation von `gdk-pixbuf` mit einem `UnicodeDecodeError` fehlschlägt, das den `gbk` Codec erwähnt, aktiviere den UTF-8-Modus von Python in deinem Terminal und versuche es erneut. Verwende die Syntax für das Terminal, das du gerade nutzt:
 >
 > **PowerShell:**
 >
@@ -24,74 +28,92 @@ conda activate ai4beg
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> **Eingabeaufforderung (`cmd.exe`) oder Anaconda-Eingabeaufforderung:**
+> **Eingabeaufforderung (`cmd.exe`) oder Anaconda Prompt:**
 >
 > ```cmd
 > set PYTHONUTF8=1
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> **Bash, inklusive Git Bash:**
+> **Bash, einschließlich Git Bash:**
 >
 > ```bash
 > export PYTHONUTF8=1
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> Wenn ein fehlgeschlagener Versuch die `ai4beg` Umgebung zurückgelassen hat, deaktivieren Sie sie und entfernen Sie diese Umgebung, bevor Sie es erneut versuchen. Verwenden Sie zuerst `conda deactivate`, wenn eine Umgebung aktiv ist:
+> Wenn ein fehlgeschlagener Versuch die `ai4beg` Umgebung zurückgelassen hat, deaktiviere sie und entferne diese Umgebung, bevor du es erneut versuchst. Verwende `conda deactivate` zuerst, wenn eine Umgebung aktiv ist:
 >
 > ```text
 > conda deactivate
 > conda env remove --name ai4beg
 > ```
 
-### Verwendung von Visual Studio Code mit Python-Erweiterung
+### Visual Studio Code mit der Python-Erweiterung verwenden
 
-Dieses Curriculum wird am besten verwendet, wenn es in [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) mit der [Python-Erweiterung](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) geöffnet wird.
+Öffne den Lehrplan in [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) mit der [Python-Erweiterung](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) und der [Jupyter-Erweiterung](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-> **Hinweis**: Sobald Sie das Verzeichnis klonen und in VS Code öffnen, wird automatisch vorgeschlagen, Python-Erweiterungen zu installieren. Sie müssen auch miniconda wie oben beschrieben installieren.
+Öffne ein Notebook und verwende **Kernel auswählen** in der oberen rechten Ecke, um
+deine `ai4beg` Umgebung auszuwählen. Ein Kernel ist der Python-Prozess, der Notebook-
+Zellen ausführt; wenn du den richtigen auswählst, stehen dir deine installierten Pakete zur Verfügung.
+Sieh dir den [Notebook-Leitfaden für VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) an, wenn die Umgebung nicht angezeigt wird.
 
-> **Hinweis**: Wenn VS Code Ihnen anbietet, das Repository in einem Container neu zu öffnen, sollten Sie dies ablehnen, um die lokale Python-Installation zu verwenden.
+> **Hinweis**: Wenn VS Code vorschlägt, das Repository erneut in einem Container zu öffnen, lehne dies ab, damit die lokale Python-Installation verwendet wird. 
 
-### Verwendung von Jupyter im Browser
+### Jupyter im Browser verwenden
 
-Sie können auch eine Jupyter-Umgebung aus dem Browser auf Ihrem eigenen Computer nutzen. Sowohl klassisches Jupyter als auch JupyterHub bieten eine bequeme Entwicklungsumgebung mit Autovervollständigung, Code-Hervorhebung usw.
+Du kannst Jupyter Notebook oder JupyterLab auch in einem Browser auf deinem eigenen Computer verwenden.
+Beide bieten eine interaktive Umgebung zum Bearbeiten und Ausführen von Notebook-Zellen.
 
-Um Jupyter lokal zu starten, wechseln Sie in das Verzeichnis des Kurses und führen Sie aus:
+Um Jupyter lokal zu starten, aktiviere deine Umgebung mit `conda activate ai4beg`, wechsle in das Kursverzeichnis und führe Folgendes aus:
 
 ```bash
 jupyter notebook
 ```
 oder
 ```bash
-jupyterhub
+jupyter lab
 ```
-Sie können dann zu einer der `.ipynb` Dateien navigieren, sie öffnen und mit der Arbeit beginnen.
+Anschließend kannst du zu einer beliebigen der `.ipynb` Dateien navigieren, sie öffnen und mit der Arbeit beginnen.
 
-### Ausführung im Container
+Führe beim Überprüfen eines Beispiels die Zellen in einem frischen Kernel von oben nach unten aus. Alte Ausgaben zeigen nicht, ob der aktuelle Code funktioniert. Überprüfe den Code, bevor du ihn ausführst, und öffne keine Notebooks oder heruntergeladenen Modelle aus Quellen, denen du nicht vertraust.
 
-Eine Alternative zur Python-Installation wäre die Ausführung des Codes in einem Container. Da unser Repository einen speziellen `.devcontainer` Ordner bereitstellt, der Anweisungen zum Erstellen eines Containers für dieses Repository enthält, bietet VS Code die Möglichkeit, den Code in einem Container neu zu öffnen. Dies erfordert eine Docker-Installation und ist auch komplexer, daher empfehlen wir dies eher erfahrenen Nutzern.
+> **Für Mitwirkende**: Informationen zum Testen von Notebooks und Aufzeichnen der Ergebnisse findest du im [Leitfaden zur Notebook-Ausführung](../../etc/notebook-tests/README.md).
 
-## Ausführung in der Cloud
+### In einem Container ausführen
 
-Wenn Sie Python nicht lokal installieren möchten und Zugriff auf einige Cloud-Ressourcen haben, ist eine gute Alternative, den Code in der Cloud auszuführen. Es gibt verschiedene Möglichkeiten, dies zu tun:
+Eine Alternative zur Python-Installation wäre, den Code in einem Container auszuführen. Da unser Repository einen speziellen `.devcontainer` Ordner enthält, der beschreibt, wie ein Container für dieses Repository erstellt wird, bietet VS Code die Möglichkeit, den Code erneut in einem Container zu öffnen. Dafür muss Docker installiert sein; außerdem ist dies komplexer, weshalb wir diese Option eher erfahrenen Nutzern empfehlen.
 
-* Verwendung von **[GitHub Codespaces](https://github.com/features/codespaces)**, einer virtuellen Umgebung, die für Sie auf GitHub erstellt wird und über eine VS Code-Browseroberfläche zugänglich ist. Wenn Sie Zugriff auf Codespaces haben, können Sie einfach auf die **Code**-Schaltfläche im Repository klicken, einen Codespace starten und sofort loslegen.
-* Verwendung von **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) bietet kostenlose Rechenressourcen in der Cloud für Nutzer wie Sie, um Code auf GitHub auszuprobieren. Es gibt auf der Startseite eine Schaltfläche, um das Repository in Binder zu öffnen – so gelangen Sie schnell auf die Binder-Seite, die einen zugrundeliegenden Container aufbaut und eine Jupyter-Weboberfläche nahtlos für Sie startet.
+## In der Cloud ausführen
 
-> **Hinweis**: Um Missbrauch zu verhindern, hat Binder den Zugriff auf einige Webressourcen gesperrt. Dies kann verhindern, dass Teile des Codes funktionieren, die Modelle und/oder Datensätze aus dem öffentlichen Internet beziehen. Möglicherweise müssen Sie Workarounds finden. Außerdem sind die von Binder bereitgestellten Rechenressourcen ziemlich einfach, daher wird das Training langsam sein, insbesondere in späteren, komplexeren Lektionen.
+Wenn du Python nicht lokal installieren möchtest und Zugriff auf Cloud-Ressourcen hast, ist die Ausführung des Codes in der Cloud eine gute Alternative. Dafür gibt es mehrere Möglichkeiten:
 
-## Ausführung in der Cloud mit GPU
+* Verwende **[GitHub Codespaces](https://github.com/features/codespaces)**, eine virtuelle Umgebung, die auf GitHub für dich erstellt wird und über eine VS Code-Browseroberfläche zugänglich ist. Wenn du Zugriff auf Codespaces hast, kannst du einfach auf die Schaltfläche **Code** im Repository klicken, einen Codespace starten und sofort loslegen.
+* Verwende **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) stellt kostenlose Cloud-Computing-Ressourcen bereit, mit denen du Code auf GitHub ausprobieren kannst. Auf der Startseite gibt es eine Schaltfläche, über die du das Repository in Binder öffnen kannst. Dadurch gelangst du schnell zur Binder-Website, die automatisch einen zugrunde liegenden Container erstellt und eine Jupyter-Weboberfläche startet.
 
-Einige der späteren Lektionen in diesem Curriculum profitieren stark von GPU-Unterstützung. Das Training von Modellen kann zum Beispiel ohne diese sehr langsam sein. Es gibt einige Optionen, denen Sie folgen können, insbesondere wenn Sie Zugang zur Cloud über [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste) oder Ihre Institution haben:
+> **Hinweis**: Binder blockiert den Zugriff auf einige Webressourcen. Daher funktionieren Notebooks, die Modelle oder Datensätze herunterladen, dort möglicherweise nicht. Verwende stattdessen eine kompatible lokale Umgebung oder einen Cloud-Dienst, auf den du Zugriff hast, anstatt zu versuchen, die Einschränkungen zu umgehen. Binder bietet außerdem nur begrenzte Rechenressourcen, sodass das Training in späteren Lektionen langsam sein kann.
 
-* Erstellen Sie eine [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) und verbinden Sie sich über Jupyter damit. Sie können dann das Repository direkt auf die Maschine klonen und mit dem Lernen beginnen. NC-Serie VMs verfügen über GPU-Unterstützung.
+## Mit GPU in der Cloud ausführen
 
-> **Hinweis**: Einige Abonnements, einschließlich Azure for Students, bieten nicht von Haus aus GPU-Unterstützung. Möglicherweise müssen Sie weitere GPU-Kerne über eine technische Supportanfrage anfordern.
+Einige der späteren Lektionen dieses Lehrplans profitieren stark von GPU-Unterstützung. Das Modelltraining kann beispielsweise andernfalls quälend langsam sein. Es gibt einige Möglichkeiten, die du nutzen kannst, insbesondere wenn du über die Cloud Zugriff hast, entweder über [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), oder über deine Einrichtung:
 
-* Erstellen Sie einen [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) und nutzen Sie dort die Notebook-Funktion. [Dieses Video](https://azure-for-academics.github.io/quickstart/azureml-papers/) zeigt, wie man ein Repository in ein Azure ML Notebook klont und es nutzt.
+* Erstelle eine [Data Science Virtual Machine](https://azure.microsoft.com/products/virtual-machines/data-science-virtual-machines/?WT.mc_id=academic-77998-cacaste) und verbinde dich über Jupyter damit. Anschließend kannst du das Repository direkt auf den Computer klonen und mit dem Lernen beginnen. VMs der NC-Serie unterstützen GPUs.
 
-Sie können auch Google Colab verwenden, das einige kostenlose GPU-Unterstützung bietet, und Jupyter-Notebooks dort hochladen, um sie einzeln auszuführen.
+> **Hinweis**: Einige Abonnements, darunter Azure for Students, bieten standardmäßig keine GPU-Unterstützung. Möglicherweise musst du über eine technische Supportanfrage zusätzliche GPU-Kerne anfordern.
+
+* Erstelle einen [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) und verwende dort anschließend die Notebook-Funktion. [Dieses Video](https://azure-for-academics.github.io/quickstart/azureml-papers/) zeigt, wie du ein Repository in ein Azure-ML-Notebook klonst und damit beginnst, es zu verwenden.
+
+Du kannst auch Google Colab verwenden, das kostenlose GPU-Unterstützung bietet, und Jupyter-Notebooks dort hochladen, um sie einzeln auszuführen.
+
+**Bevor du dich auf eine GPU verlässt**
+
+* Die Verfügbarkeit von GPUs hängt von deiner Hardware, den Servicekontingenten und deinem Abonnement ab. Prüfe die Preise und beende Cloud-Computing-Ressourcen, wenn du fertig bist.
+* TensorFlow 2.11 und höher kann auf nativem Windows keine CUDA-GPU verwenden. Verwende WSL2 oder Linux oder führe es auf der CPU aus.
+* Befolge den [TensorFlow-Installationsleitfaden](https://www.tensorflow.org/install/pip) oder den [PyTorch-Installationsauswahl](https://pytorch.org/get-started/locally/) für deine Plattform. Mische keine CUDA-Paketversionen.
+
+## Optional: Extras für Sprachmodelle
+
+Wo Jupyter ausgeführt wird und wo ein Sprachmodell ausgeführt wird, sind zwei getrennte Entscheidungen. Du kannst den Kernkurs auf deinem eigenen Computer absolvieren, ohne ein Azure-Konto, ein Abonnement oder einen Modell-API-Schlüssel zu benötigen. Wenn du zusätzlich zu den Lektionen ein Sprachmodell ausprobieren möchtest, stehen zwei optionale Extras zur Verfügung: [Foundry Local](../X-Extras/X2-FoundryLocal/README.md) führt ein Modell auf deinem Computer aus, und [Microsoft Foundry](../X-Extras/X3-Foundry/README.md) verwendet eine Modellbereitstellung in deinem eigenen Azure-Abonnement, die Kosten verursachen kann.
 
 ---
 

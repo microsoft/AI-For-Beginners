@@ -1,23 +1,27 @@
-# MNIST-Klassifikation mit unserem eigenen Framework
+# Klassifizierung von MNIST mit unserem eigenen Framework
 
-Laboraufgabe aus dem [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboraufgabe aus dem [Lehrplan „KI für Anfänger“](https://github.com/microsoft/ai-for-beginners).
 
 ## Aufgabe
 
-Lösen Sie das MNIST-Problem der handschriftlichen Ziffernklassifikation mithilfe eines 1-, 2- und 3-schichtigen Perzeptrons. Verwenden Sie das neuronale Netzwerk-Framework, das wir in der Lektion entwickelt haben.
+Lösen Sie das Klassifizierungsproblem handschriftlicher Ziffern aus dem MNIST-Datensatz mithilfe eines ein-, zwei- und dreischichtigen Perzeptrons. Verwenden Sie das neuronale Netzwerk-Framework, das wir in der Lektion entwickelt haben.
 
-## Start-Notebook
+## Startnotizbuch
 
-Beginnen Sie das Labor, indem Sie [MyFW_MNIST.ipynb](../../../../../../lessons/3-NeuralNetworks/04-OwnFramework/lab/MyFW_MNIST.ipynb) öffnen.
+Beginnen Sie das Praktikum, indem Sie [MyFW_MNIST.ipynb](MyFW_MNIST.ipynb)
 
 ## Fragen
 
-Versuchen Sie, als Ergebnis dieses Labors die folgenden Fragen zu beantworten:
+Versuchen Sie nach diesem Praktikum, die folgenden Fragen zu beantworten:
 
-- Beeinflusst die Aktivierungsfunktion zwischen den Schichten die Netzwerkleistung?
-- Benötigen wir für diese Aufgabe ein 2- oder 3-schichtiges Netzwerk?
-- Sind während des Trainings des Netzwerks Probleme aufgetreten? Besonders, wenn die Anzahl der Schichten zunahm.
-- Wie verhalten sich die Gewichte des Netzwerks während des Trainings? Sie können den maximalen absoluten Wert der Gewichte im Vergleich zur Epoche plotten, um die Beziehung zu verstehen.
+- Beeinflusst die Aktivierungsfunktion zwischen den Schichten die Leistung des Netzwerks?
+- Benötigen wir für diese Aufgabe ein zwei- oder dreischichtiges Netzwerk?
+- Gab es beim Trainieren des Netzwerks Probleme? Insbesondere, als die Anzahl der Schichten zunahm.
+- Wie verhalten sich die Gewichte des Netzwerks während des Trainings? Sie können den maximalen Absolutwert der Gewichte über die Epochen hinweg darstellen, um den Zusammenhang zu verstehen.
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,10 +1,10 @@
-# Assignment: Transformers
+# Task: Transformers
 
-Try work wit Transformers for HuggingFace! Test some of di scripts wey dem provide to use di different models wey dey for dia site: https://huggingface.co/docs/transformers/run_scripts. Try one of dia datasets, then bring one wey you get from dis curriculum or from Kaggle and see if you fit create interesting texts. Make notebook wey go show wetin you find.
+Try Transformers for HuggingFace! Try some of the scripts wey dem provide to work with the different models wey dey available for their site: https://huggingface.co/docs/transformers/run_scripts. Try one of their datasets, then import one of your own from this curriculum or from Kaggle and see if you fit generate interesting texts. Create one notebook with wetin you find.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey 100% correct. Di original dokyument wey dey for im native language na di main source wey you go trust. For important mata, e better make professional human transleto check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,107 +1,107 @@
 # Reprezentácia znalostí a expertné systémy
 
-![Zhrnutie obsahu symbolickej AI](../../../../translated_images/sk/ai-symbolic.715a30cb610411a6.webp)
+![Prehľad obsahu o symbolickej AI](../../../../translated_images/sk/ai-symbolic.715a30cb610411a6.webp)
 
 > Sketchnote od [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Hľadanie umelej inteligencie je založené na vyhľadávaní znalostí, aby sme porozumeli svetu podobne ako ľudia. Ale ako to urobiť?
+Snaha o umelú inteligenciu vychádza z hľadania znalostí, aby sme svetu porozumeli podobne ako ľudia. Ako sa to však dá dosiahnuť?
 
-## [Prednáškový kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-V počiatočných dňoch AI bola populárna prístup zhora nadol k tvorbe inteligentných systémov (diskutovaný v predchádzajúcej lekcii). Myšlienka bola extrahovať znalosti od ľudí do strojom čitateľnej formy a potom ich používať na automatické riešenie problémov. Tento prístup bol založený na dvoch hlavných myšlienkach:
+V počiatkoch AI bol populárny prístup zhora nadol k vytváraniu inteligentných systémov (o ktorom sme hovorili v predchádzajúcej lekcii) Išlo o extrahovanie znalostí od ľudí do strojovo čitateľnej podoby a ich následné automatické použitie na riešenie problémov. Tento prístup vychádzal z dvoch hlavných myšlienok:
 
 * Reprezentácia znalostí
-* Odvodenie (dedukcia)
+* Usudzovanie
 
 ## Reprezentácia znalostí
 
-Jedným z dôležitých pojmov v symbolickej AI je **znalosť**. Je dôležité rozlíšiť znalosť od *informácie* alebo *dát*. Napríklad môžeme povedať, že knihy obsahujú znalosti, pretože si ich môžeme študovať a stať sa expertom. Avšak to, čo knihy obsahujú, sa vlastne nazýva *dáta*, a čítaním kníh a integráciou týchto dát do nášho modelu sveta meníme tieto dáta na znalosti.
+Jedným z dôležitých pojmov symbolickej AI sú **znalosti**. Je dôležité odlišovať znalosti od *informácií* alebo *údajov*. Možno napríklad povedať, že knihy obsahujú znalosti, pretože ich možno študovať a stať sa odborníkom. To, čo knihy skutočne obsahujú, sa však nazýva *údaje*, a čítaním kníh a začleňovaním týchto údajov do nášho modelu sveta premieňame údaje na znalosti.
 
-> ✅ **Znalosť** je niečo, čo máme v hlave a predstavuje naše pochopenie sveta. Získava sa aktívnym procesom **učenia**, ktorý integruje kúsky informácií, ktoré dostávame, do nášho aktívneho modelu sveta.
+> ✅ **Znalosť** je niečo, čo máme v hlave a čo vyjadruje naše chápanie sveta. Získava sa aktívnym procesom **učenia** , ktorý začleňuje prijaté informácie do nášho aktívneho modelu sveta.
 
-Najčastejšie neformálne definujeme znalosť, ale zladíme ju s inými súvisiacimi pojmami pomocou [DIKW pyramídy](https://en.wikipedia.org/wiki/DIKW_pyramid). Obsahuje nasledujúce pojmy:
+Zvyčajne nedefinujeme znalosti striktne, ale spájame ich s ďalšími súvisiacimi pojmami pomocou [pyramídy DIKW](https://en.wikipedia.org/wiki/DIKW_pyramid). Obsahuje tieto pojmy:
 
-* **Dáta** sú niečo reprezentované vo fyzickej forme, ako je písaný text alebo hovorené slová. Dáta existujú nezávisle od ľudí a môžu byť medzi ľuďmi prenášané.
-* **Informácia** je, ako interpretujeme dáta v hlave. Napríklad keď počujeme slovo *počítač*, máme určitú predstavu, čo to je.
-* **Znalosť** je informácia integrovaná do nášho modelu sveta. Napríklad keď sa naučíme, čo je počítač, začneme mať predstavy o tom, ako funguje, koľko stojí a na čo sa používa. Táto sieť prepojených pojmov tvorí naše znalosti.
-* **Múdrosť** je ešte vyššia úroveň nášho pochopenia sveta a predstavuje *metaznalosť*, napríklad predstavu o tom, kedy a ako používať znalosti.
+* **Údaje** sú niečo zaznamenané na fyzickom nosiči, napríklad ako písaný text alebo hovorené slová. Údaje existujú nezávisle od ľudí a možno ich medzi ľuďmi prenášať.
+* **Informácie** sú spôsob, akým si v mysli vykladáme údaje. Keď napríklad počujeme slovo *počítač*, , máme určitú predstavu o tom, čo to je.
+* **Znalosti** sú informácie začlenené do nášho modelu sveta. Keď sa napríklad dozvieme, čo je počítač, začneme si vytvárať predstavy o tom, ako funguje, koľko stojí a na čo sa dá použiť. Táto sieť navzájom súvisiacich pojmov tvorí naše znalosti.
+* **Múdrosť** je ďalšou úrovňou nášho chápania sveta a predstavuje *metaznalosti*, napríklad určitú predstavu o tom, ako a kedy treba znalosti použiť.
 
-<img src="../../../../translated_images/sk/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/sk/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
-*Obrázok [z Wikipédie](https://commons.wikimedia.org/w/index.php?curid=37705247), autor Longlivetheux - vlastná práca, CC BY-SA 4.0*
+*Obrázok [z Wikipédie](https://commons.wikimedia.org/w/index.php?curid=37705247), Longlivetheux – vlastná práca, CC BY-SA 4.0*
 
-Problém **reprezentácie znalostí** je teda nájsť efektívny spôsob, ako reprezentovať znalosti vo vnútri počítača vo forme dát, aby boli automaticky použiteľné. Dá sa to vidieť ako spektrum:
+Problémom **reprezentácie znalostí** je teda nájsť účinný spôsob, ako reprezentovať znalosti v počítači vo forme údajov, aby sa dali automaticky používať. Možno to znázorniť ako spektrum:
 
 ![Spektrum reprezentácie znalostí](../../../../translated_images/sk/knowledge-spectrum.b60df631852c0217.webp)
 
-> Obrázok od [Dmitryho Soshnikova](http://soshnikov.com)
+> Obrázok od [Dmitrija Soshnikova](http://soshnikov.com)
 
-* Naľavo sú veľmi jednoduché typy reprezentácie znalostí, ktoré môže počítač efektívne používať. Najjednoduchšou je algoritmická reprezentácia, keď je znalosť reprezentovaná počítačovým programom. Toto však nie je najlepší spôsob reprezentácie znalostí, pretože nie je flexibilný. Znalosť v našej hlave často nie je algoritmická.
-* Napravo sú reprezentácie ako prírodný text. Ide o najsilnejšiu formu, no nemožno ich použiť na automatické uvažovanie.
+* Naľavo sú veľmi jednoduché typy reprezentácie znalostí, ktoré počítače dokážu účinne využívať. Najjednoduchšia je algoritmická reprezentácia, pri ktorej sú znalosti vyjadrené počítačovým programom. Nie je to však najlepší spôsob reprezentácie znalostí, pretože nie je flexibilný. Znalosti v našej hlave často nemajú algoritmickú podobu.
+* Napravo sú reprezentácie, ako napríklad prirodzený text. Je to najvýkonnejšia forma, ale nedá sa použiť na automatické usudzovanie.
 
-> ✅ Zamyslite sa, ako reprezentujete znalosti vo svojej hlave a ako ich prevádzate do poznámok. Existuje nejaký formát, ktorý vám pomáha lepšie si zapamätať?
+> ✅ Zamyslite sa na chvíľu nad tým, ako si v hlave reprezentujete znalosti a premieňate ich na poznámky. Existuje nejaký formát, ktorý vám pomáha dobre si ich zapamätať?
 
-## Klasifikácia spôsobov reprezentácie znalostí v počítači
+## Klasifikácia počítačových reprezentácií znalostí
 
-Môžeme klasifikovať rôzne metódy počítačovej reprezentácie znalostí do nasledujúcich kategórií:
+Rôzne metódy počítačovej reprezentácie znalostí môžeme rozdeliť do týchto kategórií:
 
-* **Sieťové reprezentácie** vychádzajú z toho, že máme v hlave sieť prepojených pojmov. Môžeme sa pokúsiť reprodukovať tieto siete ako graf v počítači - takzvanú **sémantickú sieť**.
+* **Sieťové reprezentácie** vychádzajú zo skutočnosti, že v hlave máme sieť navzájom súvisiacich pojmov. Môžeme sa pokúsiť vytvoriť rovnaké siete v podobe grafu v počítači – takzvanej **sémantickej siete**.
 
-1. **Tripletové objekty-atribút-hodnota** alebo **páry atribút-hodnota**. Keďže graf môže byť v počítači reprezentovaný ako zoznam uzlov a hrán, môžeme reprezentovať sémantickú sieť zoznamom tripletov obsahujúcich objekty, atribúty a hodnoty. Napríklad vytvárame nasledujúce tripletové záznamy o programovacích jazykoch:
+1. **Trojice objekt – atribút – hodnota** alebo **dvojice atribút – hodnota**. Keďže graf možno v počítači reprezentovať ako zoznam uzlov a hrán, sémantickú sieť môžeme vyjadriť zoznamom trojíc obsahujúcich objekty, atribúty a hodnoty. Zostavme napríklad nasledujúce trojice týkajúce sa programovacích jazykov:
 
 Objekt | Atribút | Hodnota
--------|---------|--------
-Python | je | Nezadaný-jazyk
-Python | vynálezca | Guido van Rossum
-Python | syntax-bloku | odsadenie
-Nezadaný-jazyk | nemá | definície typov
+-------|-----------|------
+Python | je | Dynamicky typovaný jazyk
+Python | vytvoril | Guido van Rossum
+Python | syntaxa blokov | odsúvanie
+Dynamicky typovaný jazyk | spája | typy s hodnotami za behu programu
 
-> ✅ Zamyslite sa, ako by tripletové zápisy mohli reprezentovať iné typy znalostí.
+> ✅ Zamyslite sa nad tým, ako možno pomocou trojíc reprezentovať iné typy znalostí.
 
-2. **Hierarchické reprezentácie** zdôrazňujú fakt, že často vytvárame hierarchiu objektov v hlave. Napríklad vieme, že kanárik je vták, a všetky vtáky majú krídla. Máme tiež predstavu o farbe kanárika a jeho rýchlosti letu.
+2. **Hierarchické reprezentácie** zdôrazňujú, že si v mysli často vytvárame hierarchiu objektov. Vieme napríklad, že kanárik je vták a že všetky vtáky majú krídla. Vieme si tiež približne predstaviť, akej farby býva kanárik a akou rýchlosťou lieta.
 
-   - **Reprezentácia rámcov** je založená na reprezentácii každého objektu alebo triedy objektov ako **rámca**, ktorý obsahuje **sloty**. Sloty môžu mať prednastavené hodnoty, obmedzenia hodnôt alebo uložené procedúry, ktoré možno zavolať na získanie hodnoty slotu. Všetky rámce tvoria hierarchiu podobne ako hierarchia objektov v objektovo orientovaných programovacích jazykoch.
-   - **Scenáre** sú špeciálnym druhom rámcov, ktoré reprezentujú komplexné situácie vyvíjajúce sa v čase.
+   - **Rámcová reprezentácia** spočíva v reprezentovaní každého objektu alebo triedy objektov ako **rámca** obsahujúceho **sloty**. Sloty môžu mať predvolené hodnoty, obmedzenia hodnôt alebo uložené procedúry, ktoré možno zavolať na získanie hodnoty slotu. Všetky rámce tvoria hierarchiu podobnú hierarchii objektov v objektovo orientovaných programovacích jazykoch.
+   - **Scenáre** sú osobitným druhom rámcov, ktoré reprezentujú zložité situácie, ktoré sa môžu v priebehu času rozvíjať.
 
 **Python**
 
-Slot | Hodnota | Prednastavená hodnota | Interval |
------|---------|------------------------|----------|
-Meno | Python | | |
-Je-typom | Nezadaný-jazyk | | |
-Písanie premenných | | CamelCase | |
-Dĺžka programu | | | 5-5000 riadkov |
-Syntax bloku | Odsadenie | | |
+Slot | Hodnota | Predvolená hodnota | Rozsah |
+-----|-------|---------------|----------|
+Názov | Python | | |
+Je druhom | Dynamicky typovaný jazyk | | |
+Zápis názvov premenných | | CamelCase | |
+Dĺžka programu | | | 5 – 5 000 riadkov |
+Syntax blokov | Odsadenie | | |
 
-3. **Procedurálne reprezentácie** sú založené na reprezentácii znalostí ako zoznamu akcií, ktoré sa môžu vykonať, keď nastane určitá podmienka.
-   - Produkčné pravidlá sú výrazy typu ak-potom, ktoré nám umožňujú vyvodiť závery. Napríklad lekár môže mať pravidlo, že **AK** má pacient vysokú horúčku **ALEBO** vysokú hladinu C-reaktívneho proteínu v krvnom teste, **POTOM** má zápal. Ak spĺňame niektorú z podmienok, môžeme urobiť záver o zápale a použiť ho na ďalšie uvažovanie.
-   - Algoritmy môžu byť považované za inú formu procedurálnej reprezentácie, hoci sa takmer nikdy priamo nepoužívajú v systémoch založených na znalostiach.
+3. **Procedurálne reprezentácie** spočívajú v reprezentovaní znalostí ako zoznamu akcií, ktoré možno vykonať pri výskyte určitej podmienky.
+   - Produkčné pravidlá sú príkazy typu ak – potom, ktoré nám umožňujú vyvodzovať závery. Príklad jednoduchého pravidla môže znieť: **AK** má zviera perie **POTOM** klasifikuj ho ako vtáka. Pravidlá v reálnom svete zvyčajne obsahujú výnimky, preto by ich odborníci mali skontrolovať skôr, než sa na ne systém začne spoliehať.
+   - Algoritmy možno považovať za ďalšiu formu procedurálnej reprezentácie, hoci sa v systémoch založených na znalostiach takmer nikdy nepoužívajú priamo.
 
-4. **Logika** bola pôvodne navrhnutá Aristotelom ako spôsob reprezentácie univerzálnych ľudských znalostí.
-   - Predikatová logika ako matematická teória je príliš bohatá na výpočtovosť, preto sa zvyčajne používa jej podmnožina, napríklad Hornove klauzuly používané v Prologu.
-   - Deskriptívna logika je rodina logických systémov používaných na reprezentáciu a odôvodňovanie o hierarchiách objektov v distribuovaných reprezentáciách znalostí, ako je *sémantický web*.
+4. **Logiku** pôvodne navrhol Aristoteles ako spôsob reprezentácie univerzálnych ľudských znalostí.
+   - Predikátová logika je ako matematická teória príliš bohatá na to, aby sa dala vypočítavať, preto sa zvyčajne používa len jej podmnožina, napríklad Hornove klauzuly používané v jazyku Prolog.
+   - Opisová logika je rodina logických systémov používaných na reprezentáciu a usudzovanie o hierarchiách objektov a distribuovaných reprezentáciách znalostí, ako je napríklad *sémantický web*.
 
 ## Expertné systémy
 
-Jedným z prvých úspechov symbolickej AI boli takzvané **expertné systémy** – počítačové systémy navrhnuté tak, aby sa správali ako expert v obmedzenej problémovej oblasti. Boli založené na **znalostnej báze** extrahovanej od jedného alebo viacerých ľudských expertov a obsahovali **odvodzovací modul** vykonávajúci uvažovanie na jej základe.
+Jedným z prvých úspechov symbolickej AI boli takzvané **expertné systémy** – počítačové systémy navrhnuté tak, aby vystupovali ako odborník v určitej obmedzenej problémovej oblasti. Vychádzali zo **znalostnej bázy** vytvorenej z poznatkov jedného alebo viacerých ľudských odborníkov a obsahovali **inferenčný mechanizmus** ktorý nad týmito poznatkami vykonával usudzovanie.
 
-![Ľudská architektúra](../../../../translated_images/sk/arch-human.5d4d35f1bba3ab1c.webp) | ![Systém založený na znalostiach](../../../../translated_images/sk/arch-kbs.3ec5c150b09fa8da.webp)
+![Architektúra človeka](../../../../translated_images/sk/arch-human.5d4d35f1bba3ab1c.webp) | ![Systém založený na znalostiach](../../../../translated_images/sk/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Zjednodušená štruktúra ľudského neurónového systému | Architektúra systému založeného na znalostiach
+Zjednodušená štruktúra ľudskej nervovej sústavy | Architektúra systému založeného na znalostiach
 
-Expertné systémy sú postavené podobne ako ľudský uvažovací systém, ktorý obsahuje **krátkodobú pamäť** a **dlhodobú pamäť**. Podobne v systémoch založených na znalostiach rozlišujeme nasledujúce komponenty:
+Expertné systémy sú vytvorené podľa ľudského systému usudzovania, ktorý obsahuje **krátkodobú pamäť** a **dlhodobú pamäť**. Podobne v systémoch založených na znalostiach rozlišujeme tieto súčasti:
 
-* **Pamäť problému**: obsahuje znalosti o probléme, ktorý sa práve rieši, napríklad teplotu pacienta, krvný tlak, či má zápal alebo nie. Táto znalosť sa nazýva **statická znalosť**, pretože obsahuje momentálny „snímok“ toho, čo práve o probléme vieme – tzv. *stav problému*.
-* **Znalostná báza**: predstavuje dlhodobé znalosti o problémovej oblasti. Je ručne získaná od ľudských expertov a nemení sa počas konzultácií. Keďže nám umožňuje navigovať zo stavu problému do iného, nazýva sa aj **dynamická znalosť**.
-* **Odvodzovací modul**: riadi celý proces vyhľadávania v priestore stavov problému, v prípade potreby kladie používateľovi otázky. Tiež zodpovedá za vyhľadanie správnych pravidiel, ktoré sa majú použiť v danom stave.
+* **Pamäť problému**: obsahuje znalosti o práve riešenom probléme, napríklad teplotu alebo krvný tlak pacienta, či má alebo nemá zápal atď. Tieto znalosti sa nazývajú aj **statické znalosti**, pretože predstavujú aktuálny snímok toho, čo o probléme vieme – takzvaný *stav problému*.
+* **Znalostná báza**: predstavuje dlhodobé znalosti o problémovej oblasti. Odborníci ich získavajú manuálne a nemenia sa pri jednotlivých konzultáciách. Keďže nám umožňuje prechádzať z jedného stavu problému do druhého, nazýva sa aj **dynamické znalosti**.
+* **Inferenčný mechanizmus**: riadi celý proces prehľadávania stavového priestoru problému a v prípade potreby kladie používateľovi otázky. Zodpovedá aj za vyhľadanie správnych pravidiel, ktoré sa majú použiť v jednotlivých stavoch.
 
-Ako príklad si vezmime expertný systém určujúci zviera na základe jeho fyzických vlastností:
+Uvažujme napríklad o nasledujúcom expertnom systéme, ktorý určuje druh zvieraťa na základe jeho fyzických vlastností:
 
-![AND-OR strom](../../../../translated_images/sk/AND-OR-Tree.5592d2c70187f283.webp)
+![Strom AND-OR](../../../../translated_images/sk/AND-OR-Tree.5592d2c70187f283.webp)
 
-> Obrázok od [Dmitryho Soshnikova](http://soshnikov.com)
+> Obrázok od [Dmitrija Soshnikova](http://soshnikov.com)
 
-Tento diagram sa nazýva **AND-OR strom** a je grafickým znázornením množiny produkčných pravidiel. Kreslenie stromu je užitočné na začiatku extrakcie znalostí od experta. Pre reprezentáciu znalostí v počítači je výhodnejšie použiť pravidlá:
+Tento diagram sa nazýva **strom AND-OR**, a graficky znázorňuje súbor produkčných pravidiel. Kreslenie stromu je užitočné na začiatku získavania znalostí od odborníka. Na reprezentáciu znalostí v počítači je praktickejšie používať pravidlá:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-Môžete si všimnúť, že každá podmienka na ľavej strane pravidla aj akcia sú v podstate objekty-atribút-hodnota (OAV) tripletové zápisy. **Pracovná pamäť** obsahuje OAV tripletové zápisy, ktoré zodpovedajú momentálne riešenému problému. **Pravidlový modul** vyhľadáva pravidlá, ktorých podmienka je splnená, a aplikuje ich, čím pridá ďalší triplet do pracovnej pamäte.
+Všimnite si, že každá podmienka na ľavej strane pravidla a akcia v podstate predstavujú trojice objekt – atribút – hodnota, teda (OAV) trojice. **Pracovná pamäť** obsahuje množinu trojíc OAV zodpovedajúcich práve riešenému problému. Modul **pravidiel** vyhľadáva pravidlá, ktorých podmienka je splnená, a uplatňuje ich, čím pridáva do pracovnej pamäte ďalšiu trojicu.
 
-> ✅ Nakreslite si vlastný AND-OR strom na tému, ktorá vás zaujíma!
+> ✅ Vytvorte si vlastný strom AND-OR na tému, ktorá vás zaujíma!
 
-### Dopredné vs. spätne odvodenie
+### Dopredné a spätné usudzovanie
 
-Popísaný proces sa nazýva **dopredné odvodenie**. Začína sa nejakými počiatočnými údajmi o probléme dostupnými v pracovnej pamäti a potom vykonáva nasledujúcu slučku uvažovania:
+Vyššie opísaný proces sa nazýva **dopredné usudzovanie**. Začína sa určitými počiatočnými údajmi o probléme, ktoré sú dostupné v pracovnej pamäti, a potom sa vykonáva tento cyklus usudzovania:
 
-1. Ak je cieľový atribút v pracovnej pamäti – zastav a vyhodnoť výsledok
-2. Vyhľadaj všetky pravidlá, ktorých podmienka je momentálne splnená – získaj **množinu konfliktov** pravidiel.
-3. Vykonaj **riešenie konfliktov** – vyber jedno pravidlo, ktoré sa vykoná v tomto kroku. Existujú rôzne stratégie riešenia konfliktu:
-   - Vybrať prvé použiteľné pravidlo zo znalostnej bázy
-   - Vybrať náhodné pravidlo
-   - Vybrať *špecifickejšie* pravidlo, teda také, ktoré spĺňa najviac podmienok z ľavej strany (LHS)
-4. Aplikuj vybrané pravidlo a vlož nový kúsok znalosti do stavu problému
-5. Opakuj od kroku 1.
+1. Ak sa cieľový atribút nachádza v pracovnej pamäti, zastavte sa a uveďte výsledok
+2. Vyhľadajte všetky pravidlá, ktorých podmienka je momentálne splnená – vytvorte **konfliktnú množinu** pravidiel.
+3. Vykonajte **riešenie konfliktu** – vyberte jedno pravidlo, ktoré sa vykoná v tomto kroku. Existujú rôzne stratégie riešenia konfliktov:
+   - Vyberte prvé použiteľné pravidlo v znalostnej báze
+   - Vyberte náhodné pravidlo
+   - Vyberte *konkrétnejšie* pravidlo, teda také, ktoré spĺňa najviac podmienok na „ľavej strane“ (LHS)
+4. Použite vybrané pravidlo a vložte nový poznatok do stavu problému
+5. Opakujte postup od kroku 1.
 
-V niektorých prípadoch však môžeme chcieť začať s prázdnymi znalosťami o probléme a klásť otázky, ktoré nám pomôžu dospieť k záveru. Napríklad pri lekárskej diagnostike zvyčajne nevykonávame všetky analýzy dopredu, ale robíme ich podľa potreby.
+V niektorých prípadoch však môžeme chcieť začať bez akýchkoľvek znalostí o probléme a klásť otázky, ktoré nám pomôžu dospieť k záveru. Napríklad pri lekárskej diagnostike zvyčajne nevykonávame všetky vyšetrenia ešte pred začatím diagnostikovania pacienta. Vyšetrenia radšej vykonávame vtedy, keď treba prijať rozhodnutie.
 
-Tento proces môžeme modelovať pomocou **spätného odvodenia**. To je riadené **cieľom** – hodnotou atribútu, ktorú chceme nájsť:
+Tento proces možno modelovať pomocou **spätného usudzovania**. Je riadené **cieľom** – hodnotou atribútu, ktorú sa snažíme zistiť:
 
-1. Vyber všetky pravidlá, ktoré môžu dať hodnotu cieľa (t.j. majú cieľ v pravej strane (RHS)) – konfliktný súbor
-1. Ak neexistujú žiadne pravidlá pre daný atribút alebo je pravidlo, ktoré hovorí, že sa má hodnota opýtať používateľa – pýtaj sa, inak:
-1. Použi stratégiu riešenia konfliktov a vyber jedno pravidlo, ktoré budeme používať ako *hypotézu* – pokúsime sa ju dokázať
-1. Rekurzívne opakuj proces pre všetky atribúty v ľavej strane (LHS) pravidla ako ciele
-1. Ak proces kedykoľvek zlyhá – použij iné pravidlo v kroku 3.
+1. Vyberte všetky pravidlá, pomocou ktorých možno získať hodnotu cieľa (t. j. také, v ktorých sa cieľ nachádza na RHS („pravej strane“)) – vznikne konfliktná množina
+1. Ak pre tento atribút neexistujú žiadne pravidlá alebo pravidlo hovorí, že sa máme na hodnotu opýtať používateľa, požiadajte o ňu; v opačnom prípade:
+1. Pomocou stratégie riešenia konfliktov vyberte jedno pravidlo, ktoré použijeme ako *hypotézu* – pokúsime sa ju dokázať
+1. Opakujte tento proces pre všetky atribúty na LHS pravidla a pokúste sa dokázať ich ako ciele
+1. Ak proces v ktoromkoľvek bode zlyhá, v kroku 3 použite iné pravidlo.
 
-> ✅ V ktorých situáciách je dopredné odvodenie vhodnejšie? A ako naopak spätné odvodenie?
+> ✅ V ktorých situáciách je vhodnejšie dopredné usudzovanie? A kedy je vhodnejšie spätné usudzovanie?
 
 ### Implementácia expertných systémov
 
-Expertné systémy možno implementovať rôznymi spôsobmi:
+Expertné systémy možno implementovať pomocou rôznych nástrojov:
 
-* Priamo programovaním v niektorom vyššom programovacom jazyku. Nie je to najlepší nápad, pretože hlavná výhoda znalostného systému je v tom, že znalosti sú oddelené od procesu odvodenia a teoreticky by expert na problémovú doménu mal byť schopný pravidlá tvoriť bez nutnosti rozumeť detailom odvodzovania.
-* Použitím **shellu pre expertné systémy**, teda systému, ktorý je špeciálne navrhnutý na vyplňovanie znalostí pomocou niektorého jazyka reprezentácie znalostí.
+* Priamo ich naprogramovať v nejakom vyššom programovacom jazyku. Nie je to najlepší nápad, pretože hlavnou výhodou systému založeného na znalostiach je oddelenie znalostí od usudzovania a odborník na danú problémovú oblasť by mal mať možnosť písať pravidlá bez toho, aby rozumel podrobnostiam procesu usudzovania
+* Použiť **škrupinu expertného systému**, teda systém špeciálne navrhnutý na dopĺňanie znalostí pomocou jazyka na reprezentáciu znalostí.
 
-## ✍️ Cvičenie: Odvodenie zvieraťa
+## ✍️ Cvičenie: Usudzovanie o zvieratách
 
-Pozrite si [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) ako príklad implementácie dopredného a spätného odvodenia v expertnom systéme.
+Pozrite si [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) s príkladom implementácie expertného systému s dopredným a spätným usudzovaním.
 
-> **Poznámka**: Tento príklad je pomerne jednoduchý a len približuje, ako expertný systém vyzerá. Ak začnete tvoriť taký systém, *inteligentné* správanie si všimnete až pri počte pravidiel okolo 200+. V určitom bode pravidlá nadobudnú príliš veľkú komplexnosť na to, aby ste si ich všetky vedeli zapamätať, a začnete sa pýtať, prečo systém robí jednotlivé rozhodnutia. Dôležitou vlastnosťou znalostných systémov je však to, že môžete vždy *vysvetliť*, ako bolo ktorékoľvek rozhodnutie urobené.
+> **Poznámka**: Tento príklad je pomerne jednoduchý a iba približuje, ako expertný systém vyzerá. Keď začnete taký systém vytvárať, jeho *inteligentné* správanie si všimnete až po dosiahnutí určitého počtu pravidiel, približne 200 alebo viac. V určitom bode sa pravidlá stanú príliš zložitými na to, aby ste si ich všetky udržali v pamäti, a začnete si klásť otázku, prečo systém prijíma určité rozhodnutia. Dôležitou vlastnosťou systémov založených na znalostiach však je, že vždy môžete *vysvetliť* presne, ako sa dospelo ku ktorémukoľvek rozhodnutiu.
 
 ## Ontológie a sémantický web
 
-Na konci 20. storočia vznikla iniciatíva používať reprezentáciu znalostí na označovanie internetových zdrojov tak, aby bolo možné nájsť zdroje, ktoré vyhovujú veľmi špecifickým požiadavkám. Táto iniciatíva sa nazývala **Sémantický web** a spoliehala sa na niekoľko konceptov:
+Koncom 20. storočia vznikla iniciatíva využívať reprezentáciu znalostí na anotovanie internetových zdrojov, aby bolo možné nájsť zdroje zodpovedajúce veľmi konkrétnym požiadavkám. Táto iniciatíva sa nazývala **sémantický web**, a opierala sa o niekoľko pojmov:
 
-- Špeciálna reprezentácia znalostí založená na **[deskriptívnej logike](https://en.wikipedia.org/wiki/Description_logic)** (DL). Je podobná reprezentácii znalostí pomocou rámcov, pretože vytvára hierarchiu objektov s vlastnosťami, ale má formálnu logickú sémantiku a odvodzovanie. Existuje celá rodina DL, ktoré vyvažujú medzi expresívnosťou a algoritmickou zložitosťou odvodenia.
-- Distribuovaná reprezentácia znalostí, kde všetky pojmy majú globálny URI identifikátor, čo umožňuje vytvárať hierarchie znalostí rozprestierajúce sa po internete.
-- Rodina jazykov založených na XML pre opis poznatkov: RDF (Resource Description Framework), RDFS (RDF Schema), OWL (Ontology Web Language).
+- Špeciálna reprezentácia znalostí založená na **[opisových logikách](https://en.wikipedia.org/wiki/Description_logic)** (DL). Podobá sa rámcovej reprezentácii znalostí, pretože vytvára hierarchiu objektov s vlastnosťami, má však formálnu logickú sémantiku a podporuje usudzovanie. Existuje celá rodina opisových logík, ktoré predstavujú kompromis medzi vyjadrovacou schopnosťou a algoritmickou zložitosťou usudzovania.
+- Distribuovaná reprezentácia znalostí, v ktorej sú všetky pojmy reprezentované globálnym identifikátorom nazývaným IRI, čo umožňuje vytvárať hierarchie znalostí presahujúce hranice internetu.
+- Rodina štandardov na opis znalostí: RDF (Resource Description Framework), RDFS (RDF Schema)a OWL (Web Ontology Language). RDF možno zapisovať v niekoľkých textových formátoch, napríklad Turtle a RDF/XML, takže sa neobmedzuje iba na XML.
 
-Kľúčovým konceptom na Semantickom webe je pojem **ontológia**. Označuje explicitnú špecifikáciu problému pomocou nejakej formálnej reprezentácie poznatkov. Najjednoduchšia ontológia môže byť len hierarchia objektov v problémovej oblasti, no zložitejšie ontológie budú obsahovať pravidlá, ktoré sa dajú použiť na odvodenie záverov.
+Jedným zo základných pojmov sémantického webu je pojem **ontológie**. Ide o explicitnú špecifikáciu problémovej oblasti pomocou určitej formálnej reprezentácie znalostí. Najjednoduchšou ontológiou môže byť iba hierarchia objektov v problémovej oblasti, no zložitejšie ontológie obsahujú aj pravidlá, ktoré možno použiť na odvodzovanie.
 
-Na semantickom webe sú všetky reprezentácie založené na trojiciach. Každý objekt a každý vzťah sú jednoznačne identifikované URI. Napríklad, ak chceme vyjadriť fakt, že tento AI kurz vyvinul Dmitry Soshnikov 1. januára 2022 - môžeme použiť nasledujúce trojice:
+RDF ukladá každý fakt ako **trojicu**: subjekt, predikát, objekt. Subjekty a predikáty sa zvyčajne identifikujú pomocou IRI, ktoré vyzerajú ako webové adresy. Objektom môže byť IRI alebo obyčajná hodnota, napríklad dátum. Tieto ilustračné trojice napríklad uvádzajú dátum vytvorenia a tvorcu:
 
-<img src="../../../../translated_images/sk/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/sk/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Tu `http://www.example.com/terms/creation-date` a `http://purl.org/dc/elements/1.1/creator` sú dobre známe a univerzálne akceptované URIs na vyjadrenie pojmov *tvorca* a *dátum vytvorenia*.
+> ✅ Identifikátor `example.com` je ilustračný, nejde o štandardizovaný výraz. Identifikátor tvorcu je výraz zo slovníka Dublin Core.
 
-V zložitejšom prípade, ak chceme definovať zoznam tvorcov, môžeme použiť niektoré dátové štruktúry definované v RDF.
+Trojice RDF pripomínajú trojice objekt – atribút – hodnota z predchádzajúcej časti tejto lekcie, len používajú iné názvy. Subjekt RDF zastáva úlohu predchádzajúceho objektu, predikát úlohu atribútu a objekt RDF úlohu hodnoty.
 
-<img src="../../../../translated_images/sk/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+Ak chceme v zložitejšom prípade definovať zoznam tvorcov, môžeme použiť niektoré dátové štruktúry definované v RDF.
 
-> Diagramy vyššie od [Dmitry Soshnikov](http://soshnikov.com)
+<img src="../../../../translated_images/sk/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-Pokrok pri budovaní Semantického webu bol do istej miery spomalený úspechom vyhľadávačov a techník spracovania prirodzeného jazyka, ktoré umožňujú extrahovať štruktúrované dáta z textu. Avšak v niektorých oblastiach sa stále vyvíjajú významné úsilie na správu ontológií a databáz poznatkov. Niekoľko projektov stojacich za zmienku:
+> Diagramy vyššie vytvoril [Dmitry Soshnikov](http://soshnikov.com)
 
-* [WikiData](https://wikidata.org/) je zbierka strojovo čitateľných znalostných báz spojených s Wikipédiou. Väčšina dát pochádza z Wikipedických *InfoBoxov*, čiastok štruktúrovaného obsahu vo Wikipedických stránkach. WikiData môžete [dotazovať](https://query.wikidata.org/) pomocou jazyka SPARQL, špeciálneho dotazovacieho jazyka pre Semantický web. Tu je ukážkový dotaz, ktorý zobrazuje najpopulárnejšie farby očí medzi ľuďmi:
+Pokrok vo vývoji sémantického webu do istej miery spomalil úspech vyhľadávačov a techník spracovania prirodzeného jazyka, ktoré umožňujú získavať štruktúrované údaje z textu. V niektorých oblastiach sa však stále vynakladá značné úsilie na udržiavanie ontológií a znalostných báz. Za zmienku stojí niekoľko projektov:
+
+* [WikiData](https://wikidata.org/) je zbierka strojovo čitateľných znalostných báz prepojených s Wikipédiou. Väčšina údajov sa získava z *infoboxov*, , čo sú štruktúrované časti obsahu na stránkach Wikipédie. Môžete [vyhľadávať v](https://query.wikidata.org/) Wikidata pomocou jazyka SPARQL, špeciálneho dopytovacieho jazyka pre sémantický web. Tu je príklad dopytu, ktorý zobrazí najobľúbenejšie farby očí u ľudí:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,52 +199,52 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) je ďalší projekt podobný WikiData.
+* [DBpedia](https://www.dbpedia.org/) je ďalší podobný projekt ako WikiData.
 
-> ✅ Ak chcete experimentovať s tvorbou vlastných ontológií alebo otváraním existujúcich, existuje skvelý vizuálny editor ontológií s názvom [Protégé](https://protege.stanford.edu/). Stiahnite si ho, alebo ho používajte online.
+> ✅ Ak chcete experimentovať s tvorbou vlastných ontológií alebo otvárať existujúce, skvelým vizuálnym editorom ontológií je [Protégé](https://protege.stanford.edu/). Stiahnite si ho alebo ho používajte online.
 
-<img src="../../../../translated_images/sk/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/sk/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Webový editor Protégé otvorený s ontológiou rodiny Romanovcov. Screenshot od Dmitry Soshnikov*
+*Editor Web Protégé s otvorenou ontológiou rodiny Romanovovcov. Snímka obrazovky: Dmitry Soshnikov*
 
-## ✍️ Cvičenie: Ontológia rodiny
+## ✍️ Cvičenie: ontológia rodiny
 
 
-Pozrite si [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) ako príklad použitia techník Semantického webu na dedukovanie rodinných vzťahov. Vezmeme rodokmeň reprezentovaný v bežnom formáte GEDCOM a ontológiu rodinných vzťahov a vytvoríme graf všetkých rodinných väzieb pre danú množinu osôb.
+Pozrite si [zošit s ontológiou rodiny](FamilyOntology.ipynb) s príkladom použitia techník sémantického webu na odvodzovanie rodinných vzťahov. Vezmeme rodokmeň zapísaný v bežnom formáte GEDCOM a ontológiu rodinných vzťahov a vytvoríme graf všetkých rodinných vzťahov pre danú skupinu jednotlivcov.
 
 ## Microsoft Concept Graph
 
-Vo väčšine prípadov sú ontológie starostlivo vytvárané ručne. Je však tiež možné ontológie **vydolovať** z nestruktúrovaných údajov, napríklad z textov v prirodzenom jazyku.
+Ontológie sa vo väčšine prípadov vytvárajú starostlivo a ručne. Je však možné aj **odvodzovať** ontológie z neštruktúrovaných údajov, napríklad z textov v prirodzenom jazyku.
 
-Takýto pokus uskutočnil Microsoft Research a vznikol [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+Jeden z takýchto pokusov uskutočnila spoločnosť Microsoft Research a jeho výsledkom bol projekt [Microsoft Concept Graph](https://www.microsoft.com/en-us/research/project/probase/) (Probase).
 
-Je to veľká kolekcia entít zoskupených pomocou dedičnej vzťahovej väzby `is-a`. Umožňuje odpovedať na otázky typu "Čo je Microsoft?" - odpoveďou je niečo ako "spoločnosť s pravdepodobnosťou 0.87 a značka s pravdepodobnosťou 0.75".
+Ide o rozsiahlu zbierku entít zoskupených pomocou vzťahu `is-a` dedenia. Umožňuje odpovedať na otázky typu „Čo je Microsoft?“ – odpoveď môže znieť napríklad „spoločnosť s pravdepodobnosťou 0,87 a značka s pravdepodobnosťou 0,75“.
 
-Graf je dostupný buď ako REST API, alebo ako veľký stiahnuteľný textový súbor, ktorý obsahuje všetky páry entít.
+Pôvodný projekt sprístupnil aj textový súbor dvojíc entít na stiahnutie. Nasledujúce cvičenie namiesto pôvodného rozhrania API Microsoft Concept Graph používa ConceptNet.
 
-## ✍️ Cvičenie: Graf konceptov
+## ✍️ Cvičenie: graf pojmov
 
-Vyskúšajte notebook [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb), aby ste videli, ako môžeme využiť Microsoft Concept Graph na zoskupovanie správ do viacerých kategórií.
+Vyskúšajte [zošit s grafom pojmov](MSConceptGraph.ipynb) a preskúmajte, ako môžu vzťahy v ConceptNete pomôcť rozdeliť spravodajské články do niekoľkých kategórií.
 
 ## Záver
 
-V súčasnosti je umelá inteligencia často považovaná za synonymum pre *Strojové učenie* alebo *Neurónové siete*. Človek však vykazuje aj explicitné uvažovanie, čo je niečo, čo aktuálne neurónové siete neobsluhujú. V reálnych projektoch sa explicitné uvažovanie stále používa na úlohy, ktoré vyžadujú vysvetlenia alebo možnosť kontrolovaným spôsobom modifikovať správanie systému.
+V súčasnosti sa umelá inteligencia často považuje za synonymum *strojového učenia* alebo *neurónových sietí*. Človek však dokáže aj explicitne uvažovať, čo je niečo, s čím si neurónové siete v súčasnosti neporadia. V reálnych projektoch sa explicitné uvažovanie stále používa pri úlohách, ktoré si vyžadujú vysvetlenia alebo možnosť kontrolovane meniť správanie systému.
 
 ## 🚀 Výzva
 
-V notebooku Ontológia rodiny, priradenom k tejto lekcii, je možnosť experimentovať s inými rodinnými vzťahmi. Skúste objaviť nové väzby medzi ľuďmi v rodokmeni.
+V zošite s ontológiou rodiny, ktorý patrí k tejto lekcii, môžete experimentovať s ďalšími rodinnými vzťahmi. Skúste objaviť nové prepojenia medzi ľuďmi v rodokmeni.
 
 ## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samostatné štúdium
 
-Vyhľadajte na internete oblasti, kde sa ľudia snažili kvantifikovať a kódifikovať poznatky. Pozrite sa na Bloomovu taxonómiu a vráťte sa v histórii, aby ste sa dozvedeli, ako ľudia snahou o pochopenie sveta vytvárali svoje predstavy. Prezrite si prácu Linnéa na vytvorenie taxonómie organizmov a všimnite si spôsob, akým Dmitrij Mendelejev vytvoril systém pre popis a zoskupenie chemických prvkov. Aké ďalšie zaujímavé príklady nájdete?
+Preskúmajte na internete oblasti, v ktorých sa ľudia pokúšali kvantifikovať a kodifikovať znalosti. Pozrite si Bloomovu taxonómiu a vráťte sa do minulosti, aby ste zistili, ako sa ľudia snažili porozumieť svetu. Preskúmajte prácu Carla Linného na vytvorení taxonómie organizmov a všimnite si, ako Dmitrij Mendelejev vytvoril spôsob opisu a zoskupovania chemických prvkov. Aké ďalšie zaujímavé príklady nájdete?
 
-**Úloha**: [Vytvorte ontológiu](assignment.md)
+**Zadanie**: [Vytvorte ontológiu](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Originálny dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Neručíme za akékoľvek nedorozumenia alebo nesprávne výklady vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,18 @@
-# Teksto generavimas žodžių lygiu naudojant RNN
+# Žodžių lygmens teksto generavimas naudojant RNN
 
-Laboratorinis darbas iš [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorinė užduotis iš [AI pradedantiesiems mokymo programos](https://github.com/microsoft/ai-for-beginners).
 
 ## Užduotis
 
-Šiame laboratoriniame darbe turite pasirinkti bet kokią knygą ir naudoti ją kaip duomenų rinkinį, kad apmokytumėte teksto generatorių žodžių lygiu.
+Šioje laboratorinėje užduotyje reikia pasirinkti bet kurią knygą ir naudoti ją kaip duomenų rinkinį žodžių lygmens teksto generatoriui mokyti.
 
 ## Duomenų rinkinys
 
-Galite naudoti bet kokią knygą. Daug nemokamų tekstų galite rasti [Project Gutenberg](https://www.gutenberg.org/), pavyzdžiui, čia yra tiesioginė nuoroda į [Alisos nuotykius Stebuklų šalyje](https://www.gutenberg.org/files/11/11-0.txt)) autoriaus Lewis Carroll.
+Galite naudoti bet kurią knygą. Daug nemokamų tekstų galite rasti [Project Gutenberg](https://www.gutenberg.org/), pavyzdžiui, štai tiesioginė nuoroda į [Alisos nuotykiai Stebuklų šalyje](https://www.gutenberg.org/files/11/11-0.txt)) Lewiso Carrollo.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

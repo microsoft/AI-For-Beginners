@@ -1,31 +1,31 @@
 # Úvod do počítačového videnia
 
-[Počítačové videnie](https://wikipedia.org/wiki/Computer_vision) je disciplína, ktorej cieľom je umožniť počítačom získavať vysokú úroveň porozumenia digitálnym obrázkom. Ide o pomerne širokú definíciu, pretože *porozumenie* môže znamenať mnoho rôznych vecí, vrátane nájdenia objektu na obrázku (**detekcia objektov**), pochopenia, čo sa deje (**detekcia udalostí**), opísania obrázku textom alebo rekonštrukcie scény v 3D. Existujú aj špeciálne úlohy týkajúce sa ľudských obrázkov: odhad veku a emócií, detekcia a identifikácia tváre, či odhad 3D pozície, aby sme spomenuli aspoň niektoré.
+[Počítačové videnie](https://wikipedia.org/wiki/Computer_vision) je disciplína, ktorej cieľom je umožniť počítačom získať pokročilé porozumenie digitálnym obrázkom. Je to pomerne široká definícia, pretože *porozumenie* môže znamenať veľa rôznych vecí vrátane nájdenia objektu na obrázku (**detekcia objektov**), pochopenia toho, čo sa deje (**detekcia udalostí**), opisu obrázka textom alebo rekonštrukcie scény v 3D. Existujú aj špeciálne úlohy súvisiace s obrázkami ľudí: odhad veku a emócií, detekcia a identifikácia tvárí a odhad 3D pózy, aby sme vymenovali aspoň niektoré.
 
 ## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ai/quiz/11)
 
 Jednou z najjednoduchších úloh počítačového videnia je **klasifikácia obrázkov**.
 
-Počítačové videnie sa často považuje za odvetvie AI. V súčasnosti sa väčšina úloh počítačového videnia rieši pomocou neurónových sietí. Viac sa dozvieme o špeciálnom type neurónových sietí používaných v počítačovom videní, [konvolučných neurónových sieťach](../07-ConvNets/README.md), v priebehu tejto sekcie.
+Počítačové videnie sa často považuje za odvetvie umelej inteligencie. V súčasnosti sa väčšina úloh počítačového videnia rieši pomocou neurónových sietí. Viac sa dozvieme o špeciálnom type neurónových sietí používaných pri počítačovom videní, ktorými sú [konvolučné neurónové siete](../07-ConvNets/README.md), v tejto časti.
 
-Avšak predtým, než obrázok prejde neurónovou sieťou, v mnohých prípadoch má zmysel použiť niektoré algoritmické techniky na jeho vylepšenie.
+Predtým, ako obrázok odošlete do neurónovej siete, má však v mnohých prípadoch zmysel použiť niektoré algoritmické techniky na jeho vylepšenie.
 
-Existuje niekoľko knižníc v Pythone dostupných na spracovanie obrázkov:
+Na spracovanie obrázkov je k dispozícii niekoľko knižníc pre Python:
 
-* **[imageio](https://imageio.readthedocs.io/en/stable/)** sa dá použiť na čítanie/zapisovanie rôznych formátov obrázkov. Podporuje tiež ffmpeg, užitočný nástroj na konverziu video snímok na obrázky.
-* **[Pillow](https://pillow.readthedocs.io/en/stable/index.html)** (známy aj ako PIL) je o niečo výkonnejší a podporuje aj manipuláciu s obrázkami, ako je morfovanie, úprava palety a ďalšie.
-* **[OpenCV](https://opencv.org/)** je výkonná knižnica na spracovanie obrázkov napísaná v C++, ktorá sa stala *de facto* štandardom pre spracovanie obrázkov. Má pohodlné rozhranie pre Python.
-* **[dlib](http://dlib.net/)** je knižnica v C++, ktorá implementuje mnoho algoritmov strojového učenia, vrátane niektorých algoritmov počítačového videnia. Má tiež rozhranie pre Python a dá sa použiť na náročné úlohy, ako je detekcia tváre a detekcia orientačných bodov na tvári.
+* **[imageio](https://imageio.readthedocs.io/en/stable/)** možno použiť na čítanie/a zapisovanie rôznych formátov obrázkov. Podporuje aj ffmpeg, užitočný nástroj na prevod videosnímok na obrázky.
+* **[Pillow](https://pillow.readthedocs.io/en/stable/index.html)** (známa aj ako PIL) je o niečo výkonnejšia a podporuje aj úpravy obrázkov, napríklad deformovanie, úpravy palety a ďalšie.
+* **[OpenCV](https://opencv.org/)** je výkonná knižnica na spracovanie obrázkov napísaná v jazyku C++, ktorá sa stala *de facto* štandardom na spracovanie obrázkov. Má pohodlné rozhranie pre Python.
+* **[dlib](http://dlib.net/)** je knižnica v jazyku C++, ktorá implementuje mnoho algoritmov strojového učenia vrátane niektorých algoritmov počítačového videnia. Má aj rozhranie pre Python a možno ju použiť na náročné úlohy, ako je detekcia tvárí a ich orientačných bodov.
 
 ## OpenCV
 
-[OpenCV](https://opencv.org/) sa považuje za *de facto* štandard pre spracovanie obrázkov. Obsahuje množstvo užitočných algoritmov implementovaných v C++. OpenCV môžete používať aj z Pythonu.
+[OpenCV](https://opencv.org/) sa považuje za *de facto* štandard na spracovanie obrázkov. Obsahuje množstvo užitočných algoritmov implementovaných v jazyku C++. OpenCV môžete používať aj z Pythonu.
 
-Dobré miesto na učenie sa OpenCV je [tento kurz Learn OpenCV](https://learnopencv.com/getting-started-with-opencv/). V našom učebnom pláne nie je cieľom naučiť sa OpenCV, ale ukázať vám niektoré príklady, kedy ho možno použiť a ako.
+Dobrým miestom, kde sa naučiť pracovať s OpenCV, je [tento kurz Learn OpenCV](https://learnopencv.com/getting-started-with-opencv/). V našom učebnom programe nie je cieľom naučiť sa OpenCV, ale ukázať vám niekoľko príkladov jeho využitia a spôsob, ako ho použiť.
 
 ### Načítanie obrázkov
 
-Obrázky v Pythone môžu byť pohodlne reprezentované pomocou NumPy polí. Napríklad, čiernobiele obrázky s rozmermi 320x200 pixelov by boli uložené v poli 200x320 a farebné obrázky rovnakých rozmerov by mali tvar 200x320x3 (pre 3 farebné kanály). Na načítanie obrázku môžete použiť nasledujúci kód:
+Obrázky možno v Pythone pohodlne reprezentovať ako polia NumPy. Napríklad obrázky v odtieňoch sivej s rozmermi 320 × 200 pixelov by sa uložili do poľa s rozmermi 200 × 320 a farebné obrázky s rovnakými rozmermi by mali tvar 200 × 320 × 3 (pre 3 farebné kanály). Na načítanie obrázka môžete použiť nasledujúci kód:
 
 ```python
 import cv2
@@ -35,78 +35,82 @@ im = cv2.imread('image.jpeg')
 plt.imshow(im)
 ```
 
-Tradične OpenCV používa kódovanie BGR (modrá-zelená-červená) pre farebné obrázky, zatiaľ čo ostatné nástroje v Pythone používajú tradičnejšie RGB (červená-zelená-modrá). Aby obrázok vyzeral správne, musíte ho previesť do farebného priestoru RGB, buď výmenou rozmerov v NumPy poli, alebo zavolaním funkcie OpenCV:
+OpenCV tradične používa kódovanie BGR (modrá-zelená-červená) pre farebné obrázky, zatiaľ čo ostatné nástroje pre Python používajú tradičnejšie kódovanie RGB (červená-zelená-modrá). Aby obrázok vyzeral správne, treba ho previesť do farebného priestoru RGB, a to buď zmenou poradia rozmerov v poli NumPy, alebo zavolaním funkcie OpenCV:
 
 ```python
 im = cv2.cvtColor(im,cv2.COLOR_BGR2RGB)
 ```
 
-Tá istá funkcia `cvtColor` sa dá použiť na vykonanie iných transformácií farebného priestoru, ako je prevod obrázku na čiernobiely alebo na HSV (odtieň-sýtosť-hodnota).
+Rovnakú `cvtColor` funkciu možno použiť aj na ďalšie prevody medzi farebnými priestormi, napríklad na prevod obrázka do odtieňov sivej alebo do farebného priestoru HSV (odtieň-sýtosť-hodnota) .
 
-OpenCV môžete tiež použiť na načítanie videa snímku po snímke - príklad je uvedený v cvičení [OpenCV Notebook](OpenCV.ipynb).
+OpenCV môžete použiť aj na načítanie videosnímok po jednej – príklad nájdete v cvičení [Poznámkový blok OpenCV](OpenCV.ipynb).
 
 ### Spracovanie obrázkov
 
-Predtým, než obrázok prejde neurónovou sieťou, môžete chcieť aplikovať niekoľko krokov predspracovania. OpenCV dokáže mnoho vecí, vrátane:
+Pred odovzdaním obrázka do neurónovej siete možno budete chcieť vykonať niekoľko krokov predspracovania. OpenCV toho dokáže veľa vrátane:
 
-* **Zmenšenia/zväčšenia** obrázku pomocou `im = cv2.resize(im, (320,200),interpolation=cv2.INTER_LANCZOS)`
-* **Rozmazania** obrázku pomocou `im = cv2.medianBlur(im,3)` alebo `im = cv2.GaussianBlur(im, (3,3), 0)`
-* Zmena **jasu a kontrastu** obrázku sa dá vykonať manipuláciou NumPy polí, ako je popísané [v tejto poznámke na Stackoverflow](https://stackoverflow.com/questions/39308030/how-do-i-increase-the-contrast-of-an-image-in-python-opencv).
-* Použitie [prahovania](https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html) zavolaním funkcií `cv2.threshold`/`cv2.adaptiveThreshold`, čo je často výhodnejšie ako úprava jasu alebo kontrastu.
-* Aplikácia rôznych [transformácií](https://docs.opencv.org/4.5.5/da/d6e/tutorial_py_geometric_transformations.html) na obrázok:
-    - **[Afinné transformácie](https://docs.opencv.org/4.5.5/d4/d61/tutorial_warp_affine.html)** môžu byť užitočné, ak potrebujete kombinovať rotáciu, zmenšenie/zväčšenie a skosenie obrázku a poznáte zdrojovú a cieľovú polohu troch bodov na obrázku. Afinné transformácie zachovávajú paralelné čiary.
-    - **[Perspektívne transformácie](https://medium.com/analytics-vidhya/opencv-perspective-transformation-9edffefb2143)** môžu byť užitočné, keď poznáte zdrojové a cieľové polohy štyroch bodov na obrázku. Napríklad, ak urobíte fotografiu obdĺžnikového dokumentu pomocou kamery smartfónu z určitého uhla a chcete vytvoriť obdĺžnikový obrázok samotného dokumentu.
-* Pochopenie pohybu v obrázku pomocou **[optického toku](https://docs.opencv.org/4.5.5/d4/dee/tutorial_optical_flow.html)**.
+* **Zmena veľkosti** obrázka pomocou `im = cv2.resize(im, (320,200),interpolation=cv2.INTER_LANCZOS)`
+* **Rozmazanie** obrázka pomocou `im = cv2.medianBlur(im,3)` alebo `im = cv2.GaussianBlur(im, (3,3), 0)`
+* Zmena **jasu a kontrastu** obrázka sa dá vykonať úpravou polí NumPy, ako je opísané [v tomto príspevku na Stackoverflow](https://stackoverflow.com/questions/39308030/how-do-i-increase-the-contrast-of-an-image-in-python-opencv).
+* Použitie [prahovania](https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html) zavolaním funkcií `cv2.threshold`/`cv2.adaptiveThreshold` , čo je často vhodnejšie než upravovať jas alebo kontrast.
+* Použitie rôznych [transformácií](https://docs.opencv.org/4.5.5/da/d6e/tutorial_py_geometric_transformations.html) na obrázok:
+    - **[Afinné transformácie](https://docs.opencv.org/4.5.5/d4/d61/tutorial_warp_affine.html)** môžu byť užitočné, keď potrebujete na obrázku spojiť otočenie, zmenu veľkosti a skosenie a poznáte zdrojové a cieľové polohy troch bodov na obrázku. Afinné transformácie zachovávajú rovnobežnosť priamok.
+    - **[Perspektívne transformácie](https://medium.com/analytics-vidhya/opencv-perspective-transformation-9edffefb2143)** môžu byť užitočné, keď poznáte zdrojové a cieľové polohy 4 bodov na obrázku. Napríklad keď odfotíte obdĺžnikový dokument fotoaparátom smartfónu z určitého uhla a chcete vytvoriť obdĺžnikový obrázok samotného dokumentu.
+* Pochopenie pohybu vnútri obrázka pomocou **[optického toku](https://docs.opencv.org/4.5.5/d4/dee/tutorial_optical_flow.html)**.
 
 ## Príklady použitia počítačového videnia
 
-V našom [OpenCV Notebook](OpenCV.ipynb) uvádzame niekoľko príkladov, kedy sa počítačové videnie môže použiť na vykonanie konkrétnych úloh:
+V našom [Poznámkovom bloku OpenCV](OpenCV.ipynb)uvádzame niekoľko príkladov úloh, pri ktorých možno použiť počítačové videnie:
 
-* **Predspracovanie fotografie Braillovej knihy**. Zameriavame sa na to, ako môžeme použiť prahovanie, detekciu vlastností, perspektívnu transformáciu a manipuláciu s NumPy na oddelenie jednotlivých Braillových symbolov na ďalšiu klasifikáciu neurónovou sieťou.
+* **Predspracovanie fotografie knihy v Braillovom písme**. Zameriame sa na to, ako pomocou prahovania, detekcie príznakov, perspektívnej transformácie a úprav polí NumPy oddeliť jednotlivé symboly Braillovho písma na následnú klasifikáciu neurónovou sieťou.
 
-![Braillov obrázok](../../../../../translated_images/sk/braille.341962ff76b1bd70.webp) | ![Predspracovaný Braillov obrázok](../../../../../translated_images/sk/braille-result.46530fea020b03c7.webp) | ![Braillove symboly](../../../../../translated_images/sk/braille-symbols.0159185ab69d5339.webp)
+![Obrázok v Braillovom písme](../../../../../translated_images/sk/braille.341962ff76b1bd70.webp) | ![Predspracovaný obrázok v Braillovom písme](../../../../../translated_images/sk/braille-result.46530fea020b03c7.webp) | ![Symboly Braillovho písma](../../../../../translated_images/sk/braille-symbols.0159185ab69d5339.webp)
 ----|-----|-----
 
 > Obrázok z [OpenCV.ipynb](OpenCV.ipynb)
 
-* **Detekcia pohybu vo videu pomocou rozdielu snímok**. Ak je kamera pevná, snímky z kamery by mali byť veľmi podobné. Keďže snímky sú reprezentované ako polia, jednoduchým odčítaním týchto polí pre dve po sebe idúce snímky získame rozdiel pixelov, ktorý by mal byť nízky pre statické snímky a vyšší, keď je v obrázku výrazný pohyb.
+* **Detekcia pohybu vo videu pomocou rozdielu medzi snímkami**. Ak je kamera nehybná, jednotlivé snímky z jej záznamu by si mali byť veľmi podobné. Keďže snímky sú reprezentované ako polia, odčítaním polí dvoch po sebe nasledujúcich snímok získame rozdiel hodnôt pixelov, ktorý by mal byť pri statických snímkach malý a pri výraznom pohybe v obrázku sa zväčší.
 
-![Obrázok video snímok a rozdielov snímok](../../../../../translated_images/sk/frame-difference.706f805491a0883c.webp)
+![Obrázok videosnímok a rozdielov medzi snímkami](../../../../../translated_images/sk/frame-difference.706f805491a0883c.webp)
 
 > Obrázok z [OpenCV.ipynb](OpenCV.ipynb)
 
-* **Detekcia pohybu pomocou optického toku**. [Optický tok](https://docs.opencv.org/3.4/d4/dee/tutorial_optical_flow.html) nám umožňuje pochopiť, ako sa jednotlivé pixely na video snímkach pohybujú. Existujú dva typy optického toku:
+* **Detekcia pohybu pomocou optického toku**. [Optický tok](https://docs.opencv.org/3.4/d4/dee/tutorial_optical_flow.html) nám umožňuje pochopiť, ako sa pohybujú jednotlivé pixely vo videosnímkach. Existujú dva typy optického toku:
 
-   - **Hustý optický tok** vypočíta vektorové pole, ktoré ukazuje, kam sa každý pixel pohybuje.
-   - **Riedky optický tok** je založený na výbere niektorých výrazných vlastností na obrázku (napr. hrany) a budovaní ich trajektórie zo snímky na snímku.
+   - **Hustý optický tok** vypočíta vektorové pole, ktoré pre každý pixel znázorňuje, kam sa pohybuje
+   - **Riedky optický tok** je založený na výbere niekoľkých výrazných príznakov v obrázku (napr. hrán)a sledovaní ich trajektórie od snímky k snímke.
 
 ![Obrázok optického toku](../../../../../translated_images/sk/optical.1f4a94464579a83a.webp)
 
 > Obrázok z [OpenCV.ipynb](OpenCV.ipynb)
 
-## ✍️ Príkladové notebooky: OpenCV [vyskúšajte OpenCV v akcii](OpenCV.ipynb)
+## ✍️ Ukážkové poznámkové bloky: OpenCV [vyskúšať OpenCV v praxi](OpenCV.ipynb)
 
-Poďme urobiť niekoľko experimentov s OpenCV preskúmaním [OpenCV Notebook](OpenCV.ipynb)
+Urobme niekoľko experimentov s OpenCV a preskúmajme [Poznámkový blok OpenCV](OpenCV.ipynb)
 
 ## Záver
 
-Niekedy je možné relatívne zložité úlohy, ako je detekcia pohybu alebo detekcia končekov prstov, vyriešiť čisto pomocou počítačového videnia. Preto je veľmi užitočné poznať základné techniky počítačového videnia a čo knižnice ako OpenCV dokážu.
+Niekedy možno pomerne zložité úlohy, ako je detekcia pohybu alebo detekcia končekov prstov, vyriešiť výhradne pomocou počítačového videnia. Preto je veľmi užitočné poznať základné techniky počítačového videnia a vedieť, čo dokážu knižnice ako OpenCV.
 
 ## 🚀 Výzva
 
-Pozrite si [toto video](https://docs.microsoft.com/shows/ai-show/ai-show--2021-opencv-ai-competition--grand-prize-winners--cortic-tigers--episode-32?WT.mc_id=academic-77998-cacaste) zo série AI show, aby ste sa dozvedeli o projekte Cortic Tigers a o tom, ako vytvorili riešenie založené na blokoch na demokratizáciu úloh počítačového videnia prostredníctvom robota. Urobte si prieskum o ďalších podobných projektoch, ktoré pomáhajú novým záujemcom vstúpiť do tejto oblasti.
+Pozrite si [toto video](https://docs.microsoft.com/shows/ai-show/ai-show--2021-opencv-ai-competition--grand-prize-winners--cortic-tigers--episode-32?WT.mc_id=academic-77998-cacaste) z relácie AI Show, aby ste sa dozvedeli o projekte Cortic Tigers a o tom, ako vytvorili riešenie založené na blokoch, ktoré pomocou robota sprístupňuje úlohy počítačového videnia širšiemu okruhu ľudí. Preskúmajte aj ďalšie podobné projekty, ktoré pomáhajú novým záujemcom začať sa venovať tejto oblasti.
 
 ## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ai/quiz/12)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samostatné štúdium
 
-Prečítajte si viac o optickom toku [v tomto skvelom tutoriáli](https://learnopencv.com/optical-flow-in-opencv/).
+Prečítajte si viac o optickom toku [v tomto skvelom návode](https://learnopencv.com/optical-flow-in-opencv/).
 
-## [Úloha](lab/README.md)
+## [Zadanie](lab/README.md)
 
-V tomto laboratóriu natočíte video s jednoduchými gestami a vaším cieľom bude extrahovať pohyby hore/dole/vľavo/vpravo pomocou optického toku.
+V tomto laboratórnom cvičení použijete video s jednoduchými gestami a vaším cieľom bude pomocou optického toku rozpoznať pohyby nahor,/nadol/doľava/doprava
 
-<img src="../../../../../translated_images/sk/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Snímka pohybu dlane"/>
+<img src="../../../../../translated_images/sk/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Palm Movement Frame"/>
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

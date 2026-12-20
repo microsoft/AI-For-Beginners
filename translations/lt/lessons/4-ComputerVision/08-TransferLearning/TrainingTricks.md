@@ -1,108 +1,108 @@
-# Giluminio mokymosi triukai
+# Giliojo mokymosi mokymo gudrybės
 
-Kadangi neuroniniai tinklai tampa vis gilesni, jų mokymosi procesas tampa vis sudėtingesnis. Viena pagrindinių problemų yra vadinamieji [nykstantys gradientai](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) arba [eksploduojantys gradientai](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Šis įrašas](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) gerai pristato šias problemas.
+Gilėjant neuroniniams tinklams, jų mokymo procesas tampa vis sudėtingesnis. Viena pagrindinių problemų vadinama [nykstančiais gradientais](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) arba [sprogstančiais gradientais](https://deepai.org/machine-learning-glossary-and-terms/exploding-gradient-problem#:~:text=Exploding%20gradients%20are%20a%20problem,updates%20are%20small%20and%20controlled.). [Šiame įraše](https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11) gerai pristatomos šios problemos.
 
-Norint efektyviau mokyti gilius tinklus, galima naudoti keletą metodų.
+Kad giliuosius tinklus būtų galima mokyti efektyviau, galima pasitelkti kelis metodus.
 
-## Vertybių laikymas tinkamame intervale
+## Palaikykite reikšmes tinkamame intervale
 
-Norint, kad skaičiavimai būtų stabilesni, turime užtikrinti, kad visos neuroninio tinklo vertės būtų tinkamo mastelio, paprastai intervale [-1..1] arba [0..1]. Tai nėra labai griežta taisyklė, tačiau plaukiojančių kablelių skaičiavimų esmė tokia, kad skirtingo dydžio reikšmės negali būti tiksliai apdorojamos kartu. Pavyzdžiui, jei sudėsime 10<sup>-10</sup> ir 10<sup>10</sup>, greičiausiai gausime 10<sup>10</sup>, nes mažesnė reikšmė bus "paversta" į tokį patį mastelį kaip ir didesnė, todėl mantisa pranyks.
+Kad skaitiniai skaičiavimai būtų stabilesni, norime užtikrinti, kad visos reikšmės neuroniniame tinkle būtų tinkamo mastelio, paprastai [-1..1] arba [0..1]. Tai nėra labai griežtas reikalavimas, tačiau slankiojo kablelio skaičiavimų ypatybė tokia, kad skirtingo dydžio reikšmių negalima tiksliai apdoroti kartu. Pavyzdžiui, sudėję 10<sup>-10</sup> ir 10<sup>10</sup>, tikriausiai gausime 10<sup>10</sup>, nes mažesnė reikšmė būtų „paversta“ į tokį patį dydžio eilės lygį kaip didesnioji, todėl būtų prarasta mantisė.
 
-Dauguma aktyvacijos funkcijų yra netiesinės apie intervalą [-1..1], todėl prasminga visus įvesties duomenis paversti į intervalą [-1..1] arba [0..1].
+Dauguma aktyvavimo funkcijų turi netiesiškumų ties [-1..1], todėl prasminga visus įvesties duomenis normalizuoti iki [-1..1] arba [0..1] intervalo.
 
-## Pradinė svorių inicializacija
+## Pradinių svorių parinkimas
 
-Idealiu atveju, norime, kad vertės būtų tame pačiame diapazone praėjus per tinklo sluoksnius. Todėl svarbu inicializuoti svorius taip, kad būtų išsaugota vertybių pasiskirstymo forma.
+Idealiu atveju, perėjus per tinklo sluoksnius, reikšmės turėtų išlikti tame pačiame intervale. Todėl svarbu inicializuoti svorius taip, kad būtų išsaugotas reikšmių pasiskirstymas.
 
-Normalusis pasiskirstymas **N(0,1)** nėra gera idėja, nes turint *n* įėjimų, išėjimo standartinis nuokrypis bus *&radic;n*, ir vertės gali išeiti už intervalą [0..1].
+Normalusis skirstinys **N(0,1)** nėra gera mintis, nes jei turime *n* įvesčių, išvesties standartinis nuokrypis bus *&radic;n*, ir reikšmės gali išeiti už [0..1] intervalo.
 
-Dažnai naudojamos šios inicializacijos:
+Dažnai naudojami šie inicializavimo būdai:
 
- * Vienodas pasiskirstymas -- `uniform`
+ * Tolygusis skirstinys -- `uniform`
  * **N(0,1/n)** -- `gaussian`
- * **N(0,1/&radic;n_in)** garantuoja, kad įėjimams su nuliu vidurkiu ir standartiniu nuokrypiu 1 išlieka tas pats vidurkis/standartinis nuokrypis
- * **N(0,&radic;2/(n_in+n_out))** -- vadinamoji **Xavier inicializacija** (`glorot`), kuri padeda signalus išlaikyti diapazone tiek tiesioginiame, tiek atvirkštiniame sklidimo metu
+ * **N(0,1/&radic;n_in)** užtikrina, kad įvesčių vidurkiui esant nuliui, o standartiniam nuokrypiui – 1, toks pats vidurkis/ir standartinis nuokrypis išliks
+ * **N(0,&radic;2/(n_in+n_out))** -- vadinamasis **Xavier inicializavimas** (`glorot`), padedantis išlaikyti signalus reikiamame intervale tiek sklidimo pirmyn, tiek atgal metu
 
-## Paketų normalizavimas
+## Paketinė normalizacija
 
-Net ir su tinkama svorių inicializacija, svoriai gali tapti labai dideli arba maži mokymosi metu, ir tai išves signalus iš tinkamo diapazono. Signalus galima sugrąžinti naudojant vieną iš **normalizavimo** metodų. Nors jų yra keli (svorių normalizavimas, sluoksnio normalizavimas), dažniausiai naudojamas yra paketų normalizavimas.
+Net ir tinkamai inicializavus svorius, mokymo metu jie gali tapti labai dideli arba maži ir išvesti signalus iš tinkamo intervalo. Signalus galime grąžinti į reikiamą intervalą naudodami vieną iš **normalizavimo** metodų. Jų yra keletas (svorių normalizavimas, sluoksnių normalizavimas), tačiau dažniausiai naudojama paketine normalizacija.
 
-Idėja, esanti **paketų normalizavime**, yra įvertinti visas reikšmes per mini paketą ir vykdyti normalizavimą (t. y. atimti vidurkį ir padalyti iš standartinio nuokrypio) remiantis šiomis reikšmėmis. Tai įgyvendinama kaip tinklo sluoksnis, kuris atlieka normalizavimą po svorių taikymo, bet prieš aktyvacijos funkciją. Dėl to dažniausiai matomas aukštesnis galutinis tikslumas ir greitesnis mokymasis.
+Idėja **paketinės normalizacijos** – atsižvelgti į visas mini paketo reikšmes ir jas normalizuoti (t. y. atimti vidurkį ir padalyti iš standartinio nuokrypio) remiantis tomis reikšmėmis. Ji įgyvendinama kaip tinklo sluoksnis, kuris normalizuoja reikšmes pritaikius svorius, bet prieš aktyvavimo funkciją. Dėl to galima tikėtis didesnio galutinio tikslumo ir greitesnio mokymo.
 
-Čia yra [originalus straipsnis](https://arxiv.org/pdf/1502.03167.pdf) apie paketų normalizavimą, [paaiškinimas Wikipedijoje](https://en.wikipedia.org/wiki/Batch_normalization) bei [geras pradedančiųjų tinklaraščio įrašas](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (ir vienas [rusų kalba](https://habrahabr.ru/post/309302/)).
+Štai [originalus straipsnis](https://arxiv.org/pdf/1502.03167.pdf) apie paketinę normalizaciją, [paaiškinimas Vikipedijoje](https://en.wikipedia.org/wiki/Batch_normalization)ir [geras įvadinis tinklaraščio įrašas](https://towardsdatascience.com/batch-normalization-in-3-levels-of-understanding-14c2da90a338) (bei jo versija [rusų kalba](https://habrahabr.ru/post/309302/)).
 
-## Droupautas
+## Neuronų atsitiktinis išjungimas
 
-**Droupautas** yra įdomi technika, kuri mokymo metu pašalina tam tikrą procentą atsitiktinių neuronų. Tai taip pat įgyvendinama kaip sluoksnis su vienu parametru (pašalinamų neuronų procentas, dažniausiai 10%-50%), ir mokymo metu atsitiktiniai įvesties vektoriaus elementai yra nuliniai prieš perduodant kitam sluoksniui.
+**Neuronų atsitiktinis išjungimas** yra įdomus metodas, kai mokymo metu atsitiktinai pašalinama tam tikra dalis neuronų. Jis taip pat įgyvendinamas kaip sluoksnis su vienu parametru (pašalinamų neuronų procentine dalimi, paprastai 10–50 %), o mokymo metu atsitiktiniai įvesties vektoriaus elementai paverčiami nuliais prieš perduodant jį kitam sluoksniui.
 
-Nors tai gali skambėti keistai, galite pamatyti droupauto poveikį MNIST skaitmenų klasifikatoriui [`Dropout.ipynb`](Dropout.ipynb) užrašų knygoje. Tai pagreitina mokymą ir leidžia pasiekti didesnį tikslumą per mažiau mokymosi epochų.
+Nors tai gali skambėti keistai, galite pamatyti, kaip neuronų atsitiktinis išjungimas veikia MNIST skaitmenų klasifikatoriaus mokymą, šiame [`Dropout.ipynb`](Dropout.ipynb) užrašų knygelėje. Jis pagreitina mokymą ir leidžia pasiekti didesnį tikslumą per mažiau mokymo epochų.
 
-Šį efektą galima paaiškinti keliais būdais:
+Šį poveikį galima paaiškinti keliais būdais:
 
- * Jį galima laikyti kaip atsitiktinį smūgį modeliui, kuris išveda optimizaciją iš lokalaus minimumo
- * Jį galima laikyti kaip *implicit model averaging* (netiesioginį modelių vidurkinimą), nes droupauto metu tarsi treniruojamas kiek kitoks modelis
+ * Tai galima laikyti atsitiktiniu modelio sukrėtimu, padedančiu optimizavimui ištrūkti iš lokalaus minimumo
+ * Tai galima laikyti *netiesioginiu modelių vidurkinimu*, nes galima sakyti, kad neuronų atsitiktinio išjungimo metu mokome šiek tiek skirtingą modelį
 
-> *Kai kurie žmonės sako, kad kai girtautas žmogus bando ko nors išmokti, kitą rytą jis tai geriau prisimena nei blaivus žmogus, nes smegenys su kai kurių neuronų sutrikimais bando geriau prisitaikyti suvokti prasmę. Mes niekada nebandėme, ar tai tiesa.*
+> *Kai kurie sako, kad išgėręs žmogus geriau įsimena tai, ko mokosi, nes kitą rytą, palyginti su blaiviu žmogumi, smegenys su sutrikusiai veikiančiais neuronais geriau prisitaiko suvokti prasmę. Niekada patys netikrinome, ar tai tiesa*
 
-## Perpanaudojimo prevencija
+## Apsauga nuo persimokymo
 
-Vienas iš labai svarbių giluminio mokymosi aspektų yra sugebėjimas užkirsti kelią [perpanaudojimui](../../3-NeuralNetworks/05-Frameworks/Overfitting.md). Nors gali būti pagunda naudoti labai galingą neuroninio tinklo modelį, visada turime subalansuoti modelio parametrų skaičių su mokymosi pavyzdžių skaičiumi.
+Vienas iš labai svarbių giliojo mokymosi aspektų – gebėjimas išvengti [persimokymo](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting). Nors gali kilti pagunda naudoti labai galingą neuroninio tinklo modelį, visada turėtume suderinti modelio parametrų skaičių su mokymo pavyzdžių skaičiumi.
 
-> Įsitikinkite, kad suprantate [perpanaudojimo](../../3-NeuralNetworks/05-Frameworks/Overfitting.md) koncepciją, kurią pristatėme anksčiau!
+> Įsitikinkite, kad suprantate anksčiau pristatytą [persimokymo](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting) sąvoką!
 
-Yra keletas būdų užkirsti kelią perpanaudojimui:
+Yra keli būdai, kaip išvengti persimokymo:
 
- * Ankstyvas sustabdymas -- nuolat stebėti klaidą validacijos rinkinyje ir sustabdyti mokymą, kai validacijos klaida pradeda didėti.
- * Aiškus svorių mažinimas / reguliavimas -- pridedant papildomą bausmę nuostolių funkcijai už dideles absoliučias svorių reikšmes, kas padeda išvengti modelio labai nestabilių rezultatų
- * Modelių vidurkinimas -- treniruojant kelis modelius ir vidurkinant rezultatus. Tai padeda sumažinti variaciją.
- * Droupautas (netiesioginis modelių vidurkinimas)
+ * Ankstyvasis stabdymas – nuolat stebima klaida validavimo aibėje ir mokymas stabdomas, kai validavimo klaida pradeda didėti.
+ * Aiškus svorių mažinimas / Reguliarizavimas – prie nuostolio funkcijos pridedama papildoma bauda už dideles absoliučiąsias svorių reikšmes, taip neleidžiant modeliui pateikti labai nestabilių rezultatų
+ * Modelių vidurkinimas – išmokomi keli modeliai, o tada apskaičiuojamas jų rezultatų vidurkis. Tai padeda sumažinti dispersiją.
+ * Neuronų atsitiktinis išjungimas (Netiesioginis modelių vidurkinimas)
 
-## Optimizatoriai / Mokymosi algoritmai
+## Optimizatoriai / Mokymo algoritmai
 
-Kitas svarbus mokymosi aspektas yra pasirinkti tinkamą mokymo algoritmą. Nors klasikinis **gradiento nuolydis** yra racionalus pasirinkimas, jis kartais gali būti per lėtas arba sukelti kitų problemų.
+Kitas svarbus mokymo aspektas – pasirinkti tinkamą mokymo algoritmą. Nors klasikinis **gradiento nusileidimas** yra pagrįstas pasirinkimas, kartais jis gali būti per lėtas arba sukelti kitų problemų.
 
-Giluminiame mokyme mes naudojame **stokastinį gradiento nuolydį** (SGD), kuris taikomas minibachams, atsitiktinai atrinktiems iš mokymo duomenų rinkinio. Svoriai koreguojami pagal šią formulę:
+Giliajame mokymesi naudojame **stochastinį gradiento nusileidimą** (SGD), t. y. gradiento nusileidimą, taikomą atsitiktinai iš mokymo aibės parinktiems mini paketams. Svoriai koreguojami pagal šią formulę:
 
 w<sup>t+1</sup> = w<sup>t</sup> - &eta;&nabla;&lagran;
 
-### Momentumas
+### Inercija
 
-**momentumo SGD** metu išlaikome dalį gradientų iš ankstesnių žingsnių. Tai panašu į situaciją, kai judame inercija, ir gauname smūgį į kitą pusę, trajektorija nesikeičia iš karto, bet saugo dalį pradinių judesių. Čia įvedame kitą vektorių v, kuris atspindi *greitį*:
+Taikant **inercinį SGD**, , išsaugoma dalis ankstesnių žingsnių gradiento. Tai panašu į judėjimą iš inercijos: jei judėdami gauname smūgį kita kryptimi, mūsų trajektorija nepasikeičia iš karto, o išsaugo dalį pradinio judėjimo. Čia įvedame kitą vektorių v, kuris žymi *greitį*:
 
 * v<sup>t+1</sup> = &gamma; v<sup>t</sup> - &eta;&nabla;&lagran;
 * w<sup>t+1</sup> = w<sup>t</sup>+v<sup>t+1</sup>
 
-Čia parametras &gamma; nurodo, kiek atsižvelgiame į inertiją: &gamma;=0 atitinka klasikinį SGD; &gamma;=1 yra grynoji judėjimo lygtis.
+Čia parametras &gamma; nusako, kiek atsižvelgiame į inerciją: &gamma;=0 atitinka klasikinį SGD; &gamma;=1 yra grynoji judėjimo lygtis.
 
 ### Adam, Adagrad ir kt.
 
-Kadangi kiekviename sluoksnyje dauginame signalus iš matricos W<sub>i</sub>, priklausomai nuo ||W<sub>i</sub>||, gradientas gali arba išnykti ir priartėti prie 0, arba nevaldomai augti. Tai yra Exploding/Vanishing Gradients problemos esmė.
+Kadangi kiekviename sluoksnyje signalus dauginame iš tam tikros matricos W<sub>i</sub>, priklausomai nuo ||W<sub>i</sub>||, gradientas gali sumažėti ir priartėti prie 0 arba neribotai didėti. Tai ir yra sprogstančių/arba nykstančių gradientų problemos esmė.
 
-Vienas iš šios problemos sprendimų yra naudoti tik gradiento kryptį lygties formulėje ir ignoruoti absoliučią vertę, t. y.
+Vienas iš šios problemos sprendimų – lygtyje naudoti tik gradiento kryptį ir neatsižvelgti į jo absoliučiąją reikšmę, t. y.
 
 w<sup>t+1</sup> = w<sup>t</sup> - &eta;(&nabla;&lagran;/||&nabla;&lagran;||), kur ||&nabla;&lagran;|| = &radic;&sum;(&nabla;&lagran;)<sup>2</sup>
 
-Šis algoritmas vadinamas **Adagrad**. Kiti su tokia pačia idėja paremti algoritmai: **RMSProp**, **Adam**
+Šis algoritmas vadinamas **Adagrad**. Kiti algoritmai, naudojantys tą pačią idėją: **RMSProp**, **Adam**
 
-> **Adam** laikomas labai efektyviu algoritmu daugeliui pritaikymų, todėl jei nesate tikri, kurį naudoti – rinkitės Adam.
+> **Adam** laikomas labai efektyviu algoritmu daugelyje taikymo sričių, todėl jei nežinote, kurį pasirinkti, rinkitės Adam.
 
-### Gradientų „apkarpymas“ (clipping)
+### Gradiento ribojimas
 
-Gradientų apkarpymas yra minėtos idėjos plėtinys. Kai ||&nabla;&lagran;|| &le; &theta;, laikome originalų gradientą svorio optimizavimui, o kai ||&nabla;&lagran;|| > &theta;, dalijame gradientą iš jo normos. Čia &theta; yra parametras, daugeliu atvejų galime imti &theta;=1 arba &theta;=10.
+Gradiento ribojimas yra pirmiau aprašytos idėjos išplėtimas. Kai ||&nabla;&lagran;|| &le; &theta;, optimizuodami svorius naudojame pradinį gradientą, o kai ||&nabla;&lagran;|| > &theta; – gradientą padalijame iš jo normos. Čia &theta; yra parametras; dažniausiai galime pasirinkti &theta;=1 arba &theta;=10.
 
-### Mokymosi greičio mažinimas
+### Mokymosi spartos mažinimas
 
-Mokymosi sėkmė dažnai priklauso nuo mokymosi parametro &eta;. Logiška manyti, kad didesnės &eta; reikšmės leidžia greičiau mokytis, kas dažnai pageidaujama mokymosi pradžioje, o mažesnės &eta; leidžia geriau tikslinti tinklą vėliau. Todėl daugeliu atvejų norime mažinti &eta; mokymosi metu.
+Mokymo sėkmė dažnai priklauso nuo mokymosi spartos parametro &eta;. Logiška manyti, kad didesnės &eta; reikšmės leidžia mokyti greičiau, o to paprastai norime mokymo pradžioje, o mažesnė &eta; reikšmė leidžia tiksliai suderinti tinklą. Todėl daugeliu atvejų norime mokymo metu mažinti &eta; reikšmę.
 
-Tai galima padaryti dauginant &eta; iš tam tikro skaičiaus (pvz., 0.98) po kiekvienos mokymosi epchos arba naudojant sudėtingesnį **mokymosi greičio tvarkaraštį**.
+Tai galima padaryti padauginant &eta; iš tam tikro skaičiaus (pvz., 0,98) po kiekvienos mokymo epochos arba taikant sudėtingesnį **mokymosi spartos keitimo tvarkaraštį**.
 
-## Skirtingos tinklų architektūros
+## Skirtingos tinklo architektūros
 
-Teisingos tinklo architektūros pasirinkimas jūsų problemai gali būti sudėtingas. Paprastai pasirenkama architektūra, kuri įrodė savo veiksmingumą mūsų specifinei užduočiai (ar panašiai). Štai [geras apžvalginis straipsnis](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) apie neuroninių tinklų architektūras kompiuterinei vizijai.
+Parinkti tinkamą tinklo architektūrą konkrečiai užduočiai gali būti keblu. Paprastai pasirenkame architektūrą, kuri jau pasiteisino sprendžiant konkrečią užduotį (arba panašią užduotį). Štai [gera apžvalga](https://www.topbots.com/a-brief-history-of-neural-network-architectures/) apie kompiuterinės regos neuroninių tinklų architektūras.
 
-> Svarbu pasirinkti tokį modelį, kuris būtų pakankamai galingas turimam mokymosi pavyzdžių kiekiui. Per galingas modelis gali sukelti [perpanaudojimą](../../3-NeuralNetworks/05-Frameworks/Overfitting.md)
+> Svarbu pasirinkti architektūrą, kuri būtų pakankamai galinga turimam mokymo pavyzdžių skaičiui. Pasirinkus pernelyg galingą modelį gali kilti [persimokymas](../../3-NeuralNetworks/05-Frameworks/README.md#overfitting)
 
-Kitas geras būdas būtų naudoti architektūrą, kuri automatiškai prisitaiko prie reikiamo sudėtingumo. Tam tikra prasme, tokie architektūros kaip **ResNet** ir **Inception** yra savaime pritaikomos. [Daugiau apie kompiuterinės vizijos architektūras](../07-ConvNets/CNN_Architectures.md)
+Kitas geras būdas – naudoti architektūrą, kuri automatiškai prisitaiko prie reikiamo sudėtingumo. Tam tikru mastu **ResNet** architektūra ir **Inception** prisitaiko pačios. [Daugiau apie kompiuterinės regos architektūras](../07-ConvNets/CNN_Architectures.md)
 
 ---
 

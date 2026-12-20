@@ -1,123 +1,129 @@
-# Framework per Reti Neurali
+# Framework per reti neurali
 
-Come abbiamo già appreso, per allenare reti neurali in modo efficiente dobbiamo fare due cose:
+Come abbiamo già imparato, per poter addestrare in modo efficiente le reti neurali dobbiamo fare due cose:
 
-* Operare sui tensori, ad esempio moltiplicare, sommare e calcolare alcune funzioni come sigmoid o softmax
-* Calcolare i gradienti di tutte le espressioni, per eseguire l'ottimizzazione tramite discesa del gradiente
+* Operare sui tensori, ad esempio moltiplicarli, sommarli e calcolare alcune funzioni come sigmoid o softmax
+* Calcolare i gradienti di tutte le espressioni, per eseguire l’ottimizzazione tramite discesa del gradiente
 
 ## [Quiz pre-lezione](https://ff-quizzes.netlify.app/en/ai/quiz/9)
 
-Mentre la libreria `numpy` può gestire la prima parte, abbiamo bisogno di un meccanismo per calcolare i gradienti. Nel [nostro framework](../04-OwnFramework/OwnFramework.ipynb) che abbiamo sviluppato nella sezione precedente, abbiamo dovuto programmare manualmente tutte le funzioni derivate all'interno del metodo `backward`, che esegue la retropropagazione. Idealmente, un framework dovrebbe offrirci la possibilità di calcolare i gradienti di *qualsiasi espressione* che possiamo definire.
+Sebbene la `numpy` libreria possa occuparsi della prima parte, ci serve un meccanismo per calcolare i gradienti. Nel [nostro framework](../04-OwnFramework/OwnFramework.ipynb) che abbiamo sviluppato nella sezione precedente, dovevamo programmare manualmente tutte le funzioni derivate all’interno del `backward` metodo, che esegue la retropropagazione. Idealmente, un framework dovrebbe permetterci di calcolare i gradienti di *qualsiasi espressione* che possiamo definire.
 
-Un altro aspetto importante è la capacità di eseguire calcoli su GPU o su altre unità di calcolo specializzate, come [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). L'allenamento di reti neurali profonde richiede *molti* calcoli, e poter parallelizzare questi calcoli su GPU è fondamentale.
+Un altro aspetto importante è poter eseguire calcoli su GPU o su altre unità di calcolo specializzate, come le [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). L’addestramento delle reti neurali profonde richiede *molti* calcoli, ed è molto importante poterli parallelizzare sulle GPU.
 
-> ✅ Il termine 'parallelizzare' significa distribuire i calcoli su più dispositivi.
+> ✅ **Parallelizzare** un calcolo significa eseguire contemporaneamente parti indipendenti, ad esempio su molte unità di elaborazione all’interno di una GPU o su più dispositivi.
 
-Attualmente, i due framework per reti neurali più popolari sono: [TensorFlow](http://TensorFlow.org) e [PyTorch](https://pytorch.org/). Entrambi forniscono un'API di basso livello per operare con tensori sia su CPU che su GPU. Oltre all'API di basso livello, esiste anche un'API di alto livello, chiamata [Keras](https://keras.io/) e [PyTorch Lightning](https://pytorchlightning.ai/) rispettivamente.
+Due framework per reti neurali ampiamente utilizzati sono [TensorFlow](https://www.tensorflow.org/) e [PyTorch](https://pytorch.org/). Entrambi offrono operazioni sui tensori e differenziazione automatica. [Keras](https://keras.io/keras_3/) offre API di livello superiore per la creazione e l’addestramento dei modelli; Keras 3 può usare TensorFlow, PyTorch o JAX come backend. [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/) offre strumenti di addestramento di livello superiore per PyTorch.
 
-API di basso livello | [TensorFlow](http://TensorFlow.org) | [PyTorch](https://pytorch.org/)
-----------------------|-------------------------------------|--------------------------------
-API di alto livello   | [Keras](https://keras.io/)         | [PyTorch Lightning](https://pytorchlightning.ai/)
+API di basso livello | [TensorFlow](https://www.tensorflow.org/) | [PyTorch](https://pytorch.org/)
+--------------|-------------------------------------|--------------------------------
+API di alto livello| [Keras](https://keras.io/) | [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/)
 
-**Le API di basso livello** in entrambi i framework permettono di costruire i cosiddetti **grafi computazionali**. Questo grafo definisce come calcolare l'output (di solito la funzione di perdita) con parametri di input dati, e può essere inviato per il calcolo su GPU, se disponibile. Esistono funzioni per differenziare questo grafo computazionale e calcolare i gradienti, che possono poi essere utilizzati per ottimizzare i parametri del modello.
+> Keras 3 può funzionare anche con PyTorch o JAX, quindi questa tabella mostra l’abbinamento usuale, non l’unico possibile.
 
-**Le API di alto livello** considerano le reti neurali come una **sequenza di strati**, rendendo la costruzione della maggior parte delle reti neurali molto più semplice. L'allenamento del modello di solito richiede la preparazione dei dati e poi la chiamata a una funzione `fit` per svolgere il lavoro.
+**Le API di basso livello** di entrambi i framework consentono di creare i cosiddetti **grafi computazionali**. Questo grafo definisce come calcolare l’output (solitamente la funzione di perdita) a partire dai parametri di input specificati, e può essere eseguito su GPU, se disponibile. Esistono funzioni per differenziare questo grafo computazionale e calcolare i gradienti, che possono poi essere usati per ottimizzare i parametri del modello.
 
-L'API di alto livello consente di costruire reti neurali tipiche molto rapidamente senza preoccuparsi di molti dettagli. Allo stesso tempo, l'API di basso livello offre un controllo molto maggiore sul processo di allenamento, ed è quindi molto utilizzata nella ricerca, quando si lavora con nuove architetture di reti neurali.
+**Le API di alto livello** semplificano la creazione e l’addestramento delle reti neurali. Un modello semplice può essere una sequenza di livelli, mentre i modelli più complessi possono avere diramazioni o livelli condivisi. Keras fornisce un `fit` metodo; altre librerie possono organizzare le proprie interfacce di addestramento in modo diverso.
 
-È anche importante capire che è possibile utilizzare entrambe le API insieme, ad esempio si può sviluppare la propria architettura di strato di rete utilizzando l'API di basso livello, e poi usarla all'interno di una rete più grande costruita e allenata con l'API di alto livello. Oppure si può definire una rete utilizzando l'API di alto livello come una sequenza di strati, e poi utilizzare il proprio ciclo di allenamento di basso livello per eseguire l'ottimizzazione. Entrambe le API utilizzano gli stessi concetti di base e sono progettate per funzionare bene insieme.
+L’API di alto livello consente di creare rapidamente reti neurali tipiche senza preoccuparsi di molti dettagli. Al tempo stesso, l’API di basso livello offre molto più controllo sul processo di addestramento e perciò viene usata spesso nella ricerca, quando si lavora con nuove architetture di reti neurali.
+
+È inoltre importante capire che è possibile usare entrambe le API insieme: ad esempio, si può sviluppare l’architettura di un livello di rete personalizzato con l’API di basso livello e poi usarlo all’interno di una rete più ampia, creata e addestrata con l’API di alto livello. Oppure si può definire una rete con l’API di alto livello come sequenza di livelli e poi usare un ciclo di addestramento personalizzato di basso livello per eseguire l’ottimizzazione. Entrambe le API si basano sugli stessi concetti fondamentali e sono progettate per funzionare bene insieme.
 
 ## Apprendimento
 
-In questo corso, offriamo la maggior parte dei contenuti sia per PyTorch che per TensorFlow. Puoi scegliere il framework che preferisci e seguire solo i notebook corrispondenti. Se non sei sicuro di quale framework scegliere, leggi alcune discussioni online riguardo **PyTorch vs. TensorFlow**. Puoi anche dare un'occhiata a entrambi i framework per ottenere una migliore comprensione.
+In questo corso, offriamo la maggior parte dei contenuti sia per PyTorch sia per TensorFlow. Puoi scegliere il framework che preferisci e seguire solo i notebook corrispondenti. Se non sai quale framework scegliere, leggi alcune discussioni online sul **confronto tra PyTorch e TensorFlow**. Puoi anche dare un’occhiata a entrambi i framework per capirli meglio.
 
-Dove possibile, utilizzeremo le API di alto livello per semplicità. Tuttavia, riteniamo importante capire come funzionano le reti neurali dalle basi, quindi inizialmente lavoreremo con l'API di basso livello e i tensori. Tuttavia, se vuoi iniziare rapidamente e non vuoi dedicare troppo tempo a imparare questi dettagli, puoi saltare questa parte e passare direttamente ai notebook con l'API di alto livello.
+Quando possibile, useremo le API di alto livello per semplicità. Tuttavia, riteniamo importante capire come funzionano le reti neurali dalle basi, quindi all’inizio lavoreremo con l’API di basso livello e con i tensori. Se invece vuoi iniziare subito e non vuoi dedicare molto tempo all’apprendimento di questi dettagli, puoi saltare queste parti e passare direttamente ai notebook sull’API di alto livello.
 
-## ✍️ Esercizi: Framework
+## ✍️ Esercizi: framework
 
-Continua il tuo apprendimento nei seguenti notebook:
+Prosegui il tuo apprendimento con i seguenti notebook:
 
 API di basso livello | [Notebook TensorFlow+Keras](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
-----------------------|-------------------------------------|--------------------------------
-API di alto livello   | [Keras](IntroKeras.ipynb)         | *PyTorch Lightning*
+--------------|-------------------------------------|--------------------------------
+API di alto livello| [Keras](IntroKeras.ipynb) | [PyTorch Lightning](IntroPyTorchLightning.ipynb)
 
-Dopo aver padroneggiato i framework, ripassiamo il concetto di overfitting.
+Dopo aver acquisito familiarità con i framework, ripassiamo il concetto di overfitting.
 
-# Overfitting
+# Sovradattamento
 
-L'overfitting è un concetto estremamente importante nel machine learning, ed è fondamentale comprenderlo correttamente!
+Il sovradattamento è un concetto estremamente importante nell’apprendimento automatico ed è fondamentale comprenderlo correttamente!
 
-Considera il seguente problema di approssimazione di 5 punti (rappresentati da `x` nei grafici sottostanti):
+Consideriamo il seguente problema: approssimare 5 punti (rappresentati da `x` nei grafici sottostanti):
 
-![linear](../../../../../translated_images/it/overfit1.f24b71c6f652e59e.webp) | ![overfit](../../../../../translated_images/it/overfit2.131f5800ae10ca5e.webp)
+![lineare](../../../../../translated_images/it/overfit1.f24b71c6f652e59e.webp) | ![sovradattato](../../../../../translated_images/it/overfit2.131f5800ae10ca5e.webp)
 -------------------------|--------------------------
 **Modello lineare, 2 parametri** | **Modello non lineare, 7 parametri**
-Errore di training = 5.3 | Errore di training = 0
+Errore di addestramento = 5.3 | Errore di addestramento = 0
 Errore di validazione = 5.1 | Errore di validazione = 20
 
-* A sinistra, vediamo una buona approssimazione con una linea retta. Poiché il numero di parametri è adeguato, il modello coglie correttamente la distribuzione dei punti.
-* A destra, il modello è troppo potente. Poiché abbiamo solo 5 punti e il modello ha 7 parametri, può adattarsi in modo da passare attraverso tutti i punti, facendo sì che l'errore di training sia 0. Tuttavia, questo impedisce al modello di comprendere il pattern corretto dei dati, causando un errore di validazione molto alto.
+* A sinistra vediamo una buona approssimazione con una retta. Poiché il numero di parametri è adeguato, il modello coglie correttamente la distribuzione dei punti.
+* A destra, il modello è troppo potente. Poiché abbiamo solo 5 punti e il modello ha 7 parametri, può adattarsi in modo da passare per tutti i punti, portando l’errore di addestramento a 0. Tuttavia, questo impedisce al modello di cogliere lo schema corretto dei dati, perciò l’errore di validazione è molto alto.
 
-È molto importante trovare il giusto equilibrio tra la complessità del modello (numero di parametri) e il numero di campioni di training.
+È molto importante trovare il giusto equilibrio tra la complessità del modello (numero di parametri) e il numero di campioni di addestramento.
 
-## Perché si verifica l'overfitting
+## Perché si verifica il sovradattamento
 
-  * Dati di training insufficienti
+  * Dati di addestramento insufficienti
   * Modello troppo potente
   * Troppo rumore nei dati di input
 
-## Come rilevare l'overfitting
+## Come rilevare il sovradattamento
 
-Come puoi vedere dal grafico sopra, l'overfitting può essere rilevato da un errore di training molto basso e un errore di validazione molto alto. Normalmente durante l'allenamento vedremo sia l'errore di training che quello di validazione iniziare a diminuire, e poi a un certo punto l'errore di validazione potrebbe smettere di diminuire e iniziare a salire. Questo sarà un segnale di overfitting e un indicatore che probabilmente dovremmo interrompere l'allenamento a questo punto (o almeno fare uno snapshot del modello).
+Come si vede dal grafico qui sopra, il sovradattamento si può rilevare quando l’errore di addestramento è molto basso e quello di validazione è alto. Normalmente, durante l’addestramento, vedremo diminuire sia l’errore di addestramento sia quello di validazione; a un certo punto, però, l’errore di validazione potrebbe smettere di diminuire e iniziare ad aumentare. Questo sarà un segnale di sovradattamento e un’indicazione che probabilmente dovremmo interrompere l’addestramento a quel punto (o almeno salvare uno snapshot del modello).
 
-![overfitting](../../../../../translated_images/it/Overfitting.408ad91cd90b4371.webp)
+![sovradattamento](../../../../../translated_images/it/Overfitting.408ad91cd90b4371.webp)
 
-## Come prevenire l'overfitting
+## Come prevenire il sovradattamento
 
-Se noti che si verifica l'overfitting, puoi fare una delle seguenti cose:
+Se noti che si sta verificando un sovradattamento, puoi fare una delle seguenti cose:
 
- * Aumentare la quantità di dati di training
+ * Aumentare la quantità di dati di addestramento
  * Ridurre la complessità del modello
- * Utilizzare qualche [tecnica di regolarizzazione](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), come [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#Dropout), che considereremo più avanti.
+ * Usare una [tecnica di regolarizzazione](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), come [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#dropout), che vedremo più avanti.
 
-## Overfitting e Tradeoff Bias-Varianza
+## Sovradattamento e compromesso bias-varianza
 
-L'overfitting è in realtà un caso di un problema più generico in statistica chiamato [Tradeoff Bias-Varianza](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Se consideriamo le possibili fonti di errore nel nostro modello, possiamo vedere due tipi di errori:
+Il sovradattamento è in realtà un caso di un problema statistico più generale chiamato [compromesso bias-varianza](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Se consideriamo le possibili fonti di errore nel nostro modello, possiamo distinguere due tipi di errore:
 
-* **Errori di bias**, causati dal fatto che il nostro algoritmo non riesce a catturare correttamente la relazione tra i dati di training. Questo può derivare dal fatto che il nostro modello non è abbastanza potente (**underfitting**).
-* **Errori di varianza**, causati dal modello che approssima il rumore nei dati di input invece di una relazione significativa (**overfitting**).
+* **Gli errori di bias** sono causati dall’incapacità del nostro algoritmo di cogliere correttamente la relazione tra i dati di addestramento. Possono dipendere dal fatto che il nostro modello non è abbastanza potente (**sottoadattamento**).
+* **Gli errori di varianza**, sono causati dal modello che approssima il rumore nei dati di input anziché una relazione significativa (**sovradattamento**).
 
-Durante l'allenamento, l'errore di bias diminuisce (poiché il nostro modello impara ad approssimare i dati), e l'errore di varianza aumenta. È importante interrompere l'allenamento - manualmente (quando rileviamo l'overfitting) o automaticamente (introducendo la regolarizzazione) - per prevenire l'overfitting.
+In termini di bias-varianza, un modello con varianza elevata si adatta al rumore nei dati di addestramento: così l’errore di addestramento può continuare a diminuire mentre l’errore di validazione inizia ad aumentare. **L’arresto anticipato** consiste nel terminare l’addestramento quando l’errore di validazione smette di migliorare. La regolarizzazione è un altro modo per ridurre il sovradattamento. Nessuno dei due garantisce che il modello generalizzi bene.
 
 ## Conclusione
 
-In questa lezione, hai appreso le differenze tra le varie API dei due framework di AI più popolari, TensorFlow e PyTorch. Inoltre, hai approfondito un argomento molto importante: l'overfitting.
+In questa lezione hai imparato le differenze tra le varie API dei due framework di IA più diffusi, TensorFlow e PyTorch. Inoltre, hai approfondito un tema molto importante: il sovradattamento.
 
 ## 🚀 Sfida
 
-Nei notebook allegati troverai delle 'attività' alla fine; lavora sui notebook e completa le attività.
+Nei notebook allegati troverai delle «attività» in fondo; svolgi i notebook e completa le attività.
 
 ## [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ai/quiz/10)
 
-## Revisione & Studio Autonomo
+## Ripasso e studio individuale
 
-Fai delle ricerche sui seguenti argomenti:
+Fai qualche ricerca sui seguenti argomenti:
 
 - TensorFlow
 - PyTorch
-- Overfitting
+- Sovradattamento
 
 Poniti le seguenti domande:
 
 - Qual è la differenza tra TensorFlow e PyTorch?
-- Qual è la differenza tra overfitting e underfitting?
+- Qual è la differenza tra sovradattamento e sottoadattamento?
 
 ## [Compito](lab/README.md)
 
-In questo laboratorio, ti viene chiesto di risolvere due problemi di classificazione utilizzando reti completamente connesse a uno o più strati, utilizzando PyTorch o TensorFlow.
+In questo laboratorio ti viene chiesto di risolvere due problemi di classificazione usando reti completamente connesse a uno o più livelli, con PyTorch o TensorFlow.
 
 * [Istruzioni](lab/README.md)
 * [Notebook](lab/LabFrameworks.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

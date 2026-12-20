@@ -1,22 +1,26 @@
 # 人体セグメンテーション
 
-[AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) のラボ課題。
+「AI for Beginners」カリキュラムの [実習課題](https://github.com/microsoft/ai-for-beginners).
 
 ## 課題
 
-ビデオ制作、例えば天気予報では、カメラで撮影した人の画像を切り抜き、別の映像の上に配置する必要があることがあります。これには通常、**クロマキー**技術が使用されます。人が均一な色の背景の前で撮影され、その背景が取り除かれる方法です。このラボでは、人のシルエットを切り抜くためのニューラルネットワークモデルを訓練します。
+これは通常、 <strong>クロマキー</strong> 技術を用いて行います。人物を均一な色の背景の前で撮影し、その背景を取り除きます。この実習では、人物のシルエットを切り抜くニューラルネットワークモデルを学習させます。
 
 ## データセット
 
-Kaggleの[Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset)を使用します。データセットはKaggleから手動でダウンロードしてください。
+今回は、Kaggleの [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) を使用します。Kaggleからデータセットを手動でダウンロードしてください。
 
-## スタートノートブック
+## ノートブックの開始
 
-[BodySegmentation.ipynb](../../../../../../lessons/4-ComputerVision/12-Segmentation/lab/BodySegmentation.ipynb) を開いてラボを開始してください。
+ノートブックを開いて実習を始めましょう： [BodySegmentation.ipynb](BodySegmentation.ipynb)
 
-## 学び
+## まとめ
 
-人体セグメンテーションは、人の画像を使ってできる一般的なタスクの一つに過ぎません。他にも重要なタスクとして、**骨格検出**や**ポーズ検出**があります。[OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) ライブラリを調べて、それらのタスクがどのように実装されるかを確認してください。
+人物画像を使って行える一般的なタスクの一つが、人体セグメンテーションです。ほかの重要なタスクには、 <strong>骨格検出</strong> や <strong>姿勢推定</strong>. 詳しくは [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) ライブラリを調べて、これらのタスクをどのように実装できるか確認しましょう。
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

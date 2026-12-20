@@ -1,19 +1,23 @@
-# 使用 PyTorch/TensorFlow 進行分類
+# 使用 PyTorch 進行分類/TensorFlow
 
-來自 [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) 的實驗作業。
+實驗作業，來自 [AI 初學者課程](https://github.com/microsoft/ai-for-beginners).
 
 ## 任務
 
-使用 PyTorch 或 TensorFlow 解決兩個分類問題，分別使用單層和多層全連接網路：
+使用 PyTorch 或 TensorFlow，透過單層及多層全連接網絡解決兩個分類問題：
 
-1. **[Iris 分類](https://en.wikipedia.org/wiki/Iris_flower_data_set)** 問題 - 這是一個以表格輸入數據為基礎的問題，可以用傳統機器學習方法處理。你的目標是根據 4 個數值參數將鳶尾花分類為 3 個類別。
-2. **MNIST** 手寫數字分類問題，我們之前已經見過。
+1. **[鳶尾花分類](https://en.wikipedia.org/wiki/Iris_flower_data_set)** 問題——一個表格輸入資料的例子，可使用傳統機器學習處理。你的目標是根據 4 個數值參數，將鳶尾花分成 3 個類別。
+1. **MNIST** 我們之前看過的手寫數字分類問題。
 
-嘗試不同的網路架構，以獲得最佳的準確率。
+嘗試不同的網絡架構，盡可能取得最佳準確度。
 
-## 起始 Notebook
+## 開始使用 Notebook
 
-通過打開 [LabFrameworks.ipynb](../../../../../../lessons/3-NeuralNetworks/05-Frameworks/lab/LabFrameworks.ipynb) 開始實驗。
+開啟以下檔案以開始實驗： [LabFrameworks.ipynb](LabFrameworks.ipynb)
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

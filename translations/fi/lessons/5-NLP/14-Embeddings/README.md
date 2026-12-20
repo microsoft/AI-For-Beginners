@@ -1,68 +1,76 @@
 # Upotukset
 
-## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ai/quiz/27)
+## [Ennakkotentti](https://ff-quizzes.netlify.app/en/ai/quiz/27)
 
-Kun koulutimme luokittelijoita BoW- tai TF/IDF-menetelmillä, käytimme korkean ulottuvuuden bag-of-words-vektoreita, joiden pituus oli `vocab_size`, ja muunsimme eksplisiittisesti matalan ulottuvuuden paikkavektorit harvoiksi yksiulotteisiksi vektoreiksi. Tämä yksiulotteinen esitys ei kuitenkaan ole muistin kannalta tehokas. Lisäksi jokainen sana käsitellään toisistaan riippumattomana, eli yksiulotteiset vektorit eivät ilmaise sanojen semanttista samankaltaisuutta.
+Luokittimia koulutettaessa BoW- tai TF/IDF-pohjaisten luokittimien koulutuksessa käsittelimme suurulotteisia pussisanavektoreita, joiden pituus oli `vocab_size`, ja muunsimme matalaulotteiset sijaintiesitysvektorit eksplisiittisesti harvoiksi one-hot-esityksiksi. Tämä one-hot-esitys ei kuitenkaan ole muistitehokas. Lisäksi jokaista sanaa käsitellään muista riippumattomana, eli one-hot-koodatut vektorit eivät ilmaise sanojen välistä semanttista samankaltaisuutta.
 
-**Upotuksen** idea on edustaa sanoja matalamman ulottuvuuden tiheillä vektoreilla, jotka jollain tavalla heijastavat sanan semanttista merkitystä. Myöhemmin käsittelemme, miten rakentaa merkityksellisiä sanaupotuksia, mutta toistaiseksi voimme ajatella upotuksia tapana pienentää sanavektorin ulottuvuutta.
+Upotuksen **upotuksen** ideana on esittää sanat pienempiulotteisilla tiheillä vektoreilla, jotka heijastavat jollakin tavalla sanan semanttista merkitystä. Keskustelemme myöhemmin siitä, miten mielekkäitä upotuksia voidaan luoda, mutta ajatellaan toistaiseksi upotuksia keinona pienentää sanavektorin ulottuvuutta.
 
-Upotuskerros ottaa sanan syötteenä ja tuottaa ulostulovektorin, jonka pituus on määritelty `embedding_size`. Tietyssä mielessä se on hyvin samanlainen kuin `Linear`-kerros, mutta sen sijaan, että se ottaisi yksiulotteisen vektorin, se voi ottaa sanan numeron syötteenä, jolloin vältämme suurten yksiulotteisten vektorien luomisen.
+Upotuskerros ottaisi siis syötteekseen sanan ja tuottaisi tulosvektorin, jonka ulottuvuus on määritetty `embedding_size`. Siinä mielessä se muistuttaa hyvin paljon `Linear` -kerrosta, mutta one-hot-koodatun vektorin sijaan se voi ottaa syötteeksi sanan numeron, jolloin meidän ei tarvitse luoda suuria one-hot-koodattuja vektoreita.
 
-Käyttämällä upotuskerrosta luokittelijaverkkomme ensimmäisenä kerroksena voimme siirtyä bag-of-words-mallista **embedding bag** -malliin, jossa ensin muutamme tekstimme jokaisen sanan vastaavaksi upotukseksi ja laskemme sitten jonkin aggregaattifunktion näiden upotusten yli, kuten `sum`, `average` tai `max`.
+Kun käytämme upotuskerrosta luokitinverkon ensimmäisenä kerroksena, voimme siirtyä pussisanamallista **upotuspussi** malliin, jossa muunnamme ensin tekstimme jokaisen sanan sitä vastaavaksi upotukseksi ja laskemme sitten kaikista upotuksista jonkin koosteunktion, kuten `sum`, `average` tai `max`.  
 
-![Kuva, joka näyttää upotusluokittelijan viidelle sanajonon sanalle.](../../../../../translated_images/fi/embedding-classifier-example.b77f021a7ee67eee.webp)
+![Kuva, jossa esitetään upotusluokitin viidelle sekvenssin sanalle.](../../../../../translated_images/fi/embedding-classifier-example.b77f021a7ee67eee.webp)
 
 > Kuva tekijältä
 
-## ✍️ Harjoitukset: Upotukset
+## ✍️ Harjoituksia: upotukset
 
 Jatka oppimista seuraavissa muistikirjoissa:
 * [Upotukset PyTorchilla](EmbeddingsPyTorch.ipynb)
-* [Upotukset TensorFlowlla](EmbeddingsTF.ipynb)
+* [Upotukset TensorFlow’lla](EmbeddingsTF.ipynb)
 
 ## Semanttiset upotukset: Word2Vec
 
-Vaikka upotuskerros oppi kartoittamaan sanat vektoriedustukseen, tämä edustus ei välttämättä sisältänyt paljon semanttista merkitystä. Olisi hyödyllistä oppia vektoriedustus, jossa samankaltaiset sanat tai synonyymit vastaavat vektoreita, jotka ovat lähellä toisiaan jonkin vektorietäisyyden (esim. euklidisen etäisyyden) suhteen.
+Upotuskerros oppi kuvaamaan sanat vektoreina, mutta tällä esityksellä ei välttämättä ollut kovinkaan paljon semanttista merkitystä. Olisi hyödyllistä oppia vektoriesitys, jossa samankaltaiset sanat tai synonyymit vastaavat toisiaan lähellä olevia vektoreita jonkin vektoreiden välisen etäisyyden mukaan (esim. euklidinen etäisyys).
 
-Tämän saavuttamiseksi meidän täytyy esikouluttaa upotusmallimme suurella tekstikokoelmalla erityisellä tavalla. Yksi tapa kouluttaa semanttisia upotuksia on nimeltään [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Se perustuu kahteen pääarkkitehtuuriin, joita käytetään sanojen hajautetun edustuksen tuottamiseen:
+Tätä varten meidän on esikoulutettava upotusmallimme suurella tekstikokoelmalla tietyllä tavalla. Eräs semanttisten upotusten koulutustapa tunnetaan nimellä [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Se perustuu kahteen pääarkkitehtuuriin, joita käytetään sanojen hajautetun esityksen tuottamiseen:
 
-- **Jatkuva bag-of-words** (CBoW) — tässä arkkitehtuurissa koulutamme mallin ennustamaan sanan ympäröivästä kontekstista. Annetulla ngramilla $(W_{-2},W_{-1},W_0,W_1,W_2)$ mallin tavoitteena on ennustaa $W_0$ käyttäen $(W_{-2},W_{-1},W_1,W_2)$.
-- **Jatkuva skip-gram** on CBoW:n vastakohta. Malli käyttää ympäröivää kontekstisanan ikkunaa ennustaakseen nykyisen sanan.
+ - **Jatkuva pussisanamalli** (CBoW) — tässä arkkitehtuurissa malli koulutetaan ennustamaan sana ympäröivän kontekstin perusteella. Kun n-grammi on $(W_{-2},W_{-1},W_0,W_1,W_2)$, mallin tavoitteena on ennustaa $W_0$ vektorin $(W_{-2},W_{-1},W_1,W_2)$.
+ - **Skip-gram** kääntää CBoW-tehtävän päinvastaiseksi: siinä käytetään nykyistä sanaa ympäröivässä kontekstissa olevien sanojen ennustamiseen.
 
-CBoW on nopeampi, kun taas skip-gram on hitaampi, mutta se edustaa harvinaisia sanoja paremmin.
+CBoW on nopeampi, kun taas skip-gram on hitaampi mutta esittää harvinaiset sanat paremmin.
 
-![Kuva, joka näyttää sekä CBoW- että Skip-Gram-algoritmit sanojen muuntamiseksi vektoreiksi.](../../../../../translated_images/fi/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
+![Kuva, jossa näytetään, miten CBoW- ja Skip-Gram-algoritmit muuntavat sanat vektoreiksi.](../../../../../translated_images/fi/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
-> Kuva [tästä artikkelista](https://arxiv.org/pdf/1301.3781.pdf)
+> Kuva lähteestä [tämä artikkeli](https://arxiv.org/pdf/1301.3781.pdf)
 
-Word2Vec-esikoulutettuja upotuksia (sekä muita vastaavia malleja, kuten GloVe) voidaan käyttää myös upotuskerroksen sijasta neuroverkoissa. Meidän täytyy kuitenkin käsitellä sanastoja, koska Word2Vec/GloVe:n esikoulutuksessa käytetty sanasto eroaa todennäköisesti tekstikorpuksemme sanastosta. Katso yllä olevia muistikirjoja nähdäksesi, miten tämä ongelma voidaan ratkaista.
+Word2Vec-esikoulutettuja upotuksia (sekä muita samankaltaisia malleja, kuten GloVeä,) voidaan käyttää myös neuroverkkojen upotuskerroksen sijasta. Meidän on kuitenkin huomioitava sanastot, sillä Word2Vec-mallin esikoulutuksessa käytetty sanasto/GloVen sanasto poikkeaa todennäköisesti tekstikorpuksemme sanastosta. Katso yllä olevista muistikirjoista, miten tämä ongelma voidaan ratkaista.
 
 ## Kontekstuaaliset upotukset
 
-Yksi perinteisten esikoulutettujen upotusten, kuten Word2Vecin, keskeinen rajoitus on sanan merkityksen erottelun ongelma. Vaikka esikoulutetut upotukset voivat vangita osan sanojen merkityksestä kontekstissa, kaikki mahdolliset sanan merkitykset koodataan samaan upotukseen. Tämä voi aiheuttaa ongelmia jatkomalleissa, koska monet sanat, kuten sana 'play', voivat tarkoittaa eri asioita riippuen kontekstista, jossa niitä käytetään.
+Yksi perinteisten esikoulutettujen upotusesitysten, kuten Word2Vecin, keskeinen rajoitus on sanojen merkitysten erottelun ongelma. Esikoulutetut upotukset voivat kuvata joitakin sanojen kontekstuaalisia merkityksiä, mutta sanan kaikki mahdolliset merkitykset koodataan samaan upotukseen. Tämä voi aiheuttaa ongelmia jatkomalleissa, sillä monilla sanoilla, kuten sanalla ”play”, on eri merkityksiä käyttöyhteydestä riippuen.
 
-Esimerkiksi sana 'play' näissä kahdessa eri lauseessa tarkoittaa hyvin eri asioita:
+Esimerkiksi sanalla ”play” on näissä kahdessa virkkeessä aivan eri merkitys:
 
-- Kävin katsomassa **näytelmää** teatterissa.
+- Kävin katsomassa **näytelmän** teatterissa.
 - John haluaa **leikkiä** ystäviensä kanssa.
 
-Yllä olevat esikoulutetut upotukset edustavat molempia näytelmän merkityksiä samassa upotuksessa. Tämän rajoituksen voittamiseksi meidän täytyy rakentaa upotuksia **kielimallin** perusteella, joka on koulutettu suurella tekstikorpuksella ja *tietää*, miten sanoja voidaan yhdistää eri konteksteissa. Kontekstuaalisten upotusten käsittely on tämän oppaan ulkopuolella, mutta palaamme niihin myöhemmin kurssilla, kun käsittelemme kielimalleja.
+Yllä esitetyt esikoulutetut upotukset esittävät sanan ”play” molemmat merkitykset samalla upotuksella. Tämän rajoituksen ylittämiseksi meidän on luotava upotukset **kielimallin**, avulla. Malli koulutetaan suurella tekstikorpuksella, ja se *osaa* yhdistää sanoja eri tavoin erilaisissa konteksteissa. Kontekstuaaliset upotukset eivät kuulu tämän opetusohjelman aihepiiriin, mutta palaamme niihin myöhemmin kurssin aikana, kun käsittelemme kielimalleja.
 
 ## Yhteenveto
 
-Tässä oppitunnissa opit rakentamaan ja käyttämään upotuskerroksia TensorFlowssa ja PyTorchissa, jotta sanojen semanttiset merkitykset heijastuisivat paremmin.
+Tässä oppitunnissa opit luomaan ja käyttämään upotuskerroksia TensorFlow’ssa ja PyTorchissa, jotta sanojen semanttiset merkitykset tulevat paremmin esiin.
 
 ## 🚀 Haaste
 
-Word2Veciä on käytetty mielenkiintoisiin sovelluksiin, kuten laululyriikan ja runouden luomiseen. Tutustu [tähän artikkeliin](https://www.politetype.com/blog/word2vec-color-poems), jossa käydään läpi, miten kirjoittaja käytti Word2Veciä runouden luomiseen. Katso myös [tämä Dan Shiffmannin video](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain), jossa selitetään tätä tekniikkaa eri tavalla. Kokeile sitten soveltaa näitä tekniikoita omaan tekstikorpukseesi, ehkä Kagglesta hankittuun.
+Word2Veciä on käytetty joihinkin kiinnostaviin sovelluksiin, kuten laulun sanoitusten ja runojen luomiseen. Tutustu [tähän artikkeliin](https://www.politetype.com/blog/word2vec-color-poems) jossa käydään läpi, miten kirjoittaja käytti Word2Veciä runojen luomiseen. Katso myös [tämä Dan Shiffmannin video](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) ja tutustu samalla tämän tekniikan toisenlaiseen selitykseen. Kokeile sitten soveltaa näitä tekniikoita omaan tekstikorpukseesi, jonka voit hankkia vaikkapa Kagglesta.
 
-## [Jälkikysely](https://ff-quizzes.netlify.app/en/ai/quiz/28)
+## Valinnainen lisätehtävä: Upotusten vertailu omalla tietokoneella
 
-## Kertaus ja itseopiskelu
+Jos haluat verrata nykyaikaista upotusmallia tavalliseen pussisanamalliin, kokeile valinnaista [Upotusten vertailu paikallisella mallilla](../../X-Extras/X4-Embeddings/README.md) -harjoitusta. Se käyttää pientä Foundry Local -mallia omalla tietokoneellasi, eikä siihen tarvita tiliä tai avainta. Se lataa noin 495 Mt vain, jos annat siihen luvan. Mikään muu kurssilla ei riipu tästä harjoituksesta.
 
-Lue tämä Word2Vec-artikkeli: [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/pdf/1301.3781.pdf)
+## [Lopputentti](https://ff-quizzes.netlify.app/en/ai/quiz/28)
 
-## [Tehtävä: Muistikirjat](assignment.md)
+## Kertaus ja itsenäinen opiskelu
+
+Lue tämä Word2Vec-artikkeli: [Sanarepresentaatioiden tehokas estimointi vektoriavaruudessa](https://arxiv.org/pdf/1301.3781.pdf)
+
+## [Tehtävä: muistikirjat](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,87 +1,91 @@
 # Tekrarlayan Sinir Ağları
 
-## [Ders Öncesi Quiz](https://ff-quizzes.netlify.app/en/ai/quiz/31)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ai/quiz/31)
 
-Önceki bölümlerde, metnin zengin anlamsal temsillerini ve gömme katmanlarının üzerine basit bir doğrusal sınıflandırıcı kullandık. Bu mimarinin yaptığı şey, bir cümledeki kelimelerin toplu anlamını yakalamaktır, ancak gömme katmanlarının üzerindeki toplama işlemi, orijinal metindeki **kelime sırasını** dikkate almaz. Bu modeller kelime sırasını modelleyemediği için, metin üretimi veya soru yanıtlama gibi daha karmaşık veya belirsiz görevleri çözemezler.
+Önceki bölümlerde, metnin zengin anlamsal temsillerini ve gömmelerin üzerine basit bir doğrusal sınıflandırıcı kullandık. Bu mimari, bir cümledeki sözcüklerin birleştirilmiş anlamını yakalar; ancak sözcüklerin **sırasını** dikkate almaz; çünkü gömmelerin üzerindeki birleştirme işlemi bu bilgiyi özgün metinden kaldırmıştır. Bu modeller sözcük sıralamasını modelleyemediğinden, metin oluşturma veya soru yanıtlama gibi daha karmaşık ya da belirsiz görevleri çözemezler.
 
-Metin dizisinin anlamını yakalamak için, **tekrarlayan sinir ağı** veya RNN adı verilen başka bir sinir ağı mimarisi kullanmamız gerekir. RNN'de, cümlemizi ağdan bir sembol biriminde geçiririz ve ağ bir **durum** üretir, bu durumu bir sonraki sembolle birlikte tekrar ağa geçiririz.
+Metin dizisinin anlamını yakalamak için, **tekrarlayan sinir ağı**, ya da RNN adı verilen başka bir sinir ağı mimarisi kullanmamız gerekir. RNN'de cümlemizi ağa her seferinde bir simge olacak şekilde veririz ve ağ bir **durum**, üretir; ardından bu durumu bir sonraki simgeyle birlikte yeniden ağa veririz.
 
 ![RNN](../../../../../translated_images/tr/rnn.27f5c29c53d727b5.webp)
 
-> Görsel yazar tarafından oluşturulmuştur
+> Görselin sahibi yazar
 
-X<sub>0</sub>,...,X<sub>n</sub> giriş dizisi verildiğinde, RNN bir sinir ağı blokları dizisi oluşturur ve bu diziyi uçtan uca geri yayılım kullanarak eğitir. Her ağ bloğu bir çift (X<sub>i</sub>,S<sub>i</sub>) alır ve sonuç olarak S<sub>i+1</sub> üretir. Son durum S<sub>n</sub> veya (çıktı Y<sub>n</sub>) sonucu üretmek için doğrusal bir sınıflandırıcıya gider. Tüm ağ blokları aynı ağırlıkları paylaşır ve tek bir geri yayılım geçişiyle uçtan uca eğitilir.
+X belirteçlerinin girdi dizisi verildiğinde<sub>0</sub>,...,X<sub>n</sub>, RNN bir sinir ağı blokları dizisi oluşturur ve geri yayılımı kullanarak bu diziyi uçtan uca eğitir. Her ağ bloğu bir çift alır: (X<sub>i</sub>,S<sub>i</sub>) girdi olarak ve sonuç olarak S<sub>i+1</sub> üretir. Son durum olan S<sub>n</sub> ya da (Y çıktısı<sub>n</sub>) sonucu üretmek üzere doğrusal bir sınıflandırıcıya girer. Tüm ağ blokları aynı ağırlıkları paylaşır ve tek bir geri yayılım geçişi kullanılarak uçtan uca eğitilir.
 
-Durum vektörleri S<sub>0</sub>,...,S<sub>n</sub> ağdan geçtiği için, ağ kelimeler arasındaki sıralı bağımlılıkları öğrenebilir. Örneğin, dizide *değil* kelimesi bir yerde geçtiğinde, durum vektöründeki belirli öğeleri olumsuzlamak için öğrenebilir, bu da olumsuzlama ile sonuçlanır.
+Durum vektörleri S<sub>0</sub>,...,S<sub>n</sub> ağ boyunca aktarıldığından, sözcükler arasındaki sıralı bağımlılıkları öğrenebilir. Örneğin, *değil* sözcüğü dizinin herhangi bir yerinde geçtiğinde, durum vektöründeki belirli öğeleri olumsuzlayarak olumsuzluk oluşturmayı öğrenebilir.
 
-> ✅ Yukarıdaki resimdeki tüm RNN bloklarının ağırlıkları paylaşıldığından, aynı resim bir geri besleme döngüsü olan tek bir blok (sağda) olarak temsil edilebilir; bu döngü, ağın çıktı durumunu tekrar girişe geçirir.
+> ✅ Yukarıdaki görseldeki tüm RNN bloklarının ağırlıkları paylaşıldığından, aynı görsel sağ tarafta yinelemeli geri besleme döngüsüne sahip tek bir blok olarak gösterilebilir (sağda) ; bu döngü, ağın çıktı durumunu yeniden girdiye aktarır.
 
-## Bir RNN Hücresinin Anatomisi
+## Bir RNN Hücresinin Yapısı
 
-Basit bir RNN hücresinin nasıl organize edildiğini görelim. Önceki durum S<sub>i-1</sub> ve mevcut sembol X<sub>i</sub>'yi giriş olarak alır ve çıktı durumu S<sub>i</sub>'yi üretmek zorundadır (ve bazen, üretici ağlarda olduğu gibi, başka bir çıktı Y<sub>i</sub> ile de ilgileniriz).
+Basit bir RNN hücresinin nasıl düzenlendiğine bakalım. Önceki durum S<sub>i-1</sub> ve geçerli simge X<sub>i</sub> girdi olarak alır ve çıktı durumu S<sub>i</sub> (üretmesi gerekir; ayrıca bazen, üretici ağlarda olduğu gibi, başka bir Y çıktısıyla da<sub>i</sub>ilgileniriz.).
 
-Basit bir RNN hücresinin içinde iki ağırlık matrisi vardır: biri bir giriş sembolünü dönüştürür (buna W diyelim), diğeri ise bir giriş durumunu dönüştürür (H). Bu durumda ağın çıktısı &sigma;(W&times;X<sub>i</sub>+H&times;S<sub>i-1</sub>+b) olarak hesaplanır, burada &sigma; aktivasyon fonksiyonu ve b ek bir bias'tır.
+Basit bir RNN hücresinde iki ağırlık matrisi bulunur: biri bir girdi simgesini dönüştürür, (buna W)diyelim; diğeri ise bir girdi durumunu dönüştürür, (H). Bu durumda ağın çıktısı şöyle hesaplanır: &sigma;(W&times;X<sub>i</sub>+H&times;S<sub>i-1</sub>+b); burada &sigma; aktivasyon fonksiyonudur ve b ek bir yanlılıktır.
 
-<img alt="RNN Hücresi Anatomisi" src="../../../../../translated_images/tr/rnn-anatomy.79ee3f3920b3294b.webp" width="50%"/>
+<img alt="RNN Cell Anatomy" src="../../../../../translated_images/tr/rnn-anatomy.79ee3f3920b3294b.webp" width="50%"/>
 
-> Görsel yazar tarafından oluşturulmuştur
+> Görselin sahibi yazar
 
-Çoğu durumda, giriş token'ları RNN'ye girmeden önce boyutları düşürmek için gömme katmanından geçirilir. Bu durumda, eğer giriş vektörlerinin boyutu *emb_size* ve durum vektörünün boyutu *hid_size* ise, W'nin boyutu *emb_size*&times;*hid_size*, H'nin boyutu ise *hid_size*&times;*hid_size* olur.
+Çoğu durumda girdi belirteçleri, boyutluluğu azaltmak için RNN'ye girmeden önce gömme katmanından geçirilir. Bu durumda girdi vektörlerinin boyutu *emb_size*, ve durum vektörünün boyutu *hid_size* ise W'nin boyutu *emb_size*&times;*hid_size*, ve H'nin boyutu *hid_size*&times;*hid_size*.
 
 ## Uzun Kısa Süreli Bellek (LSTM)
 
-Klasik RNN'lerin ana sorunlarından biri, **kaybolan gradyanlar** problemidir. RNN'ler uçtan uca tek bir geri yayılım geçişiyle eğitildiğinden, hatayı ağın ilk katmanlarına iletmekte zorlanır ve bu nedenle ağ uzak token'lar arasındaki ilişkileri öğrenemez. Bu sorunu önlemenin yollarından biri, **kapılar** kullanarak **açık durum yönetimi** tanıtmaktır. Bu tür iki iyi bilinen mimari vardır: **Uzun Kısa Süreli Bellek** (LSTM) ve **Kapılı Röle Birimi** (GRU).
+Klasik RNN'lerin başlıca sorunlarından biri, sözde **kaybolan gradyanlar** sorunudur. RNN'ler tek bir geri yayılım geçişiyle uçtan uca eğitildiğinden, hatayı ağın ilk katmanlarına geri yaymakta zorlanır; dolayısıyla ağ, birbirinden uzak belirteçler arasındaki ilişkileri öğrenemez. Bu sorunu önlemenin yollarından biri, **açık durum yönetimi** uygulamak ve sözde **kapıları**. kullanmaktır. Bu türden bilinen iki mimari vardır: **Uzun Kısa Süreli Bellek** (LSTM) ve **Kapılı Geçiş Birimi** (GRU).
 
-![Uzun Kısa Süreli Bellek hücresine bir örnek gösteren görsel](../../../../../lessons/5-NLP/16-RNN/images/long-short-term-memory-cell.svg)
+![Uzun kısa süreli bellek hücresi örneğini gösteren görsel](../../../../../lessons/5-NLP/16-RNN/images/long-short-term-memory-cell.svg)
 
-> Görsel kaynağı belirlenecek
+> Görsel kaynağı henüz belirlenmedi
 
-LSTM Ağı, RNN'ye benzer bir şekilde organize edilmiştir, ancak katmandan katmana iki durum aktarılır: gerçek durum C ve gizli vektör H. Her birimde, gizli vektör H<sub>i</sub> giriş X<sub>i</sub> ile birleştirilir ve bunlar **kapılar** aracılığıyla durum C'de ne olacağını kontrol eder. Her kapı, sigmoid aktivasyonlu (çıktı aralığı [0,1]) bir sinir ağıdır ve durum vektörüyle çarpıldığında bit düzeyinde bir maske olarak düşünülebilir. Yukarıdaki resimde soldan sağa doğru şu kapılar vardır:
+LSTM Ağı, RNN'ye benzer biçimde düzenlenmiştir; ancak katmandan katmana aktarılan iki durum vardır: asıl durum C ve gizli vektör H. Her birimde gizli vektör H<sub>i</sub> girdi X ile birleştirilir<sub>i</sub>ve bu ikisi, durum C'de neler olacağını şu öğeler aracılığıyla kontrol eder: **kapılar**. Her kapı, sigmoid aktivasyonu kullanan bir sinir ağıdır (ve çıktısı şu aralıktadır: [0,1]). Durum vektörüyle çarpıldığında bit düzeyinde bir maske gibi düşünülebilir. Aşağıdaki kapılar bulunur (yukarıdaki görselde soldan sağa):
 
-* **Unutma kapısı**, gizli bir vektör alır ve C vektörünün hangi bileşenlerini unutmamız gerektiğini ve hangilerini geçirmemiz gerektiğini belirler.
-* **Giriş kapısı**, giriş ve gizli vektörlerden bazı bilgileri alır ve duruma ekler.
-* **Çıkış kapısı**, durumu *tanh* aktivasyonlu bir doğrusal katman aracılığıyla dönüştürür, ardından yeni bir durum C<sub>i+1</sub> üretmek için gizli vektör H<sub>i</sub>'yi kullanarak bazı bileşenlerini seçer.
+* : **unutma kapısı** gizli bir vektör alır ve C vektörünün hangi bileşenlerini unutmamız, hangilerini ise aktarmamız gerektiğini belirler.
+* : **girdi kapısı** girdi ve gizli vektörlerden bazı bilgileri alıp duruma ekler.
+* : **çıktı kapısı** durumu, bir *tanh* aktivasyonu içeren doğrusal katman aracılığıyla dönüştürür; ardından yeni bir C durumu üretmek için gizli H vektörünü kullanarak bazı bileşenlerini seçer<sub>i</sub> C durumunu üretmek için<sub>i+1</sub>.
 
-Durum C'nin bileşenleri, açılıp kapatılabilen bayraklar olarak düşünülebilir. Örneğin, dizide *Alice* adını gördüğümüzde, bunun bir kadın karaktere atıfta bulunduğunu varsayabilir ve cümlede bir kadın isim olduğunu belirten bayrağı kaldırabiliriz. Daha sonra *ve Tom* ifadelerini gördüğümüzde, çoğul bir isim olduğunu belirten bayrağı kaldırabiliriz. Böylece, durumu manipüle ederek cümle parçalarının dilbilgisel özelliklerini takip edebiliriz.
+C durumunun bileşenleri, açılıp kapatılabilen bayraklar gibi düşünülebilir. Örneğin, *Alice* adıyla karşılaştığımızda, bunun bir kadın karaktere gönderme yaptığını varsaymak ve cümlede dişil bir isim bulunduğunu belirten durum bayrağını etkinleştirmek isteyebiliriz. Daha sonra şu ifadeyle karşılaştığımızda *ve Tom*, çoğul bir isim bulunduğunu belirten bayrağı etkinleştiririz. Böylece durumu değiştirerek cümlenin bölümlerine ait dilbilgisel özellikleri izleyebiliriz.
 
-> ✅ LSTM'nin iç işleyişini anlamak için mükemmel bir kaynak, Christopher Olah'ın [Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) adlı harika makalesidir.
+> ✅ LSTM'nin iç işleyişini anlamak için harika bir kaynak, şu mükemmel makaledir: [LSTM Ağlarını Anlamak](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) Christopher Olah tarafından.
 
 ## Çift Yönlü ve Çok Katmanlı RNN'ler
 
-Şimdiye kadar, bir dizinin başından sonuna doğru tek yönlü çalışan tekrarlayan ağları tartıştık. Bu doğal görünüyor, çünkü okuma ve konuşmayı dinleme şeklimize benziyor. Ancak, birçok pratik durumda giriş dizisine rastgele erişimimiz olduğundan, tekrarlayan hesaplamayı her iki yönde çalıştırmak mantıklı olabilir. Bu tür ağlara **çift yönlü** RNN'ler denir. Çift yönlü bir ağla çalışırken, her yön için birer gizli durum vektörüne ihtiyacımız olacaktır.
+Bir dizinin başından sonuna doğru tek yönde çalışan tekrarlayan ağları ele aldık. Bu yaklaşım doğal görünür; çünkü konuşmayı okuma ve dinleme biçimimize benzer. Ancak birçok pratik durumda girdi dizisine rastgele erişebildiğimizden, yinelemeli hesaplamayı her iki yönde de yürütmek anlamlı olabilir. Bu tür ağlara **çift yönlü** RNN'ler denir. Çift yönlü bir ağla çalışırken, her yön için bir tane olmak üzere iki gizli durum vektörüne ihtiyaç duyarız.
 
-Tek yönlü veya çift yönlü bir tekrarlayan ağ, bir dizideki belirli kalıpları yakalar ve bunları bir durum vektörüne depolayabilir veya çıktıya aktarabilir. Konvolüsyonel ağlarda olduğu gibi, ilk katman tarafından çıkarılan düşük seviyeli kalıplardan daha yüksek seviyeli kalıpları yakalamak ve inşa etmek için ilk katmanın üzerine başka bir tekrarlayan katman inşa edebiliriz. Bu bizi, önceki katmanın çıktısının bir sonraki katmana giriş olarak geçtiği iki veya daha fazla tekrarlayan ağdan oluşan bir **çok katmanlı RNN** kavramına götürür.
+Tek yönlü veya çift yönlü olsun, tekrarlayan bir ağ bir dizi içindeki belirli örüntüleri yakalar ve bunları bir durum vektöründe saklayabilir ya da çıktıya aktarabilir. Evrişimli ağlarda olduğu gibi, daha üst düzey örüntüleri yakalamak ve ilk katmanın çıkardığı düşük düzeyli örüntülerden ilerlemek için ilk tekrarlayan katmanın üzerine başka bir tekrarlayan katman ekleyebiliriz. Bu da bizi şu kavrama götürür: **çok katmanlı RNN** ; bu yapı, önceki katmanın çıktısının sonraki katmana girdi olarak aktarıldığı iki veya daha fazla tekrarlayan ağdan oluşur.
 
-![Çok katmanlı uzun kısa süreli bellek RNN'yi gösteren görsel](../../../../../translated_images/tr/multi-layer-lstm.dd975e29bb2a59fe.webp)
+![Çok katmanlı uzun kısa süreli bellek RNN'sini gösteren görsel](../../../../../translated_images/tr/multi-layer-lstm.dd975e29bb2a59fe.webp)
 
-*[Bu harika yazıdan](https://towardsdatascience.com/from-a-lstm-cell-to-a-multilayer-lstm-network-with-pytorch-2899eb5696f3) Fernando López tarafından alınmıştır.*
+*Görsel kaynağı: [bu harika yazı](https://towardsdatascience.com/from-a-lstm-cell-to-a-multilayer-lstm-network-with-pytorch-2899eb5696f3) Fernando López tarafından*
 
-## ✍️ Alıştırmalar: Gömme Katmanları
+## ✍️ Alıştırmalar: Gömme Temsilleri
 
-Aşağıdaki not defterlerinde öğrenmeye devam edin:
+Öğrenmeye şu not defterlerinde devam edin:
 
 * [PyTorch ile RNN'ler](RNNPyTorch.ipynb)
 * [TensorFlow ile RNN'ler](RNNTF.ipynb)
 
 ## Sonuç
 
-Bu birimde, RNN'lerin dizi sınıflandırması için kullanılabileceğini gördük, ancak aslında metin üretimi, makine çevirisi ve daha fazlası gibi birçok görevi de yerine getirebilirler. Bu görevleri bir sonraki birimde ele alacağız.
+Bu ünitede RNN'lerin dizi sınıflandırması için kullanılabileceğini gördük; ancak aslında metin oluşturma, makine çevirisi ve daha fazlası gibi birçok başka görevi de yerine getirebilirler. Bu görevleri bir sonraki ünitede ele alacağız.
 
 ## 🚀 Meydan Okuma
 
-LSTM'ler hakkında bazı literatürleri okuyun ve uygulamalarını düşünün:
+LSTM'lerle ilgili bazı yayınları okuyun ve uygulamalarını değerlendirin:
 
-- [Grid Long Short-Term Memory](https://arxiv.org/pdf/1507.01526v1.pdf)
-- [Show, Attend and Tell: Neural Image Caption
-Generation with Visual Attention](https://arxiv.org/pdf/1502.03044v2.pdf)
+- [Izgara Uzun Kısa Süreli Bellek](https://arxiv.org/pdf/1507.01526v1.pdf)
+- [Göster, Dikkat Et ve Anlat: Sinirsel Görsel Açıklama
+Görsel Dikkatle Oluşturma](https://arxiv.org/pdf/1502.03044v2.pdf)
 
-## [Ders Sonrası Quiz](https://ff-quizzes.netlify.app/en/ai/quiz/32)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ai/quiz/32)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-- Christopher Olah'ın [Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) adlı makalesi.
+- [LSTM Ağlarını Anlamak](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) Christopher Olah tarafından.
 
 ## [Ödev: Not Defterleri](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

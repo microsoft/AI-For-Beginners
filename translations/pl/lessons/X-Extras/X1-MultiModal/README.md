@@ -1,79 +1,117 @@
-# Sieci Multi-Modalne
+# Sieci multimodalne
 
-Po sukcesie modeli transformerowych w rozwiązywaniu zadań NLP, podobne architektury zaczęto stosować w zadaniach związanych z wizją komputerową. Coraz większe zainteresowanie budzą modele, które *łączą* możliwości analizy obrazu i języka naturalnego. Jednym z takich podejść jest CLIP i DALL.E, opracowane przez OpenAI.
+Po sukcesie modeli transformerowych w rozwiązywaniu zadań NLP podobne architektury zaczęto stosować w wizji komputerowej. Modele multimodalne łączą różne rodzaje danych, takie jak obrazy i tekst. W tej lekcji przedstawiamy CLIP, który dopasowuje obrazy do tekstu, a następnie generatory tworzące obrazy na podstawie tekstu: DALL·E (wycofany model, zachowany jako materiał historyczny) oraz hostowane modele przekształcające tekst w obraz, które go zastąpiły.
 
-## Kontrastowe Uczenie Obrazów (CLIP)
+## Wstępne trenowanie kontrastowe języka i obrazu (CLIP)
 
-Główna idea CLIP polega na porównywaniu tekstowych opisów z obrazami i określaniu, jak dobrze obraz odpowiada danemu opisowi.
+Główną ideą CLIP jest porównywanie podpowiedzi tekstowych z obrazem i określanie, jak dobrze obraz odpowiada podpowiedzi.
 
-![Architektura CLIP](../../../../../lessons/X-Extras/X1-MultiModal/images/clip-arch.png)
+![CLIP używa osobnych koderów obrazu i tekstu do porównywania sparowanych reprezentacji](../../../../../translated_images/pl/clip-arch.b3dbf20b4e8ed8be.webp)
 
-> *Obrazek z [tego wpisu na blogu](https://openai.com/blog/clip/)*
+> *Ilustracja z [wpisu na blogu OpenAI o CLIP](https://openai.com/index/clip/)*
 
-Model jest trenowany na obrazach pobranych z Internetu oraz ich podpisach. Dla każdej partii danych bierzemy N par (obraz, tekst) i przekształcamy je w reprezentacje wektorowe I, ..., I / T, ..., T. Te reprezentacje są następnie dopasowywane do siebie. Funkcja straty jest zdefiniowana tak, aby maksymalizować podobieństwo kosinusowe między wektorami odpowiadającymi jednej parze (np. I i T) oraz minimalizować podobieństwo kosinusowe między wszystkimi innymi parami. Dlatego to podejście nazywa się **kontrastowym**.
+Model jest trenowany na obrazach pobranych z Internetu i ich podpisach. Dla każdej partii bierzemy N par (obraz, tekst), a następnie przekształcamy je w reprezentacje wektorowe I<sub>1</sub>,..., I<sub>N</sub> / T<sub>1</sub>, ..., T<sub>N</sub>. Następnie dopasowujemy do siebie te reprezentacje. Funkcja straty jest zdefiniowana tak, aby maksymalizować podobieństwo cosinusowe między wektorami odpowiadającymi jednej parze (np. I<sub>i</sub> i T<sub>i</sub>), a minimalizować podobieństwo cosinusowe między wszystkimi pozostałymi parami. Dlatego to podejście nazywa się **kontrastowym**.
 
-Biblioteka/model CLIP jest dostępna na [GitHub OpenAI](https://github.com/openai/CLIP). Podejście zostało opisane w [tym wpisie na blogu](https://openai.com/blog/clip/) oraz szczegółowo w [tym artykule](https://arxiv.org/pdf/2103.00020.pdf).
+Model i biblioteka CLIP są dostępne w [repozytorium GitHub OpenAI](https://github.com/openai/CLIP). To podejście opisano we [wpisie na blogu OpenAI o CLIP](https://openai.com/index/clip/), a bardziej szczegółowo w artykule naukowym [Uczenie przenośnych modeli wizualnych na podstawie nadzoru języka naturalnego](https://arxiv.org/pdf/2103.00020.pdf).
 
-Po wstępnym przetrenowaniu modelu możemy podać mu partię obrazów i tekstowych opisów, a w wyniku otrzymamy tensor z prawdopodobieństwami. CLIP może być używany do kilku zadań:
+Po wstępnym wytrenowaniu modelu możemy przekazać mu obrazy i podpowiedzi tekstowe, aby uzyskać wyniki podobieństwa. Zastosowanie funkcji softmax do tych wyników daje wartości względne dla podanych możliwości, a nie skalibrowane prawdopodobieństwa prawdziwości opisu. Wyniki i przewidywania zależą od wybranych podpowiedzi i alternatyw. CLIP można wykorzystać do kilku zadań:
 
-**Klasyfikacja Obrazów**
+**Klasyfikacja obrazów**
 
-Załóżmy, że musimy sklasyfikować obrazy, np. na koty, psy i ludzi. W takim przypadku możemy podać modelowi obraz oraz serię tekstowych opisów: "*obraz kota*", "*obraz psa*", "*obraz człowieka*". W wynikowym wektorze z 3 prawdopodobieństwami wystarczy wybrać indeks z najwyższą wartością.
+Załóżmy, że chcemy sklasyfikować obrazy jako przedstawiające na przykład koty, psy lub ludzi. W takim przypadku możemy przekazać modelowi obraz i serię podpowiedzi tekstowych: "*zdjęcie kota*", "*zdjęcie psa*", "*zdjęcie człowieka*". Wybierz podpowiedź z najwyższym wynikiem podobieństwa, pamiętając, że poprawny opis może nie znajdować się wśród dostępnych opcji.
 
-![CLIP dla Klasyfikacji Obrazów](../../../../../lessons/X-Extras/X1-MultiModal/images/clip-class.png)
+![Ten sam diagram CLIP: każdy obraz jest oceniany względem każdej podpowiedzi tekstowej w siatce; klasyfikacja wybiera najwyższy wynik w wierszu danego obrazu](../../../../../translated_images/pl/clip-class.3af42ef0b2b19369.webp)
 
-> *Obrazek z [tego wpisu na blogu](https://openai.com/blog/clip/)*
+> *Ilustracja z [wpisu na blogu OpenAI o CLIP](https://openai.com/index/clip/)*
 
-**Wyszukiwanie Obrazów na Podstawie Tekstu**
+**Wyszukiwanie obrazów na podstawie tekstu**
 
-Możemy również zrobić odwrotnie. Jeśli mamy kolekcję obrazów, możemy przekazać ją do modelu wraz z tekstowym opisem – w wyniku otrzymamy obraz najbardziej odpowiadający danemu opisowi.
+Możemy też postąpić odwrotnie. Jeśli mamy zbiór obrazów, możemy przekazać modelowi ten zbiór oraz podpowiedź tekstową — model wskaże obraz, który najbardziej pasuje do danej podpowiedzi.
 
-## ✍️ Przykład: [Użycie CLIP do Klasyfikacji Obrazów i Wyszukiwania Obrazów](../../../../../lessons/X-Extras/X1-MultiModal/Clip.ipynb)
+## ✍️ Przykład: [Używanie CLIP do klasyfikacji i wyszukiwania obrazów](Clip.ipynb)
 
-Otwórz notebook [Clip.ipynb](../../../../../lessons/X-Extras/X1-MultiModal/Clip.ipynb), aby zobaczyć CLIP w akcji.
+Otwórz [Clip.ipynb](Clip.ipynb) notebook, aby zobaczyć CLIP w działaniu.
 
-## Generowanie Obrazów za pomocą VQGAN+CLIP
+## Generowanie obrazów za pomocą VQGAN+CLIP
 
-CLIP może być również używany do **generowania obrazów** na podstawie tekstowego opisu. Aby to zrobić, potrzebujemy **modelu generatora**, który będzie w stanie generować obrazy na podstawie wektora wejściowego. Jednym z takich modeli jest [VQGAN](https://compvis.github.io/taming-transformers/) (Vector-Quantized GAN).
+CLIP można również wykorzystać do **generowania obrazów** na podstawie podpowiedzi tekstowej. W tym celu potrzebujemy **modelu generatora** zdolnego generować obrazy na podstawie wektorowego wejścia. Jednym z takich modeli jest [VQGAN](https://compvis.github.io/taming-transformers/) (GAN z kwantyzacją wektorową).
 
-Główne idee VQGAN, które odróżniają go od zwykłego [GAN](../../4-ComputerVision/10-GANs/README.md), to:
-* Wykorzystanie autoregresyjnej architektury transformera do generowania sekwencji kontekstowo bogatych części wizualnych, które składają się na obraz. Te części wizualne są z kolei uczone przez [CNN](../../4-ComputerVision/07-ConvNets/README.md).
-* Użycie dyskryminatora sub-obrazów, który wykrywa, czy części obrazu są "prawdziwe" czy "fałszywe" (w przeciwieństwie do podejścia "wszystko albo nic" w tradycyjnym GAN).
+Podejście VQGAN łączy konwolucyjny koder i dekoder obrazu z wyuczonym **zbiorem kodów**, — zbiorem wielokrotnego użytku fragmentów obrazów. Podczas trenowania dyskryminator oparty na fragmentach obrazu **dyskryminator** pomaga dekoderowi tworzyć realistyczne szczegóły. Dyskryminator to sieć, która ocenia, czy poszczególne fragmenty obrazu wyglądają realistycznie. Następnie autoregresyjny transformer uczy się przewidywać sekwencje wpisów ze zbioru kodów — w ten sposób oryginalna praca generuje nowe obrazy. Oddzielna optymalizacja sterowana przez CLIP może korzystać z dekodera bez próbkowania z tego transformera.
 
-Więcej o VQGAN można dowiedzieć się na stronie [Taming Transformers](https://compvis.github.io/taming-transformers/).
+Dowiedz się więcej o VQGAN w witrynie [Taming Transformers](https://compvis.github.io/taming-transformers/) .
 
-Jedną z ważnych różnic między VQGAN a tradycyjnym GAN jest to, że ten ostatni może wygenerować przyzwoity obraz z dowolnego wektora wejściowego, podczas gdy VQGAN może wygenerować obraz, który nie będzie spójny. Dlatego proces tworzenia obrazu musi być dodatkowo kierowany, co można zrobić za pomocą CLIP.
+Ani VQGAN, ani konwencjonalny GAN nie gwarantuje spójnego obrazu dla każdego wejścia. Sterowanie przez CLIP umożliwia ukierunkowanie generowania na opis tekstowy, ale nie gwarantuje, że wynik będzie do niego pasować.
 
-![Architektura VQGAN+CLIP](../../../../../lessons/X-Extras/X1-MultiModal/images/vqgan.png)
+![Generator tworzy obraz, który CLIP porównuje z podpowiedzią tekstową; porównanie służy do kierowania optymalizacją](../../../../../translated_images/pl/vqgan.5027fe05051dfa31.webp)
 
-Aby wygenerować obraz odpowiadający tekstowemu opisowi, zaczynamy od losowego wektora kodującego, który jest przekazywany przez VQGAN w celu wygenerowania obrazu. Następnie CLIP jest używany do stworzenia funkcji straty, która pokazuje, jak dobrze obraz odpowiada tekstowemu opisowi. Celem jest minimalizacja tej straty, wykorzystując propagację wsteczną do dostosowania parametrów wektora wejściowego.
+Aby wygenerować obraz odpowiadający podpowiedzi tekstowej, zaczynamy od losowego wektora kodującego, który przekazujemy do VQGAN, aby utworzyć obraz. Następnie CLIP oblicza funkcję straty wskazującą, jak dobrze obraz odpowiada podpowiedzi tekstowej. Celem jest zminimalizowanie tej straty przez użycie propagacji wstecznej do dostosowania parametrów wektora wejściowego.
 
-Świetna biblioteka implementująca VQGAN+CLIP to [Pixray](http://github.com/pixray/pixray).
+Biblioteka implementująca VQGAN+CLIP nosiła nazwę [Pixray](https://github.com/pixray/pixray). Jej główna gałąź nie zmieniła się od 2022 roku, dlatego traktuj ją jako przykład historyczny, a nie narzędzie, od którego warto zacząć.
 
-![Obraz wygenerowany przez Pixray](../../../../../lessons/X-Extras/X1-MultiModal/images/a_closeup_watercolor_portrait_of_young_male_teacher_of_literature_with_a_book.png) |  ![Obraz wygenerowany przez Pixray](../../../../../lessons/X-Extras/X1-MultiModal/images/a_closeup_oil_portrait_of_young_female_teacher_of_computer_science_with_a_computer.png) | ![Obraz wygenerowany przez Pixray](../../../../../lessons/X-Extras/X1-MultiModal/images/a_closeup_oil_portrait_of_old_male_teacher_of_math.png)
+![Obraz wygenerowany przez Pixray](../../../../../translated_images/pl/a_closeup_watercolor_portrait_of_young_male_teacher_of_literature_with_a_book.2384968e9db8a0d0.webp) |  ![Obraz wygenerowany przez Pixray](../../../../../translated_images/pl/a_closeup_oil_portrait_of_young_female_teacher_of_computer_science_with_a_computer.e0b6495f210a4390.webp) | ![Obraz wygenerowany przez Pixray](../../../../../translated_images/pl/a_closeup_oil_portrait_of_old_male_teacher_of_math.5362e67aa7fc2683.webp)
 ----|----|----
-Obraz wygenerowany na podstawie opisu *zbliżenie akwarelowego portretu młodego nauczyciela literatury z książką* | Obraz wygenerowany na podstawie opisu *zbliżenie olejnego portretu młodej nauczycielki informatyki z komputerem* | Obraz wygenerowany na podstawie opisu *zbliżenie olejnego portretu starszego nauczyciela matematyki przed tablicą*
+Obraz wygenerowany na podstawie podpowiedzi *zbliżenie akwarelowego portretu młodego nauczyciela literatury z książką* | Obraz wygenerowany na podstawie podpowiedzi *zbliżenie olejnego portretu młodej nauczycielki informatyki z komputerem* | Obraz wygenerowany na podstawie podpowiedzi *zbliżenie olejnego portretu starszego nauczyciela matematyki przed tablicą*
 
-> Obrazy z kolekcji **Artificial Teachers** autorstwa [Dmitry Soshnikov](http://soshnikov.com)
+> Obrazy z kolekcji **Sztuczni nauczyciele** autorstwa [Dmitrija Soshnikova](http://soshnikov.com)
 
-## DALL-E
-### [DALL-E 1](https://openai.com/research/dall-e)
-DALL-E to wersja GPT-3 przeszkolona do generowania obrazów na podstawie opisów. Model został przeszkolony na 12 miliardach parametrów.
+## DALL·E (wycofany) i jego następcy
 
-W przeciwieństwie do CLIP, DALL-E otrzymuje zarówno tekst, jak i obraz jako pojedynczy strumień tokenów dla obu typów danych. Dzięki temu można generować obrazy na podstawie wielu opisów.
+DALL·E był pierwszą szeroko znaną rodziną modeli OpenAI przekształcających tekst w obraz. Jest **wycofany**, więc nie można go dziś uruchomić. Warto jednak znać go jako element historii, ponieważ dwie wersje wykorzystywały różne pomysły.
 
-### [DALL-E 2](https://openai.com/dall-e-2)
-Główna różnica między DALL-E 1 a 2 polega na tym, że DALL-E 2 generuje bardziej realistyczne obrazy i dzieła sztuki.
+* **DALL·E 1** ([ogłoszenie](https://openai.com/index/dall-e/)) był wersją GPT-3 z 12 miliardami parametrów. Odczytywał tekst i obraz jako jeden strumień tokenów, dzięki czemu mógł kontynuować podpowiedź tekstową tokenami obrazu.
+* **DALL·E 2** ([ogłoszenie](https://openai.com/index/dall-e-2/)) wykorzystywał **model dyfuzyjny** kierowany przez osadzenia obrazów CLIP zamiast pojedynczego strumienia tokenów. Model dyfuzyjny zaczyna od losowego szumu i stopniowo go usuwa. Zobacz [opis badań autorów](https://openai.com/index/hierarchical-text-conditional-image-generation-with-clip-latents/).
 
-Przykłady generowania obrazów za pomocą DALL-E:
-![Obraz wygenerowany przez Pixray](../../../../../lessons/X-Extras/X1-MultiModal/images/DALL·E%202023-06-20%2015.56.56%20-%20a%20closeup%20watercolor%20portrait%20of%20young%20male%20teacher%20of%20literature%20with%20a%20book.png) |  ![Obraz wygenerowany przez Pixray](../../../../../lessons/X-Extras/X1-MultiModal/images/DALL·E%202023-06-20%2015.57.43%20-%20a%20closeup%20oil%20portrait%20of%20young%20female%20teacher%20of%20computer%20science%20with%20a%20computer.png) | ![Obraz wygenerowany przez Pixray](../../../../../lessons/X-Extras/X1-MultiModal/images/DALL·E%202023-06-20%2015.58.42%20-%20%20a%20closeup%20oil%20portrait%20of%20old%20male%20teacher%20of%20mathematics%20in%20front%20of%20blackboard.png)
+strona OpenAI dotycząca [wycofywania modeli](https://developers.openai.com/api/docs/deprecations) (sprawdzona 2026-12-11) wymienia `dall-e-2` oraz `dall-e-3` z datą wyłączenia 12 maja 2026 r. i wskazuje przewodnik generowania obrazów jako następcę. Strona Microsoft Learn z [listą modeli sprzedawanych bezpośrednio przez Azure](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) (sprawdzona 2026-12-11) nie wymienia już żadnego modelu DALL·E. Nie udało nam się potwierdzić, kiedy model DALL·E 1 przestał być dostępny.
+
+### Dzisiejsze modele przekształcające tekst w obraz
+
+W Microsoft Foundry modele przekształcające tekst w obraz pochodzą obecnie głównie z dwóch rodzin: modeli OpenAI **gpt-image** oraz modeli Microsoft **MAI-Image** . Strona Learn, o której mowa wyżej, wymienia modele gpt-image, a opcjonalne laboratorium [Modele obrazów MAI](../../4-ComputerVision/X1-MAIVision/README.md) korzysta z API MAI-Image.
+
+Czym różnią się od rozwiązań z lat 2021 i 2022? Dyfuzja, pomysł stojący za DALL·E 2, jest obecnie powszechną podstawą generatorów obrazów, a Microsoft opisuje MAI-Image 2.7 jako model oparty na dyfuzji w swojej [karcie modelu](https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf) (plik PDF, który sprawdziliśmy, jest datowany na listopad 2026 r.). Nie udało nam się znaleźć porównywalnego opisu architektury modeli gpt-image, dlatego nie wysuwamy takich twierdzeń. Łatwiej zweryfikować dwie praktyczne różnice: obecne modele potrafią również **edytować** dostarczony przez Ciebie obraz, a korzysta się z nich jako z hostowanej usługi z własnym wdrożeniem — nie uruchamiając modelu samodzielnie.
+
+Nazwy modeli i daty szybko się zmieniają, dlatego ta tabela przedstawia stan na dany moment, a nie rekomendację. Przed użyciem dowolnego modelu sprawdź [harmonogram wycofywania modeli Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) .
+
+**Modele obrazów — stan na grudzień 2026 r.** (Microsoft Learn, sprawdzono 2026-12-11)
+
+| Model | Etap | Data wycofania |
+|---|---|---|
+| gpt-image-1 | Wersja zapoznawcza | 2026-10-28 (już wycofany) |
+| gpt-image-1-mini | Ogólna dostępność | 2027-04-07 |
+| gpt-image-1.5 | Ogólna dostępność | 2027-06-16 |
+| gpt-image-2 | Ogólna dostępność | 2027-10-21 |
+| gpt-image-2.5-flare | Ogólna dostępność | 2027-09-09 |
+| gpt-image-2.5-sunburst | Ogólna dostępność | 2027-09-09 |
+| MAI-Image-2.6 i 2.6-Flash | Ogólna dostępność w harmonogramie wycofywania, wersja zapoznawcza na stronie modeli | 2027-05-01 |
+| MAI-Image-2.7 i 2.7-Flash | Wersja zapoznawcza | brak na liście |
+
+Daty dotyczące własnego API OpenAI mogą różnić się od dat w Azure. Na przykład strona OpenAI dotycząca wycofywania modeli podaje `gpt-image-2` z datą wyłączenia 10 lutego 2027 r., wcześniejszą niż data Azure podana powyżej. Zawsze sprawdzaj platformę, z której zamierzasz korzystać. Nie udało nam się również potwierdzić, czy każdy model jest dostępny dla nowych użytkowników, czy też wymaga rejestracji; strona Microsoftu dotycząca [ograniczonego dostępu](https://learn.microsoft.com/azure/foundry/responsible-ai/openai/limited-access) informuje, że rejestracja jest wymagana tylko w przypadku modeli oznaczonych jako objęte ograniczonym dostępem.
+
+### Tekst na wideo
+
+Modele mogą również generować krótkie filmy na podstawie tekstu. Najbardziej znanym z nich jest Sora od OpenAI. Artykuł pomocy OpenAI [artykuł pomocy](https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation) (sprawdzony 2026-12-11) informuje, że korzystanie z Sora w witrynie i aplikacji zakończono 26 kwietnia 2026 r., a z API Sora — 24 września 2026 r. Ta sama strona dotycząca wycofywania modeli wymienia `sora-2` bez bezpośredniego następcy. Mimo to strona modeli Microsoft Learn nadal opisywała `sora-2` jako „w wersji zapoznawczej” tego samego dnia, a my nie mogliśmy zweryfikować daty wyłączenia w Azure. Ponieważ źródła są sprzeczne, w tej lekcji nie używamy ani nie polecamy modelu wideo.
+
+## Obrazy z 2023 roku
+
+Te trzy obrazy powstały w czerwcu 2023 r. za pomocą DALL·E 2, który został już wycofany. Pokazują, co potrafiły wówczas generatory obrazów; jeśli chcesz powtórzyć eksperyment, użyj aktualnego modelu.
+
+![Zbliżenie akwarelowego portretu młodego nauczyciela literatury trzymającego książkę](../../../../../translated_images/pl/DALL·E%202023-06-20%2015.56.56%20-%20a%20closeup%20watercolor%20portrait%20of%20young%20male%20teacher%20of%20literature%20with%20a%20book.6c235e8271d9ed10.webp) |  ![Zbliżenie olejnego portretu młodej nauczycielki informatyki z komputerem](../../../../../translated_images/pl/DALL·E%202023-06-20%2015.57.43%20-%20a%20closeup%20oil%20portrait%20of%20young%20female%20teacher%20of%20computer%20science%20with%20a%20computer.f21dc4166340b6c8.webp) | ![Olejny portret starszego nauczyciela matematyki stojącego przed tablicą](../../../../../translated_images/pl/DALL·E%202023-06-20%2015.58.42%20-%20%20a%20closeup%20oil%20portrait%20of%20old%20male%20teacher%20of%20mathematics%20in%20front%20of%20blackboard.d331c2dfbdc3f7c4.webp)
 ----|----|----
-Obraz wygenerowany na podstawie opisu *zbliżenie akwarelowego portretu młodego nauczyciela literatury z książką* | Obraz wygenerowany na podstawie opisu *zbliżenie olejnego portretu młodej nauczycielki informatyki z komputerem* | Obraz wygenerowany na podstawie opisu *zbliżenie olejnego portretu starszego nauczyciela matematyki przed tablicą*
+Czerwiec 2023 r., DALL·E 2 (wycofany). Podpowiedź: *zbliżenie akwarelowego portretu młodego nauczyciela literatury z książką* | Czerwiec 2023 r., DALL·E 2 (wycofany). Podpowiedź: *zbliżenie olejnego portretu młodej nauczycielki informatyki z komputerem* | Czerwiec 2023 r., DALL·E 2 (wycofany). Podpowiedź: *zbliżenie olejnego portretu starszego nauczyciela matematyki przed tablicą*
+
+Wygenerowane obrazy mogą odzwierciedlać uprzedzenia obecne w danych treningowych lub nieprawidłowo przedstawiać ludzi i szczegóły. Oceń, czy wyniki nadają się do zamierzonego zastosowania, poinformuj odbiorców, gdy obraz został wygenerowany przez AI, i nie traktuj wygenerowanych treści jako dowodów.
+
+## Wypróbuj hostowany model przekształcający tekst w obraz
+
+Jeśli chcesz generować i edytować obrazy za pomocą aktualnego hostowanego modelu, zobacz opcjonalne laboratorium [Modele obrazów MAI](../../4-ComputerVision/X1-MAIVision/README.md). Wymaga ono konta Azure, kosztuje za każdy obraz i zostało przetestowane na żywo z jednym modelem 2026-12-11.
 
 ## Źródła
 
 * Artykuł o VQGAN: [Taming Transformers for High-Resolution Image Synthesis](https://compvis.github.io/taming-transformers/paper/paper.pdf)
 * Artykuł o CLIP: [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/pdf/2103.00020.pdf)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

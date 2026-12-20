@@ -1,36 +1,35 @@
-# Beiträge durch Übersetzung von Lektionen
+# Übersetzungen
 
-Wir freuen uns über Übersetzungen der Lektionen in diesem Lehrplan!
+Alle Übersetzungen von AI for Beginners werden automatisch erstellt von [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) aus der englischen Quelle. Menschen übersetzen die Lektionen in diesem Repository nicht von Hand.
 
-## Richtlinien
+## Bitte nimm keine manuellen Änderungen vor
 
-In jedem Lektionen-Ordner und Einführungsordner der Lektionen gibt es Unterordner, die die übersetzten Markdown-Dateien enthalten.
+Erstelle, bearbeite, benenne, verschiebe oder lösche keine Dateien an diesen Orten:
 
-> Hinweis: Bitte übersetzen Sie keinen Code in den Codebeispieldateien; die einzigen Dinge, die übersetzt werden sollen, sind README, Aufgaben und die Quizfragen. Danke!
+- `translations/` und `translated_images/` im Stammverzeichnis des Repositorys.
+- Jeder andere Ordner namens `translations`, einschließlich `etc/quiz-app/src/assets/translations/`. Dieser Ordner enthält auch die generierten Quizdaten für Englisch.
+- Jede Datei, deren Name einen Sprachcode enthält, zum Beispiel `README.ja.md`.
 
-Übersetzte Dateien sollten folgendem Namensschema folgen:
+Der Translator generiert diese Dateien aus der englischen Quelle neu. Eine manuelle Änderung wird daher überschrieben, und die Sprachen driften auseinander. Ein Pull Request, der diese Dateien ändert, wird mit einem Verweis auf diese Seite geschlossen.
 
-**README._[language]_.md**
+## Was du stattdessen tun solltest
 
-wobei _[language]_ eine zweibuchstabige Sprachabkürzung gemäß dem ISO 639-1-Standard ist (z. B. `README.es.md` für Spanisch und `README.nl.md` für Niederländisch).
+| Du hast Folgendes gefunden | Was zu tun ist |
+|---|---|
+| Ein Fehler in einer englischen Lektion, einem Notebook, einer Aufgabe oder einer Quizfrage | Korrigiere die englische Quelle in einem Pull Request hier. Die Übersetzungen werden automatisch aktualisiert. Siehe [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Falsche oder unnatürliche Formulierungen, fehlerhafte Formatierung oder nicht übersetzter Text in einer Sprache | Erstelle ein Issue in [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) und verwende das **Formular für Übersetzungsfeedback** . |
+| Eine Anfrage für eine neue Sprache | Erstelle ein Issue in Azure/co-op-translator und verwende das **Formular für eine Anfrage zur Sprachunterstützung** Formular. Die [unterstützten Sprachen](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) sind dort aufgeführt. |
+| Ein Quiz in der Quiz-App sieht falsch oder veraltet aus | Bearbeite die englische Quelle `etc/quiz-src/questions-en.txt` und erwähne es im Pull Request, damit eine betreuende Person die Quizdaten neu generieren kann. |
 
-**assignment._[language]_.md**
+## Lade den Kurs ohne die Übersetzungen herunter
 
-Ähnlich wie bei den Readme-Dateien, übersetzen Sie bitte auch die Aufgaben.
+Die Übersetzungen machen den Großteil der Dateien in diesem Repository aus. Um das Repository ohne sie zu klonen, verwende den Sparse-Checkout im Abschnitt „Mehrsprachige Unterstützung“ der [README](../README.md).
 
-**Quizfragen**
+Vielen Dank, dass du allen Lernenden in jeder Sprache hilfst.
 
-1. Fügen Sie Ihre Übersetzung zur Quiz-App hinzu, indem Sie hier eine Datei hinzufügen: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, mit dem richtigen Namensschema (en.json, fr.json). **Bitte lokalisieren Sie jedoch nicht die Wörter 'true' oder 'false'. Danke!**
+---
 
-2. Fügen Sie Ihren Sprachcode zum Dropdown-Menü in der App.vue-Datei der Quiz-App hinzu.
-
-3. Bearbeiten Sie die [translations index.js Datei](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) der Quiz-App, um Ihre Sprache hinzuzufügen.
-
-4. Bearbeiten Sie schließlich ALLE Quiz-Links in Ihren übersetzten README.md-Dateien, damit sie direkt auf Ihr übersetztes Quiz verweisen: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 wird zu https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**DANKE**
-
-Wir schätzen Ihre Bemühungen wirklich sehr!
-
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

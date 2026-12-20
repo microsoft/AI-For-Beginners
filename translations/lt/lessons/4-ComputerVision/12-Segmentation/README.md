@@ -1,69 +1,73 @@
-# Segmentacija
+# Segmentavimas
 
-Anksčiau išmokome apie objektų aptikimą, kuris leidžia nustatyti objektų vietą vaizde, prognozuojant jų *ribinius langelius*. Tačiau kai kurioms užduotims mums reikia ne tik ribinių langelių, bet ir tikslesnės objektų lokalizacijos. Ši užduotis vadinama **segmentacija**.
+Anksčiau sužinojome apie objektų aptikimą, kuris leidžia nustatyti objektų vietą vaizde, nuspėjant jų *ribojimo langelius*. Tačiau kai kurioms užduotims reikia ne tik ribojimo langelių, bet ir tikslesnio objektų vietos nustatymo. Ši užduotis vadinama  **segmentavimu**.
 
-## [Prieš paskaitos testą](https://ff-quizzes.netlify.app/en/ai/quiz/23)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ai/quiz/23)
 
-Segmentaciją galima laikyti **pikselių klasifikacija**, kur kiekvienam vaizdo pikseliui turime prognozuoti jo klasę (*fonas* yra viena iš klasių). Yra du pagrindiniai segmentacijos algoritmai:
+Segmentavimą galima laikyti **pikselių klasifikavimu**, tuo tarpu **kiekvienam** vaizdo pikseliui turime nuspėti jo klasę (*fonui* esant vienai iš klasių). Yra du pagrindiniai segmentavimo algoritmai:
 
-* **Semantinė segmentacija** nurodo tik pikselio klasę, tačiau neskiria skirtingų tos pačios klasės objektų.
-* **Objektų segmentacija** padalina klases į skirtingus objektus.
+* **Semantinis segmentavimas** nurodo tik pikselio klasę ir neskiria tos pačios klasės objektų vieno nuo kito
+* **Egzempliorių segmentavimas** suskirsto klases į atskirus egzempliorius.
 
-Pavyzdžiui, objektų segmentacijoje šios avys yra skirtingi objektai, tačiau semantinėje segmentacijoje visos avys yra atvaizduojamos kaip viena klasė.
+Pavyzdžiui, šios avys yra skirtingi objektai, tačiau atliekant semantinį segmentavimą visos avys priskiriamos vienai klasei.
 
-<img src="../../../../../translated_images/lt/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="../../../../../translated_images/lt/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
 
 > Vaizdas iš [šio tinklaraščio įrašo](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
-Yra įvairių neuroninių architektūrų segmentacijai, tačiau jos visos turi tą pačią struktūrą. Tam tikra prasme, tai panašu į autoenkoderį, apie kurį anksčiau mokėtės, tačiau vietoj originalaus vaizdo dekomponavimo mūsų tikslas yra dekomponuoti **kaukę**. Taigi, segmentacijos tinklas turi šias dalis:
+Segmentavimui galima naudoti įvairias neuroninių tinklų architektūras, tačiau jų struktūra vienoda. Tam tikra prasme ji panaši į anksčiau aptartą automatinį koduotoją, bet užuot atkūrę pradinį vaizdą, siekiame atkurti **kaukę**. Taigi segmentavimo tinklą sudaro šios dalys:
 
-* **Enkoderis** išgauna savybes iš įvesties vaizdo.
-* **Dekoderis** transformuoja šias savybes į **kaukės vaizdą**, kurio dydis ir kanalų skaičius atitinka klasių skaičių.
+* **Koduotuvas** iš įvesties vaizdo išskiria požymius
+* **Dekoduotuvas** paverčia šiuos požymius į **kaukės vaizdą**, kurio dydis ir kanalų skaičius atitinka pradinį vaizdą ir klasių skaičių.
 
-<img src="../../../../../translated_images/lt/segm.92442f2cb42ff4fa.webp" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="../../../../../translated_images/lt/segm.92442f2cb42ff4fa.webp" width="80%">
 
-> Vaizdas iš [šios publikacijos](https://arxiv.org/pdf/2001.05566.pdf)
+> Vaizdas iš [šio leidinio](https://arxiv.org/pdf/2001.05566.pdf)
 
-Ypatingai svarbu paminėti nuostolių funkciją, naudojamą segmentacijai. Naudojant klasikinius autoenkoderius, reikia matuoti dviejų vaizdų panašumą, tam galima naudoti vidutinio kvadrato paklaidą (MSE). Segmentacijoje kiekvienas pikselis tikslinės kaukės vaizde atspindi klasės numerį (vieno karšto kodavimo būdu trečioje dimensijoje), todėl reikia naudoti klasifikacijai specifines nuostolių funkcijas - kryžminės entropijos nuostolius, vidutiniškai per visus pikselius. Jei kaukė yra dvejetainė - naudojami **dvejetainės kryžminės entropijos nuostoliai** (BCE).
+Ypač verta paminėti segmentavimui naudojamą nuostolių funkciją. Naudojant klasikinius automatinius koduotojus, reikia išmatuoti dviejų vaizdų panašumą, todėl galima naudoti vidutinę kvadratinę paklaidą (MSE) tam. Segmentuojant kiekvienas tikslinės kaukės vaizdo pikselis žymi klasės numerį (užkoduotą vienu iš trečiosios dimensijos vienetinių vektorių), todėl reikia naudoti klasifikacijai skirtas nuostolių funkcijas – kryžminę entropiją, apskaičiuotą kaip visų pikselių vidurkį. Jei kaukė dvejetainė, naudojama **dvejetainės kryžminės entropijos nuostolių funkcija** (BCE) .
 
-> ✅ Vieno karšto kodavimas yra būdas užkoduoti klasės etiketę į vektorių, kurio ilgis lygus klasių skaičiui. Pažvelkite į [šį straipsnį](https://datagy.io/sklearn-one-hot-encode/) apie šią techniką.
+> ✅ Vienetiniais vektoriais galima užkoduoti klasės žymą vektoriumi, kurio ilgis lygus klasių skaičiui. Peržiūrėkite [šį straipsnį](https://datagy.io/sklearn-one-hot-encode/) apie šį metodą.
 
-## Segmentacija medicininei vaizdinimui
+## Segmentavimas medicininiuose vaizduose
 
-Šioje pamokoje pamatysime segmentaciją veiksmuose, treniruodami tinklą atpažinti žmogaus apgamus medicininiuose vaizduose. Naudosime <a href="https://www.fc.up.pt/addi/ph2%20database.html">PH<sup>2</sup> duomenų bazę</a> dermoskopiniams vaizdams kaip vaizdų šaltinį. Šiame duomenų rinkinyje yra 200 vaizdų, suskirstytų į tris klases: tipiškas apgamas, netipiškas apgamas ir melanoma. Visi vaizdai taip pat turi atitinkamą **kaukę**, kuri apibrėžia apgamą.
+Šioje pamokoje praktiškai išbandysime segmentavimą: išmokysime tinklą atpažinti žmogaus nevi (dar vadinamus apgamais) medicininiuose vaizduose. Vaizdai paimti iš PH² dermoskopinių vaizdų duomenų bazės, aprašytos [2013 m. Mendonça ir bendraautorių straipsnyje](https://doi.org/10.1109/EMBC.2013.6610779). Ankstesnė archyvo nuoroda nebeveikia, o dabartinio patvirtinto atsisiuntimo ir jo sąlygų patikimumas nebuvo patikrintas. Prieš tęsdami peržiūrėkite duomenų rinkinio parengimo pastabą viename iš užrašinių. Šiame duomenų rinkinyje yra 200 trijų klasių vaizdų: įprastų apgamų, atipinių apgamų ir melanomos. Visuose vaizduose taip pat yra atitinkama **kaukė** kuria apibrėžiamos apgamo ribos.
 
-> ✅ Ši technika ypač tinkama tokio tipo medicininiam vaizdinimui, tačiau kokias kitas realaus pasaulio taikymo sritis galėtumėte įsivaizduoti?
+> ✅ Šis metodas ypač tinka tokio tipo medicininiams vaizdams apdoroti, tačiau kokias kitas realaus pasaulio taikymo sritis galėtumėte įsivaizduoti?
 
 <img alt="navi" src="../../../../../translated_images/lt/navi.2f20b727910110ea.webp"/>
 
 > Vaizdas iš PH<sup>2</sup> duomenų bazės
 
-Mes treniruosime modelį segmentuoti bet kokį apgamą nuo jo fono.
+Išmokysime modelį segmentuoti bet kokį apgamą ir atskirti jį nuo fono.
 
-## ✍️ Pratimai: Semantinė segmentacija
+## ✍️ Pratimai: semantinis segmentavimas
 
-Atidarykite žemiau pateiktus užrašus, kad sužinotumėte daugiau apie skirtingas semantinės segmentacijos architektūras, praktikuotumėte darbą su jomis ir pamatytumėte jas veiksmuose.
+Atverkite toliau pateiktus užrašinius, kad sužinotumėte daugiau apie skirtingas semantinio segmentavimo architektūras, išbandytumėte jas praktiškai ir pamatytumėte, kaip jos veikia.
 
-* [Semantinė segmentacija Pytorch](SemanticSegmentationPytorch.ipynb)
-* [Semantinė segmentacija TensorFlow](SemanticSegmentationTF.ipynb)
+* [Semantinis segmentavimas naudojant Pytorch](SemanticSegmentationPytorch.ipynb)
+* [Semantinis segmentavimas naudojant TensorFlow](SemanticSegmentationTF.ipynb)
 
-## [Po paskaitos testą](https://ff-quizzes.netlify.app/en/ai/quiz/24)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ai/quiz/24)
 
 ## Išvada
 
-Segmentacija yra labai galinga vaizdų klasifikavimo technika, kuri pereina nuo ribinių langelių iki pikselių lygio klasifikacijos. Ji naudojama medicininiame vaizdinime ir kitose srityse.
+Segmentavimas – labai galingas vaizdų klasifikavimo metodas, leidžiantis pereiti nuo ribojimo langelių prie pikselių lygmens klasifikavimo. Šis metodas naudojamas, be kita ko, medicininiams vaizdams apdoroti.
 
 ## 🚀 Iššūkis
 
-Kūno segmentacija yra tik viena iš dažniausiai atliekamų užduočių su žmonių vaizdais. Kitos svarbios užduotys apima **skeletų aptikimą** ir **pozų aptikimą**. Išbandykite [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) biblioteką, kad pamatytumėte, kaip galima naudoti pozų aptikimą.
+Kūno segmentavimas – viena iš įprastų užduočių, kurias galima atlikti su žmonių vaizdais. Kitos svarbios užduotys apima **skeleto aptikimą** ir **pozos aptikimą**. Išbandykite [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) biblioteką ir sužinokite, kaip galima panaudoti pozos aptikimą.
 
-## Peržiūra ir savarankiškas mokymasis
+## Apžvalga ir savarankiškas mokymasis
 
-Šis [Vikipedijos straipsnis](https://wikipedia.org/wiki/Image_segmentation) siūlo gerą įvairių šios technikos taikymo sričių apžvalgą. Sužinokite daugiau savarankiškai apie objektų segmentacijos ir panoraminės segmentacijos subdomenus šioje srityje.
+Šis [Vikipedijos straipsnis](https://wikipedia.org/wiki/Image_segmentation) pateikia gerą įvairių šio metodo taikymo sričių apžvalgą. Savarankiškai sužinokite daugiau apie šios srities egzempliorių segmentavimą ir panoraminį segmentavimą.
 
 ## [Užduotis](lab/README.md)
 
-Šioje laboratorijoje išbandykite **žmogaus kūno segmentaciją** naudodami [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) iš Kaggle.
+Šiame laboratoriniame darbe išbandykite **žmogaus kūno segmentavimą** naudodami [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) iš Kaggle.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# Kopferkennung mit dem Hollywood Heads Dataset
+# Kopferkennung mit dem Hollywood-Heads-Datensatz
 
-Laboraufgabe aus dem [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboraufgabe aus dem [Lehrplan „KI für Anfänger“](https://github.com/microsoft/ai-for-beginners).
 
 ## Aufgabe
 
-Das Zählen der Anzahl von Personen in einem Videoüberwachungsstream ist eine wichtige Aufgabe, die es uns ermöglicht, die Anzahl der Besucher in Geschäften, Stoßzeiten in Restaurants usw. zu schätzen. Um diese Aufgabe zu lösen, müssen wir in der Lage sein, menschliche Köpfe aus verschiedenen Blickwinkeln zu erkennen. Um ein Objekterkennungsmodell zu trainieren, das menschliche Köpfe erkennt, können wir das [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/) verwenden.
+Die Anzahl der Personen auf dem Videostream einer Überwachungskamera zu zählen, ist eine wichtige Aufgabe. So können wir beispielsweise die Besucherzahl in einem Geschäft oder die Stoßzeiten in einem Restaurant abschätzen. Um diese Aufgabe zu lösen, müssen wir menschliche Köpfe aus verschiedenen Blickwinkeln erkennen können. Zum Trainieren eines Objekterkennungsmodells zur Erkennung menschlicher Köpfe können wir [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
-## Das Dataset
+## Der Datensatz
 
-Das [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) enthält 369.846 menschliche Köpfe, die in 224.740 Filmframes aus Hollywood-Filmen annotiert sind. Es wird im [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC)-Format bereitgestellt, bei dem es zu jedem Bild auch eine XML-Beschreibungsdatei gibt, die so aussieht:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) enthält 369.846 annotierte menschliche Köpfe in 224.740 Filmframes aus Hollywoodfilmen. Er wird im [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) Format bereitgestellt, wobei es zu jedem Bild auch eine XML-Beschreibungsdatei gibt, die wie folgt aussieht:
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@ Das [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetectio
 </annotation>
 ```
 
-In diesem Datensatz gibt es nur eine Objektklasse `head`, und für jeden Kopf erhält man die Koordinaten des Begrenzungsrahmens. Sie können XML mit Python-Bibliotheken analysieren oder [diese Bibliothek](https://pypi.org/project/pascal-voc/) verwenden, um direkt mit dem PASCAL VOC-Format zu arbeiten.
+In diesem Datensatz gibt es nur eine Objektklasse `head`, und für jeden Kopf erhalten Sie die Koordinaten des Begrenzungsrahmens. Sie können XML mit Python-Bibliotheken parsen oder [diese Bibliothek](https://pypi.org/project/pascal-voc/) verwenden, um direkt mit dem PASCAL-VOC-Format zu arbeiten.
 
-## Training der Objekterkennung
+## Objekterkennung trainieren 
 
 Sie können ein Objekterkennungsmodell auf eine der folgenden Arten trainieren:
 
-* Mit [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) und dessen Python-API, um das Modell programmgesteuert in der Cloud zu trainieren. Custom Vision kann jedoch nicht mehr als ein paar hundert Bilder für das Training des Modells verwenden, sodass Sie den Datensatz möglicherweise begrenzen müssen.
-* Mit dem Beispiel aus dem [Keras-Tutorial](https://keras.io/examples/vision/retinanet/), um ein RetunaNet-Modell zu trainieren.
-* Mit dem [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)-Modul, das in torchvision integriert ist.
+* Mit dem Beispiel aus dem [Keras-Tutorial](https://keras.io/examples/vision/retinanet/) das RetinaNet-Modell trainieren.
+* Verwendung des [torchvision-RetinaNet-Modells](https://pytorch.org/vision/stable/models/retinanet.html).
+* Feinabstimmung eines vortrainierten Detektors aus torchvision, wie im [Tutorial zur Feinabstimmung der Objekterkennung mit TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Das [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) Notebook zeigt, wie ein vortrainierter Detektor geladen und ausgeführt wird.
+
+Azure Custom Vision war eine weitere Cloud-Option, aber Microsoft stellt den Dienst am 25. September 2028 ein. Weitere Informationen finden Sie in den [Migrationshinweisen](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) , wenn Sie den Dienst bereits verwenden. Für die oben genannten lokalen Ansätze ist kein Cloud-Abonnement erforderlich.
 
 ## Fazit
 
-Die Objekterkennung ist eine Aufgabe, die in der Industrie häufig benötigt wird. Während es einige Dienste gibt, die zur Durchführung der Objekterkennung verwendet werden können (wie z. B. [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), ist es wichtig zu verstehen, wie Objekterkennung funktioniert, und in der Lage zu sein, eigene Modelle zu trainieren.
+Objekterkennung wird in der Industrie häufig benötigt. Wenn Sie verstehen, wie sie funktioniert, können Sie Modelle für Ihre eigenen Daten besser bewerten und trainieren.
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

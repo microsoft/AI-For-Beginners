@@ -1,45 +1,47 @@
 # Eettinen ja vastuullinen tekoäly
 
-Olet melkein suorittanut tämän kurssin, ja toivon, että tähän mennessä näet selvästi, että tekoäly perustuu useisiin muodollisiin matemaattisiin menetelmiin, jotka mahdollistavat suhteiden löytämisen datasta ja mallien kouluttamisen jäljittelemään joitakin ihmisen käyttäytymisen piirteitä. Tässä historian vaiheessa pidämme tekoälyä erittäin voimakkaana työkaluna, joka auttaa meitä löytämään kaavoja datasta ja soveltamaan niitä uusien ongelmien ratkaisemiseen.
+Olet melkein suorittanut tämän kurssin, ja toivon, että nyt näet selvästi, että tekoäly perustuu useisiin muodollisiin matemaattisiin menetelmiin, joiden avulla voimme löytää datasta yhteyksiä ja kouluttaa malleja jäljittelemään joitakin ihmisen käyttäytymisen piirteitä. Tällä hetkellä pidämme tekoälyä erittäin tehokkaana työkaluna, jolla voidaan poimia datasta malleja ja soveltaa niitä uusien ongelmien ratkaisemiseen.
 
-## [Pre-lecture quiz](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-Tieteiskirjallisuudessa näemme kuitenkin usein tarinoita, joissa tekoäly muodostaa uhkan ihmiskunnalle. Yleensä nämä tarinat keskittyvät jonkinlaiseen tekoälyn kapinaan, jossa tekoäly päättää vastustaa ihmisiä. Tämä viittaa siihen, että tekoälyllä olisi tunteita tai kyky tehdä päätöksiä, joita sen kehittäjät eivät ole ennakoineet.
+Tieteiskirjallisuudessa näemme kuitenkin usein tarinoita, joissa tekoäly uhkaa ihmiskuntaa. Tavallisesti tarinoissa kuvataan jonkinlaista tekoälyn kapinaa, jossa tekoäly päättää asettua ihmisiä vastaan. Tämä antaa ymmärtää, että tekoälyllä on jonkinlaisia tunteita tai että se voi tehdä kehittäjiensä ennakoimattomia päätöksiä.
 
-Tekoäly, josta olemme oppineet tällä kurssilla, ei ole mitään muuta kuin suurta matriisilaskentaa. Se on erittäin tehokas työkalu, joka auttaa meitä ratkaisemaan ongelmiamme, ja kuten mikä tahansa muu voimakas työkalu - sitä voidaan käyttää sekä hyviin että huonoihin tarkoituksiin. Tärkeää on, että sitä voidaan myös *väärinkäyttää*.
+Todelliset riskit ovat arkisempia. Monet tällä kurssilla käsitellyistä malleista oppivat tunnistamaan malleja numeerisen laskennan avulla, kun taas muut tekoälyjärjestelmät käyttävät symbolisia sääntöjä. Molemmat voivat aiheuttaa vahinkoa väärinkäytön tai virheiden ja suunnitteluratkaisujen vuoksi, vaikka kukaan ei tarkoittaisi aiheuttaa vahinkoa.
 
 ## Vastuullisen tekoälyn periaatteet
 
-Jotta voisimme välttää tekoälyn tahattoman tai tarkoituksellisen väärinkäytön, Microsoft on määritellyt tärkeät [Vastuullisen tekoälyn periaatteet](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Näitä periaatteita tukevat seuraavat käsitteet:
+Tekoälyn tahattoman tai tarkoituksellisen väärinkäytön välttämiseksi Microsoft esittää tärkeät [Vastuullisen tekoälyn periaatteet](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Periaatteita on kuusi:
 
-* **Reiluus** liittyy tärkeään ongelmaan, joka koskee *mallin vinoumia*, joita voi syntyä, kun koulutuksessa käytetään vinoutunutta dataa. Esimerkiksi, kun yritämme ennustaa henkilön mahdollisuutta saada ohjelmistokehittäjän työpaikka, malli saattaa suosia miehiä enemmän - vain siksi, että koulutusdata on todennäköisesti ollut vinoutunut miespuolisen yleisön suuntaan. Meidän täytyy huolellisesti tasapainottaa koulutusdataa ja tutkia mallia vinoumien välttämiseksi sekä varmistaa, että malli ottaa huomioon olennaisemmat ominaisuudet.
-* **Luotettavuus ja turvallisuus**. Luonteensa vuoksi tekoälymallit voivat tehdä virheitä. Neuroverkko palauttaa todennäköisyyksiä, ja meidän täytyy ottaa tämä huomioon päätöksiä tehdessämme. Jokaisella mallilla on tietty tarkkuus ja palautuskyky, ja meidän täytyy ymmärtää tämä estääksemme haitat, joita väärät neuvot voivat aiheuttaa.
-* **Yksityisyys ja turvallisuus** sisältävät tekoälyyn liittyviä erityisiä näkökohtia. Esimerkiksi, kun käytämme dataa mallin kouluttamiseen, tämä data tulee jollain tavalla "integroiduksi" malliin. Toisaalta tämä lisää turvallisuutta ja yksityisyyttä, mutta toisaalta meidän täytyy muistaa, millä datalla malli on koulutettu.
-* **Osallisuus** tarkoittaa, että emme rakenna tekoälyä korvaamaan ihmisiä, vaan pikemminkin täydentämään ihmisiä ja tekemään työstämme luovempaa. Tämä liittyy myös reiluuteen, koska käsitellessämme aliedustettuja yhteisöjä, suurin osa keräämästämme datasta on todennäköisesti vinoutunutta, ja meidän täytyy varmistaa, että nämä yhteisöt otetaan mukaan ja käsitellään oikein tekoälyn avulla.
-* **Läpinäkyvyys**. Tämä sisältää sen varmistamisen, että olemme aina selkeitä tekoälyn käytöstä. Lisäksi, missä tahansa mahdollista, haluamme käyttää tekoälyjärjestelmiä, jotka ovat *tulkittavissa*.
-* **Vastuullisuus**. Kun tekoälymallit tekevät päätöksiä, ei aina ole selvää, kuka on vastuussa näistä päätöksistä. Meidän täytyy varmistaa, että ymmärrämme, missä tekoälyn päätösten vastuu sijaitsee. Useimmissa tapauksissa haluamme sisällyttää ihmisiä tärkeiden päätösten tekemiseen, jotta todelliset ihmiset voidaan asettaa vastuuseen.
+* **Oikeudenmukaisuus**: Tekoälyjärjestelmien tulee kohdella kaikkia ihmisiä oikeudenmukaisesti. Aiempiin rekrytointipäätöksiin perustuvalla datalla koulutettu rekrytointimalli voi toistaa aiempaa syrjintää. Tarkista koulutusdata ja tulokset eri ihmisryhmien osalta ja ota mukaan ne ihmiset, joihin järjestelmä vaikuttaa. Pelkkä datan tasapainottaminen ei tee järjestelmästä oikeudenmukaista.
+* **Luotettavuus ja turvallisuus**: Tekoälyjärjestelmien tulee toimia luotettavasti ja turvallisesti. Mallit tekevät virheitä, ja ne voivat käyttäytyä eri tavoin sellaisen datan kanssa, joka poikkeaa datasta, jolla niitä testattiin. Testaa mallia siinä ympäristössä, jossa sitä käytetään. Pohdi, miten se voi epäonnistua, ja lisää mahdollisiin haittoihin sopivat suojatoimet. Mallin antama pistemäärä ei aina vastaa todellista todennäköisyyttä: malli, joka sanoo olevansa ”90-prosenttisen varma”, voi olla oikeassa alle 90 prosentissa tapauksista.
+* **Yksityisyys ja tietoturva**: Tekoälyjärjestelmien tulee olla turvallisia ja kunnioittaa yksityisyyttä. Malli voi painaa mieleensä osia koulutusdatastaan ja paljastaa niitä myöhemmin. Kerää vain tarvitsemasi arkaluonteiset tiedot, rajoita niiden käyttöoikeuksia ja arvioi riskejä järjestelmän koko elinkaaren ajan. Mallin kouluttaminen datalla ei tee kyseisestä datasta yksityistä.
+* **Osallistavuus**: Tekoälyjärjestelmien tulee tarjota kaikille mahdollisuuksia ja osallistaa kaikki taustasta riippumatta. Ota järjestelmän suunnitteluun ja testaukseen mukaan ihmisiä, joilla on erilaisia tarpeita ja taustoja, myös vammaisia ihmisiä. Tarkista, että järjestelmä on helppokäyttöinen ja toimii hyvin sellaisten ryhmien kohdalla, joita datassa esiintyy harvoin.
+* **Läpinäkyvyys**: Tekoälyjärjestelmien tulee olla ymmärrettäviä. Kerro ihmisille, milloin tekoälyä käytetään, mihin tarkoitukseen ja mitkä ovat sen rajoitukset. Tulkittava malli on sellainen, jonka päätökset ihmiset pystyvät selittämään. Se on hyödyllistä, mutta ei yksin osoita, että järjestelmä olisi turvallinen tai oikeudenmukainen.
+* **Vastuullisuus**: Ihmisten tulee kantaa vastuu tekoälyjärjestelmistä. Määritä, ketkä ihmiset ja organisaatiot vastaavat päätöksistä, valvonnasta ja ongelmien korjaamisesta. Ihmisen valvonta toimii vain, jos näillä ihmisillä on valtuudet kyseenalaistaa tai korjata tulos. Pelkkä ihmisen lisääminen työnkulkuun ei riitä.
 
-## Työkalut vastuulliseen tekoälyyn
+## Vastuullisen tekoälyn työkalut
 
-Microsoft on kehittänyt [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox)-työkalupaketin, joka sisältää joukon työkaluja:
+Microsoft on kehittänyt [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) , joka sisältää joukon työkaluja:
 
 * Tulkittavuuden hallintapaneeli (InterpretML)
-* Reiluuden hallintapaneeli (FairLearn)
+* Oikeudenmukaisuuden hallintapaneeli (FairLearn)
 * Virheanalyysin hallintapaneeli
 * Vastuullisen tekoälyn hallintapaneeli, joka sisältää
 
-   - EconML - työkalu kausaalianalyysiin, joka keskittyy "mitä jos" -kysymyksiin
-   - DiCE - työkalu kontrafaktuaalianalyysiin, joka mahdollistaa sen näkemisen, mitkä ominaisuudet täytyy muuttaa mallin päätöksen vaikuttamiseksi
+   - EconML – kausaalianalyysin työkalu, joka keskittyy mitä jos -kysymyksiin
+   - DiCE – kontrafaktuaalisen analyysin työkalu, jonka avulla näet, mitä ominaisuuksia on muutettava, jotta mallin päätös muuttuu
 
-Lisätietoja tekoälyn etiikasta löydät [tästä oppitunnista](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste), joka sisältyy koneoppimisen opetussuunnitelmaan ja sisältää tehtäviä.
+Lisätietoja tekoälyn etiikasta saat tutustumalla [tähän oppituntiin](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) koneoppimisen opetussuunnitelmassa, johon sisältyy tehtäviä.
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Suorita tämä [Learn Path](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste) oppiaksesi lisää vastuullisesta tekoälystä.
+Suorita tämä [Learn-moduuli](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) oppia lisää vastuullisesta tekoälystä.
 
-## [Post-lecture quiz](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Lopputietovisa](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

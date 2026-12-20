@@ -1,16 +1,16 @@
 # NER
 
-Laboratorijska vježba iz [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorijska vježba iz [kurikuluma AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Zadatak
 
-U ovom laboratoriju trebate trenirati model za prepoznavanje imenovanih entiteta (NER) za medicinske pojmove.
+U ovoj laboratorijskoj vježbi trebate trenirati model za prepoznavanje imenovanih entiteta za medicinske pojmove.
 
 ## Skup podataka
 
-Za treniranje NER modela potreban nam je pravilno označen skup podataka s medicinskim entitetima. [BC5CDR skup podataka](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) sadrži označene entitete bolesti i kemikalija iz više od 1500 radova. Skup podataka možete preuzeti nakon registracije na njihovoj web stranici.
+Za treniranje NER modela potreban nam je pravilno označen skup podataka s medicinskim entitetima. [skup podataka BC5CDR](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) sadrži označene entitete bolesti i kemijskih spojeva iz više od 1500 radova. Skup podataka možete preuzeti nakon što se registrirate na njihovoj web-stranici.
 
-BC5CDR skup podataka izgleda ovako:
+Skup podataka BC5CDR izgleda ovako:
 
 ```
 6794356|t|Tricuspid valve regurgitation and lithium carbonate toxicity in a newborn infant.
@@ -21,30 +21,34 @@ BC5CDR skup podataka izgleda ovako:
 ...
 ```
 
-U ovom skupu podataka, naslov rada i sažetak nalaze se u prva dva retka, a zatim slijede pojedinačni entiteti s početnim i završnim pozicijama unutar bloka naslov+sažetak. Osim vrste entiteta, dobivate i ontološki ID tog entiteta unutar neke medicinske ontologije.
+U ovom skupu podataka prva su dva retka naslov i sažetak rada, a zatim slijede pojedinačni entiteti s početnim i završnim pozicijama unutar bloka naslova i sažetka. Uz vrstu entiteta dobivate i ID tog entiteta u nekoj medicinskoj ontologiji.
 
-Trebat ćete napisati Python kod za pretvaranje ovog skupa podataka u BIO kodiranje.
+Morat ćete napisati Python kod za pretvorbu ovoga u BIO kodiranje.
 
 ## Mreža
 
-Prvi pokušaj NER-a može se napraviti korištenjem LSTM mreže, kao što ste vidjeli u našem primjeru tijekom lekcije. Međutim, u NLP zadacima, [transformerska arhitektura](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), a posebno [BERT jezični modeli](https://en.wikipedia.org/wiki/BERT_(language_model)) pokazuju znatno bolje rezultate. Prethodno trenirani BERT modeli razumiju opću strukturu jezika i mogu se dodatno prilagoditi za specifične zadatke s relativno malim skupovima podataka i računalnim troškovima.
+Prvi se pokušaj prepoznavanja imenovanih entiteta može izvesti pomoću LSTM mreže, kao u našem primjeru koji ste vidjeli tijekom lekcije. Međutim, u zadacima obrade prirodnog jezika [arhitektura transformatora](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), a posebno [jezični modeli BERT](https://en.wikipedia.org/wiki/BERT_(language_model)) postižu mnogo bolje rezultate. Unaprijed trenirani modeli BERT razumiju opću strukturu jezika i mogu se dodatno prilagoditi određenim zadacima uz relativno male skupove podataka i male računalne troškove.
 
-Budući da planiramo primijeniti NER na medicinski scenarij, logično je koristiti BERT model treniran na medicinskim tekstovima. Microsoft Research objavio je prethodno trenirani model pod nazivom [PubMedBERT][PubMedBERT] ([publikacija][PubMedBERT-Pub]), koji je dodatno treniran koristeći tekstove iz [PubMed](https://pubmed.ncbi.nlm.nih.gov/) repozitorija.
+Budući da NER planiramo primijeniti u medicinskom području, ima smisla upotrijebiti model BERT treniran na medicinskim tekstovima. Microsoft Research objavio je unaprijed trenirani model pod nazivom [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (prethodno se zvao *PubMedBERT*; pogledajte [publikaciju](https://arxiv.org/abs/2007.15779)). Prettreniran je od nule na sažecima iz repozitorija [PubMed](https://pubmed.ncbi.nlm.nih.gov/) .
 
-*De facto* standard za treniranje transformerskih modela je biblioteka [Hugging Face Transformers](https://huggingface.co/). Također sadrži repozitorij unaprijed treniranih modela koje održava zajednica, uključujući PubMedBERT. Za učitavanje i korištenje ovog modela, potrebno je samo nekoliko linija koda:
+Uobičajeni *de facto* standard za treniranje modela transformatora jest biblioteka [Hugging Face Transformers](https://huggingface.co/) . Ona sadrži i repozitorij unaprijed treniranih modela koje održava zajednica, uključujući BiomedBERT. Za učitavanje i upotrebu ovog modela potrebno nam je samo nekoliko redaka koda:
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-Ovo nam daje sam `model`, izgrađen za zadatak klasifikacije tokena koristeći `classes` broj klasa, kao i `tokenizer` objekt koji može podijeliti ulazni tekst na tokene. Trebat ćete pretvoriti skup podataka u BIO format, uzimajući u obzir tokenizaciju PubMedBERT-a. Kao inspiraciju možete koristiti [ovaj Python kod](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88).
+To nam daje `model` sam model, izrađen za zadatak klasifikacije tokena pomoću `classes` broja klasa, kao i `tokenizer` objekt koji može podijeliti ulazni tekst na tokene. Morat ćete pretvoriti skup podataka u BIO format, uzimajući u obzir tokenizaciju BiomedBERT-a. Možete upotrijebiti [ovaj dio Python koda](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) kao nadahnuće.
 
 ## Zaključak
 
-Ovaj zadatak vrlo je sličan stvarnom zadatku koji biste mogli imati ako želite dobiti više uvida u velike količine tekstova na prirodnom jeziku. U našem slučaju, možemo primijeniti naš trenirani model na [skup podataka radova povezanih s COVID-om](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) i vidjeti koje uvide možemo dobiti. [Ovaj blog post](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) i [ovaj rad](https://www.mdpi.com/2504-2289/6/1/4) opisuju istraživanja koja se mogu provesti na ovom korpusu radova koristeći NER.
+Ovaj je zadatak vrlo sličan stvarnom zadatku s kojim ćete se vjerojatno susresti ako želite steći bolji uvid u velike količine tekstova na prirodnom jeziku. U našem slučaju možemo primijeniti naš trenirani model na [skup podataka radova povezanih s bolešću COVID-19](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) i vidjeti kakve ćemo uvide uspjeti dobiti. [Ova objava na blogu](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) i [ovaj rad](https://www.mdpi.com/2504-2289/6/1/4) opisuju istraživanje koje se pomoću NER-a može provesti na ovom korpusu radova.
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

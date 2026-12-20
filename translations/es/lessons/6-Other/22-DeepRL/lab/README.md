@@ -1,14 +1,34 @@
-## El Entorno
+# Entrenar a Mountain Car para escapar
 
-El entorno Mountain Car consiste en un coche atrapado dentro de un valle. Tu objetivo es salir del valle y alcanzar la bandera. Las acciones que puedes realizar son acelerar hacia la izquierda, hacia la derecha o no hacer nada. Puedes observar la posición del coche a lo largo del eje x y su velocidad.
+Trabajo de laboratorio de [Currículo de IA para principiantes](https://github.com/microsoft/ai-for-beginners).
 
-## Notebook Inicial
+## Tarea
 
-Comienza el laboratorio abriendo [MountainCar.ipynb](../../../../../../lessons/6-Other/22-DeepRL/lab/MountainCar.ipynb)
+Tu objetivo es entrenar a un agente de aprendizaje por refuerzo para controlar [Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/) en Gymnasium.
+
+<img alt="Mountain Car" src="../../../../../../translated_images/es/mountaincar.f7b7a7f6d4f9933b.webp" width="300"/>
+
+## El entorno
+
+Mountain Car consiste en un coche atrapado dentro de un valle. El objetivo es llegar a la bandera en la colina de la derecha. Las acciones son acelerar hacia la izquierda, acelerar hacia la derecha o no acelerar. Las observaciones son la posición y la velocidad. Cada paso tiene una recompensa de -1; un episodio termina al alcanzar el objetivo o se trunca al llegar al límite de tiempo.
+
+## Cuaderno inicial
+
+Comienza el laboratorio abriendo [MountainCar.ipynb](MountainCar.ipynb)
+
+## Qué hacer
+
+Adapta el código de CartPole de la lección a Mountain Car. Gymnasium ofrece a todos los entornos la misma interfaz, pero tu algoritmo debe seguir ajustándose a las observaciones, acciones, recompensas y condiciones de finalización de cada entorno. Mountain Car tiene dos observaciones (posición y velocidad) y tres acciones, y sus recompensas son distintas de las de CartPole.
+
+Cuando termines, prueba tu política entrenada en muchos episodios independientes y compárala con la referencia aleatoria del cuaderno. Anota las semillas y la configuración para que otras personas puedan repetir tu ejecución.
 
 ## Conclusión
 
-A lo largo de este laboratorio deberías aprender que adaptar algoritmos de RL a un nuevo entorno suele ser bastante sencillo, porque OpenAI Gym tiene la misma interfaz para todos los entornos, y los algoritmos en sí no dependen en gran medida de la naturaleza del entorno. Incluso puedes reestructurar el código en Python de tal manera que cualquier entorno se pase al algoritmo de RL como un parámetro.
+Gymnasium ofrece a todos los entornos la misma interfaz, así que probar un algoritmo de aprendizaje por refuerzo en un entorno nuevo suele ser sencillo. Aun así, tienes que comprobar que el algoritmo se ajuste a las observaciones, acciones y recompensas del entorno.
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

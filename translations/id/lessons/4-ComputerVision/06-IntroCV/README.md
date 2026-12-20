@@ -1,31 +1,31 @@
-# Pengantar Computer Vision
+# Pengantar Visi Komputer
 
-[Computer Vision](https://wikipedia.org/wiki/Computer_vision) adalah disiplin ilmu yang bertujuan untuk memungkinkan komputer memahami gambar digital pada tingkat tinggi. Definisi ini cukup luas, karena *pemahaman* dapat berarti banyak hal, termasuk menemukan objek dalam gambar (**deteksi objek**), memahami apa yang sedang terjadi (**deteksi peristiwa**), mendeskripsikan gambar dalam teks, atau merekonstruksi sebuah adegan dalam 3D. Ada juga tugas-tugas khusus terkait gambar manusia: estimasi usia dan emosi, deteksi dan identifikasi wajah, serta estimasi pose 3D, untuk menyebut beberapa contoh.
+[Visi Komputer](https://wikipedia.org/wiki/Computer_vision) adalah disiplin ilmu yang bertujuan memungkinkan komputer memperoleh pemahaman tingkat tinggi atas gambar digital. Definisi ini cukup luas, karena *pemahaman* dapat memiliki banyak arti, termasuk menemukan objek dalam sebuah gambar (**deteksi objek**), memahami apa yang sedang terjadi (**deteksi peristiwa**), mendeskripsikan gambar dalam teks, atau merekonstruksi pemandangan dalam 3D. Ada juga tugas khusus terkait gambar manusia: estimasi usia dan emosi, deteksi dan identifikasi wajah, serta estimasi pose 3D, untuk menyebut beberapa contohnya.
 
-## [Kuis Pra-Pelajaran](https://ff-quizzes.netlify.app/en/ai/quiz/11)
+## [Kuis pra-kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/11)
 
-Salah satu tugas paling sederhana dalam computer vision adalah **klasifikasi gambar**.
+Salah satu tugas visi komputer yang paling sederhana adalah **klasifikasi gambar**.
 
-Computer vision sering dianggap sebagai cabang dari AI. Saat ini, sebagian besar tugas computer vision diselesaikan menggunakan jaringan saraf. Kita akan mempelajari lebih lanjut tentang jenis jaringan saraf khusus yang digunakan untuk computer vision, [convolutional neural networks](../07-ConvNets/README.md), sepanjang bagian ini.
+Visi komputer sering dianggap sebagai cabang AI. Saat ini, sebagian besar tugas visi komputer diselesaikan menggunakan jaringan saraf. Kita akan mempelajari lebih lanjut jenis khusus jaringan saraf yang digunakan untuk visi komputer, yaitu [jaringan saraf konvolusional](../07-ConvNets/README.md), sepanjang bagian ini.
 
-Namun, sebelum Anda memberikan gambar ke jaringan saraf, dalam banyak kasus masuk akal untuk menggunakan beberapa teknik algoritmik untuk meningkatkan kualitas gambar.
+Namun, sebelum memasukkan gambar ke jaringan saraf, dalam banyak kasus sebaiknya kita menggunakan beberapa teknik algoritmis untuk menyempurnakan gambar.
 
 Ada beberapa pustaka Python yang tersedia untuk pemrosesan gambar:
 
-* **[imageio](https://imageio.readthedocs.io/en/stable/)** dapat digunakan untuk membaca/menulis berbagai format gambar. Pustaka ini juga mendukung ffmpeg, alat yang berguna untuk mengonversi frame video menjadi gambar.
-* **[Pillow](https://pillow.readthedocs.io/en/stable/index.html)** (juga dikenal sebagai PIL) lebih kuat, dan juga mendukung beberapa manipulasi gambar seperti morphing, penyesuaian palet, dan lainnya.
-* **[OpenCV](https://opencv.org/)** adalah pustaka pemrosesan gambar yang kuat yang ditulis dalam C++, yang telah menjadi standar *de facto* untuk pemrosesan gambar. Pustaka ini memiliki antarmuka Python yang nyaman.
-* **[dlib](http://dlib.net/)** adalah pustaka C++ yang mengimplementasikan banyak algoritma pembelajaran mesin, termasuk beberapa algoritma Computer Vision. Pustaka ini juga memiliki antarmuka Python, dan dapat digunakan untuk tugas-tugas menantang seperti deteksi wajah dan landmark wajah.
+* **[imageio](https://imageio.readthedocs.io/en/stable/)** dapat digunakan untuk membaca/dan menulis berbagai format gambar. Pustaka ini juga mendukung ffmpeg, alat yang berguna untuk mengonversi bingkai video menjadi gambar.
+* **[Pillow](https://pillow.readthedocs.io/en/stable/index.html)** (juga dikenal sebagai PIL) sedikit lebih andal, dan juga mendukung manipulasi gambar seperti morphing, penyesuaian palet, dan lainnya.
+* **[OpenCV](https://opencv.org/)** adalah pustaka pemrosesan gambar andal yang ditulis dalam C++, yang telah menjadi *de facto* standar untuk pemrosesan gambar. Pustaka ini memiliki antarmuka Python yang praktis.
+* **[dlib](http://dlib.net/)** adalah pustaka C++ yang menerapkan banyak algoritma pembelajaran mesin, termasuk beberapa algoritma Visi Komputer. Pustaka ini juga memiliki antarmuka Python, dan dapat digunakan untuk tugas yang menantang seperti deteksi wajah dan penanda wajah.
 
 ## OpenCV
 
-[OpenCV](https://opencv.org/) dianggap sebagai standar *de facto* untuk pemrosesan gambar. Pustaka ini berisi banyak algoritma berguna yang diimplementasikan dalam C++. Anda juga dapat memanggil OpenCV dari Python.
+[OpenCV](https://opencv.org/) dianggap sebagai *de facto* standar untuk pemrosesan gambar. Pustaka ini berisi banyak algoritma berguna yang diimplementasikan dalam C++. Anda juga dapat memanggil OpenCV dari Python.
 
-Tempat yang baik untuk mempelajari OpenCV adalah [kursus Learn OpenCV](https://learnopencv.com/getting-started-with-opencv/). Dalam kurikulum ini, tujuan kita bukan untuk mempelajari OpenCV, tetapi untuk menunjukkan beberapa contoh kapan pustaka ini dapat digunakan, dan bagaimana cara menggunakannya.
+Tempat yang bagus untuk mempelajari OpenCV adalah [kursus Learn OpenCV ini](https://learnopencv.com/getting-started-with-opencv/). Dalam kurikulum kami, tujuan kami bukan mempelajari OpenCV, melainkan menunjukkan beberapa contoh penggunaannya dan cara menggunakannya.
 
 ### Memuat Gambar
 
-Gambar dalam Python dapat dengan mudah direpresentasikan oleh array NumPy. Sebagai contoh, gambar grayscale dengan ukuran 320x200 piksel akan disimpan dalam array 200x320, dan gambar berwarna dengan dimensi yang sama akan memiliki bentuk 200x320x3 (untuk 3 saluran warna). Untuk memuat gambar, Anda dapat menggunakan kode berikut:
+Gambar dalam Python dapat direpresentasikan dengan mudah menggunakan array NumPy. Misalnya, gambar skala abu-abu berukuran 320x200 piksel akan disimpan dalam array 200x320, sedangkan gambar berwarna dengan dimensi yang sama akan memiliki bentuk 200x320x3 (untuk 3 kanal warna). Untuk memuat gambar, Anda dapat menggunakan kode berikut:
 
 ```python
 import cv2
@@ -35,78 +35,82 @@ im = cv2.imread('image.jpeg')
 plt.imshow(im)
 ```
 
-Secara tradisional, OpenCV menggunakan pengkodean BGR (Blue-Green-Red) untuk gambar berwarna, sementara alat Python lainnya menggunakan pengkodean RGB (Red-Green-Blue) yang lebih umum. Agar gambar terlihat benar, Anda perlu mengonversinya ke ruang warna RGB, baik dengan menukar dimensi dalam array NumPy, atau dengan memanggil fungsi OpenCV:
+Secara tradisional, OpenCV menggunakan BGR (Biru-Hijau-Merah) untuk pengodean gambar berwarna, sedangkan alat Python lainnya menggunakan RGB yang lebih umum (Merah-Hijau-Biru). Agar gambar terlihat benar, Anda perlu mengonversinya ke ruang warna RGB, baik dengan menukar dimensi dalam array NumPy maupun dengan memanggil fungsi OpenCV:
 
 ```python
 im = cv2.cvtColor(im,cv2.COLOR_BGR2RGB)
 ```
 
-Fungsi `cvtColor` yang sama juga dapat digunakan untuk melakukan transformasi ruang warna lainnya seperti mengonversi gambar ke grayscale atau ke ruang warna HSV (Hue-Saturation-Value).
+Fungsi yang sama `cvtColor` dapat digunakan untuk melakukan transformasi ruang warna lainnya, seperti mengonversi gambar menjadi skala abu-abu atau ruang warna HSV (Hue-Saturation-Value) .
 
-Anda juga dapat menggunakan OpenCV untuk memuat video frame-by-frame - contohnya diberikan dalam latihan [OpenCV Notebook](OpenCV.ipynb).
+Anda juga dapat menggunakan OpenCV untuk memuat video bingkai demi bingkai—contohnya tersedia dalam latihan [Notebook OpenCV](OpenCV.ipynb).
 
 ### Pemrosesan Gambar
 
-Sebelum memberikan gambar ke jaringan saraf, Anda mungkin ingin menerapkan beberapa langkah pra-pemrosesan. OpenCV dapat melakukan banyak hal, termasuk:
+Sebelum memasukkan gambar ke jaringan saraf, Anda mungkin ingin menerapkan beberapa langkah prapemrosesan. OpenCV dapat melakukan banyak hal, termasuk:
 
 * **Mengubah ukuran** gambar menggunakan `im = cv2.resize(im, (320,200),interpolation=cv2.INTER_LANCZOS)`
 * **Memburamkan** gambar menggunakan `im = cv2.medianBlur(im,3)` atau `im = cv2.GaussianBlur(im, (3,3), 0)`
-* Mengubah **kecerahan dan kontras** gambar dapat dilakukan dengan manipulasi array NumPy, seperti dijelaskan [dalam catatan Stackoverflow ini](https://stackoverflow.com/questions/39308030/how-do-i-increase-the-contrast-of-an-image-in-python-opencv).
-* Menggunakan [thresholding](https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html) dengan memanggil fungsi `cv2.threshold`/`cv2.adaptiveThreshold`, yang sering lebih disukai daripada menyesuaikan kecerahan atau kontras.
+* Mengubah **kecerahan dan kontras** gambar dapat dilakukan dengan manipulasi array NumPy, seperti yang dijelaskan [dalam catatan Stackoverflow ini](https://stackoverflow.com/questions/39308030/how-do-i-increase-the-contrast-of-an-image-in-python-opencv).
+* Menggunakan [ambang batas](https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html) dengan memanggil fungsi `cv2.threshold`/`cv2.adaptiveThreshold` , yang sering kali lebih disarankan daripada menyesuaikan kecerahan atau kontras.
 * Menerapkan berbagai [transformasi](https://docs.opencv.org/4.5.5/da/d6e/tutorial_py_geometric_transformations.html) pada gambar:
-    - **[Transformasi Afine](https://docs.opencv.org/4.5.5/d4/d61/tutorial_warp_affine.html)** berguna jika Anda perlu menggabungkan rotasi, perubahan ukuran, dan kemiringan pada gambar dan Anda mengetahui lokasi sumber dan tujuan dari tiga titik dalam gambar. Transformasi afine menjaga garis paralel tetap paralel.
-    - **[Transformasi Perspektif](https://medium.com/analytics-vidhya/opencv-perspective-transformation-9edffefb2143)** berguna ketika Anda mengetahui posisi sumber dan tujuan dari 4 titik dalam gambar. Misalnya, jika Anda mengambil gambar dokumen persegi panjang melalui kamera smartphone dari sudut tertentu, dan Anda ingin membuat gambar persegi panjang dari dokumen itu sendiri.
-* Memahami pergerakan dalam gambar menggunakan **[optical flow](https://docs.opencv.org/4.5.5/d4/dee/tutorial_optical_flow.html)**.
+    - **[Transformasi afin](https://docs.opencv.org/4.5.5/d4/d61/tutorial_warp_affine.html)** dapat berguna jika Anda perlu menggabungkan rotasi, pengubahan ukuran, dan kemiringan gambar, serta mengetahui lokasi sumber dan tujuan tiga titik dalam gambar. Transformasi afin mempertahankan garis-garis paralel tetap sejajar.
+    - **[Transformasi perspektif](https://medium.com/analytics-vidhya/opencv-perspective-transformation-9edffefb2143)** dapat berguna jika Anda mengetahui posisi sumber dan tujuan dari 4 titik dalam gambar. Misalnya, jika Anda memotret dokumen persegi panjang menggunakan kamera ponsel dari sudut tertentu, lalu ingin membuat gambar persegi panjang dari dokumen itu sendiri.
+* Memahami pergerakan di dalam gambar menggunakan **[aliran optik](https://docs.opencv.org/4.5.5/d4/dee/tutorial_optical_flow.html)**.
 
-## Contoh Penggunaan Computer Vision
+## Contoh Penggunaan Visi Komputer
 
-Dalam [OpenCV Notebook](OpenCV.ipynb), kami memberikan beberapa contoh kapan computer vision dapat digunakan untuk melakukan tugas tertentu:
+Dalam [Notebook OpenCV](OpenCV.ipynb), kami memberikan beberapa contoh penggunaan visi komputer untuk melakukan tugas tertentu:
 
-* **Pra-pemrosesan foto buku Braille**. Kami fokus pada bagaimana kami dapat menggunakan thresholding, deteksi fitur, transformasi perspektif, dan manipulasi NumPy untuk memisahkan simbol Braille individu untuk klasifikasi lebih lanjut oleh jaringan saraf.
+* **Prapemrosesan foto buku Braille**. Kami berfokus pada cara menggunakan penentuan ambang batas, deteksi fitur, transformasi perspektif, dan manipulasi NumPy untuk memisahkan simbol Braille satu per satu agar dapat diklasifikasikan lebih lanjut oleh jaringan saraf.
 
-![Gambar Braille](../../../../../translated_images/id/braille.341962ff76b1bd70.webp) | ![Gambar Braille yang Diproses](../../../../../translated_images/id/braille-result.46530fea020b03c7.webp) | ![Simbol Braille](../../../../../translated_images/id/braille-symbols.0159185ab69d5339.webp)
+![Gambar Braille](../../../../../translated_images/id/braille.341962ff76b1bd70.webp) | ![Gambar Braille Setelah Prapemrosesan](../../../../../translated_images/id/braille-result.46530fea020b03c7.webp) | ![Simbol Braille](../../../../../translated_images/id/braille-symbols.0159185ab69d5339.webp)
 ----|-----|-----
 
 > Gambar dari [OpenCV.ipynb](OpenCV.ipynb)
 
-* **Mendeteksi gerakan dalam video menggunakan perbedaan frame**. Jika kamera tetap, maka frame dari umpan kamera seharusnya cukup mirip satu sama lain. Karena frame direpresentasikan sebagai array, hanya dengan mengurangi array untuk dua frame berturut-turut kita akan mendapatkan perbedaan piksel, yang seharusnya rendah untuk frame statis, dan menjadi lebih tinggi ketika ada gerakan yang signifikan dalam gambar.
+* **Mendeteksi gerakan dalam video menggunakan selisih bingkai**. Jika kamera tidak bergerak, bingkai dari siaran kamera seharusnya sangat mirip satu sama lain. Karena bingkai direpresentasikan sebagai array, cukup dengan mengurangkan array dari dua bingkai berurutan, kita akan mendapatkan selisih piksel. Selisih ini seharusnya rendah pada bingkai statis dan meningkat ketika terjadi pergerakan yang cukup besar dalam gambar.
 
-![Gambar frame video dan perbedaan frame](../../../../../translated_images/id/frame-difference.706f805491a0883c.webp)
-
-> Gambar dari [OpenCV.ipynb](OpenCV.ipynb)
-
-* **Mendeteksi gerakan menggunakan Optical Flow**. [Optical flow](https://docs.opencv.org/3.4/d4/dee/tutorial_optical_flow.html) memungkinkan kita memahami bagaimana piksel individu pada frame video bergerak. Ada dua jenis optical flow:
-
-   - **Dense Optical Flow** menghitung medan vektor yang menunjukkan untuk setiap piksel ke mana ia bergerak.
-   - **Sparse Optical Flow** didasarkan pada mengambil beberapa fitur khas dalam gambar (misalnya, tepi), dan membangun trajektorinya dari frame ke frame.
-
-![Gambar Optical Flow](../../../../../translated_images/id/optical.1f4a94464579a83a.webp)
+![Gambar bingkai video dan selisih bingkai](../../../../../translated_images/id/frame-difference.706f805491a0883c.webp)
 
 > Gambar dari [OpenCV.ipynb](OpenCV.ipynb)
 
-## ✍️ Contoh Notebook: OpenCV [coba OpenCV dalam Aksi](OpenCV.ipynb)
+* **Mendeteksi gerakan menggunakan Aliran Optik**. [Aliran optik](https://docs.opencv.org/3.4/d4/dee/tutorial_optical_flow.html) memungkinkan kita memahami pergerakan tiap piksel pada bingkai video. Ada dua jenis aliran optik:
 
-Mari kita lakukan beberapa eksperimen dengan OpenCV dengan menjelajahi [OpenCV Notebook](OpenCV.ipynb)
+   - **Aliran Optik Padat** menghitung medan vektor yang menunjukkan ke mana setiap piksel bergerak
+   - **Aliran Optik Jarang** didasarkan pada pengambilan beberapa fitur khas dalam gambar (misalnya, tepi), lalu menyusun lintasannya dari satu bingkai ke bingkai berikutnya.
+
+![Gambar Aliran Optik](../../../../../translated_images/id/optical.1f4a94464579a83a.webp)
+
+> Gambar dari [OpenCV.ipynb](OpenCV.ipynb)
+
+## ✍️ Notebook Contoh: OpenCV [coba OpenCV secara langsung](OpenCV.ipynb)
+
+Mari lakukan beberapa eksperimen dengan OpenCV dengan menjelajahi [Notebook OpenCV](OpenCV.ipynb)
 
 ## Kesimpulan
 
-Kadang-kadang, tugas yang relatif kompleks seperti deteksi gerakan atau deteksi ujung jari dapat diselesaikan murni dengan computer vision. Oleh karena itu, sangat membantu untuk mengetahui teknik dasar computer vision, dan apa yang dapat dilakukan pustaka seperti OpenCV.
+Terkadang, tugas yang relatif kompleks seperti deteksi gerakan atau deteksi ujung jari dapat diselesaikan hanya dengan visi komputer. Karena itu, sangat bermanfaat untuk mengetahui teknik dasar visi komputer dan kemampuan pustaka seperti OpenCV.
 
 ## 🚀 Tantangan
 
-Tonton [video ini](https://docs.microsoft.com/shows/ai-show/ai-show--2021-opencv-ai-competition--grand-prize-winners--cortic-tigers--episode-32?WT.mc_id=academic-77998-cacaste) dari AI show untuk mempelajari tentang proyek Cortic Tigers dan bagaimana mereka membangun solusi berbasis blok untuk mendemokratisasi tugas computer vision melalui robot. Lakukan penelitian tentang proyek lain seperti ini yang membantu pemula masuk ke bidang ini.
+Tonton [video ini](https://docs.microsoft.com/shows/ai-show/ai-show--2021-opencv-ai-competition--grand-prize-winners--cortic-tigers--episode-32?WT.mc_id=academic-77998-cacaste) dari AI show untuk mempelajari proyek Cortic Tigers dan cara mereka membuat solusi berbasis blok untuk mendemokratisasi tugas visi komputer melalui robot. Cari tahu tentang proyek lain seperti ini yang membantu para pemula mengenal bidang ini.
 
-## [Kuis Pasca-Pelajaran](https://ff-quizzes.netlify.app/en/ai/quiz/12)
+## [Kuis pascakuliahan](https://ff-quizzes.netlify.app/en/ai/quiz/12)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Baca lebih lanjut tentang optical flow [dalam tutorial hebat ini](https://learnopencv.com/optical-flow-in-opencv/).
+Baca lebih lanjut tentang aliran optik [dalam tutorial hebat ini](https://learnopencv.com/optical-flow-in-opencv/).
 
 ## [Tugas](lab/README.md)
 
-Dalam lab ini, Anda akan merekam video dengan gerakan sederhana, dan tujuan Anda adalah mengekstrak gerakan atas/bawah/kiri/kanan menggunakan optical flow.
+Dalam lab ini, Anda akan menggunakan video yang menampilkan gestur sederhana, dan tujuan Anda adalah mengekstrak gerakan ke arah/bawah/kiri/kanan menggunakan aliran optik.
 
-<img src="../../../../../translated_images/id/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Frame Gerakan Telapak Tangan"/>
+<img src="../../../../../translated_images/id/palm-movement.341495f0e9c47da3.webp" width="30%" alt="Palm Movement Frame"/>
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

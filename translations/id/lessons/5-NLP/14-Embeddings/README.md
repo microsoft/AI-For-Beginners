@@ -1,68 +1,76 @@
-# Embeddings
+# Embedding
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/27)
+## [Kuis sebelum kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/27)
 
-Saat melatih classifier berdasarkan BoW atau TF/IDF, kita bekerja dengan vektor bag-of-words berdimensi tinggi dengan panjang `vocab_size`, dan secara eksplisit mengonversi dari vektor representasi posisi berdimensi rendah ke representasi one-hot yang jarang. Namun, representasi one-hot ini tidak efisien dalam penggunaan memori. Selain itu, setiap kata diperlakukan secara independen satu sama lain, yaitu vektor one-hot encoded tidak menunjukkan kesamaan semantik antara kata-kata.
+Saat melatih pengklasifikasi berdasarkan BoW atau TF/-IDF, kita bekerja dengan vektor bag-of-words berdimensi tinggi yang panjangnya `vocab_size`, dan secara eksplisit mengonversi vektor representasi posisi berdimensi rendah menjadi representasi one-hot yang jarang. Namun, representasi one-hot ini tidak hemat memori. Selain itu, setiap kata diperlakukan secara terpisah, yaitu vektor yang dikodekan one-hot tidak menunjukkan kemiripan semantik antar kata.
 
-Ide dari **embedding** adalah untuk merepresentasikan kata-kata dengan vektor berdimensi rendah yang padat, yang mencerminkan makna semantik dari sebuah kata. Kita akan membahas lebih lanjut bagaimana membangun embedding kata yang bermakna, tetapi untuk saat ini mari kita anggap embedding sebagai cara untuk menurunkan dimensi vektor kata.
+Gagasan **embedding** adalah merepresentasikan kata dengan vektor padat berdimensi lebih rendah, yang entah bagaimana mencerminkan makna semantik sebuah kata. Nanti kita akan membahas cara membangun embedding kata yang bermakna, tetapi untuk saat ini, anggap saja embedding sebagai cara untuk mengurangi dimensi vektor kata.
 
-Jadi, lapisan embedding akan mengambil sebuah kata sebagai input, dan menghasilkan vektor output dengan ukuran `embedding_size` yang ditentukan. Dalam beberapa hal, ini sangat mirip dengan lapisan `Linear`, tetapi alih-alih mengambil vektor one-hot encoded, lapisan ini dapat mengambil nomor kata sebagai input, memungkinkan kita untuk menghindari pembuatan vektor one-hot encoded yang besar.
+Jadi, lapisan embedding akan menerima sebuah kata sebagai masukan dan menghasilkan vektor keluaran dengan ukuran yang ditentukan `embedding_size`. Dalam arti tertentu, lapisan ini sangat mirip dengan lapisan `Linear` , tetapi alih-alih menerima vektor yang dikodekan one-hot, lapisan ini dapat menerima nomor kata sebagai masukan sehingga kita tidak perlu membuat vektor besar yang dikodekan one-hot.
 
-Dengan menggunakan lapisan embedding sebagai lapisan pertama dalam jaringan classifier kita, kita dapat beralih dari model bag-of-words ke model **embedding bag**, di mana kita pertama-tama mengonversi setiap kata dalam teks kita ke embedding yang sesuai, dan kemudian menghitung beberapa fungsi agregat dari semua embedding tersebut, seperti `sum`, `average`, atau `max`.  
+Dengan menggunakan lapisan embedding sebagai lapisan pertama dalam jaringan pengklasifikasi, kita dapat beralih dari bag-of-words ke model **embedding bag** , yang mula-mula mengonversi setiap kata dalam teks kita menjadi embedding yang sesuai, lalu menghitung fungsi agregat atas semua embedding tersebut, seperti `sum`, `average` atau `max`.  
 
-![Gambar menunjukkan classifier embedding untuk lima kata dalam urutan.](../../../../../translated_images/id/embedding-classifier-example.b77f021a7ee67eee.webp)
+![Gambar yang menunjukkan pengklasifikasi embedding untuk lima kata dalam urutan.](../../../../../translated_images/id/embedding-classifier-example.b77f021a7ee67eee.webp)
 
 > Gambar oleh penulis
 
-## ✍️ Latihan: Embeddings
+## ✍️ Latihan: Embedding
 
 Lanjutkan pembelajaran Anda di notebook berikut:
-* [Embeddings dengan PyTorch](EmbeddingsPyTorch.ipynb)
-* [Embeddings TensorFlow](EmbeddingsTF.ipynb)
+* [Embedding dengan PyTorch](EmbeddingsPyTorch.ipynb)
+* [Embedding dengan TensorFlow](EmbeddingsTF.ipynb)
 
-## Semantic Embeddings: Word2Vec
+## Embedding Semantik: Word2Vec
 
-Meskipun lapisan embedding belajar memetakan kata-kata ke representasi vektor, representasi ini belum tentu memiliki makna semantik yang mendalam. Akan lebih baik jika kita dapat belajar representasi vektor di mana kata-kata yang mirip atau sinonim memiliki vektor yang dekat satu sama lain berdasarkan jarak vektor tertentu (misalnya, jarak Euclidean).
+Meskipun lapisan embedding mempelajari pemetaan kata ke representasi vektor, representasi ini belum tentu memiliki makna semantik yang berarti. Akan lebih baik jika kita mempelajari representasi vektor sedemikian rupa sehingga kata-kata serupa atau sinonim memiliki vektor yang berdekatan berdasarkan suatu jarak vektor (misalnya jarak Euclidean).
 
-Untuk mencapai itu, kita perlu melatih model embedding kita terlebih dahulu pada koleksi teks yang besar dengan cara tertentu. Salah satu cara untuk melatih semantic embeddings disebut [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Word2Vec didasarkan pada dua arsitektur utama yang digunakan untuk menghasilkan representasi terdistribusi dari kata-kata:
+Untuk melakukannya, kita perlu melakukan prapelatihan pada model embedding menggunakan kumpulan teks yang besar dengan cara tertentu. Salah satu cara untuk melatih embedding semantik disebut [Word2Vec](https://en.wikipedia.org/wiki/Word2vec). Metode ini didasarkan pada dua arsitektur utama yang digunakan untuk menghasilkan representasi terdistribusi dari kata:
 
- - **Continuous bag-of-words** (CBoW) — dalam arsitektur ini, kita melatih model untuk memprediksi sebuah kata dari konteks sekitarnya. Diberikan ngram $(W_{-2},W_{-1},W_0,W_1,W_2)$, tujuan model adalah memprediksi $W_0$ dari $(W_{-2},W_{-1},W_1,W_2)$.
- - **Continuous skip-gram** adalah kebalikan dari CBoW. Model menggunakan jendela kata konteks di sekitar untuk memprediksi kata saat ini.
+ - **Continuous bag-of-words** (CBoW) — dalam arsitektur ini, kita melatih model untuk memprediksi sebuah kata dari konteks di sekitarnya. Dengan n-gram $(W_{-2},W_{-1},W_0,W_1,W_2)$, tujuan model adalah memprediksi $W_0$ dari $(W_{-2},W_{-1},W_1,W_2)$.
+ - **Skip-gram** membalik tugas CBoW: metode ini menggunakan kata saat ini untuk memprediksi kata-kata dalam konteks di sekitarnya.
 
 CBoW lebih cepat, sedangkan skip-gram lebih lambat, tetapi lebih baik dalam merepresentasikan kata-kata yang jarang muncul.
 
-![Gambar menunjukkan algoritma CBoW dan Skip-Gram untuk mengonversi kata-kata menjadi vektor.](../../../../../translated_images/id/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
+![Gambar yang menunjukkan algoritme CBoW dan Skip-Gram untuk mengonversi kata menjadi vektor.](../../../../../translated_images/id/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
 > Gambar dari [makalah ini](https://arxiv.org/pdf/1301.3781.pdf)
 
-Embedding Word2Vec yang telah dilatih sebelumnya (serta model serupa lainnya, seperti GloVe) juga dapat digunakan sebagai pengganti lapisan embedding dalam jaringan neural. Namun, kita perlu menangani kosakata, karena kosakata yang digunakan untuk melatih Word2Vec/GloVe kemungkinan berbeda dari kosakata dalam korpus teks kita. Lihat notebook di atas untuk melihat bagaimana masalah ini dapat diselesaikan.
+Embedding pralatih Word2Vec (serta model serupa lainnya, seperti GloVe,) juga dapat digunakan sebagai pengganti lapisan embedding dalam jaringan neural. Namun, kita perlu menangani kosakata, karena kosakata yang digunakan untuk melatih Word2Vec sebelumnya/dan GloVe kemungkinan berbeda dari kosakata dalam korpus teks kita. Lihat Notebook di atas untuk mengetahui cara mengatasi masalah ini.
 
-## Contextual Embeddings
+## Embedding Kontekstual
 
-Salah satu keterbatasan utama dari representasi embedding yang telah dilatih sebelumnya seperti Word2Vec adalah masalah disambiguasi makna kata. Meskipun embedding yang telah dilatih sebelumnya dapat menangkap sebagian makna kata dalam konteks, semua kemungkinan makna dari sebuah kata dikodekan ke dalam embedding yang sama. Hal ini dapat menyebabkan masalah dalam model lanjutan, karena banyak kata seperti 'play' memiliki makna yang berbeda tergantung pada konteks penggunaannya.
+Salah satu keterbatasan utama representasi embedding pralatih tradisional seperti Word2Vec adalah masalah disambiguasi makna kata. Meskipun embedding pralatih dapat menangkap sebagian makna kata dalam konteks, semua kemungkinan makna suatu kata dikodekan dalam embedding yang sama. Hal ini dapat menimbulkan masalah pada model lanjutan, karena banyak kata—seperti kata 'play'—memiliki makna berbeda bergantung pada konteks penggunaannya.
 
-Sebagai contoh, kata 'play' dalam dua kalimat berikut memiliki makna yang sangat berbeda:
+Sebagai contoh, kata 'play' dalam kedua kalimat berikut memiliki makna yang cukup berbeda:
 
-- Saya pergi ke sebuah **play** di teater.
-- John ingin **play** dengan teman-temannya.
+- Saya pergi menonton **pertunjukan** di teater.
+- John ingin **bermain** bersama teman-temannya.
 
-Embedding yang telah dilatih sebelumnya merepresentasikan kedua makna kata 'play' ini dalam embedding yang sama. Untuk mengatasi keterbatasan ini, kita perlu membangun embedding berdasarkan **model bahasa**, yang dilatih pada korpus teks yang besar, dan *memahami* bagaimana kata-kata dapat disusun dalam berbagai konteks. Membahas contextual embeddings berada di luar cakupan tutorial ini, tetapi kita akan kembali ke topik ini saat membahas model bahasa nanti dalam kursus.
+Embedding pralatih di atas merepresentasikan kedua makna kata 'play' ini dalam embedding yang sama. Untuk mengatasi keterbatasan ini, kita perlu membangun embedding berdasarkan **model bahasa**, yang dilatih menggunakan korpus teks yang besar dan *memahami* bagaimana kata-kata dapat dirangkai dalam berbagai konteks. Pembahasan tentang embedding kontekstual berada di luar cakupan tutorial ini, tetapi kita akan membahasnya kembali saat mempelajari model bahasa nanti dalam kursus ini.
 
 ## Kesimpulan
 
-Dalam pelajaran ini, Anda mempelajari cara membangun dan menggunakan lapisan embedding di TensorFlow dan Pytorch untuk lebih mencerminkan makna semantik dari kata-kata.
+Dalam pelajaran ini, Anda telah mempelajari cara membangun dan menggunakan lapisan embedding di TensorFlow dan PyTorch untuk merepresentasikan makna semantik kata dengan lebih baik.
 
 ## 🚀 Tantangan
 
-Word2Vec telah digunakan untuk beberapa aplikasi menarik, termasuk menghasilkan lirik lagu dan puisi. Lihat [artikel ini](https://www.politetype.com/blog/word2vec-color-poems) yang menjelaskan bagaimana penulis menggunakan Word2Vec untuk menghasilkan puisi. Tonton juga [video ini oleh Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) untuk penjelasan berbeda tentang teknik ini. Kemudian coba terapkan teknik ini pada korpus teks Anda sendiri, mungkin yang bersumber dari Kaggle.
+Word2Vec telah digunakan dalam berbagai penerapan menarik, termasuk membuat lirik lagu dan puisi. Lihat [artikel ini](https://www.politetype.com/blog/word2vec-color-poems) yang menjelaskan cara penulis menggunakan Word2Vec untuk membuat puisi. Tonton juga [video ini oleh Dan Shiffmann](https://www.youtube.com/watch?v=LSS_bos_TPI&ab_channel=TheCodingTrain) untuk mengetahui penjelasan lain tentang teknik ini. Kemudian, cobalah menerapkan teknik-teknik ini pada korpus teks Anda sendiri, mungkin yang bersumber dari Kaggle.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/28)
+## Tambahan Opsional: Bandingkan Embedding di Komputer Anda Sendiri
 
-## Review & Self Study
+Jika Anda ingin membandingkan model embedding modern dengan bag of words biasa, cobalah [lab Bandingkan Embedding dengan Model Lokal](../../X-Extras/X4-Embeddings/README.md) opsional ini. Lab ini menjalankan model kecil dengan Foundry Local di komputer Anda sendiri, tidak memerlukan akun atau kunci, dan hanya mengunduh sekitar 495 MB jika Anda menyetujuinya. Bagian lain dari kursus ini tidak bergantung padanya.
 
-Baca makalah ini tentang Word2Vec: [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/pdf/1301.3781.pdf)
+## [Kuis setelah kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/28)
 
-## [Assignment: Notebooks](assignment.md)
+## Tinjauan & Belajar Mandiri
+
+Baca makalah tentang Word2Vec ini: [Estimasi Efisien Representasi Kata dalam Ruang Vektor](https://arxiv.org/pdf/1301.3781.pdf)
+
+## [Tugas: Notebook](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

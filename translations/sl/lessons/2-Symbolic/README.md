@@ -1,107 +1,107 @@
 # Predstavitev znanja in ekspertni sistemi
 
-![Povzetek vsebine simbolične umetne inteligence](../../../../translated_images/sl/ai-symbolic.715a30cb610411a6.webp)
+![Povzetek vsebine o simbolni umetni inteligenci](../../../../translated_images/sl/ai-symbolic.715a30cb610411a6.webp)
 
-> Sketchnote avtorice [Tomomi Imura](https://twitter.com/girlie_mac)
+> Sketchnote: [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Iskanje umetne inteligence temelji na iskanju znanja, da bi razumeli svet podobno kot ljudje. Kako pa se lahko tega lotimo?
+Iskanje umetne inteligence temelji na iskanju znanja, da bi svet razumeli podobno, kot ga razumejo ljudje. Toda kako se tega lotiti?
 
-## [Predpredavanje kviz](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-V zgodnjih dneh umetne inteligence je bil priljubljen pristop od zgoraj navzdol za ustvarjanje inteligentnih sistemov (obravnavan v prejšnji lekciji). Ideja je bila pridobiti znanje od ljudi v neko obliko, ki jo lahko računalnik prebere, nato pa ga uporabiti za samodejno reševanje problemov. Ta pristop temelji na dveh velikih idejah:
+V zgodnjih obdobjih umetne inteligence je bil priljubljen pristop od zgoraj navzdol k ustvarjanju inteligentnih sistemov, ki je bil (obravnavan v prejšnji lekciji) . Zamisel je bila pridobiti znanje od ljudi v neki strojno berljivi obliki in ga nato uporabiti za samodejno reševanje problemov. Ta pristop je temeljil na dveh ključnih zamislih:
 
-* Predstavitev znanja
-* Logično sklepanje
+* predstavitev znanja
+* sklepanje
 
 ## Predstavitev znanja
 
-Eden pomembnih konceptov v simbolični umetni inteligenci je **znanje**. Pomembno je razlikovati med znanjem in *informacijami* ali *podatki*. Na primer, lahko rečemo, da knjige vsebujejo znanje, ker jih lahko preučimo in postanemo strokovnjaki. Vendar pa knjige dejansko vsebujejo *podatke*, in s branjem knjig ter vključevanjem teh podatkov v naš svetovni model te podatke pretvarjamo v znanje.
+Eden od pomembnih konceptov simbolne umetne inteligence je **znanje**. Pomembno je razlikovati znanje od *informacij* ali *podatkov*. Lahko na primer rečemo, da knjige vsebujejo znanje, saj jih lahko preučujemo in postanemo strokovnjaki. Vendar se vsebina knjig pravzaprav imenuje *podatki*, z branjem knjig in vključevanjem teh podatkov v naš model sveta pa podatke pretvorimo v znanje.
 
-> ✅ **Znanje** je nekaj, kar imamo v glavi in predstavlja naše razumevanje sveta. Pridobimo ga z aktivnim **učenjem**, ki integrira informacije, ki jih prejmemo, v naš aktiven svetovni model.
+> ✅ **Znanje** je nekaj, kar je v naši glavi in predstavlja naše razumevanje sveta. Pridobimo ga z aktivnim procesom **učenja** , ki informacije, ki jih prejemamo, vključuje v naš aktivni model sveta.
 
-Večinoma znanja ne definiramo strogo, temveč ga povežemo z drugimi sorodnimi pojmi s pomočjo [piramide DIKW](https://en.wikipedia.org/wiki/DIKW_pyramid). Ta vsebuje naslednje pojme:
+Znanja najpogosteje ne opredelimo strogo, temveč ga povežemo z drugimi sorodnimi pojmi s pomočjo [piramide DIKW](https://en.wikipedia.org/wiki/DIKW_pyramid). Vsebuje naslednje pojme:
 
-* **Podatki** so nekaj, kar je predstavljeno v fizičnih medijih, kot so pisni tekst ali izgovorjene besede. Podatki obstajajo neodvisno od ljudi in jih je mogoče prenašati med ljudmi.
-* **Informacije** so kako interpretiramo podatke v naši glavi. Na primer, ko slišimo besedo *računalnik*, imamo nek vpogled, kaj je to.
-* **Znanje** so informacije, integrirane v naš svetovni model. Na primer, ko se naučimo, kaj je računalnik, začnemo imeti predstave, kako deluje, koliko stane in za kaj se lahko uporablja. Ta mreža medsebojno povezanih pojmov tvori naše znanje.
-* **Modrost** je še ena raven našega razumevanja sveta in predstavlja *meta-znanje*, npr. neko predstavo o tem, kako in kdaj naj se znanje uporabi.
+* **Podatki** so nekaj, kar je predstavljeno na fizičnih nosilcih, na primer v pisnem besedilu ali govorjenih besedah. Podatki obstajajo neodvisno od ljudi in jih je mogoče posredovati med ljudmi.
+* **Informacije** so način, kako si v mislih razlagamo podatke. Ko na primer slišimo besedo *računalnik*, si ustvarimo določeno predstavo o tem, kaj je.
+* **Znanje** so informacije, vključene v naš model sveta. Ko se na primer naučimo, kaj je računalnik, si začnemo predstavljati, kako deluje, koliko stane in za kaj ga lahko uporabljamo. Ta mreža medsebojno povezanih pojmov tvori naše znanje.
+* **Modrost** je še ena raven našega razumevanja sveta in predstavlja *metaznanje*, npr. predstavo o tem, kako in kdaj je treba znanje uporabiti.
 
-<img src="../../../../translated_images/sl/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/sl/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
-*Slika [iz Wikipedije](https://commons.wikimedia.org/w/index.php?curid=37705247), avtor Longlivetheux - Lastno delo, CC BY-SA 4.0*
+*Slika [iz Wikipedije](https://commons.wikimedia.org/w/index.php?curid=37705247), avtor Longlivetheux – lastno delo, CC BY-SA 4.0*
 
-Torej je problem **predstavitve znanja** najti učinkovit način predstavljanja znanja znotraj računalnika v obliki podatkov, da bo samodejno uporabno. To lahko vidimo kot spekter:
+Problem **predstavitve znanja** je torej poiskati učinkovit način za predstavitev znanja v računalniku v obliki podatkov, da ga bo mogoče samodejno uporabljati. To si lahko predstavljamo kot razpon:
 
-![Spekter predstavitve znanja](../../../../translated_images/sl/knowledge-spectrum.b60df631852c0217.webp)
+![Razpon načinov predstavitve znanja](../../../../translated_images/sl/knowledge-spectrum.b60df631852c0217.webp)
 
-> Slika avtorja [Dmitry Soshnikov](http://soshnikov.com)
+> Avtor slike: [Dmitry Soshnikov](http://soshnikov.com)
 
-* Na levi strani so zelo preprosti tipi predstavitev znanja, ki jih lahko računalniki učinkovito uporabljajo. Najenostavnejša je algoritemska predstavitev, ko je znanje predstavljeno z računalniškim programom. Vendar to ni najboljši način predstavljanja znanja, ker ni prilagodljiv. Znanje v naši glavi je pogosto nealgoritemsko.
-* Na desni strani so predstavitve, kot je naravni tekst. To je najmočnejše, vendar ne uporabno za avtomatsko sklepanje.
+* Na levi so zelo preproste vrste predstavitve znanja, ki jih računalniki lahko učinkovito uporabljajo. Najpreprostejša je algoritemska predstavitev, pri kateri je znanje predstavljeno z računalniškim programom. Vendar to ni najboljši način predstavitve znanja, saj ni prilagodljiv. Znanje v naših glavah pogosto ni algoritemsko.
+* Na desni so predstavitve, kot je naravno besedilo. To je najzmogljivejša oblika, vendar je ni mogoče uporabiti za samodejno sklepanje.
 
-> ✅ Razmislite za trenutek, kako znanje predstavljate v svoji glavi in ga pretvarjate v zapiske. Ali obstaja kakšen poseben format, ki vam dobro služi pri pomnjenju?
+> ✅ Za trenutek premislite, kako si v mislih predstavljate znanje in ga pretvorite v zapiske. Ali vam pri pomnjenju pomaga kakšna posebna oblika zapiskov?
 
-## Klasifikacija računalniških predstavitev znanja
+## Razvrščanje računalniških predstavitev znanja
 
-Različne metode predstavitve znanja lahko uvrstimo v naslednje kategorije:
+Različne metode računalniške predstavitve znanja lahko razvrstimo v naslednje kategorije:
 
-* **Mrežne predstavitve** temeljijo na dejstvu, da imamo v glavi mrežo medsebojno povezanih pojmov. Poskušamo ustvariti enake mreže kot graf znotraj računalnika – tako imenovano **semantično mrežo**.
+* **Mrežne predstavitve** temeljijo na dejstvu, da imamo v mislih mrežo medsebojno povezanih pojmov. Poskusimo lahko poustvariti enake mreže kot graf v računalniku – tako imenovano **semantično mrežo**.
 
-1. **Objekt-Atribut-Vrednost trojčki** ali **par atribut-vrednost**. Ker lahko graf predstavimo v računalniku kot seznam vozlišč in povezav, lahko semantično mrežo predstavimo s seznamom trojčkov, ki vsebujejo objekte, atribute in vrednosti. Na primer, ustvarimo naslednje trojčke o programskih jezikih:
+1. **Trojice objekt–atribut–vrednost** ali **pare atribut–vrednost**. Ker lahko graf v računalniku predstavimo kot seznam vozlišč in povezav, lahko semantično mrežo predstavimo s seznamom trojic, ki vsebujejo objekte, atribute in vrednosti. Ustvarimo na primer naslednje trojice o programskih jezikih:
 
 Objekt | Atribut | Vrednost
--------|---------|---------
-Python | je | Nepojasnjen-Jezik
-Python | izumil | Guido van Rossum
-Python | sintaksa-bloka | zamik
-Nepojasnjen-Jezik | nima | definicij tipov
+-------|-----------|------
+Python | je | dinamično tipiziran jezik
+Python | ustvaril | Guido van Rossum
+Python | sintaksa blokov | zamik
+dinamično tipiziran jezik | povezuje | tipe z vrednostmi med izvajanjem
 
-> ✅ Premislite, kako bi lahko trojčke uporabili za predstavitev drugih vrst znanja.
+> ✅ Premislite, kako bi lahko trojice uporabili za predstavitev drugih vrst znanja.
 
-2. **Hierarhične predstavitve** poudarjajo, da pogosto ustvarjamo hierarhijo objektov v naši glavi. Na primer, vemo, da je kanarček ptica, in vse ptice imajo krila. Prav tako imamo predstavo, katere barve je kanarček in kakšna je njegova hitrost letenja.
+2. **Hierarhične predstavitve** poudarjajo dejstvo, da v mislih pogosto ustvarimo hierarhijo objektov. Vemo na primer, da je kanarček ptica in da imajo vse ptice krila. Prav tako približno vemo, kakšne barve je običajno kanarček in kako hitro leti.
 
-   - **Predstavitev okvirjev** temelji na predstavljanju vsakega objekta ali razreda objektov kot **okvirja**, ki vsebuje **reže**. Reže imajo privzete vrednosti, omejitve vrednosti ali shranjene procese, ki jih lahko pokličemo za pridobitev vrednosti reže. Vsi okvirji tvorijo hierarhijo, podobno hierarhiji objektov v objektno usmerjenih programskih jezikih.
-   - **Scenariji** so posebna vrsta okvirjev, ki predstavljajo kompleksne situacije, ki se lahko razpletejo skozi čas.
+   - **Predstavitev z okviri** temelji na predstavitvi vsakega objekta ali razreda objektov kot **okvira** , ki vsebuje **reže**. Reže imajo lahko privzete vrednosti, omejitve vrednosti ali shranjene postopke, ki jih je mogoče poklicati za pridobitev vrednosti reže. Vsi okviri tvorijo hierarhijo, podobno hierarhiji objektov v objektno usmerjenih programskih jezikih.
+   - **Scenariji** so posebna vrsta okvirov, ki predstavljajo zapletene situacije, ki se lahko odvijajo skozi čas.
 
 **Python**
 
-Reža | Vrednost | Privzeta vrednost | Interval
-------|----------|-------------------|---------
+Reža | Vrednost | Privzeta vrednost | Obseg |
+-----|-------|---------------|----------|
 Ime | Python | | |
-Je-Kot | Nepojasnjen-Jezik | | |
-Velikost Spremenljivke | | CamelCase | |
-Dolžina programa | | | 5-5000 vrstic |
-Sintaksa bloka | Zamik | | |
+Je vrsta | dinamično tipiziran jezik | | |
+Zapis imen spremenljivk | | CamelCase | |
+Dolžina programa | | | 5–5000 vrstic |
+Sintaksa blokov | Zamik | | |
 
-3. **Proceduralne predstavitve** temeljijo na predstavljanju znanja kot seznama dejanj, ki se izvajajo v določenih pogojih.
-   - Produkcijska pravila so izjave če-potem, ki nam omogočajo sklepanje. Na primer, zdravnik ima pravilo, če ima pacient visoko vročino **ALI** visoko raven C-reaktivnega proteina v krvnem testu, **POTEM** ima vnetje. Ko je pogoj izpolnjen, naredimo sklep o vnetju in ga nato uporabimo v nadaljnjem sklepanju.
-   - Algoritmi so lahko obravnavani kot druga oblika proceduralnih predstavitev, čeprav jih skoraj nikoli ne uporabljamo neposredno v sistemih, ki temeljijo na znanju.
+3. **Proceduralne predstavitve** temeljijo na predstavitvi znanja s seznamom dejanj, ki jih je mogoče izvesti, ko nastopi določen pogoj.
+   - Produkcijska pravila so stavki »če–potem«, ki nam omogočajo sklepanje. Primer preprostega pravila bi bil: **ČE** ima žival perje **POTEM** jo uvrsti med ptice. Pravila v resničnem svetu imajo običajno izjeme, zato jih morajo strokovnjaki pregledati, preden se sistem začne nanje zanašati.
+   - Algoritme lahko obravnavamo kot drugo obliko proceduralne predstavitve, čeprav se v sistemih, ki temeljijo na znanju, skoraj nikoli ne uporabljajo neposredno.
 
-4. **Logika** je bila prvotno predlagana od Aristotela kot način za predstavljanje univerzalnega človeškega znanja.
-   - Predikatna logika kot matematična teorija je prebogata, da bi bila računsko obvladljiva, zato se navadno uporablja neki podnabor, kot so Hornove klavzule uporabljene v Prologu.
-   - Deskriptivna logika je družina logičnih sistemov za predstavljanje in sklepanje o hierarhijah objektov in porazdeljenih predstavitvah znanja, kot je *semantični splet*.
+4. **Logika** je bila prvotno predlagana že pri Aristotelu kot način predstavitve univerzalnega človeškega znanja.
+   - Predikatna logika je kot matematična teorija preveč izrazna, da bi jo bilo mogoče računsko obdelovati, zato se običajno uporablja njena podmnožica, na primer Hornove klavzule, ki se uporabljajo v Prologu.
+   - Opisna logika je družina logičnih sistemov za predstavitev in sklepanje o hierarhijah objektov ter porazdeljenih predstavitvah znanja, kot je *semantični splet*.
 
 ## Ekspertni sistemi
 
-Eden od zgodnjih uspehov simbolične umetne inteligence so bili tako imenovani **ekspertni sistemi** – računalniški sistemi, oblikovani za delovanje kot strokovnjak na omejenem področju. Temeljili so na **bazi znanja**, pridobljeni od enega ali več človeških strokovnjakov, in so vsebovali **inferenzni mehanizem**, ki je izvajal sklepanje na osnovi tega.
+Eden prvih uspehov simbolne umetne inteligence so bili tako imenovani **ekspertni sistemi** – računalniški sistemi, zasnovani tako, da delujejo kot strokovnjaki na nekem omejenem problemskem področju. Temeljili so na **bazi znanja** , pridobljeni od enega ali več človeških strokovnjakov, in vsebovali so **sklepalni mehanizem** , ki je na tej podlagi izvajal sklepanje.
 
-![Človeška arhitektura](../../../../translated_images/sl/arch-human.5d4d35f1bba3ab1c.webp) | ![Sistem na podlagi znanja](../../../../translated_images/sl/arch-kbs.3ec5c150b09fa8da.webp)
+![Zgradba človeka](../../../../translated_images/sl/arch-human.5d4d35f1bba3ab1c.webp) | ![Sistem, ki temelji na znanju](../../../../translated_images/sl/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Poenostavljena struktura človeškega živčnega sistema | Arhitektura sistema na podlagi znanja
+Poenostavljena zgradba človeškega živčnega sistema | Zgradba sistema, ki temelji na znanju
 
-Ekspertni sistemi so zgrajeni podobno kot človeški sistem sklepanja, ki vsebuje **kratkoročni spomin** in **dolgoročni spomin**. Prav tako v sistemih na podlagi znanja ločimo naslednje komponente:
+Ekspertni sistemi so zgrajeni podobno kot človeški sistem sklepanja, ki vsebuje **kratkoročni spomin** in **dolgoročni spomin**. Podobno v sistemih, ki temeljijo na znanju, razlikujemo naslednje komponente:
 
-* **Spomin problema**: vsebuje znanje o problemu, ki se trenutno rešuje, npr. temperatura ali krvni tlak pacienta, ali ima vnetje ali ne itd. To znanje imenujemo tudi **statično znanje**, ker vsebuje trenutni posnetek tega, kar vemo o problemu – tako imenovano *stanje problema*.
-* **Baza znanja**: predstavlja dolgoročno znanje o problemu. Je ročno pridobljena od strokovnjakov in se ne spreminja med posameznimi posveti. Ker omogoča premikanje med stanji problema, jo imenujemo tudi **dinamično znanje**.
-* **Inferenzni mehanizem**: vodi celoten proces iskanja v prostoru stanj problema in postavlja vprašanja uporabniku po potrebi. Prav tako je odgovoren za izbiro pravil, ki se uporabijo v posameznih stanjih.
+* **Spomin na problem**: vsebuje znanje o problemu, ki ga trenutno rešujemo, na primer temperaturo ali krvni tlak pacienta, podatek o tem, ali ima vnetje, in podobno. To znanje imenujemo tudi **statično znanje**, , ker vsebuje posnetek tega, kar trenutno vemo o problemu – tako imenovano *stanje problema*.
+* **Baza znanja**: predstavlja dolgoročno znanje o problemskem področju. Ročno ga pridobimo od človeških strokovnjakov in se od posvetovanja do posvetovanja ne spreminja. Ker nam omogoča premikanje od enega stanja problema do drugega, ga imenujemo tudi **dinamično znanje**.
+* **Sklepalni mehanizem**: usmerja celoten postopek iskanja po prostoru stanj problema in po potrebi uporabniku postavlja vprašanja. Odgovoren je tudi za iskanje ustreznih pravil, ki jih je treba uporabiti za posamezno stanje.
 
-Kot primer si poglejmo ekspertni sistem za določanje živali na podlagi fizičnih lastnosti:
+Za primer si oglejmo naslednji ekspertni sistem, ki določa žival na podlagi njenih fizičnih značilnosti:
 
-![AND-ALI Drevo](../../../../translated_images/sl/AND-OR-Tree.5592d2c70187f283.webp)
+![Drevo IN-ALI](../../../../translated_images/sl/AND-OR-Tree.5592d2c70187f283.webp)
 
-> Slika avtorja [Dmitry Soshnikov](http://soshnikov.com)
+> Avtor slike: [Dmitry Soshnikov](http://soshnikov.com)
 
-Ta diagram imenujemo **AND-OR drevo**, in je grafična predstavitev nabora produkcijskih pravil. Risanje drevesa je koristno na začetku procesa pridobivanja znanja od strokovnjaka. Za predstavitev znanja znotraj računalnika pa je bolj priročno uporabiti pravila:
+Ta diagram se imenuje **drevo IN-ALI**, in grafično predstavlja množico produkcijskih pravil. Risanje drevesa je uporabno na začetku pridobivanja znanja od strokovnjaka. Za predstavitev znanja v računalniku je primerneje uporabiti pravila:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-Opazimo lahko, da so vsak pogoj na levi strani pravila in ukrep v bistvu trojčki objekt-atribut-vrednost (OAV). **Delovni spomin** vsebuje množico OAV trojčkov, ki ustrezajo problemu, ki se trenutno rešuje. **Stroj pravil** išče pravila, katerih pogoj je izpolnjen, in jih uporabi, dodajajoč nov trojček v delovni spomin.
+Opazite lahko, da sta vsak pogoj na levi strani pravila in dejanje v bistvu trojici objekt–atribut–vrednost (OAV) . **Delovni pomnilnik** vsebuje množico trojic OAV, ki ustrezajo problemu, ki ga trenutno rešujemo. Mehanizem pravil **preverja pravila** , išče tista, katerih pogoj je izpolnjen, in jih uporabi ter tako v delovni pomnilnik doda še eno trojico.
 
-> ✅ Napišite svoje AND-OR drevo na katerokoli temo, ki vas zanima!
+> ✅ Ustvarite svoje drevo IN-ALI za temo, ki vam je všeč!
 
-### Napredno (forward) proti nazadnjemu (backward) sklepanju
+### Naprej usmerjeno in nazaj usmerjeno sklepanje
 
-Opisani proces imenujemo **napredno sklepanja**. Začne se z začetnimi podatki o problemu v delovnem spominu in izvaja naslednjo zanko sklepanja:
+Zgoraj opisani postopek se imenuje **naprej usmerjeno sklepanje**. Začne se z začetnimi podatki o problemu, ki so na voljo v delovnem pomnilniku, nato pa izvede naslednjo zanko sklepanja:
 
-1. Če je ciljna lastnost prisotna v delovnem spominu – ustavi se in da rezultat
-2. Poišči vsa pravila, katerih pogoj je trenutno izpolnjen – dobljen je **množica konfliktov** pravil.
-3. Izvedi **reševanje konflikta** – izberi eno pravilo, ki bo izvršeno v tej iteraciji. Obstaja več strategij za reševanje konflikta:
-   - Izberi prvo pravilo, ki se lahko uporabi iz baze znanja
+1. Če je ciljni atribut v delovnem pomnilniku, se ustavi in poda rezultat
+2. Poišče vsa pravila, katerih pogoj je trenutno izpolnjen, ter pridobi **množico konfliktnih pravil** .
+3. Izvede **razreševanje konfliktov** – izbere pravilo, ki bo uporabljeno v tem koraku. Obstajajo različne strategije razreševanja konfliktov:
+   - Izberi prvo uporabno pravilo v bazi znanja
    - Izberi naključno pravilo
-   - Izberi *bolj specifično* pravilo, torej tisto, ki izpolnjuje največ pogojev na levi strani (LHS)
-4. Uporabi izbrano pravilo in vstavi nov del znanja v stanje problema
-5. Ponovi od koraka 1.
+   - Izberi *bolj specifično* pravilo, tj. tisto, ki izpolnjuje največ pogojev na »levi strani« (LHS)
+4. Uporabi izbrano pravilo in v stanje problema vstavi nov košček znanja
+5. Ponovi postopek od 1. koraka.
 
-Vendar pa v nekaterih primerih želimo začeti z mankom znanja o problemu in zastavljati vprašanja, ki nam pomagajo priti do zaključka. Na primer, pri medicinski diagnozi običajno ne opravimo vseh analiz vnaprej, ampak jih opravimo postopoma, ko je treba sprejeti odločitev.
+V nekaterih primerih pa želimo začeti brez kakršnega koli znanja o problemu in postavljati vprašanja, ki nam bodo pomagala priti do sklepa. Pri postavljanju medicinske diagnoze na primer običajno ne opravimo vseh medicinskih preiskav vnaprej, še preden začnemo diagnosticirati pacienta. Preiskave želimo opraviti takrat, ko je treba sprejeti odločitev.
 
-Ta proces lahko modeliramo s **nazadnjim sklepanjem**. To se vodi z **ciljem** – atributno vrednostjo, ki jo želimo najti:
+Ta postopek lahko modeliramo z uporabo **nazaj usmerjenega sklepanja**. Vodilo postopka je **cilj** – vrednost atributa, ki jo želimo poiskati:
 
-1. Izberi vsa pravila, ki nam lahko dajo vrednost cilja (torej tista, kjer je cilj na desni strani pravila, RHS) – množica konfliktov
-1. Če ni pravila za ta atribut ali obstaja pravilo, ki določa, da na vrednost vprašamo uporabnika – vprašaj uporabnika, sicer:
-1. Uporabi strategijo reševanja konfliktov in izberi eno pravilo, ki ga bomo uporabili kot *hipotezo* – skušali jo bomo dokazati
-1. Rekurzivno ponovi postopek za vse atribute na levi strani pravila, skušajoč jih dokazati kot cilje
-1. Če proces kje zatakne – uporabi drugo pravilo v koraku 3.
+1. Izberi vsa pravila, ki lahko podajo vrednost cilja (tj. pravila, pri katerih je cilj na desni strani (»desna stran«)) – množica konfliktnih pravil
+1. Če za ta atribut ni pravil ali če pravilo določa, da moramo za vrednost vprašati uporabnika, ga vprašaj; sicer:
+1. Uporabi strategijo razreševanja konfliktov in izberi pravilo, ki ga bomo uporabili kot *hipotezo* – poskušali jo bomo dokazati
+1. Postopek ponavljaj za vse atribute na levi strani pravila in jih poskušaj dokazati kot cilje
+1. Če postopek kadar koli ne uspe, uporabi drugo pravilo iz 3. koraka.
 
-> ✅ V katerih primerih je napredno sklepanje primernejše? Kakšno vlogo ima nazadnje sklepanje?
+> ✅ V katerih primerih je primernejše naprej usmerjeno sklepanje? Kaj pa nazaj usmerjeno sklepanje?
 
-### Implementacija ekspertnih sistemov
+### Izvedba ekspertnih sistemov
 
-Ekspertni sistemi se lahko implementirajo z različnimi orodji:
+Ekspertne sisteme lahko izvedemo z različnimi orodji:
 
-* Programiranje neposredno v visokoraven programski jezik. To ni najboljša ideja, ker glavna prednost sistema na podlagi znanja je ločitev znanja od sklepanja, in strokovnjak bi moral lahko pisati pravila brez razumevanja podrobnosti sklepanja.
-* Uporaba **shell-a za ekspertne sisteme**, tj. sistema, posebej zasnovanega za vnos znanja z uporabo nekega jezika za predstavitev znanja.
+* Neposredno jih programiramo v katerem od visokih programskih jezikov. To ni najboljša zamisel, saj je glavna prednost sistema, ki temelji na znanju, ločenost znanja od sklepanja; strokovnjak za problemsko področje bi moral imeti možnost pisati pravila, ne da bi razumel podrobnosti postopka sklepanja.
+* Z uporabo **lupine ekspertnega sistema**, , tj. sistema, ki je posebej zasnovan za vnos znanja z uporabo jezika za predstavitev znanja.
 
-## ✍️ Vaja: Sklepanje o živalih
+## ✍️ Vaja: sklepanje o živalih
 
-Oglejte si [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) za primer implementacije ekspertnega sistema s naprednim in nazadnjim sklepanjem.
+Oglejte si [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) , kjer je prikazan primer izvedbe naprej in nazaj usmerjenega sklepanja v ekspertnem sistemu.
 
-> **Opomba**: Ta primer je dokaj enostaven in daje zgolj idejo, kako izgleda ekspertni sistem. Ko začnete ustvarjati tak sistem, boste opazili *inteligentno* vedenje šele, ko dosežete določeno število pravil, nekje več kot 200+. V neki točki pravila postanejo preveč zapletena, da bi jih vse shranili v spomin, in v tem trenutku se boste morda spraševali, zakaj sistem sprejema določene odločitve. Vendar pa je pomembna lastnost sistemov na podlagi znanja, da vedno lahko *razložite*, kako so bile sprejete odločitve.
+> **Opomba**: Ta primer je precej preprost in zgolj predstavi, kako je videti ekspertni sistem. Ko začnete ustvarjati tak sistem, boste njegovo *inteligentno* vedenje opazili šele, ko boste imeli določeno število pravil, približno 200 ali več. Pravila sčasoma postanejo preveč zapletena, da bi si jih lahko zapomnili, in takrat se lahko začnete spraševati, zakaj sistem sprejema določene odločitve. Pomembna značilnost sistemov, ki temeljijo na znanju, pa je, da lahko vedno *pojasnite* , kako natančno je bila sprejeta katera koli odločitev.
 
-## Ontologije in Semantični splet
+## Ontologije in semantični splet
 
-Ob koncu 20. stoletja je bila pobuda uporabe predstavitve znanja za označevanje internetnih virov, da bi bilo mogoče najti vire, ki ustrezajo zelo specifičnim poizvedbam. Ta pobuda se imenuje **Semantični splet** in temelji na več konceptih:
+Ob koncu 20. stoletja se je pojavila pobuda za uporabo predstavitve znanja pri označevanju internetnih virov, da bi bilo mogoče poiskati vire, ki ustrezajo zelo specifičnim poizvedbam. Ta pobuda se je imenovala **semantični splet**, in se je opirala na več konceptov:
 
-- Posebna predstavitev znanja, ki temelji na **[deskriptivni logiki](https://en.wikipedia.org/wiki/Description_logic)** (DL). Podobna je predstavitvi okvirjev, ker gradi hierarhijo objektov s lastnostmi, vendar ima formalno logično semantiko in sklepanje. Obstaja cela družina DL-jev, ki uravnotežujejo med izraznostjo in algoritmično kompleksnostjo sklepanja.
-- Porazdeljena predstavitev znanja, kjer so vsi pojmi predstavljeni z globalnim URI identifikatorjem, kar omogoča ustvarjanje hierarhij znanja, ki segajo čez internet.
-- Družina jezikov, temelječih na XML za opis znanja: RDF (Resource Description Framework), RDFS (RDF shema), OWL (Ontology Web Language).
+- Posebna predstavitev znanja, ki temelji na **[opisnih logikah](https://en.wikipedia.org/wiki/Description_logic)** (DL). Podobna je predstavitvi znanja z okviri, saj gradi hierarhijo objektov z lastnostmi, vendar ima formalno logično semantiko in omogoča sklepanje. Obstaja cela družina opisnih logik, ki uravnovešajo izraznost in računsko zahtevnost sklepanja.
+- Porazdeljena predstavitev znanja, pri kateri so vsi pojmi predstavljeni z globalnim identifikatorjem, imenovanim IRI, kar omogoča ustvarjanje hierarhij znanja, ki segajo čez celoten internet.
+- Družina standardov za opis znanja: RDF (ogrodje za opis virov), RDFS (shema RDF)in OWL (jezik spletnih ontologij). RDF je mogoče zapisati v več besedilnih formatih, kot sta Turtle in RDF/XML, zato ni omejen na XML.
 
-Osrednji koncept v Semantičnem spletu je koncept **ontologije**. Nanaša se na eksplicitno specifikacijo problematičnega področja z uporabo formalne predstavitve znanja. Najpreprostejša ontologija je lahko le hierarhija objektov znotraj problematičnega področja, vendar kompleksnejše ontologije vključujejo pravila, ki jih lahko uporabimo za sklepanja.
+Osrednji pojem semantičnega spleta je pojem **ontologije**. Gre za izrecno specifikacijo problemskega področja z uporabo neke formalne predstavitve znanja. Najpreprostejša ontologija je lahko zgolj hierarhija objektov v problemskem področju, kompleksnejše ontologije pa vključujejo pravila, ki jih je mogoče uporabiti za sklepanje.
 
-V semantičnem spletu so vse predstavitve osnovane na trojicah. Vsak objekt in vsak odnos sta enolično določena z URI. Na primer, če želimo navesti dejstvo, da je bil ta AI kurikulum razvit s strani Dmitryja Soshnikova 1. januarja 2022, lahko uporabimo naslednje trojice:
+RDF shrani vsako dejstvo kot **trojico**: osebek, predikat, objekt. Osebki in predikati so običajno določeni z identifikatorji IRI, ki so videti kot spletni naslovi. Objekt je lahko identifikator IRI ali navadna vrednost, na primer datum. Naslednje ponazoritvene trojice na primer podajajo datum nastanka in ustvarjalca:
 
-<img src="../../../../translated_images/sl/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/sl/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Tukaj sta `http://www.example.com/terms/creation-date` in `http://purl.org/dc/elements/1.1/creator` dobro znana in univerzalno sprejeta URI za izražanje pojmov *ustvarjalec* in *datum nastanka*.
+> ✅ Identifikator `example.com` datuma nastanka je zgolj ponazoritven in ne gre za standardiziran izraz. Identifikator ustvarjalca je izraz iz besednjaka Dublin Core.
 
-V bolj zapletenem primeru, če želimo definirati seznam ustvarjalcev, lahko uporabimo nekatere podatkovne strukture, definirane v RDF.
+Trojice RDF so podobne trojicam objekt–atribut–vrednost iz prejšnjega dela lekcije, le da se zanje uporabljajo drugačna poimenovanja. Osebek RDF ima vlogo prejšnjega objekta, predikat vlogo atributa, objekt RDF pa vlogo vrednosti.
 
-<img src="../../../../translated_images/sl/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+V kompleksnejšem primeru, ko želimo določiti seznam ustvarjalcev, lahko uporabimo nekatere podatkovne strukture, določene v RDF.
 
-> Diagrami zgoraj avtorja [Dmitry Soshnikov](http://soshnikov.com)
+<img src="../../../../translated_images/sl/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-Napredek pri gradnji Semantičnega spleta je bil nekako upočasnjen zaradi uspeha iskalnikov in tehnik za obdelavo naravnega jezika, ki omogočajo izluščitev strukturiranih podatkov iz besedil. Kljub temu na nekaterih področjih še vedno potekajo pomembna prizadevanja za vzdrževanje ontologij in baz znanja. Nekaj projektov, vrednih omembe:
+> Zgornje diagrame je ustvaril [Dmitry Soshnikov](http://soshnikov.com)
 
-* [WikiData](https://wikidata.org/) je zbirka strojno berljivih baz znanja, povezanih z Wikipedijo. Večina podatkov je izkopanih iz *InfoBoxov* v Wikipediji, kosov strukturirane vsebine na straneh Wikipedije. S wikidatami lahko [poizvedujete](https://query.wikidata.org/) v SPARQL, posebnem poizvedbenem jeziku za Semantični splet. Tukaj je vzorčna poizvedba, ki prikaže najbolj priljubljene barve oči med ljudmi:
+Uspeh iskalnikov in tehnik obdelave naravnega jezika, ki omogočajo pridobivanje strukturiranih podatkov iz besedila, je do neke mere upočasnil napredek pri gradnji semantičnega spleta. Vendar si na nekaterih področjih še vedno močno prizadevajo za vzdrževanje ontologij in baz znanja. Omeniti velja nekaj projektov:
+
+* [WikiData](https://wikidata.org/) je zbirka strojno berljivih baz znanja, povezanih z Wikipedijo. Večina podatkov je pridobljena iz *informativnih okvirjev*, strukturiranih vsebin znotraj strani Wikipedije. Po podatkih Wikidata lahko [poizvedujete](https://query.wikidata.org/) z uporabo jezika SPARQL, posebnega poizvedovalnega jezika za semantični splet. Tukaj je primer poizvedbe, ki prikaže najbolj priljubljene barve oči pri ljudeh:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,52 +199,52 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) je še eno podobno prizadevanje kot WikiData.
+* [DBpedia](https://www.dbpedia.org/) je še en podoben projekt kot WikiData.
 
-> ✅ Če želite eksperimentirati z gradnjo lastnih ontologij ali odpiranjem obstoječih, obstaja odličen vizualni urejevalnik ontologij, imenovan [Protégé](https://protege.stanford.edu/). Prenesite ga ali uporabite na spletu.
+> ✅ Če želite preizkusiti gradnjo lastnih ontologij ali odpiranje obstoječih, je na voljo odličen vizualni urejevalnik ontologij z imenom [Protégé](https://protege.stanford.edu/). Prenesite ga ali ga uporabljajte v spletu.
 
-<img src="../../../../translated_images/sl/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/sl/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Web urejevalnik Protégé odprt z ontologijo družine Romanovih. Posnetek zaslona avtor Dmitry Soshnikov*
+*Urejevalnik Web Protégé z odprto ontologijo družine Romanov. Posnetek zaslona: Dmitry Soshnikov*
 
-## ✍️ Vaja: Ontologija družine
+## ✍️ Vaja: družinska ontologija
 
 
-Oglejte si [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) za primer uporabe tehnik Semantičnega spleta za sklepanja o družinskih odnosih. Vzeli bomo družinsko drevo, predstavljeno v običajnem formatu GEDCOM, in ontologijo družinskih odnosov ter zgradili graf vseh družinskih povezav za dano množico posameznikov.
+Oglejte si [zvezek o družinski ontologiji](FamilyOntology.ipynb) za primer uporabe tehnik semantičnega spleta pri sklepanju o družinskih odnosih. Družinsko drevo, predstavljeno v običajnem formatu GEDCOM, bomo združili z ontologijo družinskih odnosov in zgradili graf vseh družinskih odnosov za dani nabor posameznikov.
 
-## Microsoft Concept Graph
+## Microsoftov konceptni graf
 
-V večini primerov so ontologije skrbno ročno ustvarjene. Vendar pa je tudi možno **izluščiti** ontologije iz nestrukturiranih podatkov, na primer iz besedil naravnega jezika.
+V večini primerov so ontologije skrbno ustvarjene ročno. Vendar pa je mogoče tudi **izluščiti** ontologije iz nestrukturiranih podatkov, na primer iz besedil v naravnem jeziku.
 
-Tak poskus je izvedel Microsoft Research, ki je rezultiral v [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+Microsoft Research je izvedel en tak poskus, katerega rezultat je bil [Microsoftov konceptni graf](https://www.microsoft.com/en-us/research/project/probase/) (raziskovalni projekt Probase).
 
-To je velika zbirka entitet, združenih skupaj z uporabo dednega odnosa `je vrstniški` (is-a). Omogoča odgovore na vprašanja, kot je "Kaj je Microsoft?" - odgovor pa je nekaj v smislu "podjetje s pripadnostjo verjetnosti 0.87 in blagovna znamka s pripadnostjo verjetnosti 0.75".
+Gre za obsežno zbirko entitet, združenih z uporabo `is-a` odnosa dedovanja. Omogoča odgovarjanje na vprašanja, kot je »Kaj je Microsoft?« – odgovor bi bil na primer »podjetje z verjetnostjo 0,87 in blagovna znamka z verjetnostjo 0,75«.
 
-Graf je na voljo bodisi kot REST API, bodisi kot velika prenosljiva besedilna datoteka, ki navaja vse pare entitet.
+Prvotni projekt je objavil tudi besedilno datoteko parov entitet, ki jo je mogoče prenesti. Spodnja vaja namesto prvotnega API-ja Microsoft Concept Graph uporablja ConceptNet.
 
-## ✍️ Vaja: Konceptualni graf
+## ✍️ Vaja: konceptni graf
 
-Preizkusite beležko [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) in si oglejte, kako lahko uporabimo Microsoft Concept Graph za združevanje novičarskih člankov v več kategorij.
+Preizkusite [zvezek o konceptnem grafu](MSConceptGraph.ipynb) in raziščite, kako lahko relacije v ConceptNetu pomagajo razvrstiti članke z novicami v več kategorij.
 
 ## Zaključek
 
-Danes se AI pogosto obravnava kot sopomenka za *strojno učenje* ali *nevralne mreže*. Vendar pa tudi človek izvaja eksplicitno sklepanje, ki ga trenutno nevralne mreže ne obdelujejo. V resničnih projektih se eksplicitno sklepanje še vedno uporablja za izvajanje nalog, ki zahtevajo razlage ali možnost nadzorovane spremembe vedenja sistema.
+Danes se umetna inteligenca pogosto obravnava kot sinonim za *strojno učenje* ali *nevronske mreže*. Vendar ljudje uporabljamo tudi izrecno sklepanje, s čimer se nevronske mreže trenutno še ne spopadajo. Pri resničnih projektih se izrecno sklepanje še vedno uporablja za naloge, pri katerih so potrebne razlage ali možnost nadzorovanega spreminjanja delovanja sistema.
 
 ## 🚀 Izziv
 
-V beležki Ontologija družine, povezani s to lekcijo, je možnost eksperimentiranja z drugimi družinskimi povezavami. Poskusite odkriti nove povezave med ljudmi v družinskem drevesu.
+V zvezku o družinski ontologiji, ki je povezan s to lekcijo, lahko preizkusite tudi druge družinske odnose. Poskusite odkriti nove povezave med ljudmi v družinskem drevesu.
 
-## [Preizkus po predavanju](https://ff-quizzes.netlify.app/en/ai/quiz/4)
+## [Preverjanje znanja po predavanju](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojni študij
 
-Raziskujte po internetu, da odkrijete področja, kjer so ljudje poskušali kvantificirati in kodificirati znanje. Oglejte si Bloomovo taksonomijo in se vrnite nazaj v zgodovino, da spoznate, kako so ljudje poskušali razumeti svoj svet. Raziščite delo Linnaeusa pri ustvarjanju taksonomije organizmov in opazujte, kako je Dmitrij Mendelejev ustvaril način za opisovanje in razvrščanje kemičnih elementov. Katere druge zanimive primere lahko najdete?
+Na spletu raziščite, na katerih področjih so ljudje poskušali kvantificirati in kodificirati znanje. Oglejte si Bloomovo taksonomijo, nato pa se ozrite v zgodovino in spoznajte, kako so si ljudje prizadevali razumeti svet. Raziščite Linnaejevo delo pri ustvarjanju taksonomije organizmov in si oglejte, kako je Dmitri Mendeleev ustvaril način za opisovanje in razvrščanje kemijskih elementov. Katere druge zanimive primere lahko najdete?
 
-**Naloga**: [Izdelajte ontologijo](assignment.md)
+**Naloga**: [Zgradite ontologijo](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Izjava o omejitvi odgovornosti**:
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku šteje kot avtoritativni vir. Za kritične informacije priporočamo strokovni človeški prevod. Ne odgovarjamo za morebitne nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

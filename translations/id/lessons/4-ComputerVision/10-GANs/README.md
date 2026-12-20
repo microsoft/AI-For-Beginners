@@ -1,101 +1,109 @@
-# Generative Adversarial Networks
+# Jaringan Adversarial Generatif
 
-Di bagian sebelumnya, kita telah mempelajari tentang **model generatif**: model yang dapat menghasilkan gambar baru yang mirip dengan gambar dalam dataset pelatihan. VAE adalah contoh yang baik dari model generatif.
+Pada bagian sebelumnya, kita telah mempelajari **model generatif**: model yang dapat menghasilkan gambar baru yang mirip dengan gambar dalam dataset pelatihan. VAE adalah contoh model generatif yang baik.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/19)
+## [Kuis sebelum pelajaran](https://ff-quizzes.netlify.app/en/ai/quiz/19)
 
-Namun, jika kita mencoba menghasilkan sesuatu yang benar-benar bermakna, seperti lukisan dengan resolusi yang wajar, menggunakan VAE, kita akan melihat bahwa pelatihan tidak berjalan dengan baik. Untuk kasus ini, kita perlu mempelajari arsitektur lain yang secara khusus ditargetkan untuk model generatif - **Generative Adversarial Networks**, atau GAN.
+Namun, jika kita mencoba menghasilkan sesuatu yang benar-benar bermakna, seperti lukisan dengan resolusi yang wajar, menggunakan VAE, kita akan melihat bahwa pelatihannya tidak konvergen dengan baik. Untuk penggunaan ini, kita perlu mempelajari arsitektur lain yang secara khusus ditujukan untuk model generatif— **Jaringan Adversarial Generatif**, atau GAN.
 
-Ide utama dari GAN adalah memiliki dua jaringan neural yang dilatih saling berlawanan:
+Gagasan utama GAN adalah menggunakan dua jaringan neural yang dilatih saling berlawanan:
 
-<img src="../../../../../translated_images/id/gan_architecture.8f3a5ab62b8d5d69.webp" width="70%"/>
+<img src="../../../../../translated_images/id/gan_architecture.8f3a5ab62b8d5d69.webp" width="70%" alt="GAN architecture: a generator turns a noise vector into a fake painting; the discriminator must tell fake paintings from real ones."/>
 
 > Gambar oleh [Dmitry Soshnikov](http://soshnikov.com)
 
 > ✅ Sedikit kosakata:
-> * **Generator** adalah jaringan yang mengambil vektor acak dan menghasilkan gambar sebagai hasilnya.
-> * **Discriminator** adalah jaringan yang mengambil gambar dan menentukan apakah itu gambar asli (dari dataset pelatihan) atau gambar yang dihasilkan oleh generator. Pada dasarnya, ini adalah pengklasifikasi gambar.
+> * **Generator** adalah jaringan yang menerima vektor acak dan menghasilkan gambar sebagai hasilnya
+> * **Diskriminator** adalah jaringan yang menerima sebuah gambar dan harus menentukan apakah gambar tersebut asli (dari dataset pelatihan), atau dihasilkan oleh generator. Pada dasarnya, jaringan ini adalah pengklasifikasi gambar.
 
-### Discriminator
+### Diskriminator
 
-Arsitektur discriminator tidak berbeda dari jaringan klasifikasi gambar biasa. Dalam kasus paling sederhana, ini bisa berupa pengklasifikasi fully-connected, tetapi kemungkinan besar akan berupa [jaringan konvolusi](../07-ConvNets/README.md).
+Arsitektur diskriminator tidak berbeda dari jaringan klasifikasi gambar biasa. Dalam kasus paling sederhana, jaringan ini dapat berupa pengklasifikasi fully-connected, tetapi kemungkinan besar berupa [jaringan konvolusional](../07-ConvNets/README.md).
 
-> ✅ GAN yang berbasis jaringan konvolusi disebut [DCGAN](https://arxiv.org/pdf/1511.06434.pdf)
+> ✅ GAN yang menggunakan jaringan konvolusional disebut [DCGAN](https://arxiv.org/pdf/1511.06434.pdf)
 
-Discriminator CNN terdiri dari lapisan-lapisan berikut: beberapa konvolusi+pooling (dengan ukuran spasial yang semakin kecil) dan satu atau lebih lapisan fully-connected untuk mendapatkan "feature vector", serta pengklasifikasi biner akhir.
+Diskriminator CNN terdiri atas lapisan-lapisan berikut: beberapa konvolusi+pooling (dengan ukuran spasial yang makin kecil) dan satu atau lebih lapisan fully-connected untuk mendapatkan "vektor fitur", lalu pengklasifikasi biner di bagian akhir.
 
-> ✅ 'Pooling' dalam konteks ini adalah teknik yang mengurangi ukuran gambar. "Pooling layers mengurangi dimensi data dengan menggabungkan output dari kluster neuron pada satu lapisan menjadi satu neuron di lapisan berikutnya." - [sumber](https://wikipedia.org/wiki/Convolutional_neural_network#Pooling_layers)
+> ✅ 'Pooling' dalam konteks ini adalah teknik untuk mengurangi ukuran gambar. "Lapisan pooling mengurangi dimensi data dengan menggabungkan keluaran kelompok neuron pada satu lapisan menjadi satu neuron pada lapisan berikutnya." - [sumber](https://wikipedia.org/wiki/Convolutional_neural_network#Pooling_layers)
 
 ### Generator
 
-Generator sedikit lebih rumit. Anda dapat menganggapnya sebagai kebalikan dari discriminator. Dimulai dari vektor laten (sebagai pengganti feature vector), generator memiliki lapisan fully-connected untuk mengubahnya menjadi ukuran/bentuk yang diinginkan, diikuti oleh dekonvolusi+upscaling. Ini mirip dengan bagian *decoder* dari [autoencoder](../09-Autoencoders/README.md).
+Generator sedikit lebih rumit. Anggap saja generator sebagai diskriminator yang dibalik. Dimulai dari vektor laten (sebagai pengganti vektor fitur), generator memiliki lapisan fully-connected untuk mengubahnya menjadi ukuran yang diperlukan/bentuk, lalu dilanjutkan dengan dekonvolusi+peningkatan skala. Ini mirip dengan bagian *dekoder* dari [autoencoder](../09-Autoencoders/README.md).
 
-> ✅ Karena lapisan konvolusi diimplementasikan sebagai filter linier yang melintasi gambar, dekonvolusi pada dasarnya mirip dengan konvolusi dan dapat diimplementasikan menggunakan logika lapisan yang sama.
+> ✅ Karena lapisan konvolusi diimplementasikan sebagai filter linear yang melintasi gambar, dekonvolusi pada dasarnya mirip dengan konvolusi dan dapat diimplementasikan menggunakan logika lapisan yang sama.
 
-<img src="../../../../../translated_images/id/gan_arch_detail.46b95fd366f8e543.webp" width="70%"/>
+<img src="../../../../../translated_images/id/gan_arch_detail.46b95fd366f8e543.webp" width="70%" alt="DCGAN in detail: the generator reshapes 100 random numbers and applies two deconvolution layers to make a flower painting; the discriminator passes an image through convolution layers to a feature vector and a classifier."/>
 
 > Gambar oleh [Dmitry Soshnikov](http://soshnikov.com)
 
 ### Melatih GAN
 
-GAN disebut **adversarial** karena ada kompetisi terus-menerus antara generator dan discriminator. Selama kompetisi ini, baik generator maupun discriminator meningkat, sehingga jaringan belajar menghasilkan gambar yang semakin baik.
+GAN disebut **adversarial** karena terjadi persaingan terus-menerus antara generator dan diskriminator. Selama persaingan ini, generator dan diskriminator sama-sama meningkat, sehingga jaringan belajar menghasilkan gambar yang semakin baik.
 
-Pelatihan terjadi dalam dua tahap:
+Pelatihan berlangsung dalam dua tahap:
 
-* **Melatih discriminator**. Tugas ini cukup sederhana: kita menghasilkan batch gambar menggunakan generator, memberi label 0, yang berarti gambar palsu, dan mengambil batch gambar dari dataset input (dengan label 1, gambar asli). Kita mendapatkan *discriminator loss*, dan melakukan backprop.
-* **Melatih generator**. Ini sedikit lebih rumit karena kita tidak tahu output yang diharapkan untuk generator secara langsung. Kita mengambil seluruh jaringan GAN yang terdiri dari generator diikuti oleh discriminator, memberinya vektor acak, dan mengharapkan hasilnya menjadi 1 (sesuai dengan gambar asli). Kemudian kita membekukan parameter discriminator (kita tidak ingin melatihnya pada langkah ini), dan melakukan backprop.
+* **Melatih diskriminator**. Tugas ini cukup mudah: kita menghasilkan sekumpulan gambar dengan generator, memberinya label 0 yang berarti gambar palsu, lalu mengambil sekumpulan gambar dari dataset masukan (dengan label 1, yaitu gambar asli). Kita memperoleh *loss diskriminator*, dan melakukan propagasi balik.
+* **Melatih generator**. Ini sedikit lebih rumit karena kita tidak mengetahui keluaran yang diharapkan untuk generator secara langsung. Kita menggunakan seluruh jaringan GAN yang terdiri atas generator diikuti diskriminator, memberinya beberapa vektor acak, dan mengharapkan hasilnya bernilai 1 (yang menandakan gambar asli). Kemudian, kita membekukan parameter diskriminator (karena kita tidak ingin melatihnya pada tahap ini), lalu melakukan propagasi balik.
 
-Selama proses ini, baik generator maupun discriminator loss tidak turun secara signifikan. Dalam situasi ideal, mereka harus berosilasi, yang menunjukkan bahwa kedua jaringan meningkatkan kinerjanya.
+Selama proses ini, loss generator dan diskriminator tidak banyak menurun. Dalam situasi ideal, keduanya akan berosilasi, seiring dengan peningkatan kinerja kedua jaringan.
 
-## ✍️ Latihan: GANs
+## ✍️ Latihan: GAN
 
 * [Notebook GAN di TensorFlow/Keras](GANTF.ipynb)
 * [Notebook GAN di PyTorch](GANPyTorch.ipynb)
 
-### Masalah dalam Pelatihan GAN
+### Masalah dalam pelatihan GAN
 
-GAN dikenal sangat sulit untuk dilatih. Berikut beberapa masalahnya:
+GAN dikenal sangat sulit dilatih. Berikut beberapa masalahnya:
 
-* **Mode Collapse**. Istilah ini berarti generator belajar menghasilkan satu gambar sukses yang dapat menipu discriminator, tetapi tidak menghasilkan berbagai gambar yang berbeda.
-* **Sensitivitas terhadap hyperparameter**. Sering kali Anda dapat melihat bahwa GAN tidak konvergen sama sekali, dan kemudian tiba-tiba konvergen setelah penurunan learning rate.
-* Menjaga **keseimbangan** antara generator dan discriminator. Dalam banyak kasus, discriminator loss dapat turun ke nol dengan cepat, yang menyebabkan generator tidak dapat dilatih lebih lanjut. Untuk mengatasi ini, kita dapat mencoba menetapkan learning rate yang berbeda untuk generator dan discriminator, atau melewati pelatihan discriminator jika loss sudah terlalu rendah.
-* Pelatihan untuk **resolusi tinggi**. Masalah ini mirip dengan autoencoder, di mana merekonstruksi terlalu banyak lapisan jaringan konvolusi menyebabkan artefak. Masalah ini biasanya diselesaikan dengan **progressive growing**, di mana beberapa lapisan pertama dilatih pada gambar beresolusi rendah, lalu lapisan "dibuka" atau ditambahkan. Solusi lain adalah menambahkan koneksi ekstra antar lapisan dan melatih beberapa resolusi sekaligus - lihat [Multi-Scale Gradient GANs paper](https://arxiv.org/abs/1903.06048) untuk detailnya.
+* **Mode Collapse**. Generator menghasilkan variasi gambar yang terbatas dan dapat mengecoh diskriminator, alih-alih menangkap keragaman data pelatihan.
+* **Sensitivitas terhadap hiperparameter**. Sering kali GAN sama sekali tidak konvergen, lalu penurunan learning rate yang tiba-tiba membuatnya konvergen.
+* Menjaga **keseimbangan** antara generator dan diskriminator. Dalam banyak kasus, loss diskriminator dapat turun ke nol dengan relatif cepat, sehingga generator tidak dapat terus dilatih. Untuk mengatasinya, kita dapat mencoba menetapkan learning rate yang berbeda untuk generator dan diskriminator, atau melewatkan pelatihan diskriminator jika loss-nya sudah terlalu rendah.
+* Melatih pada **resolusi tinggi**. Seperti masalah yang sama pada autoencoder, masalah ini muncul karena merekonstruksi terlalu banyak lapisan jaringan konvolusional menghasilkan artefak. Masalah ini biasanya diatasi dengan metode yang disebut **pertumbuhan progresif**, yaitu dengan melatih beberapa lapisan terlebih dahulu pada gambar beresolusi rendah, lalu "membuka" atau menambahkan lapisan. Solusi lainnya adalah menambahkan koneksi ekstra antarlapisan dan melatih beberapa resolusi sekaligus—lihat [makalah Multi-Scale Gradient GANs](https://arxiv.org/abs/1903.06048) untuk detailnya.
 
-## Style Transfer
+## Transfer Gaya
 
-GAN adalah cara yang hebat untuk menghasilkan gambar artistik. Teknik menarik lainnya adalah **style transfer**, yang mengambil satu **content image** dan menggambar ulang dalam gaya yang berbeda, menerapkan filter dari **style image**.
+GAN adalah cara yang bagus untuk menghasilkan gambar artistik. Teknik menarik lainnya disebut **transfer gaya**, yang menggunakan satu **gambar konten**, dan menggambarnya ulang dengan gaya berbeda, menerapkan filter dari **gambar gaya**. 
 
 Cara kerjanya adalah sebagai berikut:
-* Kita mulai dengan gambar noise acak (atau dengan content image, tetapi untuk pemahaman lebih mudah dimulai dari noise acak).
-* Tujuan kita adalah membuat gambar yang mendekati content image dan style image. Ini ditentukan oleh dua fungsi loss:
-   - **Content loss** dihitung berdasarkan fitur yang diekstraksi oleh CNN pada beberapa lapisan dari gambar saat ini dan content image.
-   - **Style loss** dihitung antara gambar saat ini dan style image dengan cara cerdas menggunakan matriks Gram (detail lebih lanjut ada di [notebook contoh](StyleTransfer.ipynb)).
-* Untuk membuat gambar lebih halus dan menghilangkan noise, kita juga memperkenalkan **Variation loss**, yang menghitung jarak rata-rata antara piksel yang berdekatan.
-* Loop optimasi utama menyesuaikan gambar saat ini menggunakan gradient descent (atau algoritma optimasi lainnya) untuk meminimalkan total loss, yang merupakan jumlah berbobot dari semua loss.
+* Kita mulai dengan gambar berisi derau acak (atau dengan gambar konten, tetapi agar lebih mudah dipahami, kita akan mulai dari derau acak)
+* Tujuan kita adalah membuat gambar yang mirip dengan gambar konten sekaligus gambar gaya. Hal ini ditentukan oleh dua fungsi loss:
+   - **Loss konten** dihitung berdasarkan fitur yang diekstrak CNN dari gambar saat ini dan gambar konten pada lapisan tertentu
+   - **Loss gaya** dihitung antara gambar saat ini dan gambar gaya dengan cara cerdas menggunakan matriks Gram (detail lebih lanjut ada di [notebook contoh](StyleTransfer.ipynb))
+* Untuk membuat gambar lebih halus dan menghilangkan derau, kita juga menambahkan **Loss variasi**, yang menghitung jarak rata-rata antara piksel yang bersebelahan
+* Siklus optimisasi utama menyesuaikan gambar saat ini menggunakan penurunan gradien (atau algoritme optimisasi lainnya) untuk meminimalkan total loss, yaitu jumlah berbobot dari ketiga loss tersebut. 
 
-## ✍️ Contoh: [Style Transfer](StyleTransfer.ipynb)
+## ✍️ Contoh: [Transfer Gaya](StyleTransfer.ipynb)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/20)
+## Pendekatan modern: model gambar yang di-host
+
+Saat ini, banyak generator dan editor gambar dibuat menggunakan model difusi, bukan GAN. Model difusi dimulai dari derau acak dan menghilangkannya sedikit demi sedikit dengan panduan prompt teks. Jika ingin mencoba model sejenis yang di-host, lab opsional [lab model gambar MAI](../X1-MAIVision/README.md) menunjukkan cara menghasilkan dan mengedit gambar. Lab ini memerlukan akun Azure, dikenai biaya untuk setiap gambar, dan diuji langsung menggunakan satu model pada 2026-12-11. Lab ini tidak menggantikan pelajaran ini: di sini Anda mempelajari cara generator dan diskriminator saling berlatih.
+
+## [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/ai/quiz/20)
 
 ## Kesimpulan
 
-Dalam pelajaran ini, Anda telah mempelajari tentang GAN dan cara melatihnya. Anda juga mempelajari tantangan khusus yang dihadapi jenis Neural Network ini, serta beberapa strategi untuk mengatasinya.
+Dalam pelajaran ini, Anda telah mempelajari GAN dan cara melatihnya. Anda juga telah mempelajari tantangan khusus yang dapat dihadapi jenis jaringan neural ini serta beberapa strategi untuk mengatasinya.
 
 ## 🚀 Tantangan
 
-Jalankan [notebook Style Transfer](StyleTransfer.ipynb) menggunakan gambar Anda sendiri.
+Kerjakan [notebook Transfer Gaya](StyleTransfer.ipynb) menggunakan gambar Anda sendiri.
 
-## Review & Self Study
+## Tinjauan & Belajar Mandiri
 
-Sebagai referensi, baca lebih lanjut tentang GAN di sumber berikut:
+Sebagai referensi, pelajari lebih lanjut tentang GAN melalui sumber-sumber berikut:
 
-* Marco Pasini, [10 Lessons I Learned Training GANs for one Year](https://towardsdatascience.com/10-lessons-i-learned-training-generative-adversarial-networks-gans-for-a-year-c9071159628)
-* [StyleGAN](https://en.wikipedia.org/wiki/StyleGAN), arsitektur GAN yang *de facto* untuk dipertimbangkan.
-* [Creating Generative Art using GANs on Azure ML](https://soshnikov.com/scienceart/creating-generative-art-using-gan-on-azureml/)
+* Marco Pasini, [10 Pelajaran yang Saya Petik dari Melatih GAN Selama Satu Tahun](https://towardsdatascience.com/10-lessons-i-learned-training-generative-adversarial-networks-gans-for-a-year-c9071159628)
+* [StyleGAN](https://en.wikipedia.org/wiki/StyleGAN), sebuah arsitektur GAN *de facto* yang patut dipertimbangkan
+* [Membuat Seni Generatif menggunakan GAN di Azure ML](https://soshnikov.com/scienceart/creating-generative-art-using-gan-on-azureml/)
 
 ## Tugas
 
-Kunjungi kembali salah satu dari dua notebook yang terkait dengan pelajaran ini dan latih ulang GAN menggunakan gambar Anda sendiri. Apa yang bisa Anda ciptakan?
+Buka kembali salah satu dari dua notebook yang terkait dengan pelajaran ini dan latih ulang GAN menggunakan gambar Anda sendiri. Apa yang dapat Anda buat?
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
 # NER
 
-Laboriülesanne [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) kursusest.
+Laboriülesanne kursusest [AI for Beginnersi õppekava](https://github.com/microsoft/ai-for-beginners).
 
 ## Ülesanne
 
-Selles laboris tuleb treenida nimelise üksuse tuvastamise (NER) mudelit meditsiiniliste terminite jaoks.
+Selles laboris tuleb treenida meditsiiniterminite jaoks nimetatud olemite tuvastamise mudel.
 
 ## Andmestik
 
-NER mudeli treenimiseks vajame korrektselt märgistatud andmestikku meditsiiniliste üksustega. [BC5CDR andmestik](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) sisaldab märgistatud haiguste ja kemikaalide üksusi enam kui 1500 artiklist. Andmestiku saab alla laadida pärast registreerimist nende veebilehel.
+NER-mudeli treenimiseks vajame meditsiinilisi olemeid sisaldavat nõuetekohaselt märgendatud andmestikku. [BC5CDR-andmestik](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) sisaldab enam kui 1500 artikli põhjal märgendatud haigusi ja keemilisi olemeid. Andmestiku saab alla laadida pärast veebisaidil registreerumist.
 
-BC5CDR andmestik näeb välja selline:
+BC5CDR-andmestik näeb välja selline:
 
 ```
 6794356|t|Tricuspid valve regurgitation and lithium carbonate toxicity in a newborn infant.
@@ -21,32 +21,34 @@ BC5CDR andmestik näeb välja selline:
 ...
 ```
 
-Selles andmestikus on artikli pealkiri ja kokkuvõte esimesel kahel real ning seejärel individuaalsed üksused, mille algus- ja lõppasendid on pealkiri+kokkuvõte plokis. Lisaks üksuse tüübile on saadaval ka selle üksuse ontoloogia ID mõnes meditsiinilises ontoloogias.
+Selles andmestikus on kahel esimesel real artikli pealkiri ja kokkuvõte ning seejärel üksikud olemid koos algus- ja lõppasukohtadega pealkirja ja kokkuvõtte tekstis. Lisaks olemi tüübile saate selle olemi ontoloogia ID mõnes meditsiini ontoloogias.
 
-Peate kirjutama Python koodi, et konverteerida see BIO kodeeringusse.
+Peate kirjutama Pythoni koodi, mis teisendab selle BIO-kodeeringusse.
 
-## Võrgustik
+## Võrk
 
-Esimene katse NER-i jaoks võib olla tehtud LSTM-võrgustiku abil, nagu nägite meie näites tunni ajal. Kuid NLP ülesannetes näitavad [transformer arhitektuur](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)) ja eriti [BERT keelemudelid](https://en.wikipedia.org/wiki/BERT_(language_model)) palju paremaid tulemusi. Eeltreenitud BERT mudelid mõistavad keele üldist struktuuri ja neid saab kohandada konkreetsete ülesannete jaoks suhteliselt väikeste andmestike ja arvutusressurssidega.
+Esimese NER-i katse võib teha LSTM-võrgu abil, nagu meie näites, mida nägite õppetunni ajal. NLP-ülesannetes aga [transformer-arhitektuur](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), ja täpsemalt [BERTi keelemudelid](https://en.wikipedia.org/wiki/BERT_(language_model)) annavad palju paremaid tulemusi. Eeltreenitud BERTi mudelid mõistavad keele üldist struktuuri ning neid saab suhteliselt väikeste andmestike ja arvutusressursikuluga konkreetsete ülesannete jaoks peenhäälestada.
 
-Kuna plaanime rakendada NER-i meditsiinilises kontekstis, on mõistlik kasutada BERT mudelit, mis on treenitud meditsiiniliste tekstide põhjal. Microsoft Research on avaldanud eeltreenitud mudeli nimega [PubMedBERT][PubMedBERT] ([publikatsioon][PubMedBERT-Pub]), mis on kohandatud [PubMed](https://pubmed.ncbi.nlm.nih.gov/) repository tekstide abil.
+Kuna plaanime rakendada NER-i meditsiinivaldkonnas, on mõistlik kasutada meditsiinitekstidel treenitud BERTi mudelit. Microsoft Research on välja andnud eeltreenitud mudeli nimega [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (varem kandis see nime *PubMedBERT*; vt [publikatsiooni](https://arxiv.org/abs/2007.15779)). See eeltreeniti nullist [PubMed](https://pubmed.ncbi.nlm.nih.gov/) hoidla kokkuvõtetel.
 
-Transformer mudelite treenimise *de facto* standardiks on [Hugging Face Transformers](https://huggingface.co/) teek. See sisaldab ka kogukonna hallatavaid eeltreenitud mudeleid, sealhulgas PubMedBERT. Selle mudeli laadimiseks ja kasutamiseks on vaja vaid paar rida koodi:
+Transformer-mudelite treenimise *de facto* standard on [Hugging Face Transformers](https://huggingface.co/) teek. See sisaldab ka kogukonna hallatavate eeltreenitud mudelite hoidlat, sealhulgas BiomedBERTi. Selle mudeli laadimiseks ja kasutamiseks piisab paarist koodireast:
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-See annab meile `model` objekti, mis on ehitatud tokenite klassifitseerimise ülesande jaoks, kasutades `classes` klasside arvu, samuti `tokenizer` objekti, mis suudab sisendteksti jagada tokeniteks. Peate konverteerima andmestiku BIO formaati, arvestades PubMedBERT tokeniseerimist. Inspiratsiooniks võite kasutada [seda Python koodi](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88).
+See annab meile `model` enda, mis on loodud tokenite klassifitseerimise ülesande jaoks, kasutades `classes` klassi, samuti `tokenizer` objekti, mis suudab sisendteksti tokeniteks jagada. Andmestik tuleb teisendada BIO-vormingusse, arvestades BiomedBERTi tokeniseerimist. Inspiratsiooniks võite kasutada [seda Pythoni koodilõiku](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) inspiratsioonina.
 
-## Õppetunnid
+## Kokkuvõte
 
-See ülesanne on väga lähedane tegelikule ülesandele, millega tõenäoliselt kokku puutute, kui soovite saada rohkem teadmisi suurtest loodusliku keele tekstimahudest. Meie puhul saame rakendada treenitud mudelit [COVID-teemaliste artiklite andmestikule](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) ja vaadata, milliseid teadmisi suudame sealt saada. [See blogipostitus](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) ja [see artikkel](https://www.mdpi.com/2504-2289/6/1/4) kirjeldavad uurimistööd, mida saab teha selle artiklite korpuse põhjal NER-i abil.
+See ülesanne on väga sarnane tegelikule ülesandele, millega tõenäoliselt kokku puutute, kui soovite saada rohkem teadmisi suurtest loomuliku keele tekstide kogumitest. Meie puhul saame treenitud mudelit rakendada [COVIDiga seotud artiklite andmestikule](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) ja vaadata, milliseid teadmisi saame hankida. [See blogipostitus](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) ja [see artikkel](https://www.mdpi.com/2504-2289/6/1/4) kirjeldavad NER-i abil selle artiklikorpuse kohta tehtavaid uuringuid.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

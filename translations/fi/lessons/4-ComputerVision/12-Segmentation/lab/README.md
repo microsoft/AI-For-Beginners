@@ -1,24 +1,26 @@
-# Ihmiskehon segmentointi
+# Ihmisen kehon segmentointi
 
-Lab-tehtävä [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) -materiaalista.
+Laboratoriotehtävä [Aloittelijoiden tekoälyopetussuunnitelmasta](https://github.com/microsoft/ai-for-beginners).
 
 ## Tehtävä
 
-Videotuotannossa, esimerkiksi säätiedotuksissa, tarvitaan usein ihmisen kuvaa leikattavaksi kamerasta ja sijoitettavaksi jonkin muun materiaalin päälle. Tämä tehdään yleensä **chroma key** -tekniikoilla, joissa ihminen kuvataan yhtenäisen värisen taustan edessä, joka sitten poistetaan. Tässä laboratoriossa koulutamme neuroverkkopohjaisen mallin leikkaamaan ihmisen siluetin.
+Videotuotannossa, esimerkiksi sääennusteissa, meidän on usein irrotettava ihmishahmo kamerakuvasta ja sijoitettava se jonkin muun videomateriaalin päälle. Tämä tehdään tyypillisesti **väriavainnus** tekniikoilla, joissa ihminen kuvataan tasaväristä taustaa vasten, minkä jälkeen tausta poistetaan. Tässä harjoitustyössä koulutamme neuroverkon irrottamaan ihmisen siluetin.
 
-## Datasetti
+## Aineisto
 
-Käytämme [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) -datasettiä Kagglesta. Lataa datasetti manuaalisesti Kagglesta.
+Käytämme [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) -aineistoa Kagglesta. Lataa aineisto manuaalisesti Kagglesta.
 
-## Aloitusnotebook
+## Aloitusmuistikirja
 
-Aloita laboratorio avaamalla [BodySegmentation.ipynb](BodySegmentation.ipynb)
+Aloita harjoitustyö avaamalla [BodySegmentation.ipynb](BodySegmentation.ipynb)
 
-## Oppimispisteet
+## Yhteenveto
 
-Kehon segmentointi on vain yksi yleisistä tehtävistä, joita voimme tehdä ihmisten kuvien kanssa. Muita tärkeitä tehtäviä ovat **luurangon tunnistus** ja **asennon tunnistus**. Tutustu [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) -kirjastoon nähdäksesi, miten nämä tehtävät voidaan toteuttaa.
+Ihmisten kuvien segmentointi on vain yksi yleisistä tehtävistä, joita voimme tehdä ihmisistä otetuilla kuvilla. Muita tärkeitä tehtäviä ovat **luurangon tunnistus** ja **asennon tunnistus**. Tutustu [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) -kirjastoon nähdäksesi, miten nämä tehtävät voidaan toteuttaa.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

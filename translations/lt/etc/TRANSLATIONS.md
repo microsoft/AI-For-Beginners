@@ -1,38 +1,35 @@
-# Prisidėkite prie pamokų vertimo
+# Vertimai
 
-Mes laukiame pamokų vertimų šioje mokymo programoje!
+Visus „AI for Beginners“ vertimus automatiškai atlieka [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) iš anglų kalbos šaltinio. Šios saugyklos pamokų žmonės neverčia rankiniu būdu.
 
-## Gairės
+## Prašome nedaryti rankinių pakeitimų
 
-Kiekviename pamokos aplanke ir pamokos įžangos aplanke yra aplankai, kuriuose saugomi išversti Markdown failai.
+Nekurkite, neredaguokite, nepervadinkite, neperkelkite ir netrinkite failų šiose vietose:
 
-> Pastaba: prašome neversti jokio kodo, esančio kodo pavyzdžių failuose; vieninteliai dalykai, kuriuos reikia versti, yra README, užduotys ir testai. Ačiū!
+- `translations/` ir `translated_images/` saugyklos šakniniame aplanke.
+- Bet kuris kitas aplankas pavadinimu `translations`, įskaitant `etc/quiz-app/src/assets/translations/`. Šiame aplanke taip pat saugomi sugeneruoti anglų kalbos viktorinų duomenys.
+- Bet kuris failas, kurio pavadinime yra kalbos kodas, pavyzdžiui, `README.ja.md`.
 
-Išversti failai turėtų laikytis šios pavadinimų konvencijos:
+Vertėjas šiuos failus iš naujo sugeneruoja iš anglų kalbos šaltinio, todėl rankinis pakeitimas bus perrašytas, o kalbų versijos ims skirtis. Pakeitimus atliekantis „pull request“ uždaromas pateikiant nuorodą į šį puslapį.
 
-**README._[kalba]_.md**
+## Ką daryti vietoj to
 
-kur _[kalba]_ yra dviejų raidžių kalbos santrumpa pagal ISO 639-1 standartą (pvz., `README.es.md` ispanų kalbai ir `README.nl.md` olandų kalbai).
+| Radote | Ką daryti |
+|---|---|
+| Klaida anglų kalbos pamokoje, užrašinėje, užduotyje ar viktorinos klausime | Pataisykite anglų kalbos šaltinį čia pateikdami „pull request“. Vertimai bus atnaujinti automatiškai. Žr. [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Netinkama ar nenatūrali formuluotė, sugadintas formatavimas arba neišverstas tekstas viena kalba | Sukurkite problemą [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) ir naudokite formą **Vertimo atsiliepimai** . |
+| Prašymas įtraukti naują kalbą | Sukurkite problemą „Azure“/„co-op-translator“ ir naudokite formą **Kalbos palaikymo užklausa** . Forma [palaikomos kalbos](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) išvardytos ten. |
+| Viktorinų programėlėje viktorina atrodo neteisinga arba pasenusi | Redaguokite anglų kalbos šaltinį `etc/quiz-src/questions-en.txt` ir paminėkite tai „pull request“ aprašyme, kad prižiūrėtojas galėtų iš naujo sugeneruoti viktorinų duomenis. |
 
-**assignment._[kalba]_.md**
+## Atsisiųskite kursą be vertimų
 
-Panašiai kaip README failai, prašome išversti ir užduotis.
+Vertimai sudaro didžiąją dalį šios saugyklos failų. Jei norite ją klonuoti be jų, naudokite dalinį išsiregistravimą, aprašytą skyriaus „Palaikymas keliomis kalbomis“ dalyje [README](../README.md).
 
-**Testai**
-
-1. Pridėkite savo vertimą į testų programą, pridėdami failą čia: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, laikydamiesi tinkamos pavadinimų konvencijos (en.json, fr.json). **Prašome neversti žodžių 'true' arba 'false'. Ačiū!**
-
-2. Pridėkite savo kalbos kodą į išskleidžiamąjį meniu testų programos App.vue faile.
-
-3. Redaguokite testų programos [translations index.js failą](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js), kad pridėtumėte savo kalbą.
-
-4. Galiausiai, redaguokite VISAS testų nuorodas savo išverstame README.md faile, kad jos tiesiogiai nukreiptų į jūsų išverstą testą: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 tampa https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**AČIŪ**
-
-Mes nuoširdžiai vertiname jūsų pastangas!
+Dėkojame, kad padedate visiems besimokantiesiems visomis kalbomis.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

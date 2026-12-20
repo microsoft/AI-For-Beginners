@@ -1,45 +1,47 @@
 # Etikal at Responsableng AI
 
-Malapit mo nang matapos ang kursong ito, at sana sa puntong ito ay malinaw na sa iyo na ang AI ay nakabatay sa iba't ibang pormal na matematikal na pamamaraan na nagbibigay-daan sa atin upang matuklasan ang mga relasyon sa datos at sanayin ang mga modelo upang gayahin ang ilang aspeto ng kilos ng tao. Sa kasalukuyang panahon, itinuturing natin ang AI bilang isang napakalakas na kasangkapan upang kumuha ng mga pattern mula sa datos, at gamitin ang mga pattern na ito upang lutasin ang mga bagong problema.
+Malapit mo nang matapos ang kursong ito, at umaasa akong malinaw mo nang nakikita na nakabatay ang AI sa ilang pormal na pamamaraang matematikal na nagbibigay-daan sa atin na makahanap ng mga ugnayan sa datos at magsanay ng mga modelo upang gayahin ang ilang aspekto ng pag-uugali ng tao. Sa kasalukuyang yugto ng kasaysayan, itinuturing natin ang AI bilang napakalakas na kasangkapan upang kumuha ng mga padron mula sa datos at gamitin ang mga padron na iyon sa paglutas ng mga bagong problema.
 
-## [Pre-lecture quiz](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Pagsusulit bago ang lektura](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-Gayunpaman, sa science fiction, madalas nating nakikita ang mga kuwento kung saan ang AI ay nagdudulot ng panganib sa sangkatauhan. Karaniwan, ang mga kuwentong ito ay nakasentro sa isang uri ng pag-aalsa ng AI, kung saan ang AI ay nagpasya na kalabanin ang mga tao. Ipinapahiwatig nito na ang AI ay may emosyon o kaya nitong gumawa ng mga desisyon na hindi inaasahan ng mga tagapagpaunlad nito.
+Gayunman, sa science fiction, madalas tayong makakita ng mga kuwentong naglalarawan sa AI bilang panganib sa sangkatauhan. Karaniwang umiikot ang mga kuwentong iyon sa isang uri ng paghihimagsik ng AI, kung saan nagpapasiya ang AI na harapin ang mga tao. Ipinahihiwatig nito na may kung anong emosyon ang AI o kaya nitong magpasya sa mga paraang hindi inaasahan ng mga gumawa nito.
 
-Ang uri ng AI na natutunan natin sa kursong ito ay walang iba kundi malalaking matrix arithmetic. Isa itong napakalakas na kasangkapan upang tulungan tayong lutasin ang ating mga problema, at tulad ng anumang makapangyarihang kasangkapan - maaari itong magamit para sa mabuti at masamang layunin. Mahalagang tandaan na maaari itong *magamit nang mali*.
+Mas karaniwan ang mga tunay na panganib. Gumagamit ang maraming modelo sa kursong ito ng numerikal na pagkalkula upang matutuhan ang mga padron, samantalang gumagamit naman ng mga simbolikong tuntunin ang ibang AI system. Maaaring makapinsala ang alinman sa mga ito dahil sa maling paggamit, o dahil sa mga pagkakamali at pagpili sa disenyo, kahit walang sinumang naglalayong manakit.
 
 ## Mga Prinsipyo ng Responsableng AI
 
-Upang maiwasan ang aksidental o sinadyang maling paggamit ng AI, ipinahayag ng Microsoft ang mahahalagang [Prinsipyo ng Responsableng AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Ang mga sumusunod na konsepto ang pundasyon ng mga prinsipyong ito:
+Upang maiwasan ang di-sinasadya o sinasadyang maling paggamit sa AI, ipinapahayag ng Microsoft ang mahahalagang [Prinsipyo ng Responsableng AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Ito ang anim na prinsipyo:
 
-* **Pagiging Makatarungan** ay nauugnay sa mahalagang problema ng *bias ng modelo*, na maaaring sanhi ng paggamit ng bias na datos para sa pagsasanay. Halimbawa, kapag sinusubukan nating hulaan ang posibilidad ng pagkakaroon ng trabaho bilang software developer para sa isang tao, malamang na mas paboran ng modelo ang mga lalaki - dahil ang dataset para sa pagsasanay ay malamang na bias patungo sa mga lalaki. Kailangan nating maingat na balansehin ang datos para sa pagsasanay at suriin ang modelo upang maiwasan ang bias, at tiyakin na isinasaalang-alang ng modelo ang mas may kaugnayang mga tampok.
-* **Kahusayan at Kaligtasan**. Sa kanilang likas na katangian, maaaring magkamali ang mga modelo ng AI. Ang neural network ay nagbabalik ng mga probabilidad, at kailangan nating isaalang-alang ito kapag gumagawa ng mga desisyon. Ang bawat modelo ay may ilang precision at recall, at kailangan nating maunawaan ito upang maiwasan ang pinsala na maaaring idulot ng maling payo.
-* **Pagkapribado at Seguridad** ay may ilang implikasyon na partikular sa AI. Halimbawa, kapag ginamit natin ang ilang datos para sa pagsasanay ng modelo, ang datos na ito ay nagiging "integrado" sa modelo. Sa isang banda, pinapataas nito ang seguridad at pagkapribado, ngunit sa kabilang banda - kailangan nating tandaan kung aling datos ang ginamit sa pagsasanay ng modelo.
-* **Pagiging Inklusibo** ay nangangahulugan na hindi natin itinatayo ang AI upang palitan ang mga tao, kundi upang palakasin ang mga tao at gawing mas malikhain ang ating trabaho. Kaugnay din ito sa pagiging makatarungan, dahil kapag nakikitungo sa mga komunidad na hindi gaanong kinakatawan, karamihan sa mga dataset na kinokolekta natin ay malamang na bias, at kailangan nating tiyakin na ang mga komunidad na ito ay kasama at tamang pinangangasiwaan ng AI.
-* **Pagiging Transparent**. Kasama rito ang pagtiyak na palagi tayong malinaw tungkol sa paggamit ng AI. Gayundin, hangga't maaari, nais nating gumamit ng mga sistema ng AI na *maipapaliwanag*.
-* **Pananagutan**. Kapag ang mga modelo ng AI ay gumagawa ng ilang desisyon, hindi palaging malinaw kung sino ang responsable sa mga desisyong iyon. Kailangan nating tiyakin na nauunawaan natin kung saan nakasalalay ang responsibilidad ng mga desisyon ng AI. Sa karamihan ng mga kaso, nais nating isama ang mga tao sa proseso ng paggawa ng mahahalagang desisyon, upang ang mga aktwal na tao ang managot.
+* **Pagiging patas**: Dapat tratuhin nang patas ng mga AI system ang lahat ng tao. Maaaring ulitin ng isang modelong ginagamit sa pagkuha ng empleyado ang diskriminasyong naganap noon kung sinanay ito gamit ang mga nakaraang pasiya sa pagkuha. Suriin ang datos ng pagsasanay at ang mga resulta para sa iba’t ibang grupo ng tao, at isali ang mga taong maaapektuhan. Hindi sapat ang pagbabalanse lamang ng datos upang maging patas ang isang sistema.
+* **Pagiging maaasahan at kaligtasan**: Dapat gumana nang maaasahan at ligtas ang mga AI system. Nagkakamali ang mga modelo, at maaaring mag-iba ang asal ng mga ito kapag ang datos ay hindi katulad ng datos na ginamit sa pagsubok. Subukan ang modelo sa kapaligirang paggagamitan nito. Pag-isipan kung paano ito maaaring pumalya, at magdagdag ng mga pananggalang na naaayon sa posibleng pinsala. Hindi laging tunay na probabilidad ang iskor ng modelo: maaaring mas mababa sa 90% ang pagkakataong tama ang modelong nagsasabing “90% akong sigurado.”
+* **Pagkapribado at seguridad**: Dapat maging ligtas ang mga AI system at igalang ang pagkapribado. Maaaring maisaulo ng isang modelo ang ilang bahagi ng datos ng pagsasanay nito at ibunyag ang mga ito sa bandang huli. Kolektahin lamang ang sensitibong datos na kailangan mo, kontrolin kung sino ang makaa-access dito, at suriin ang mga panganib sa buong buhay ng sistema. Hindi nagiging pribado ang datos dahil lamang ginamit ito sa pagsasanay ng modelo.
+* **Pagiging inklusibo**: Dapat bigyang-kakayahan ng mga AI system ang lahat at isali ang lahat ng tao, anuman ang kanilang pinagmulan. Isali sa pagdidisenyo at pagsubok ng sistema ang mga taong may iba’t ibang pangangailangan at pinagmulan, kabilang ang mga taong may kapansanan. Tiyaking naa-access ito at mahusay itong gumagana para sa mga grupong bihirang lumitaw sa datos.
+* **Transparency**: Dapat maunawaan ang mga AI system. Sabihin sa mga tao kung kailan ginagamit ang AI, para saan ito, at ano ang mga limitasyon nito. Ang isang nabibigyang-kahulugang modelo ay yaong naipapaliwanag ng mga tao ang mga pasiya. Nakakatulong ito, ngunit hindi nito kusang pinatutunayang ligtas o patas ang isang sistema.
+* **Pananagutan**: Dapat managot ang mga tao para sa mga AI system. Tukuyin kung aling mga tao at organisasyon ang responsable sa mga pasiya, pagsubaybay, at pag-aayos ng mga problema. Mabisa lamang ang pangangasiwa ng tao kapag may awtoridad ang mga taong iyon na kuwestiyunin o itama ang isang resulta. Hindi sapat ang basta pagsasama ng isang tao sa daloy ng trabaho.
 
 ## Mga Kasangkapan para sa Responsableng AI
 
-Ang Microsoft ay bumuo ng [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) na naglalaman ng hanay ng mga kasangkapan:
+Bumuo ang Microsoft ng [Toolbox para sa Responsableng AI](https://github.com/microsoft/responsible-ai-toolbox) na naglalaman ng hanay ng mga kasangkapan:
 
-* Interpretability Dashboard (InterpretML)
-* Fairness Dashboard (FairLearn)
-* Error Analysis Dashboard
-* Responsible AI Dashboard na kinabibilangan ng:
+* Dashboard ng Interpretability (InterpretML)
+* Dashboard ng Pagiging Patas (FairLearn)
+* Dashboard ng Pagsusuri ng mga Pagkakamali
+* Dashboard para sa Responsableng AI na kinabibilangan ng
 
-   - EconML - kasangkapan para sa Causal Analysis, na nakatuon sa mga tanong na "paano kung"
-   - DiCE - kasangkapan para sa Counterfactual Analysis na nagbibigay-daan sa iyo upang makita kung aling mga tampok ang kailangang baguhin upang maapektuhan ang desisyon ng modelo
+   - EconML - kasangkapan para sa Pagsusuring Sanhi, na nakatuon sa mga tanong na “paano kung”
+   - DiCE - kasangkapan para sa Pagsusuring Kontrafaktuwal na nagbibigay-daan sa iyong makita kung aling mga feature ang kailangang baguhin upang maapektuhan ang pasiya ng modelo
 
-Para sa karagdagang impormasyon tungkol sa Etika ng AI, bisitahin ang [araling ito](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) sa Machine Learning Curriculum na may kasamang mga gawain.
+Para sa higit pang impormasyon tungkol sa Etika sa AI, bisitahin ang [araling ito](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) sa Kurikulum ng Machine Learning na may kasamang mga takdang-aralin.
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Kunin ang [Learn Path](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste) upang matuto pa tungkol sa responsableng AI.
+Kumpletuhin ang [module sa pag-aaral na ito](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) upang matuto pa tungkol sa responsableng AI.
 
-## [Post-lecture quiz](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

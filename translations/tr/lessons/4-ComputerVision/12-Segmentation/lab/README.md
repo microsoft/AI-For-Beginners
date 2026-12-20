@@ -1,22 +1,26 @@
 # İnsan Vücudu Segmentasyonu
 
-[AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) kapsamında bir laboratuvar ödevi.
+... Müfredatından Laboratuvar Ödevi: [Yapay Zekâya Başlangıç Müfredatı](https://github.com/microsoft/ai-for-beginners).
 
 ## Görev
 
-Video prodüksiyonunda, örneğin hava durumu sunumlarında, genellikle bir insan görüntüsünü kameradan kesip başka bir görüntünün üzerine yerleştirmemiz gerekir. Bu genellikle, bir insanın tek renkli bir arka plan önünde çekildiği ve ardından bu arka planın kaldırıldığı **chroma key** teknikleri kullanılarak yapılır. Bu laboratuvarda, bir insan siluetini kesmek için bir sinir ağı modeli eğiteceğiz.
+Örneğin, hava durumu tahminleri gibi video prodüksiyonlarında, genellikle kameradan alınan bir insan görüntüsünü kesip başka bir görüntünün üzerine yerleştirmemiz gerekir. Bu işlem genellikle **renk anahtarı** teknikleri kullanılarak yapılır; insan, daha sonra kaldırılan tek renkli bir arka planın önünde filme alınır. Bu laboratuvarda, insan silüetini kesip çıkarmak için bir sinir ağı modeli eğiteceğiz.
 
-## Veri Seti
+## Veri Kümesi
 
-Kaggle'dan [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) veri setini kullanacağız. Veri setini Kaggle'dan manuel olarak indirin.
+Şu veri kümesini kullanacağız: [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) Kaggle'dan. Veri kümesini Kaggle'dan manuel olarak indirin.
 
 ## Başlangıç Not Defteri
 
-Laboratuvara [BodySegmentation.ipynb](../../../../../../lessons/4-ComputerVision/12-Segmentation/lab/BodySegmentation.ipynb) dosyasını açarak başlayın.
+Laboratuvara şu dosyayı açarak başlayın: [BodySegmentation.ipynb](BodySegmentation.ipynb)
 
-## Çıkarım
+## Özet
 
-Vücut segmentasyonu, insan görüntüleriyle yapabileceğimiz yaygın görevlerden sadece biridir. Diğer önemli görevler arasında **iskelet tespiti** ve **poz tespiti** bulunur. Bu görevlerin nasıl uygulanabileceğini görmek için [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) kütüphanesine göz atın.
+İnsan segmentasyonu, insan görüntüleriyle yapabileceğimiz yaygın görevlerden yalnızca biridir. Diğer önemli görevler arasında **iskelet tespiti** ve **poz tespiti**. Bu görevlerin nasıl uygulanabileceğini görmek için [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) kütüphanesine göz atın.
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

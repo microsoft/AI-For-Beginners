@@ -1,19 +1,23 @@
-# Klasifikace s PyTorch/TensorFlow
+# Klasifikace pomocí PyTorch/TensorFlow
 
-Laboratorní úkol z [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorní úloha z [kurikula AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
-## Úkol
+## Úloha
 
-Vyřešte dva klasifikační problémy pomocí jedno- a vícevrstvých plně propojených sítí s využitím PyTorch nebo TensorFlow:
+Vyřešte dva klasifikační problémy pomocí jednovrstvých a vícevrstvých plně propojených sítí v PyTorch nebo TensorFlow:
 
-1. **[Klasifikace kosatců](https://en.wikipedia.org/wiki/Iris_flower_data_set)** - příklad problému s tabulkovými vstupními daty, který lze řešit klasickým strojovým učením. Vaším cílem bude klasifikovat kosatce do 3 tříd na základě 4 číselných parametrů.
-1. **MNIST** klasifikace ručně psaných číslic, kterou jsme již viděli.
+1. **[Klasifikace kosatců](https://en.wikipedia.org/wiki/Iris_flower_data_set)** problém – příklad problému s tabulkovými vstupními daty, který lze řešit klasickým strojovým učením. Vaším cílem bude klasifikovat kosatce do 3 tříd na základě 4 číselných parametrů.
+1. **MNIST** problém klasifikace ručně psaných číslic, který jsme již viděli.
 
-Vyzkoušejte různé architektury sítí, abyste dosáhli co nejlepší přesnosti.
+Vyzkoušejte různé architektury sítí a dosáhněte co nejlepší přesnosti.
 
-## Výchozí notebook
+## Spuštění notebooku
 
-Začněte laboratoř otevřením [LabFrameworks.ipynb](../../../../../../lessons/3-NeuralNetworks/05-Frameworks/lab/LabFrameworks.ipynb)
+Laboratorní úlohu začněte otevřením [LabFrameworks.ipynb](LabFrameworks.ipynb)
 
-**Prohlášení:**  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

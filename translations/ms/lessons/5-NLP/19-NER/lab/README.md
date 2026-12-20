@@ -4,13 +4,13 @@ Tugasan Makmal daripada [Kurikulum AI untuk Pemula](https://github.com/microsoft
 
 ## Tugasan
 
-Dalam makmal ini, anda perlu melatih model pengenalan entiti bernama untuk istilah perubatan.
+Dalam makmal ini, anda perlu melatih model pengecaman entiti bernama untuk istilah perubatan.
 
-## Dataset
+## Set Data
 
-Untuk melatih model NER, kita memerlukan dataset yang dilabel dengan betul yang mengandungi entiti perubatan. [Dataset BC5CDR](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) mengandungi entiti penyakit dan bahan kimia yang dilabel daripada lebih 1500 kertas kajian. Anda boleh memuat turun dataset ini selepas mendaftar di laman web mereka.
+Untuk melatih model NER, kita memerlukan set data berlabel yang sesuai dengan entiti perubatan. [set data BC5CDR](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) mengandungi entiti penyakit dan bahan kimia berlabel daripada lebih 1500 makalah. Anda boleh memuat turun set data itu selepas mendaftar di laman web mereka.
 
-Dataset BC5CDR kelihatan seperti ini:
+Set Data BC5CDR kelihatan seperti ini:
 
 ```
 6794356|t|Tricuspid valve regurgitation and lithium carbonate toxicity in a newborn infant.
@@ -21,32 +21,34 @@ Dataset BC5CDR kelihatan seperti ini:
 ...
 ```
 
-Dalam dataset ini, terdapat tajuk kertas kajian dan abstrak pada dua baris pertama, dan kemudian terdapat entiti individu, dengan posisi permulaan dan akhir dalam blok tajuk+abstrak. Selain jenis entiti, anda juga mendapat ID ontologi entiti ini dalam beberapa ontologi perubatan.
+Dalam set data ini, dua baris pertama mengandungi tajuk dan abstrak makalah, kemudian diikuti entiti individu berserta kedudukan permulaan dan penghujungnya dalam blok tajuk+abstrak. Selain jenis entiti, anda juga mendapat ID ontologi entiti ini dalam sesuatu ontologi perubatan.
 
-Anda perlu menulis beberapa kod Python untuk menukar ini kepada pengekodan BIO.
+Anda perlu menulis kod Python untuk menukarkannya kepada pengekodan BIO.
 
 ## Rangkaian
 
-Percubaan pertama untuk NER boleh dilakukan dengan menggunakan rangkaian LSTM, seperti dalam contoh yang telah anda lihat semasa pelajaran. Walau bagaimanapun, dalam tugas NLP, [transformer architecture](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), dan khususnya [model bahasa BERT](https://en.wikipedia.org/wiki/BERT_(language_model)) menunjukkan hasil yang jauh lebih baik. Model BERT yang telah dilatih memahami struktur umum bahasa, dan boleh disesuaikan untuk tugas tertentu dengan dataset yang agak kecil dan kos pengiraan yang rendah.
+Percubaan pertama untuk melakukan NER boleh dibuat dengan menggunakan rangkaian LSTM, seperti dalam contoh yang anda lihat semasa pelajaran. Walau bagaimanapun, dalam tugasan NLP, [seni bina transformer](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), dan khususnya [model bahasa BERT](https://en.wikipedia.org/wiki/BERT_(language_model)) menunjukkan hasil yang jauh lebih baik. Model BERT pralatih memahami struktur umum bahasa dan boleh ditala halus untuk tugasan tertentu dengan set data dan kos pengiraan yang agak kecil.
 
-Oleh kerana kita merancang untuk menggunakan NER dalam senario perubatan, adalah masuk akal untuk menggunakan model BERT yang dilatih pada teks perubatan. Microsoft Research telah mengeluarkan model pra-latih yang dipanggil [PubMedBERT][PubMedBERT] ([publikasi][PubMedBERT-Pub]), yang telah disesuaikan menggunakan teks daripada repositori [PubMed](https://pubmed.ncbi.nlm.nih.gov/).
+Memandangkan kita bercadang untuk menggunakan NER dalam bidang perubatan, adalah wajar untuk menggunakan model BERT yang dilatih menggunakan teks perubatan. Microsoft Research telah mengeluarkan model pralatih yang dipanggil [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (yang sebelum ini dinamakan *PubMedBERT*; lihat [penerbitan](https://arxiv.org/abs/2007.15779)). Model ini dipralatih dari awal menggunakan abstrak daripada repositori [PubMed](https://pubmed.ncbi.nlm.nih.gov/) .
 
-Standard *de facto* untuk melatih model transformer ialah perpustakaan [Hugging Face Transformers](https://huggingface.co/). Ia juga mengandungi repositori model pra-latih yang diselenggara oleh komuniti, termasuk PubMedBERT. Untuk memuat dan menggunakan model ini, kita hanya memerlukan beberapa baris kod:
+Piawaian *de facto* untuk melatih model transformer ialah pustaka [Hugging Face Transformers](https://huggingface.co/) . Pustaka ini juga mengandungi repositori model pralatih yang diselenggara oleh komuniti, termasuk BiomedBERT. Untuk memuatkan dan menggunakan model ini, kita hanya memerlukan beberapa baris kod:
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-Ini memberikan kita `model` itu sendiri, yang dibina untuk tugas klasifikasi token menggunakan `classes` bilangan kelas, serta objek `tokenizer` yang boleh memecahkan teks input kepada token. Anda perlu menukar dataset kepada format BIO, dengan mengambil kira tokenisasi PubMedBERT. Anda boleh menggunakan [bahagian kod Python ini](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) sebagai inspirasi.
+Ini memberikan kita `model` itu sendiri, yang dibina untuk tugasan pengelasan token menggunakan `classes` bilangan kelas, serta objek `tokenizer` yang boleh memisahkan teks input kepada token. Anda perlu menukar set data kepada format BIO dengan mengambil kira tokenisasi BiomedBERT. Anda boleh menggunakan [sedikit kod Python ini](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) sebagai inspirasi.
 
-## Pengajaran
+## Inti pati
 
-Tugasan ini sangat dekat dengan tugas sebenar yang mungkin anda hadapi jika anda ingin mendapatkan lebih banyak wawasan daripada sejumlah besar teks bahasa semula jadi. Dalam kes kita, kita boleh menggunakan model yang telah dilatih untuk [dataset kertas kajian berkaitan COVID](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) dan melihat wawasan apa yang boleh kita peroleh. [Blog post ini](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) dan [kertas kajian ini](https://www.mdpi.com/2504-2289/6/1/4) menerangkan penyelidikan yang boleh dilakukan pada korpus kertas kajian ini menggunakan NER.
+Tugasan ini sangat hampir dengan tugasan sebenar yang mungkin anda hadapi jika ingin mendapatkan lebih banyak cerapan daripada sejumlah besar teks bahasa semula jadi. Dalam kes kita, kita boleh menggunakan model terlatih kita pada [set data makalah berkaitan COVID](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) dan melihat cerapan yang dapat kita peroleh. [Hantaran blog ini](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) dan [makalah ini](https://www.mdpi.com/2504-2289/6/1/4) menghuraikan penyelidikan yang boleh dilakukan terhadap korpus makalah ini dengan menggunakan NER.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

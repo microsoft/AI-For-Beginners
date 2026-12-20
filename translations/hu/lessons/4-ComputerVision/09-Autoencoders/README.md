@@ -1,100 +1,106 @@
 # Autoenkóderek
 
-Amikor CNN-eket (konvolúciós neurális hálózatokat) tanítunk, az egyik probléma az, hogy sok címkézett adatra van szükségünk. Képklasszifikáció esetén például manuálisan kell azonosítani és különböző osztályokba sorolni a képeket.
+A CNN-ek betanításakor az egyik probléma, hogy sok címkézett adatra van szükségünk. Képosztályozás esetén a képeket különböző osztályokba kell sorolnunk, ami manuális munkát igényel.
 
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/17)
 
-Azonban előfordulhat, hogy nyers (címkézetlen) adatokat szeretnénk használni a CNN-ek jellemzőkivonóinak tanításához, amit **önfelügyelt tanulásnak** nevezünk. Címkék helyett a tanítóképeket használjuk a hálózat bemeneteként és kimeneteként. Az **autoenkóder** fő ötlete az, hogy lesz egy **enkóder hálózat**, amely a bemeneti képet valamilyen **latens térbe** (általában egy kisebb méretű vektorba) alakítja, majd egy **dekóder hálózat**, amelynek célja az eredeti kép rekonstruálása.
+Azonban előfordulhat, hogy nyers (címkézetlen) adatokat szeretnénk használni a CNN-ek jellemzőkinyerőinek betanításához; ezt **önfelügyelt tanulásnak**. A címkék helyett a betanító képeket használjuk a hálózat bemeneteként és kimeneteként is. Az **autoenkóder** alapötlete, hogy van egy **kódoló hálózatunk** amely a bemeneti képet egy **látens térbe** (alakítja, amely általában egy kisebb méretű vektor), majd a **dekódoló hálózat**, feladata az eredeti kép rekonstruálása.
 
-> ✅ Az [autoenkóder](https://wikipedia.org/wiki/Autoencoder) "egy mesterséges neurális hálózat típus, amelyet címkézetlen adatok hatékony kódolásának megtanulására használnak."
+> ✅ Az [autoenkóder](https://wikipedia.org/wiki/Autoencoder) „a címkézetlen adatok hatékony kódolásának megtanulására használt mesterséges neurális hálózatok egy típusa.”
 
-Mivel az autoenkódert arra tanítjuk, hogy minél több információt megőrizzen az eredeti képből a pontos rekonstrukció érdekében, a hálózat megpróbálja megtalálni a legjobb **beágyazást** a bemeneti képek jelentésének megragadásához.
+Mivel az autoenkódert arra tanítjuk, hogy a pontos rekonstrukció érdekében az eredeti kép információiból a lehető legtöbbet ragadja meg, a hálózat megpróbálja megtalálni a bemeneti képek legjobb **beágyazását** a jelentésük megragadásához.
 
-![Autoenkóder diagram](../../../../../translated_images/hu/autoencoder_schema.5e6fc9ad98a5eb61.webp)
+![Autoenkóder diagramja](../../../../../translated_images/hu/autoencoder_schema.5e6fc9ad98a5eb61.webp)
 
-> Kép a [Keras blogból](https://blog.keras.io/building-autoencoders-in-keras.html)
+> A kép forrása: [Keras blog](https://blog.keras.io/building-autoencoders-in-keras.html)
 
-## Autoenkóderek használati forgatókönyvei
+## Az autoenkóderek felhasználási területei
 
-Bár az eredeti képek rekonstruálása önmagában nem tűnik hasznosnak, vannak olyan forgatókönyvek, ahol az autoenkóderek különösen hasznosak:
+Bár az eredeti képek rekonstruálása önmagában nem tűnik hasznosnak, az autoenkóderek néhány esetben különösen hasznosak:
 
-* **Dimenziócsökkentés vizualizációhoz** vagy **képbeágyazások tanítása**. Az autoenkóderek általában jobb eredményeket adnak, mint a PCA, mivel figyelembe veszik a képek térbeli jellegét és hierarchikus jellemzőit.
-* **Zajcsökkentés**, azaz a zaj eltávolítása a képről. Mivel a zaj sok haszontalan információt hordoz, az autoenkóder nem tudja mindezt beilleszteni a viszonylag kis latens térbe, így csak a kép fontos részét ragadja meg. Zajcsökkentő tanításkor az eredeti képekkel kezdünk, és mesterségesen zajt adunk hozzájuk, hogy bemenetként szolgáljanak az autoenkóder számára.
-* **Szuperfelbontás**, azaz a kép felbontásának növelése. Magas felbontású képekkel kezdünk, és az alacsonyabb felbontású képet használjuk az autoenkóder bemeneteként.
-* **Generatív modellek**. Miután az autoenkódert betanítottuk, a dekóder részt új objektumok létrehozására használhatjuk véletlenszerű latens vektorokból kiindulva.
+* **A képek dimenziószámának csökkentése vizualizációhoz** vagy **képi beágyazások tanításához**. Az autoenkóderek általában jobb eredményt adnak, mint a PCA, mert figyelembe veszik a képek térbeli jellegét és a hierarchikus jellemzőket.
+* **Zajcsökkentés**, vagyis a zaj eltávolítása a képből. Mivel a zaj sok haszontalan információt hordoz, az autoenkóder nem tudja mindet egy viszonylag kis látens térbe illeszteni, ezért csak a kép fontos részét ragadja meg. Zajszűrők tanításakor eredeti képekkel kezdünk, és mesterségesen zajossá tett képeket használunk az autoenkóder bemeneteként.
+* **Szuperfelbontás**, a képfelbontás növelése. Nagy felbontású képekkel kezdünk, és az autoenkóder bemeneteként kisebb felbontású képet használunk.
+* **Generatív modellek**. Az autoenkóder betanítása után a dekódolórész véletlenszerű látens vektorokból kiindulva új objektumok létrehozására használható.
 
-## Variációs Autoenkóderek (VAE)
+## Variációs autoenkóderek (VAE)
 
-A hagyományos autoenkóderek valamilyen módon csökkentik a bemeneti adatok dimenzióját, és megpróbálják azonosítani a bemeneti képek fontos jellemzőit. Azonban a latens vektorok gyakran nem értelmezhetők. Más szóval, ha például az MNIST adathalmazt vesszük, nem könnyű meghatározni, hogy mely számjegyek felelnek meg különböző latens vektoroknak, mivel a közeli latens vektorok nem feltétlenül ugyanazokat a számjegyeket jelentik.
+A hagyományos autoenkóderek valahogyan csökkentik a bemeneti adatok dimenziószámát, és meghatározzák a bemeneti képek fontos jellemzőit. A látens vektoroknak azonban gyakran nincs sok értelmük. Más szóval, ha példaként az MNIST-adatkészletet vesszük, nem könnyű megállapítani, hogy mely számjegyek felelnek meg a különböző látens vektoroknak, mert a közeli látens vektorok nem feltétlenül ugyanazoknak a számjegyeknek felelnek meg.
 
-Ezzel szemben, ha *generatív* modelleket szeretnénk tanítani, jobb, ha van némi megértésünk a latens térről. Ez az ötlet vezet el minket a **variációs autoenkóderhez** (VAE).
+Másfelől a *generatív* modellek betanításához hasznos, ha valamennyire értjük a látens teret. Ez az elképzelés vezet el a **variációs autoenkóderhez** ((VAE).).
 
-A VAE egy olyan autoenkóder, amely megtanulja a latens paraméterek **statisztikai eloszlását** előre jelezni, az úgynevezett **latens eloszlást**. Például azt szeretnénk, hogy a latens vektorok normálisan legyenek elosztva egy z<sub>mean</sub> átlaggal és z<sub>sigma</sub> szórással (mind az átlag, mind a szórás egy d dimenziós vektor). A VAE enkóder megtanulja ezeket a paramétereket előre jelezni, majd a dekóder egy véletlenszerű vektort vesz ebből az eloszlásból, hogy rekonstruálja az objektumot.
+A VAE olyan autoenkóder, amely megtanulja megjósolni a látens paraméterek *statisztikai eloszlását* — az úgynevezett **látens eloszlást**. Például azt szeretnénk, hogy a látens vektorok normális eloszlást kövessenek egy z<sub>átlaggal</sub> és egy z<sub>szórással</sub> ((az átlag és a szórás is egy d dimenziójú vektor).)A VAE kódolója megtanulja megjósolni ezeket a paramétereket, majd a dekóder egy véletlenszerű vektort vesz ebből az eloszlásból az objektum rekonstruálásához.
 
 Összefoglalva:
 
- * A bemeneti vektorból előre jelezzük `z_mean`-t és `z_log_sigma`-t (a szórás helyett annak logaritmusát jelezzük előre)
- * Egy `sample` vektort mintázunk az N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>)) eloszlásból
- * A dekóder megpróbálja dekódolni az eredeti képet a `sample` vektort bemenetként használva
+ * A bemeneti vektorból megjósoljuk `z_mean` és `z_log_sigma` (a szórás helyett annak logaritmusát jósoljuk meg)
+ * Mintát veszünk egy vektorból `sample` az N eloszlásból(z<sub>átlag</sub>,exp(z<sub>log\_szórás</sub>))
+ * A dekóder az eredeti képet próbálja dekódolni, ennek felhasználásával: `sample` bemeneti vektorként
 
- <img src="../../../../../translated_images/hu/vae.464c465a5b6a9e25.webp" width="50%">
+ <img src="../../../../../translated_images/hu/vae.464c465a5b6a9e25.webp" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
-> Kép [Isaak Dykeman blogbejegyzéséből](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
+> A kép forrása: [ez a blogbejegyzés](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) Írta: Isaak Dykeman
 
-A variációs autoenkóderek egy összetett veszteségfüggvényt használnak, amely két részből áll:
+A variációs autoenkóderek összetett veszteségfüggvényt használnak, amely két részből áll:
 
-* **Rekonstrukciós veszteség**, amely azt mutatja, hogy a rekonstruált kép mennyire közel áll a célhoz (ez lehet például a Mean Squared Error, vagy MSE). Ez ugyanaz a veszteségfüggvény, mint a normál autoenkódereknél.
-* **KL veszteség**, amely biztosítja, hogy a latens változó eloszlása közel maradjon a normál eloszláshoz. Ez a [Kullback-Leibler divergencia](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) fogalmán alapul - egy metrika, amely két statisztikai eloszlás hasonlóságát becsüli.
+* **Rekonstrukciós veszteség** az a veszteségfüggvény, amely megmutatja, mennyire hasonlít a rekonstruált kép a célképre (lehet például a négyzetes középhiba (MSE)). Ugyanaz a veszteségfüggvény, mint a hagyományos autoenkódereknél.
+* **KL-veszteség**, amely biztosítja, hogy a látens változók eloszlása közel maradjon a normális eloszláshoz. Alapja a [Kullback–Leibler-divergencia](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) , egy mérőszám, amellyel megbecsülhető két statisztikai eloszlás hasonlósága.
 
-A VAE-k egyik fontos előnye, hogy viszonylag könnyen lehet új képeket generálni, mivel tudjuk, mely eloszlásból kell mintázni a latens vektorokat. Például, ha egy VAE-t tanítunk 2D latens vektorral az MNIST adathalmazon, akkor a latens vektor komponenseit változtatva különböző számjegyeket kapunk:
+A VAE-k egyik fontos előnye, hogy viszonylag könnyen generálhatunk velük új képeket, mivel tudjuk, melyik eloszlásból kell mintát vennünk a látens vektorokhoz. Ha például egy 2D-s látens vektorral rendelkező VAE-t tanítunk az MNIST-adatkészleten, a látens vektor összetevőinek változtatásával különböző számjegyeket kaphatunk:
 
 <img alt="vaemnist" src="../../../../../translated_images/hu/vaemnist.cab9e602dc08dc50.webp" width="50%"/>
 
-> Kép [Dmitry Soshnikovtól](http://soshnikov.com)
+> A kép készítője: [Dmitry Soshnikov](http://soshnikov.com)
 
-Figyeljük meg, hogyan olvadnak össze a képek, ahogy a latens paramétertér különböző részeiből kezdünk latens vektorokat venni. Ezt a teret 2D-ben is vizualizálhatjuk:
+Figyeljük meg, hogyan olvadnak össze a képek, amikor a látens paramétertér különböző részeiből veszünk látens vektorokat. Ezt a teret 2D-ben is megjeleníthetjük:
 
 <img alt="vaemnist cluster" src="../../../../../translated_images/hu/vaemnist-diag.694315f775d5d666.webp" width="50%"/> 
 
-> Kép [Dmitry Soshnikovtól](http://soshnikov.com)
+> A kép készítője: [Dmitry Soshnikov](http://soshnikov.com)
 
 ## ✍️ Gyakorlatok: Autoenkóderek
 
-További információkat az autoenkóderekről az alábbi notebookokban találhatsz:
+Az autoenkóderekről ezekben a kapcsolódó jegyzetfüzetekben tudhatsz meg többet:
 
 * [Autoenkóderek TensorFlow-ban](AutoencodersTF.ipynb)
-* [Autoenkóderek PyTorch-ban](AutoEncodersPyTorch.ipynb)
+* [Autoenkóderek PyTorchban](AutoEncodersPyTorch.ipynb)
+
+A TensorFlow-jegyzetfüzet VAE-része elavult, gráfmódú API-kat használ, ezért nem kompatibilis a Keras 3-mal. Korszerű megvalósításért használd a következőt: [Keras VAE-példa](https://keras.io/examples/generative/vae/).
 
 ## Az autoenkóderek tulajdonságai
 
-* **Adatspecifikusak** - csak azon képtípusokkal működnek jól, amelyeken tanították őket. Például, ha egy szuperfelbontású hálózatot virágokon tanítunk, nem fog jól működni portrékon. Ennek oka, hogy a hálózat a magasabb felbontású képet úgy állítja elő, hogy finom részleteket vesz a tanító adathalmazból tanult jellemzőkből.
-* **Veszteségesek** - a rekonstruált kép nem ugyanaz, mint az eredeti kép. A veszteség jellege a tanítás során használt *veszteségfüggvénytől* függ.
-* **Címkézetlen adatokkal működik**
+* **Adatspecifikusak** – csak olyan típusú képeken működnek jól, amilyenekkel betanították őket. Ha például egy szuperfelbontó hálózatot virágokon tanítunk, portrékon nem fog jól működni. Ennek oka, hogy a hálózat a betanító adatkészletből megtanult jellemzők finom részleteit felhasználva hozhat létre nagyobb felbontású képeket.
+* **Veszteségesek** – a rekonstruált kép nem azonos az eredeti képpel. A veszteség jellegét a *veszteségfüggvény* határozza meg, amelyet a betanítás során használnak.
+* Működnek **címkézetlen adatokon**
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/18)
 
-## Következtetés
+## Összefoglalás
 
-Ebben a leckében megismerkedtél az autoenkóderek különböző típusaival, amelyek az AI kutatók rendelkezésére állnak. Megtanultad, hogyan építsd fel őket, és hogyan használd őket képek rekonstruálására. Emellett megismerkedtél a VAE-vel, és megtanultad, hogyan használhatod új képek generálására.
+Ebben a leckében megismerkedtél az AI-kutatók számára elérhető különböző autoenkódertípusokkal. Megtanultad, hogyan építsd fel és hogyan használd őket képek rekonstruálására. A VAE-ről is tanultál, és arról, hogyan használható új képek generálására.
 
 ## 🚀 Kihívás
 
-Ebben a leckében megtanultad, hogyan használhatók az autoenkóderek képekhez. De zenéhez is használhatók! Nézd meg a Magenta projekt [MusicVAE](https://magenta.tensorflow.org/music-vae) projektjét, amely autoenkódereket használ a zene rekonstruálásának megtanulására. Végezzen néhány [kísérletet](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) ezzel a könyvtárral, hogy lássa, mit tud létrehozni.
+Ebben a leckében az autoenkóderek képekhez való használatáról tanultál. Zenéhez is használhatók azonban! Nézd meg a Magenta projekt [MusicVAE](https://magenta.tensorflow.org/music-vae) projektjét, amely autoenkóderekkel tanulja meg a zene rekonstruálását. Végezz néhány [kísérletet](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) ezzel a könyvtárral, hogy megtudd, mit tudsz létrehozni.
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
 ## Áttekintés és önálló tanulás
 
-További információkért olvass az autoenkóderekről az alábbi forrásokban:
+További tájékozódásként olvass az autoenkóderekről ezekben az anyagokban:
 
-* [Autoenkóderek építése Kerasban](https://blog.keras.io/building-autoencoders-in-keras.html)
+* [Autoenkóderek készítése Kerasban](https://blog.keras.io/building-autoencoders-in-keras.html)
 * [Blogbejegyzés a NeuroHive-on](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
-* [Variációs autoenkóderek magyarázata](https://kvfrans.com/variational-autoencoders-explained/)
+* [A variációs autoenkóderek magyarázata](https://kvfrans.com/variational-autoencoders-explained/)
 * [Feltételes variációs autoenkóderek](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
 
 ## Feladat
 
-A [TensorFlow-t használó notebook](AutoencodersTF.ipynb) végén található egy "feladat" - használd ezt a házi feladatként.
+A [TensorFlow-t használó jegyzetfüzet végén](AutoencodersTF.ipynb)találsz egy „feladat” nevű részt – ezt használd a beadandódhoz.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

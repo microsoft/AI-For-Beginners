@@ -1,38 +1,35 @@
-# Bidra ved å oversette leksjoner
+# Oversettelser
 
-Vi ønsker oversettelser av leksjonene i dette pensumet velkommen!
+Alle oversettelsene av AI for Beginners fullføres automatisk av [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) fra den engelske kilden. Folk oversetter ikke leksjonene manuelt i dette repositoriet.
 
-## Retningslinjer
+## Ikke gjør manuelle endringer
 
-Det finnes mapper i hver leksjonsmappe og introduksjonsmappe som inneholder de oversatte markdown-filene.
+Ikke opprett, rediger, gi nytt navn til, flytt eller slett filer på disse stedene:
 
-> Merk, vennligst ikke oversett kode i kodeeksempelfilene; det eneste som skal oversettes er README, oppgaver og quizene. Takk!
+- `translations/` og `translated_images/` i roten av repositoriet.
+- En hvilken som helst annen mappe som heter `translations`, inkludert `etc/quiz-app/src/assets/translations/`. Den mappen inneholder også de genererte quizdataene for engelsk.
+- Alle filer med et språkkode i navnet, for eksempel `README.ja.md`.
 
-Oversatte filer bør følge denne navnekonvensjonen:
+Oversetteren genererer disse filene på nytt fra den engelske kilden, så en manuell endring blir overskrevet, og språkene vil avvike fra hverandre. En pull-forespørsel som endrer dem, blir lukket med en henvisning til denne siden.
 
-**README._[language]_.md**
+## Hva du kan gjøre i stedet
 
-hvor _[language]_ er en to-bokstavs språkforkortelse som følger ISO 639-1-standarden (f.eks. `README.es.md` for spansk og `README.nl.md` for nederlandsk).
+| Du fant | Hva du kan gjøre |
+|---|---|
+| En feil i en engelskspråklig leksjon, notatbok, oppgave eller quizoppgave | Rett den engelske kilden i en pull-forespørsel her. Oversettelsene oppdateres automatisk. Se [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Feil eller unaturlig formulering, ødelagt formatering eller tekst som ikke er oversatt til ett språk | Opprett en sak i [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) og bruk **tilbakemeldingsskjemaet for oversettelser** . |
+| En forespørsel om et nytt språk | Opprett en sak i Azure/co-op-translator og bruk **skjemaet for forespørsel om språkstøtte** skjemaet. De [støttede språkene](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) er oppført der. |
+| En quiz i quizappen ser feil ut eller er utdatert | Rediger den engelske kilden `etc/quiz-src/questions-en.txt` og nevn det i pull-forespørselen, slik at en vedlikeholder kan generere quizdataene på nytt. |
 
-**assignment._[language]_.md**
+## Last ned kurset uten oversettelsene
 
-På samme måte som README-filer, vennligst oversett oppgavene også.
+Oversettelsene utgjør de fleste filene i dette repositoriet. Hvis du vil klone det uten dem, bruker du sparse checkout i delen «Multi-Language Support» i [README](../README.md).
 
-**Quizer**
-
-1. Legg til oversettelsen din i quiz-appen ved å legge til en fil her: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, med riktig navnekonvensjon (en.json, fr.json). **Vennligst ikke lokaliser ordene 'true' eller 'false'. Takk!**
-
-2. Legg til språkforkortelsen din i nedtrekksmenyen i quiz-appens App.vue-fil.
-
-3. Rediger quiz-appens [translations index.js-fil](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) for å legge til språket ditt.
-
-4. Til slutt, rediger ALLE quiz-lenkene i dine oversatte README.md-filer slik at de peker direkte til din oversatte quiz: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 blir https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**TAKK**
-
-Vi setter virkelig pris på innsatsen din!
+Takk for at du hjelper alle elever, på alle språk.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

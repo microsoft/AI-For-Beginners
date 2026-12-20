@@ -1,317 +1,245 @@
 # AGENTS.md
 
-## Prezentare generală a proiectului
+Instrucțiuni pentru agenții de codare AI și pentru persoanele care lucrează cu ei, în cadrul **AI for Beginners**. Citește acest fișier înainte de a schimba ceva. Persoanele care contribuie manual ar trebui să citească și [CONTRIBUTING.md](./CONTRIBUTING.md) de asemenea.
 
-AI for Beginners este un curriculum cuprinzător de 12 săptămâni și 24 de lecții, care acoperă fundamentele Inteligenței Artificiale. Acest depozit educațional include lecții practice folosind Jupyter Notebooks, teste și laboratoare interactive. Curriculumul acoperă:
+Ultima revizuire: 2026-12-12. Dacă o sursă cu o dată mai recentă (o pagină privind ciclul de viață al unui furnizor, notele de lansare ale unei biblioteci) nu este de acord cu acest fișier, prevalează sursa mai recentă. Apoi actualizează acest fișier.
 
-- AI simbolic cu reprezentarea cunoștințelor și sisteme expert
-- Rețele neuronale și învățare profundă cu TensorFlow și PyTorch
-- Tehnici și arhitecturi de viziune computerizată
-- Procesarea limbajului natural (NLP), inclusiv transformatori și BERT
-- Subiecte specializate: Algoritmi genetici, Învățare prin întărire, Sisteme multi-agent
-- Etica AI și principii de AI responsabil
+## Reguli care se aplică întotdeauna
 
-**Tehnologii cheie:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (pentru aplicația de teste)
+1. **Doar în engleză. Nu edita niciodată traducerile.** Toate traducerile sunt realizate automat de [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Nu crea, edita, redenumi, muta sau șterge fișiere traduse. Trimite feedback despre o limbă proiectului Co-op Translator, nu acestui depozit. Vezi [Traducerile sunt generate automat](#translations-are-generated-automatically).
+2. **Fără modele depreciate.** Niciun model dintr-un exemplu, exercițiu, laborator sau instrucțiune nu poate fi depreciat, retras, vechi sau în versiune preliminară. În mod ideal, pentru fiecare model ar trebui să mai existe cel puțin șase luni de disponibilitate publicată. Când găsești un model depreciat, înlocuiește-l, apoi rulează din nou și corectează fiecare exemplu de cod și exercițiu care l-a folosit, până când funcționează toate. Vezi [Modelele trebuie să fie actuale și acceptate](#models-must-be-current-and-supported).
+3. **Spune ce ai rulat.** Rulează ceea ce modifici. Etichetează fiecare verificare `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` sau `NOT RUN`, și nu o prezenta niciodată drept alta. Vezi [Dovezi](#evidence-what-ran-and-what-did-not).
+4. **Scrie pentru începători.** Folosește cuvinte simple și pași mici și explică fiecare termen la prima apariție.
+5. **Nu include secrete și surse private în depozit.** Nu include chei, tokenuri, puncte finale, date personale sau URL-uri ale surselor private de pachete în cod, notebookuri, rezultate salvate sau documente.
+6. **Cere mai întâi permisiunea** înainte de a adăuga o dependență, a șterge o lecție sau un notebook, a schimba structura cursului ori a edita ceva din `.github/`.
+7. **Nu publica, îmbina, închide sau comenta pe GitHub** decât dacă persoana pentru care lucrezi îți cere acest lucru.
 
-**Arhitectură:** Depozit de conținut educațional cu Jupyter Notebooks organizate pe domenii tematice, completat de o aplicație de teste bazată pe Vue.js și suport extins pentru mai multe limbi.
+## Prezentarea proiectului
 
-## Comenzi de configurare
+AI for Beginners este un curriculum gratuit de 12 săptămâni și 24 de lecții. Fiecare lecție combină materiale de lectură, notebookuri Jupyter (multe dintre ele atât în PyTorch, cât și în TensorFlow/Keras), laboratoare pentru anumite subiecte și un test. Cursanții sunt începători, iar mulți sunt studenți care lucrează la primul lor proiect.
 
-### Mediu principal de dezvoltare (Python/Jupyter)
+Subiecte: inteligență artificială simbolică și sisteme expert, rețele neuronale, viziune computerizată, procesarea limbajului natural, algoritmi genetici, învățare prin recompensă, sisteme multi-agent și etica IA. Materialele opționale suplimentare care apelează la modele găzduite menționează acest lucru la începutul lecției, deoarece pot implica un cost.
 
-Curriculumul este conceput să ruleze cu Python și Jupyter Notebooks. Abordarea recomandată este utilizarea miniconda:
+Tehnologii principale: Python, Jupyter, PyTorch, TensorFlow și Keras, OpenCV, scikit-learn, Gensim și Hugging Face Transformers. Aplicația de teste folosește Vue 3, Vite și Playwright. Site-ul de documentație este construit cu Docsify din `index.html` și este publicat la <https://microsoft.github.io/AI-For-Beginners/>.
 
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
+## Structura depozitului
 
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Alternativă: Utilizarea devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Configurarea aplicației de teste
-
-Aplicația de teste este o aplicație separată Vue.js situată în `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Flux de lucru pentru dezvoltare
-
-### Lucrul cu Jupyter Notebooks
-
-1. **Dezvoltare locală:**
-   - Activează mediul conda: `conda activate ai4beg`
-   - Pornește Jupyter: `jupyter notebook` sau `jupyter lab`
-   - Navighează la folderele lecțiilor și deschide fișierele `.ipynb`
-   - Rulează celulele interactiv pentru a urma lecțiile
-
-2. **VS Code cu extensia Python:**
-   - Deschide depozitul în VS Code
-   - Instalează extensia Python
-   - VS Code detectează automat și utilizează mediul conda
-   - Deschide fișierele `.ipynb` direct în VS Code
-
-3. **Dezvoltare în cloud:**
-   - **GitHub Codespaces:** Click pe "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Folosește insigna Binder din README pentru a lansa în browser
-   - Notă: Binder are resurse limitate și unele restricții de acces web
-
-### Suport GPU pentru lecții avansate
-
-Lecțiile ulterioare beneficiază semnificativ de accelerarea GPU:
-
-- **Azure Data Science VM:** Utilizează VM-uri din seria NC cu suport GPU
-- **Azure Machine Learning:** Utilizează funcțiile notebook cu calcul GPU
-- **Google Colab:** Încarcă notebook-urile individual (are suport GPU gratuit)
-
-### Dezvoltarea aplicației de teste
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Instrucțiuni de testare
-
-Acesta este un depozit educațional axat pe conținut de învățare, nu pe testarea software. Nu există un set tradițional de teste.
-
-### Metode de validare:
-
-1. **Jupyter Notebooks:** Rulează celulele secvențial pentru a verifica dacă exemplele de cod funcționează
-2. **Testarea aplicației de teste:** Testare manuală prin serverul de dezvoltare
-3. **Validarea traducerilor:** Verifică conținutul tradus în folderul `translations/`
-4. **Linting pentru aplicația de teste:** `npm run lint` în `etc/quiz-app/`
-
-### Executarea exemplelor de cod:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Stilul codului
-
-### Stilul codului Python
-
-- Convenții standard Python pentru cod educațional
-- Cod clar și ușor de citit, prioritizând învățarea în detrimentul optimizării
-- Comentarii care explică conceptele cheie
-- Prietenos cu Jupyter Notebook: celulele ar trebui să fie cât mai autonome
-- Fără cerințe stricte de linting pentru conținutul lecțiilor
-
-### JavaScript/Vue.js (Aplicația de teste)
-
-- Configurație ESLint în `etc/quiz-app/package.json`
-- Rulează `npm run lint` pentru a verifica și a corecta automat problemele
-- Convenții Vue 2.x
-- Arhitectură bazată pe componente
-
-### Organizarea fișierelor
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Construire și implementare
+| Parte | Dosar | Lecții |
+|---|---|---|
+| Configurare | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Introducere | `lessons/1-Intro/` | 01 Introducere și istoria IA |
+| II. IA simbolică | `lessons/2-Symbolic/` | 02 Reprezentarea cunoștințelor și sisteme expert |
+| III. Rețele neuronale | `lessons/3-NeuralNetworks/` | 03 Perceptron, 04 Propriul cadru de lucru, 05 PyTorch, Keras și supraantrenare |
+| IV. Viziune computerizată | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN-uri, 08 Învățare prin transfer, 09 Autoencodere și VAE-uri, 10 GAN-uri și transfer de stil, 11 Detectarea obiectelor, 12 Segmentare, 12a Laborator opțional MAI pentru imagini (`X1-MAIVision`, găzduit, cu cost) |
+| V. Procesarea limbajului natural | `lessons/5-NLP/` | 13 Reprezentarea textului, 14 Încorporări, 15 Modelarea limbajului, 16 RNN-uri, 17 Rețele generative, 18 Transformers și BERT, 19 Recunoașterea entităților numite, 20 Modele lingvistice mari |
+| VI. Alte tehnici | `lessons/6-Other/` | 21 Algoritmi genetici, 22 Învățare profundă prin recompensă, 23 Sisteme multi-agent |
+| VII. Etică | `lessons/7-Ethics/` | 24 Etica IA și IA responsabilă |
+| VIII. Materiale suplimentare | `lessons/X-Extras/` | 25 Rețele multimodale, CLIP și VQGAN (`X1-MultiModal`). Laboratoare opționale: Foundry Local (`X2-FoundryLocal`, rulează pe propriul computer), Microsoft Foundry (`X3-Foundry`, găzduit, cu cost) și încorporări cu un model local (`X4-Embeddings`) |
 
-### Conținut Jupyter
+Un dosar de lecție conține de obicei un `README.md`, unul sau mai multe notebookuri (`*.ipynb`), iar uneori un `lab/` dosar cu propriul său `README.md`. Fișierul rădăcină [README.md](./README.md) conține tabelul de lecții cu autoritate și linkuri.
 
-Nu este necesar un proces de construire - Jupyter Notebooks sunt executate direct.
+## Traducerile sunt generate automat
 
-### Aplicația de teste
+Toate traducerile acestui curs sunt realizate automat de [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) din sursa în engleză. Tratează fiecare fișier tradus ca rezultat generat.
+
+**Nu modifica manual traducerile.** Nu crea, edita, redenumi, muta, reformata sau șterge niciodată:
+
+- `translations/` și `translated_images/` din rădăcina depozitului.
+- Orice alt dosar numit `translations`, de exemplu `lessons/1-Intro/translations/` și `etc/quiz-app/src/assets/translations/`. Ultimul conține și datele generate în engleză pentru teste, în dosarul său `en/` .
+- Orice fișier al cărui nume include un cod de limbă, de exemplu `README.ja.md`.
+
+Modificările manuale sunt suprascrise la următoarea rulare a traducătorului și provoacă diferențe între limbi.
+
+| Ai găsit | Ce trebuie să faci |
+|---|---|
+| O greșeală într-o lecție, într-un notebook sau într-o întrebare de test în engleză | Corectează sursa în engleză într-o cerere de modificare aici. Traducerile vor fi actualizate automat. |
+| Formulare incorectă sau nenaturală, formatare defectă ori text netradus într-o limbă | Nu corecta fișierul tradus. Deschide o problemă în [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Folosește formularul **Feedback despre traducere** . |
+| O solicitare pentru o limbă nouă | Deschide o problemă în Azure/co-op-translator folosind formularul **Solicitare de asistență lingvistică** . Limbile [acceptate](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) sunt enumerate acolo. |
+| Fișierul JSON generat pentru teste pare incorect sau neactualizat | Editează sursa în engleză `etc/quiz-src/questions-en.txt`. Menționează în cererea de modificare că un responsabil trebuie să regenereze JSON-ul folosind `etc/quiz-src/qzmkjson.py`. Nu edita JSON-ul. |
+
+Reguli pentru agenți:
+
+- Exclude aceste dosare din toate căutările, înlocuirile, formatările, verificările de linkuri, rulările de notebookuri și instantaneele. Împreună, acestea conțin peste 90% dintre fișierele urmărite, așa că o căutare în tot depozitul fără filtre este lentă și plină de zgomot.
+- Dacă cineva îți cere să editezi un fișier tradus, explică această politică și îndrumă persoana către problemele din Co-op Translator.
+- Înainte de a termina, rulează `git diff --name-only origin/main...HEAD` și confirmă că nicio cale nu conține `translations` sau `translated_images`.
+- Pentru a clona fără traduceri, folosește extragerea selectivă prezentată în README-ul rădăcină.
+
+## Modelele trebuie să fie actuale și acceptate
+
+Acest curs predă folosind modele reale, așadar o lecție care menționează un model retras este o lecție defectă. Aceste reguli se aplică tuturor modelelor pe care un **exemplu de cod, exercițiu, laborator, temă sau instrucțiune de tipul „încearcă”** îi cere cursantului să le folosească, indiferent dacă sunt găzduite sau rulează local.
+
+### Cerințe
+
+1. **Nedepreciat.** Conform documentației proprii a furnizorului privind ciclul de viață, un model nu trebuie să fie depreciat, în curs de depreciere, retras, vechi sau în versiune preliminară. Sunt acceptate doar modelele disponibile în general.
+2. **În mod ideal, disponibilitate de cel puțin șase luni.** Furnizorul ar trebui să publice faptul că modelul va rămâne disponibil cel puțin șase luni după data verificării. Data verificării plus șase luni calendaristice reprezintă limita, iar datele de depreciere și retragere ale modelului trebuie să fie ulterioare. Pentru o verificare efectuată la 2026-12-11, limita este 2027-06-11. Dacă modelului îi rămâne mai puțin timp, alege altul. Păstrează-l numai dacă un responsabil este de acord în cererea de modificare, iar lecția precizează data retragerii.
+3. **Dovezi, nu presupuneri.** Cunoștințele tale despre numele, versiunile și datele de retragere ale modelelor nu sunt actualizate. Consultă pagina curentă a furnizorului privind ciclul de viață și notează numele și versiunea exactă a modelului, regiunea și tipul de implementare, dacă sunt relevante, linkul sursei, data verificării, etapa, precum și datele de depreciere și retragere. Dacă furnizorul nu publică date, marchează modelul ca `UNVERIFIED` și preferă unul pentru care sunt publicate date.
+4. **Identificatori exacți.** Specifică numele și versiunea exactă a modelului. Nu te baza pe `latest`, `default` sau `auto` aliasuri ori pe un nume de implementare care poate indica în mod nedetectabil alt model.
+5. **Modele în cod, capabilități în text.** În textul explicativ, descrie ce face un anumit tip de model și adaugă un link către catalogul de modele al furnizorului. Dacă o lecție trebuie să numească un model, adaugă „verificat la data de <date>” lângă acesta.
+6. **Se iau în calcul și modelele cu ponderi deschise și bibliotecile.** Un punct de control este disponibil numai dacă poți descărca în continuare versiunea fixată și o poți încărca folosind versiunea fixată a bibliotecii. O bibliotecă pentru care s-a eliminat asistența, un link de descărcare eliminat sau un pachet fără întreținere reprezintă o dependență depreciată. Folosește API-ul actual al bibliotecii pentru a încărca ponderile.
+
+### Mențiunile istorice nu sunt exemple
+
+Dacă o propoziție prezintă un fapt istoric („GPT-3 a apărut în 2020”), păstrează numele original. Dacă cititorul l-ar putea confunda cu ceva ce poate folosi în prezent, precizează că este istoric sau retras. Dacă lecția menționează un model ca exemplu pe care cursantul îl poate rula sau copia, actualizează-l și verifică exemplul.
+
+### Când găsești un model depreciat
+
+1. **Găsește fiecare utilizare** în conținutul în engleză: codul și rezultatele salvate din notebookuri, scripturi, textul lecțiilor, laboratoare și teme, întrebări de test din `etc/quiz-src/questions-en.txt`, diagramele și descrierile acestora, fișierele de cerințe, configurația și valorile implicite ascunse în apelurile bibliotecilor. Omite dosarele traduse.
+2. **Alege un înlocuitor** din documentația proprie a furnizorului: disponibil în general, cu ideal șase luni sau mai mult de disponibilitate rămasă și, pe cât posibil, cu aceeași metodă de acces și același profil de cost. Dacă metoda de acces sau costul se schimbă, menționează acest lucru în lecție.
+3. **Actualizează tot ce menționează modelul:** cod, proză, rezultate așteptate, capturi de ecran, diagrame și text alternativ, întrebări și răspunsuri de test, nume hardcodate, limite și prețuri.
+4. **Revalidează până când funcționează.** Rulează de la început până la sfârșit, într-un mediu nou, fiecare exemplu de cod, notebook, exercițiu și laborator care folosește înlocuitorul. Nu omite nicio celulă și nu păstra rezultate salvate învechite. Verifică dacă rezultatele corespund descrierii din text, dacă funcționează atât codul inițial, cât și soluțiile exercițiilor și dacă obiectivul laboratorului poate fi în continuare atins. Un exemplu nu este gata până când nu funcționează complet. Dacă nu îl poți rula (necesită acces cu plată sau cu restricții), etichetează-l ca atare `NOT RUN`, explică motivul și cere unui responsabil să-l ruleze înainte de îmbinare. Nu scrie niciodată „ar trebui să funcționeze”.
+5. **Rulează verificarea preliminară a ciclului de viață** și inserează înregistrarea verificării în cererea de modificare.
+6. **Înregistrează modificarea** în [changelog.md](./changelog.md) și actualizează datele „verificat la”.
+
+### Instrumente de verificare preliminară
+
+Instrumentele din [etc/model-preflight](./etc/model-preflight/README.md) folosesc numai biblioteca standard Python și nu fac apeluri de rețea. Pentru verificarea preliminară a ciclului de viață, furnizează două fișiere JSON: un inventar al exemplelor și înregistrările ciclului de viață copiate din documentația furnizorului:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Site-ul de documentație
+Data de referință este astăzi (UTC). Adaugă `--reference-date YYYY-MM-DD` pentru a repeta o verificare anterioară. Codul de ieșire 0 înseamnă ACCEPTAT, 1 înseamnă RESPINS și 2 înseamnă NEEXECUTAT (nu s-a demonstrat nimic; aceasta nu este o aprobare). Instrumentul respinge un model a cărui dată de depreciere sau retragere este la limită sau înaintea acesteia și acceptă numai modele disponibile în general. `etc/model-preflight/foundry_local_preflight.py` verifică dacă un alias Foundry Local poate fi folosit într-o lecție. Un rezultat acceptat este o înregistrare datată, nu o garanție: rulează verificarea din nou înainte de îmbinare, în fiecare lună și imediat după orice notificare a furnizorului. În mod deliberat, nu există o listă de modele aprobate.
 
-Depozitul folosește Docsify pentru documentație:
-- `index.html` servește ca punct de intrare
-- Nu este necesară construirea - servit direct prin GitHub Pages
-- Acces la: https://microsoft.github.io/AI-For-Beginners/
+## Configurare și rulare
 
-## Ghid pentru contribuții
+- Folosiți Python 3.11 sau 3.12. Versiunile fixate de TensorFlow, Keras și Gensim nu se instalează pe alte versiuni (consultați [troubleshoot.md](./troubleshoot.md)). Urmați [how-to-run.md](./lessons/0-course-setup/how-to-run.md) pentru a crea mediul cursului din `environment.yml` și `requirements.txt`. Folosiți `.devcontainer/` pentru Codespaces și `binder/` pentru Binder, care are resurse limitate.
+- Folosiți un mediu separat pentru fiecare set de dependențe incompatibile, de exemplu pentru lecțiile TensorFlow și Keras și cele despre NLP cu PyTorch. Nu le combinați pentru a rula totul cu o singură comandă.
+- Lecțiile pot avea propriul `requirements.txt`. Instalați-l înainte de a rula lecția respectivă.
+- Notebookurile descarcă date și modele la prima rulare, pot scrie fișiere în dosarul lecției și pot dura mult timp pe un procesor. Citiți mai întâi codul, rulați câte un notebook solicitant odată și setați o limită de timp pentru fiecare celulă. Nu includeți datele descărcate în commit-uri.
+- Ajutor pentru GPU: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` și `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow nu folosește GPU-ul pe Windows nativ. Pentru lucrul cu GPU, folosiți WSL2, Azure Machine Learning sau Google Colab.
+- Mai multe soluții se găsesc în [troubleshoot.md](./troubleshoot.md).
 
-### Procesul de Pull Request
+## Teste și CI
 
-1. **Formatul titlului:** Titluri clare și descriptive care descriu schimbarea
-2. **Cerința CLA:** CLA Microsoft trebuie semnat (verificare automată)
-3. **Ghiduri de conținut:**
-   - Menține accentul educațional și abordarea prietenoasă pentru începători
-   - Testează toate exemplele de cod din notebook-uri
-   - Asigură-te că notebook-urile rulează cap-coadă
-   - Actualizează traducerile dacă modifici conținutul în limba engleză
-4. **Modificări ale aplicației de teste:** Rulează `npm run lint` înainte de a face commit
+Rulați comenzile din rădăcina depozitului.
 
-### Contribuții la traduceri
+| Ce | Comandă | Cerințe |
+|---|---|---|
+| Teste pentru infrastructura notebookurilor | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Teste preliminare pentru modele | `python -m unittest discover -s etc/model-preflight/tests -v` | Doar biblioteca standard. Trec testele pe Python 3.10–3.15. |
+| Teste pentru funcțiile ajutătoare NLP | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Un test opțional de paritate este omis dacă torchtext nu este instalat. |
+| Teste pentru verificatorul de compatibilitate | `python -m unittest discover -s etc/compat-check/tests -v` | Doar biblioteca standard. Verificatorul în sine are nevoie de acces la rețea pentru indexul de pachete. Consultați [etc/compat-check/README.md](./etc/compat-check/README.md). |
+| Teste pentru laboratorul de imagini MAI | `cd lessons/4-ComputerVision/X1-MAIVision`, apoi `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` în acel dosar. Testele sunt offline și folosesc un server simulat. |
+| Teste pentru laboratorul Foundry Local | `cd lessons/X-Extras/X2-FoundryLocal`, apoi `python -W error -m unittest discover -s tests -v` | Doar biblioteca standard. Testele sunt offline și folosesc un model simulat. |
+| Teste pentru laboratorul Microsoft Foundry | `cd lessons/X-Extras/X3-Foundry`, apoi `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` în acel dosar, cu Python 3.11–3.14. Testele sunt offline: nu necesită un cont Azure, autentificare sau acces la rețea. |
+| Teste pentru laboratorul de încorporări | `cd lessons/X-Extras/X4-Embeddings`, apoi `python -W error -m unittest discover -s tests -v` | Doar biblioteca standard. Testele sunt offline și folosesc un SDK simulat. |
+| Aplicația de quiz | `cd etc/quiz-app`, apoi `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Traducerile sunt automatizate prin GitHub Actions folosind co-op-translator
-- Traducerile manuale se află în `translations/<language-code>/`
-- Traducerile pentru teste în `etc/quiz-app/src/assets/translations/`
-- Limbi suportate: peste 40 de limbi (vezi README pentru lista completă)
-
-### Domenii active de contribuție
-
-Vezi `etc/CONTRIBUTING.md` pentru nevoile actuale:
-- Secțiuni de învățare profundă prin întărire
-- Îmbunătățiri ale detectării obiectelor
-- Exemple de recunoaștere a entităților numite
-- Mostre de antrenament pentru încorporări personalizate
-
-## Configurarea mediului
-
-### Dependențe necesare
+Rulați un notebook și salvați dovezile cu ajutorul harness-ului. Acesta folosește versiunea de Python cu care îl lansați, salvează copii executate și un raport JSON și nu este un sandbox, așa că citiți mai întâi notebookul. Alegeți un `--output` dosar în afara depozitului:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Variabile de mediu
+Adăugați `--mode smoke --max-cells 2` pentru o verificare rapidă a importurilor și `--timeout <seconds>` pentru a limita fiecare celulă. Consultați [etc/notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Nu sunt necesare variabile de mediu speciale pentru utilizarea de bază.
+GitHub Actions din `.github/workflows/`: `codeql.yml` (CodeQL for Actions, JavaScript/TypeScript and Python), `notebook-security.yml` (o scanare de securitate Ruff a notebookurilor), `quiz-security.yml` (instalarea, auditarea și testele Playwright pentru aplicația de quiz) și `scorecard.yml` (OpenSSF Scorecard). Dependabot propune actualizări pentru GitHub Actions, npm și pip. Nu integrați nicio actualizare de dependență decât dacă verificările trec și cereți sfatul unui responsabil pentru o versiune majoră.
 
-Pentru implementările Azure (aplicația de teste):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (setat automat de Azure)
+## Dovezi: ce a fost rulat și ce nu
 
-## Depanare și rezolvarea problemelor
+Etichetați fiecare verificare raportată cu exact una dintre următoarele:
 
-### Probleme comune
+| Etichetă | Semnificație |
+|---|---|
+| `EXECUTED-FULL` | Fiecare celulă de cod sau script a fost rulat de la început până la sfârșit în mediul indicat, fără celule omise, iar rezultatele au fost citite. |
+| `EXECUTED-SMOKE` | Au fost rulate doar primele celule sau s-a folosit un set de date ori un număr de epoci redus. Acest lucru arată că importurile și configurarea funcționează. Nu demonstrează că antrenarea sau evaluarea funcționează. |
+| `STATIC-ONLY` | Codul a fost citit, verificat cu un linter sau căutat, dar nu a fost rulat. |
+| `NOT RUN` | Nu a fost executat. Menționați motivul. |
 
-**Problemă:** Crearea mediului conda eșuează
-- **Soluție:** Actualizează conda mai întâi: `conda update conda -y`
-- Asigură-te că ai suficient spațiu pe disc (recomandat 50GB)
+Reguli:
 
-**Problemă:** Kernel-ul Jupyter nu este găsit
-- **Soluție:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Menționați comanda, sistemul de operare, versiunea de Python și versiunile pachetelor esențiale. Trecerea testelor într-un mediu nu demonstrează că acestea vor trece în altul.
+- Faptul că un notebook rulează nu dovedește că un model este bun. Analizați valorile metricilor și graficele.
+- Fixați valorile aleatorii astfel încât o altă rulare să dea același rezultat sau precizați că rezultatul va fi diferit.
+- Rezultatele salvate în notebookuri trebuie să provină dintr-o rulare reală a codului curent. Nu modificați manual rezultatele. Dacă nu puteți rula din nou un notebook, lăsați rezultatele neschimbate și precizați acest lucru.
+- Dacă două surse nu sunt de acord, prevalează sursa mai recentă, datată. Indicați data acesteia.
 
-**Problemă:** GPU-ul nu este detectat în notebook-uri
-- **Soluție:** 
-  - Verifică instalarea CUDA: `nvidia-smi`
-  - Verifică GPU-ul PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Verifică GPU-ul TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Stil și convenții
 
-**Problemă:** Aplicația de teste nu pornește
-- **Soluție:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Ton.** Prietenos și direct. Propoziții scurte. Definiți fiecare termen la prima utilizare. Dați un exemplu concret înainte de a prezenta o idee abstractă.
+- **Cod.** Claritatea și lizibilitatea sunt mai importante decât ingeniozitatea sau viteza. Adăugați comentarii care explică ideea, nu sintaxa. Pe cât posibil, păstrați celulele notebookurilor autonome. Nu folosiți căi absolute. Faceți codul să ruleze pe Windows, macOS și Linux: preferați Python (`urllib`, `zipfile`) în locul comenzilor shell, precum `!wget`.
+- **Notebookuri.** Păstrați valorile existente pentru `nbformat` și ordinea celulelor. Păstrați diferențele mici și nu salvați din nou un notebook întreg doar pentru a modifica o celulă. După ce editați un notebook în afara Jupyter, verificați dacă este în continuare valid folosind `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Folosiți linkuri relative în interiorul depozitului și texte descriptive pentru linkuri, niciodată „dați clic aici”. Fiecare imagine trebuie să aibă un text alternativ care să descrie ce arată. Păstrați ordinea titlurilor. Folosiți terminatoare de linie LF.
+- **Aplicație de quiz.** ESLint este configurat în `etc/quiz-app`Rulați `npm run lint` înainte de commit.
+- **Linkuri.** Verificați dacă un link funcționează înainte de a-l adăuga sau păstra. Înlocuiți linkurile nefuncționale cu o sursă validă sau eliminați-le și explicați de ce.
 
-**Problemă:** Binder expiră sau blochează descărcările
-- **Soluție:** Utilizează GitHub Codespaces sau configurarea locală pentru acces mai bun la resurse
+## Capcane frecvente la actualizarea unui notebook vechi
 
-### Probleme de memorie
+- **Comenzile shell.** `!wget`, `!tar` și `!ls` nu funcționează pe Windows.
+- **Gazde de date indisponibile.** Multe seturi de date și ponderi au fost mutate. Testați descărcarea dintr-un dosar curat.
+- **Rezultate fără valori aleatoare fixate.** Acuratețea care se schimbă la fiecare rulare îi derutează pe începători și face imposibilă evaluarea.
+- **Keras 3.** Modulul `keras.layers.experimental.preprocessing` a fost eliminat. Folosiți `keras.layers.TextVectorization` și celelalte straturi actuale.
+- **De la Gym la Gymnasium.** `reset()` returnează `(observation, info)` și `step()` returnează cinci valori, `terminated` și `truncated` în loc de `done`.
+- **NumPy.** `np.int`, `np.float` și `np.bool` au fost eliminate. Folosiți `int`, `float` și `bool`.
+- **TorchVision.** Folosiți `weights=...` în locul modulului învechit `pretrained=True`.
+- **Gensim 4.** `size` a devenit `vector_size`, `iter` a devenit `epochs` iar `wv.vocab` a devenit `wv.key_to_index`.
+- **torchtext.** Nu mai este întreținut și nu are versiuni compilate pentru PyTorch actual. Lecția 13 folosește funcția ajutătoare din biblioteca standard `lessons/5-NLP/13-TextRep/nlpdata.py` în schimb.
+- **Rezultate învechite.** Textul care descrie un rezultat vechi sau un grafic dintr-o rulare anterioară este o eroare.
 
-Unele lecții necesită RAM semnificativ (recomandat 8GB+):
-- Utilizează VM-uri cloud pentru lecțiile care necesită multe resurse
-- Închide alte aplicații când antrenezi modele
-- Redu dimensiunile batch-urilor în notebook-uri dacă rămâi fără memorie
+## Pull request-uri
 
-## Note suplimentare
+- Deschideți pull request-uri către `main`. Limitați fiecare pull request la o singură modificare logică și explicați motivul. Includeți un link către problema asociată. Scrieți „Se referă la #123”, cu excepția cazului în care modificarea rezolvă problema în întregime.
+- Menționați în descriere modelele pe care le-ați verificat, împreună cu înregistrarea verificării preliminare, și verificările pe care le-ați rulat, împreună cu etichetele dovezilor.
+- Doar fișiere în limba engleză. Un pull request care modifică fișiere traduse este închis, cu trimitere la politica de traducere.
+- Fixați dependențele la versiuni exacte. Păstrați `requirements.txt` și `.devcontainer/requirements.txt` identice. Binder are propriul său `binder/requirements.txt`. Folosiți registrele publice (PyPI și npm) în fișierele de cerințe și cele de blocare. Nu includeți niciodată acreditări sau adrese URL către surse private de pachete.
+- Nu editați fișierul JSON generat pentru quiz. Editați `etc/quiz-src/questions-en.txt` și menționați acest lucru în pull request.
+- Orice se află în `.github/`și `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` și `CODE_OF_CONDUCT.md`necesită verificarea unui responsabil. Nu integrați niciodată o astfel de modificare pe cont propriu.
+- Adăugați o linie în [changelog.md](./changelog.md) dacă modificarea va fi observată de cursanți.
+- Modificările ample necesită mai întâi o problemă: o lecție sau un proiect nou, o dependență sau un instrument nou, modificări ale site-ului sau ale procesului de compilare și rescrieri care afectează mai multe lecții.
 
-### Pentru instructorii cursului
+## Documente de întreținere
 
-- Vezi `lessons/0-course-setup/for-teachers.md` pentru ghid de predare
-- Lecțiile sunt autonome și pot fi predate în ordine sau selectate individual
-- Timp estimat: 12 săptămâni cu 2 lecții pe săptămână
+| Fișier | Scop |
+|---|---|
+| [changelog.md](./changelog.md) | Ce s-a modificat, de la cele mai recente schimbări, cu linkuri către lecții. |
+| [study_guide.md](./study_guide.md) | Un ghid pentru cursanți cu căi de acces, durate de planificare și probleme frecvente. Actualizați-l când se modifică lecțiile, materialele suplimentare sau pașii de configurare. |
+| [troubleshoot.md](./troubleshoot.md) | Soluții pentru problemele de configurare și rulare întâmpinate de cursanți. |
+| [etc/CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Subiecte pentru care contribuțiile sunt deosebit de binevenite. |
+| [etc/TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Politica de traducere. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Unde puteți cere ajutor, cum puteți raporta o vulnerabilitate și care sunt așteptările comunității. |
 
-### Resurse cloud
+## Înainte de a termina
 
-- **Azure for Students:** Credite gratuite disponibile pentru studenți
-- **Microsoft Learn:** Cursuri suplimentare legate pe parcurs
-- **Binder:** Gratuit, dar cu resurse limitate și unele restricții de rețea
+- [ ] S-au modificat doar fișiere în limba engleză și nicio cale nu conține `translations` sau `translated_images`.
+- [ ] Fiecare model din exemplele modificate este actual și verificat, iar dovezile sunt disponibile. Modelele înlocuite au fost validate din nou și rulează toate exemplele și exercițiile care le foloseau.
+- [ ] Fiecare verificare este raportată cu eticheta de dovezi corespunzătoare.
+- [ ] `git diff --check` este curat și toate linkurile noi funcționează.
+- [ ] Nu există secrete, puncte de acces sau date cu caracter personal în cod, notebookuri sau rezultate salvate.
+- [ ] Jurnalul modificărilor este actualizat dacă schimbarea va fi observată de cursanți.
 
-### Opțiuni de execuție a codului
+## Ajutor și guvernanță
 
-1. **Local (Recomandat):** Control complet, performanță optimă, suport GPU
-2. **GitHub Codespaces:** VS Code bazat pe cloud, bun pentru acces rapid
-3. **Binder:** Jupyter bazat pe browser, gratuit dar limitat
-4. **Azure ML Notebooks:** Opțiune enterprise cu suport GPU
-5. **Google Colab:** Încarcă notebook-urile individual, disponibil nivel GPU gratuit
-
-### Lucrul cu notebook-uri
-
-- Notebook-urile sunt concepute să fie rulate celulă cu celulă pentru învățare
-- Multe notebook-uri descarcă seturi de date la prima rulare (poate dura)
-- Unele modele necesită GPU pentru timpi rezonabili de antrenament
-- Modelele pre-antrenate sunt utilizate acolo unde este posibil pentru a reduce cerințele de calcul
-
-### Considerații de performanță
-
-- Lecțiile ulterioare de viziune computerizată (CNN-uri, GAN-uri) beneficiază de GPU
-- Lecțiile NLP cu transformatori pot necesita RAM semnificativ
-- Antrenamentul de la zero este educativ, dar consumă mult timp
-- Exemplele de învățare transferabilă minimizează timpul de antrenament
+Folosiți GitHub Issues pentru erori și solicitări, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) și [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) pentru întrebări, iar [SECURITY.md](./SECURITY.md) pentru a raporta în mod privat o vulnerabilitate. Acest proiect respectă [Microsoft Open Source Code of Conduct](./CODE_OF_CONDUCT.md). Pentru a contribui este necesar Microsoft Contributor License Agreement.
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de oameni. Nu ne asumăm responsabilitatea pentru neînțelegerile sau interpretările greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

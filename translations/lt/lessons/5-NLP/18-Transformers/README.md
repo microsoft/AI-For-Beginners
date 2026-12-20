@@ -1,112 +1,116 @@
 # Dėmesio mechanizmai ir transformatoriai
 
-## [Prieš paskaitą testas](https://ff-quizzes.netlify.app/en/ai/quiz/35)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-Viena svarbiausių problemų NLP srityje yra **mašininis vertimas**, esminė užduotis, kuri yra tokių įrankių kaip Google Translate pagrindas. Šioje dalyje mes sutelksime dėmesį į mašininį vertimą arba, plačiau kalbant, į bet kokią *sekos į seką* užduotį (dar vadinamą **sakinių transformacija**).
+Viena svarbiausių NLP srities problemų yra **mašininis vertimas**, esminė užduotis, kuria grindžiami tokie įrankiai kaip „Google Translate“. Šiame skyriuje daugiausia dėmesio skirsime mašininiam vertimui arba, plačiau, bet kuriai *sekos į seką* užduočiai (dar vadinamai **sakinių transdukcija**).
 
-Naudojant RNN, sekos į seką užduotis įgyvendinama naudojant du rekursinius tinklus, kur vienas tinklas, **koduotojas**, suspaudžia įvesties seką į paslėptą būseną, o kitas tinklas, **dekoduotojas**, išskleidžia šią paslėptą būseną į išverstą rezultatą. Šis metodas turi keletą problemų:
+Naudojant RNN, sekos į seką modelis įgyvendinamas dviem pasikartojančiaisiais tinklais: vienas tinklas – **koduotuvas**, sutraukia įvesties seką į paslėptąją būseną, o kitas tinklas – **dekoderis**, išskleidžia šią paslėptąją būseną į išverstą rezultatą. Šis metodas turi keletą problemų:
 
-* Galutinė koduotojo tinklo būsena sunkiai prisimena sakinio pradžią, todėl modelio kokybė ilgiems sakiniams yra prasta.
-* Visi žodžiai sekoje turi vienodą poveikį rezultatui. Tačiau realybėje tam tikri žodžiai įvesties sekoje dažnai turi didesnį poveikį išvesties rezultatams nei kiti.
+* Koduotuvo tinklo galutinė būsena sunkiai išlaiko sakinio pradžią, todėl modelio kokybė ilguose sakiniuose būna prasta
+* Visi sekos žodžiai rezultatui daro vienodą poveikį. Tačiau iš tikrųjų tam tikri įvesties sekos žodžiai dažnai turi didesnę įtaką nuosekliems išvesties elementams nei kiti.
 
-**Dėmesio mechanizmai** suteikia galimybę įvertinti kiekvieno įvesties vektoriaus kontekstinį poveikį kiekvienai RNN išvesties prognozei. Tai įgyvendinama sukuriant trumpesnius ryšius tarp įvesties RNN tarpinių būsenų ir išvesties RNN. Tokiu būdu, generuojant išvesties simbolį y<sub>t</sub>, atsižvelgiama į visas įvesties paslėptas būsenas h<sub>i</sub>, su skirtingais svorio koeficientais &alpha;<sub>t,i</sub>.
+**Dėmesio mechanizmai** suteikia galimybę įvertinti kiekvieno įvesties vektoriaus kontekstinę įtaką kiekvienai RNN išvesties prognozei. Jie įgyvendinami sukuriant trumpuosius ryšius tarp įvesties RNN tarpinių būsenų ir išvesties RNN. Taip generuodami išvesties simbolį y<sub>t</sub>atsižvelgsime į visas įvesties paslėptąsias būsenas h<sub>i</sub>su skirtingais svorio koeficientais &alpha;<sub>t,i</sub>.
 
-![Vaizdas, rodantis koduotojo/dekoduotojo modelį su papildomu dėmesio sluoksniu](../../../../../translated_images/lt/encoder-decoder-attention.7a726296894fb567.webp)
+![Vaizdas, kuriame pavaizduotas koduotuvo//dekoderio modelis su adityviojo dėmesio sluoksniu](../../../../../translated_images/lt/encoder-decoder-attention.7a726296894fb567.webp)
 
-> Koduotojo-dekoduotojo modelis su papildomu dėmesio mechanizmu [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), cituota iš [šio tinklaraščio įrašo](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> Koduotuvo ir dekoderio modelis su adityviojo dėmesio mechanizmu, pateiktas [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), cituojamas iš [šio tinklaraščio įrašo](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-Dėmesio matrica {&alpha;<sub>i,j</sub>} atspindėtų, kokiu mastu tam tikri įvesties žodžiai dalyvauja generuojant tam tikrą žodį išvesties sekoje. Žemiau pateiktas tokios matricos pavyzdys:
+Dėmesio matrica {&alpha;<sub>i,j</sub>} parodo, kiek tam tikri įvesties žodžiai prisideda generuojant konkretų išvesties sekos žodį. Toliau pateikiamas tokios matricos pavyzdys:
 
-![Vaizdas, rodantis pavyzdinį suderinimą, rastą RNNsearch-50, paimta iš Bahdanau - arviz.org](../../../../../translated_images/lt/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Pavyzdinis lygiavimas, rastas naudojant RNNsearch-50, iš Bahdanau darbo – arviz.org](../../../../../translated_images/lt/bahdanau-fig3.09ba2d37f202a6af.webp)
 
-> Paveikslas iš [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Fig.3)
+> Paveikslas iš darbo [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (3 pav.)
 
-Dėmesio mechanizmai yra atsakingi už daugelį dabartinių ar beveik dabartinių NLP pasiekimų. Tačiau dėmesio pridėjimas žymiai padidina modelio parametrų skaičių, o tai sukėlė mastelio problemas su RNN. Vienas pagrindinių RNN mastelio apribojimų yra tai, kad modelių rekursinis pobūdis apsunkina mokymo partijų sudarymą ir paralelizavimą. RNN kiekvienas sekos elementas turi būti apdorojamas nuosekliai, todėl jo negalima lengvai paralelizuoti.
+Dėmesio mechanizmai yra vienas svarbiausių veiksnių, lemiančių dabartinį arba beveik dabartinį pažangiausių NLP metodų lygį. Tačiau pridėjus dėmesio mechanizmą modelio parametrų skaičius gerokai išauga, todėl RNN sunku plėsti. Vienas pagrindinių RNN plėtimo apribojimų yra tas, kad dėl pasikartojančios modelių prigimties sudėtinga apdorojimą grupuoti ir mokymą lygiagretinti. RNN kiekvienas sekos elementas turi būti apdorojamas eilės tvarka, todėl jo apdorojimo negalima lengvai lygiagretinti.
 
-![Koduotojas Dekoduotojas su Dėmesiu](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Koduotuvas skaito kinų rašmenis, o dekoderis išveda anglišką frazę „Knowledge is power“.](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
-> Paveikslas iš [Google tinklaraščio](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
+> Paveikslas iš [„Google“ tinklaraščio](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-Dėmesio mechanizmų pritaikymas kartu su šiuo apribojimu paskatino sukurti dabartinius pažangiausius transformatorių modelius, tokius kaip BERT ir Open-GPT3.
+Dėmesio mechanizmų pritaikymas kartu su šiuo apribojimu paskatino sukurti šiandien žinomus ir naudojamus transformerių modelius – nuo BERT (2018) iki GPT šeimos didžiųjų kalbos modelių.
 
-## Transformatorių modeliai
+## Transformerių modeliai
 
-Viena pagrindinių transformatorių idėjų yra išvengti RNN nuoseklumo ir sukurti modelį, kuris būtų paralelizuojamas mokymo metu. Tai pasiekiama įgyvendinant dvi idėjas:
+Viena pagrindinių transformerių idėjų – išvengti RNN nuoseklaus veikimo ir sukurti modelį, kurio mokymą būtų galima lygiagretinti. Tai pasiekiama įgyvendinant dvi idėjas:
 
 * pozicinį kodavimą
-* savidėmesio mechanizmo naudojimą modeliams kurti vietoj RNN (arba CNN) (todėl straipsnis, pristatantis transformatorius, vadinasi *[Attention is all you need](https://arxiv.org/abs/1706.03762)*)
+* vietoj RNN naudojamas savidėmesio mechanizmas šablonams atpažinti (arba CNN) (todėl transformerius pristatančio straipsnio pavadinimas yra *[Attention is all you need](https://arxiv.org/abs/1706.03762)*
 
-### Pozicinis kodavimas/įterpimas
+### Pozicinis kodavimas/Įterpinys
 
-Pozicinio kodavimo idėja yra tokia:  
-1. Naudojant RNN, santykinė žetonų pozicija yra atspindėta žingsnių skaičiumi, todėl jos nereikia aiškiai reprezentuoti.  
-2. Tačiau perėjus prie dėmesio, reikia žinoti santykines žetonų pozicijas sekoje.  
-3. Norint gauti pozicinį kodavimą, mūsų žetonų seką papildome žetonų pozicijų seka (pvz., skaičių seka 0,1, ...).  
-4. Tada sumaišome žetono poziciją su žetono įterpimo vektoriumi. Norėdami transformuoti poziciją (sveikąjį skaičių) į vektorių, galime naudoti skirtingus metodus:
+Pozicinio kodavimo idėja yra tokia. 
+1. Naudojant RNN, santykinę tokenų poziciją nurodo žingsnių skaičius, todėl jos nereikia aiškiai pateikti. 
+2. Tačiau perėję prie dėmesio mechanizmo turime žinoti santykines tokenų pozicijas sekoje. 
+3. Norėdami gauti pozicinį kodavimą, prie tokenų sekos pridedame tokenų pozicijų sekoje seką (t. y. skaičių seką 0, 1, 2, ...; toliau pateiktame paveiksle skaičiuojama nuo 1, bet rezultatas toks pat).
+4. Tuomet tokeno poziciją sujungiame su tokeno įterpinio vektoriumi. Norėdami pozicijos (sveikąjį skaičių) paversti vektoriumi, galime taikyti įvairius metodus:
 
-* Mokomasis įterpimas, panašus į žetono įterpimą. Tai metodas, kurį čia apsvarstysime. Mes taikome įterpimo sluoksnius tiek žetonams, tiek jų pozicijoms, gaudami vienodo dydžio įterpimo vektorius, kuriuos vėliau sudedame.
-* Fiksuota pozicijos kodavimo funkcija, kaip siūloma originaliame straipsnyje.
+* Mokomas įterpinys, panašus į tokeno įterpinį. Šį metodą čia ir aptarsime. Taikome įterpinių sluoksnius tiek tokenams, tiek jų pozicijoms, gauname vienodų matmenų įterpinių vektorius, o tuomet juos sudedame.
+* Fiksuota pozicinio kodavimo funkcija, pasiūlyta originaliame straipsnyje.
 
-<img src="../../../../../translated_images/lt/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/lt/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
-> Vaizdas autoriaus
+> Paveikslėlio autorius
 
-Rezultatas, kurį gauname su poziciniu įterpimu, įterpia tiek originalų žetoną, tiek jo poziciją sekoje.
+Pozicinis įterpinys leidžia rezultatą pateikti taip, kad būtų užkoduotas ir pradinis tokenas, ir jo pozicija sekoje.
 
-### Daugiafunkcinis savidėmesys
+### Daugiagalvis savidėmesys
 
-Toliau mums reikia užfiksuoti tam tikrus modelius mūsų sekoje. Tam transformatoriai naudoja **savidėmesio** mechanizmą, kuris iš esmės yra dėmesys, taikomas tai pačiai sekai kaip įvestis ir išvestis. Taikant savidėmesį, galime atsižvelgti į **kontekstą** sakinyje ir pamatyti, kurie žodžiai yra tarpusavyje susiję. Pavyzdžiui, tai leidžia pamatyti, į ką nurodo koreferencijos, tokios kaip *tai*, ir taip pat atsižvelgti į kontekstą:
+Toliau turime užfiksuoti tam tikrus sekos šablonus. Tam transformeriai naudoja **savidėmesio** mechanizmą, t. y. dėmesį, taikomą tai pačiai įvesties ir išvesties sekai. Savidėmesio taikymas leidžia atsižvelgti į **kontekstą** sakinyje ir pamatyti, kurie žodžiai susiję. Pavyzdžiui, jis leidžia nustatyti, į kuriuos žodžius nurodo koreferencijos, pavyzdžiui, *jis*, taip pat atsižvelgti į kontekstą:
 
-![](../../../../../translated_images/lt/CoreferenceResolution.861924d6d384a7d6.webp)
+![Sakinyje „Gyvūnas neperėjo gatvės, nes buvo per daug pavargęs“ dėmesys, nukreiptas nuo žodžio „jis“, stipriausias ties žodžiu „gyvūnas“. Kai „pavargęs“ pakeičiama į „plati“, dėmesys stipriausias ties žodžiu „gatvė“.](../../../../../translated_images/lt/CoreferenceResolution.861924d6d384a7d6.webp)
 
-> Vaizdas iš [Google tinklaraščio](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
+> Vaizdas iš [„Google“ tinklaraščio](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-Transformatoriuose naudojame **daugiafunkcinį dėmesį**, kad tinklas galėtų užfiksuoti kelis skirtingus priklausomybių tipus, pvz., ilgalaikius ir trumpalaikius žodžių ryšius, koreferencijas ir kitus.
+Transformerių modeliuose naudojame **daugiagalvį dėmesį** kad tinklas galėtų išmokti įvairių tipų priklausomybes, pavyzdžiui, ilgalaikius ir trumpalaikius žodžių ryšius, koreferencijas ir kitokius ryšius.
 
-[TensorFlow užrašų knygelė](TransformersTF.ipynb) pateikia daugiau detalių apie transformatorių sluoksnių įgyvendinimą.
+[TensorFlow Notebook](TransformersTF.ipynb) pateikiama daugiau informacijos apie transformerių sluoksnių įgyvendinimą.
 
-### Koduotojo-dekoduotojo dėmesys
+### Koduotuvo ir dekoderio dėmesys
 
-Transformatoriuose dėmesys naudojamas dviejose vietose:
+Transformerių modeliuose dėmesys naudojamas dviejose vietose:
 
-* Norint užfiksuoti modelius įvesties tekste naudojant savidėmesį
-* Norint atlikti sekos vertimą - tai yra dėmesio sluoksnis tarp koduotojo ir dekoduotojo.
+* šablonams įvesties tekste užfiksuoti naudojant savidėmesį
+* sekai versti – tai dėmesio sluoksnis tarp koduotuvo ir dekoderio.
 
-Koduotojo-dekoduotojo dėmesys yra labai panašus į dėmesio mechanizmą, naudojamą RNN, kaip aprašyta šios dalies pradžioje. Ši animuota diagrama paaiškina koduotojo-dekoduotojo dėmesio vaidmenį.
+Koduotuvo ir dekoderio dėmesys labai panašus į RNN naudojamą dėmesio mechanizmą, aprašytą šio skyriaus pradžioje. Ši animuota diagrama paaiškina koduotuvo ir dekoderio dėmesio paskirtį.
 
-![Animuotas GIF, rodantis, kaip atliekami vertinimai transformatorių modeliuose.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![Animuotas GIF, kuriame parodyta, kaip transformerių modeliuose atliekami vertinimai.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Kadangi kiekviena įvesties pozicija yra nepriklausomai susieta su kiekviena išvesties pozicija, transformatoriai gali geriau paralelizuoti nei RNN, o tai leidžia kurti daug didesnius ir išraiškingesnius kalbos modelius. Kiekvienas dėmesio galvutė gali būti naudojama mokytis skirtingų žodžių santykių, kurie pagerina NLP užduotis.
+Kadangi kiekviena įvesties pozicija nepriklausomai susiejama su kiekviena išvesties pozicija, transformeriai gali geriau lygiagretinti apdorojimą nei RNN, todėl galima kurti gerokai didesnius ir išraiškingesnius kalbos modelius. Kiekviena dėmesio galvutė gali išmokti skirtingus žodžių ryšius, kurie pagerina tolesnes natūraliosios kalbos apdorojimo užduotis.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) yra labai didelis daugiasluoksnis transformatorių tinklas su 12 sluoksnių *BERT-base* ir 24 sluoksniais *BERT-large*. Modelis pirmiausia iš anksto apmokomas naudojant didelį tekstų korpusą (WikiPedia + knygos) taikant nesupervizuotą mokymą (prognozuojant užmaskuotus žodžius sakinyje). Per išankstinį mokymą modelis įgyja reikšmingą kalbos supratimą, kurį vėliau galima panaudoti su kitais duomenų rinkiniais taikant smulkų derinimą. Šis procesas vadinamas **perkėlimo mokymu**.
+**BERT** (Dvikrypčiai koduotuvo atvaizdai iš transformerių) yra labai didelis daugiasluoksnis transformerių tinklas, turintis 12 sluoksnių *BERT-base*, ir 24 sluoksnius *BERT-large*. Modelis pirmiausia iš anksto apmokomas naudojant didelį teksto duomenų korpusą (Wikipedia ir knygos) taikant neprižiūrimąjį mokymą (prognozuojant užmaskuotus sakinio žodžius). Išankstinio mokymo metu modelis įgyja daug kalbos supratimo, kurį vėliau galima panaudoti su kitais duomenų rinkiniais atliekant tikslinimą. Šis procesas vadinamas **perkėlimo mokymusi**.
 
-![paveikslas iš http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/lt/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![BERT gauna sakinį su užmaskuotu žodžiu ir pagal išvestį užmaskuotoje pozicijoje prognozuoja tą žodį.](../../../../../translated_images/lt/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
 > Vaizdo [šaltinis](http://jalammar.github.io/illustrated-bert/)
 
-## ✍️ Pratimai: Transformatoriai
+## ✍️ Pratimai: transformeriai
 
-Tęskite mokymąsi šiose užrašų knygelėse:
+Tęskite mokymąsi naudodami šiuos užrašus:
 
-* [Transformatoriai PyTorch](TransformersPyTorch.ipynb)
-* [Transformatoriai TensorFlow](TransformersTF.ipynb)
+* [Transformerių modeliai su PyTorch](TransformersPyTorch.ipynb)
+* [Transformerių modeliai su TensorFlow](TransformersTF.ipynb)
 
-## Išvada
+## Išvados
 
-Šioje pamokoje sužinojote apie transformatorius ir dėmesio mechanizmus, kurie yra esminiai NLP įrankių rinkinio elementai. Yra daugybė transformatorių architektūrų variantų, įskaitant BERT, DistilBERT, BigBird, OpenGPT3 ir daugiau, kuriuos galima smulkiai derinti. [HuggingFace paketas](https://github.com/huggingface/) suteikia galimybę mokyti daugelį šių architektūrų naudojant tiek PyTorch, tiek TensorFlow.
+Šioje pamokoje sužinojote apie transformerius ir dėmesio mechanizmus – esminius NLP įrankius. Yra daug transformerių architektūrų variantų, pavyzdžiui, BERT, DistilBERT, BigBird, GPT ir kiti, kuriuos galima tikslinti. Paketas [HuggingFace](https://github.com/huggingface/) suteikia saugyklą, kurioje galima mokyti daugelį šių architektūrų naudojant PyTorch. Transformers v5 nebepalaiko TensorFlow, todėl [TensorFlow notebook](TransformersTF.ipynb) įgyvendina transformerių bloką su Keras ir nenaudoja Hugging Face modelių.
 
 ## 🚀 Iššūkis
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ai/quiz/36)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-* [Tinklaraščio įrašas](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), paaiškinantis klasikinį [Attention is all you need](https://arxiv.org/abs/1706.03762) straipsnį apie transformatorius.
-* [Tinklaraščių serija](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) apie transformatorius, išsamiai paaiškinanti architektūrą.
+* [Tinklaraščio įrašas](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), kuriame paaiškinamas klasikinis straipsnis [Attention is all you need](https://arxiv.org/abs/1706.03762) apie transformerius.
+* [Tinklaraščio įrašų serija](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) apie transformerius, kurioje išsamiai aiškinama architektūra.
 
 ## [Užduotis](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

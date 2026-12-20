@@ -1,60 +1,65 @@
-# Konvoluutionaaliset neuroverkot
+# Konvoluutioneuroverkot
 
-Olemme aiemmin nähneet, että neuroverkot ovat varsin hyviä käsittelemään kuvia, ja jopa yksikerroksinen perceptron pystyy tunnistamaan käsinkirjoitettuja numeroita MNIST-datasta kohtuullisella tarkkuudella. MNIST-datasetti on kuitenkin hyvin erityinen, sillä kaikki numerot on keskitetty kuvan sisälle, mikä tekee tehtävästä yksinkertaisemman.
+Olemme aiemmin nähneet, että neuroverkot käsittelevät kuvia varsin hyvin ja että jopa yksikerroksinen perceptron pystyy tunnistamaan MNIST-aineiston käsinkirjoitettuja numeroita kohtuullisen tarkasti. MNIST-aineisto on kuitenkin hyvin erityinen: kaikki numerot ovat kuvan keskellä, mikä tekee tehtävästä yksinkertaisemman.
 
-## [Esiluentovisa](https://ff-quizzes.netlify.app/en/ai/quiz/13)
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ai/quiz/13)
 
-Todellisessa elämässä haluamme pystyä tunnistamaan esineitä kuvasta niiden tarkasta sijainnista riippumatta. Tietokonenäkö eroaa yleisestä luokittelusta, koska kun yritämme löytää tiettyä esinettä kuvasta, skannaamme kuvaa etsien tiettyjä **kuvioita** ja niiden yhdistelmiä. Esimerkiksi, kun etsimme kissaa, voimme ensin etsiä vaakasuoria viivoja, jotka voivat muodostaa viikset, ja sitten tietty viiksien yhdistelmä voi kertoa meille, että kyseessä on kuva kissasta. Tiettyjen kuvioiden suhteellinen sijainti ja läsnäolo ovat tärkeitä, mutta niiden tarkka sijainti kuvassa ei ole.
+Todellisessa elämässä haluamme pystyä tunnistamaan kuvassa olevia kohteita niiden tarkasta sijainnista riippumatta. Tietokonenäkö eroaa yleisestä luokittelusta, sillä kun yritämme löytää kuvasta tietyn kohteen, käymme kuvaa läpi etsien tiettyjä **kuvioita** ja niiden yhdistelmiä. Esimerkiksi kissaa etsiessämme saatamme ensin etsiä vaakasuuntaisia viivoja, joista voi muodostua viikset. Tietynlainen viiksien yhdistelmä voi sitten kertoa meille, että kyseessä on kuva kissasta. Kuvioiden suhteellinen sijainti ja esiintyminen ovat tärkeitä, eivät niiden tarkat sijainnit kuvassa.
 
-Kuvioiden tunnistamiseen käytämme **konvoluutiokertoimia**. Kuten tiedät, kuva esitetään 2D-matriisina tai 3D-tensorina värisyvyyden kanssa. Suodattimen soveltaminen tarkoittaa, että otamme suhteellisen pienen **suodatinytimen** matriisin, ja alkuperäisen kuvan jokaiselle pikselille laskemme painotetun keskiarvon naapuripisteiden kanssa. Voimme ajatella tämän olevan kuin pieni ikkuna, joka liukuu koko kuvan yli ja tasoittaa kaikki pikselit suodatinytimen matriisin painojen mukaan.
+Kuvioiden poimimiseen käytämme käsitettä **konvoluutiosuodattimet**. Kuten tiedät, kuva esitetään 2D-matriisina tai värisyvyyden sisältävänä 3D-tensorina. Suodattimen käyttäminen tarkoittaa, että otamme suhteellisen pienen **suodatinydin** matriisin ja laskemme jokaiselle alkuperäisen kuvan pikselille painotetun keskiarvon sen naapuripisteistä. Tätä voi ajatella pienenä ikkunana, joka liukuu koko kuvan yli ja laskee kaikkien pikselien painotetun keskiarvon suodatinydinmatriisin painojen mukaisesti.
 
-![Pystysuuntainen reunasuodatin](../../../../../translated_images/fi/filter-vert.b7148390ca0bc356.webp) | ![Vaakasuuntainen reunasuodatin](../../../../../translated_images/fi/filter-horiz.59b80ed4feb946ef.webp)
+![Pystysuorien reunojen suodatin](../../../../../translated_images/fi/filter-vert.b7148390ca0bc356.webp) | ![Vaakasuorien reunojen suodatin](../../../../../translated_images/fi/filter-horiz.59b80ed4feb946ef.webp)
 ----|----
 
-> Kuva: Dmitry Soshnikov
+> Kuvan on tehnyt Dmitry Soshnikov
 
-Esimerkiksi, jos sovellamme 3x3 pystysuuntaista ja vaakasuuntaista reunasuodatinta MNIST-numeroihin, voimme saada korostuksia (esim. korkeita arvoja) kohtiin, joissa alkuperäisessä kuvassa on pystysuuntaisia ja vaakasuuntaisia reunoja. Näin ollen näitä kahta suodatinta voidaan käyttää "etsimään" reunoja. Samalla tavalla voimme suunnitella erilaisia suodattimia etsimään muita matalan tason kuvioita:
+Jos esimerkiksi käytämme MNIST-numeroihin 3x3-kokoisia pystysuorien ja vaakasuorien reunojen suodattimia, saamme korostumia (esim. suuria arvoja) niissä kohdissa, joissa alkuperäisessä kuvassamme on pysty- ja vaakasuuntaisia reunoja. Näin näiden kahden suodattimen avulla voidaan etsiä reunoja. Samalla tavoin voimme suunnitella erilaisia suodattimia etsimään muita matalan tason kuvioita:
 
 <img src="../../../../../translated_images/fi/lmfilters.ea9e4868a82cf74c.webp" width="500" align="center"/>
 
-> Kuva [Leung-Malik-suodatinpankista](https://www.robots.ox.ac.uk/~vgg/research/texclass/filters.html)
 
-Vaikka voimme suunnitella suodattimia manuaalisesti tiettyjen kuvioiden tunnistamiseen, voimme myös suunnitella verkon siten, että se oppii kuviot automaattisesti. Tämä on yksi CNN:n keskeisistä ideoista.
+> Kuva lähteestä [Leung–Malik-suodatinpankki](https://www.robots.ox.ac.uk/~vgg/research/texclass/filters.html)
 
-## CNN:n pääideat
+Vaikka voimme suunnitella suodattimet poimimaan kuvioita käsin, voimme myös suunnitella verkon niin, että se oppii kuviot automaattisesti. Tämä on yksi CNN:n keskeisistä ajatuksista.
 
-CNN:ien toiminta perustuu seuraaviin tärkeisiin ideoihin:
+## CNN:n keskeiset ajatukset
 
-* Konvoluutiokertoimet voivat tunnistaa kuvioita
-* Voimme suunnitella verkon siten, että suodattimet koulutetaan automaattisesti
-* Voimme käyttää samaa lähestymistapaa löytääksemme kuvioita korkeamman tason ominaisuuksista, ei vain alkuperäisestä kuvasta. Näin CNN:n ominaisuuksien tunnistus toimii hierarkiana, alkaen matalan tason pikseliyhdistelmistä ja päätyen korkeamman tason kuvan osien yhdistelmiin.
+CNN-verkkojen toiminta perustuu seuraaviin tärkeisiin ajatuksiin:
 
-![Hierarkkinen ominaisuuksien tunnistus](../../../../../translated_images/fi/FeatureExtractionCNN.d9b456cbdae7cb64.webp)
+* Konvoluutiosuodattimet voivat poimia kuvioita
+* Voimme suunnitella verkon niin, että suodattimet koulutetaan automaattisesti
+* Voimme käyttää samaa lähestymistapaa kuvioiden etsimiseen korkeamman tason piirteistä, ei vain alkuperäisestä kuvasta. Näin CNN:n piirteiden poiminta toimii piirteiden hierarkiassa, alkaen matalan tason pikseliyhdistelmistä ja edeten kuvan osien korkeamman tason yhdistelmiin.
 
-> Kuva [Hislop-Lynchin artikkelista](https://www.semanticscholar.org/paper/Computer-vision-based-pedestrian-trajectory-Hislop-Lynch/26e6f74853fc9bbb7487b06dc2cf095d36c9021d), perustuen [heidän tutkimukseensa](https://dl.acm.org/doi/abs/10.1145/1553374.1553453)
+![Hierarkkinen piirteiden poiminta](../../../../../translated_images/fi/FeatureExtractionCNN.d9b456cbdae7cb64.webp)
 
-## ✍️ Harjoitukset: Konvoluutionaaliset neuroverkot
+> Kuva lähteestä [Hislop-Lynchin kirjoittama artikkeli](https://www.semanticscholar.org/paper/Computer-vision-based-pedestrian-trajectory-Hislop-Lynch/26e6f74853fc9bbb7487b06dc2cf095d36c9021d), joka perustuu [heidän tutkimukseensa](https://dl.acm.org/doi/abs/10.1145/1553374.1553453)
 
-Jatketaan tutkimista, miten konvoluutionaaliset neuroverkot toimivat ja miten voimme saavuttaa koulutettavat suodattimet, työstämällä vastaavia muistikirjoja:
+## ✍️ Harjoituksia: konvoluutioneuroverkot
 
-* [Konvoluutionaaliset neuroverkot - PyTorch](ConvNetsPyTorch.ipynb)
-* [Konvoluutionaaliset neuroverkot - TensorFlow](ConvNetsTF.ipynb)
+Jatketaan konvoluutioneuroverkkojen toiminnan ja opetettavien suodattimien toteuttamisen tutkimista tutustumalla aiheeseen liittyviin muistikirjoihin:
 
-## Pyramidirakenne
+* [Konvoluutioneuroverkot – PyTorch](ConvNetsPyTorch.ipynb)
+* [Konvoluutioneuroverkot – TensorFlow](ConvNetsTF.ipynb)
 
-Useimmat kuvankäsittelyyn käytetyt CNN:t noudattavat niin sanottua pyramidirakennetta. Ensimmäinen alkuperäisiin kuviin sovellettu konvoluutiokerros sisältää tyypillisesti suhteellisen pienen määrän suodattimia (8-16), jotka vastaavat erilaisia pikseliyhdistelmiä, kuten vaakasuoria/pystysuoria viivoja tai vetoja. Seuraavalla tasolla pienennämme verkon spatiaalista ulottuvuutta ja lisäämme suodattimien määrää, mikä vastaa yksinkertaisten ominaisuuksien monimutkaisempia yhdistelmiä. Jokaisella kerroksella, kun siirrymme kohti lopullista luokittelijaa, kuvan spatiaalinen ulottuvuus pienenee ja suodattimien määrä kasvaa.
+## Pyramidiarkkitehtuuri
 
-Esimerkiksi tarkastellaan VGG-16-arkkitehtuuria, verkkoa, joka saavutti 92,7 % tarkkuuden ImageNetin top-5-luokittelussa vuonna 2014:
+Useimmat kuvankäsittelyssä käytettävät CNN:t noudattavat niin sanottua pyramidiarkkitehtuuria. Alkuperäisiin kuviin sovellettavassa ensimmäisessä konvoluutiokerroksessa on yleensä melko vähän suodattimia (8-16), jotka vastaavat erilaisia pikseliyhdistelmiä, kuten vaakasuuntaisia/ja pystysuuntaisia viivayhdistelmiä. Seuraavalla tasolla verkon spatiaalista ulottuvuutta pienennetään ja suodattimien määrää kasvatetaan, jolloin saadaan enemmän mahdollisia yksinkertaisten piirteiden yhdistelmiä. Jokaisessa kerroksessa, kun etenemme kohti lopullista luokittelijaa, kuvan spatiaaliset ulottuvuudet pienenevät ja suodattimien määrä kasvaa.
+
+Tarkastellaan esimerkiksi VGG-16-verkon arkkitehtuuria. Se saavutti vuonna 2014 ImageNetin top-5-luokittelussa 92,7 prosentin tarkkuuden:
 
 ![ImageNet-kerrokset](../../../../../translated_images/fi/vgg-16-arch1.d901a5583b3a51ba.webp)
 
 ![ImageNet-pyramidi](../../../../../translated_images/fi/vgg-16-arch.64ff2137f50dd49f.webp)
 
-> Kuva [Researchgate-sivustolta](https://www.researchgate.net/figure/Vgg16-model-structure-To-get-the-VGG-NIN-model-we-replace-the-2-nd-4-th-6-th-7-th_fig2_335194493)
+> Kuva lähteestä [Researchgate](https://www.researchgate.net/figure/Vgg16-model-structure-To-get-the-VGG-NIN-model-we-replace-the-2-nd-4-th-6-th-7-th_fig2_335194493)
 
 ## Tunnetuimmat CNN-arkkitehtuurit
 
-[Jatka opiskelua tunnetuimmista CNN-arkkitehtuureista](CNN_Architectures.md)
+[Jatka tutustumista tunnetuimpiin CNN-arkkitehtuureihin](CNN_Architectures.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

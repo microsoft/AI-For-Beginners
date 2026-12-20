@@ -1,317 +1,245 @@
 # AGENTS.md
 
+Hướng dẫn dành cho các tác nhân lập trình AI và những người làm việc với chúng trong **AI for Beginners**. Hãy đọc tệp này trước khi thay đổi bất cứ điều gì. Những người đóng góp trực tiếp cũng nên đọc [CONTRIBUTING.md](./CONTRIBUTING.md) nữa.
+
+Lần rà soát gần nhất: 2026-12-12. Nếu nguồn có ngày mới hơn (trang vòng đời của nhà cung cấp, ghi chú phát hành của thư viện) không khớp với tệp này, hãy ưu tiên nguồn mới hơn. Sau đó cập nhật tệp này.
+
+## Các quy tắc luôn áp dụng
+
+1. **Chỉ dùng tiếng Anh. Không bao giờ chỉnh sửa bản dịch.** Tất cả bản dịch đều được tạo tự động bởi [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Không tạo, chỉnh sửa, đổi tên, di chuyển hoặc xóa tệp đã dịch. Gửi phản hồi về một ngôn ngữ cho dự án Co-op Translator, không phải kho lưu trữ này. Xem [Bản dịch được tạo tự động](#translations-are-generated-automatically).
+2. **Không dùng mô hình đã lỗi thời.** Không mô hình nào trong ví dụ, bài tập, phòng thực hành hoặc hướng dẫn được phép ở trạng thái lỗi thời, ngừng hoạt động, cũ hoặc đang xem trước. Lý tưởng nhất là mỗi mô hình còn ít nhất sáu tháng khả dụng đã được công bố. Khi phát hiện mô hình lỗi thời, hãy thay thế nó, rồi chạy lại và sửa mọi ví dụ mã và bài tập đã dùng mô hình đó cho đến khi tất cả đều hoạt động. Xem [Mô hình phải hiện hành và được hỗ trợ](#models-must-be-current-and-supported).
+3. **Nêu rõ những gì bạn đã chạy.** Chạy những gì bạn thay đổi. Ghi nhãn từng lần kiểm tra là `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` hoặc `NOT RUN`, và không bao giờ trình bày loại này như loại kia. Xem [Bằng chứng](#evidence-what-ran-and-what-did-not).
+4. **Viết cho người mới bắt đầu.** Dùng từ ngữ đơn giản và các bước ngắn, đồng thời giải thích mỗi thuật ngữ khi nó xuất hiện lần đầu.
+5. **Không đưa bí mật và nguồn riêng tư vào kho lưu trữ.** Không đưa khóa, mã thông báo, điểm cuối, dữ liệu cá nhân hoặc URL nguồn gói riêng tư vào mã, sổ tay, đầu ra đã lưu hoặc tài liệu.
+6. **Hãy hỏi trước** khi thêm phần phụ thuộc, xóa bài học hoặc sổ tay, thay đổi cấu trúc khóa học, hoặc chỉnh sửa bất cứ thứ gì trong `.github/`.
+7. **Không đẩy mã lên, hợp nhất, đóng hoặc bình luận trên GitHub** trừ khi người bạn đang làm việc cùng yêu cầu.
+
 ## Tổng quan dự án
 
-AI for Beginners là một chương trình học kéo dài 12 tuần với 24 bài học, bao gồm các kiến thức cơ bản về Trí tuệ Nhân tạo. Kho tài liệu giáo dục này bao gồm các bài học thực hành sử dụng Jupyter Notebooks, bài kiểm tra và các phòng thí nghiệm thực hành. Chương trình học bao gồm:
+AI for Beginners là chương trình học miễn phí kéo dài 12 tuần, gồm 24 bài học. Mỗi bài học kết hợp tài liệu đọc, sổ tay Jupyter (nhiều bài có cả PyTorch và TensorFlow/Keras), phòng thực hành cho một số chủ đề và bài kiểm tra. Người học là người mới bắt đầu, nhiều người là học sinh, sinh viên đang thực hiện dự án đầu tiên.
 
-- AI biểu tượng với Đại diện Kiến thức và Hệ thống Chuyên gia
-- Mạng Neural và Học sâu với TensorFlow và PyTorch
-- Kỹ thuật và kiến trúc Thị giác Máy tính
-- Xử lý Ngôn ngữ Tự nhiên (NLP) bao gồm transformers và BERT
-- Các chủ đề chuyên biệt: Thuật toán Di truyền, Học Tăng cường, Hệ thống Đa Tác nhân
-- Đạo đức AI và nguyên tắc AI có trách nhiệm
+Chủ đề: AI biểu tượng và hệ chuyên gia, mạng nơ-ron, thị giác máy tính, xử lý ngôn ngữ tự nhiên, thuật toán di truyền, học tăng cường, hệ đa tác tử và đạo đức AI. Các nội dung bổ sung tùy chọn sử dụng mô hình được lưu trữ sẽ nêu rõ điều đó ở đầu bài học vì chúng có thể tốn phí.
 
-**Công nghệ chính:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (cho ứng dụng kiểm tra)
+Các công nghệ chính: Python, Jupyter, PyTorch, TensorFlow và Keras, OpenCV, scikit-learn, Gensim và Hugging Face Transformers. Ứng dụng bài kiểm tra sử dụng Vue 3, Vite và Playwright. Trang tài liệu được xây dựng bằng Docsify từ `index.html` và được xuất bản tại <https://microsoft.github.io/AI-For-Beginners/>.
 
-**Kiến trúc:** Kho tài liệu giáo dục với Jupyter Notebooks được tổ chức theo các lĩnh vực chủ đề, bổ sung bởi một ứng dụng kiểm tra dựa trên Vue.js và hỗ trợ đa ngôn ngữ rộng rãi.
+## Sơ đồ kho lưu trữ
 
-## Lệnh thiết lập
-
-### Môi trường phát triển chính (Python/Jupyter)
-
-Chương trình học được thiết kế để chạy với Python và Jupyter Notebooks. Cách tiếp cận được khuyến nghị là sử dụng miniconda:
-
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
-
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Lựa chọn thay thế: Sử dụng devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Thiết lập ứng dụng kiểm tra
-
-Ứng dụng kiểm tra là một ứng dụng Vue.js riêng biệt nằm trong `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Quy trình phát triển
-
-### Làm việc với Jupyter Notebooks
-
-1. **Phát triển cục bộ:**
-   - Kích hoạt môi trường conda: `conda activate ai4beg`
-   - Khởi động Jupyter: `jupyter notebook` hoặc `jupyter lab`
-   - Điều hướng đến các thư mục bài học và mở các tệp `.ipynb`
-   - Chạy các ô tương tác để theo dõi bài học
-
-2. **VS Code với tiện ích mở rộng Python:**
-   - Mở kho tài liệu trong VS Code
-   - Cài đặt tiện ích mở rộng Python
-   - VS Code tự động phát hiện và sử dụng môi trường conda
-   - Mở trực tiếp các tệp `.ipynb` trong VS Code
-
-3. **Phát triển trên đám mây:**
-   - **GitHub Codespaces:** Nhấp vào "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Sử dụng huy hiệu Binder trên README để khởi chạy trong trình duyệt
-   - Lưu ý: Binder có tài nguyên hạn chế và một số hạn chế truy cập web
-
-### Hỗ trợ GPU cho các bài học nâng cao
-
-Các bài học sau này hưởng lợi đáng kể từ tăng tốc GPU:
-
-- **Azure Data Science VM:** Sử dụng các VM NC-series với hỗ trợ GPU
-- **Azure Machine Learning:** Sử dụng các tính năng notebook với tính toán GPU
-- **Google Colab:** Tải lên các notebook riêng lẻ (có hỗ trợ GPU miễn phí)
-
-### Phát triển ứng dụng kiểm tra
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Hướng dẫn kiểm tra
-
-Đây là một kho tài liệu giáo dục tập trung vào nội dung học tập hơn là kiểm tra phần mềm. Không có bộ kiểm tra truyền thống.
-
-### Các phương pháp xác thực:
-
-1. **Jupyter Notebooks:** Thực thi các ô theo thứ tự để xác minh các ví dụ mã hoạt động
-2. **Kiểm tra ứng dụng kiểm tra:** Kiểm tra thủ công qua máy chủ phát triển
-3. **Xác thực bản dịch:** Kiểm tra nội dung đã dịch trong thư mục `translations/`
-4. **Linting ứng dụng kiểm tra:** `npm run lint` trong `etc/quiz-app/`
-
-### Chạy các ví dụ mã:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Phong cách mã
-
-### Phong cách mã Python
-
-- Quy ước Python tiêu chuẩn cho mã giáo dục
-- Mã rõ ràng, dễ đọc ưu tiên học tập hơn tối ưu hóa
-- Các chú thích giải thích các khái niệm chính
-- Thân thiện với Jupyter Notebook: các ô nên tự chứa nếu có thể
-- Không yêu cầu linting nghiêm ngặt cho nội dung bài học
-
-### JavaScript/Vue.js (Ứng dụng kiểm tra)
-
-- Cấu hình ESLint trong `etc/quiz-app/package.json`
-- Chạy `npm run lint` để kiểm tra và tự động sửa lỗi
-- Quy ước Vue 2.x
-- Kiến trúc dựa trên thành phần
-
-### Tổ chức tệp
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Xây dựng và triển khai
+| Phần | Thư mục | Bài học |
+|---|---|---|
+| Thiết lập | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Giới thiệu | `lessons/1-Intro/` | 01 Giới thiệu và lịch sử AI |
+| II. AI biểu tượng | `lessons/2-Symbolic/` | 02 Biểu diễn tri thức và hệ chuyên gia |
+| III. Mạng nơ-ron | `lessons/3-NeuralNetworks/` | 03 Perceptron, 04 Tự xây dựng framework, 05 PyTorch, Keras và overfitting |
+| IV. Thị giác máy tính | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN, 08 Học chuyển giao, 09 Autoencoder và VAE, 10 GAN và chuyển đổi phong cách, 11 Phát hiện đối tượng, 12 Phân đoạn, 12a phòng thực hành hình ảnh MAI tùy chọn (`X1-MAIVision`, chạy trên dịch vụ lưu trữ, có tính phí) |
+| V. Xử lý ngôn ngữ tự nhiên | `lessons/5-NLP/` | 13 Biểu diễn văn bản, 14 Embedding, 15 Mô hình hóa ngôn ngữ, 16 RNN, 17 Mạng tạo sinh, 18 Transformer và BERT, 19 Nhận dạng thực thể có tên, 20 Mô hình ngôn ngữ lớn |
+| VI. Các kỹ thuật khác | `lessons/6-Other/` | 21 Thuật toán di truyền, 22 Học tăng cường sâu, 23 Hệ đa tác tử |
+| VII. Đạo đức | `lessons/7-Ethics/` | 24 Đạo đức AI và AI có trách nhiệm |
+| VIII. Nội dung bổ sung | `lessons/X-Extras/` | 25 Mạng đa phương thức, CLIP và VQGAN (`X1-MultiModal`). Phòng thực hành tùy chọn: Foundry Local (`X2-FoundryLocal`, chạy trên máy tính của bạn), Microsoft Foundry (`X3-Foundry`, chạy trên dịch vụ lưu trữ, có tính phí) và embedding bằng mô hình cục bộ (`X4-Embeddings`) |
 
-### Nội dung Jupyter
+Thư mục bài học thường chứa một `README.md`, một hoặc nhiều sổ tay (`*.ipynb`), và đôi khi có một `lab/` thư mục riêng chứa `README.md`. Tệp [README.md](./README.md) có bảng bài học chuẩn kèm các liên kết.
 
-Không yêu cầu quy trình xây dựng - Jupyter Notebooks được thực thi trực tiếp.
+## Bản dịch được tạo tự động
 
-### Ứng dụng kiểm tra
+Tất cả bản dịch của khóa học này đều được tạo tự động bởi [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) từ nguồn tiếng Anh. Hãy xem mọi tệp đã dịch là đầu ra được tạo tự động.
+
+**Không chỉnh sửa thủ công các bản dịch.** Không bao giờ tạo, chỉnh sửa, đổi tên, di chuyển, định dạng lại hoặc xóa:
+
+- `translations/` và `translated_images/` ở thư mục gốc của kho lưu trữ.
+- Bất kỳ thư mục nào khác có tên `translations`, ví dụ như `lessons/1-Intro/translations/` và `etc/quiz-app/src/assets/translations/`. Thư mục cuối cùng cũng chứa dữ liệu bài kiểm tra tiếng Anh được tạo tự động trong thư mục `en/` .
+- Bất kỳ tệp nào có tên chứa mã ngôn ngữ, ví dụ như `README.ja.md`.
+
+Các chỉnh sửa thủ công sẽ bị ghi đè vào lần tiếp theo trình dịch chạy, đồng thời khiến các ngôn ngữ không còn đồng nhất.
+
+| Bạn phát hiện | Việc cần làm |
+|---|---|
+| Lỗi trong bài học, sổ tay hoặc câu hỏi bài kiểm tra tiếng Anh | Sửa nguồn tiếng Anh trong một pull request tại đây. Bản dịch sẽ tự động cập nhật. |
+| Cách diễn đạt sai hoặc không tự nhiên, định dạng bị hỏng hoặc văn bản chưa được dịch trong một ngôn ngữ | Không sửa tệp đã dịch. Tạo issue trong [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Dùng biểu mẫu **Phản hồi về bản dịch** . |
+| Yêu cầu thêm ngôn ngữ mới | Tạo issue trong Azure/co-op-translator bằng biểu mẫu **Yêu cầu hỗ trợ ngôn ngữ** . Các [ngôn ngữ được hỗ trợ](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) được liệt kê tại đó. |
+| Tệp JSON bài kiểm tra được tạo tự động có vẻ sai hoặc đã lỗi thời | Chỉnh sửa nguồn tiếng Anh `etc/quiz-src/questions-en.txt`. Trong pull request, hãy ghi rõ rằng người bảo trì cần tạo lại JSON bằng `etc/quiz-src/qzmkjson.py`. Không chỉnh sửa tệp JSON. |
+
+Quy tắc dành cho tác nhân:
+
+- Không đưa các thư mục này vào bất kỳ thao tác tìm kiếm, thay thế, định dạng, kiểm tra liên kết, chạy sổ tay hoặc tạo ảnh chụp trạng thái nào. Tổng cộng, chúng chứa hơn 90% số tệp được theo dõi, vì vậy tìm kiếm toàn bộ kho lưu trữ không lọc sẽ chậm và có nhiều kết quả nhiễu.
+- Nếu có người yêu cầu bạn chỉnh sửa tệp đã dịch, hãy giải thích chính sách này và hướng dẫn họ gửi issue cho Co-op Translator.
+- Trước khi hoàn tất, hãy chạy `git diff --name-only origin/main...HEAD` và xác nhận rằng không có đường dẫn nào chứa `translations` hoặc `translated_images`.
+- Để sao chép kho lưu trữ mà không lấy các bản dịch, hãy dùng sparse checkout được trình bày trong README ở thư mục gốc.
+
+## Mô hình phải hiện hành và được hỗ trợ
+
+Khóa học này hướng dẫn bằng các mô hình thực tế, vì vậy bài học đề cập đến mô hình đã ngừng hoạt động là bài học lỗi thời. Các quy tắc này áp dụng cho mọi mô hình mà một **ví dụ mã, bài tập, phòng thực hành, bài tập lớn hoặc hướng dẫn "thử ngay"** yêu cầu người học sử dụng, dù mô hình được lưu trữ hay chạy cục bộ.
+
+### Yêu cầu
+
+1. **Không lỗi thời.** Theo tài liệu vòng đời của chính nhà cung cấp, mô hình không được ở trạng thái lỗi thời, sắp lỗi thời, đã ngừng hoạt động, cũ hoặc đang xem trước. Chỉ mô hình đã phát hành rộng rãi mới đạt yêu cầu.
+2. **Lý tưởng nhất là còn khả dụng ít nhất sáu tháng.** Nhà cung cấp nên công bố rằng mô hình sẽ tiếp tục khả dụng ít nhất sáu tháng kể từ ngày bạn kiểm tra. Ngày kiểm tra cộng sáu tháng theo lịch là thời hạn chốt, và cả ngày đánh dấu lỗi thời lẫn ngày ngừng hoạt động của mô hình đều phải sau thời hạn đó. Với lần kiểm tra vào 2026-12-11, thời hạn chốt là 2027-06-11. Nếu mô hình còn ít thời gian hơn, hãy chọn mô hình khác. Chỉ giữ lại khi người bảo trì đồng ý trong pull request và bài học nêu rõ thời điểm mô hình ngừng hoạt động.
+3. **Bằng chứng, không dựa vào trí nhớ.** Kiến thức của bạn về tên, phiên bản và ngày ngừng hoạt động của mô hình sẽ lỗi thời. Hãy đọc trang vòng đời hiện hành của nhà cung cấp và ghi lại chính xác tên, phiên bản mô hình, khu vực và loại triển khai nếu có liên quan, liên kết nguồn, ngày kiểm tra, giai đoạn, cùng ngày mô hình bị đánh dấu lỗi thời và ngừng hoạt động. Nếu nhà cung cấp không công bố ngày, hãy đánh dấu mô hình là `UNVERIFIED` và ưu tiên mô hình có thông tin ngày tháng.
+4. **Định danh chính xác.** Nêu chính xác tên và phiên bản mô hình. Không dựa vào `latest`, `default` hoặc `auto` bí danh, hay tên triển khai có thể âm thầm trỏ đến một mô hình khác.
+5. **Mô hình trong mã, khả năng trong văn xuôi.** Trong phần giải thích, hãy mô tả chức năng của một loại mô hình và liên kết đến danh mục mô hình của nhà cung cấp. Khi bài học cần nêu tên mô hình, hãy thêm "đã kiểm tra vào ngày <date>" bên cạnh tên mô hình.
+6. **Mô hình có trọng số mở và thư viện cũng được tính.** Một điểm kiểm tra chỉ được xem là khả dụng nếu bạn vẫn có thể tải phiên bản đã ghim xuống và nạp phiên bản đó bằng phiên bản thư viện đã ghim. Thư viện đã ngừng hỗ trợ, liên kết tải xuống bị xóa hoặc gói không còn được bảo trì đều là phần phụ thuộc lỗi thời. Hãy dùng API hiện hành của thư viện để nạp trọng số.
+
+### Đề cập trong lịch sử không phải là ví dụ
+
+Nếu một câu đề cập đến lịch sử ("GPT-3 xuất hiện vào năm 2020"), hãy giữ nguyên tên ban đầu. Nếu người đọc có thể nhầm đó là thứ nên dùng hiện nay, hãy nói rõ rằng đó là mô hình trong quá khứ hoặc đã ngừng hoạt động. Nếu bài học nêu một mô hình làm ví dụ để người học chạy hoặc sao chép, hãy cập nhật và xác minh ví dụ đó.
+
+### Khi phát hiện mô hình lỗi thời
+
+1. **Tìm mọi chỗ sử dụng** trong nội dung tiếng Anh: mã và đầu ra đã lưu của sổ tay, tập lệnh, văn bản bài học, phòng thực hành và bài tập lớn, câu hỏi bài kiểm tra trong `etc/quiz-src/questions-en.txt`, sơ đồ và phần mô tả, tệp yêu cầu, cấu hình và giá trị mặc định ẩn trong lời gọi thư viện. Bỏ qua các thư mục đã dịch.
+2. **Chọn mô hình thay thế** dựa trên tài liệu của chính nhà cung cấp: đã phát hành rộng rãi, lý tưởng nhất là còn khả dụng ít nhất sáu tháng, và nếu có thể thì dùng cùng cách truy cập với mức chi phí tương đương. Nếu cách truy cập hoặc chi phí thay đổi, hãy nêu rõ trong bài học.
+3. **Cập nhật mọi thứ có đề cập đến mô hình:** mã, văn xuôi, đầu ra dự kiến, ảnh chụp màn hình, sơ đồ và văn bản thay thế, câu hỏi và câu trả lời bài kiểm tra, tên được mã hóa cứng, giới hạn và giá cả.
+4. **Xác minh lại cho đến khi hoạt động.** Chạy mọi ví dụ mã, sổ tay, bài tập và phòng thực hành sử dụng mô hình thay thế từ đầu đến cuối trong một môi trường mới. Không bỏ qua ô lệnh nào và không giữ lại đầu ra đã lưu cũ. Kiểm tra để đảm bảo đầu ra khớp với nội dung mô tả, mã khởi đầu và lời giải bài tập đều hoạt động, đồng thời vẫn có thể đạt được mục tiêu của phòng thực hành. Chỉ xem ví dụ là hoàn tất khi nó hoạt động đầy đủ. Nếu bạn không thể chạy ví dụ vì (cần quyền truy cập trả phí hoặc bị giới hạn), hãy ghi nhãn là `NOT RUN`, nêu lý do và yêu cầu người bảo trì chạy thử trước khi hợp nhất. Không bao giờ viết "đáng lẽ sẽ hoạt động".
+5. **Chạy bước kiểm tra sơ bộ vòng đời** và dán bản ghi rà soát vào pull request.
+6. **Ghi lại thay đổi** trong [changelog.md](./changelog.md) và cập nhật ngày "đã kiểm tra vào ngày".
+
+### Công cụ kiểm tra sơ bộ
+
+Các công cụ trong [etc/model-preflight](./etc/model-preflight/README.md) chỉ dùng thư viện chuẩn của Python và không thực hiện lệnh gọi mạng. Bạn cung cấp cho bước kiểm tra sơ bộ vòng đời hai tệp JSON: danh mục các mẫu và hồ sơ vòng đời được sao chép từ tài liệu của nhà cung cấp:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Trang tài liệu
+Ngày tham chiếu là hôm nay (UTC). Thêm `--reference-date YYYY-MM-DD` để lặp lại lần kiểm tra trước đó. Mã thoát 0 nghĩa là ACCEPTED, 1 nghĩa là REJECTED và 2 nghĩa là NOT EXECUTED (không có gì được chứng minh; đây không phải là sự chấp thuận). Công cụ từ chối mô hình có ngày bị đánh dấu lỗi thời hoặc ngừng hoạt động vào hoặc trước thời hạn chốt, và chỉ chấp nhận mô hình đã phát hành rộng rãi. `etc/model-preflight/foundry_local_preflight.py` kiểm tra xem có thể dùng bí danh Foundry Local trong bài học hay không. Kết quả được chấp nhận là một bản ghi có ngày tháng, không phải sự đảm bảo: hãy chạy lại trước khi hợp nhất, mỗi tháng và ngay sau mọi thông báo từ nhà cung cấp. Cố ý không có danh sách mô hình được phê duyệt.
 
-Kho tài liệu sử dụng Docsify cho tài liệu:
-- `index.html` đóng vai trò là điểm vào
-- Không yêu cầu xây dựng - được phục vụ trực tiếp qua GitHub Pages
-- Truy cập tại: https://microsoft.github.io/AI-For-Beginners/
+## Thiết lập và chạy
 
-## Hướng dẫn đóng góp
+- Hãy dùng Python 3.11 hoặc 3.12. Các phiên bản TensorFlow, Keras và Gensim được ghim không cài đặt được trên những phiên bản khác (xem [troubleshoot.md](./troubleshoot.md)). Làm theo [how-to-run.md](./lessons/0-course-setup/how-to-run.md) để tạo môi trường khóa học từ `environment.yml` và `requirements.txt`. Dùng `.devcontainer/` cho Codespaces và `binder/` cho Binder, vốn có tài nguyên hạn chế.
+- Dùng một môi trường riêng cho mỗi nhóm phụ thuộc không tương thích, chẳng hạn như các bài học TensorFlow và Keras, và các bài học NLP dùng PyTorch. Không trộn chúng để chạy mọi thứ bằng một lệnh.
+- Mỗi bài học có thể có `requirements.txt`. Cài đặt nó trước khi chạy bài học đó.
+- Notebook tải dữ liệu và mô hình trong lần chạy đầu tiên, có thể ghi tệp vào thư mục bài học và có thể chạy rất lâu trên CPU. Trước tiên hãy đọc mã, mỗi lần chỉ chạy một notebook nặng và đặt giới hạn thời gian cho từng ô. Đừng commit dữ liệu đã tải xuống.
+- Trợ giúp về GPU: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` và `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow không dùng GPU trên Windows gốc. Hãy dùng WSL2, Azure Machine Learning hoặc Google Colab để xử lý bằng GPU.
+- Có thêm cách khắc phục trong [troubleshoot.md](./troubleshoot.md).
 
-### Quy trình Pull Request
+## Kiểm thử và CI
 
-1. **Định dạng tiêu đề:** Tiêu đề rõ ràng, mô tả thay đổi
-2. **Yêu cầu CLA:** Microsoft CLA phải được ký (kiểm tra tự động)
-3. **Hướng dẫn nội dung:**
-   - Duy trì trọng tâm giáo dục và cách tiếp cận thân thiện với người mới bắt đầu
-   - Kiểm tra tất cả các ví dụ mã trong notebook
-   - Đảm bảo notebook chạy từ đầu đến cuối
-   - Cập nhật bản dịch nếu chỉnh sửa nội dung tiếng Anh
-4. **Thay đổi ứng dụng kiểm tra:** Chạy `npm run lint` trước khi commit
+Chạy lệnh từ thư mục gốc của kho lưu trữ.
 
-### Đóng góp bản dịch
+| Nội dung | Lệnh | Yêu cầu |
+|---|---|---|
+| Kiểm thử bộ khung notebook | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Kiểm thử kiểm tra trước mô hình | `python -m unittest discover -s etc/model-preflight/tests -v` | Chỉ dùng thư viện chuẩn. Chạy thành công trên Python 3.10 đến 3.15. |
+| Kiểm thử trình trợ giúp NLP | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Một kiểm thử tương đương tùy chọn sẽ bị bỏ qua trừ khi đã cài torchtext. |
+| Kiểm thử bộ kiểm tra tương thích | `python -m unittest discover -s etc/compat-check/tests -v` | Chỉ dùng thư viện chuẩn. Bản thân bộ kiểm tra cần truy cập mạng đến chỉ mục gói. Xem [v.v./compat-check/README.md](./etc/compat-check/README.md). |
+| Kiểm thử phòng thực hành hình ảnh MAI | `cd lessons/4-ComputerVision/X1-MAIVision`, sau đó `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` trong thư mục đó. Các kiểm thử chạy ngoại tuyến và dùng máy chủ giả. |
+| Kiểm thử phòng thực hành Foundry Local | `cd lessons/X-Extras/X2-FoundryLocal`, sau đó `python -W error -m unittest discover -s tests -v` | Chỉ dùng thư viện chuẩn. Các kiểm thử chạy ngoại tuyến và dùng mô hình giả. |
+| Kiểm thử phòng thực hành Microsoft Foundry | `cd lessons/X-Extras/X3-Foundry`, sau đó `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` trong thư mục đó, trên Python 3.11 đến 3.14. Các kiểm thử chạy ngoại tuyến: không cần tài khoản Azure, đăng nhập hay mạng. |
+| Kiểm thử phòng thực hành Embeddings | `cd lessons/X-Extras/X4-Embeddings`, sau đó `python -W error -m unittest discover -s tests -v` | Chỉ dùng thư viện chuẩn. Các kiểm thử chạy ngoại tuyến và dùng SDK giả. |
+| Ứng dụng câu đố | `cd etc/quiz-app`, sau đó `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Bản dịch được tự động hóa qua GitHub Actions sử dụng co-op-translator
-- Bản dịch thủ công nằm trong `translations/<language-code>/`
-- Bản dịch kiểm tra nằm trong `etc/quiz-app/src/assets/translations/`
-- Ngôn ngữ được hỗ trợ: Hơn 40 ngôn ngữ (xem README để biết danh sách đầy đủ)
-
-### Các lĩnh vực đóng góp tích cực
-
-Xem `etc/CONTRIBUTING.md` để biết các nhu cầu hiện tại:
-- Các phần Học Tăng cường Sâu
-- Cải tiến Phát hiện Đối tượng
-- Ví dụ Nhận dạng Thực thể Được đặt tên
-- Mẫu đào tạo nhúng tùy chỉnh
-
-## Cấu hình môi trường
-
-### Các phụ thuộc cần thiết
+Chạy notebook và lưu bằng chứng bằng bộ khung kiểm thử. Bộ này dùng Python khởi chạy nó, lưu các bản đã thực thi cùng báo cáo JSON và không phải môi trường hộp cát, vì vậy hãy đọc notebook trước. Chọn một thư mục `--output` nằm ngoài bản sao làm việc:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Biến môi trường
+Thêm `--mode smoke --max-cells 2` để kiểm tra nhanh việc nhập mô-đun và `--timeout <seconds>` để giới hạn thời gian cho mỗi ô. Xem [v.v./notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Không yêu cầu biến môi trường đặc biệt cho việc sử dụng cơ bản.
+GitHub Actions trong `.github/workflows/`: `codeql.yml` (CodeQL cho Actions, JavaScript/TypeScript và Python), `notebook-security.yml` (quét bảo mật Ruff cho notebook), `quiz-security.yml` (cài đặt, kiểm tra và kiểm thử Playwright cho ứng dụng câu đố) và `scorecard.yml` (OpenSSF Scorecard). Dependabot đề xuất cập nhật cho GitHub Actions, npm và pip. Không gộp bất kỳ bản cập nhật phụ thuộc nào trừ khi các kiểm tra đều đạt; hãy hỏi người bảo trì về phiên bản chính.
 
-Đối với triển khai Azure (ứng dụng kiểm tra):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (được thiết lập tự động bởi Azure)
+## Bằng chứng: những gì đã chạy và chưa chạy
 
-## Gỡ lỗi và khắc phục sự cố
+Gắn cho mỗi kiểm tra mà bạn báo cáo đúng một nhãn sau:
 
-### Các vấn đề phổ biến
+| Nhãn | Ý nghĩa |
+|---|---|
+| `EXECUTED-FULL` | Mọi ô mã hoặc tập lệnh đều chạy từ đầu đến cuối trong môi trường bạn nêu, không bỏ qua ô nào, và bạn đã đọc kết quả. |
+| `EXECUTED-SMOKE` | Chỉ những ô đầu tiên, hoặc tập dữ liệu hay số epoch đã giảm, được chạy. Điều này cho thấy việc nhập mô-đun và thiết lập hoạt động. Không chứng minh được rằng quá trình huấn luyện hoặc đánh giá hoạt động. |
+| `STATIC-ONLY` | Bạn đã đọc, lint hoặc tìm kiếm trong mã nhưng không chạy mã. |
+| `NOT RUN` | Chưa thực thi. Hãy nêu lý do. |
 
-**Vấn đề:** Tạo môi trường conda thất bại
-- **Giải pháp:** Cập nhật conda trước: `conda update conda -y`
-- Đảm bảo đủ dung lượng đĩa (khuyến nghị 50GB)
+Quy tắc:
 
-**Vấn đề:** Kernel Jupyter không được tìm thấy
-- **Giải pháp:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Nêu lệnh, hệ điều hành, phiên bản Python và phiên bản các gói chính. Một lần chạy thành công trong một môi trường không chứng minh được môi trường khác cũng vậy.
+- Notebook chạy được không chứng minh mô hình tốt. Hãy đọc các chỉ số và biểu đồ.
+- Đặt hạt giống cho các số ngẫu nhiên để lần chạy khác cho cùng kết quả, hoặc nói rõ rằng kết quả sẽ khác.
+- Đầu ra notebook đã lưu phải đến từ lần chạy thực tế của mã hiện tại. Không chỉnh sửa đầu ra bằng tay. Nếu không thể chạy lại notebook, hãy giữ nguyên đầu ra và nói rõ điều đó.
+- Khi hai nguồn bất đồng, nguồn mới hơn có ghi ngày sẽ được ưu tiên. Hãy trích dẫn ngày của nguồn đó.
 
-**Vấn đề:** GPU không được phát hiện trong notebook
-- **Giải pháp:** 
-  - Xác minh cài đặt CUDA: `nvidia-smi`
-  - Kiểm tra GPU PyTorch: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Kiểm tra GPU TensorFlow: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Phong cách và quy ước
 
-**Vấn đề:** Ứng dụng kiểm tra không khởi động
-- **Giải pháp:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Văn phong.** Thân thiện và trực tiếp. Câu ngắn. Định nghĩa mọi thuật ngữ ngay lần đầu sử dụng. Ưu tiên ví dụ cụ thể trước phần khái quát.
+- **Mã.** Rõ ràng, dễ đọc quan trọng hơn sự khéo léo hay tốc độ. Thêm chú thích giải thích ý tưởng, không phải cú pháp. Khi có thể, hãy giữ các ô notebook tự chứa. Không dùng đường dẫn tuyệt đối. Đảm bảo mã chạy trên Windows, macOS và Linux: ưu tiên Python (`urllib`, `zipfile`) thay vì các lệnh shell như `!wget`.
+- **Notebook.** Giữ nguyên `nbformat` hiện có và thứ tự các ô. Giữ thay đổi ở mức nhỏ, đừng lưu lại toàn bộ notebook chỉ để sửa một ô. Sau khi chỉnh sửa notebook bên ngoài Jupyter, hãy kiểm tra để đảm bảo notebook vẫn hợp lệ bằng `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Dùng liên kết tương đối bên trong kho lưu trữ và văn bản liên kết mô tả rõ nội dung, không bao giờ dùng “nhấp vào đây”. Mọi hình ảnh cần có văn bản thay thế mô tả nội dung. Giữ thứ tự các tiêu đề. Dùng ký tự xuống dòng LF.
+- **Ứng dụng câu đố.** ESLint được cấu hình trong `etc/quiz-app`. Chạy `npm run lint` trước khi commit.
+- **Liên kết.** Kiểm tra xem liên kết còn truy cập được hay không trước khi thêm hoặc giữ lại. Thay liên kết hỏng bằng nguồn còn hoạt động, hoặc xóa liên kết và nêu lý do.
 
-**Vấn đề:** Binder hết thời gian hoặc chặn tải xuống
-- **Giải pháp:** Sử dụng GitHub Codespaces hoặc thiết lập cục bộ để truy cập tài nguyên tốt hơn
+## Những lỗi thường gặp khi cập nhật notebook cũ
 
-### Vấn đề về bộ nhớ
+- **Các lệnh shell.** `!wget`, `!tar` và `!ls` không chạy được trên Windows.
+- **Máy chủ lưu trữ dữ liệu không còn hoạt động.** Nhiều bộ dữ liệu và trọng số đã được chuyển đi nơi khác. Hãy thử tải xuống từ một thư mục sạch.
+- **Kết quả không đặt hạt giống.** Độ chính xác thay đổi mỗi lần chạy khiến người mới bối rối và việc đánh giá trở nên bất khả thi.
+- **Keras 3.** Mô-đun `keras.layers.experimental.preprocessing` không còn nữa. Hãy dùng `keras.layers.TextVectorization` và các lớp hiện hành khác.
+- **Từ Gym sang Gymnasium.** `reset()` trả về `(observation, info)` và `step()` trả về năm giá trị, `terminated` và `truncated` thay vì `done`.
+- **NumPy.** `np.int`, `np.float` và `np.bool` đã bị loại bỏ. Hãy dùng `int`, `float` và `bool`.
+- **TorchVision.** Hãy dùng `weights=...` thay cho API đã bị đánh dấu lỗi thời `pretrained=True`.
+- **Gensim 4.** `size` trở thành `vector_size`, `iter` trở thành `epochs` và `wv.vocab` trở thành `wv.key_to_index`.
+- **torchtext.** Không còn được duy trì và không có bản dựng cho PyTorch hiện hành. Bài học 13 dùng trình trợ giúp thư viện chuẩn `lessons/5-NLP/13-TextRep/nlpdata.py` thay vào đó.
+- **Đầu ra cũ.** Văn bản mô tả kết quả cũ hoặc biểu đồ từ lần chạy trước là một lỗi.
 
-Một số bài học yêu cầu RAM lớn (khuyến nghị 8GB+):
-- Sử dụng VM đám mây cho các bài học yêu cầu tài nguyên cao
-- Đóng các ứng dụng khác khi huấn luyện mô hình
-- Giảm kích thước batch trong notebook nếu hết bộ nhớ
+## Yêu cầu kéo
 
-## Ghi chú bổ sung
+- Mở yêu cầu kéo nhắm đến `main`. Mỗi yêu cầu chỉ nên có một thay đổi logic và giải thích lý do thực hiện. Liên kết đến vấn đề liên quan. Ghi “Relates to #123” trừ khi thay đổi đó giải quyết hoàn toàn vấn đề.
+- Trong phần mô tả, nêu rõ những mô hình bạn đã kiểm tra kèm bản ghi kiểm tra trước, và những kiểm tra bạn đã chạy kèm nhãn bằng chứng.
+- Chỉ thay đổi các tệp tiếng Anh. Yêu cầu kéo có chỉnh sửa tệp đã dịch sẽ bị đóng và kèm đường dẫn đến chính sách dịch thuật.
+- Ghim phụ thuộc vào các phiên bản chính xác. Giữ `requirements.txt` và `.devcontainer/requirements.txt` giống hệt nhau. Binder có tệp riêng `binder/requirements.txt`. Dùng các kho đăng ký công khai (PyPI và npm) trong các tệp requirements và tệp khóa. Không bao giờ commit thông tin xác thực hoặc URL nguồn gói riêng tư.
+- Không chỉnh sửa JSON câu đố được tạo tự động. Hãy chỉnh sửa `etc/quiz-src/questions-en.txt` và nêu điều đó trong yêu cầu kéo.
+- Mọi thứ trong `.github/`, và `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` và `CODE_OF_CONDUCT.md`, đều cần người bảo trì xem xét. Không bao giờ tự ý gộp thay đổi như vậy.
+- Thêm một dòng vào [changelog.md](./changelog.md) khi người học sẽ nhận thấy thay đổi.
+- Các thay đổi lớn cần có vấn đề được tạo trước: bài học hoặc dự án mới, phụ thuộc hoặc công cụ mới, thay đổi trang web hoặc quy trình dựng, và các bản viết lại trải dài nhiều bài học.
 
-### Dành cho giảng viên khóa học
+## Tài liệu bảo trì
 
-- Xem `lessons/0-course-setup/for-teachers.md` để biết hướng dẫn giảng dạy
-- Các bài học được thiết kế tự chứa và có thể được dạy theo trình tự hoặc chọn riêng lẻ
-- Thời gian ước tính: 12 tuần với 2 bài học mỗi tuần
+| Tệp | Mục đích |
+|---|---|
+| [changelog.md](./changelog.md) | Những thay đổi, liệt kê mới nhất trước, kèm liên kết đến các bài học. |
+| [study_guide.md](./study_guide.md) | Hướng dẫn dành cho người học, gồm đường dẫn, thời gian dự kiến và các vấn đề thường gặp. Cập nhật khi bài học, nội dung bổ sung hoặc các bước thiết lập thay đổi. |
+| [troubleshoot.md](./troubleshoot.md) | Cách khắc phục sự cố thiết lập và lúc chạy dành cho người học. |
+| [v.v./CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Các chủ đề đặc biệt khuyến khích đóng góp. |
+| [v.v./TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Chính sách dịch thuật. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Nơi nhận trợ giúp, cách báo cáo lỗ hổng và các kỳ vọng trong cộng đồng. |
 
-### Tài nguyên đám mây
+## Trước khi hoàn tất
 
-- **Azure for Students:** Tín dụng miễn phí dành cho sinh viên
-- **Microsoft Learn:** Các lộ trình học bổ sung được liên kết xuyên suốt
-- **Binder:** Miễn phí nhưng tài nguyên hạn chế và một số hạn chế mạng
+- [ ] Chỉ có các tệp tiếng Anh được thay đổi và không có đường dẫn nào chứa `translations` hoặc `translated_images`.
+- [ ] Mọi mô hình trong mẫu đã thay đổi đều hiện hành và có bằng chứng. Mô hình được thay thế đã được kiểm tra lại, đồng thời mọi mẫu và bài tập từng dùng mô hình đó đều chạy được.
+- [ ] Mỗi kiểm tra đều được báo cáo kèm nhãn bằng chứng.
+- [ ] `git diff --check` không có lỗi và mọi liên kết mới đều truy cập được.
+- [ ] Không có bí mật, điểm cuối hay dữ liệu cá nhân trong mã, notebook hoặc đầu ra đã lưu.
+- [ ] Cập nhật nhật ký thay đổi nếu người học sẽ nhận thấy thay đổi.
 
-### Tùy chọn thực thi mã
+## Trợ giúp và quản trị
 
-1. **Cục bộ (Khuyến nghị):** Kiểm soát đầy đủ, hiệu suất tốt nhất, hỗ trợ GPU
-2. **GitHub Codespaces:** VS Code trên đám mây, tốt cho truy cập nhanh
-3. **Binder:** Jupyter trên trình duyệt, miễn phí nhưng hạn chế
-4. **Azure ML Notebooks:** Tùy chọn doanh nghiệp với hỗ trợ GPU
-5. **Google Colab:** Tải lên notebook riêng lẻ, có tầng GPU miễn phí
-
-### Làm việc với Notebooks
-
-- Các notebook được thiết kế để chạy từng ô một để học tập
-- Nhiều notebook tải xuống tập dữ liệu khi chạy lần đầu (có thể mất thời gian)
-- Một số mô hình yêu cầu GPU để thời gian huấn luyện hợp lý
-- Các mô hình đã được huấn luyện trước được sử dụng khi có thể để giảm yêu cầu tính toán
-
-### Cân nhắc về hiệu suất
-
-- Các bài học thị giác máy tính sau này (CNNs, GANs) hưởng lợi từ GPU
-- Các bài học NLP transformer có thể yêu cầu RAM lớn
-- Huấn luyện từ đầu mang tính giáo dục nhưng tốn thời gian
-- Các ví dụ học chuyển tiếp giảm thiểu thời gian huấn luyện
+Dùng GitHub Issues để báo lỗi và gửi yêu cầu, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) và [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) để đặt câu hỏi, và [SECURITY.md](./SECURITY.md) để báo cáo riêng tư một lỗ hổng. Dự án này tuân theo [Quy tắc ứng xử dành cho dự án mã nguồn mở của Microsoft](./CODE_OF_CONDUCT.md). Đóng góp cần có Thỏa thuận cấp phép dành cho người đóng góp của Microsoft.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

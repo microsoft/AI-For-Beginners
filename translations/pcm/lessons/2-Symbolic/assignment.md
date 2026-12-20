@@ -1,10 +1,10 @@
-# Build Ontology
+# Build one Ontology
 
-To build knowledge base na to arrange model wey go show facts about one topic. Choose one topic - like person, place, or thing - then build model for dat topic. Use some techniques and model-building strategies wey dem describe for dis lesson. Example fit be to create ontology for living room wey get furniture, lights, and other things. Wetin make living room different from kitchen? From bathroom? How you go take sabi say na living room and no be dining room? Use [Protégé](https://protege.stanford.edu/) to build your ontology.
+To build knowledge base na to categorize model wey dey represent facts about one topic. Choose one topic—like person, place, or thing—and then build model of that topic. Use some techniques and ways to build model wey this lesson describe. Example na to create ontology of sitting room with furniture, lights, and so on. How sitting room take different from kitchen? Bathroom? How you know say na sitting room and no be dining room? Use [Protégé](https://protege.stanford.edu/) make your ontology.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu wey you dey see don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say machine translation fit get mistake or no too accurate. Di original docu for di language wey dem first write am na di main correct one. If na important matter, e go better make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

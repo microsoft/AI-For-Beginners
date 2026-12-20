@@ -1,81 +1,84 @@
-# Pre-trained Networks at Transfer Learning
+# Mga Paunang Sinanay na Network at Paglilipat ng Pagkatuto
 
-Ang pag-train ng CNNs ay maaaring tumagal ng mahabang oras, at nangangailangan ng maraming data para sa gawain na ito. Gayunpaman, karamihan sa oras ay ginugugol sa pag-aaral ng pinakamahusay na low-level filters na magagamit ng network upang makuha ang mga pattern mula sa mga imahe. Isang natural na tanong ang lumalabas - maaari ba nating gamitin ang isang neural network na na-train na sa isang dataset at i-adapt ito upang mag-classify ng ibang mga imahe nang hindi kinakailangan ang buong proseso ng pag-train?
+Maaaring tumagal nang husto ang pagsasanay sa mga CNN, at kailangan ng maraming datos para sa gawaing ito. Gayunman, malaking bahagi ng oras ay ginugugol sa pagkatuto ng pinakamahusay na mga filter na mababa ang antas na magagamit ng network upang kumuha ng mga pattern mula sa mga larawan. Natural na lumilitaw ang tanong: magagamit ba natin ang neural network na sinanay sa isang dataset at iaangkop ito upang mag-uri ng ibang mga larawan nang hindi kailangang magsagawa ng buong proseso ng pagsasanay?
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/15)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ai/quiz/15)
 
-Ang approach na ito ay tinatawag na **transfer learning**, dahil inililipat natin ang ilang kaalaman mula sa isang neural network model patungo sa iba. Sa transfer learning, karaniwang nagsisimula tayo sa isang pre-trained model, na na-train na sa isang malaking image dataset, tulad ng **ImageNet**. Ang mga modelong ito ay magaling na sa pagkuha ng iba't ibang features mula sa mga generic na imahe, at sa maraming kaso, ang pagbuo ng classifier sa ibabaw ng mga extracted features na ito ay maaaring magbigay ng magandang resulta.
+Tinatawag ang paraang ito na **paglilipat ng pagkatuto**, dahil naglilipat tayo ng ilang kaalaman mula sa isang modelo ng neural network patungo sa isa pa. Sa paglilipat ng pagkatuto, karaniwan tayong nagsisimula sa isang paunang sinanay na modelo, na sinanay sa isang malaking dataset ng larawan gaya ng **ImageNet**. Mahusay na silang nakakakuha ng iba't ibang katangian mula sa mga pangkalahatang larawan, at sa maraming pagkakataon, makakakuha ng magandang resulta sa pamamagitan lamang ng pagbuo ng classifier sa ibabaw ng mga nakuhang katangiang iyon.
 
-> ✅ Ang Transfer Learning ay isang termino na makikita mo rin sa ibang larangan ng akademya, tulad ng Edukasyon. Tumutukoy ito sa proseso ng pagkuha ng kaalaman mula sa isang domain at pag-aapply nito sa iba.
+> ✅ Terminong makikita rin ang Paglilipat ng Pagkatuto sa iba pang larangang akademiko, gaya ng Edukasyon. Tumutukoy ito sa proseso ng pagkuha ng kaalaman mula sa isang larangan at paggamit nito sa ibang larangan.
 
-## Pre-Trained Models bilang Feature Extractors
+## Mga Paunang Sinanay na Modelo bilang mga Tagakuha ng Katangian
 
-Ang mga convolutional networks na tinalakay natin sa nakaraang seksyon ay naglalaman ng ilang layers, bawat isa ay inaasahang mag-extract ng mga features mula sa imahe, simula sa low-level pixel combinations (tulad ng horizontal/vertical line o stroke), hanggang sa mas mataas na level na kombinasyon ng mga features, na tumutukoy sa mga bagay tulad ng mata ng isang apoy. Kung mag-train tayo ng CNN sa sapat na malaking dataset ng mga generic at diverse na imahe, dapat matutunan ng network na i-extract ang mga karaniwang features na ito.
+Ang mga convolutional network na tinalakay natin sa nakaraang seksyon ay naglalaman ng ilang layer, na bawat isa ay nilalayong kumuha ng ilang katangian mula sa larawan, simula sa mga kombinasyon ng pixel na mababa ang antas (gaya ng pahalang na/patayong linya o guhit), hanggang sa mga kombinasyon ng katangian na mas mataas ang antas, na tumutugma sa mga bagay gaya ng mata o apoy. Kung sasanayin natin ang CNN gamit ang sapat na malaking dataset ng pangkalahatan at sari-saring larawan, dapat matutuhan ng network na kunin ang mga karaniwang katangiang iyon.
 
-Parehong Keras at PyTorch ay may mga function upang madaling ma-load ang pre-trained neural network weights para sa ilang karaniwang architectures, karamihan sa mga ito ay na-train sa mga ImageNet images. Ang mga madalas gamitin ay nakalista sa [CNN Architectures](../07-ConvNets/CNN_Architectures.md) page mula sa nakaraang aralin. Partikular, maaaring gusto mong gamitin ang isa sa mga sumusunod:
+May mga function ang Keras at PyTorch na madaling mag-load ng mga timbang ng paunang sinanay na neural network para sa ilang karaniwang arkitektura; karamihan sa mga ito ay sinanay gamit ang mga larawan mula sa ImageNet. Inilalarawan ang mga pinakamadalas gamitin sa [Mga Arkitektura ng CNN](../07-ConvNets/CNN_Architectures.md) na pahina mula sa nakaraang aralin. Lalo na, maaari mong isaalang-alang ang paggamit sa isa sa mga sumusunod:
 
-* **VGG-16/VGG-19** na mga simpleng modelo ngunit nagbibigay pa rin ng magandang accuracy. Madalas gamitin ang VGG bilang unang subok upang makita kung paano gumagana ang transfer learning.
-* **ResNet** ay isang pamilya ng mga modelo na iminungkahi ng Microsoft Research noong 2015. Mas maraming layers ang mga ito, kaya nangangailangan ng mas maraming resources.
-* **MobileNet** ay isang pamilya ng mga modelo na may mas maliit na sukat, angkop para sa mga mobile devices. Gamitin ito kung kulang ka sa resources at handang magsakripisyo ng kaunting accuracy.
+* **VGG-16/VGG-19** ay mga modelong medyo simple ngunit nagbibigay pa rin ng mahusay na katumpakan, kaya magandang unang subukan ang mga ito upang makita kung paano gumagana ang paglilipat ng pagkatuto. Gayunman, malalaki ang mga ito (humigit-kumulang 500 MB ang mga timbang ng VGG-16), kaya sa mga aktuwal na proyekto, madalas na mas mahusay ang katumpakang makukuha sa bawat laki gamit ang mas bagong mga modelo gaya ng ResNet.
+* **ResNet** ay isang pamilya ng mga modelong iminungkahi ng Microsoft Research noong 2015. Mas marami itong layer kaysa sa VGG, ngunit karaniwan itong mas tumpak at nangangailangan ng mas kaunting parameter.
+* **MobileNet** ay isang pamilya ng mga modelong mas maliit ang laki at angkop para sa mga mobile device. Gamitin ang mga ito kung kapos ka sa mga mapagkukunan at kaya mong isakripisyo ang kaunting katumpakan.
 
-Narito ang mga sample features na na-extract mula sa larawan ng isang pusa gamit ang VGG-16 network:
+Narito ang mga halimbawang katangiang kinuha ng VGG-16 network mula sa larawan ng pusa:
 
-![Features extracted by VGG-16](../../../../../translated_images/tl/features.6291f9c7ba3a0b95.webp)
+![Mga katangiang kinuha ng VGG-16](../../../../../translated_images/tl/features.6291f9c7ba3a0b95.webp)
 
-## Dataset ng Cats vs. Dogs
+## Dataset ng mga Pusa laban sa mga Aso
 
-Sa halimbawang ito, gagamit tayo ng dataset ng [Cats and Dogs](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), na malapit sa isang real-life image classification scenario.
+Sa halimbawang ito, gagamit tayo ng dataset ng [mga Pusa at Aso](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), na halos katulad ng isang tunay na sitwasyon ng pag-uuri ng larawan.
 
-## ✍️ Ehersisyo: Transfer Learning
+## ✍️ Pagsasanay: Paglilipat ng Pagkatuto
 
-Tingnan natin ang transfer learning sa aksyon sa mga kaukulang notebooks:
+Tingnan natin kung paano gumagana ang paglilipat ng pagkatuto sa mga kaugnay na notebook:
 
-* [Transfer Learning - PyTorch](TransferLearningPyTorch.ipynb)
-* [Transfer Learning - TensorFlow](TransferLearningTF.ipynb)
+* [Paglilipat ng Pagkatuto - PyTorch](TransferLearningPyTorch.ipynb)
+* [Paglilipat ng Pagkatuto - TensorFlow](TransferLearningTF.ipynb)
 
-## Pag-visualize ng Adversarial Cat
+## Pagpapakita sa Kalabang Pusa
 
-Ang pre-trained neural network ay naglalaman ng iba't ibang patterns sa loob ng "utak" nito, kabilang ang mga konsepto ng **ideal cat** (pati na rin ang ideal dog, ideal zebra, atbp.). Magiging interesante kung paano natin maipapakita ang imahe na ito. Gayunpaman, hindi ito simple, dahil ang mga patterns ay nakakalat sa buong network weights, at naka-organize din sa hierarchical structure.
+May iba't ibang pattern sa loob ng paunang sinanay na neural network *na utak*, kabilang ang mga ideya tungkol sa **perpektong pusa** (gayundin ang perpektong aso, perpektong zebra, atbp.). Magiging kawili-wiling kahit paano **ipakita ang larawang ito**. Gayunman, hindi ito simple, dahil nakakalat ang mga pattern sa mga timbang ng buong network at nakaayos din ang mga ito sa isang herarkikong estruktura.
 
-Isang approach na maaari nating gawin ay magsimula sa isang random na imahe, at pagkatapos ay subukang gamitin ang **gradient descent optimization** technique upang i-adjust ang imahe na iyon sa paraang magsisimula ang network na isipin na ito ay isang pusa.
+Ang isang paraang maaari nating gawin ay magsimula sa isang random na larawan, at pagkatapos ay subukang gamitin ang **pag-optimize gamit ang gradient descent** na pamamaraan upang isaayos ang larawang iyon sa paraang magsimulang isipin ng network na pusa ito. 
 
-![Image Optimization Loop](../../../../../translated_images/tl/ideal-cat-loop.999fbb8ff306e044.webp)
+![Siklo ng Pag-optimize ng Larawan](../../../../../translated_images/tl/ideal-cat-loop.999fbb8ff306e044.webp)
 
-Gayunpaman, kung gagawin natin ito, makakakuha tayo ng isang bagay na halos katulad ng random noise. Ito ay dahil *maraming paraan upang mag-isip ang network na ang input image ay isang pusa*, kabilang ang ilan na hindi makatuwiran sa visual. Bagama't ang mga imahe ay naglalaman ng maraming patterns na tipikal para sa isang pusa, walang anumang constraint upang maging visually distinctive ang mga ito.
+Gayunman, kung gagawin natin ito, makakakuha tayo ng larawang halos kapareho ng random na ingay. Ito ay dahil *maraming paraan para mapaniwala ang network na pusa ang input na larawan*, kabilang ang ilan na walang biswal na saysay. Bagaman naglalaman ang mga larawang iyon ng maraming pattern na karaniwan sa pusa, walang pumipigil sa mga ito na maging biswal na naiiba.
 
-Upang mapabuti ang resulta, maaari tayong magdagdag ng isa pang term sa loss function, na tinatawag na **variation loss**. Ito ay isang metric na nagpapakita kung gaano kahawig ang mga magkatabing pixels ng imahe. Ang pag-minimize ng variation loss ay nagpapakinis sa imahe, at nag-aalis ng noise - kaya mas naipapakita ang mas visually appealing patterns. Narito ang halimbawa ng mga "ideal" na imahe, na na-classify bilang pusa at zebra na may mataas na probability:
+Upang mapahusay ang resulta, maaari tayong magdagdag ng isa pang termino sa loss function, na tinatawag na **variation loss**. Sukatan ito kung gaano magkahawig ang magkatabing pixel ng larawan. Pinapakinis ng pag-minimize sa variation loss ang larawan at inaalis ang ingay—kaya lumilitaw ang mga pattern na mas kaaya-aya sa paningin. Narito ang halimbawa ng mga ganitong "perpektong" larawan, na inuuri bilang pusa at zebra nang may mataas na posibilidad:
 
-![Ideal Cat](../../../../../translated_images/tl/ideal-cat.203dd4597643d6b0.webp) | ![Ideal Zebra](../../../../../translated_images/tl/ideal-zebra.7f70e8b54ee15a7a.webp)
+![Perpektong Pusa](../../../../../translated_images/tl/ideal-cat.203dd4597643d6b0.webp) | ![Perpektong Zebra](../../../../../translated_images/tl/ideal-zebra.7f70e8b54ee15a7a.webp)
 -----|-----
- *Ideal Cat* | *Ideal Zebra*
+ *Perpektong Pusa* | *Perpektong Zebra*
 
-Ang parehong approach ay maaaring gamitin upang magsagawa ng tinatawag na **adversarial attacks** sa isang neural network. Halimbawa, gusto nating linlangin ang isang neural network at gawing mukhang pusa ang isang aso. Kung kukunin natin ang imahe ng aso, na kinikilala ng network bilang aso, maaari natin itong i-tweak nang kaunti gamit ang gradient descent optimization, hanggang sa magsimulang i-classify ito ng network bilang pusa:
+Magagamit din ang katulad na paraan upang magsagawa ng tinatawag na **mga adversarial attack** sa isang neural network. Ipagpalagay na gusto nating linlangin ang isang neural network at palabasing pusa ang isang aso. Kung kukunin natin ang larawan ng aso na kinikilala ng network bilang aso, maaari natin itong bahagyang baguhin gamit ang pag-optimize sa pamamagitan ng gradient descent hanggang sa magsimulang uriin ito ng network bilang pusa:
 
-![Picture of a Dog](../../../../../translated_images/tl/original-dog.8f68a67d2fe0911f.webp) | ![Picture of a dog classified as a cat](../../../../../translated_images/tl/adversarial-dog.d9fc7773b0142b89.webp)
+![Larawan ng Aso](../../../../../translated_images/tl/original-dog.8f68a67d2fe0911f.webp) | ![Larawan ng asong inuri bilang pusa](../../../../../translated_images/tl/adversarial-dog.d9fc7773b0142b89.webp)
 -----|-----
-*Orihinal na larawan ng aso* | *Larawan ng aso na na-classify bilang pusa*
+*Orihinal na larawan ng aso* | *Larawan ng asong inuri bilang pusa*
 
-Tingnan ang code upang ma-reproduce ang mga resulta sa itaas sa sumusunod na notebook:
+Tingnan ang code para muling magawa ang mga resulta sa itaas sa sumusunod na notebook:
 
-* [Ideal and Adversarial Cat - TensorFlow](AdversarialCat_TF.ipynb)
-
+* [Perpekto at Adversarial na Pusa - TensorFlow](AdversarialCat_TF.ipynb)
 ## Konklusyon
 
-Sa paggamit ng transfer learning, mabilis kang makakagawa ng classifier para sa isang custom object classification task at makakamit ang mataas na accuracy. Makikita mo na ang mas kumplikadong mga gawain na tinutugunan natin ngayon ay nangangailangan ng mas mataas na computational power, at hindi madaling masolusyunan gamit ang CPU. Sa susunod na unit, susubukan nating gumamit ng mas magaan na implementasyon upang i-train ang parehong modelo gamit ang mas mababang compute resources, na nagreresulta sa bahagyang mas mababang accuracy.
+Sa pamamagitan ng paglilipat ng pagkatuto, mabilis kang makakabuo ng classifier para sa pasadyang gawain ng pag-uuri ng mga bagay at makakamit ang mataas na katumpakan. Makikita mong nangangailangan ng mas mataas na lakas-pagkuwenta ang mas masalimuot na mga gawaing nilulutas natin ngayon, at hindi madaling lutasin ang mga ito gamit ang CPU. Sa susunod na yunit, susubukan nating gumamit ng mas magaan na implementasyon upang sanayin ang parehong modelo gamit ang mas kaunting mapagkukunan sa pagkuwenta, na magreresulta lamang sa bahagyang mas mababang katumpakan.
 
 ## 🚀 Hamon
 
-Sa mga kasamang notebooks, may mga tala sa ibaba tungkol sa kung paano pinakamahusay gumagana ang transfer knowledge sa medyo magkatulad na training data (halimbawa, isang bagong uri ng hayop). Subukan ang pag-eksperimento sa ganap na bagong uri ng mga imahe upang makita kung gaano kahusay o kahina ang performance ng iyong transfer knowledge models.
+Sa mga kasamang notebook, may mga tala sa ibaba tungkol sa kung paano pinakamahusay gumagana ang paglilipat ng kaalaman kapag medyo magkahawig ang datos ng pagsasanay (isang bagong uri ng hayop, marahil). Magsagawa ng ilang pagsubok gamit ang mga larawan ng mga ganap na bagong uri upang makita kung gaano kahusay o kahina ang pagganap ng mga modelo mo sa paglilipat ng kaalaman.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Review at Pag-aaral sa Sarili
+## Pagrepaso at Sariling Pag-aaral
 
-Basahin ang [TrainingTricks.md](TrainingTricks.md) upang palalimin ang iyong kaalaman sa iba pang paraan ng pag-train ng iyong mga modelo.
+Basahin ang [TrainingTricks.md](TrainingTricks.md) upang mapalalim ang iyong kaalaman tungkol sa iba pang paraan ng pagsasanay sa mga modelo mo.
 
-## [Assignment](lab/README.md)
+## [Takdang-Aralin](lab/README.md)
 
-Sa lab na ito, gagamit tayo ng real-life [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) pets dataset na may 35 breeds ng pusa at aso, at magtatayo tayo ng transfer learning classifier.
+Sa lab na ito, gagamit tayo ng tunay na [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) dataset ng mga alagang hayop na may 37 lahi ng pusa at aso, at bubuo tayo ng classifier na gumagamit ng paglilipat ng pagkatuto.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

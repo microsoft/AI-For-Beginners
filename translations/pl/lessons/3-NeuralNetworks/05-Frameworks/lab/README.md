@@ -1,19 +1,23 @@
-# Klasyfikacja z PyTorch/TensorFlow
+# Klasyfikacja w PyTorch/TensorFlow
 
-Zadanie laboratoryjne z [Kursu AI dla Początkujących](https://github.com/microsoft/ai-for-beginners).
+Zadanie laboratoryjne z programu nauczania [AI dla początkujących](https://github.com/microsoft/ai-for-beginners).
 
 ## Zadanie
 
-Rozwiąż dwa problemy klasyfikacyjne, korzystając z jedno- i wielowarstwowych sieci w pełni połączonych, używając PyTorch lub TensorFlow:
+Rozwiąż dwa problemy klasyfikacji, korzystając z jedno- i wielowarstwowych, w pełni połączonych sieci neuronowych w PyTorch lub TensorFlow:
 
-1. Problem **[klasyfikacji irysów](https://en.wikipedia.org/wiki/Iris_flower_data_set)** – przykład problemu z danymi wejściowymi w formie tabelarycznej, który można rozwiązać za pomocą klasycznych metod uczenia maszynowego. Twoim celem będzie sklasyfikowanie irysów do 3 klas na podstawie 4 parametrów liczbowych.
-2. Problem klasyfikacji ręcznie pisanych cyfr **MNIST**, który już wcześniej omawialiśmy.
+1. **[Klasyfikacja irysów](https://en.wikipedia.org/wiki/Iris_flower_data_set)** — przykład problemu z tabelarycznymi danymi wejściowymi, który można rozwiązać za pomocą klasycznego uczenia maszynowego. Twoim celem będzie przypisanie irysów do 3 klas na podstawie 4 parametrów liczbowych.
+1. **MNIST** problem klasyfikacji odręcznie zapisanych cyfr, który widzieliśmy wcześniej.
 
-Wypróbuj różne architektury sieci, aby osiągnąć jak najlepszą dokładność.
+Wypróbuj różne architektury sieci, aby uzyskać jak najwyższą dokładność.
 
-## Notatnik startowy
+## Uruchamianie notatnika
 
-Rozpocznij laboratorium, otwierając [LabFrameworks.ipynb](../../../../../../lessons/3-NeuralNetworks/05-Frameworks/lab/LabFrameworks.ipynb)
+Rozpocznij laboratorium, otwierając [LabFrameworks.ipynb](LabFrameworks.ipynb)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy mieć na uwadze, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

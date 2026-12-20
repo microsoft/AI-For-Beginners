@@ -1,100 +1,106 @@
-# Autoencoders
+# Autoenkoder
 
-Semasa melatih CNN, salah satu masalahnya ialah kita memerlukan banyak data yang berlabel. Dalam kes klasifikasi imej, kita perlu memisahkan imej ke dalam kelas yang berbeza, yang memerlukan usaha manual.
+Semasa melatih CNN, salah satu masalahnya ialah kita memerlukan banyak data berlabel. Dalam kes pengelasan imej, kita perlu mengasingkan imej kepada kelas yang berbeza, dan ini memerlukan usaha manual.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/17)
+## [Kuiz prakuliah](https://ff-quizzes.netlify.app/en/ai/quiz/17)
 
-Namun, kita mungkin ingin menggunakan data mentah (tidak berlabel) untuk melatih pengekstrak ciri CNN, yang dipanggil **pembelajaran kendiri**. Sebagai ganti label, kita akan menggunakan imej latihan sebagai input dan output rangkaian. Idea utama **autoencoder** ialah kita akan mempunyai **rangkaian pengekod** yang menukar imej input kepada beberapa **ruang laten** (biasanya ia hanya vektor bersaiz lebih kecil), kemudian **rangkaian penyahkod**, yang bertujuan untuk membina semula imej asal.
+Namun, kita mungkin mahu menggunakan data mentah (tanpa label) untuk melatih pengekstrak ciri CNN, yang dikenali sebagai **pembelajaran terselia kendiri**. Daripada menggunakan label, kita akan menggunakan imej latihan sebagai input dan output rangkaian. Idea utama **autoenkoder** ialah kita akan mempunyai **rangkaian pengekod** yang menukarkan imej input kepada suatu **ruang pendam** (biasanya hanya vektor yang lebih kecil saiznya), kemudian **rangkaian penyahkod**, yang bertujuan membina semula imej asal.
 
-> ✅ [Autoencoder](https://wikipedia.org/wiki/Autoencoder) ialah "sejenis rangkaian neural tiruan yang digunakan untuk mempelajari pengekodan yang efisien daripada data tidak berlabel."
+> ✅ [autoenkoder](https://wikipedia.org/wiki/Autoencoder) ialah “sejenis rangkaian neural buatan yang digunakan untuk mempelajari pengekodan cekap bagi data tidak berlabel.”
 
-Oleh kerana kita melatih autoencoder untuk menangkap sebanyak mungkin maklumat daripada imej asal bagi tujuan pembinaan semula yang tepat, rangkaian cuba mencari **embedding** terbaik bagi imej input untuk menangkap maknanya.
+Oleh sebab kita melatih autoenkoder untuk menangkap sebanyak mungkin maklumat daripada imej asal demi pembinaan semula yang tepat, rangkaian ini cuba mencari **benaman** terbaik bagi imej input untuk menangkap maknanya.
 
-![AutoEncoder Diagram](../../../../../translated_images/ms/autoencoder_schema.5e6fc9ad98a5eb61.webp)
+![Rajah Autoenkoder](../../../../../translated_images/ms/autoencoder_schema.5e6fc9ad98a5eb61.webp)
 
-> Imej daripada [Keras blog](https://blog.keras.io/building-autoencoders-in-keras.html)
+> Imej daripada [blog Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
 
-## Senario Penggunaan Autoencoders
+## Senario penggunaan autoenkoder
 
-Walaupun membina semula imej asal tidak kelihatan berguna dengan sendirinya, terdapat beberapa senario di mana autoencoders sangat berguna:
+Walaupun membina semula imej asal mungkin tidak kelihatan berguna dengan sendirinya, terdapat beberapa senario yang menjadikan autoenkoder sangat berguna:
 
-* **Mengurangkan dimensi imej untuk visualisasi** atau **melatih embedding imej**. Biasanya autoencoders memberikan hasil yang lebih baik daripada PCA, kerana ia mengambil kira sifat spatial imej dan ciri hierarki.
-* **Menghilangkan bunyi**, iaitu menghapuskan bunyi daripada imej. Oleh kerana bunyi membawa banyak maklumat yang tidak berguna, autoencoder tidak dapat memuatkan semuanya ke dalam ruang laten yang agak kecil, dan oleh itu ia hanya menangkap bahagian penting imej. Semasa melatih penghilang bunyi, kita bermula dengan imej asal, dan menggunakan imej dengan bunyi yang ditambah secara tiruan sebagai input untuk autoencoder.
-* **Super-resolution**, meningkatkan resolusi imej. Kita bermula dengan imej beresolusi tinggi, dan menggunakan imej dengan resolusi lebih rendah sebagai input autoencoder.
-* **Model generatif**. Setelah kita melatih autoencoder, bahagian penyahkod boleh digunakan untuk mencipta objek baharu bermula daripada vektor laten rawak.
+* **Mengurangkan dimensi imej untuk visualisasi** atau **melatih benaman imej**. Biasanya, autoenkoder memberikan hasil yang lebih baik daripada PCA kerana ia mengambil kira sifat ruang imej dan ciri hierarki.
+* **Penyingkiran hingar**, iaitu membuang hingar daripada imej. Oleh sebab hingar membawa banyak maklumat yang tidak berguna, autoenkoder tidak dapat memuatkan semuanya ke dalam ruang pendam yang agak kecil, lalu hanya menangkap bahagian penting imej. Semasa melatih model penyahhingar, kita bermula dengan imej asal dan menggunakan imej yang ditambah hingar secara buatan sebagai input untuk autoenkoder.
+* **Peningkatan resolusi**, meningkatkan resolusi imej. Kita bermula dengan imej beresolusi tinggi dan menggunakan imej beresolusi lebih rendah sebagai input autoenkoder.
+* **Model generatif**. Setelah kita melatih autoenkoder, bahagian penyahkod boleh digunakan untuk mencipta objek baharu bermula daripada vektor pendam rawak.
 
-## Variational Autoencoders (VAE)
+## Autoenkoder Variasi (VAE)
 
-Autoencoder tradisional mengurangkan dimensi data input dengan cara tertentu, mengenal pasti ciri penting imej input. Walau bagaimanapun, vektor laten sering tidak masuk akal. Dalam erti kata lain, mengambil dataset MNIST sebagai contoh, mengenal pasti digit yang sepadan dengan vektor laten yang berbeza bukanlah tugas yang mudah, kerana vektor laten yang berdekatan tidak semestinya sepadan dengan digit yang sama.
+Autoenkoder tradisional mengurangkan dimensi data input dengan cara tertentu, sambil mengenal pasti ciri penting imej input. Walau bagaimanapun, vektor pendam selalunya tidak begitu bermakna. Dalam erti kata lain, jika kita mengambil set data MNIST sebagai contoh, bukan mudah untuk mengetahui digit yang sepadan dengan vektor pendam yang berbeza, kerana vektor pendam yang berdekatan tidak semestinya sepadan dengan digit yang sama.
 
-Sebaliknya, untuk melatih model *generatif* adalah lebih baik untuk mempunyai pemahaman tentang ruang laten. Idea ini membawa kita kepada **variational auto-encoder** (VAE).
+Sebaliknya, untuk melatih *generatif* model, kita perlu memahami ruang pendam. Idea ini membawa kita kepada **autoenkoder variasi** (VAE).
 
-VAE ialah autoencoder yang belajar untuk meramalkan *taburan statistik* parameter laten, yang dipanggil **taburan laten**. Sebagai contoh, kita mungkin mahu vektor laten diedarkan secara normal dengan beberapa min z<sub>mean</sub> dan sisihan piawai z<sub>sigma</sub> (kedua-dua min dan sisihan piawai adalah vektor dengan beberapa dimensi d). Pengekod dalam VAE belajar untuk meramalkan parameter tersebut, dan kemudian penyahkod mengambil vektor rawak daripada taburan ini untuk membina semula objek.
+VAE ialah autoenkoder yang belajar meramal *taburan statistik* parameter pendam, yang dipanggil **taburan pendam**. Sebagai contoh, kita mungkin mahu vektor pendam bertaburan secara normal dengan min z<sub>min</sub> dan sisihan piawai z<sub>sigma</sub> (min dan sisihan piawai kedua-duanya ialah vektor dengan dimensi d). Pengekod dalam VAE belajar meramal parameter tersebut, kemudian penyahkod mengambil vektor rawak daripada taburan ini untuk membina semula objek.
 
 Ringkasnya:
 
- * Daripada vektor input, kita meramalkan `z_mean` dan `z_log_sigma` (bukannya meramalkan sisihan piawai itu sendiri, kita meramalkan logaritmanya)
- * Kita mengambil sampel vektor `sample` daripada taburan N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
+ * Daripada vektor input, kita meramal `z_mean` dan `z_log_sigma` (bukannya meramal sisihan piawai itu sendiri, kita meramal logaritmanya)
+ * Kita mengambil sampel vektor `sample` daripada taburan N(z<sub>min</sub>,exp(z<sub>log\_sigma</sub>))
  * Penyahkod cuba menyahkod imej asal menggunakan `sample` sebagai vektor input
 
- <img src="../../../../../translated_images/ms/vae.464c465a5b6a9e25.webp" width="50%">
+ <img src="../../../../../translated_images/ms/vae.464c465a5b6a9e25.webp" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
-> Imej daripada [blog post ini](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) oleh Isaak Dykeman
+> Imej daripada [catatan blog ini](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) oleh Isaak Dykeman
 
-Variational auto-encoders menggunakan fungsi kehilangan kompleks yang terdiri daripada dua bahagian:
+Autoenkoder variasi menggunakan fungsi kehilangan kompleks yang terdiri daripada dua bahagian:
 
-* **Reconstruction loss** ialah fungsi kehilangan yang menunjukkan sejauh mana imej yang dibina semula hampir dengan sasaran (ia boleh menjadi Mean Squared Error, atau MSE). Ia adalah fungsi kehilangan yang sama seperti dalam autoencoders biasa.
-* **KL loss**, yang memastikan taburan pembolehubah laten kekal dekat dengan taburan normal. Ia berdasarkan konsep [Kullback-Leibler divergence](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) - metrik untuk menganggarkan sejauh mana dua taburan statistik serupa.
+* **Kehilangan pembinaan semula** ialah fungsi kehilangan yang menunjukkan sejauh mana imej yang dibina semula menghampiri imej sasaran (ia boleh berupa Ralat Kuasa Dua Min, atau MSE). Fungsi kehilangan ini sama seperti dalam autoenkoder biasa.
+* **Kehilangan KL**, yang memastikan taburan pemboleh ubah pendam kekal hampir dengan taburan normal. Ia berasaskan konsep [divergence Kullback-Leibler](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) - metrik untuk menganggarkan keserupaan antara dua taburan statistik.
 
-Satu kelebihan penting VAE ialah ia membolehkan kita menjana imej baharu dengan agak mudah, kerana kita tahu taburan mana yang perlu diambil sampel vektor laten. Sebagai contoh, jika kita melatih VAE dengan vektor laten 2D pada MNIST, kita boleh mengubah komponen vektor laten untuk mendapatkan digit yang berbeza:
+Satu kelebihan penting VAE ialah ia membolehkan kita menjana imej baharu dengan agak mudah, kerana kita mengetahui taburan untuk mengambil sampel vektor pendam. Sebagai contoh, jika kita melatih VAE dengan vektor pendam 2D pada MNIST, kita boleh mengubah komponen vektor pendam untuk mendapatkan digit yang berbeza:
 
 <img alt="vaemnist" src="../../../../../translated_images/ms/vaemnist.cab9e602dc08dc50.webp" width="50%"/>
 
 > Imej oleh [Dmitry Soshnikov](http://soshnikov.com)
 
-Perhatikan bagaimana imej bercampur antara satu sama lain, apabila kita mula mendapatkan vektor laten daripada bahagian yang berbeza dalam ruang parameter laten. Kita juga boleh memvisualisasikan ruang ini dalam 2D:
+Perhatikan bagaimana imej beralih antara satu sama lain apabila kita mula mengambil vektor pendam daripada bahagian ruang parameter pendam yang berbeza. Kita juga boleh menggambarkan ruang ini dalam 2D:
 
 <img alt="vaemnist cluster" src="../../../../../translated_images/ms/vaemnist-diag.694315f775d5d666.webp" width="50%"/> 
 
 > Imej oleh [Dmitry Soshnikov](http://soshnikov.com)
 
-## ✍️ Latihan: Autoencoders
+## ✍️ Latihan: Autoenkoder
 
-Pelajari lebih lanjut tentang autoencoders dalam notebook berikut:
+Ketahui lebih lanjut tentang autoenkoder dalam buku nota yang berkaitan ini:
 
-* [Autoencoders dalam TensorFlow](AutoencodersTF.ipynb)
-* [Autoencoders dalam PyTorch](AutoEncodersPyTorch.ipynb)
+* [Autoenkoder dalam TensorFlow](AutoencodersTF.ipynb)
+* [Autoenkoder dalam PyTorch](AutoEncodersPyTorch.ipynb)
 
-## Sifat Autoencoders
+Bahagian VAE dalam buku nota TensorFlow menggunakan API mod graf legasi dan tidak serasi dengan Keras 3. Untuk pelaksanaan terkini, gunakan [contoh VAE Keras](https://keras.io/examples/generative/vae/).
 
-* **Data Spesifik** - ia hanya berfungsi dengan baik dengan jenis imej yang telah dilatih. Sebagai contoh, jika kita melatih rangkaian super-resolution pada bunga, ia tidak akan berfungsi dengan baik pada potret. Ini kerana rangkaian boleh menghasilkan imej resolusi tinggi dengan mengambil butiran halus daripada ciri yang dipelajari daripada dataset latihan.
-* **Lossy** - imej yang dibina semula tidak sama dengan imej asal. Sifat kehilangan ditentukan oleh *fungsi kehilangan* yang digunakan semasa latihan.
+## Sifat Autoenkoder
+
+* **Khusus kepada data** - ia hanya berfungsi dengan baik pada jenis imej yang digunakan untuk melatihnya. Sebagai contoh, jika kita melatih rangkaian peningkatan resolusi menggunakan imej bunga, rangkaian itu tidak akan berfungsi dengan baik pada potret. Ini kerana rangkaian boleh menghasilkan imej beresolusi lebih tinggi dengan mengambil butiran halus daripada ciri yang dipelajari daripada set data latihan.
+* **Berloss** - imej yang dibina semula tidak sama dengan imej asal. Sifat kehilangan ditentukan oleh *fungsi kehilangan* yang digunakan semasa latihan
 * Berfungsi pada **data tidak berlabel**
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/18)
+## [Kuiz pascakelas](https://ff-quizzes.netlify.app/en/ai/quiz/18)
 
 ## Kesimpulan
 
-Dalam pelajaran ini, anda telah mempelajari pelbagai jenis autoencoders yang tersedia untuk saintis AI. Anda telah belajar cara membinanya, dan cara menggunakannya untuk membina semula imej. Anda juga telah mempelajari tentang VAE dan cara menggunakannya untuk menjana imej baharu.
+Dalam pelajaran ini, anda telah mempelajari pelbagai jenis autoenkoder yang tersedia kepada saintis AI. Anda telah mempelajari cara membinanya dan menggunakannya untuk membina semula imej. Anda juga telah mempelajari tentang VAE dan cara menggunakannya untuk menjana imej baharu.
 
 ## 🚀 Cabaran
 
-Dalam pelajaran ini, anda telah mempelajari tentang penggunaan autoencoders untuk imej. Tetapi ia juga boleh digunakan untuk muzik! Lihat projek Magenta [MusicVAE](https://magenta.tensorflow.org/music-vae), yang menggunakan autoencoders untuk belajar membina semula muzik. Lakukan beberapa [eksperimen](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) dengan perpustakaan ini untuk melihat apa yang boleh anda cipta.
+Dalam pelajaran ini, anda telah mempelajari penggunaan autoenkoder untuk imej. Namun, autoenkoder juga boleh digunakan untuk muzik! Lihat [MusicVAE](https://magenta.tensorflow.org/music-vae) projek Magenta, yang menggunakan autoenkoder untuk mempelajari cara membina semula muzik. Lakukan beberapa [eksperimen](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) dengan pustaka ini untuk melihat perkara yang boleh anda cipta.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Kuiz pascakelas](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Kajian & Pembelajaran Kendiri
+## Ulang Kaji & Pembelajaran Kendiri
 
-Sebagai rujukan, baca lebih lanjut tentang autoencoders dalam sumber berikut:
+Sebagai rujukan, baca lebih lanjut tentang autoenkoder dalam sumber berikut:
 
-* [Membina Autoencoders dalam Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
-* [Blog post di NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
-* [Variational Autoencoders Dijelaskan](https://kvfrans.com/variational-autoencoders-explained/)
-* [Conditional Variational Autoencoders](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
+* [Membina Autoenkoder dalam Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
+* [Catatan blog di NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
+* [Autoenkoder Variasi Diterangkan](https://kvfrans.com/variational-autoencoders-explained/)
+* [Autoenkoder Variasi Bersyarat](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
 
 ## Tugasan
 
-Di akhir [notebook ini menggunakan TensorFlow](AutoencodersTF.ipynb), anda akan menemui 'tugas' - gunakan ini sebagai tugasan anda.
+Pada penghujung [buku nota ini menggunakan TensorFlow](AutoencodersTF.ipynb), anda akan menemui satu 'tugasan' - gunakannya sebagai tugasan anda.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

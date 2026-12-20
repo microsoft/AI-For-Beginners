@@ -1,50 +1,51 @@
-# Evrişimsel Sinir Ağları
+# Evrişimli Sinir Ağları
 
-Daha önce sinir ağlarının görüntülerle oldukça iyi başa çıktığını görmüştük; hatta tek katmanlı bir algılayıcı bile MNIST veri setindeki el yazısı rakamları makul bir doğrulukla tanıyabiliyor. Ancak, MNIST veri seti oldukça özeldir ve tüm rakamlar görüntünün ortasına hizalanmıştır, bu da görevi daha basit hale getirir.
+Daha önce sinir ağlarının görüntülerle çalışmada oldukça başarılı olduğunu ve tek katmanlı bir algılayıcının bile MNIST veri kümesindeki el yazısı rakamları makul bir doğrulukla tanıyabildiğini görmüştük. Ancak MNIST veri kümesi oldukça özeldir ve tüm rakamlar görüntünün ortasında yer alır; bu da görevi kolaylaştırır.
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ai/quiz/13)
+## [Ders öncesi sınavı](https://ff-quizzes.netlify.app/en/ai/quiz/13)
 
-Gerçek hayatta, bir görüntüdeki nesneleri tam olarak nerede olduklarına bakmaksızın tanıyabilmek isteriz. Bilgisayarla görme, genel sınıflandırmadan farklıdır çünkü bir görüntüde belirli bir nesneyi bulmaya çalışırken, belirli **desenleri** ve bunların kombinasyonlarını arayarak görüntüyü tararız. Örneğin, bir kedi ararken önce yatay çizgiler arayabiliriz, bu çizgiler bıyıkları oluşturabilir ve ardından belirli bir bıyık kombinasyonu bize bunun bir kedi resmi olduğunu söyleyebilir. Belirli desenlerin göreceli konumu ve varlığı önemlidir, ancak görüntüdeki tam konumu önemli değildir.
+Gerçek hayatta, görüntüdeki tam konumlarından bağımsız olarak bir resimdeki nesneleri tanıyabilmek isteriz. Bilgisayarlı görü, genel sınıflandırmadan farklıdır; çünkü resimde belirli bir nesneyi bulmaya çalışırken, belirli bazı **örüntüleri** ve bunların birleşimlerini aramak için görüntüyü tararız. Örneğin, bir kedi ararken önce bıyıklarını oluşturabilecek yatay çizgileri arayabiliriz; ardından bıyıkların belirli bir birleşimi, bunun aslında bir kedi resmi olduğunu gösterebilir. Belirli örüntülerin göreli konumu ve varlığı önemlidir; görüntüdeki tam konumları değil.
 
-Desenleri çıkarmak için **evrişimsel filtreler** kavramını kullanacağız. Bildiğiniz gibi, bir görüntü 2D bir matris veya renk derinliği olan bir 3D tensör olarak temsil edilir. Bir filtre uygulamak, nispeten küçük bir **filtre çekirdeği** matrisini alıp, orijinal görüntüdeki her bir piksel için komşu noktalarla ağırlıklı ortalamayı hesaplamak anlamına gelir. Bunu, filtre çekirdeği matrisindeki ağırlıklara göre tüm pikselleri ortalayan küçük bir pencerenin tüm görüntü üzerinde kayması gibi düşünebiliriz.
+Örüntüleri çıkarmak için **evrişim filtreleri**. Bildiğiniz gibi, bir görüntü 2B matris veya renk derinliğine sahip 3B tensör olarak temsil edilir. Bir filtre uygulamak, nispeten küçük bir **filtre çekirdeği** matrisi alıp özgün görüntüdeki her piksel için komşu noktalarla ağırlıklı ortalamayı hesaplamak anlamına gelir. Bunu, görüntünün tamamı üzerinde kayan ve filtre çekirdeği matrisindeki ağırlıklara göre tüm piksellerin ortalamasını alan küçük bir pencere gibi düşünebiliriz.
 
 ![Dikey Kenar Filtresi](../../../../../translated_images/tr/filter-vert.b7148390ca0bc356.webp) | ![Yatay Kenar Filtresi](../../../../../translated_images/tr/filter-horiz.59b80ed4feb946ef.webp)
 ----|----
 
 > Görsel: Dmitry Soshnikov
 
-Örneğin, MNIST rakamlarına 3x3 boyutunda dikey kenar ve yatay kenar filtreleri uygularsak, orijinal görüntümüzde dikey ve yatay kenarların olduğu yerlerde vurgular (örneğin, yüksek değerler) elde edebiliriz. Bu nedenle, bu iki filtre "kenarları aramak" için kullanılabilir. Benzer şekilde, diğer düşük seviyeli desenleri aramak için farklı filtreler tasarlayabiliriz:
+Örneğin, MNIST rakamlarına 3x3 dikey ve yatay kenar filtreleri uygularsak, özgün görüntümüzde dikey ve yatay kenarların bulunduğu yerleri vurgulayabiliriz (ör. yüksek değerler) Bu nedenle bu iki filtre, kenarları "aramak" için kullanılabilir. Benzer şekilde, diğer düşük seviyeli örüntüleri aramak için farklı filtreler tasarlayabiliriz:
 
 <img src="../../../../../translated_images/tr/lmfilters.ea9e4868a82cf74c.webp" width="500" align="center"/>
 
+
 > Görsel: [Leung-Malik Filtre Bankası](https://www.robots.ox.ac.uk/~vgg/research/texclass/filters.html)
 
-Ancak, bazı desenleri çıkarmak için filtreleri manuel olarak tasarlayabileceğimiz gibi, ağı filtreleri otomatik olarak öğrenebilecek şekilde de tasarlayabiliriz. Bu, CNN'nin arkasındaki temel fikirlerden biridir.
+Ancak bazı örüntüleri elle çıkarmak için filtreler tasarlayabilsek de, örüntüleri otomatik olarak öğrenecek şekilde ağı da tasarlayabiliriz. CNN'nin ardındaki temel fikirlerden biri budur.
 
-## CNN'nin Temel Fikirleri
+## CNN'nin ardındaki temel fikirler
 
-CNN'lerin çalışma şekli şu önemli fikirlere dayanır:
+CNN'lerin çalışma biçimi aşağıdaki önemli fikirlere dayanır:
 
-* Evrişimsel filtreler desenleri çıkarabilir.
-* Ağı, filtrelerin otomatik olarak eğitileceği şekilde tasarlayabiliriz.
-* Aynı yaklaşımı yalnızca orijinal görüntüde değil, yüksek seviyeli özelliklerdeki desenleri bulmak için de kullanabiliriz. Böylece, CNN özellik çıkarımı, düşük seviyeli piksel kombinasyonlarından başlayarak, görüntü parçalarının daha yüksek seviyeli kombinasyonlarına kadar bir özellik hiyerarşisi üzerinde çalışır.
+* Evrişim filtreleri örüntüleri çıkarabilir
+* Filtrelerin otomatik olarak eğitileceği şekilde ağı tasarlayabiliriz
+* Aynı yaklaşımı, yalnızca özgün görüntüde değil, üst düzey özelliklerdeki örüntüleri bulmak için de kullanabiliriz. Böylece CNN özellik çıkarımı, düşük seviyeli piksel birleşimlerinden başlayıp görüntü parçalarının daha üst düzey birleşimlerine kadar uzanan bir özellik hiyerarşisi üzerinde çalışır.
 
 ![Hiyerarşik Özellik Çıkarımı](../../../../../translated_images/tr/FeatureExtractionCNN.d9b456cbdae7cb64.webp)
 
-> Görsel: [Hislop-Lynch'in bir makalesinden](https://www.semanticscholar.org/paper/Computer-vision-based-pedestrian-trajectory-Hislop-Lynch/26e6f74853fc9bbb7487b06dc2cf095d36c9021d), [araştırmalarına dayanarak](https://dl.acm.org/doi/abs/10.1145/1553374.1553453)
+> Görsel: [Hislop-Lynch'in bir makalesinden](https://www.semanticscholar.org/paper/Computer-vision-based-pedestrian-trajectory-Hislop-Lynch/26e6f74853fc9bbb7487b06dc2cf095d36c9021d), şu araştırmaya dayanmaktadır: [kendi araştırmaları](https://dl.acm.org/doi/abs/10.1145/1553374.1553453)
 
-## ✍️ Alıştırmalar: Evrişimsel Sinir Ağları
+## ✍️ Alıştırmalar: Evrişimli Sinir Ağları
 
-Evrişimsel sinir ağlarının nasıl çalıştığını ve eğitilebilir filtrelere nasıl ulaşabileceğimizi keşfetmeye devam edelim. Bunun için ilgili defterler üzerinde çalışabilirsiniz:
+İlgili not defterlerinde çalışarak evrişimli sinir ağlarının nasıl işlediğini ve eğitilebilir filtreleri nasıl elde edebileceğimizi incelemeye devam edelim:
 
-* [Evrişimsel Sinir Ağları - PyTorch](ConvNetsPyTorch.ipynb)
-* [Evrişimsel Sinir Ağları - TensorFlow](ConvNetsTF.ipynb)
+* [Evrişimli Sinir Ağları - PyTorch](ConvNetsPyTorch.ipynb)
+* [Evrişimli Sinir Ağları - TensorFlow](ConvNetsTF.ipynb)
 
 ## Piramit Mimarisi
 
-Görüntü işleme için kullanılan çoğu CNN, sözde piramit mimarisini takip eder. Orijinal görüntülere uygulanan ilk evrişim katmanı genellikle nispeten az sayıda filtreye (8-16) sahiptir ve bu filtreler yatay/dikey çizgiler gibi farklı piksel kombinasyonlarına karşılık gelir. Bir sonraki seviyede, ağın uzamsal boyutunu azaltır ve basit özelliklerin daha fazla olası kombinasyonuna karşılık gelen filtre sayısını artırırız. Her katmanda, son sınıflandırıcıya doğru ilerledikçe, görüntünün uzamsal boyutları azalır ve filtre sayısı artar.
+Görüntü işleme için kullanılan CNN'lerin çoğu, piramit mimarisi olarak adlandırılan yapıyı izler. Özgün görüntülere uygulanan ilk evrişim katmanında genellikle nispeten az sayıda filtre bulunur (8-16), bunlar yatay gibi farklı piksel birleşimlerine karşılık gelir/ve çizgilerin dikey yönlerine. Bir sonraki seviyede ağın uzamsal boyutunu azaltır, basit özelliklerin daha fazla olası birleşimine karşılık gelen filtre sayısını artırırız. Her katmanda son sınıflandırıcıya doğru ilerlerken görüntünün uzamsal boyutları küçülür ve filtre sayısı artar.
 
-Örneğin, 2014 yılında ImageNet'in ilk 5 sınıflandırmasında %92.7 doğruluk elde eden VGG-16 ağının mimarisine bakalım:
+Örnek olarak, 2014'te ImageNet'in ilk 5 sınıflandırmasında %92,7 doğruluk elde eden VGG-16 ağının mimarisine bakalım:
 
 ![ImageNet Katmanları](../../../../../translated_images/tr/vgg-16-arch1.d901a5583b3a51ba.webp)
 
@@ -54,7 +55,11 @@ Görüntü işleme için kullanılan çoğu CNN, sözde piramit mimarisini takip
 
 ## En İyi Bilinen CNN Mimarileri
 
-[En iyi bilinen CNN mimarileri hakkında çalışmaya devam edin](CNN_Architectures.md)
+[En iyi bilinen CNN mimarileri hakkındaki çalışmanıza devam edin](CNN_Architectures.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

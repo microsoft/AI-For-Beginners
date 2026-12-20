@@ -1,38 +1,35 @@
-# Đóng góp bằng cách dịch các bài học
+# Bản dịch
 
-Chúng tôi hoan nghênh các bản dịch cho các bài học trong chương trình giảng dạy này!
+Tất cả bản dịch của AI for Beginners đều được tự động hoàn thành bởi [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) từ nguồn tiếng Anh. Không có người dịch thủ công các bài học trong kho lưu trữ này.
 
-## Hướng dẫn
+## Vui lòng không chỉnh sửa thủ công
 
-Trong mỗi thư mục bài học và thư mục giới thiệu bài học đều có các tệp markdown đã được dịch.
+Không tạo, chỉnh sửa, đổi tên, di chuyển hoặc xóa tệp ở những vị trí này:
 
-> Lưu ý, vui lòng không dịch bất kỳ đoạn mã nào trong các tệp mẫu mã; những thứ duy nhất cần dịch là README, bài tập, và các câu đố. Cảm ơn!
+- `translations/` và `translated_images/` tại thư mục gốc của kho lưu trữ.
+- Bất kỳ thư mục nào khác có tên `translations`, bao gồm `etc/quiz-app/src/assets/translations/`. Thư mục đó cũng chứa dữ liệu câu đố tiếng Anh được tạo tự động.
+- Bất kỳ tệp nào có tên chứa mã ngôn ngữ, chẳng hạn như `README.ja.md`.
 
-Các tệp đã dịch nên tuân theo quy tắc đặt tên sau:
+Trình dịch tạo lại các tệp này từ nguồn tiếng Anh, vì vậy mọi chỉnh sửa thủ công sẽ bị ghi đè và các ngôn ngữ sẽ dần khác biệt. Một yêu cầu kéo có thay đổi các tệp này sẽ bị đóng và dẫn đến trang này.
 
-**README._[language]_.md**
+## Thay vào đó, hãy làm gì
 
-trong đó _[language]_ là viết tắt hai chữ cái của ngôn ngữ theo tiêu chuẩn ISO 639-1 (ví dụ: `README.es.md` cho tiếng Tây Ban Nha và `README.nl.md` cho tiếng Hà Lan).
+| Bạn tìm thấy | Việc cần làm |
+|---|---|
+| Lỗi trong bài học, sổ tay, bài tập hoặc câu hỏi trắc nghiệm tiếng Anh | Sửa nguồn tiếng Anh bằng một yêu cầu kéo tại đây. Các bản dịch sẽ tự động cập nhật. Xem [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Cách diễn đạt sai hoặc không tự nhiên, định dạng bị lỗi hoặc văn bản chưa được dịch trong một ngôn ngữ | Mở sự cố trong [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) và sử dụng biểu mẫu **Phản hồi bản dịch** . |
+| Yêu cầu thêm ngôn ngữ | Mở sự cố trong Azure/co-op-translator và sử dụng biểu mẫu **Yêu cầu hỗ trợ ngôn ngữ** . Các [ngôn ngữ được hỗ trợ](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) được liệt kê tại đó. |
+| Câu đố trong ứng dụng câu đố hiển thị sai hoặc đã lỗi thời | Chỉnh sửa nguồn tiếng Anh `etc/quiz-src/questions-en.txt` và nêu điều đó trong yêu cầu kéo để người bảo trì có thể tạo lại dữ liệu câu đố. |
 
-**assignment._[language]_.md**
+## Tải khóa học xuống mà không có bản dịch
 
-Tương tự như README, vui lòng dịch cả các bài tập.
+Bản dịch chiếm phần lớn tệp trong kho lưu trữ này. Để sao chép mà không có chúng, hãy dùng sparse checkout trong mục "Hỗ trợ đa ngôn ngữ" của [README](../README.md).
 
-**Câu đố**
-
-1. Thêm bản dịch của bạn vào ứng dụng câu đố bằng cách thêm một tệp tại đây: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, với quy tắc đặt tên phù hợp (en.json, fr.json). **Vui lòng không bản địa hóa các từ 'true' hoặc 'false'. Cảm ơn!**
-
-2. Thêm mã ngôn ngữ của bạn vào menu thả xuống trong tệp App.vue của ứng dụng câu đố.
-
-3. Chỉnh sửa [tệp index.js của bản dịch](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) trong ứng dụng câu đố để thêm ngôn ngữ của bạn.
-
-4. Cuối cùng, chỉnh sửa TẤT CẢ các liên kết câu đố trong các tệp README.md đã dịch của bạn để trỏ trực tiếp đến câu đố đã dịch của bạn: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 trở thành https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**CẢM ƠN**
-
-Chúng tôi thực sự trân trọng nỗ lực của bạn!
+Cảm ơn bạn đã giúp đỡ tất cả người học, bằng mọi ngôn ngữ.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

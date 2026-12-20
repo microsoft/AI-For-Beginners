@@ -1,107 +1,107 @@
-# Bilgi Temsili ve Uzman Sistemler
+# Bilgi Temsili ve Uzman Sistemleri
 
-![Sembolik AI içeriğinin özeti](../../../../translated_images/tr/ai-symbolic.715a30cb610411a6.webp)
+![Sembolik Yapay Zekâ içeriğinin özeti](../../../../translated_images/tr/ai-symbolic.715a30cb610411a6.webp)
 
-> Sketchnote [Tomomi Imura](https://twitter.com/girlie_mac) tarafından
+> Çizim: [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Yapay zekâ arayışı, insanların dünyayı anladığı gibi anlamak için bilgi arayışına dayanır. Peki bunu nasıl yapabilirsiniz?
+Yapay zekâ arayışı, dünyayı insanlarınkine benzer biçimde anlamlandırmak için bilgi arayışına dayanır. Peki bunu nasıl yapabilirsiniz?
 
-## [Ön-ders sınavı](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-AI'nin ilk dönemlerinde, akıllı sistemler yaratmaya yönelik yukarıdan aşağı yaklaşımı (önceki derste tartışılmıştır) popülerdi. Fikir, bilgiyi insanlardan makine tarafından okunabilir bir forma çıkarıp, ardından bunu otomatik problem çözmede kullanmaktı. Bu yaklaşım iki büyük fikre dayanıyordu:
+Yapay zekânın ilk dönemlerinde, akıllı sistemler oluşturmaya yönelik yukarıdan aşağıya yaklaşım (önceki derste ele alınan) popülerdi. Buradaki fikir, insanlardaki bilgiyi makine tarafından okunabilir bir biçime aktarmak ve ardından bu bilgiyi sorunları otomatik olarak çözmek için kullanmaktı. Bu yaklaşım iki büyük fikre dayanıyordu:
 
 * Bilgi Temsili
 * Akıl Yürütme
 
 ## Bilgi Temsili
 
-Sembolik AI'deki önemli kavramlardan biri **bilgidir**. Bilgiyi *bilgi* veya *veri* den ayırmak önemlidir. Örneğin, kitapların bilgi içerdiği söylenebilir, çünkü kitaplar çalışılarak uzman olunur. Ancak kitapların içinde aslında *veri* vardır ve kitapları okuyup bu veriyi dünya modelimize entegre ederek bu veriyi bilgiye dönüştürürüz.
+Sembolik Yapay Zekâdaki önemli kavramlardan biri **bilgidir**. Bilgiyi şunlardan ayırmak önemlidir: *enformasyon* veya *veri*. Örneğin, kitapların bilgi içerdiği söylenebilir; çünkü kitapları inceleyerek uzmanlaşabilirsiniz. Ancak kitapların içerdiği şey aslında *veri*, olarak adlandırılır; kitapları okuyup bu veriyi dünya modelimize entegre ederek veriyi bilgiye dönüştürürüz.
 
-> ✅ **Bilgi**, kafamızda bulunan ve dünyayı anlama biçimimizi temsil eden bir şeydir. Edinilmesi, aldığımız bilgiler parçasını aktif olarak dünya modelimize entegre eden aktif bir **öğrenme** süreciyle olur.
+> ✅ **Bilgi** zihnimizde bulunan ve dünyayı nasıl anladığımızı temsil eden bir şeydir. Bilgiyi, aldığımız enformasyon parçalarını dünyaya ilişkin etkin modelimize entegre eden bir **öğrenme** süreciyle etkin biçimde ediniriz.
 
-Çoğu zaman bilgiyi kesin tanımlamayız, ancak [DIKW Piramidi](https://en.wikipedia.org/wiki/DIKW_pyramid) kullanarak diğer ilgili kavramlarla ilişkilendiririz. İçerisinde şu kavramlar vardır:
+Çoğunlukla bilgiyi kesin olarak tanımlamayız; ancak onu, aşağıdaki gibi ilişkili başka kavramlarla bağlantılandırırız: [DIKW Piramidi](https://en.wikipedia.org/wiki/DIKW_pyramid). Bu piramit şu kavramları içerir:
 
-* **Veri**, yazılı metin veya sözcükler gibi fiziksel ortamda temsil edilen bir şeydir. Veri, insanlardan bağımsız olarak var olur ve insanlar arasında aktarılabilir.
-* **Bilgi**, veriyi kafamızda nasıl yorumladığımızdır. Örneğin, *bilgisayar* kelimesini duyduğumuzda ne olduğunu anlarız.
-* **Bilgi** ise bilgilerin dünya modelimize entegre edilmesidir. Örneğin, bilgisayarın ne olduğunu öğrendiğimizde, nasıl çalıştığı, fiyatı ve kullanım alanları hakkındaki fikirlerimiz oluşur. Bu ağ biçimindeki ilişkili kavramlar bizim bilgimizi oluşturur.
-* **Bilgelik**, dünyayı anlama düzeyimizde bir üst basamaktır ve *meta-bilgi*yi temsil eder, yani bilginin nasıl ve ne zaman kullanılacağına dair bir kavrayıştır.
+* **Veri** yazılı metin veya konuşulan sözcükler gibi fiziksel ortamlarda temsil edilen bir şeydir. Veri insanlardan bağımsız olarak var olur ve insanlar arasında aktarılabilir.
+* **Enformasyon** veriyi zihnimizde yorumlama biçimimizdir. Örneğin, şu sözcüğü duyduğumuzda: *bilgisayar*, ne olduğuna dair bir anlayışımız olur.
+* **Bilgi** enformasyonun dünya modelimize entegre edilmesidir. Örneğin, bilgisayarın ne olduğunu öğrendiğimizde nasıl çalıştığı, ne kadara mal olduğu ve ne amaçla kullanılabileceği hakkında fikir edinmeye başlarız. Birbiriyle ilişkili bu kavramlar ağı bilgimizi oluşturur.
+* **Bilgelik** dünyayı anlama düzeyimizin bir üst basamağıdır ve *üst bilgiyi*, yani bilginin nasıl ve ne zaman kullanılması gerektiğine ilişkin bir kavrayışı temsil eder.
 
-<img src="../../../../translated_images/tr/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/tr/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
-*Görsel [Vikipedi'den](https://commons.wikimedia.org/w/index.php?curid=37705247), By Longlivetheux - Own work, CC BY-SA 4.0*
+*Görsel [Wikipedia'dan](https://commons.wikimedia.org/w/index.php?curid=37705247), Longlivetheux tarafından — Özgün çalışma, CC BY-SA 4.0*
 
-Böylece, **bilgi temsili** problemi, bilgiyi otomatik olarak kullanılabilir hale getirmek için bilgisayar içinde etkili bir şekilde veri formunda temsil etme yollarını bulmaktır. Bu bir spektrum olarak görülebilir:
+Dolayısıyla, **bilgi temsilinin** sorunu, bilgiyi bir bilgisayar içinde veri biçiminde temsil ederek otomatik olarak kullanılmasını sağlayacak etkili bir yol bulmaktır. Bu, bir yelpaze olarak düşünülebilir:
 
-![Bilgi temsili spektrumu](../../../../translated_images/tr/knowledge-spectrum.b60df631852c0217.webp)
+![Bilgi temsili yelpazesi](../../../../translated_images/tr/knowledge-spectrum.b60df631852c0217.webp)
 
-> Görsel [Dmitry Soshnikov](http://soshnikov.com) tarafından
+> Görsel: [Dmitry Soshnikov](http://soshnikov.com)
 
-* Solda, bilgisayarlar tarafından etkili biçimde kullanılabilen çok basit bilgi temsili türleri vardır. En basiti, bilgi bir bilgisayar programı tarafından temsil edildiğinde algoritmadır. Ancak bu, esnek olmadığı için bilginin temsilinde en iyi yol değildir. Kafamızdaki bilgi çoğunlukla algoritmik değildir.
-* Sağda ise doğal metin gibi temsiller vardır. Bu en güçlüdür, ancak otomatik akıl yürütme için kullanılamaz.
+* Sol tarafta, bilgisayarlar tarafından etkili biçimde kullanılabilen çok basit bilgi temsili türleri bulunur. En basiti algoritmik temsildir; bu yöntemde bilgi bir bilgisayar programıyla temsil edilir. Ancak bu, bilgiyi temsil etmenin en iyi yolu değildir; çünkü esnek değildir. Zihnimizdeki bilgi çoğu zaman algoritmik değildir.
+* Sağ tarafta ise doğal metin gibi temsiller bulunur. Bunlar en güçlü temsillerdir, ancak otomatik akıl yürütmede kullanılamazlar.
 
-> ✅ Bir dakika düşünün, bilginizi kafanızda nasıl temsil ediyor ve notlara dönüştürüyorsunuz. Hafızada kalmayı desteklemek için sizin için iyi çalışan özel bir format var mı?
+> ✅ Zihninizdeki bilgiyi nasıl temsil ettiğinizi ve bunu notlara nasıl dönüştürdüğünüzü düşünmek için bir dakika ayırın. Bilgiyi akılda tutmanıza yardımcı olan belirli bir biçim var mı?
 
-## Bilgisayar Bilgi Temsillerinin Sınıflandırılması
+## Bilgisayar Bilgisi Temsillerini Sınıflandırma
 
-Farklı bilgisayar bilgi temsili yöntemleri şu kategorilere ayrılabilir:
+Bilgisayar bilgisini temsil etmeye yönelik farklı yöntemleri şu kategorilerde sınıflandırabiliriz:
 
-* **Ağ temsilleri**, kafamızda ilişkili kavramların bir ağ olarak var olduğu gerçeğine dayanır. Aynı ağları bilgisayar içinde, bir grafik olarak, yani **anlamsal ağ** olarak yeniden oluşturabiliriz.
+* **Ağ temsilleri** zihnimizde birbiriyle ilişkili kavramlardan oluşan bir ağ bulunduğu gerçeğine dayanır. Aynı ağları bilgisayarda bir çizge olarak yeniden oluşturmaya çalışabiliriz; buna **anlamsal ağ**.
 
-1. **Nesne-Özellik-Değer üçlüleri** veya **özellik-değer çiftleri**. Bir grafik bilgisayarda düğüm ve kenar listesi olarak temsil edilebildiğinden, anlamsal ağı, nesneler, özellikler ve değerlerden oluşan üçlük listesi şeklinde temsil edebiliriz. Örneğin, programlama dilleri hakkında şu üçlüleri oluşturabiliriz:
+1. **Nesne-Öznitelik-Değer üçlüleri** veya **öznitelik-değer çiftleri**. Bir çizge bilgisayarda düğüm ve kenar listesi olarak temsil edilebildiğinden, anlamsal ağı nesneleri, öznitelikleri ve değerleri içeren bir üçlüler listesiyle temsil edebiliriz. Örneğin, programlama dilleri hakkında şu üçlüleri oluşturabiliriz:
 
-Nesne | Özellik | Değer
--------|---------|------
-Python | is | Untyped-Language
-Python | invented-by | Guido van Rossum
-Python | block-syntax | indentation
-Untyped-Language | doesn't have | type definitions
+Nesne | Öznitelik | Değer
+-------|-----------|------
+Python | türüdür | Dinamik-Tipli-Dil
+Python | geliştiren | Guido van Rossum
+Python | blok-sözdizimi | girinti
+Dinamik-Tipli-Dil | ilişkilendirir | türleri çalışma zamanında değerlerle
 
-> ✅ Üçlüklerin diğer bilgi türlerini temsil etmek için nasıl kullanılabileceğini düşünün.
+> ✅ Üçlülerin başka türde bilgileri temsil etmek için nasıl kullanılabileceğini düşünün.
 
-2. **Hiyerarşik temsiller**, kafamızda nesnelerin hiyerarşisini sık oluşturduğumuzu vurgular. Örneğin, kanaryanın bir kuş olduğunu ve tüm kuşların kanatları olduğunu biliriz. Kanaryanın genellikle hangi renkte olduğunu ve uçuş hızını da az çok biliyoruz.
+2. **Hiyerarşik temsiller** zihnimizde çoğunlukla nesneler arasında bir hiyerarşi oluşturduğumuz gerçeğini vurgular. Örneğin, kanaryanın bir kuş olduğunu ve tüm kuşların kanatları bulunduğunu biliriz. Ayrıca kanaryanın genellikle ne renk olduğu ve uçuş hızının ne olduğu hakkında da bir fikrimiz vardır.
 
-   - **Çerçeve (frame) temsili**, her nesne veya nesne sınıfını **slot** (yuva) içeren bir **çerçeve** olarak temsil eder. Slotlar olası varsayılan değerler, değer kısıtlamaları ya da bir slotun değerini almak için çağrılabilecek prosedürler içerebilir. Tüm çerçeveler nesne yönelimli programlama dillerindeki nesne hiyerarşisine benzer bir hiyerarşi oluşturur.
-   - **Senaryolar (scenarios)**, zaman içinde gelişebilecek karmaşık durumları temsil eden özel tip çerçevelerdir.
+   - **Çerçeve temsili** her nesnenin veya nesne sınıfının bir **çerçeve** olarak temsil edilmesine dayanır; bu çerçeve **yuvalar**. içerir. Yuvaların olası varsayılan değerleri, değer kısıtlamaları veya bir yuvanın değerini elde etmek için çağrılabilen saklı yordamları olabilir. Tüm çerçeveler, nesne yönelimli programlama dillerindeki nesne hiyerarşisine benzer bir hiyerarşi oluşturur.
+   - **Senaryolar** zaman içinde gelişebilen karmaşık durumları temsil eden özel çerçeve türleridir.
 
 **Python**
 
-Slot | Değer | Varsayılan Değer | Aralık |
------|-------|------------------|--------|
-Name | Python | | |
-Is-A | Untyped-Language | | |
-Variable Case | | CamelCase | |
-Program Length | | | 5-5000 satır |
-Block Syntax | Indent | | |
+Yuva | Değer | Varsayılan değer | Aralık |
+-----|-------|---------------|----------|
+Ad | Python | | |
+Türüdür | Dinamik-Tipli-Dil | | |
+Değişken Yazımı | | CamelCase | |
+Program Uzunluğu | | | 5-5000 satır |
+Blok Sözdizimi | Girinti | | |
 
-3. **Prosedürel temsiller**, belirli bir koşul gerçekleştiğinde yürütülebilen eylemler listesini kullanarak bilgiyi temsil eder.
-   - Üretim kuralları, sonuç çıkarmamızı sağlayan if-then ifadeleridir. Örneğin, bir doktorun kuralı şöyle olabilir: **EĞER** hastada yüksek ateş **VEYA** kan testinde yüksek C-reaktif protein seviyesi varsa **O HALDE** inflamasyonu vardır. Koşullardan biri karşılandığında inflamasyon hakkında karar veririz ve bunu sonraki akıl yürütmede kullanırız.
-   - Algoritmalar prosedürel temsillerin bir başka şekli olarak kabul edilebilir, fakat bilgi tabanlı sistemlerde neredeyse hiç doğrudan kullanılmazlar.
+3. **Yordamsal temsiller** belirli bir koşul gerçekleştiğinde yürütülebilecek eylemler listesini kullanarak bilgiyi temsil etmeye dayanır.
+   - Üretim kuralları, sonuç çıkarmamızı sağlayan eğer-o hâlde ifadeleridir. Örneğin, basit bir kural şöyle diyebilir: **EĞER** bir hayvanın tüyleri varsa **O HÂLDE** onu kuş olarak sınıflandır. Gerçek dünyadaki kuralların genellikle istisnaları vardır; bu nedenle bir sistem bu kurallara dayanmadan önce uzmanların kuralları gözden geçirmesi gerekir.
+   - Algoritmalar, yordamsal temsilin başka bir biçimi olarak kabul edilebilir; ancak bilgi tabanlı sistemlerde neredeyse hiçbir zaman doğrudan kullanılmazlar.
 
-4. **Mantık**, evrensel insan bilgisini temsil etmenin bir yolu olarak Aristoteles tarafından önerilmiştir.
-   - Önerme Mantığı hesaplanabilir olmayacak kadar zengindir, bu nedenle genellikle Prolog'ta kullanılan Horn kuralı gibi bir alt kümesi kullanılır.
-   - Betimleyici Mantık, *anlamsal web* gibi dağıtık bilgi temsillerinde nesne hiyerarşilerini temsil etmek ve akıl yürütmek için kullanılan mantıksal sistemler ailesidir.
+4. **Mantık** evrensel insan bilgisini temsil etmenin bir yolu olarak ilk kez Aristoteles tarafından ortaya atılmıştır.
+   - Matematiksel bir kuram olarak Yüklem Mantığı hesaplanabilir olamayacak kadar kapsamlıdır; bu nedenle genellikle Prolog'da kullanılan Horn tümceleri gibi bir alt kümesi kullanılır.
+   - Betimleme Mantığı, nesne hiyerarşilerini ve aşağıdaki gibi dağıtık bilgi temsillerini temsil etmek ve bunlar hakkında akıl yürütmek için kullanılan mantıksal sistemler ailesidir: *semantik web*.
 
 ## Uzman Sistemler
 
-Sembolik AI'nin erken başarılarından biri olan **uzman sistemler**, sınırlı problem alanında bir uzman gibi davranmak üzere tasarlanmış bilgisayar sistemleridir. Bir veya daha fazla insan uzmandan çıkartılmış bir **bilgi tabanına** dayanır ve bunun üzerinde bazı akıl yürütme yapan bir **çıkarım motoruna** sahiptir.
+Sembolik yapay zekânın ilk başarılarından biri, sözde **uzman sistemler** - sınırlı bir problem alanında uzman gibi davranmak üzere tasarlanmış bilgisayar sistemleri. Bunlar, bir **bilgi tabanına** dayanıyordu; bu bilgi tabanı bir veya daha fazla insan uzmandan çıkarılmıştı ve bir **çıkarım motoru** bu bilgi tabanı üzerinde akıl yürütme işlemleri gerçekleştiriyordu.
 
 ![İnsan Mimarisi](../../../../translated_images/tr/arch-human.5d4d35f1bba3ab1c.webp) | ![Bilgi Tabanlı Sistem](../../../../translated_images/tr/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-İnsan sinir sisteminin sadeleştirilmiş yapısı | Bilgi tabanlı sistem mimarisi
+İnsan sinir sisteminin basitleştirilmiş yapısı | Bilgi tabanlı bir sistemin mimarisi
 
-Uzman sistemler, kısa dönem ve uzun dönem bellek içeren insan akıl yürütme sistemine benzer şekilde inşa edilir. Benzer şekilde bilgi tabanlı sistemlerde şu bileşenler ayırt edilir:
+Uzman sistemler, ... içeren insan akıl yürütme sistemi gibi kurulur: **kısa süreli bellek** ve **uzun süreli bellek**. Benzer şekilde, bilgi tabanlı sistemlerde şu bileşenleri ayırt ederiz:
 
-* **Problem belleği**: Şu anda çözülen problem hakkında bilgi içerir, örneğin hastanın sıcaklığı veya tansiyonu, inflamasyon durumu vb. Bu bilgi **statik bilgi** olarak da adlandırılır, çünkü problem hakkında şu anda bildiklerimizin anlık bir görüntüsünü yani *problem durumu*nu içerir.
-* **Bilgi tabanı**: Problem alanı hakkında uzun dönem bilgiyi temsil eder. İnsan uzmanlardan elle çıkarılır ve danışmanlıktan danışmanlığa değişmez. Bir problem durumu üzerinden diğerine geçişi sağladığı için **dinamik bilgi** olarak da adlandırılır.
-* **Çıkarım motoru**: Problem durum uzayında arama sürecini yönetir, gerektiğinde kullanıcıdan sorular sorar. Her duruma uygulanacak doğru kuralları bulmaktan sorumludur.
+* **Problem belleği**: o anda çözümlenmekte olan probleme ilişkin bilgileri içerir; örneğin hastanın sıcaklığı veya kan basıncı, iltihabı olup olmadığı vb. Bu bilgiye ayrıca **statik bilgi**, denir; çünkü problem hakkında şu anda bildiklerimizin, sözde *problem durumu*.
+* **Bilgi tabanı**: bir problem alanına ilişkin uzun vadeli bilgiyi temsil eder. İnsan uzmanlardan elle çıkarılır ve danışmadan danışmaya değişmez. Bir problem durumundan diğerine geçmemizi sağladığı için buna ayrıca **dinamik bilgi**.
+* **Çıkarım motoru**: problem durumları uzayında arama sürecinin tamamını yönetir ve gerektiğinde kullanıcıya sorular sorar. Ayrıca her durum için uygulanacak doğru kuralları bulmaktan da sorumludur.
 
-Örnek olarak, bir hayvanın fiziksel özelliklerine dayanarak tanımlandığı aşağıdaki uzman sistemi düşünelim:
+Örnek olarak, fiziksel özelliklerine bakarak bir hayvanı belirleyen şu uzman sistemi ele alalım:
 
-![VEYA-VE ağacı](../../../../translated_images/tr/AND-OR-Tree.5592d2c70187f283.webp)
+![VE-VEYA Ağacı](../../../../translated_images/tr/AND-OR-Tree.5592d2c70187f283.webp)
 
-> Görsel [Dmitry Soshnikov](http://soshnikov.com) tarafından
+> Görsel: [Dmitry Soshnikov](http://soshnikov.com)
 
-Bu diyagram **AND-OR ağacı** olarak adlandırılır, üretim kurallarının grafiksel temsilidir. Uzmandan bilgi çıkarırken başta bunu çizmek faydalıdır. Bilgiyi bilgisayarda temsil etmek için kurallar kullanmak daha uygundur:
+Bu diyagrama **VE-VEYA ağacı**, denir ve bu, bir dizi üretim kuralının grafiksel gösterimidir. Ağacın çizilmesi, uzmandan bilgi çıkarma sürecinin başlangıcında yararlıdır. Bilgiyi bilgisayarda temsil etmek için kuralları kullanmak daha uygundur:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-Daha ileri bakarsanız, kuralın sol tarafındaki her koşul ve eylem aslında nesne-özellik-değer (OÖD) üçlüleridir. **Çalışma belleği**, şu anda çözülen probleme ilişkin OÖD üçlülerini içerir. Bir **kural motoru**, koşul karşılanan kuralları arar ve uygular, çalışma belleğine yeni bir üçlü ekler.
+Kuralın sol tarafındaki her koşulun ve eylemin temelde nesne-öznitelik-değer (OAV) üçlülerinden oluştuğunu fark edebilirsiniz. **Çalışma belleği** o anda çözümlenmekte olan probleme karşılık gelen OAV üçlüleri kümesini içerir. Bir **kural motoru** koşulu sağlanan kuralları arar ve bunları uygulayarak çalışma belleğine yeni bir üçlü ekler.
 
-> ✅ Kendi sevdiğiniz konuda bir AND-OR ağacı yazın!
+> ✅ Sevdiğiniz bir konuda kendi VE-VEYA ağacınızı çizin!
 
-### İleriye ve Geriye Çıkarım
+### İleri ve Geri Çıkarım
 
-Yukarıda açıklanan süreç **ileri çıkarım** olarak adlandırılır. Çalışma belleğinde mevcut olan problem hakkındaki bazı başlangıç verileri ile başlar ve şu akıl yürütme döngüsünü uygular:
+Yukarıda açıklanan sürece **ileri çıkarım**. denir. Çalışma belleğinde probleme ilişkin bazı başlangıç verileriyle başlar ve ardından şu akıl yürütme döngüsünü yürütür:
 
-1. Hedef özellik çalışma belleğinde varsa - dur ve sonucu ver
-2. Koşulu şimdi karşılanan tüm kuralları ara - **çakışma kümesi** oluştur
-3. **Çakışma çözümü** yap - bu adımda uygulanacak bir kural seç. Farklı çakışma çözüm stratejileri olabilir:
-   - Bilgi tabanındaki ilk uygulanabilir kuralı seç
-   - Rastgele bir kural seç
-   - *Daha spesifik* bir kural seç, yani sol taraftaki (LHS) en çok koşulu karşılayan
-4. Seçilen kuralı uygula ve probleme yeni bir bilgi ekle
-5. 1. adıma dön
+1. Hedef öznitelik çalışma belleğinde varsa durun ve sonucu verin
+2. Koşulu şu anda sağlanan tüm kuralları bulun ve **bir çatışma kümesi** elde edin.
+3. Uygulayın **çatışma çözümlemesi** - bu adımda yürütülecek bir kural seçin. Farklı çatışma çözümleme stratejileri olabilir:
+   - Bilgi tabanında uygulanabilir ilk kuralı seçin
+   - Rastgele bir kural seçin
+   - Bir *daha özel* kural seçin; yani “sol tarafındaki” en fazla koşulu karşılayan kuralı (LHS)
+4. Seçilen kuralı uygulayın ve problem durumuna yeni bir bilgi parçası ekleyin
+5. 1&#46; adımdan tekrarlayın&#46;
 
-Ancak bazen, problem hakkında bilgimizin boş olduğu durumlarda başlayıp, bizi sonuca ulaştıracak soruları sormak isteyebiliriz. Örneğin tıbbi tanı koyarken, hastayı teşhis etmeye başlamadan önce tüm testleri yapmayız. Karar verilmesi gereken zamanda testleri yaparız.
+Ancak bazı durumlarda, sorun hakkında hiçbir ön bilgiye sahip olmadan başlayıp sonuca ulaşmamıza yardımcı olacak sorular sormak isteyebiliriz&#46; Örneğin tıbbi teşhis koyarken, hastayı teşhis etmeye başlamadan önce genellikle tüm tıbbi analizleri yapmayız&#46; Bunun yerine, bir karar vermemiz gerektiğinde analizler yapmayı tercih ederiz&#46;
 
-Bu süreç **geri çıkarım** kullanılarak modellenebilir. Bu süreç, aradığımız özellik değeri olan **hedef** tarafından yönlendirilir:
+Bu süreç **geriye dönük çıkarım**. Süreci yönlendiren **hedef** tir &#45; bulmaya çalıştığımız öznitelik değeri&#58;
 
-1. Hedef değerini verebilecek tüm kuralları seç (örneğin hedef sağ tarafta (RHS), bir çakışma kümemiz var)
-1. Bu özellik için kural yoksa veya kullanıcıdan değer istenmesi gerektiği söyleniyorsa - kullanıcıdan sor, yoksa:
-1. Çakışma çözüm stratejisini kullanarak bir kural seç - bunu *varsayım* (hipotez) olarak kullanacağız
-1. Kuralın sol tarafındaki tüm özellikler için süreci yinele, onları da hedef olarak kanıtlamaya çalış
-1. Eğer süreç başarısız olursa - 3. adımda başka kural dene
+1. Hedefin değerini verebilecek tüm kuralları seçin (yani, hedefin RHS&#39;de yer aldığı kurallar (“sağ taraf”)) &#45; bir çatışma kümesi
+1. Bu öznitelik için kural yoksa veya değeri kullanıcıya sormamızı söyleyen bir kural varsa, değeri kullanıcıya sorun; aksi takdirde&#58;
+1. Bir hipotez olarak kullanacağımız kuralı seçmek için çatışma çözme stratejisini kullanın *hipotez* &#45; bunu kanıtlamaya çalışacağız
+1. Kuralın LHS&#39;sindeki tüm öznitelikler için, onları hedef olarak kanıtlamaya çalışarak bu süreci yinelemeli biçimde tekrarlayın
+1. Süreç herhangi bir noktada başarısız olursa 3&#46; adımda başka bir kural kullanın&#46;
 
-> ✅ Hangi durumlarda ileri çıkarım daha uygundur? Geriye çıkarım için ne dersiniz?
+> ✅ İleriye dönük çıkarım hangi durumlarda daha uygundur? Peki geriye dönük çıkarım?
 
 ### Uzman Sistemlerin Uygulanması
 
-Uzman sistemler farklı araçlarla uygulanabilir:
+Uzman sistemler farklı araçlar kullanılarak uygulanabilir&#58;
 
-* Doğrudan yüksek seviyeli bir programlama dilinde programlama yapılabilir. Bu en iyi fikir değildir çünkü bilgi tabanlı sistemin en önemli avantajı, bilginin çıkarımdan ayrılmasıdır ve potansiyel olarak problem alanı uzmanı çıkarım detaylarını anlamadan kuralları yazabilmelidir.
-* **Uzman sistem kabuğu** kullanmak, yani bazı bilgi temsili dilleri içeren, bilgiyle doldurulmak üzere özel tasarlanmış bir sistem.
+* Bunları doğrudan üst düzey bir programlama dilinde programlamak&#46; Bu en iyi fikir değildir; çünkü bilgi tabanlı bir sistemin başlıca avantajı, bilginin çıkarım sürecinden ayrı tutulmasıdır ve potansiyel olarak sorun alanında uzman biri, çıkarım sürecinin ayrıntılarını anlamadan kurallar yazabilmelidir&#46;
+* Şunu kullanmak&#58; **uzman sistem kabuğu**, yani, belirli bir bilgi temsil dili kullanılarak bilgiyle doldurulmak üzere özel olarak tasarlanmış bir sistem&#46;
 
-## ✍️ Alıştırma: Hayvan Çıkarımı
+## ✍️ Alıştırma&#58; Hayvan Çıkarımı
 
-İleri ve geri çıkarım uzman sisteminin bir örneği için [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) dosyasına bakınız.
+Örnek için [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) dosyasına bakın; burada ileriye ve geriye dönük çıkarım kullanan bir uzman sistemin uygulanması gösterilmiştir&#46;
 
-> **Not**: Bu örnek oldukça basittir ve sadece bir uzman sistemin nasıl göründüğüne dair fikir verir. Böyle bir sistem kurmaya başladığınızda ancak 200+ taneyle kural sayısına ulaşınca ancak *akıllı* davranış görmeye başlarsınız. Bir noktadan sonra kurallar çok karmaşık hale gelir ve sistemin neden belirli kararlar verdiği merak edilir. Ancak bilgi tabanlı sistemlerin önemli özelliği, verilen herhangi bir kararın nasıl verildiğinin her zaman tam olarak *açıklanabilir* olmasıdır.
+> **Not**: Bu örnek oldukça basittir ve yalnızca bir uzman sistemin nasıl göründüğüne dair fikir verir&#46; Böyle bir sistem oluşturmaya başladığınızda, sistemin biraz *akıllı* davranış sergilediğini ancak belirli sayıda kurala, yaklaşık 200 veya daha fazlasına ulaştığınızda fark edersiniz&#46; Bir noktada kuralların hepsini akılda tutmak için fazla karmaşık hâle geldiğini görür ve sistemin neden belirli kararlar aldığını merak etmeye başlayabilirsiniz&#46; Ancak bilgi tabanlı sistemlerin önemli özelliklerinden biri, bunu her zaman *açıklayabilmenizdir* — yani, kararların herhangi birinin tam olarak nasıl alındığını&#46;
 
 ## Ontolojiler ve Anlamsal Web
 
-20. yüzyılın sonunda, İnternet kaynaklarını belirli sorulara karşılık gelen kaynakları bulmayı mümkün kılacak şekilde açıklamak için bilgi temsili kullanma girişimi oldu. Bu hareket **Anlamsal Web** olarak adlandırıldı ve birkaç konsepte dayanıyordu:
+20&#46; yüzyılın sonunda, İnternet kaynaklarını açıklama bilgileriyle etiketlemek için bilgi temsilinden yararlanma girişimi başlatıldı; böylece çok özel sorgulara karşılık gelen kaynakları bulmak mümkün olacaktı&#46; Bu girişim **Anlamsal Web**, olarak adlandırıldı ve birkaç kavrama dayanıyordu&#58;
 
-- **[Betimleyici mantık](https://en.wikipedia.org/wiki/Description_logic)** (DL) tabanlı özel bilgi temsili. Çerçeve bilgi temsiline benzer, çünkü nesne hiyerarşileri ve özellikleri oluşturur, ancak formal mantıksal anlamsal yapıya ve çıkarıma sahiptir. DL ailesi, anlatım gücü ile çıkarımın algoritmik karmaşıklığı arasında denge sağlar.
-- Tüm kavramların küresel URI tanımlayıcıları ile temsil edildiği dağıtık bilgi temsili, internet çapında bilgi hiyerarşileri oluşturmayı mümkün kılar.
-- Bilgi tanımlaması için XML tabanlı diller ailesi: RDF (Kaynak Tanımlama Çerçevesi), RDFS (RDF Şeması), OWL (Ontoloji Web Dili).
+- Şuna dayalı özel bir bilgi temsili&#58; **[betimleme mantıkları](https://en.wikipedia.org/wiki/Description_logic)** (DL)&#46; Nesnelerin özellikleriyle birlikte bir hiyerarşisini oluşturduğu için çerçeve tabanlı bilgi temsiline benzer; ancak biçimsel mantıksal anlambilime ve çıkarım özelliklerine sahiptir&#46; İfade gücü ile çıkarımın algoritmik karmaşıklığı arasında denge kuran, geniş bir DL ailesi vardır&#46;
+- Tüm kavramların IRI adı verilen genel bir tanımlayıcıyla temsil edildiği dağıtık bilgi temsili; bu sayede İnternet geneline yayılan bilgi hiyerarşileri oluşturmak mümkün olur&#46;
+- Bilgi tanımlamaya yönelik standartlar ailesi: RDF (Kaynak Tanımlama Çerçevesi), RDFS (RDF Şeması)ve OWL (Web Ontoloji Dili). RDF, Turtle ve RDF/XML gibi çeşitli metin biçimlerinde yazılabilir; dolayısıyla XML ile sınırlı değildir.
 
-Anlamsal Web'de temel bir kavram **Ontoloji** kavramıdır. Bu, bir problem alanının resmi bilgi temsili kullanılarak açıkça belirtilmesi anlamına gelir. En basit ontoloji, problem alanındaki nesnelerin bir hiyerarşisi olabilir, ancak daha karmaşık ontolojiler çıkarım için kullanılabilecek kuralları da içerecektir.
+Anlamsal Web'deki temel kavramlardan biri **Ontoloji**. kavramıdır. Bir problem alanının, bazı biçimsel bilgi gösterim yöntemleri kullanılarak açıkça tanımlanmasını ifade eder. En basit ontoloji, bir problem alanındaki nesnelerin hiyerarşisinden ibaret olabilir; daha karmaşık ontolojilerde ise çıkarım yapmak için kullanılabilecek kurallar bulunur.
 
-Anlamsal webde, tüm temsiller üçlüler üzerine kuruludur. Her nesne ve her ilişki URI ile benzersiz şekilde tanımlanır. Örneğin, bu AI Müfredatının 1 Ocak 2022'de Dmitry Soshnikov tarafından geliştirildiğini belirtmek istersek - kullanabileceğimiz üçlüler şunlardır:
+RDF her olguyu bir **üçlü olarak depolar**: özne, yüklem, nesne. Özneler ve yüklemler genellikle web adreslerine benzeyen IRI'lerle tanımlanır. Nesne bir IRI ya da tarih gibi düz bir değer olabilir. Örneğin, bu açıklayıcı üçlüler oluşturulma tarihini ve oluşturanı verir:
 
-<img src="../../../../translated_images/tr/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/tr/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Burada `http://www.example.com/terms/creation-date` ve `http://purl.org/dc/elements/1.1/creator` *oluşturan* ve *oluşturulma tarihi* kavramlarını ifade etmek için bilinen ve evrensel olarak kabul görmüş URI'lerdir.
+> ✅ `example.com` tanımlayıcısı örnek amaçlıdır, standartlaştırılmış bir terim değildir. Oluşturanı belirten tanımlayıcı ise Dublin Core söz varlığındaki bir terimdir.
 
-Daha karmaşık bir durumda, birden çok yaratıcıyı tanımlamak istersek, RDF'de tanımlı bazı veri yapıları kullanabiliriz.
+RDF üçlüleri, bu derste daha önce gördüğümüz nesne-nitelik-değer üçlülerine benzer; yalnızca farklı adlar kullanılır. RDF öznesi, önceki nesnenin; yüklem, niteliğin; RDF nesnesi ise değerin rolünü üstlenir.
 
-<img src="../../../../translated_images/tr/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+Daha karmaşık bir örnekte, oluşturanlardan oluşan bir liste tanımlamak istersek RDF'de tanımlanmış bazı veri yapılarından yararlanabiliriz.
 
-> Yukarıdaki diyagramlar [Dmitry Soshnikov](http://soshnikov.com) tarafından hazırlanmıştır.
+<img src="../../../../translated_images/tr/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-Anlamsal Web'in gelişimi, arama motorlarının ve metinden yapılandırılmış veriler çıkarmaya olanak sağlayan doğal dil işleme tekniklerinin başarısı nedeniyle bir ölçüde yavaşlamıştır. Ancak, bazı alanlarda ontolojileri ve bilgi tabanlarını korumak için hâlâ önemli çabalar vardır. Dikkate değer birkaç proje:
+> Yukarıdaki diyagramlar: [Dmitry Soshnikov](http://soshnikov.com)
 
-* [WikiData](https://wikidata.org/) Wikipedia ile ilişkilendirilen makine tarafından okunabilir bilgi tabanları koleksiyonudur. Verilerin çoğu Wikipedia *InfoBox*larından, Wikipedia sayfalarındaki yapılandırılmış içerik parçalarından çıkarılır. Wikidata'yı Anlamsal Web için özel sorgulama dili olan SPARQL ile [sorgulayabilirsiniz](https://query.wikidata.org/). İşte insanlar arasında en popüler göz renklerini gösteren örnek bir sorgu:
+Arama motorlarının ve metinden yapılandırılmış veriler çıkarmayı sağlayan doğal dil işleme tekniklerinin başarısı, Anlamsal Web'in gelişimini bir ölçüde yavaşlattı. Bununla birlikte, bazı alanlarda ontolojileri ve bilgi tabanlarını korumak için hâlâ önemli çabalar gösteriliyor. Dikkate değer birkaç proje:
+
+* [WikiData](https://wikidata.org/) Wikipedia ile ilişkili, makineler tarafından okunabilir bilgi tabanlarından oluşan bir koleksiyondur. Verilerin çoğu Wikipedia'dan çıkarılır *Bilgi Kutuları*, Wikipedia sayfalarındaki yapılandırılmış içerik parçalarıdır. Wikidata'yı SPARQL adlı özel bir sorgu diliyle [sorgulayabilirsiniz](https://query.wikidata.org/) . İnsanlar arasında en yaygın göz renklerini gösteren örnek bir sorgu şöyledir:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,51 +199,52 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) WikiData'ya benzer başka bir projedir.
+* [DBpedia](https://www.dbpedia.org/) WikiData'ya benzer başka bir girişimdir.
 
-> ✅ Kendi ontolojilerinizi oluşturmayı ya da mevcut ontolojileri açmayı denemek isterseniz, [Protégé](https://protege.stanford.edu/) adlı harika bir görsel ontoloji editörü vardır. İndirin ya da çevrimiçi kullanın.
+> ✅ Kendi ontolojilerinizi oluşturmayı ya da mevcut ontolojileri açmayı denemek isterseniz, görsel bir ontoloji düzenleyicisi olan [Protégé](https://protege.stanford.edu/)çok kullanışlıdır. Programı indirin ya da çevrimiçi kullanın.
 
-<img src="../../../../translated_images/tr/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/tr/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Web Protégé editörü Romanov Ailesi ontolojisiyle açık. Ekran görüntüsü Dmitry Soshnikov tarafından alınmıştır.*
+*Romanov Ailesi ontolojisi açık olan Web Protégé düzenleyicisi. Ekran görüntüsü: Dmitry Soshnikov*
 
 ## ✍️ Alıştırma: Bir Aile Ontolojisi
 
-Aile ilişkileri hakkında mantık yürütmek için Anlamsal Web tekniklerini kullanan bir örnek için [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) dosyasına bakın. Yaygın GEDCOM formatında temsil edilmiş bir soy ağacını ve aile ilişkileri ontolojisini alıp, belirli bireyler için tüm aile ilişkilerinin bir grafik temsilini oluşturacağız.
 
-## Microsoft Kavram Grafiği
+Aile ilişkileri hakkında akıl yürütmek için Anlamsal Web tekniklerinin kullanımına ilişkin bir örnek için [aile ontolojisi not defterine](FamilyOntology.ipynb) bakın. Yaygın GEDCOM biçiminde gösterilen bir aile ağacını ve aile ilişkileri ontolojisini kullanarak belirli bir kişi kümesi için tüm aile ilişkilerinin grafiğini oluşturacağız.
 
-Çoğu durumda ontolojiler özenle elle oluşturulur. Ancak, doğal dil metinlerinden örneğin yapılandırılmamış verilerden ontolojiler **çıkarılabilir** de.
+## Microsoft Concept Graph
 
-Microsoft Research tarafından yapılan bir çalışma sonucu ortaya çıkan [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste) buna örnektir.
+Çoğu durumda ontolojiler özenle elle oluşturulur. Ancak yapılandırılmamış verilerden, örneğin doğal dildeki metinlerden ontolojileri **çıkarmak** da mümkündür.
 
-Bu, `is-a` kalıtım ilişkisi kullanılarak gruplandırılmış varlıkların büyük bir koleksiyonudur. “Microsoft nedir?” gibi sorulara yanıt vermeyi sağlar — örneğin “%0.87 olasılıkla bir şirket ve %0.75 olasılıkla bir marka” şeklinde.
+Microsoft Research tarafından böyle bir girişimde bulunuldu ve bunun sonucunda [Microsoft Concept Graph](https://www.microsoft.com/en-us/research/project/probase/) (Probase araştırma projesi).
 
-Graf, REST API olarak ya da tüm varlık çiftlerini listeleyen büyük indirilebilir bir metin dosyası olarak sunulur.
+Bu, varlıkların `is-a` kalıtım ilişkisi kullanılarak gruplandırıldığı büyük bir koleksiyondur. “Microsoft nedir?” gibi soruların yanıtlanmasını sağlar; örneğin “0,87 olasılıkla bir şirket, 0,75 olasılıkla bir marka” yanıtını verebilir.
+
+Özgün proje ayrıca indirilebilir bir varlık çiftleri metin dosyası yayımladı. Aşağıdaki alıştırmada özgün Microsoft Concept Graph API'si yerine ConceptNet kullanılıyor.
 
 ## ✍️ Alıştırma: Bir Kavram Grafiği
 
-Microsoft Concept Graph'ın haber makalelerini birkaç kategoriye nasıl ayırabileceğimizi görmek için [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) defterini deneyin.
+ConceptNet ilişkilerinin haber makalelerini birkaç kategoriye ayırmaya nasıl yardımcı olabileceğini keşfetmek için [Concept Graph not defterini](MSConceptGraph.ipynb) deneyin.
 
 ## Sonuç
 
-Günümüzde, Yapay Zeka sıklıkla *Makine Öğrenimi* veya *Sinir Ağları* ile eş anlamlı olarak kabul edilir. Ancak, insan aynı zamanda açık mantık yürütme sergiler ve bu şu anda sinir ağları tarafından işlenemeyen bir şeydir. Gerçek dünya projelerinde, açık mantık yürütme halen açıklama gerektiren görevleri yerine getirmek ya da sistem davranışını kontrollü şekilde değiştirmek için kullanılır.
+Günümüzde yapay zekâ çoğu zaman *Makine Öğrenimi* ya da *Sinir Ağları*. terimlerinin eş anlamlısı olarak kabul edilir. Ancak insanlar açık akıl yürütme de yapar; bu, sinir ağlarının şu anda ele alamadığı bir konudur. Gerçek dünyadaki projelerde açıklama gerektiren ya da sistemin davranışını kontrollü biçimde değiştirebilmeyi gerektiren görevler için açık akıl yürütmeden hâlâ yararlanılır.
 
-## 🚀 Zorluk
+## 🚀 Meydan Okuma
 
-Bu dersle ilişkili Aile Ontolojisi defterinde diğer aile ilişkileriyle de deney yapma fırsatı vardır. Soy ağacındaki kişiler arasında yeni bağlantılar keşfetmeye çalışın.
+Bu dersle ilişkili Aile Ontolojisi not defterinde başka aile ilişkilerini deneme fırsatı bulabilirsiniz. Aile ağacındaki kişiler arasında yeni bağlantılar keşfetmeye çalışın.
 
-## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ai/quiz/4)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Gözden Geçirme & Kendi Kendine Çalışma
+## Gözden Geçirme ve Kendi Kendine Çalışma
 
-İnsanların bilgi nicelendirmeye ve kodlamaya çalıştığı alanları keşfetmek için internette araştırma yapın. Bloom'un Taksonomisine bakın ve insanların dünyalarını anlamaya nasıl çalıştığını tarihsel olarak inceleyin. Organizmaların taksonomisini oluşturmak için Linnaeus'un çalışmalarını keşfedin ve Dmitri Mendeleev'in kimyasal elementleri tanımlayıp gruplayacağı yolu gözlemleyin. Başka ne tür ilginç örnekler bulabilirsiniz?
+İnsanların bilgiyi nicelleştirmeye ve kodlamaya çalıştığı alanları keşfetmek için internette araştırma yapın. Bloom Taksonomisi'ne göz atın ve insanların dünyalarını anlamlandırmak için geçmişte neler yaptığını öğrenmek üzere tarihe dönün. Linnaeus'un organizmalar için bir sınıflandırma sistemi oluşturma çalışmalarını inceleyin ve Dmitri Mendeleev'in kimyasal elementleri tanımlama ve gruplandırma yöntemini nasıl oluşturduğunu gözlemleyin. Başka hangi ilginç örnekleri bulabilirsiniz?
 
 **Ödev**: [Bir Ontoloji Oluşturun](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı Yapay Zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayınız. Orijinal belge, kendi ana dilindeki haliyle yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi tavsiye edilir. Bu çevirinin kullanılması nedeniyle oluşabilecek herhangi bir yanlış anlama veya yorum hatasından sorumlu değiliz.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

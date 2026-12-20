@@ -1,317 +1,245 @@
 # AGENTS.md
 
+Instructies voor AI-codeeragenten en de mensen die met hen werken, over **AI for Beginners**. Lees dit bestand voordat je iets wijzigt. Mensen die handmatig bijdragen, moeten ook [CONTRIBUTING.md](./CONTRIBUTING.md) lezen.
+
+Laatst beoordeeld: 2026-12-12. Als een nieuwere, gedateerde bron (een lifecyclepagina van een provider, de releaseopmerkingen van een bibliotheek) afwijkt van dit bestand, heeft de nieuwere bron voorrang. Werk dit bestand vervolgens bij.
+
+## Regels die altijd gelden
+
+1. **Alleen Engels. Bewerk vertalingen nooit.** Alle vertalingen worden automatisch gemaakt door [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Maak geen vertaald bestand aan en wijzig, hernoem, verplaats of verwijder er geen. Stuur feedback over een taal naar het Co-op Translator-project, niet naar deze repository. Zie [Vertalingen worden automatisch gegenereerd](#translations-are-generated-automatically).
+2. **Geen verouderde modellen.** Geen enkel model in een voorbeeld, oefening, practicum of instructie mag verouderd, buiten gebruik, legacy of in preview zijn. Idealiter is het model nog minstens zes maanden algemeen beschikbaar. Vervang een verouderd model dat je tegenkomt en voer vervolgens elk codevoorbeeld en elke oefening waarin het werd gebruikt opnieuw uit en herstel die totdat alles werkt. Zie [Modellen moeten actueel en ondersteund zijn](#models-must-be-current-and-supported).
+3. **Vermeld wat je hebt uitgevoerd.** Voer uit wat je wijzigt. Geef elke controle het label `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` of `NOT RUN`, en presenteer de ene nooit als de andere. Zie [Bewijs](#evidence-what-ran-and-what-did-not).
+4. **Schrijf voor beginners.** Gebruik eenvoudige woorden en kleine stappen, en leg elke term uit wanneer die voor het eerst voorkomt.
+5. **Houd geheimen en privébronnen buiten de repository.** Zet geen sleutels, tokens, eindpunten, persoonsgegevens of URL's van privé-pakketbronnen in code, notebooks, opgeslagen uitvoer of documenten.
+6. **Vraag eerst toestemming** voordat je een afhankelijkheid toevoegt, een les of notebook verwijdert, de cursusstructuur wijzigt of iets bewerkt onder `.github/`.
+7. **Push, merge of sluit niets, en plaats geen opmerkingen op GitHub** tenzij de persoon voor wie je werkt je daarom vraagt.
+
 ## Projectoverzicht
 
-AI for Beginners is een uitgebreide 12-weekse, 24-lessen curriculum die de basisprincipes van Kunstmatige Intelligentie behandelt. Deze educatieve repository bevat praktische lessen met Jupyter Notebooks, quizzen en hands-on labs. Het curriculum omvat:
+AI for Beginners is een gratis curriculum van 12 weken en 24 lessen. Elke les bevat leesmateriaal, Jupyter-notebooks (waarvan veel zowel in PyTorch als TensorFlow/Keras)zijn gemaakt, practica voor sommige onderwerpen en een quiz. De cursisten zijn beginners en velen zijn studenten die aan hun eerste project werken.
 
-- Symbolische AI met kennisrepresentatie en expertsystemen
-- Neurale netwerken en deep learning met TensorFlow en PyTorch
-- Computer Vision-technieken en -architecturen
-- Natural Language Processing (NLP), inclusief transformers en BERT
-- Gespecialiseerde onderwerpen: genetische algoritmen, reinforcement learning, multi-agent systemen
-- AI-ethiek en principes van verantwoorde AI
+Onderwerpen: symbolische AI en expertsystemen, neurale netwerken, computervisie, natuurlijke taalverwerking, genetische algoritmen, reinforcement learning, multi-agentsystemen en AI-ethiek. Bij optionele extra's die gehoste modellen gebruiken, staat dit bovenaan de les, omdat ze geld kunnen kosten.
 
-**Belangrijke technologieën:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (voor quiz-app)
+Belangrijkste technologieën: Python, Jupyter, PyTorch, TensorFlow en Keras, OpenCV, scikit-learn, Gensim en Hugging Face Transformers. De quiz-app gebruikt Vue 3, Vite en Playwright. De documentatiesite is met Docsify gebouwd op basis van `index.html` en wordt gepubliceerd op <https://microsoft.github.io/AI-For-Beginners/>.
 
-**Architectuur:** Educatieve contentrepository met Jupyter Notebooks georganiseerd per onderwerp, aangevuld met een Vue.js-gebaseerde quizapplicatie en uitgebreide meertalige ondersteuning.
+## Overzicht van de repository
 
-## Setupcommando's
-
-### Primaire ontwikkelomgeving (Python/Jupyter)
-
-Het curriculum is ontworpen om te werken met Python en Jupyter Notebooks. De aanbevolen aanpak is het gebruik van miniconda:
-
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
-
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Alternatief: Gebruik van devcontainer
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Setup van de quizapplicatie
-
-De quizapp is een aparte Vue.js-applicatie die zich bevindt in `etc/quiz-app/`:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Ontwikkelworkflow
-
-### Werken met Jupyter Notebooks
-
-1. **Lokale ontwikkeling:**
-   - Activeer conda-omgeving: `conda activate ai4beg`
-   - Start Jupyter: `jupyter notebook` of `jupyter lab`
-   - Navigeer naar lesmappen en open `.ipynb`-bestanden
-   - Voer cellen interactief uit om de lessen te volgen
-
-2. **VS Code met Python-extensie:**
-   - Open de repository in VS Code
-   - Installeer de Python-extensie
-   - VS Code detecteert en gebruikt automatisch de conda-omgeving
-   - Open `.ipynb`-bestanden direct in VS Code
-
-3. **Cloudontwikkeling:**
-   - **GitHub Codespaces:** Klik op "Code" → "Codespaces" → "Create codespace on main"
-   - **Binder:** Gebruik de Binder-badge in README om in de browser te starten
-   - Opmerking: Binder heeft beperkte resources en enkele beperkingen voor webtoegang
-
-### GPU-ondersteuning voor geavanceerde lessen
-
-Latere lessen profiteren aanzienlijk van GPU-versnelling:
-
-- **Azure Data Science VM:** Gebruik NC-serie VM's met GPU-ondersteuning
-- **Azure Machine Learning:** Gebruik notebookfuncties met GPU-compute
-- **Google Colab:** Upload notebooks afzonderlijk (gratis GPU-ondersteuning beschikbaar)
-
-### Ontwikkeling van de quizapp
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Testinstructies
-
-Dit is een educatieve repository gericht op leerinhoud in plaats van softwaretesten. Er is geen traditionele test-suite.
-
-### Validatiebenaderingen:
-
-1. **Jupyter Notebooks:** Voer cellen opeenvolgend uit om te verifiëren dat codevoorbeelden werken
-2. **Quizapp testen:** Handmatig testen via ontwikkelserver
-3. **Validatie van vertalingen:** Controleer vertaalde inhoud in de map `translations/`
-4. **Linting van quizapp:** `npm run lint` in `etc/quiz-app/`
-
-### Uitvoeren van codevoorbeelden:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Code stijl
-
-### Python-code stijl
-
-- Standaard Python-conventies voor educatieve code
-- Duidelijke, leesbare code die leren boven optimalisatie stelt
-- Commentaar dat belangrijke concepten uitlegt
-- Jupyter Notebook-vriendelijk: cellen moeten waar mogelijk zelfstandig zijn
-- Geen strikte lintingvereisten voor lesinhoud
-
-### JavaScript/Vue.js (Quizapp)
-
-- ESLint-configuratie in `etc/quiz-app/package.json`
-- Voer `npm run lint` uit om problemen te controleren en automatisch op te lossen
-- Vue 2.x-conventies
-- Componentgebaseerde architectuur
-
-### Bestandsorganisatie
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Build en deployment
+| Onderdeel | Map | Lessen |
+|---|---|---|
+| Installatie | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Inleiding | `lessons/1-Intro/` | 01 Inleiding en geschiedenis van AI |
+| II. Symbolische AI | `lessons/2-Symbolic/` | 02 Kennisrepresentatie en expertsystemen |
+| III. Neurale netwerken | `lessons/3-NeuralNetworks/` | 03 Perceptron, 04 Je eigen framework, 05 PyTorch, Keras en overfitting |
+| IV. Computervisie | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN's, 08 Transfer learning, 09 Autoencoders en VAE's, 10 GAN's en stijltransfer, 11 Objectdetectie, 12 Segmentatie, 12a optioneel MAI-beeldpracticum (`X1-MAIVision`, gehost, kost geld) |
+| V. Natuurlijke taalverwerking | `lessons/5-NLP/` | 13 Tekstrepresentatie, 14 Embeddings, 15 Taalmodellering, 16 RNN's, 17 Generatieve netwerken, 18 Transformers en BERT, 19 Benoemde entiteitsherkenning, 20 Grote taalmodellen |
+| VI. Overige technieken | `lessons/6-Other/` | 21 Genetische algoritmen, 22 Deep reinforcement learning, 23 Multi-agentsystemen |
+| VII. Ethiek | `lessons/7-Ethics/` | 24 AI-ethiek en verantwoorde AI |
+| VIII. Extra's | `lessons/X-Extras/` | 25 Multimodale netwerken, CLIP en VQGAN (`X1-MultiModal`). Optionele practica: Foundry Local (`X2-FoundryLocal`, draait op je eigen computer), Microsoft Foundry (`X3-Foundry`, gehost, kost geld) en embeddings met een lokaal model (`X4-Embeddings`) |
 
-### Jupyter-inhoud
+Een lesmap bevat gewoonlijk een `README.md`, een of meer notebooks (`*.ipynb`)en soms een `lab/` map met een eigen `README.md`. De hoofdmap [README.md](./README.md) bevat de gezaghebbende lestabel met links.
 
-Geen buildproces vereist - Jupyter Notebooks worden direct uitgevoerd.
+## Vertalingen worden automatisch gegenereerd
 
-### Quizapplicatie
+Alle vertalingen van deze cursus worden volledig automatisch gemaakt door [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) op basis van de Engelse bron. Beschouw elk vertaald bestand als gegenereerde uitvoer.
+
+**Breng geen handmatige wijzigingen aan in vertalingen.** Maak nooit het volgende aan, en wijzig, hernoem, verplaats, herformatteer of verwijder het nooit:
+
+- `translations/` en `translated_images/` in de hoofdmap van de repository.
+- Elke andere map met de naam `translations`, bijvoorbeeld `lessons/1-Intro/translations/` en `etc/quiz-app/src/assets/translations/`. In de laatste map staan ook de gegenereerde Engelse quizgegevens in de map `en/` .
+- Elk bestand waarvan de naam een taalcode bevat, bijvoorbeeld `README.ja.md`.
+
+Handmatige wijzigingen worden overschreven zodra de vertaler opnieuw wordt uitgevoerd, en zorgen ervoor dat de talen uiteen gaan lopen.
+
+| Je hebt gevonden | Wat je moet doen |
+|---|---|
+| Een fout in een Engelse les, notebook of quizvraag | Herstel de Engelse bron hier in een pull request. De vertalingen worden daarna automatisch bijgewerkt. |
+| Onjuiste of onnatuurlijke formuleringen, kapotte opmaak of onvertaalde tekst in een taal | Herstel het vertaalde bestand niet. Open een issue in [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Gebruik het formulier **Feedback over vertalingen** . |
+| Een verzoek om een nieuwe taal | Open een issue in Azure/co-op-translator met het formulier **Verzoek om taalondersteuning** . De [ondersteunde talen](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) staan daar vermeld. |
+| De gegenereerde quiz-JSON ziet er verkeerd of verouderd uit | Bewerk de Engelse bron `etc/quiz-src/questions-en.txt`. Vermeld in de pull request dat een maintainer de JSON opnieuw moet genereren met `etc/quiz-src/qzmkjson.py`. Bewerk de JSON niet. |
+
+Regels voor agents:
+
+- Neem deze mappen niet op in zoek-, vervang-, formatterings-, linkcontrole-, notebookuitvoer- en snapshotbewerkingen. Samen bevatten ze meer dan 90% van de bijgehouden bestanden, dus een zoekopdracht in de hele repository zonder filters is traag en levert veel ruis op.
+- Als iemand je vraagt een vertaald bestand te bewerken, leg dan dit beleid uit en verwijs diegene naar de issues van Co-op Translator.
+- Voer voordat je klaar bent `git diff --name-only origin/main...HEAD` uit en controleer dat geen enkel pad `translations` of `translated_images`.
+- bevat. Gebruik de sparse checkout die in de hoofdmap-README wordt beschreven om de repository zonder vertalingen te clonen.
+
+## Modellen moeten actueel en ondersteund zijn
+
+Deze cursus werkt met echte modellen, dus een les waarin een buiten gebruik gesteld model wordt genoemd, is een kapotte les. Deze regels gelden voor elk model dat een **codevoorbeeld, oefening, practicum, opdracht of instructie met de tekst 'probeer het'** een cursist laat gebruiken, ongeacht of het gehost is of lokaal draait.
+
+### Vereisten
+
+1. **Niet verouderd.** Volgens de eigen lifecycle-documentatie van de provider mag een model niet verouderd, aan het verouderen, buiten gebruik, legacy of in preview zijn. Alleen modellen die algemeen beschikbaar zijn, voldoen.
+2. **Idealiter nog minstens zes maanden beschikbaar.** De provider moet aangeven dat het model na de datum waarop je dit controleert nog minstens zes maanden beschikbaar blijft. De controledatum plus zes kalendermaanden is de uiterste datum; zowel de verouderingsdatum als de datum waarop het model buiten gebruik wordt gesteld, moeten daarna vallen. Bij een controle op 2026-12-11 is de uiterste datum 2027-06-11. Kies een ander model als er minder tijd over is. Behoud het model alleen als een maintainer hiermee instemt in de pull request en de les vermeldt wanneer het buiten gebruik wordt gesteld.
+3. **Bewijs, geen geheugen.** Je eigen kennis van modelnamen, versies en datums waarop modellen buiten gebruik worden gesteld, is verouderd. Raadpleeg de actuele lifecyclepagina van de provider en noteer de exacte modelnaam en versie, de regio en het implementatietype wanneer die relevant zijn, de bronlink, de controledatum, de fase en de datums waarop het model verouderd en buiten gebruik wordt gesteld. Als de provider geen datums publiceert, markeer het model dan als `UNVERIFIED` en geef de voorkeur aan een model waarvoor die datums wel beschikbaar zijn.
+4. **Exacte identificatiegegevens.** Vermeld de exacte modelnaam en versie. Vertrouw niet op `latest`, `default` of `auto` aliassen, of op een implementatienaam die ongemerkt naar een ander model kan verwijzen.
+5. **Modellen in code, mogelijkheden in tekst.** Beschrijf in verklarende tekst wat een bepaald type model doet en link naar de modelcatalogus van de provider. Als een les een model moet noemen, voeg dan de vermelding 'gecontroleerd op <date>' ernaast toe.
+6. **Ook modellen met open gewichten en bibliotheken tellen mee.** Een checkpoint is alleen beschikbaar als je de vastgelegde versie nog kunt downloaden en laden met de vastgelegde bibliotheekversie. Een bibliotheek die de ondersteuning heeft stopgezet, een verwijderde downloadlink of een niet-onderhouden pakket is een verouderde afhankelijkheid. Gebruik de actuele API van de bibliotheek om gewichten te laden.
+
+### Historische vermeldingen zijn geen voorbeelden
+
+Als een zin de geschiedenis beschrijft ('GPT-3 verscheen in 2020'), behoud dan de oorspronkelijke naam. Vermeld dat het model historisch is of buiten gebruik is gesteld als lezers het anders zouden kunnen aanzien voor iets dat ze nu kunnen gebruiken. Werk een model bij en controleer het voorbeeld als een les het noemt als iets dat cursisten kunnen uitvoeren of kopiëren.
+
+### Als je een verouderd model tegenkomt
+
+1. **Zoek elk gebruik op** in de Engelse inhoud: notebookcode en opgeslagen uitvoer, scripts, lesteksten, practica en opdrachten, quizvragen in `etc/quiz-src/questions-en.txt`, diagrammen en hun beschrijvingen, vereistenbestanden, configuratie en standaardwaarden die in een bibliotheekaanroep verborgen zitten. Sla de vertaalde mappen over.
+2. **Kies een vervanging** op basis van de eigen documentatie van de provider: algemeen beschikbaar, idealiter nog minstens zes maanden beschikbaar en waar mogelijk met dezelfde toegangsroute en kostenstructuur. Vermeld het in de les als de toegangsroute of kosten veranderen.
+3. **Werk alles bij waarin het model wordt genoemd:** code, tekst, verwachte uitvoer, schermafbeeldingen, diagrammen en hun alternatieve tekst, quizvragen en antwoorden, hardgecodeerde namen, limieten en prijzen.
+4. **Valideer opnieuw totdat alles werkt.** Voer elk codevoorbeeld, notebook, elke oefening en elk practicum waarin de vervanging wordt gebruikt van begin tot eind uit in een schone omgeving. Sla geen cellen over en laat geen verouderde opgeslagen uitvoer staan. Controleer of de uitvoer overeenkomt met de tekst, of zowel de startcode als de oplossingen van oefeningen werken en of het doel van een practicum nog steeds kan worden bereikt. Een voorbeeld is pas klaar als het volledig werkt. Als je iets niet kunt uitvoeren omdat (betaalde of beperkte toegang nodig is), vermeld dan `NOT RUN`, leg uit waarom en vraag een maintainer om het vóór de merge uit te voeren. Schrijf nooit 'zou moeten werken'.
+5. **Voer de preflightcontrole van de lifecycle uit** en voeg het controlerapport toe aan de pull request.
+6. **Leg de wijziging vast** in [changelog.md](./changelog.md) en werk de datums bij die aangeven wanneer het model is gecontroleerd.
+
+### Preflighttools
+
+De tools in [etc/model-preflight](./etc/model-preflight/README.md) gebruiken alleen de standaardbibliotheek van Python en maken geen netwerkverbindingen. Geef de preflightcontrole van de lifecycle twee JSON-bestanden: een inventaris van de voorbeelden en lifecyclegegevens die je uit de documentatie van de provider hebt overgenomen:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Documentatiesite
+De referentiedatum is vandaag (UTC). Voeg `--reference-date YYYY-MM-DD` toe om een eerdere controle te herhalen. Exitcode 0 betekent GEACCEPTEERD, 1 betekent AFGEWEZEN en 2 betekent NIET UITGEVOERD (er is niets bewezen; dit is geen goedkeuring). De tool wijst modellen af waarvan de verouderingsdatum of datum waarop ze buiten gebruik worden gesteld op of vóór de uiterste datum valt, en accepteert alleen modellen die algemeen beschikbaar zijn. `etc/model-preflight/foundry_local_preflight.py` controleert of een Foundry Local-alias in een les mag worden gebruikt. Een geaccepteerd resultaat is een gedateerd verslag, geen garantie: voer de controle opnieuw uit vóór de merge, elke maand en onmiddellijk na een melding van de provider. Er is bewust geen lijst met goedgekeurde modellen.
 
-De repository gebruikt Docsify voor documentatie:
-- `index.html` dient als toegangspunt
-- Geen build vereist - direct geserveerd via GitHub Pages
-- Toegang via: https://microsoft.github.io/AI-For-Beginners/
+## Instellen en uitvoeren
 
-## Richtlijnen voor bijdragen
+- Gebruik Python 3.11 of 3.12. De vastgezette versies van TensorFlow, Keras en Gensim kunnen niet op andere releases worden geïnstalleerd (zie [troubleshoot.md](./troubleshoot.md)). Volg [how-to-run.md](./lessons/0-course-setup/how-to-run.md) om de cursusomgeving aan te maken vanuit `environment.yml` en `requirements.txt`. Gebruik `.devcontainer/` voor Codespaces en `binder/` voor Binder, dat beperkte resources heeft.
+- Gebruik voor elke incompatibele afhankelijkhedenstack een aparte omgeving, bijvoorbeeld voor de lessen over TensorFlow en Keras en de lessen over NLP met PyTorch. Meng ze niet om alles met één opdracht uit te voeren.
+- Lessen kunnen hun eigen `requirements.txt`hebben. Installeer die voordat je de les uitvoert.
+- Notebooks downloaden gegevens en modellen bij de eerste uitvoering, kunnen bestanden in de lesmap schrijven en kunnen op een CPU lang duren. Lees eerst de code, voer niet meer dan één zware notebook tegelijk uit en stel een tijdslimiet per cel in. Commit gedownloade gegevens niet.
+- Hulp bij GPU's: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` en `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. TensorFlow gebruikt de GPU niet op Windows zelf. Gebruik WSL2, Azure Machine Learning of Google Colab voor werk met een GPU.
+- Meer oplossingen vind je in [troubleshoot.md](./troubleshoot.md).
 
-### Pull request-proces
+## Tests en CI
 
-1. **Titel formaat:** Duidelijke, beschrijvende titels die de wijziging beschrijven
-2. **CLA-vereiste:** Microsoft CLA moet worden ondertekend (automatische controle)
-3. **Inhoud richtlijnen:**
-   - Behoud educatieve focus en beginnersvriendelijke aanpak
-   - Test alle codevoorbeelden in notebooks
-   - Zorg ervoor dat notebooks van begin tot eind werken
-   - Werk vertalingen bij als Engelse inhoud wordt gewijzigd
-4. **Wijzigingen in quizapp:** Voer `npm run lint` uit voordat je commit
+Voer opdrachten uit vanuit de hoofdmap van de repository.
 
-### Bijdragen aan vertalingen
+| Wat | Opdracht | Vereist |
+|---|---|---|
+| Tests van het notebook-harnas | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Tests van modelvoorbereiding | `python -m unittest discover -s etc/model-preflight/tests -v` | Alleen de standaardbibliotheek. Slaagt op Python 3.10 tot en met 3.15. |
+| Tests van NLP-hulpfuncties | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Eén optionele pariteitstest wordt overgeslagen tenzij torchtext is geïnstalleerd. |
+| Tests van de compatibiliteitscontrole | `python -m unittest discover -s etc/compat-check/tests -v` | Alleen de standaardbibliotheek. De controle zelf heeft netwerktoegang tot de pakketindex nodig. Zie [enz./compat-check/README.md](./etc/compat-check/README.md). |
+| Tests van het MAI-imagelab | `cd lessons/4-ComputerVision/X1-MAIVision`, voer daarna `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` in die map uit. De tests werken offline en gebruiken een neps server. |
+| Tests van het Foundry Local-lab | `cd lessons/X-Extras/X2-FoundryLocal`, voer daarna `python -W error -m unittest discover -s tests -v` | Alleen de standaardbibliotheek. De tests werken offline en gebruiken een neps model. |
+| Tests van het Microsoft Foundry-lab | `cd lessons/X-Extras/X3-Foundry`, voer daarna `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` in die map uit, met Python 3.11 tot en met 3.14. De tests werken offline: geen Azure-account, aanmelding of netwerk nodig. |
+| Tests van het embeddingslab | `cd lessons/X-Extras/X4-Embeddings`, voer daarna `python -W error -m unittest discover -s tests -v` | Alleen de standaardbibliotheek. De tests werken offline en gebruiken een nep-SDK. |
+| Quiz-app | `cd etc/quiz-app`, voer daarna `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- Vertalingen worden geautomatiseerd via GitHub Actions met co-op-translator
-- Handmatige vertalingen gaan in `translations/<language-code>/`
-- Quizvertalingen in `etc/quiz-app/src/assets/translations/`
-- Ondersteunde talen: 40+ talen (zie README voor volledige lijst)
-
-### Actieve bijdragegebieden
-
-Zie `etc/CONTRIBUTING.md` voor huidige behoeften:
-- Secties over deep reinforcement learning
-- Verbeteringen in objectdetectie
-- Voorbeelden van named entity recognition
-- Voorbeelden van training van aangepaste embeddings
-
-## Omgevingsconfiguratie
-
-### Vereiste afhankelijkheden
+Voer een notebook uit en sla bewijs op met het harnas. Het gebruikt de Python-versie waarmee het wordt gestart, slaat uitgevoerde kopieën en een JSON-rapport op en is geen sandbox, dus lees eerst de notebook. Kies een `--output` map buiten de checkout:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Omgevingsvariabelen
+Voeg `--mode smoke --max-cells 2` toe voor een snelle importcontrole en `--timeout <seconds>` om elke cel een tijdslimiet te geven. Zie [enz./notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Geen speciale omgevingsvariabelen vereist voor basisgebruik.
+GitHub Actions in `.github/workflows/`: `codeql.yml` (CodeQL voor Actions, JavaScript/TypeScript en Python), `notebook-security.yml` (een Ruff-beveiligingsscan van de notebooks), `quiz-security.yml` (installatie-, audit- en Playwright-tests voor de quiz-app) en `scorecard.yml` (OpenSSF Scorecard). Dependabot stelt updates voor GitHub Actions, npm en pip voor. Voeg geen afhankelijkheidsupdate samen tenzij de controles slagen, en vraag een maintainer om advies bij een hoofdversiewijziging.
 
-Voor Azure-deployments (quizapp):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (automatisch ingesteld door Azure)
+## Bewijs: wat wel en niet is uitgevoerd
 
-## Debugging en probleemoplossing
+Geef elke gerapporteerde controle precies één van deze labels:
 
-### Veelvoorkomende problemen
+| Label | Betekenis |
+|---|---|
+| `EXECUTED-FULL` | Elke codecel of elk script is van begin tot eind uitgevoerd in de omgeving die je vermeldt, zonder cellen over te slaan, en je hebt de resultaten gelezen. |
+| `EXECUTED-SMOKE` | Alleen de eerste cellen zijn uitgevoerd, of er is een kleinere dataset of een lager aantal epochs gebruikt. Dit laat zien dat imports en instellingen werken. Het laat niet zien of training of evaluatie werkt. |
+| `STATIC-ONLY` | Je hebt de code gelezen, gelint of doorzocht, maar niet uitgevoerd. |
+| `NOT RUN` | Niet uitgevoerd. Vermeld waarom. |
 
-**Probleem:** Aanmaken van conda-omgeving mislukt
-- **Oplossing:** Update eerst conda: `conda update conda -y`
-- Zorg voor voldoende schijfruimte (50GB aanbevolen)
+Regels:
 
-**Probleem:** Jupyter-kernel niet gevonden
-- **Oplossing:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Vermeld de opdracht, het besturingssysteem, de Python-versie en de versies van de belangrijkste pakketten. Een geslaagde controle in één omgeving bewijst niets over een andere.
+- Een werkende notebook bewijst niet dat een model goed is. Lees de metrieken en bekijk de grafieken.
+- Zet willekeurige getallen vast zodat een volgende uitvoering hetzelfde resultaat geeft, of vermeld dat dit niet zo zal zijn.
+- Opgeslagen notebookuitvoer moet afkomstig zijn van een echte uitvoering van de huidige code. Pas uitvoer niet handmatig aan. Als je een notebook niet opnieuw kunt uitvoeren, laat de uitvoer dan ongemoeid en vermeld dit.
+- Als twee bronnen elkaar tegenspreken, geldt de nieuwere bron met datum. Vermeld de datum.
 
-**Probleem:** GPU niet gedetecteerd in notebooks
-- **Oplossing:** 
-  - Controleer CUDA-installatie: `nvidia-smi`
-  - Controleer PyTorch GPU: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Controleer TensorFlow GPU: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Stijl en afspraken
 
-**Probleem:** Quizapp start niet
-- **Oplossing:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Toon.** Vriendelijk en direct. Korte zinnen. Definieer elke term bij het eerste gebruik. Geef liever eerst een concreet voorbeeld dan een abstracte uitleg.
+- **Code.** Duidelijke, leesbare code gaat boven slimme of snelle code. Voeg opmerkingen toe die het idee uitleggen, niet de syntaxis. Houd notebookcellen waar mogelijk op zichzelf staand. Gebruik geen absolute paden. Zorg dat de code werkt op Windows, macOS en Linux: gebruik bij voorkeur Python (`urllib`, `zipfile`) in plaats van shellopdrachten zoals `!wget`.
+- **Notebooks.** Behoud de bestaande `nbformat` en de volgorde van de cellen. Houd wijzigingen klein en sla niet een hele notebook opnieuw op om slechts één cel aan te passen. Controleer na het bewerken van een notebook buiten Jupyter of deze nog geldig is met `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** Gebruik relatieve links binnen de repository en beschrijvende linktekst, nooit "klik hier". Elke afbeelding moet alternatieve tekst hebben die beschrijft wat erop te zien is. Houd koppen in de juiste volgorde. Gebruik LF-regeleinden.
+- **Quiz-app.** ESLint is ingesteld in `etc/quiz-app`. Voer `npm run lint` uit voordat je commit.
+- **Links.** Controleer voordat je een link toevoegt of laat staan of deze nog werkt. Vervang niet-werkende links door een werkende bron, of verwijder ze en vermeld waarom.
 
-**Probleem:** Binder loopt vast of blokkeert downloads
-- **Oplossing:** Gebruik GitHub Codespaces of lokale setup voor betere toegang tot resources
+## Veelvoorkomende valkuilen bij het bijwerken van een oude notebook
 
-### Geheugenproblemen
+- **Shellopdrachten.** `!wget`, `!tar` en `!ls` werken niet op Windows.
+- **Niet-beschikbare gegevenshosts.** Veel datasets en gewichten zijn verplaatst. Test het downloaden vanuit een lege map.
+- **Niet-vastgezette resultaten.** Nauwkeurigheid die bij elke uitvoering verandert, brengt beginners in verwarring en maakt beoordeling onmogelijk.
+- **Keras 3.** De `keras.layers.experimental.preprocessing` module bestaat niet meer. Gebruik `keras.layers.TextVectorization` en de andere actuele lagen.
+- **Van Gym naar Gymnasium.** `reset()` geeft `(observation, info)` en `step()` geeft vijf waarden terug, `terminated` en `truncated` in plaats van `done`.
+- **NumPy.** `np.int`, `np.float` en `np.bool` zijn verwijderd. Gebruik `int`, `float` en `bool`.
+- **TorchVision.** Gebruik `weights=...` in plaats van de verouderde `pretrained=True`.
+- **Gensim 4.** `size` werd `vector_size`, `iter` werd `epochs` en `wv.vocab` werd `wv.key_to_index`.
+- **torchtext.** Het wordt niet meer onderhouden en er zijn geen builds voor de huidige PyTorch. Les 13 gebruikt de hulpfunctie uit de standaardbibliotheek `lessons/5-NLP/13-TextRep/nlpdata.py` in plaats daarvan.
+- **Verouderde uitvoer.** Tekst die een oud resultaat beschrijft, of een grafiek uit een oudere uitvoering, is een fout.
 
-Sommige lessen vereisen veel RAM (8GB+ aanbevolen):
-- Gebruik cloud-VM's voor resource-intensieve lessen
-- Sluit andere applicaties tijdens het trainen van modellen
-- Verminder batchgroottes in notebooks als het geheugen opraakt
+## Pull requests
 
-## Aanvullende opmerkingen
+- Maak pull requests aan tegen `main`. Beperk elke pull request tot één logische wijziging en leg uit waarom je die hebt aangebracht. Verwijs naar het bijbehorende issue. Schrijf "Heeft betrekking op #123" tenzij de wijziging het issue volledig oplost.
+- Vermeld in de beschrijving welke modellen je hebt gecontroleerd, met het preflightrecord, en welke controles je hebt uitgevoerd, met de bijbehorende bewijslabels.
+- Alleen Engelstalige bestanden. Een pull request die vertaalde bestanden wijzigt, wordt gesloten met een verwijzing naar het vertaalbeleid.
+- Zet afhankelijkheden vast op exacte versies. Houd `requirements.txt` en `.devcontainer/requirements.txt` identiek. Binder heeft een eigen `binder/requirements.txt`. Gebruik de openbare pakketregisters (PyPI en npm) in requirements- en lockbestanden. Commit nooit inloggegevens of URL's naar privé-pakketbronnen.
+- Bewerk de gegenereerde quiz-JSON niet. Bewerk `etc/quiz-src/questions-en.txt` en vermeld dit in de pull request.
+- Alles onder `.github/`, en `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` en `CODE_OF_CONDUCT.md`, moet door een maintainer worden beoordeeld. Voeg zulke wijzigingen nooit zelf samen.
+- Voeg een regel toe aan [changelog.md](./changelog.md) wanneer cursisten de wijziging zullen merken.
+- Voor grote wijzigingen moet je eerst een issue aanmaken: een nieuwe les of een nieuw project, een nieuwe afhankelijkheid of tool, wijzigingen aan de site of de build, en herschrijvingen die meerdere lessen beslaan.
 
-### Voor cursusinstructeurs
+## Onderhoudsdocumenten
 
-- Zie `lessons/0-course-setup/for-teachers.md` voor lesinstructies
-- Lessen zijn zelfstandig en kunnen in volgorde of afzonderlijk worden gegeven
-- Geschatte tijd: 12 weken met 2 lessen per week
+| Bestand | Doel |
+|---|---|
+| [changelog.md](./changelog.md) | Wat er is gewijzigd, nieuwste eerst, met links naar de lessen. |
+| [study_guide.md](./study_guide.md) | Een cursistengids met leerpaden, planningsduur en veelvoorkomende problemen. Werk deze bij wanneer lessen, extra's of installatiestappen veranderen. |
+| [troubleshoot.md](./troubleshoot.md) | Oplossingen voor installatie- en uitvoeringsproblemen voor cursisten. |
+| [enz./CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Onderwerpen waarop bijdragen bijzonder welkom zijn. |
+| [enz./TRANSLATIONS.md](./etc/TRANSLATIONS.md) | Het vertaalbeleid. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Waar je hulp krijgt, hoe je een kwetsbaarheid meldt en wat er van de community wordt verwacht. |
 
-### Cloudresources
+## Voordat je klaar bent
 
-- **Azure for Students:** Gratis tegoeden beschikbaar voor studenten
-- **Microsoft Learn:** Aanvullende leerpaden gekoppeld door de hele cursus
-- **Binder:** Gratis maar beperkte resources en enkele netwerkbeperkingen
+- [ ] Er zijn alleen Engelstalige bestanden gewijzigd en geen enkel pad bevat `translations` of `translated_images`.
+- [ ] Elk model in een gewijzigd voorbeeld is actueel en voorzien van bewijs. Een vervangen model is opnieuw gevalideerd en elk voorbeeld en elke oefening waarin het werd gebruikt, is uitgevoerd.
+- [ ] Elke controle is gerapporteerd met het bijbehorende bewijslabel.
+- [ ] `git diff --check` is schoon en elke nieuwe link werkt.
+- [ ] Er staan geen geheimen, endpoints of persoonsgegevens in code, notebooks of opgeslagen uitvoer.
+- [ ] De changelog is bijgewerkt als cursisten de wijziging zullen merken.
 
-### Opties voor code-uitvoering
+## Hulp en bestuur
 
-1. **Lokaal (Aanbevolen):** Volledige controle, beste prestaties, GPU-ondersteuning
-2. **GitHub Codespaces:** Cloudgebaseerde VS Code, goed voor snelle toegang
-3. **Binder:** Browsergebaseerde Jupyter, gratis maar beperkt
-4. **Azure ML Notebooks:** Enterprise-optie met GPU-ondersteuning
-5. **Google Colab:** Upload notebooks afzonderlijk, gratis GPU-laag beschikbaar
-
-### Werken met notebooks
-
-- Notebooks zijn ontworpen om cel-voor-cel te worden uitgevoerd voor leerdoeleinden
-- Veel notebooks downloaden datasets bij de eerste uitvoering (kan tijd kosten)
-- Sommige modellen vereisen GPU voor redelijke trainingstijden
-- Voorgetrainde modellen worden waar mogelijk gebruikt om rekenvereisten te verminderen
-
-### Prestatieoverwegingen
-
-- Latere lessen over computer vision (CNN's, GAN's) profiteren van GPU
-- NLP-transformerlessen kunnen veel RAM vereisen
-- Training vanaf nul is educatief maar tijdrovend
-- Voorbeelden van transfer learning minimaliseren trainingstijd
+Gebruik GitHub Issues voor fouten en verzoeken, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) en de [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) voor vragen, en [SECURITY.md](./SECURITY.md) om een kwetsbaarheid privé te melden. Dit project volgt de [Microsoft Open Source Code of Conduct](./CODE_OF_CONDUCT.md). Voor bijdragen is de Microsoft Contributor License Agreement vereist.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

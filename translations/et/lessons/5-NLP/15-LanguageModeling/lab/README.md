@@ -1,14 +1,14 @@
-# Skip-Gram mudeli treenimine
+# Skip-Gram-mudeli treenimine
 
-Laboriülesanne [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) materjalidest.
+Laboriülesanne kursuselt [AI for Beginnersi õppekava](https://github.com/microsoft/ai-for-beginners).
 
 ## Ülesanne
 
-Selles laboris kutsume teid üles treenima Word2Vec mudelit, kasutades Skip-Gram tehnikat. Treenige võrgustik koos sisseehitatud vektoritega, et ennustada naabersõnu $N$-sõna laiuses Skip-Gram aknas. Võite kasutada [selle tunni koodi](../CBoW-TF.ipynb) ja seda veidi kohandada.
+Selles laboris on sinu ülesanne treenida Skip-Gram-tehnikat kasutav Word2Veci mudel. Treeni manustusvektoritega võrk naabersõnu ennustama $N$-tokeni laiuses Skip-Gram-aknas. Võid kasutada [selle õppetunni koodi](../CBoW-TF.ipynb), ja seda veidi kohandada.
 
 ## Andmestik
 
-Võite kasutada ükskõik millist raamatut. Palju tasuta tekste leiate [Project Gutenberg](https://www.gutenberg.org/) lehelt, näiteks siin on otselink Lewis Carrolli teosele [Alice Imedemaal](https://www.gutenberg.org/files/11/11-0.txt). Või võite kasutada Shakespeare'i näidendeid, mille saate järgmise koodi abil:
+Võid kasutada ükskõik millist raamatut. Palju tasuta tekste leiad aadressilt [Project Gutenberg](https://www.gutenberg.org/), näiteks siin on otselink teosele [Alice'i seiklused Imedemaal](https://www.gutenberg.org/files/11/11-0.txt)) autorilt Lewis Carroll. Võid kasutada ka Shakespeare'i näidendeid, mille saad kätte järgmise koodiga:
 
 ```python
 path_to_file = tf.keras.utils.get_file(
@@ -17,15 +17,17 @@ path_to_file = tf.keras.utils.get_file(
 text = open(path_to_file, 'rb').read().decode(encoding='utf-8')
 ```
 
-## Uurige!
+## Uuri!
 
-Kui teil on aega ja soovite teemasse süveneda, proovige uurida mitmeid asju:
+Kui sul on aega ja soovid teemasse süvitsi minna, proovi uurida mõnda asja:
 
-* Kuidas mõjutab sisseehitatud vektori suurus tulemusi?
-* Kuidas mõjutavad erinevad tekstistiilid tulemust?
-* Võtke mitu väga erinevat tüüpi sõna ja nende sünonüümid, hankige nende vektorrepresentatsioonid, rakendage PCA, et vähendada dimensioonid 2-le, ja kujutage need 2D-ruumis graafiliselt. Kas näete mingeid mustreid?
+* Kuidas mõjutab manustusvektorite mõõtmete arv tulemusi?
+* Kuidas mõjutavad tulemusi erinevad tekstistiilid?
+* Vali mitu väga erinevat tüüpi sõna ja nende sünonüümid, leia nende vektoriesitused, rakenda PCA-d mõõtmete vähendamiseks kaheni ning joonista need 2D-ruumis. Kas märkad mustreid?
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

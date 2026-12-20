@@ -1,55 +1,68 @@
-# Modele Mari de Limbaj Pre-Antrenate
+# Modele lingvistice mari preantrenate
 
-În toate sarcinile anterioare, am antrenat o rețea neuronală pentru a îndeplini o anumită sarcină folosind un set de date etichetat. Cu modele mari de tip transformer, precum BERT, utilizăm modelarea limbajului într-un mod auto-supervizat pentru a construi un model de limbaj, care este apoi specializat pentru o sarcină specifică prin antrenament suplimentar specific domeniului. Totuși, s-a demonstrat că modelele mari de limbaj pot rezolva multe sarcini fără NICIUN antrenament specific domeniului. O familie de modele capabile să facă acest lucru se numește **GPT**: Generative Pre-Trained Transformer.
+În toate sarcinile noastre anterioare, antrenam o rețea neuronală să îndeplinească o anumită sarcină folosind un set de date etichetat. Cu modelele mari de tip transformer, precum BERT, folosim modelarea limbajului într-un mod auto-supervizat pentru a construi un model lingvistic, care este apoi specializat pentru o anumită sarcină din aval printr-o instruire suplimentară, specifică domeniului. Totuși, s-a demonstrat că modelele lingvistice mari pot rezolva și multe sarcini fără NICIO instruire specifică domeniului. O familie de modele capabile să facă acest lucru se numește **GPT**: Transformer generativ preantrenat.
 
-## [Chestionar înainte de curs](https://ff-quizzes.netlify.app/en/ai/quiz/39)
+## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ai/quiz/39)
 
-## Generarea de Text și Perplexitate
+## Generarea textului și perplexitatea
 
-Ideea unei rețele neuronale capabile să îndeplinească sarcini generale fără antrenament suplimentar este prezentată în lucrarea [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf). Ideea principală este că multe alte sarcini pot fi modelate folosind **generarea de text**, deoarece înțelegerea textului înseamnă, în esență, capacitatea de a-l produce. Deoarece modelul este antrenat pe o cantitate uriașă de text care cuprinde cunoștințele umane, acesta devine, de asemenea, informat despre o varietate largă de subiecte.
+Ideea unei rețele neuronale capabile să îndeplinească sarcini generale fără instruire suplimentară este prezentată în [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) . Ideea principală este că multe alte sarcini pot fi modelate folosind **generarea textului**, deoarece înțelegerea textului înseamnă, în esență, să fii capabil să îl produci. Deoarece modelul este antrenat pe o cantitate enormă de text care cuprinde cunoștințele umanității, acesta dobândește și cunoștințe despre o gamă largă de subiecte.
 
-> Înțelegerea și capacitatea de a produce text implică, de asemenea, cunoașterea lumii din jurul nostru. Oamenii învață într-o mare măsură citind, iar rețeaua GPT este similară în acest sens.
+> Înțelegerea și capacitatea de a produce text presupun și cunoașterea lumii din jurul nostru. Oamenii învață, de asemenea, în mare măsură citind, iar rețeaua GPT este asemănătoare din acest punct de vedere.
 
-Rețelele de generare de text funcționează prin prezicerea probabilității următorului cuvânt $$P(w_N)$$. Totuși, probabilitatea necondiționată a următorului cuvânt este egală cu frecvența acestui cuvânt în corpusul de text. GPT este capabil să ne ofere **probabilitatea condiționată** a următorului cuvânt, dat cele anterioare: $$P(w_N | w_{n-1}, ..., w_0)$$.
+Rețelele de generare a textului funcționează prezicând probabilitatea următorului cuvânt $$P(w_N)$$ Totuși, probabilitatea necondiționată a următorului cuvânt este egală cu frecvența acestui cuvânt în corpusul de text. GPT ne poate oferi **probabilitatea condiționată** a următorului cuvânt, ținând cont de cuvintele precedente: $$P(w_N | w_{n-1}, ..., w_0)$$
 
-> Puteți citi mai multe despre probabilități în [Curriculum-ul nostru de Știința Datelor pentru Începători](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/04-stats-and-probability).
+> Puteți citi mai multe despre probabilități în [Programa Data Science for Beginners](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/04-stats-and-probability)
 
-Calitatea unui model de generare de limbaj poate fi definită folosind **perplexitatea**. Este o metrică intrinsecă care ne permite să măsurăm calitatea modelului fără niciun set de date specific sarcinii. Se bazează pe noțiunea de *probabilitate a unei propoziții* - modelul atribuie o probabilitate mare unei propoziții care este probabil să fie reală (adică modelul nu este **perplex** de aceasta) și o probabilitate scăzută propozițiilor care au mai puțin sens (ex. *Poate face ce?*). Când oferim modelului propoziții dintr-un corpus de text real, ne-am aștepta ca acestea să aibă o probabilitate mare și o **perplexitate** scăzută. Matematic, este definită ca inversul normalizat al probabilității setului de testare:
+Calitatea unui model de generare a limbajului poate fi definită folosind **perplexitatea**. Este o metrică intrinsecă ce ne permite să măsurăm calitatea modelului fără un set de date specific unei anumite sarcini. Se bazează pe noțiunea de *probabilitatea unei propoziții* — modelul atribuie o probabilitate mare unei propoziții care este probabil să fie reală ((adică modelul nu este **nedumerit** de aceasta), iar propozițiilor care au mai puțin sens le atribuie o probabilitate mică (de exemplu, *Poate face ce?*)? Când îi oferim modelului nostru propoziții dintr-un corpus de text real, ne așteptăm să aibă o probabilitate mare și o **perplexitate mică**. Din punct de vedere matematic, aceasta este definită ca probabilitatea inversă normalizată a setului de testare:
 $$
 \mathrm{Perplexity}(W) = \sqrt[N]{1\over P(W_1,...,W_N)}
 $$ 
 
-**Puteți experimenta cu generarea de text folosind [editorul de text alimentat de GPT de la Hugging Face](https://transformer.huggingface.co/doc/gpt2-large)**. În acest editor, începeți să scrieți textul, iar apăsând **[TAB]** vi se vor oferi mai multe opțiuni de completare. Dacă acestea sunt prea scurte sau nu sunteți mulțumit de ele - apăsați din nou [TAB], și veți avea mai multe opțiuni, inclusiv fragmente mai lungi de text.
+**Puteți experimenta cu generarea textului folosind [Write With Transformer, o demonstrație Hugging Face care rulează modelele GPT-2 mai vechi](https://transformer.huggingface.co/doc/gpt2-large)**. Este o demonstrație mai veche, deci poate funcționa lent sau poate fi indisponibilă uneori. În acest editor, începeți să scrieți textul, iar apăsarea **[TAB]** vă va oferi mai multe variante de completare. Dacă sunt prea scurte sau nu sunteți mulțumit de ele, apăsați [TAB] din nou și veți primi mai multe variante, inclusiv fragmente de text mai lungi.
 
-## GPT este o Familie
+## GPT este o familie de modele
 
-GPT nu este un singur model, ci mai degrabă o colecție de modele dezvoltate și antrenate de [OpenAI](https://openai.com). 
+GPT nu este un singur model, ci o colecție de modele dezvoltate și antrenate de [OpenAI](https://openai.com). 
 
-Sub umbrela modelelor GPT, avem:
+Iată trei exemple istorice. Acestea arată cum a evoluat familia și nu sunt recomandări pentru un model de folosit astăzi:
 
-| [GPT-2](https://huggingface.co/docs/transformers/model_doc/gpt2#openai-gpt2) | [GPT-3](https://openai.com/research/language-models-are-few-shot-learners) | [GPT-4](https://openai.com/gpt-4) |
+| [GPT-2](https://openai.com/index/better-language-models/) (anunțat în 2019) | [GPT-3](https://arxiv.org/abs/2005.14165) (descris în 2020) | [GPT-4](https://arxiv.org/abs/2303.08774) (raportat în 2023) |
 | -- | -- | -- |
-|Model de limbaj cu până la 1,5 miliarde de parametri. | Model de limbaj cu până la 175 miliarde de parametri | 100T parametri și acceptă atât imagini, cât și text ca intrări și produce text ca ieșire. |
+| Un model lingvistic mare, bazat pe transformer, cu 1,5 miliarde de parametri, antrenat pe un set de date format din 8 milioane de pagini web. | Un model lingvistic autoregresiv (acesta prezice fiecare cuvânt următor pe baza cuvintelor precedente) cu 175 de miliarde de parametri. | Un model multimodal care acceptă imagini și text ca intrări și generează text. Raportul său tehnic nu dezvăluie dimensiunea modelului. |
 
-Modelele GPT-3 și GPT-4 sunt disponibile [ca serviciu cognitiv de la Microsoft Azure](https://azure.microsoft.com/en-us/services/cognitive-services/openai-service/#overview?WT.mc_id=academic-77998-cacaste) și ca [API OpenAI](https://openai.com/api/).
+Cifrele provin din anunțul, lucrarea și raportul menționate prin linkuri. Deoarece raportul GPT-4 nu precizează dimensiunea, considerați neverificată orice valoare a numărului de parametri pe care o vedeți atribuită GPT-4.
 
-## Ingineria Prompturilor
+## Rulați un model local sau apelați o implementare găzduită
 
-Deoarece GPT a fost antrenat pe volume vaste de date pentru a înțelege limbajul și codul, acestea oferă răspunsuri la intrări (prompturi). Prompturile sunt interogări sau instrucțiuni pentru GPT, prin care se oferă modelelor indicații despre sarcinile pe care urmează să le finalizeze. Pentru a obține un rezultat dorit, este necesar cel mai eficient prompt, care implică selectarea cuvintelor, formatelor, frazelor sau chiar simbolurilor potrivite. Această abordare se numește [Ingineria Prompturilor](https://learn.microsoft.com/en-us/shows/ai-show/the-basics-of-prompt-engineering-with-azure-openai-service?WT.mc_id=academic-77998-bethanycheum).
+Există două moduri de a lucra cu un model lingvistic:
 
-[Această documentație](https://learn.microsoft.com/en-us/semantic-kernel/prompt-engineering/?WT.mc_id=academic-77998-bethanycheum) vă oferă mai multe informații despre ingineria prompturilor.
+* **Model local**: Modelul rulează pe propriul computer. Caietul [exemplu](GPT-PyTorch.ipynb) din această lecție folosește această metodă: descarcă [`HuggingFaceTB/SmolLM2-360M`](https://huggingface.co/HuggingFaceTB/SmolLM2-360M), un model deschis de dimensiuni mici (362 de milioane de parametri, licență Apache-2.0) care este antrenat să prezică următorul cuvânt dintr-un text și îl rulează cu ajutorul bibliotecii Hugging Face `transformers` . GPT-ul original de la OpenAI („GPT-1”, 2018) este punctul de pornire istoric, dar este prea mic pentru a urma instrucțiunile din caiet. Nu aveți nevoie de un cont Azure, de un abonament sau de o cheie API.
+* **Model găzduit**: Un serviciu cloud rulează modelul în locul dvs. În Microsoft Foundry creați o *implementare* (un punct final pentru un model, cu un nume) în propriul abonament Azure și îl apelați după nume. Această metodă este opțională, necesită un abonament Azure și poate costa bani. Serviciul retrage modelele conform unui [calendar publicat al retragerilor](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule), așadar este posibil ca un model despre care ați citit într-o lucrare sau într-un tutorial mai vechi să nu mai fie disponibil. Verificați ce model și ce versiune folosește implementarea dvs. și când va fi retrasă.
 
-## ✍️ Notebook Exemplu: [Experimentând cu OpenAI-GPT](GPT-PyTorch.ipynb)
+Opțiuni suplimentare: rulați un model mic pe computerul dvs. cu [Foundry Local](../../X-Extras/X2-FoundryLocal/README.md)sau încercați o implementare găzduită cu [Microsoft Foundry](../../X-Extras/X3-Foundry/README.md).
 
-Continuați învățarea în următoarele notebook-uri:
+## Ingineria prompturilor
 
-* [Generarea de text cu OpenAI-GPT și Hugging Face Transformers](GPT-PyTorch.ipynb)
+Deoarece GPT a fost antrenat pe volume uriașe de date pentru a înțelege limbajul și codul, acesta generează rezultate ca răspuns la intrări (prompturi). Prompturile sunt intrări sau interogări pentru GPT, prin care se oferă modelelor instrucțiuni privind sarcinile pe care trebuie să le îndeplinească. Pentru a obține rezultatul dorit, aveți nevoie de cel mai eficient prompt, ceea ce presupune alegerea cuvintelor, formatelor, expresiilor sau chiar simbolurilor potrivite. Această abordare se numește [Ingineria prompturilor](https://learn.microsoft.com/en-us/shows/ai-show/the-basics-of-prompt-engineering-with-azure-openai-service?WT.mc_id=academic-77998-bethanycheum)
+
+[Această documentație](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering?WT.mc_id=academic-77998-bethanycheum) vă oferă mai multe informații despre ingineria prompturilor.
+
+## ✍️ Caiet de exemplu: [Experimentați cu un model de tip GPT](GPT-PyTorch.ipynb)
+
+Continuați să învățați folosind următoarele caiete:
+
+* [Generarea textului cu un model mic de tip GPT și Hugging Face Transformers](GPT-PyTorch.ipynb)
 
 ## Concluzie
 
-Noile modele generale de limbaj pre-antrenate nu doar modelează structura limbajului, ci conțin și o cantitate vastă de limbaj natural. Astfel, ele pot fi utilizate eficient pentru a rezolva unele sarcini NLP în setări zero-shot sau few-shot.
+Noile modele lingvistice generale preantrenate nu modelează doar structura limbajului, ci conțin și cantități uriașe de limbaj natural. Prin urmare, ele pot fi folosite eficient pentru a rezolva unele sarcini NLP în setări zero-shot sau few-shot.
 
-## [Chestionar după curs](https://ff-quizzes.netlify.app/en/ai/quiz/40)
+## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ai/quiz/40)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

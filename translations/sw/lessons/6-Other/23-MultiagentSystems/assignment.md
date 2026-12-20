@@ -1,8 +1,12 @@
 # Kazi ya NetLogo
 
-Chukua mojawapo ya mifano katika maktaba ya NetLogo na uitumie kuiga hali halisi ya maisha kwa ukaribu iwezekanavyo. Mfano mzuri ungekuwa kurekebisha mfano wa Virus katika folda ya Alternative Visualizations ili kuonyesha jinsi unavyoweza kutumika kuiga kuenea kwa COVID-19. Je, unaweza kujenga mfano unaoiga kuenea kwa virusi halisi?
+Chukua mojawapo ya modeli katika maktaba ya NetLogo na uitumie kuchunguza hali halisi ya maisha. Kwa mfano, fungua **Virus** modeli (katika *Biolojia*) na uibadilishe ili kuchunguza jinsi kubadilika kwa viwango vya mawasiliano kunavyoathiri mlipuko wa ugonjwa ulioigwa. Eleza dhahania za modeli yako na mambo ambayo haijumuishi. Uigaji rahisi si utabiri wa kuaminika wa mlipuko halisi wa ugonjwa.
 
-Onyesha kazi yako kwa kuhifadhi nakala na kutengeneza video ya maelezo inayoelezea jinsi mfano huo unavyohusiana na hali halisi ya maisha.
+Hifadhi nakala na ueleze jinsi modeli inavyohusiana na hali ya ulimwengu halisi. Unaweza kuunda video ya onyesho yenye manukuu au kutoa mwongozo wa maandishi unaofikika, ukiwa na picha za skrini na maelezo.
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

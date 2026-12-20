@@ -1,123 +1,129 @@
-# Kerangka Jaringan Neural
+# Framework Jaringan Saraf
 
-Seperti yang telah kita pelajari sebelumnya, untuk dapat melatih jaringan neural secara efisien, kita perlu melakukan dua hal:
+Seperti yang telah kita pelajari, agar dapat melatih jaringan saraf secara efisien, kita perlu melakukan dua hal:
 
-* Mengoperasikan tensor, misalnya untuk mengalikan, menambahkan, dan menghitung beberapa fungsi seperti sigmoid atau softmax
-* Menghitung gradien dari semua ekspresi, untuk melakukan optimasi dengan metode penurunan gradien
+* Mengoperasikan tensor, misalnya mengalikan, menjumlahkan, dan menghitung beberapa fungsi seperti sigmoid atau softmax
+* Menghitung gradien semua ekspresi untuk melakukan optimisasi penurunan gradien
 
-## [Kuis sebelum pelajaran](https://ff-quizzes.netlify.app/en/ai/quiz/9)
+## [Kuis sebelum kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/9)
 
-Meskipun pustaka `numpy` dapat melakukan bagian pertama, kita memerlukan mekanisme untuk menghitung gradien. Dalam [kerangka kerja kita](../04-OwnFramework/OwnFramework.ipynb) yang telah kita kembangkan di bagian sebelumnya, kita harus secara manual memprogram semua fungsi turunan di dalam metode `backward`, yang melakukan backpropagation. Idealnya, sebuah kerangka kerja harus memberikan kita kemampuan untuk menghitung gradien dari *setiap ekspresi* yang dapat kita definisikan.
+Meskipun `numpy` pustaka dapat melakukan bagian pertama, kita memerlukan mekanisme untuk menghitung gradien. Dalam [framework kita](../04-OwnFramework/OwnFramework.ipynb) yang telah kita kembangkan di bagian sebelumnya, kita harus memprogram semua fungsi turunan secara manual di dalam `backward` metode, yang melakukan propagasi balik. Idealnya, framework memberi kita kesempatan untuk menghitung gradien dari *ekspresi apa pun* yang dapat kita definisikan.
 
-Hal penting lainnya adalah kemampuan untuk melakukan komputasi di GPU, atau unit komputasi khusus lainnya, seperti [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Pelatihan jaringan neural yang mendalam membutuhkan *banyak* komputasi, dan kemampuan untuk melakukan paralelisasi komputasi tersebut di GPU sangatlah penting.
+Hal penting lainnya adalah kemampuan melakukan komputasi di GPU, atau unit komputasi khusus lainnya, seperti [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Pelatihan jaringan saraf dalam memerlukan *banyak sekali* komputasi, dan kemampuan untuk memparalelkan komputasi tersebut di GPU sangatlah penting.
 
-> ✅ Istilah 'paralelisasi' berarti mendistribusikan komputasi ke beberapa perangkat.
+> ✅ Mem **paralelkan** komputasi berarti menjalankan bagian-bagian yang independen secara bersamaan, misalnya pada banyak unit pemrosesan di dalam GPU atau di beberapa perangkat.
 
-Saat ini, dua kerangka kerja neural yang paling populer adalah: [TensorFlow](http://TensorFlow.org) dan [PyTorch](https://pytorch.org/). Keduanya menyediakan API tingkat rendah untuk mengoperasikan tensor baik di CPU maupun GPU. Di atas API tingkat rendah, terdapat juga API tingkat tinggi, yang disebut [Keras](https://keras.io/) dan [PyTorch Lightning](https://pytorchlightning.ai/) masing-masing.
+Dua framework jaringan saraf yang banyak digunakan adalah [TensorFlow](https://www.tensorflow.org/) dan [PyTorch](https://pytorch.org/). Keduanya menyediakan operasi tensor dan diferensiasi otomatis. [Keras](https://keras.io/keras_3/) menawarkan API tingkat lebih tinggi untuk membangun dan melatih model; Keras 3 dapat menggunakan TensorFlow, PyTorch, atau JAX sebagai backend-nya. [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/) menyediakan alat pelatihan tingkat lebih tinggi untuk PyTorch.
 
-API Tingkat Rendah | [TensorFlow](http://TensorFlow.org) | [PyTorch](https://pytorch.org/)
---------------------|-------------------------------------|--------------------------------
-API Tingkat Tinggi  | [Keras](https://keras.io/)         | [PyTorch Lightning](https://pytorchlightning.ai/)
+API tingkat rendah | [TensorFlow](https://www.tensorflow.org/) | [PyTorch](https://pytorch.org/)
+--------------|-------------------------------------|--------------------------------
+API tingkat tinggi| [Keras](https://keras.io/) | [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/)
 
-**API tingkat rendah** dalam kedua kerangka kerja memungkinkan Anda untuk membangun **grafik komputasi**. Grafik ini mendefinisikan cara menghitung output (biasanya fungsi loss) dengan parameter input yang diberikan, dan dapat didorong untuk komputasi di GPU, jika tersedia. Terdapat fungsi untuk membedakan grafik komputasi ini dan menghitung gradien, yang kemudian dapat digunakan untuk mengoptimalkan parameter model.
+> Keras 3 juga dapat dijalankan dengan PyTorch atau JAX, jadi tabel ini menunjukkan pasangan yang umum, bukan satu-satunya pilihan.
 
-**API tingkat tinggi** menganggap jaringan neural sebagai **urutan lapisan**, dan membuat konstruksi sebagian besar jaringan neural menjadi lebih mudah. Melatih model biasanya membutuhkan persiapan data dan kemudian memanggil fungsi `fit` untuk menyelesaikan pekerjaan.
+**API tingkat rendah** di kedua framework memungkinkan Anda membangun apa yang disebut **graf komputasi**. Graf ini menentukan cara menghitung keluaran (biasanya fungsi kerugian) dengan parameter masukan yang diberikan, dan dapat dijalankan untuk komputasi di GPU, jika tersedia. Terdapat fungsi untuk mendiferensiasikan graf komputasi ini dan menghitung gradien, yang kemudian dapat digunakan untuk mengoptimalkan parameter model.
 
-API tingkat tinggi memungkinkan Anda untuk membangun jaringan neural khas dengan sangat cepat tanpa harus khawatir tentang banyak detail. Di sisi lain, API tingkat rendah menawarkan kontrol yang jauh lebih besar atas proses pelatihan, sehingga sering digunakan dalam penelitian, terutama ketika Anda bekerja dengan arsitektur jaringan neural yang baru.
+**API tingkat tinggi** mempermudah pembuatan dan pelatihan jaringan saraf. Model sederhana dapat berupa rangkaian lapisan, sedangkan model yang lebih kompleks dapat memiliki cabang atau lapisan bersama. Keras menyediakan `fit` metode; pustaka lain mungkin mengatur antarmuka pelatihannya dengan cara yang berbeda.
 
-Penting juga untuk memahami bahwa Anda dapat menggunakan kedua API secara bersamaan, misalnya Anda dapat mengembangkan arsitektur lapisan jaringan Anda sendiri menggunakan API tingkat rendah, dan kemudian menggunakannya di dalam jaringan yang lebih besar yang dibangun dan dilatih dengan API tingkat tinggi. Atau Anda dapat mendefinisikan jaringan menggunakan API tingkat tinggi sebagai urutan lapisan, dan kemudian menggunakan loop pelatihan tingkat rendah Anda sendiri untuk melakukan optimasi. Kedua API menggunakan konsep dasar yang sama, dan dirancang untuk bekerja dengan baik bersama-sama.
+API tingkat tinggi memungkinkan Anda membangun jaringan saraf umum dengan sangat cepat tanpa perlu mencemaskan banyak detail. Sementara itu, API tingkat rendah menawarkan kendali yang jauh lebih besar atas proses pelatihan, sehingga banyak digunakan dalam penelitian, saat Anda menangani arsitektur jaringan saraf yang baru.
+
+Penting juga untuk memahami bahwa Anda dapat menggunakan kedua API secara bersamaan. Misalnya, Anda dapat mengembangkan arsitektur lapisan jaringan sendiri menggunakan API tingkat rendah, lalu menggunakannya di dalam jaringan yang lebih besar yang dibuat dan dilatih dengan API tingkat tinggi. Atau, Anda dapat mendefinisikan jaringan menggunakan API tingkat tinggi sebagai rangkaian lapisan, lalu menggunakan loop pelatihan tingkat rendah buatan sendiri untuk melakukan optimisasi. Kedua API menggunakan konsep dasar yang sama dan dirancang agar dapat bekerja sama dengan baik.
 
 ## Pembelajaran
 
-Dalam kursus ini, kami menawarkan sebagian besar konten baik untuk PyTorch maupun TensorFlow. Anda dapat memilih kerangka kerja yang Anda sukai dan hanya mempelajari notebook yang sesuai. Jika Anda tidak yakin kerangka kerja mana yang harus dipilih, bacalah beberapa diskusi di internet mengenai **PyTorch vs. TensorFlow**. Anda juga dapat melihat kedua kerangka kerja untuk mendapatkan pemahaman yang lebih baik.
+Dalam kursus ini, sebagian besar materi tersedia untuk PyTorch dan TensorFlow. Anda dapat memilih framework yang diinginkan dan hanya mempelajari notebook yang sesuai. Jika Anda belum yakin framework mana yang akan dipilih, bacalah beberapa diskusi di internet tentang **PyTorch vs. TensorFlow**. Anda juga dapat mencoba kedua framework untuk mendapatkan pemahaman yang lebih baik.
 
-Di mana memungkinkan, kami akan menggunakan API tingkat tinggi untuk kesederhanaan. Namun, kami percaya bahwa penting untuk memahami cara kerja jaringan neural dari dasar, sehingga pada awalnya kami mulai bekerja dengan API tingkat rendah dan tensor. Namun, jika Anda ingin segera memulai dan tidak ingin menghabiskan banyak waktu mempelajari detail ini, Anda dapat melewati bagian tersebut dan langsung ke notebook API tingkat tinggi.
+Jika memungkinkan, kita akan menggunakan API tingkat tinggi agar lebih sederhana. Namun, kami yakin penting untuk memahami cara kerja jaringan saraf dari dasar. Karena itu, pada awalnya kita akan menggunakan API tingkat rendah dan tensor. Namun, jika Anda ingin segera mulai dan tidak ingin menghabiskan banyak waktu mempelajari detail ini, Anda dapat melewatinya dan langsung membuka notebook API tingkat tinggi.
 
-## ✍️ Latihan: Kerangka Kerja
+## ✍️ Latihan: Framework
 
-Lanjutkan pembelajaran Anda di notebook berikut:
+Lanjutkan pembelajaran Anda dengan notebook berikut:
 
-API Tingkat Rendah | [Notebook TensorFlow+Keras](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
---------------------|-------------------------------------|--------------------------------
-API Tingkat Tinggi  | [Keras](IntroKeras.ipynb)         | *PyTorch Lightning*
+API tingkat rendah | [Notebook TensorFlow+Keras](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
+--------------|-------------------------------------|--------------------------------
+API tingkat tinggi| [Keras](IntroKeras.ipynb) | [PyTorch Lightning](IntroPyTorchLightning.ipynb)
 
-Setelah menguasai kerangka kerja, mari kita ulas kembali konsep overfitting.
+Setelah menguasai framework-framework tersebut, mari kita mengulas kembali konsep overfitting.
 
 # Overfitting
 
 Overfitting adalah konsep yang sangat penting dalam pembelajaran mesin, dan sangat penting untuk memahaminya dengan benar!
 
-Pertimbangkan masalah berikut dalam mendekati 5 titik (diwakili oleh `x` pada grafik di bawah):
+Perhatikan masalah berikut: mendekati 5 titik (yang direpresentasikan oleh `x` pada grafik di bawah):
 
-![linear](../../../../../translated_images/id/overfit1.f24b71c6f652e59e.webp) | ![overfit](../../../../../translated_images/id/overfit2.131f5800ae10ca5e.webp)
+![linear](../../../../../translated_images/id/overfit1.f24b71c6f652e59e.webp) | ![terlalu sesuai](../../../../../translated_images/id/overfit2.131f5800ae10ca5e.webp)
 -------------------------|--------------------------
-**Model linear, 2 parameter** | **Model non-linear, 7 parameter**
-Error pelatihan = 5.3 | Error pelatihan = 0
-Error validasi = 5.1 | Error validasi = 20
+**Model linear, 2 parameter** | **Model nonlinier, 7 parameter**
+Kesalahan pelatihan = 5.3 | Kesalahan pelatihan = 0
+Kesalahan validasi = 5.1 | Kesalahan validasi = 20
 
-* Di sebelah kiri, kita melihat pendekatan garis lurus yang baik. Karena jumlah parameter memadai, model memahami pola distribusi titik dengan benar.
-* Di sebelah kanan, model terlalu kuat. Karena kita hanya memiliki 5 titik dan model memiliki 7 parameter, model dapat menyesuaikan sedemikian rupa sehingga melewati semua titik, membuat error pelatihan menjadi 0. Namun, ini mencegah model memahami pola yang benar di balik data, sehingga error validasi sangat tinggi.
+* Di sebelah kiri, kita melihat pendekatan garis lurus yang baik. Karena jumlah parameternya memadai, model dapat menangkap pola distribusi titik dengan tepat.
+* Di sebelah kanan, model terlalu kompleks. Karena kita hanya memiliki 5 titik sementara model memiliki 7 parameter, model dapat menyesuaikan diri sedemikian rupa hingga melewati semua titik, sehingga kesalahan pelatihan menjadi 0. Namun, akibatnya model tidak dapat memahami pola yang tepat di balik data, sehingga kesalahan validasinya sangat tinggi.
 
 Sangat penting untuk menemukan keseimbangan yang tepat antara kompleksitas model (jumlah parameter) dan jumlah sampel pelatihan.
 
-## Mengapa overfitting terjadi
+## Penyebab terjadinya overfitting
 
   * Data pelatihan tidak cukup
-  * Model terlalu kuat
-  * Terlalu banyak noise dalam data input
+  * Model terlalu kompleks
+  * Terlalu banyak derau pada data masukan
 
 ## Cara mendeteksi overfitting
 
-Seperti yang dapat Anda lihat dari grafik di atas, overfitting dapat dideteksi dengan error pelatihan yang sangat rendah, dan error validasi yang tinggi. Biasanya selama pelatihan kita akan melihat error pelatihan dan validasi mulai menurun, dan kemudian pada suatu titik error validasi mungkin berhenti menurun dan mulai meningkat. Ini akan menjadi tanda overfitting, dan indikator bahwa kita mungkin harus menghentikan pelatihan pada titik ini (atau setidaknya membuat snapshot model).
+Seperti yang dapat Anda lihat pada grafik di atas, overfitting dapat dideteksi dari kesalahan pelatihan yang sangat rendah dan kesalahan validasi yang tinggi. Biasanya selama pelatihan, kita akan melihat kesalahan pelatihan dan validasi mulai menurun, lalu pada suatu titik kesalahan validasi mungkin berhenti menurun dan mulai meningkat. Ini menandakan terjadinya overfitting dan menunjukkan bahwa kita sebaiknya menghentikan pelatihan pada titik ini (atau setidaknya menyimpan snapshot model).
 
 ![overfitting](../../../../../translated_images/id/Overfitting.408ad91cd90b4371.webp)
 
 ## Cara mencegah overfitting
 
-Jika Anda melihat bahwa overfitting terjadi, Anda dapat melakukan salah satu dari hal berikut:
+Jika Anda melihat overfitting terjadi, Anda dapat melakukan salah satu hal berikut:
 
  * Menambah jumlah data pelatihan
  * Mengurangi kompleksitas model
- * Menggunakan beberapa [teknik regularisasi](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), seperti [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#Dropout), yang akan kita bahas nanti.
+ * Menggunakan suatu [teknik regularisasi](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), seperti [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#dropout), yang akan kita bahas nanti.
 
-## Overfitting dan Bias-Variance Tradeoff
+## Overfitting dan Trade-off Bias-Varians
 
-Overfitting sebenarnya adalah kasus dari masalah yang lebih umum dalam statistik yang disebut [Bias-Variance Tradeoff](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Jika kita mempertimbangkan sumber error yang mungkin dalam model kita, kita dapat melihat dua jenis error:
+Overfitting sebenarnya merupakan kasus dari masalah yang lebih umum dalam statistika, yang disebut [Trade-off Bias-Varians](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Jika kita mempertimbangkan berbagai sumber kesalahan pada model, kita dapat melihat dua jenis kesalahan:
 
-* **Error bias** disebabkan oleh algoritma kita yang tidak mampu menangkap hubungan antara data pelatihan dengan benar. Ini dapat terjadi karena model kita tidak cukup kuat (**underfitting**).
-* **Error varians**, yang disebabkan oleh model yang mendekati noise dalam data input daripada hubungan yang bermakna (**overfitting**).
+* **Kesalahan bias** disebabkan oleh algoritme kita yang tidak mampu menangkap hubungan antara data pelatihan dengan benar. Hal ini dapat terjadi karena model kita tidak cukup kompleks (**underfitting**).
+* **Kesalahan varians**, disebabkan oleh model yang mendekati derau pada data masukan, alih-alih hubungan yang bermakna (**overfitting**).
 
-Selama pelatihan, error bias menurun (karena model kita belajar untuk mendekati data), dan error varians meningkat. Penting untuk menghentikan pelatihan - baik secara manual (ketika kita mendeteksi overfitting) atau secara otomatis (dengan memperkenalkan regularisasi) - untuk mencegah overfitting.
+Dalam kerangka bias-varians, model dengan varians tinggi menyesuaikan diri dengan derau dalam data pelatihan. Akibatnya, kesalahan pelatihan dapat terus menurun sementara kesalahan validasi mulai meningkat. **Penghentian dini** berarti mengakhiri pelatihan saat kesalahan validasi tidak lagi membaik. Regularisasi adalah cara lain untuk mengurangi overfitting. Keduanya tidak menjamin bahwa model akan mampu melakukan generalisasi dengan baik.
 
 ## Kesimpulan
 
-Dalam pelajaran ini, Anda telah mempelajari perbedaan antara berbagai API untuk dua kerangka kerja AI yang paling populer, TensorFlow dan PyTorch. Selain itu, Anda telah mempelajari topik yang sangat penting, yaitu overfitting.
+Dalam pelajaran ini, Anda telah mempelajari perbedaan antara berbagai API untuk dua framework AI terpopuler, TensorFlow dan PyTorch. Selain itu, Anda juga mempelajari topik yang sangat penting, yaitu overfitting.
 
 ## 🚀 Tantangan
 
-Di notebook yang menyertai, Anda akan menemukan 'tugas' di bagian bawah; kerjakan notebook tersebut dan selesaikan tugasnya.
+Di notebook yang disertakan, Anda akan menemukan 'tugas' di bagian bawah; kerjakan notebook tersebut dan selesaikan tugas-tugasnya.
 
-## [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/ai/quiz/10)
+## [Kuis setelah kuliah](https://ff-quizzes.netlify.app/en/ai/quiz/10)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Lakukan penelitian tentang topik berikut:
+Cari tahu lebih lanjut tentang topik berikut:
 
 - TensorFlow
 - PyTorch
 - Overfitting
 
-Tanyakan pada diri Anda pertanyaan berikut:
+Ajukan pertanyaan berikut kepada diri sendiri:
 
 - Apa perbedaan antara TensorFlow dan PyTorch?
 - Apa perbedaan antara overfitting dan underfitting?
 
 ## [Tugas](lab/README.md)
 
-Dalam lab ini, Anda diminta untuk menyelesaikan dua masalah klasifikasi menggunakan jaringan fully-connected berlapis tunggal dan multi-lapis menggunakan PyTorch atau TensorFlow.
+Dalam praktikum ini, Anda diminta menyelesaikan dua masalah klasifikasi menggunakan jaringan fully connected satu lapis dan multilapis dengan PyTorch atau TensorFlow.
 
-* [Instruksi](lab/README.md)
+* [Petunjuk](lab/README.md)
 * [Notebook](lab/LabFrameworks.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,155 +1,159 @@
-# Multi-Agenten-Systeme
+# Multiagentensysteme
 
-Eine mögliche Methode, Intelligenz zu erreichen, ist der sogenannte **emergente** (oder **synergetische**) Ansatz. Dieser basiert auf der Tatsache, dass das kombinierte Verhalten vieler relativ einfacher Agenten zu einem insgesamt komplexeren (oder intelligenteren) Verhalten des Systems als Ganzes führen kann. Theoretisch basiert dies auf den Prinzipien der [kollektiven Intelligenz](https://en.wikipedia.org/wiki/Collective_intelligence), des [Emergentismus](https://en.wikipedia.org/wiki/Global_brain) und der [evolutionären Kybernetik](https://en.wikipedia.org/wiki/Global_brain), die besagen, dass höherstufige Systeme einen Mehrwert erhalten, wenn sie richtig aus niedrigeren Systemen kombiniert werden (das sogenannte *Prinzip des Metasystemübergangs*).
+Eine der möglichen Arten, Intelligenz zu erreichen, ist der sogenannte **emergente** (oder **synergetische**) Ansatz, der auf der Tatsache beruht, dass das gemeinsame Verhalten vieler relativ einfacher Agenten zu einem insgesamt komplexeren (oder intelligenten) Verhalten des Systems als Ganzes führen kann. Theoretisch basiert dies auf den Prinzipien der [kollektiven Intelligenz](https://en.wikipedia.org/wiki/Collective_intelligence), [des Emergentismus](https://en.wikipedia.org/wiki/Emergentism) und [der evolutionären Kybernetik](https://en.wikipedia.org/wiki/Global_brain), denen zufolge Systeme höherer Ebenen einen Mehrwert gewinnen, wenn sie richtig aus Systemen niedrigerer Ebenen zusammengesetzt werden (sogenanntes *Prinzip des metasystemischen Übergangs*).
 
 ## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ai/quiz/45)
 
-Die Richtung der **Multi-Agenten-Systeme** entstand in den 1990er Jahren als Reaktion auf das Wachstum des Internets und verteilter Systeme. Eines der klassischen Lehrbücher der KI, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), betrachtet die klassische KI aus der Perspektive von Multi-Agenten-Systemen.
+Die Richtung der **Multiagentensysteme** hat sich in den 1990er-Jahren als Reaktion auf das Wachstum des Internets und verteilter Systeme in der KI herausgebildet. Eines der klassischen KI-Lehrbücher, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), betrachtet die klassische KI aus der Perspektive von Multiagentensystemen.
 
-Im Mittelpunkt des Multi-Agenten-Ansatzes steht der Begriff des **Agenten** – eine Entität, die in einer **Umgebung** lebt, die sie wahrnehmen und auf die sie einwirken kann. Dies ist eine sehr breite Definition, und es gibt viele verschiedene Typen und Klassifikationen von Agenten:
+Im Mittelpunkt des Multiagentenansatzes steht der Begriff des **Agenten** – einer Entität, die in einer bestimmten **Umgebung**, lebt, die sie wahrnehmen und beeinflussen kann. Dies ist eine sehr weit gefasste Definition, und es gibt viele verschiedene Arten und Klassifizierungen von Agenten:
 
-* Nach ihrer Fähigkeit zu denken:
-   - **Reaktive** Agenten haben normalerweise ein einfaches Anfrage-Antwort-Verhalten.
-   - **Deliberative** Agenten nutzen eine Art logisches Denken und/oder Planungsfähigkeiten.
+* Nach ihrer Fähigkeit zum Schlussfolgern:
+   - **Reaktive** Agenten zeigen in der Regel ein einfaches Anfrage-Antwort-Verhalten
+   - **Deliberative** Agenten verwenden eine Art logisches Schlussfolgern und/oder verfügen über Planungsfähigkeiten
 * Nach dem Ort, an dem der Agent seinen Code ausführt:
-   - **Statische** Agenten arbeiten auf einem dedizierten Netzwerkknoten.
-   - **Mobile** Agenten können ihren Code zwischen Netzwerkknoten verschieben.
+   - **Statische** Agenten arbeiten auf einem dedizierten Netzwerkknoten
+   - **Mobile** Agenten können ihren Code zwischen Netzwerkknoten verschieben
 * Nach ihrem Verhalten:
-   - **Passive Agenten** haben keine spezifischen Ziele. Solche Agenten können auf externe Reize reagieren, initiieren jedoch keine eigenen Aktionen.
-   - **Aktive Agenten** verfolgen bestimmte Ziele.
-   - **Kognitive Agenten** beinhalten komplexe Planung und Denken.
+   - **Passive Agenten** haben keine spezifischen Ziele. Solche Agenten können auf äußere Reize reagieren, leiten aber selbst keine Handlungen ein. 
+   - **Aktive Agenten** verfolgen eigene Ziele
+   - **Kognitive Agenten** beinhalten komplexe Planung und Schlussfolgerungen
 
-Multi-Agenten-Systeme werden heute in einer Vielzahl von Anwendungen eingesetzt:
+Multiagentensysteme werden heute in einer Reihe von Anwendungsbereichen eingesetzt:
 
-* In Spielen nutzen viele Nicht-Spieler-Charaktere eine Art KI und können als intelligente Agenten betrachtet werden.
-* In der Videoproduktion wird das Rendern komplexer 3D-Szenen mit Menschenmengen typischerweise mithilfe von Multi-Agenten-Simulationen durchgeführt.
-* In der Systemmodellierung wird der Multi-Agenten-Ansatz verwendet, um das Verhalten eines komplexen Modells zu simulieren. Beispielsweise wurde der Multi-Agenten-Ansatz erfolgreich eingesetzt, um die weltweite Ausbreitung der COVID-19-Krankheit vorherzusagen. Ein ähnlicher Ansatz kann verwendet werden, um den Verkehr in einer Stadt zu modellieren und zu sehen, wie er auf Änderungen der Verkehrsregeln reagiert.
-* In komplexen Automatisierungssystemen kann jedes Gerät als unabhängiger Agent agieren, wodurch das gesamte System weniger monolithisch und robuster wird.
+* In Spielen verwenden viele Nicht-Spieler-Charaktere eine Art KI und können als intelligente Agenten betrachtet werden
+* In der Videoproduktion wird das Rendern komplexer 3D-Szenen mit Menschenmengen typischerweise mithilfe von Multiagentensimulationen durchgeführt
+* Bei der Systemmodellierung wird der Multiagentenansatz verwendet, um das Verhalten eines komplexen Modells zu simulieren. Beispielsweise wurde der Multiagentenansatz erfolgreich eingesetzt, um die weltweite Ausbreitung von COVID-19 vorherzusagen. Ein ähnlicher Ansatz kann verwendet werden, um den Stadtverkehr zu modellieren und zu untersuchen, wie er auf Änderungen der Verkehrsregeln reagiert.
+* In komplexen Automatisierungssystemen kann jedes Gerät als unabhängiger Agent agieren. Dadurch wird das Gesamtsystem weniger monolithisch und robuster.
 
-Wir werden nicht viel Zeit damit verbringen, tief in Multi-Agenten-Systeme einzutauchen, sondern ein Beispiel für **Multi-Agenten-Modellierung** betrachten.
+Wir werden uns nicht ausführlich mit Multiagentensystemen beschäftigen, sondern betrachten ein Beispiel für **Multiagentenmodellierung**.
 
 ## NetLogo
 
-[NetLogo](https://ccl.northwestern.edu/netlogo/) ist eine Multi-Agenten-Modellierungsumgebung, die auf einer modifizierten Version der [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language))-Programmiersprache basiert. Diese Sprache wurde entwickelt, um Kindern Programmierkonzepte beizubringen, und ermöglicht es, einen Agenten namens **Turtle** zu steuern, der sich bewegen und dabei eine Spur hinterlassen kann. Dies ermöglicht die Erstellung komplexer geometrischer Figuren, was eine sehr visuelle Möglichkeit ist, das Verhalten eines Agenten zu verstehen.
+[NetLogo](https://ccl.northwestern.edu/netlogo/) ist eine Umgebung zur Multiagentenmodellierung, die auf einer modifizierten Version der [Logo-](https://en.wikipedia.org/wiki/Logo_(programming_language)) Programmiersprache basiert. Diese Sprache wurde entwickelt, um Kindern Programmierkonzepte beizubringen, und ermöglicht es, einen Agenten namens **Schildkröte**, zu steuern, der sich bewegen und dabei eine Spur hinterlassen kann. So lassen sich komplexe geometrische Figuren erstellen – eine sehr anschauliche Möglichkeit, das Verhalten eines Agenten zu verstehen.
 
-In NetLogo können wir viele Turtles mit dem Befehl `create-turtles` erstellen. Wir können dann alle Turtles anweisen, bestimmte Aktionen auszuführen (im folgenden Beispiel - 10 Punkte vorwärts bewegen):
+In NetLogo können wir mithilfe des `create-turtles` Befehls viele Schildkröten erstellen. Anschließend können wir alle Schildkröten anweisen, bestimmte Aktionen auszuführen (im folgenden Beispiel bewegt sich jede Schildkröte 10 Schritte vorwärts):
 
-```
+```netlogo
 create-turtles 10
 ask turtles [
   forward 10
 ]
 ```
 
-Natürlich ist es nicht interessant, wenn alle Turtles dasselbe tun, daher können wir Gruppen von Turtles mit `ask` ansprechen, z. B. diejenigen, die sich in der Nähe eines bestimmten Punktes befinden. Wir können auch Turtles verschiedener *Rassen* mit dem Befehl `breed [cats cat]` erstellen. Hier ist `cat` der Name einer Rasse, und wir müssen sowohl das Singular- als auch das Pluralwort angeben, da verschiedene Befehle unterschiedliche Formen für Klarheit verwenden.
+Natürlich ist es nicht interessant, wenn alle Schildkröten dasselbe tun. Daher können wir `ask` Gruppen von Schildkröten erstellen, z. B. solche, die sich in der Nähe eines bestimmten Punkts befinden. Wir können auch Schildkröten verschiedener *Rassen* mithilfe des `breed [cats cat]` Befehls erstellen. Hier ist `cat` der Name einer Rasse. Wir müssen sowohl die Singular- als auch die Pluralform angeben, da verschiedene Befehle aus Gründen der Klarheit unterschiedliche Formen verwenden.
 
-> ✅ Wir werden nicht in die NetLogo-Sprache selbst eintauchen – Sie können die großartige Ressource [Beginner's Interactive NetLogo Dictionary](https://ccl.northwestern.edu/netlogo/bind/) besuchen, wenn Sie mehr darüber lernen möchten.
+> ✅ Wir werden nicht die NetLogo-Sprache selbst lernen – bei Interesse findest du in der hervorragenden Ressource [Interaktives NetLogo-Wörterbuch für Einsteiger](https://ccl.northwestern.edu/netlogo/bind/) weitere Informationen.
 
-Sie können [NetLogo herunterladen](https://ccl.northwestern.edu/netlogo/download.shtml) und installieren, um es auszuprobieren.
+Du kannst NetLogo [herunterladen](https://ccl.northwestern.edu/netlogo/download.shtml) und installieren, um es auszuprobieren.
 
 ### Modellbibliothek
 
-Ein großartiges Merkmal von NetLogo ist, dass es eine Bibliothek mit funktionierenden Modellen enthält, die Sie ausprobieren können. Gehen Sie zu **Datei &rightarrow; Modellbibliothek**, und Sie haben viele Kategorien von Modellen zur Auswahl.
+Eine tolle Sache an NetLogo ist, dass es eine Bibliothek mit fertigen Modellen enthält, die du ausprobieren kannst. Gehe zu **Datei &rightarrow; Modellbibliothek**, und du kannst aus vielen Modellkategorien wählen.
 
-<img alt="NetLogo Modellbibliothek" src="../../../../../translated_images/de/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
+<img alt="NetLogo Models Library" src="../../../../../translated_images/de/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
 
 > Ein Screenshot der Modellbibliothek von Dmitry Soshnikov
 
-Sie können eines der Modelle öffnen, beispielsweise **Biologie &rightarrow; Flocking**.
+Du kannst eines der Modelle öffnen, zum Beispiel **Biologie &rightarrow; Schwarmbildung**.
 
-### Hauptprinzipien
+### Grundprinzipien
 
-Nach dem Öffnen des Modells gelangen Sie zum Hauptbildschirm von NetLogo. Hier ist ein Beispielmodell, das die Population von Wölfen und Schafen beschreibt, basierend auf begrenzten Ressourcen (Gras).
+Nach dem Öffnen des Modells gelangst du zum NetLogo-Hauptbildschirm. Hier ist ein Beispielmodell, das die Population von Wölfen und Schafen bei begrenzten Ressourcen beschreibt (Gras).
 
-![NetLogo Hauptbildschirm](../../../../../translated_images/de/NetLogo-Main.32653711ec1a01b3.webp)
+![NetLogo-Hauptbildschirm](../../../../../translated_images/de/NetLogo-Main.32653711ec1a01b3.webp)
 
 > Screenshot von Dmitry Soshnikov
 
-Auf diesem Bildschirm sehen Sie:
+Auf diesem Bildschirm siehst du:
 
-* Den **Interface**-Bereich, der Folgendes enthält:
+* Den Bereich **Benutzeroberfläche** mit folgenden Elementen:
   - Das Hauptfeld, in dem alle Agenten leben
-  - Verschiedene Steuerungen: Schaltflächen, Schieberegler usw.
-  - Diagramme, die Sie verwenden können, um Parameter der Simulation anzuzeigen
-* Den **Code**-Tab, der den Editor enthält, in dem Sie NetLogo-Programme schreiben können
+  - Verschiedene Steuerelemente: Schaltflächen, Schieberegler usw.
+  - Diagramme, mit denen du Simulationsparameter darstellen kannst
+* Den Reiter **Code** mit dem Editor, in dem du NetLogo-Programme eingeben kannst
 
-In den meisten Fällen enthält die Benutzeroberfläche eine **Setup**-Schaltfläche, die den Simulationszustand initialisiert, und eine **Go**-Schaltfläche, die die Ausführung startet. Diese werden von entsprechenden Handlern im Code gesteuert, die wie folgt aussehen:
+In den meisten Fällen enthält die Benutzeroberfläche eine Schaltfläche **Setup** , die den Simulationszustand initialisiert, und eine Schaltfläche **Go** , die die Ausführung startet. Diese werden durch entsprechende Handler im Code verarbeitet, die folgendermaßen aussehen:
 
-```
-to go [
+```netlogo
+to go
 ...
-]
+end
 ```
 
-Die Welt von NetLogo besteht aus den folgenden Objekten:
+Die NetLogo-Welt besteht aus den folgenden Objekten:
 
-* **Agenten** (Turtles), die sich über das Feld bewegen und etwas tun können. Sie steuern Agenten mit der Syntax `ask turtles [...]`, und der Code in den Klammern wird von allen Agenten im *Turtle-Modus* ausgeführt.
-* **Patches** sind quadratische Bereiche des Feldes, auf denen Agenten leben. Sie können sich auf alle Agenten auf demselben Patch beziehen oder die Farben und einige andere Eigenschaften des Patches ändern. Sie können auch `ask patches` verwenden, um etwas zu tun.
-* **Observer** ist ein einzigartiger Agent, der die Welt kontrolliert. Alle Button-Handler werden im *Observer-Modus* ausgeführt.
+* **Agenten** (Schildkröten) , die sich über das Feld bewegen und Aktionen ausführen können. Du steuerst Agenten mithilfe der `ask turtles [...]` Syntax; der Code in den Klammern wird von allen Agenten im *Schildkrötenmodus*.
+* **Flecken** sind quadratische Bereiche des Felds, in denen Agenten leben. Du kannst auf alle Agenten auf demselben Fleck verweisen oder die Farben der Flecken und einige weitere Eigenschaften ändern. Du kannst außerdem `ask patches` verwenden, um etwas auszuführen.
+* **Beobachter** ist ein einzigartiger Agent, der die Welt steuert. Alle Schaltflächen-Handler werden im *Beobachtermodus*.
 
-> ✅ Die Schönheit einer Multi-Agenten-Umgebung liegt darin, dass der Code, der im Turtle-Modus oder im Patch-Modus ausgeführt wird, gleichzeitig von allen Agenten parallel ausgeführt wird. Indem Sie also wenig Code schreiben und das Verhalten eines einzelnen Agenten programmieren, können Sie ein komplexes Verhalten des gesamten Simulationssystems erzeugen.
+> **Hinweis:** In NetLogo `ask` erteilt (beispielsweise allen Schildkröten) nacheinander und in zufälliger Reihenfolge Befehle, nicht allen gleichzeitig. Die Reihenfolge kann die Ergebnisse beeinflussen (siehe den [NetLogo-Programmierleitfaden](https://docs.netlogo.org/programming.html#ask)). Trotzdem genügt es, ein wenig Code für einzelne Agenten zu schreiben, um ein komplexes Verhalten der Gesamtsimulation zu erzeugen.
 
-### Flocking
+### Schwarmbildung
 
-Als Beispiel für Multi-Agenten-Verhalten betrachten wir **[Flocking](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Flocking ist ein komplexes Muster, das dem Flug von Vogelschwärmen sehr ähnlich ist. Wenn man sie fliegen sieht, könnte man denken, dass sie einem kollektiven Algorithmus folgen oder eine Form von *kollektiver Intelligenz* besitzen. Dieses komplexe Verhalten entsteht jedoch, wenn jeder einzelne Agent (in diesem Fall ein *Vogel*) nur einige andere Agenten in kurzer Entfernung beobachtet und drei einfache Regeln befolgt:
+Betrachten wir als Beispiel für Multiagentenverhalten die **[Schwarmbildung](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Schwarmbildung ist ein komplexes Muster, das dem Flug von Vogelschwärmen sehr ähnlich ist. Wenn man ihnen beim Fliegen zusieht, könnte man meinen, sie folgten einem kollektiven Algorithmus oder besäßen eine Form von *kollektiver Intelligenz*. Dieses komplexe Verhalten entsteht jedoch, wenn jeder einzelne Agent (in diesem Fall ein *Vogel*) nur einige andere Agenten in kurzer Entfernung beobachtet und drei einfache Regeln befolgt:
 
-* **Ausrichtung** – es steuert in Richtung der durchschnittlichen Flugrichtung benachbarter Agenten.
-* **Kohäsion** – es versucht, sich in Richtung der durchschnittlichen Position der Nachbarn zu bewegen (*langfristige Anziehung*).
-* **Trennung** – wenn es anderen Vögeln zu nahe kommt, versucht es, sich zu entfernen (*kurzfristige Abstoßung*).
+* **Ausrichtung** – er steuert auf die durchschnittliche Flugrichtung der benachbarten Agenten zu
+* **Zusammenhalt** – er versucht, auf die durchschnittliche Position der Nachbarn zuzusteuern (*Fernanziehung*)
+* **Abstandhalten** – wenn andere Vögel zu nahe kommen, versucht er, sich von ihnen zu entfernen (*Nahbereichsabstoßung*)
 
-Sie können das Flocking-Beispiel ausführen und das Verhalten beobachten. Sie können auch Parameter wie den *Grad der Trennung* oder die *Sichtweite* anpassen, die definiert, wie weit jeder Vogel sehen kann. Beachten Sie, dass, wenn Sie die Sichtweite auf 0 reduzieren, alle Vögel blind werden und das Flocking aufhört. Wenn Sie die Trennung auf 0 reduzieren, sammeln sich alle Vögel in einer geraden Linie.
+Du kannst das Schwarmbeispiel ausführen und das Verhalten beobachten. Du kannst auch Parameter anpassen, etwa den *Grad der Abstandhaltung*, oder die *Sichtweite*, , die festlegt, wie weit jeder Vogel sehen kann. Beachte, dass alle Vögel blind werden und die Schwarmbildung aufhört, wenn du die Sichtweite auf 0 verringerst. Wenn du den Abstand auf 0 verringerst, sammeln sich alle Vögel in einer geraden Linie.
 
-> ✅ Wechseln Sie zum **Code**-Tab und sehen Sie, wo die drei Regeln des Flockings (Ausrichtung, Kohäsion und Trennung) im Code implementiert sind. Beachten Sie, wie wir uns nur auf die Agenten beziehen, die in Sichtweite sind.
+> ✅ Wechsle zum Reiter **Code** und sieh nach, wo die drei Regeln der Schwarmbildung – (Ausrichtung, Zusammenhalt und Abstandhalten –) im Code implementiert sind. Beachte, dass wir nur auf diejenigen Agenten verweisen, die sich im Sichtfeld befinden.
 
 ### Weitere Modelle zum Ausprobieren
 
-Es gibt einige weitere interessante Modelle, die Sie ausprobieren können:
+Es gibt noch einige interessante Modelle, mit denen du experimentieren kannst:
 
-* **Kunst &rightarrow; Feuerwerk** zeigt, wie ein Feuerwerk als kollektives Verhalten einzelner Feuerströme betrachtet werden kann.
-* **Sozialwissenschaften &rightarrow; Verkehr Basic** und **Sozialwissenschaften &rightarrow; Verkehr Grid** zeigen das Modell des Stadtverkehrs in 1D und 2D-Gitter mit oder ohne Ampeln. Jedes Auto in der Simulation folgt den folgenden Regeln:
-   - Wenn der Raum vor ihm leer ist – beschleunigen (bis zu einer bestimmten Maximalgeschwindigkeit).
-   - Wenn es ein Hindernis vor sich sieht – bremsen (und Sie können anpassen, wie weit ein Fahrer sehen kann).
-* **Sozialwissenschaften &rightarrow; Party** zeigt, wie sich Menschen während einer Cocktailparty gruppieren. Sie können die Kombination von Parametern finden, die zu einer schnelleren Steigerung des Glücks der Gruppe führt.
+* **Kunst &rightarrow; Feuerwerk** zeigt, wie ein Feuerwerk als kollektives Verhalten einzelner Feuerwerksströme betrachtet werden kann
+* **Sozialwissenschaften &rightarrow; Verkehr – Grundlagen** und **Sozialwissenschaften &rightarrow; Verkehr im Raster** zeigen ein Verkehrsmodell für eine Stadt auf einem ein- oder zweidimensionalen Raster, mit oder ohne Ampeln. Jedes Auto in der Simulation befolgt die folgenden Regeln:
+   - Wenn der Weg vor ihm frei ist, beschleunigt es (bis zu einer bestimmten Höchstgeschwindigkeit)
+   - Wenn es ein Hindernis vor sich sieht, bremst es (und du kannst einstellen, wie weit ein Fahrer sehen kann)
+* **Sozialwissenschaften &rightarrow; Party** zeigt, wie sich Menschen während einer Cocktailparty zu Gruppen zusammenfinden. Du kannst die Parameterkombination ermitteln, die zu einem möglichst schnellen Anstieg der Zufriedenheit in der Gruppe führt.
 
-Wie Sie aus diesen Beispielen sehen können, können Multi-Agenten-Simulationen eine nützliche Möglichkeit sein, das Verhalten eines komplexen Systems zu verstehen, das aus Individuen besteht, die derselben oder ähnlichen Logik folgen. Sie können auch verwendet werden, um virtuelle Agenten wie [NPCs](https://en.wikipedia.org/wiki/NPC) in Computerspielen oder Agenten in 3D-animierten Welten zu steuern.
+Wie diese Beispiele zeigen, können Multiagentensimulationen sehr nützlich sein, um das Verhalten eines komplexen Systems zu verstehen, das aus Individuen besteht, die derselben oder einer ähnlichen Logik folgen. Sie können auch zur Steuerung virtueller Agenten verwendet werden, etwa [NPCs](https://en.wikipedia.org/wiki/NPC) in Computerspielen oder Agenten in animierten 3D-Welten.
 
 ## Deliberative Agenten
 
-Die oben beschriebenen Agenten sind sehr einfach und reagieren auf Änderungen in der Umgebung mithilfe einer Art Algorithmus. Als solche sind sie **reaktive Agenten**. Manchmal können Agenten jedoch denken und ihre Aktionen planen, in diesem Fall werden sie als **deliberative** bezeichnet.
+Die oben beschriebenen Agenten sind sehr einfach und reagieren mithilfe einer Art Algorithmus auf Veränderungen in der Umgebung. Daher sind sie **reaktive Agenten**. Manchmal können Agenten jedoch Schlussfolgerungen ziehen und ihre Handlungen planen. In diesem Fall werden sie als **deliberativ**.
 
-Ein typisches Beispiel wäre ein persönlicher Agent, der von einem Menschen die Anweisung erhält, eine Urlaubsreise zu buchen. Angenommen, es gibt viele Agenten im Internet, die ihm dabei helfen können. Er sollte dann andere Agenten kontaktieren, um zu sehen, welche Flüge verfügbar sind, welche Hotelpreise für verschiedene Daten gelten, und versuchen, den besten Preis auszuhandeln. Wenn der Urlaubsplan abgeschlossen und vom Besitzer bestätigt ist, kann er mit der Buchung fortfahren.
+Ein hypothetisches Beispiel ist ein persönlicher Agent, der gebeten wird, eine Reise zu planen. Er könnte andere Agenten kontaktieren, die er verwenden darf, etwa Agenten von Fluggesellschaften und Hotels, um verfügbare Flüge und Hotelpreise zu ermitteln und einen guten Preis auszuhandeln. Bevor er etwas bucht oder bezahlt, sollte er seinem Besitzer den Plan zeigen und dessen ausdrückliche Zustimmung abwarten. Seine Zugriffsrechte und Aktionen sollten auf das für die Aufgabe Erforderliche beschränkt sein.
 
-Um dies zu tun, müssen Agenten **kommunizieren**. Für eine erfolgreiche Kommunikation benötigen sie:
+Dazu müssen Agenten **kommunizieren**. Für eine erfolgreiche Kommunikation benötigen sie:
 
-* Einige **Standardsprachen zum Austausch von Wissen**, wie [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) und [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Diese Sprachen basieren auf der [Sprechakttheorie](https://en.wikipedia.org/wiki/Speech_act).
-* Diese Sprachen sollten auch einige **Protokolle für Verhandlungen** enthalten, basierend auf verschiedenen **Auktionstypen**.
-* Eine **gemeinsame Ontologie**, damit sie sich auf dieselben Konzepte beziehen und deren Semantik kennen.
-* Eine Möglichkeit, **herauszufinden**, was verschiedene Agenten tun können, ebenfalls basierend auf einer Art Ontologie.
+* Einige **standardisierte Sprachen zum Austausch von Wissen**, wie zum Beispiel [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) und [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Diese Sprachen basieren auf der [Sprechakttheorie](https://en.wikipedia.org/wiki/Speech_act).
+* Diese Sprachen sollten außerdem einige **Verhandlungsprotokolle**, auf der Grundlage verschiedener **Auktionstypen**.
+* Eine **gemeinsame Ontologie** , damit sie dieselben Konzepte verwenden und deren Semantik kennen
+* Eine Möglichkeit, **herauszufinden,** was verschiedene Agenten leisten können, ebenfalls auf der Grundlage einer Ontologie
 
-Deliberative Agenten sind viel komplexer als reaktive, da sie nicht nur auf Änderungen in der Umgebung reagieren, sondern auch Aktionen *initiieren* können. Eine der vorgeschlagenen Architekturen für deliberative Agenten ist der sogenannte Belief-Desire-Intention (BDI)-Agent:
+Deliberative Agenten sind deutlich komplexer als reaktive Agenten, da sie nicht nur auf Veränderungen in der Umgebung reagieren, sondern auch selbst *Handlungen* einleiten können. Eine der vorgeschlagenen Architekturen für deliberative Agenten ist der sogenannte Belief-Desire-Intention- (BDI-) Agent:
 
-* **Beliefs** bilden eine Wissensbasis über die Umgebung des Agenten. Sie können als Wissensdatenbank oder Regelwerk strukturiert sein, das ein Agent auf eine bestimmte Situation in der Umgebung anwenden kann.
-* **Desires** definieren, was ein Agent tun möchte, d. h. seine Ziele. Zum Beispiel ist das Ziel des persönlichen Assistenten-Agenten oben, eine Reise zu buchen, und das Ziel eines Hotel-Agenten ist es, den Gewinn zu maximieren.
-* **Intentions** sind spezifische Aktionen, die ein Agent plant, um seine Ziele zu erreichen. Aktionen ändern typischerweise die Umgebung und führen zu Kommunikation mit anderen Agenten.
+* **Überzeugungen** bilden eine Wissensmenge über die Umgebung eines Agenten. Sie kann als Wissensbasis oder als Regelsatz strukturiert sein, den ein Agent auf eine bestimmte Situation in der Umgebung anwenden kann.
+* **Wünsche** legen fest, was ein Agent tun möchte, also seine Ziele. Das Ziel des oben erwähnten persönlichen Assistenten ist beispielsweise, eine Reise zu planen, die sein Besitzer genehmigt, während das Ziel eines Hotelagenten darin besteht, den Gewinn zu maximieren.
+* **Absichten** sind konkrete Handlungen, mit denen ein Agent seine Ziele zu erreichen plant. Handlungen verändern typischerweise die Umgebung und führen zur Kommunikation mit anderen Agenten.
 
-Es gibt einige Plattformen, die für den Aufbau von Multi-Agenten-Systemen verfügbar sind, wie [JADE](https://jade.tilab.com/). [Dieses Papier](https://arxiv.org/ftp/arxiv/papers/2007/2007.08961.pdf) enthält eine Übersicht über Multi-Agenten-Plattformen sowie eine kurze Geschichte der Multi-Agenten-Systeme und ihrer verschiedenen Anwendungsszenarien.
+Es gibt einige Plattformen zum Aufbau von Multiagentensystemen, zum Beispiel [JADE](https://jade.tilab.com/). [Dieser Artikel](https://arxiv.org/pdf/2007.08961) bietet einen Überblick über Multiagentenplattformen sowie einen kurzen Abriss der Geschichte von Multiagentensystemen und ihrer verschiedenen Anwendungsszenarien.
 
 ## Fazit
 
-Multi-Agenten-Systeme können sehr unterschiedliche Formen annehmen und in vielen verschiedenen Anwendungen eingesetzt werden. 
-Sie konzentrieren sich alle auf das einfachere Verhalten eines einzelnen Agenten und erreichen ein komplexeres Verhalten des Gesamtsystems durch den **synergetischen Effekt**.
+Multiagentensysteme können sehr unterschiedliche Formen annehmen und in vielen verschiedenen Anwendungsbereichen eingesetzt werden. 
+Sie konzentrieren sich in der Regel auf das einfachere Verhalten einzelner Agenten und erzielen durch den **synergetischen Effekt**.
 
 ## 🚀 Herausforderung
 
-Übertragen Sie diese Lektion in die reale Welt und versuchen Sie, ein Multi-Agenten-System zu konzipieren, das ein Problem lösen kann. Was müsste ein Multi-Agenten-System beispielsweise tun, um eine Schulbusroute zu optimieren? Wie könnte es in einer Bäckerei funktionieren?
+Übertrage diese Lektion in die reale Welt und versuche, ein Multiagentensystem zu konzipieren, das ein Problem lösen kann. Was müsste ein Multiagentensystem zum Beispiel tun, um eine Schulbusroute zu optimieren? Wie könnte es in einer Bäckerei eingesetzt werden?
 
 ## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ai/quiz/46)
 
-## Überprüfung & Selbststudium
+## Wiederholung und Selbststudium
 
-Überprüfen Sie die Verwendung dieses Systemtyps in der Industrie. Wählen Sie einen Bereich wie die Fertigung oder die Videospielindustrie und entdecken Sie, wie Multi-Agenten-Systeme verwendet werden können, um einzigartige Probleme zu lösen.
+Informiere dich über den Einsatz dieser Art von System in der Industrie. Wähle einen Bereich wie die Fertigung oder die Videospielindustrie und finde heraus, wie Multiagentensysteme zur Lösung spezifischer Probleme eingesetzt werden können.
 
-## [NetLogo Aufgabe](assignment.md)
+## [NetLogo-Aufgabe](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

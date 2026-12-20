@@ -1,21 +1,25 @@
-# Hogyan futtassuk a kódot
+# A kód futtatása
 
-Ez a tanterv sok futtatható példát és laboratóriumi gyakorlatot tartalmaz, amelyeket szeretnél futtatni. Ehhez szükséged van arra, hogy a tanterv részeként biztosított Jupyter Notebookokban Python kódot tudj végrehajtani. Több lehetőséged is van a kód futtatására:
+Ez a tananyag számos futtatható példát és laborgyakorlatot tartalmaz, amelyeket érdemes kipróbálnod. Ehhez lehetőséged kell legyen a tananyag részeként biztosított Jupyter Notebookokban lévő Python-kód futtatására. Több lehetőséged is van a kód futtatására:
 
-## Lokális futtatás a számítógépeden
+## Futtatás helyben, a számítógépeden
 
-A kód lokális futtatásához számítógépeden Python telepítés szükséges. Egy ajánlás a **[miniconda](https://conda.io/en/latest/miniconda.html)** telepítése – ez egy viszonylag könnyű telepítés, amely támogatja az `conda` csomagkezelőt különböző Python **virtuális környezetek** kezeléséhez.
+A kód helyi futtatásához Python-telepítésre van szükség. Az egyik lehetőség a **[miniconda](https://conda.io/en/latest/miniconda.html)** telepítése – ez egy viszonylag kis méretű telepítés, amely támogatja a `conda` különböző Python- **virtuális környezetekhez használható csomagkezelőt**.
 
-Miután telepítetted a miniconda-t, klónozd le a tárolót, és hozz létre egy virtuális környezetet a kurzushoz:
+A miniconda telepítése után klónozd a tárolót, és hozz létre egy virtuális környezetet a kurzushoz:
 
 ```bash
-git clone http://github.com/microsoft/ai-for-beginners
+git clone https://github.com/microsoft/ai-for-beginners
 cd ai-for-beginners
 conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-> **Windows megjegyzés**: Ha az `gdk-pixbuf` telepítése közben a környezet létrehozása sikertelen egy `UnicodeDecodeError`-vel, amely megemlíti az `gbk` kódolót, engedélyezd a Python UTF-8 módját a terminálodban, majd próbáld újra. Használd a terminálodhoz tartozó szintaxist:
+A kurzus TensorFlow 2.21-et használ NumPy 1.26-tal, SciPy 1.13-mal és pandas 2.2.2-vel. A `environment.yml` fájl a Python 3.12-t rögzíti, a Binder-környezet pedig a 3.11-es verziót használja. Ha inkább saját környezetet hozol létre, Python 3.11-et vagy 3.12-t használj, hogy a rögzített csomagok teljes készlete együtt telepíthető legyen.
+
+Néhány leckét a TensorFlow vagy a PyTorch más verzióihoz készítettek, és ezt néhányuk README-fájlja vagy jegyzetfüzete is jelzi. Olvass el minden ilyen megjegyzést, mielőtt további csomagokat telepítesz. Ha egy leckéhez más verziók szükségesek, frissítés helyett hozz létre hozzá külön környezetet a `ai4beg`.
+
+> **Megjegyzés Windows-felhasználóknak**: Ha a környezet létrehozása meghiúsul a(z) `gdk-pixbuf` telepítésekor egy `UnicodeDecodeError` hibával, amely a következőt említi: `gbk` codec, engedélyezd a Python UTF-8 módját a terminálban, majd próbáld újra. A használt terminálnak megfelelő szintaxist alkalmazd:
 >
 > **PowerShell:**
 >
@@ -38,60 +42,78 @@ conda activate ai4beg
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> Ha egy sikertelen próbálkozás hátrahagyta az `ai4beg` környezetet, deaktiváld azt és töröld a környezetet, mielőtt újrapróbálkozol. Először használhatod az `conda deactivate`-t, ha egy környezet aktív:
+> Ha egy sikertelen próbálkozás hátrahagyta a `ai4beg` környezetet, deaktiváld, majd távolítsd el azt, mielőtt újra próbálkoznál. Aktív környezet esetén először a `conda deactivate` parancsot használd:
 >
 > ```text
 > conda deactivate
 > conda env remove --name ai4beg
 > ```
 
-### Visual Studio Code használata Python bővítménnyel
+### A Visual Studio Code használata a Python-bővítménnyel
 
-Ez a tanterv a legjobban használható, ha megnyitod a [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste)-ban a [Python bővítménnyel](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste).
+Nyisd meg a tananyagot a [Visual Studio Code-ban](https://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) a [Python-bővítménnyel](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) és a [Jupyter-bővítménnyel](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-> **Megjegyzés**: Miután klónoztad és megnyitottad a könyvtárat VS Code-ban, automatikusan felajánlja a Python bővítmények telepítését. Illetve telepítened kell a minconda-t is a fentiek szerint.
+Nyiss meg egy jegyzetfüzetet, majd a jobb felső sarokban válaszd ki a **Kernel kiválasztása** lehetőséget, és válaszd ki
+a `ai4beg` környezetedet. A kernel az a Python-folyamat, amely futtatja a jegyzetfüzet
+celláit; a megfelelő kernel kiválasztásával elérhetővé válnak a telepített csomagok.
+Lásd a [VS Code jegyzetfüzet-útmutatóját](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) , ha a környezet nem jelenik meg.
 
-> **Megjegyzés**: Ha a VS Code javasolja, hogy nyisd meg újra a tárolót egy konténerben, ezt el kell utasítanod, ha helyi Python telepítést szeretnél használni.
+> **Megjegyzés**: Ha a VS Code azt javasolja, hogy nyisd meg újra a tárolót egy konténerben, utasítsd el a javaslatot, hogy a helyi Python-telepítést használhasd. 
 
-### Jupyter használata böngészőben
+### A Jupyter használata böngészőben
 
-Használhatsz Jupyter környezetet saját számítógépeden a böngészőből is. Mind a klasszikus Jupyter, mind a JupyterHub kényelmes fejlesztői környezetet biztosít automatikus kiegészítéssel, kódkijelöléssel stb.
+A Jupyter Notebookot vagy a JupyterLabet a saját számítógépeden, böngészőben is használhatod.
+Mindkettő interaktív környezetet biztosít a jegyzetfüzetek celláinak szerkesztéséhez és futtatásához.
 
-A Jupyter lokális indításához menj a kurzus könyvtárába, és futtasd:
+A Jupyter helyi indításához aktiváld a környezetedet a `conda activate ai4beg`paranccsal, lépj a kurzus könyvtárába, és futtasd a következőt:
 
 ```bash
 jupyter notebook
 ```
- vagy
+vagy
 ```bash
-jupyterhub
+jupyter lab
 ```
- Ezután bármelyik `.ipynb` fájlra navigálhatsz, megnyithatod, és elkezdheted a munkát.
+Ezután megnyithatod bármelyik `.ipynb` fájlt, és elkezdhetsz dolgozni vele.
+
+Példa ellenőrzésekor futtasd a cellákat felülről lefelé, egy friss kernelben. A korábbi kimenetek nem mutatják meg, hogy a jelenlegi kód fut-e. Futtatás előtt nézd át a kódot, és ne nyiss meg olyan jegyzetfüzeteket vagy letöltött modelleket, amelyek forrásában nem bízol.
+
+> **Közreműködőknek**: a jegyzetfüzetek teszteléséhez és az eredmények rögzítéséhez lásd a [jegyzetfüzetek futtatásáról szóló útmutatót](../../etc/notebook-tests/README.md).
 
 ### Futtatás konténerben
 
-Egy alternatíva a Python telepítés helyett, ha konténerben futtatod a kódot. Mivel a tárolónk egy speciális `.devcontainer` mappát tartalmaz, amely útmutatást ad a konténer készítéséhez, a VS Code lehetőséget biztosít arra, hogy a kódot konténerben nyisd meg újra. Ehhez szükséges a Docker telepítése, és ez bonyolultabb is lehet, ezért inkább tapasztaltabb felhasználóknak ajánljuk.
+A Python telepítésének egyik alternatívája, ha a kódot konténerben futtatod. Mivel a tárolónk egy speciális `.devcontainer` mappát tartalmaz, amely leírja, hogyan kell konténert készíteni ehhez a tárolóhoz, a VS Code lehetőséget kínál arra, hogy a kódot konténerben nyisd meg újra. Ehhez Docker-telepítés szükséges, és a megoldás összetettebb is, ezért inkább tapasztaltabb felhasználóknak ajánljuk.
 
 ## Futtatás a felhőben
 
-Ha nem szeretnél Python-t helyben telepíteni, és van hozzáférésed felhő erőforrásokhoz, jó alternatíva a kód futtatása felhőben. Több módja is van ennek:
+Ha nem szeretnéd helyben telepíteni a Pythont, de hozzáférsz felhő-erőforrásokhoz, jó alternatíva lehet a kód felhőben történő futtatása. Erre több lehetőség is van:
 
-* Használhatod a **[GitHub Codespaces](https://github.com/features/codespaces)**-t, amely egy GitHub által létrehozott virtuális környezet, elérhető VS Code böngésző felületen keresztül. Ha van hozzáférésed Codespaces-hez, egyszerűen kattints a tároló **Code** gombjára, indíts egy codespace-t, és pillanatok alatt futtathatsz.
-* Használhatod a **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**-t. A [Binder](https://mybinder.org) ingyenes felhő alapú számítási erőforrásokat biztosít, hogy GitHub-on lévő kódokat kipróbálhass. A kezdőlapon van egy gomb, ami a tárolót Binder-ben nyitja meg - ez gyorsan elvisz a binder oldalra, ahol elkészül az alap konténer és elindul a Jupyter webes felület.
+* A **[GitHub Codespaces](https://github.com/features/codespaces)**, használata, amely egy számodra a GitHubon létrehozott virtuális környezet, és a VS Code böngészős felületén keresztül érhető el. Ha hozzáférsz a Codespaceshez, egyszerűen kattints a tároló **Kód** gombjára, indíts el egy codespace-t, és máris munkához láthatsz.
+* A **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [használata. A](https://mybinder.org) Binder ingyenes, felhőben biztosított számítási erőforrásokat kínál, hogy hozzád hasonló felhasználók kipróbálhassanak némi GitHub-kódot. A kezdőlapon található egy gomb, amellyel megnyithatod a tárolót a Binderben. Ez gyorsan a Binder webhelyére irányít, ahol létrejön a háttérben egy konténer, és automatikusan elindul számodra egy Jupyter webes felület.
 
-> **Megjegyzés**: A visszaélés megelőzése érdekében Binder blokkol bizonyos webes erőforrásokat. Ez megakadályozhatja egyes kódok működését, amelyek modelleket és/vagy adatállományokat töltenek le az internetről. Előfordulhat, hogy megoldásokat kell keresned. A Binder által biztosított számítási kapacitás is elég alap, így a tanulás lassú lesz, különösen az összetettebb, későbbi leckéknél.
+> **Megjegyzés**: A Binder korlátozza egyes webes erőforrások elérését, ezért előfordulhat, hogy az ott modelleket vagy adatkészleteket letöltő jegyzetfüzetek nem működnek. A korlátozások megkerülése helyett használj kompatibilis helyi környezetet vagy olyan felhőszolgáltatást, amelyhez hozzáférsz. A Binder számítási erőforrásai is korlátozottak, ezért a későbbi leckékben a tanítás lassú lehet.
 
-## Futtatás GPU-val a felhőben
+## Futtatás a felhőben GPU-val
 
-A tanterv későbbi leckéi nagyban profitálnának a GPU támogatásból. Például a modell képzése különben nagyon lassú lehet. Néhány lehetőség követhető, különösen, ha hozzáférsz felhőhöz például az [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste) révén, vagy intézményeden keresztül:
+A tananyag későbbi leckéi közül néhánynak nagy hasznára válik a GPU-támogatás. Például a modell tanítása enélkül rendkívül lassú lehet. Több lehetőség közül választhatsz, különösen, ha a felhőhöz az alábbiakon keresztül férsz hozzá: [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), vagy az intézményeden keresztül:
 
-* Hozz létre [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste)-t, és kapcsolódj hozzá Jupyter-en keresztül. Ezután klónozd be közvetlenül a tárolót a gépre és kezdj el tanulni. Az NC sorozatú VM-ek támogatják a GPU-t.
+* Hozz létre egy [Data Science Virtual Machine-et](https://azure.microsoft.com/products/virtual-machines/data-science-virtual-machines/?WT.mc_id=academic-77998-cacaste) és csatlakozz hozzá Jupyter segítségével. Ezután közvetlenül a gépre klónozhatod a tárolót, és elkezdhetsz tanulni. Az NC-sorozatú virtuális gépek GPU-támogatással rendelkeznek.
 
-> **Megjegyzés**: Bizonyos előfizetések, beleértve az Azure for Students-et, nem biztosítanak GPU támogatást alapból. Előfordulhat, hogy technikai támogatási kérvényt kell benyújtanod további GPU magok igényléséhez.
+> **Megjegyzés**: Egyes előfizetések, köztük az Azure for Students, alapértelmezés szerint nem biztosítanak GPU-támogatást. Előfordulhat, hogy műszaki támogatási kérelemmel további GPU-magokat kell igényelned.
 
-* Hozz létre [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste)-t, és használd ott a Notebook funkciót. [Ez a videó](https://azure-for-academics.github.io/quickstart/azureml-papers/) megmutatja, hogyan lehet egy tárolót klónozni Azure ML notebookba és elkezdeni a használatát.
+* Hozz létre egy [Azure Machine Learning-munkaterületet](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) majd használd ott a Jegyzetfüzet funkciót. [Ez a videó](https://azure-for-academics.github.io/quickstart/azureml-papers/) bemutatja, hogyan klónozhatsz egy tárolót egy Azure ML-jegyzetfüzetbe, és hogyan kezdheted el használni.
 
-Használhatod a Google Colabot is, amely tartalmaz némi ingyenes GPU támogatást, és feltöltheted oda a Jupyter Notebookokat, hogy futtasd őket egyesével.
+Használhatod a Google Colabot is, amely némi ingyenes GPU-támogatást biztosít; töltsd fel oda a Jupyter Notebookokat, és futtasd őket egyenként.
+
+**Mielőtt GPU-ra támaszkodnál**
+
+* A GPU elérhetősége a hardveredtől, a szolgáltatási kvótáktól és az előfizetésedtől függ. Ellenőrizd az árakat, és állítsd le a felhőbeli számítási erőforrásokat, amikor végeztél.
+* A TensorFlow 2.11-es és újabb verziói nem tudnak CUDA GPU-t használni natív Windows rendszeren. Használj WSL2-t vagy Linuxot, illetve futtasd CPU-n.
+* Kövesd a [TensorFlow telepítési útmutatóját](https://www.tensorflow.org/install/pip) vagy a [PyTorch telepítési lehetőségválasztóját](https://pytorch.org/get-started/locally/) a platformodhoz. Ne keverj egymással CUDA-csomagverziókat.
+
+## Opcionális: nyelvimodell-kiegészítők
+
+Az, hogy hol fut a Jupyter, és hogy hol fut egy nyelvi modell, két külön döntés. Az alaptanfolyamot a saját számítógépeden is elvégezheted Azure-fiók, előfizetés vagy modell-API-kulcs nélkül. Ha szeretnél kipróbálni egy nyelvi modellt a leckék mellett, két opcionális kiegészítő áll rendelkezésre: [Foundry Local](../X-Extras/X2-FoundryLocal/README.md) modellt futtat a számítógépeden, míg a [Microsoft Foundry](../X-Extras/X3-Foundry/README.md) a saját Azure-előfizetésedben üzembe helyezett modellt használ, ami költségekkel járhat.
 
 ---
 

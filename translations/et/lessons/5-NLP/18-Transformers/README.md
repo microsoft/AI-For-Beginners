@@ -1,114 +1,116 @@
-# Tähelepanu mehhanismid ja Transformerid
+# Tähelepanumehhanismid ja Transformerid
 
 ## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-Üks olulisemaid probleeme NLP valdkonnas on **masintõlge**, mis on oluline ülesanne selliste tööriistade nagu Google Translate aluseks. Selles osas keskendume masintõlkele või üldisemalt igale *järjestusest-järjestusse* ülesandele (mida nimetatakse ka **lause transduktsiooniks**).
+NLP-valdkonna üks olulisemaid probleeme on **masintõlge**, oluline ülesanne, mis on aluseks sellistele tööriistadele nagu Google Translate. Selles jaotises keskendume masintõlkele või üldisemalt mis tahes *järjestusest järjestuseks* ülesandele (mida nimetatakse ka **lause teisenduseks**).
 
-RNN-idega rakendatakse järjestusest-järjestusse meetodit kahe korduva võrgu abil, kus üks võrk, **kodeerija**, koondab sisendjärjestuse varjatud olekusse, samal ajal kui teine võrk, **dekodeerija**, laotab selle varjatud oleku tõlgitud tulemuseks. Selle lähenemisega kaasnevad mõned probleemid:
+RNN-ide puhul rakendatakse järjestusest järjestuseks lahendust kahe korduvvõrgu abil, millest üks, **kodeerija**, tihendab sisendjada peidetud olekuks, samal ajal kui teine võrk, **dekooder**, rullib selle peidetud oleku tõlgitud tulemuseks lahti. Selle lähenemisviisiga kaasneb paar probleemi:
 
-* Kodeerija võrgu lõplik olek ei suuda hästi meeles pidada lause algust, mis põhjustab mudeli kehva kvaliteeti pikkade lausete puhul.
-* Kõigil sõnadel järjestuses on sama mõju tulemusele. Tegelikkuses on aga konkreetsetel sõnadel sisendjärjestuses sageli suurem mõju järjestikustele väljunditele kui teistel.
+* Kodeerijavõrgu lõppolekul on raske lause algust meeles pidada, mistõttu mudeli kvaliteet pikkade lausete puhul langeb
+* Jada kõigil sõnadel on tulemusele sama mõju. Tegelikkuses mõjutavad sisendjada teatud sõnad järjestikuseid väljundeid sageli rohkem kui teised.
 
-**Tähelepanu mehhanismid** pakuvad võimalust kaaluda iga sisendvektori kontekstuaalset mõju RNN-i iga väljundprognoosi puhul. Seda rakendatakse, luues otseteid sisend-RNN-i vaheolekute ja väljund-RNN-i vahel. Sel viisil, kui genereerime väljundisümbolit y<sub>t</sub>, võtame arvesse kõiki sisendvarjatud olekuid h<sub>i</sub>, erinevate kaalukoefitsientidega &alpha;<sub>t,i</sub>.
+**Tähelepanumehhanismid** võimaldavad kaaluda iga sisendvektori kontekstuaalset mõju RNN-i igale väljundprognoosile. Rakendus loob ühendusteed sisend-RNN-i ja väljund-RNN-i vaheolekute vahel. Nii võtame väljundsümboli y genereerimisel<sub>t</sub>arvesse kõiki sisendi peidetud olekuid h<sub>i</sub>erinevate kaalukoefitsientidega &alpha;<sub>t,i</sub>.
 
-![Pilt, mis näitab kodeerija/dekodeerija mudelit koos aditiivse tähelepanu kihiga](../../../../../translated_images/et/encoder-decoder-attention.7a726296894fb567.webp)
+![Pilt kodeerija-/dekooderi mudelist, millel on aditiivne tähelepanukiht](../../../../../translated_images/et/encoder-decoder-attention.7a726296894fb567.webp)
 
-> Kodeerija-dekodeerija mudel aditiivse tähelepanu mehhanismiga [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), viidatud [sellest blogipostitusest](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> Kodeerija-dekooderi mudel aditiivse tähelepanumehhanismiga, teosest [Bahdanau jt, 2015](https://arxiv.org/pdf/1409.0473.pdf), viidatud [selles blogipostituses](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-Tähelepanu maatriks {&alpha;<sub>i,j</sub>} esindab, millises ulatuses teatud sisendsõnad mõjutavad antud sõna genereerimist väljundjärjestuses. Allpool on näide sellisest maatriksist:
+Tähelepanumaatriks {&alpha;<sub>i,j</sub>} näitaks, mil määral osalevad teatud sisendsõnad väljundjada kindla sõna genereerimisel. Allpool on sellise maatriksi näide:
 
-![Pilt, mis näitab näidisalini, mille leidis RNNsearch-50, võetud Bahdanau - arviz.org](../../../../../translated_images/et/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Pilt RNNsearch-50 abil leitud näidisjoondusest, pärit Bahdanault – arviz.org](../../../../../translated_images/et/bahdanau-fig3.09ba2d37f202a6af.webp)
 
-> Joonis [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Joonis 3)
+> Joonis teosest [Bahdanau jt, 2015](https://arxiv.org/pdf/1409.0473.pdf) (Joonis 3)
 
-Tähelepanu mehhanismid vastutavad suure osa praeguse või peaaegu praeguse NLP tipptaseme eest. Tähelepanu lisamine suurendab aga oluliselt mudeli parameetrite arvu, mis põhjustas RNN-idega skaleerimisprobleeme. RNN-ide skaleerimise peamine piirang on see, et mudelite korduv olemus muudab treeningu rühmitamise ja paralleelimise keeruliseks. RNN-is tuleb iga järjestuse element töödelda järjestikuses järjekorras, mis tähendab, et seda ei saa lihtsalt paralleelselt töödelda.
+Tähelepanumehhanismid on suuresti vastutavad NLP praeguse tipptaseme eest. Tähelepanu lisamine suurendab aga oluliselt mudeli parameetrite arvu, mis põhjustas RNN-ide skaleerimisprobleeme. RNN-ide skaleerimise peamine takistus on mudelite korduv olemus, mis raskendab treeningu rühmitamist ja paralleelimist. RNN-is tuleb jada iga elementi töödelda järjest, mistõttu pole seda lihtne paralleelida.
 
-![Kodeerija Dekodeerija koos Tähelepanuga](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![Hiina tähemärke lugev kodeerija, samal ajal kui dekooder väljastab ingliskeelse fraasi „Knowledge is power”.](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
-> Joonis [Google'i blogist](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
+> Joonis pärit [Google'i blogist](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-Tähelepanu mehhanismide kasutuselevõtt koos selle piiranguga viis tänapäeval tuntud ja kasutatavate tipptasemel Transformer mudelite loomiseni, nagu BERT ja Open-GPT3.
+Tähelepanumehhanismide kasutuselevõtt koos selle piiranguga viis Transformer-mudelite loomiseni, mida tänapäeval tunneme ja kasutame, alates BERT-ist (2018) kuni suurte keelemudelite GPT-perekonnani.
 
-## Transformer mudelid
+## Transformeri mudelid
 
-Üks peamisi ideid transformerite taga on vältida RNN-ide järjestikust olemust ja luua mudel, mis on treeningu ajal paralleelsem. See saavutatakse kahe idee rakendamisega:
+Transformerite üks peamisi ideid on vältida RNN-ide järjestikust olemust ja luua mudel, mille treenimist saab paralleelida. See saavutatakse kahe idee rakendamisega:
 
-* positsiooniline kodeerimine
-* mustrite tuvastamine isetähelepanu mehhanismi abil RNN-ide (või CNN-ide) asemel (seetõttu on transformerite tutvustav artikkel pealkirjaga *[Attention is all you need](https://arxiv.org/abs/1706.03762)*)
+* positsiooniline kodeering
+* enesetähelepanumehhanismi kasutamine mustrite tabamiseks RNN-ide asemel (või CNN-ide) (seepärast kannab transformerid tutvustav artikkel pealkirja *[Attention Is All You Need](https://arxiv.org/abs/1706.03762)*
 
-### Positsiooniline kodeerimine/Embedimine
+### Positsiooniline kodeering/Manustamine
 
-Positsioonilise kodeerimise idee on järgmine. 
-1. RNN-ide kasutamisel esindab tokenite suhtelist positsiooni sammude arv, mistõttu ei pea seda otseselt esindama. 
-2. Kui aga lülitume tähelepanule, peame teadma tokenite suhtelisi positsioone järjestuses. 
-3. Positsioonilise kodeerimise saamiseks täiendame oma tokenite järjestust järjestuse tokenipositsioonide järjestusega (st numbrite järjestus 0,1, ...).
-4. Seejärel segame tokeni positsiooni tokeni embedimise vektoriga. Positsiooni (täisarvu) vektoriks teisendamiseks saame kasutada erinevaid lähenemisi:
+Positsioonilise kodeeringu idee on järgmine. 
+1. RNN-ide kasutamisel esitatakse tokenite suhtelist asukohta sammude arvuga, mistõttu pole seda vaja eraldi kodeerida. 
+2. Kui aga läheme üle tähelepanule, peame teadma tokenite suhtelisi asukohti jadas. 
+3. Positsioonilise kodeeringu saamiseks täiendame tokenite jada tokenite positsioonide jadaga (st arvujadaga 0, 1, 2, ...; alloleval joonisel alustatakse loendamist 1-st, mis toimib samamoodi).
+4. Seejärel ühendame tokeni positsiooni tokeni manusvektoriga. Positsiooni teisendamiseks (täisarvu) vektoriks saame kasutada eri lähenemisviise:
 
-* Treenitav embedimine, sarnane tokeni embedimisele. See on lähenemine, mida siin kaalume. Rakendame embedimise kihid nii tokenitele kui ka nende positsioonidele, mille tulemuseks on sama mõõtmetega embedimise vektorid, mille me seejärel kokku liidame.
-* Fikseeritud positsioonilise kodeerimise funktsioon, nagu on välja pakutud algses artiklis.
+* Treenitav manus, sarnaselt tokeni manusega. Seda lähenemisviisi käsitleme siin. Rakendame manustuskihte nii tokenitele kui ka nende positsioonidele, saades sama mõõtmega manusvektorid, mille seejärel liidame.
+* Fikseeritud positsioonilise kodeerimise funktsioon, nagu on pakutud algses artiklis.
 
-<img src="../../../../../translated_images/et/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/et/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
 > Pilt autorilt
 
-Positsioonilise embedimise tulemusena saame vektori, mis sisaldab nii algset tokenit kui ka selle positsiooni järjestuses.
+Positsioonilise manuse abil saadud tulemus esitab nii algse tokeni kui ka selle asukoha jadas.
 
-### Mitmepealine isetähelepanu
+### Mitme peaga enesetähelepanu
 
-Järgmine samm on mustrite tuvastamine järjestuses. Selleks kasutavad transformerid **isetähelepanu** mehhanismi, mis on sisuliselt tähelepanu rakendamine samale järjestusele sisendi ja väljundina. Isetähelepanu rakendamine võimaldab meil arvestada **konteksti** lauses ja näha, millised sõnad on omavahel seotud. Näiteks võimaldab see meil näha, millistele sõnadele viitavad kooreferentsid, nagu *see*, ja arvestada konteksti:
+Järgmisena peame tabama jada mustreid. Selleks kasutavad transformerid **enesetähelepanu** mehhanismi, mis on sisuliselt tähelepanu rakendamine samale jadale nii sisendi kui ka väljundina. Enesetähelepanu rakendamine võimaldab arvestada **konteksti** lauses ja vaadata, millised sõnad on omavahel seotud. Näiteks võimaldab see näha, millistele sõnadele viitavad koreferentsid, näiteks *see*, ning arvestada ka konteksti:
 
-![](../../../../../translated_images/et/CoreferenceResolution.861924d6d384a7d6.webp)
+![Lauses „The animal didn't cross the street because it was too tired” on tähelepanu sõnalt „it” kõige tugevam sõnal „animal”. Kui sõna „tired” asendada sõnaga „wide”, on tähelepanu kõige tugevam sõnal „street”.](../../../../../translated_images/et/CoreferenceResolution.861924d6d384a7d6.webp)
 
-> Pilt [Google'i blogist](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
+> Pilt pärineb [Google'i blogist](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-Transformerites kasutame **Mitmepealist Tähelepanu**, et anda võrgule võime tuvastada mitut erinevat tüüpi sõltuvusi, nt. pikaajalised vs. lühiajalised sõnade suhted, kooreferentsid vs. midagi muud jne.
+Transformerites kasutame **mitme peaga tähelepanu** et anda võrgule võimalus tabada mitut eri tüüpi sõltuvust, nt pika- ja lühiajalisi sõnaseoseid, koreferentsi või midagi muud jne.
 
-[TensorFlow Notebook](TransformersTF.ipynb) sisaldab rohkem detaile transformerite kihtide rakendamise kohta.
+[TensorFlow märkmik](TransformersTF.ipynb) sisaldab lisateavet transformeri kihtide rakendamise kohta.
 
-### Kodeerija-Dekodeerija Tähelepanu
+### Kodeerija-dekooderi tähelepanu
 
 Transformerites kasutatakse tähelepanu kahes kohas:
 
-* Mustrite tuvastamiseks sisendteksti sees isetähelepanu abil
-* Järjestuse tõlkimiseks - see on tähelepanu kiht kodeerija ja dekodeerija vahel.
+* Sisendteksti mustrite tabamiseks enesetähelepanu abil
+* Jada tõlkimiseks – see on kodeerija ja dekooderi vaheline tähelepanukiht.
 
-Kodeerija-dekodeerija tähelepanu on väga sarnane RNN-ides kasutatava tähelepanu mehhanismiga, nagu kirjeldatud selle jaotise alguses. See animeeritud diagramm selgitab kodeerija-dekodeerija tähelepanu rolli.
+Kodeerija-dekooderi tähelepanu sarnaneb väga RNN-ides kasutatava tähelepanumehhanismiga, mida kirjeldati selle jaotise alguses. See animeeritud diagramm selgitab kodeerija-dekooderi tähelepanu rolli.
 
-![Animeeritud GIF, mis näitab, kuidas hinnangud tehakse transformer mudelites.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![Animeeritud GIF, mis näitab, kuidas transformer-mudelites hinnanguid arvutatakse.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Kuna iga sisendi positsioon kaardistatakse sõltumatult iga väljundi positsiooniga, saavad transformerid paremini paralleelselt töötada kui RNN-id, mis võimaldab palju suuremaid ja väljendusrikkamaid keelemudeleid. Iga tähelepanu pea saab kasutada erinevate sõnadevaheliste suhete õppimiseks, mis parandab NLP ülesandeid.
+Kuna iga sisendpositsioon seostatakse iga väljundpositsiooniga sõltumatult, saavad transformerid tööd paremini paralleelida kui RNN-id, mis võimaldab luua palju suuremaid ja väljendusvõimelisemaid keelemudeleid. Iga tähelepanupead saab kasutada sõnadevaheliste eri seoste õppimiseks, mis parandab järgnevaid loomuliku keele töötlemise ülesandeid.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) on väga suur mitmekihiline transformer võrk, millel on 12 kihti *BERT-base* jaoks ja 24 kihti *BERT-large* jaoks. Mudel treenitakse esmalt suure tekstikorpuse (Wikipedia + raamatud) peal kasutades juhendamata treeningut (ennustades maskeeritud sõnu lauses). Treeningu käigus omandab mudel märkimisväärsel tasemel keele mõistmist, mida saab seejärel kasutada teiste andmekogumitega peenhäälestamise abil. Seda protsessi nimetatakse **ülekandeõppeks**.
+**BERT** (Transformeritel põhinevad kahesuunalised kodeerijaesitused) on väga suur mitmekihiline transformervõrk, millel on *BERT-base*, ja *BERT-large*. Mudel eeltreenitakse esmalt suurel tekstikorpusel (Wikipedia + raamatud) kasutades juhendamata treeningut (lauses maskeeritud sõnade ennustamiseks). Eeltreeningu ajal omandab mudel märkimisväärse keelelise arusaamise, mida saab seejärel teiste andmekogumitega peenhäälestuse abil rakendada. Seda protsessi nimetatakse **ülekandeõppeks**.
 
-![pilt aadressilt http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/et/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![BERT saab maskeeritud sõnaga lause ja ennustab sõna maskeeritud positsiooni väljundi põhjal.](../../../../../translated_images/et/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
-> Pildi [allikas](http://jalammar.github.io/illustrated-bert/)
+> Pilt [allikas](http://jalammar.github.io/illustrated-bert/)
 
 ## ✍️ Harjutused: Transformerid
 
 Jätka õppimist järgmistes märkmikes:
 
 * [Transformerid PyTorchis](TransformersPyTorch.ipynb)
-* [Transformerid TensorFlowis](TransformersTF.ipynb)
+* [Transformerid TensorFlow's](TransformersTF.ipynb)
 
 ## Kokkuvõte
 
-Selles õppetunnis õppisite Transformerite ja Tähelepanu Mehhanismide kohta, mis on NLP tööriistakasti olulised vahendid. Transformerite arhitektuuril on palju variatsioone, sealhulgas BERT, DistilBERT, BigBird, OpenGPT3 ja palju muud, mida saab peenhäälestada. [HuggingFace pakett](https://github.com/huggingface/) pakub mitmete nende arhitektuuride treenimiseks nii PyTorchi kui ka TensorFlowi jaoks.
+Selles õppetunnis õppisite Transformerite ja tähelepanumehhanismide kohta, mis on kõik NLP tööriistakasti olulised vahendid. Transformeri arhitektuure on palju, sealhulgas BERT, DistilBERT, BigBird, GPT ja teised, mida saab peenhäälestada. Pakett [HuggingFace](https://github.com/huggingface/) pakub hoidlat paljude nende arhitektuuride PyTorchiga treenimiseks. Transformers v5 ei toeta enam TensorFlow'd, seega [TensorFlow märkmik](TransformersTF.ipynb) rakendab Kerasiga transformeri plokki ega kasuta Hugging Face'i mudeleid.
 
 ## 🚀 Väljakutse
 
 ## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-* [Blogipostitus](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), mis selgitab klassikalist [Attention is all you need](https://arxiv.org/abs/1706.03762) artiklit transformeritest.
-* [Blogipostituste seeria](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) transformeritest, mis selgitab arhitektuuri üksikasjalikult.
+* [Blogipostitus](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), mis selgitab klassikalist [Attention Is All You Need](https://arxiv.org/abs/1706.03762) artiklit transformerite kohta.
+* [Blogipostituste sari](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) transformeritest, mis selgitab arhitektuuri üksikasjalikult.
 
 ## [Ülesanne](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

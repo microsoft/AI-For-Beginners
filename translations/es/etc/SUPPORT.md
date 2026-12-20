@@ -1,14 +1,20 @@
 # Soporte
 
-## Cómo reportar problemas y obtener ayuda  
+## Cómo presentar problemas y obtener ayuda  
 
-Este proyecto utiliza GitHub Issues para rastrear errores y solicitudes de funciones. Por favor, busca en los problemas existentes antes de reportar nuevos problemas para evitar duplicados. Para nuevos problemas, reporta tu error o solicitud de función como un nuevo Issue.
+Este proyecto utiliza GitHub Issues para hacer seguimiento de errores y solicitudes de funciones. Busca los problemas ya 
+existentes antes de presentar nuevos problemas para evitar duplicados. Para los nuevos problemas, presenta tu error o 
+solicitud de función como un nuevo problema.
 
-Para obtener ayuda y resolver dudas sobre el uso de este proyecto, utiliza los Tableros de Discusión.
+Para obtener ayuda y resolver dudas sobre el uso de este proyecto, utiliza los foros de debate.
 
-## Política de soporte de Microsoft  
+## Política de soporte técnico de Microsoft  
 
-El soporte para este proyecto se limita a los recursos mencionados anteriormente.
+El soporte de este proyecto se limita a los recursos indicados anteriormente.
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

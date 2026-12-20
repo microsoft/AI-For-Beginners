@@ -1,24 +1,24 @@
-Licencja Attribution-ShareAlike 4.0 International
+Uznanie autorstwa-Na tych samych warunkach 4.0 Międzynarodowa
 
 =======================================================================
 
 Creative Commons Corporation („Creative Commons”) nie jest kancelarią prawną i
-nie świadczy usług prawnych ani porad prawnych. Dystrybucja
-publicznych licencji Creative Commons nie tworzy relacji klient-prawnik ani
-innej relacji. Creative Commons udostępnia swoje licencje i powiązane
-informacje na zasadzie „tak jak jest”. Creative Commons nie udziela
-żadnych gwarancji dotyczących swoich licencji, jakichkolwiek materiałów licencjonowanych na
-ich warunkach ani żadnych powiązanych informacji. Creative Commons
-zrzeka się wszelkiej odpowiedzialności za szkody wynikłe z ich użycia
-w najszerszym możliwym zakresie.
+nie świadczy usług prawnych ani porad prawnych. Rozpowszechnianie
+publicznych licencji Creative Commons nie tworzy relacji adwokat–klient ani
+żadnej innej relacji. Creative Commons udostępnia swoje licencje i związane z nimi
+informacje w stanie „takim, w jakim są”. Creative Commons nie udziela żadnych
+gwarancji dotyczących swoich licencji, jakichkolwiek materiałów objętych ich
+warunkami ani powiązanych informacji. Creative Commons
+wyłącza wszelką odpowiedzialność za szkody wynikające z ich użycia w możliwie
+najszerszym zakresie.
 
 Korzystanie z publicznych licencji Creative Commons
 
-Publiczne licencje Creative Commons dostarczają standardowy zestaw warunków,
-których mogą używać twórcy i inni posiadacze praw do udostępniania
-oryginalnych dzieł autorskich i innych materiałów objętych prawem autorskim
-oraz niektórych innych praw określonych w poniższej licencji publicznej. 
-Poniższe informacje mają charakter wyłącznie informacyjny, nie są
+Publiczne licencje Creative Commons określają standardowy zestaw warunków,
+których twórcy i inni posiadacze praw mogą używać, aby udostępniać
+oryginalne utwory i inne materiały podlegające prawu autorskiemu
+oraz określonym innym prawom wskazanym w poniższej licencji publicznej. Poniższe
+informacje mają wyłącznie charakter informacyjny, nie są
 wyczerpujące i nie stanowią części naszych licencji.
 
      Considerations for licensors: Our public licenses are
@@ -54,93 +54,93 @@ wyczerpujące i nie stanowią części naszych licencji.
 
 =======================================================================
 
-Publiczna Licencja Creative Commons Attribution-ShareAlike 4.0 International
+Publiczna licencja Creative Commons Uznanie autorstwa-Na tych samych warunkach 4.0 Międzynarodowa
+Licencja
+
+Korzystając z Licencjonowanych Praw (zdefiniowanych poniżej), akceptujesz i zgadzasz się
+przestrzegać warunków niniejszej publicznej licencji Creative Commons
+Uznanie autorstwa-Na tych samych warunkach 4.0 Międzynarodowa („Publiczna
+Licencja”). W zakresie, w jakim niniejszą Licencję Publiczną można interpretować jako
+umowę, Licencjonowane Prawa są Ci przyznawane w zamian za Twoją
+akceptację tych warunków, a Licencjodawca przyznaje Ci
+te prawa w zamian za korzyści, jakie Licencjodawca uzyskuje z
+udostępnienia Licencjonowanego Materiału na tych
+warunkach.
 
 
-być związany warunkami niniejszej Publicznej Licencji Creative Commons 
-Attribution-ShareAlike 4.0 International („Licencja Publiczna”). Na
-tyle na ile ta Licencja Publiczna może być interpretowana jako
-umowa, przyznaje Ci Licencjonowane Prawa w zamian za Twoją
-akceptację tych warunków, a Licencjodawca przyznaje Ci te prawa w zamian
-za korzyści, które Licencjodawca odnosi udostępniając Licencjonowany Materiał
-na tych warunkach.
+Sekcja 1 — Definicje.
 
-
-
-
-  a. Materiał Adaptowany oznacza materiał podlegający prawu autorskiemu i podobnym
-
-     w którym Licencjonowany Materiał jest tłumaczony, zmieniany,
-     aranżowany, transformowany lub w inny sposób modyfikowany w sposób wymagający
-     zgody zgodnie z prawami autorskimi i podobnymi prawami przysługującymi
+  a. Materiał Adaptowany oznacza materiał podlegający Prawu autorskiemu i Prawom pokrewnym,
+     który wywodzi się z Licencjonowanego Materiału lub jest na nim oparty
+     i w którym Licencjonowany Materiał został przetłumaczony, zmieniony,
+     uporządkowany, przekształcony lub w inny sposób zmodyfikowany w sposób wymagający
+     zgody na mocy Prawa autorskiego i Praw pokrewnych przysługujących
      Licencjodawcy. Na potrzeby niniejszej Licencji Publicznej, jeżeli
      Licencjonowany Materiał jest utworem muzycznym, wykonaniem lub nagraniem dźwiękowym,
-     Materiał Adaptowany jest zawsze wytwarzany, gdy Licencjonowany Materiał
-     jest zsynchronizowany w czasie z obrazem ruchomym.
+     Materiał Adaptowany powstaje zawsze wtedy, gdy Licencjonowany Materiał zostaje
+     zsynchronizowany w czasie z ruchomym obrazem.
 
-  b. Licencja Adaptera oznacza licencję, którą stosujesz do swoich praw autorskich
-
-     niniejszej Licencji Publicznej.
+  b. Licencja Adaptującego oznacza licencję, którą obejmujesz swoje Prawa autorskie
+     i Prawa pokrewne do swojego wkładu w Materiał Adaptowany, zgodnie
+     z warunkami niniejszej Licencji Publicznej.
 
   c. Licencja zgodna z BY-SA oznacza licencję wymienioną na stronie
+     creativecommons.org/compatiblelicenses, zatwierdzoną przez Creative
+     Commons jako zasadniczo równoważną niniejszej Licencji Publicznej.
 
-     Commons jako zasadniczo równoważną z niniejszą Licencją Publiczną.
+  d. Prawo autorskie i Prawa pokrewne oznaczają prawo autorskie/lub prawa pokrewne
+     ściśle związane z prawem autorskim, w tym między innymi prawa do
+     wykonań, nadań, nagrań dźwiękowych i sui generis do baz danych,
+     bez względu na sposób oznaczenia lub
+     zaklasyfikowania tych praw. Na potrzeby niniejszej Licencji Publicznej prawa
+     określone w Sekcji 2(b)(1)-(2) nie są Prawem autorskim ani
+     Prawami pokrewnymi.
 
-  d. Prawa autorskie i podobne prawa oznaczają prawa autorskie i/lub podobne prawa
+  e. Skuteczne środki techniczne oznaczają środki, których — w przypadku
+     braku odpowiedniego upoważnienia — nie można obchodzić na mocy przepisów
+     wdrażających zobowiązania wynikające z art. 11 Traktatu WIPO o prawie autorskim,
+     przyjętego 20 grudnia 1996 r., oraz/lub podobnych umów
+     międzynarodowych.
 
-     prawa do wykonania, nadawania, nagrywania dźwięku oraz prawa baz danych
-     rodzaju sui generis, niezależnie od tego, jak prawa te są oznaczone lub
-     kategoryzowane. Na potrzeby niniejszej Licencji Publicznej prawa określone
-     w Sekcji 2(b)(1)-(2) nie są Prawami autorskimi i podobnymi prawami.
+  f. Wyjątki i ograniczenia oznaczają dozwolony użytek, uczciwe praktyki oraz/lub
+     wszelkie inne wyjątki lub ograniczenia Prawa autorskiego i Praw pokrewnych,
+     mające zastosowanie do Twojego korzystania z Licencjonowanego Materiału.
 
-  e. Skuteczne środki technologiczne oznaczają środki, których bez odpowiedniego
-     upoważnienia nie można obejść zgodnie z przepisami prawa realizującymi
+  g. Elementy Licencji oznaczają atrybuty licencji wskazane w nazwie
+     publicznej licencji Creative Commons. Elementami Licencji w niniejszej
+     Licencji Publicznej są Uznanie autorstwa i Na tych samych warunkach.
 
-     przyjętego 20 grudnia 1996 r. i/lub podobnych międzynarodowych
-     porozumień.
+  h. Licencjonowany Materiał oznacza utwór artystyczny lub literacki, bazę danych
+     lub inny materiał, do którego Licencjodawca zastosował niniejszą Licencję
+     Publiczną.
 
-  f. Wyjątki i ograniczenia oznaczają dozwolony użytek, dozwoloną normalną
-     praktykę i/lub inne wyjątki lub ograniczenia praw autorskich i podobnych praw,
+  i. Licencjonowane Prawa oznaczają prawa przyznane Ci z zastrzeżeniem
+     warunków niniejszej Licencji Publicznej, ograniczone do
+     wszystkich Praw autorskich i Praw pokrewnych mających zastosowanie do Twojego korzystania z
+     Licencjonowanego Materiału, do których licencjonowania Licencjodawca jest uprawniony.
 
+  j. Licencjodawca oznacza osobę(ę) lub podmiot(y) przyznające prawa
+     na mocy niniejszej Licencji Publicznej.
 
-  g. Elementy licencji oznaczają atrybuty licencji wymienione w nazwie
-     publicznej licencji Creative Commons. Elementami licencji niniejszej
+  k. Udostępniać oznacza publiczne udostępnianie materiału za pomocą dowolnego środka lub
+     procesu wymagającego zgody na mocy Licencjonowanych Praw, takiego
+     jak zwielokrotnianie, publiczne wystawianie, publiczne odtwarzanie, rozpowszechnianie,
+     przekazywanie, komunikowanie lub importowanie, a także udostępnianie materiału
+     publicznie, w tym w sposób umożliwiający członkom
+     społeczeństwa dostęp do materiału z miejsca i w czasie
+     wybranym przez nich indywidualnie.
 
+  l. Prawa sui generis do baz danych oznaczają prawa inne niż prawo autorskie,
+     wynikające z dyrektywy 96/9/WE Parlamentu Europejskiego i
+     Rady z 11 marca 1996 r. w sprawie ochrony prawnej baz danych,
+     z późniejszymi zmianami i/lub aktami zastępującymi, a także inne zasadniczo
+     równoważne prawa obowiązujące w dowolnym miejscu na świecie.
 
-  h. Licencjonowany Materiał oznacza dzieło artystyczne lub literackie, bazę danych
-     lub inny materiał, do którego Licencjodawca zastosował niniejszą
-
-
-  i. Licencjonowane Prawa oznaczają prawa przyznane Tobie podlegające
-     warunkom niniejszej Licencji Publicznej, które ograniczają się do wszystkich
-
-     korzystania z Licencjonowanego Materiału i które Licencjodawca ma prawo
-     udzielić na licencji.
-
-  j. Licencjodawca oznacza osobę (osoby) lub podmiot(y), które przyznają prawa
-
-
-  k. Udostępniać oznacza udostępniać materiał publicznie w jakikolwiek sposób lub
-
-     kopiowanie, publiczne wyświetlanie, publiczne wykonanie, dystrybucja,
-     rozpowszechnianie, komunikacja lub import, oraz udostępnianie materiału
-     publiczności w sposób, który pozwala członkom publiczności uzyskać do niego
-     dostęp z miejsca i o czasie wybranym indywidualnie przez nich.
-
-  l. Prawa bazy danych rodzaju sui generis oznaczają prawa inne niż prawa autorskie,
-     wynikające z Dyrektywy 96/9/WE Parlamentu Europejskiego i Rady z dnia 11 marca 1996 r.
-
-     oraz inne w zasadzie równoważne prawa na całym świecie.
-
-  m. Ty oznacza osobę fizyczną lub podmiot korzystający z Licencjonowanych Praw
-     na podstawie niniejszej Licencji Publicznej. Twoje ma odpowiadające znaczenie.
-
-
-  m. Ty oznacza osobę fizyczną lub podmiot korzystający z Licencjonowanych Praw
-     na mocy niniejszej Licencji Publicznej. Twoje ma odpowiadające znaczenie.
+  m. Ty oznacza osobę lub podmiot korzystający z Licencjonowanych Praw
+     na mocy niniejszej Licencji Publicznej. Twoje ma odpowiednio takie samo znaczenie.
 
 
-Sekcja 2 -- Zakres.
+Sekcja 2 — Zakres.
 
   a. Udzielenie licencji.
 
@@ -223,10 +223,10 @@ Sekcja 2 -- Zakres.
           reserves any right to collect such royalties.
 
 
-Sekcja 3 -- Warunki licencji.
+Sekcja 3 — Warunki licencji.
 
-Korzystanie z Licencjonowanych Praw jest wyraźnie uzależnione od
-następujących warunków.
+Korzystanie przez Ciebie z Licencjonowanych Praw podlega wyraźnie
+następującym warunkom.
 
   a. Uznanie autorstwa.
 
@@ -270,7 +270,7 @@ następujących warunków.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. ShareAlike.
+  b. Na tych samych warunkach.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ następujących warunków.
           rights granted under the Adapter's License You apply.
 
 
-Sekcja 4 -- Sui Generis prawa baz danych.
+Sekcja 4 — Prawa sui generis do baz danych.
 
-Jeśli Licencjonowane Prawa obejmują Sui Generis prawa baz danych, które
-mają zastosowanie do Twojego korzystania z Licencjonowanych Materiałów:
+Jeżeli Licencjonowane Prawa obejmują Prawa sui generis do baz danych, które
+mają zastosowanie do Twojego korzystania z Licencjonowanego Materiału:
 
-  a. dla uniknięcia wątpliwości, Sekcja 2(a)(1) przyznaje Tobie prawo
-     do wyodrębniania, ponownego wykorzystania, reprodukcji i Udostępniania
-     całej lub znacznej części zawartości bazy danych;
+  a. dla uniknięcia wątpliwości Sekcja 2(a)(1) przyznaje Ci prawo
+     do pobierania, ponownego wykorzystywania, zwielokrotniania i Udostępniania całości lub istotnej
+     części zawartości bazy danych;
 
-  b. jeśli włączysz całą lub znaczna część zawartości bazy danych
-     do bazy danych, w której posiadasz Sui Generis prawa baz danych,
-     wtedy baza danych, w której posiadasz Sui Generis prawa baz danych
-     (ale nie jej poszczególne zawartości), jest Materiałem Adaptowanym,
+  b. jeżeli umieścisz całość lub istotną część zawartości bazy danych
+     w bazie danych, do której przysługują Ci Prawa sui generis do baz
+     danych, wówczas baza danych, do której przysługują Ci Prawa sui generis do baz
+     danych, (ale nie jej poszczególna zawartość,) stanowi Materiał Adaptowany,
 
      including for purposes of Section 3(b); and
-  c. Musisz przestrzegać warunków z Sekcji 3(a), jeśli Udostępnisz
-     całą lub znaczna część zawartości bazy danych.
+  c. musisz przestrzegać warunków określonych w Sekcji 3(a) w przypadku Udostępniania
+     całości lub istotnej części zawartości bazy danych.
 
-Dla uniknięcia wątpliwości, ta Sekcja 4 uzupełnia i nie zastępuje
-Twoich zobowiązań wynikających z niniejszej Licencji Publicznej, gdy
-Licencjonowane Prawa obejmują inne prawa autorskie i prawa podobne.
-
-
-Sekcja 5 -- Wyłączenie gwarancji i ograniczenie odpowiedzialności.
-
-  a. O ILE LICENCJODAWCA NIE ZOBOWIĄZAŁ SIĘ INACZEJ OSOBNO, W NAJMOCNIEJSZYM
-     ZAKRESIE, LICENCJODAWCA OFERUJE LICENCJONOWANY MATERIAŁ "TAK JAK JEST"
-     I "DOSTĘPNY JAK JEST" I NIE SKŁADA ŻADNYCH OŚWIADCZEŃ ANI GWARANCJI
-     W ŻADNEJ FORMIE DOTYCZĄCYCH LICENCJONOWANEGO MATERIAŁU, CZY TO JAWNYCH,
-     DOROZUMIANYCH, USTAWOWYCH CZY INNYCH. OBEJMUJE TO, BEZ OGRANICZEŃ,
-     GWARANCJE DOTYCZĄCE TYTUŁU, PRZYDATNOŚCI HANDLOWEJ, PRZYDATNOŚCI DO
-     OKREŚLONEGO CELU, BRAKU NARUSZEŃ, BRAKU UKRYTYCH LUB INNYCH WAD,
-     TRAFNOŚCI LUB OBECNOŚCI LUB BRAKU BŁĘDÓW, NIEZALEŻNIE CZY SĄ ONE
-     ZNANE LUB DA SIĘ JE ODNALEŹĆ. TAM, GDZIE WYŁĄCZENIA GWARANCJI NIE SĄ
-     DOZWOLONE W CAŁOŚCI LUB CZĘŚCIOWO, TO WYŁĄCZENIE MOŻE NIE DOTYCZYĆ CIĘBIE.
-
-  b. W NAJMOCNIEJSZYM ZAKRESIE, LICENCJODAWCA NIE BĘDZIE PONOSIŁ ODPOWIEDZIALNOŚCI
-     WOBEC CIEBIE NA PODSTAWIE ŻADNEJ TEORII PRAWNEJ (W TYM BEZ OGRANICZEŃ
-     ZANIEDBANIA) ANI W INNY SPOSÓB ZA ŻADNE BEZPOŚREDNIE, SZCZEGÓLNE,
-     POŚREDNIE, PRZYPADKOWE, WTÓRNE, KARY, WZORCOWE LUB INNE STRATY,
-     KOSZTY, WYDATKI LUB SZKODY WYNIKAJĄCE Z TEJ LICENCJI PUBLICZNEJ LUB
-     KORZYSTANIA Z LICENCJONOWANEGO MATERIAŁU, NAWET JEŚLI LICENCJODAWCA
-     ZOSTAŁ POINFORMOWANY O MOŻLIWOŚCI TAKICH STRAT, KOSZTÓW, WYDATKÓW LUB
-     SZKÓD. TAM, GDZIE OGRANICZENIE ODPOWIEDZIALNOŚCI NIE JEST DOZWOLONE
-     W CAŁOŚCI LUB CZĘŚCIOWO, TO OGRANICZENIE MOŻE NIE DOTYCZYĆ CIĘBIE.
-
-  c. Wyłączenie gwarancji i ograniczenie odpowiedzialności zawarte powyżej
-     powinny być interpretowane w sposób, który, w max. możliwym stopniu,
-     najbliżej odpowiada absolutnemu wyłączeniu i zrzeczeniu się wszelkiej
-     odpowiedzialności.
+Dla uniknięcia wątpliwości niniejsza Sekcja 4 uzupełnia, a nie
+zastępuje Twoje zobowiązania wynikające z niniejszej Licencji Publicznej, gdy Licencjonowane
+Prawa obejmują inne Prawo autorskie i Prawa pokrewne.
 
 
-Sekcja 6 -- Okres obowiązywania i zakończenie.
+Sekcja 5 — Wyłączenie gwarancji i ograniczenie odpowiedzialności.
 
-  a. Niniejsza Licencja Publiczna obowiązuje przez okres trwania praw autorskich
-     i podobnych praw licencjonowanych niniejszym. Jednakże, jeśli nie
-     zastosujesz się do niniejszej Licencji Publicznej, Twoje prawa na
-     podstawie tej Licencji Publicznej wygasają automatycznie.
+  a. O ILE LICENCJODAWCA NIE ZOBOWIĄZAŁ SIĘ ODRĘBNIE, W MOŻLIWYM
+     ZAKRESIE LICENCJODAWCA UDOSTĘPNIA LICENCJONOWANY MATERIAŁ W STANIE TAKIM, W JAKIM JEST
+     I W JAKIM JEST DOSTĘPNY, I NIE SKŁADA ŻADNYCH OŚWIADCZEŃ ANI NIE UDZIELA GWARANCJI
+     ŻADNEGO RODZAJU DOTYCZĄCYCH LICENCJONOWANEGO MATERIAŁU, WYRAŹNYCH,
+     DOROZUMIANYCH, USTAWOWYCH ANI INNYCH. OBEJMUJE TO MIĘDZY INNYMI
+     GWARANCJE TYTUŁU PRAWNEGO, PRZYDATNOŚCI HANDLOWEJ, PRZYDATNOŚCI DO OKREŚLONEGO
+     CELU, NIENARUSZANIA PRAW, BRAKU WAD UKRYTYCH LUB INNYCH WAD,
+     DOKŁADNOŚCI ANI WYSTĘPOWANIA LUB BRAKU BŁĘDÓW, NIEZALEŻNIE OD TEGO, CZY SĄ ONE
+     ZNANE LUB MOŻLIWE DO WYKRYCIA. JEŻELI WYŁĄCZENIE GWARANCJI NIE JEST
+     DOZWOLONE W CAŁOŚCI LUB CZĘŚCI, NINIEJSZE WYŁĄCZENIE MOŻE NIE MIEĆ DO CIEBIE ZASTOSOWANIA.
 
-  b. W przypadku wygaśnięcia twojego prawa do korzystania z Licencjonowanych
-     Materiałów zgodnie z Sekcją 6(a), następuje jego przywrócenie:
+  b. W MOŻLIWIE NAJSZERSZYM ZAKRESIE LICENCJODAWCA W ŻADNYM WYPADKU NIE PONOSI ODPOWIEDZIALNOŚCI
+     WOBEC CIEBIE NA ŻADNEJ PODSTAWIE PRAWNEJ, (W TYM MIĘDZY INNYMI
+     ZA ZANIEDBANIE) LUB Z INNEGO TYTUŁU, ZA JAKIEKOLWIEK SZKODY BEZPOŚREDNIE, SZCZEGÓLNE, POŚREDNIE,
+     PRZYPADKOWE, NASTĘPCZE, KARNE, PRZYKŁADOWE ANI INNE STRATY,
+     KOSZTY, WYDATKI LUB SZKODY WYNIKAJĄCE Z NINIEJSZEJ LICENCJI PUBLICZNEJ LUB
+     KORZYSTANIA Z LICENCJONOWANEGO MATERIAŁU, NAWET JEŚLI LICENCJODAWCA ZOSTAŁ
+     POINFORMOWANY O MOŻLIWOŚCI WYSTĄPIENIA TAKICH STRAT, KOSZTÓW, WYDATKÓW LUB
+     SZKÓD. JEŻELI OGRANICZENIE ODPOWIEDZIALNOŚCI NIE JEST DOZWOLONE W CAŁOŚCI LUB
+     CZĘŚCI, NINIEJSZE OGRANICZENIE MOŻE NIE MIEĆ DO CIEBIE ZASTOSOWANIA.
+
+  c. Powyższe wyłączenie gwarancji i ograniczenie odpowiedzialności należy
+     interpretować w sposób, który w możliwie największym
+     zakresie odpowiada bezwzględnemu wyłączeniu gwarancji i
+     zrzeczeniu się wszelkiej odpowiedzialności.
+
+
+Sekcja 6 — Okres obowiązywania i rozwiązanie.
+
+  a. Niniejsza Licencja Publiczna obowiązuje przez okres ochrony Praw autorskich i
+     Praw pokrewnych objętych niniejszą licencją. Jeżeli jednak nie będziesz przestrzegać
+     niniejszej Licencji Publicznej, Twoje prawa wynikające z niej
+     wygasają automatycznie.
+
+  b. Jeżeli Twoje prawo do korzystania z Licencjonowanego Materiału wygasło na mocy
+     Sekcji 6(a), zostaje przywrócone:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ Sekcja 6 -- Okres obowiązywania i zakończenie.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Dla uniknięcia wątpliwości, Licencjodawca może również zaoferować
-     Licencjonowane Materiały na innych warunkach lub zaprzestać
-     dystrybucji Licencjonowanych Materiałów w dowolnym momencie; jednakże
-     nie zakończy to niniejszej Licencji Publicznej.
+  c. Dla uniknięcia wątpliwości Licencjodawca może również udostępniać
+     Licencjonowany Materiał na odrębnych warunkach lub zaprzestać
+     rozpowszechniania Licencjonowanego Materiału w dowolnym momencie; nie
+     spowoduje to jednak wygaśnięcia niniejszej Licencji Publicznej.
 
-  d. Sekcje 1, 5, 6, 7 i 8 pozostają w mocy po zakończeniu obowiązywania
-     niniejszej Licencji Publicznej.
-
-
-Sekcja 7 -- Inne postanowienia.
-
-  a. Licencjodawca nie jest związany żadnymi dodatkowymi lub innymi
-     warunkami lub postanowieniami przekazanymi przez Ciebie, chyba że
+  d. Sekcje 1, 5, 6, 7 i 8 pozostają w mocy po wygaśnięciu niniejszej
+     Licencji Publicznej.
 
 
-  b. Wszelkie ustalenia, porozumienia lub umowy dotyczące Licencjonowanych
-     Materiałów nieujęte tutaj są odrębne i niezależne od warunków i
+Sekcja 7 — Inne warunki.
+
+  a. Licencjodawca nie jest związany żadnymi dodatkowymi ani odmiennymi
+     warunkami przekazanymi przez Ciebie, chyba że wyraźnie się na nie zgodzi.
+
+  b. Wszelkie ustalenia, porozumienia lub umowy dotyczące
+     Licencjonowanego Materiału, które nie zostały tu określone, są odrębne i
+     niezależne od warunków niniejszej Licencji Publicznej.
 
 
+Sekcja 8 — Interpretacja.
+
+  a. Dla uniknięcia wątpliwości niniejsza Licencja Publiczna nie ogranicza
+     ani nie należy jej interpretować jako ograniczającej, zawężającej lub nakładającej
+     warunki na jakiekolwiek korzystanie z Licencjonowanego Materiału, które zgodnie z prawem
+     może odbywać się bez zgody na mocy niniejszej Licencji Publicznej.
+
+  b. W możliwym zakresie, jeżeli którekolwiek postanowienie niniejszej Licencji Publicznej zostanie
+     uznane za niewykonalne, zostanie automatycznie zmienione w minimalnym
+     niezbędnym zakresie, aby stało się wykonalne. Jeżeli postanowienia
+     nie można zmienić, zostanie ono oddzielone od niniejszej Licencji Publicznej
+     bez wpływu na wykonalność pozostałych warunków
+     i postanowień.
+
+  c. Żaden warunek niniejszej Licencji Publicznej nie zostanie uchylony i żadne
+     nieprzestrzeganie jej warunków nie zostanie zaakceptowane, chyba że Licencjodawca wyraźnie
+     wyrazi na to zgodę.
+
+  d. Żadne postanowienie niniejszej Licencji Publicznej nie stanowi ani nie może być interpretowane
+     jako ograniczenie lub zrzeczenie się jakichkolwiek przywilejów i immunitetów
+     przysługujących Licencjodawcy lub Tobie, w tym wynikających z postępowań
+     prawnych w dowolnej jurysdykcji lub przed dowolnym organem.
 
 
+=======================================================================
 
-  a. Dla uniknięcia wątpliwości, niniejsza Licencja Publiczna nie ogranicza,
-     nie zmniejsza ani nie nakłada warunków na żadne korzystanie z
-     Licencjonowanych Materiałów, które można legalnie podjąć bez zgody
-
-
-  b. W maksymalnym możliwym zakresie, jeśli jakiekolwiek postanowienie
-     niniejszej Licencji Publicznej jest uznane za niewykonalne,
-     zostanie ono automatycznie zmienione w minimalnym zakresie niezbędnym
-     do jego wykonalności. Jeśli postanowienia nie da się zmienić,
-     zostanie ono usunięte z tej Licencji Publicznej, nie wpływając na
-
-
-  c. Żadne postanowienie ani warunek niniejszej Licencji Publicznej nie
-     zostanie uchylone i żadna niezgodność nie zostanie zaakceptowana, chyba że
-
-
-  d. Nic w niniejszej Licencji Publicznej nie stanowi i nie może być
-     interpretowane jako ograniczenie lub zrzeczenie się jakichkolwiek
-     przywilejów i immunitetów, które przysługują Licencjodawcy lub Tobie,
-
-
-
-
-
-Creative Commons nie jest stroną swoich publicznych
-licencji. Niemniej jednak Creative Commons może zdecydować się na zastosowanie jednej
-ze swoich publicznych licencji do materiałów, które publikuje i w takich przypadkach
-będzie uważana za „Licencjodawcę.” Tekst publicznych licencji Creative Commons
-jest przekazany do domeny publicznej na podstawie CC0 Public Domain Dedication. Z
-wyjątkiem ograniczonego celu wskazania, że materiał jest udostępniony na
-licencji publicznej Creative Commons lub jak dozwolone przez polityki
-Creative Commons opublikowane na creativecommons.org/policies, Creative Commons nie
-zezwala na używanie znaku towarowego „Creative Commons” ani żadnego innego znaku
-towarowego lub logo Creative Commons bez uprzedniej pisemnej zgody, włączając,
-bez ograniczeń, w powiązaniu z jakimikolwiek nieautoryzowanymi modyfikacjami
-jakiejkolwiek z jej publicznych licencji lub jakimikolwiek innymi ustaleniami,
-porozumieniami lub umowami dotyczącymi korzystania z licencjonowanego materiału. Dla
-uniknięcia wątpliwości, ten akapit nie stanowi części
+Creative Commons nie jest stroną swoich licencji
+publicznych. Niezależnie od tego Creative Commons może zdecydować o zastosowaniu jednej ze swoich
+licencji publicznych do publikowanych przez siebie materiałów; w takich przypadkach
+będzie uznawane za „Licencjodawcę”. Tekst publicznych licencji Creative Commons
+jest przekazany do domeny publicznej na mocy Publicznego Przekazania do Domeny Publicznej CC0.
+Z wyjątkiem ograniczonego celu, jakim jest wskazanie, że
+materiał jest udostępniany na podstawie publicznej licencji Creative Commons, lub gdy
+zezwalają na to zasady Creative Commons opublikowane na stronie
+creativecommons.org/policies, Creative Commons nie zezwala na
+używanie znaku towarowego „Creative Commons” ani żadnego innego znaku towarowego lub logo
+Creative Commons bez uprzedniej pisemnej zgody, w tym
+między innymi w związku z nieautoryzowanymi zmianami
+którejkolwiek z jej licencji publicznych lub innymi ustaleniami,
+porozumieniami lub umowami dotyczącymi korzystania z licencjonowanych materiałów. Dla
+uniknięcia wątpliwości niniejszy akapit nie stanowi części
 licencji publicznych.
 
-Z Creative Commons można się kontaktować pod adresem creativecommons.org.
+Z Creative Commons można skontaktować się za pośrednictwem strony creativecommons.org.
 
 ---
 

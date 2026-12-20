@@ -1,8 +1,12 @@
-# Naloga NetLogo
+# Naloga v NetLogo
 
-Izberite enega od modelov iz knjižnice NetLogo in ga uporabite za čim bolj natančno simulacijo resnične situacije. Dober primer bi bil prilagoditev modela Virus v mapi Alternative Visualizations, da pokažete, kako ga je mogoče uporabiti za modeliranje širjenja COVID-19. Ali lahko ustvarite model, ki posnema širjenje virusa v resničnem življenju?
+Vzemite enega od modelov iz knjižnice NetLogo in ga uporabite za raziskovanje resnične življenjske situacije. Odprite na primer **Virus** model (v knjižnici modelov, v kategoriji *Biologija*) ter ga prilagodite za raziskovanje, kako spremembe pogostosti stikov vplivajo na simuliran izbruh. Pojasnite, kaj vaš model predpostavlja in česa ne upošteva. Preprosta simulacija ni zanesljiva napoved resničnega izbruha.
 
-Svoje delo pokažite tako, da shranite kopijo in ustvarite video predstavitev, v kateri razložite, kako je model povezan z resnično situacijo.
+Shranite kopijo in pojasnite, kako je model povezan z resnično situacijo. Ustvarite lahko videopredstavitev s podnapisi ali pripravite dostopen pisni vodič po korakih s posnetki zaslona in opisi.
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne odgovarjamo za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

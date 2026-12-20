@@ -1,25 +1,27 @@
-# MNIST-klassificering med vårt eget ramverk
+# Klassificering av MNIST med vårt eget ramverk
 
-Labuppgift från [AI för nybörjare-kursen](https://github.com/microsoft/ai-for-beginners).
+Laborationsuppgift från [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
 
 ## Uppgift
 
-Lös problemet med klassificering av handskrivna siffror från MNIST-datasetet med hjälp av en-, två- och trelagers perceptron. Använd det neurala nätverksramverk vi har utvecklat under lektionen.
+Lös problemet med att klassificera handskrivna siffror från MNIST med perceptroner med 1, 2 och 3 lager. Använd det neurala nätverksramverk som vi har utvecklat i lektionen.
 
-## Starta Notebook
+## Startanteckningsbok
 
-Starta labben genom att öppna [MyFW_MNIST.ipynb](MyFW_MNIST.ipynb)
+Börja laborationen genom att öppna [MyFW_MNIST.ipynb](MyFW_MNIST.ipynb)
 
 ## Frågor
 
-Som resultat av denna labb, försök att besvara följande frågor:
+Försök besvara följande frågor efter laborationen:
 
 - Påverkar aktiveringsfunktionen mellan lagren nätverkets prestanda?
-- Behöver vi ett två- eller trelagers nätverk för denna uppgift?
-- Upplevde du några problem med att träna nätverket? Speciellt när antalet lager ökade.
-- Hur beter sig nätverkets vikter under träningen? Du kan plotta det maximala absoluta värdet av vikterna mot epoker för att förstå sambandet.
+- Behöver vi ett nätverk med 2 eller 3 lager för den här uppgiften?
+- Upplevde du några problem när du tränade nätverket? Särskilt när antalet lager ökade.
+- Hur beter sig nätverkets vikter under träningen? Du kan plotta vikternas maximala absolutvärde mot epok för att förstå sambandet.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

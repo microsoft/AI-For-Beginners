@@ -1,14 +1,14 @@
-# Fejdetektálás a Hollywood Heads Dataset segítségével
+# Fejdetektálás a Hollywood Heads Dataset használatával
 
-Laborfeladat az [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) anyagából.
+Laborfeladat az [AI kezdőknek szóló tantervéből](https://github.com/microsoft/ai-for-beginners).
 
 ## Feladat
 
-Az emberek számának megszámlálása egy videómegfigyelő kamera képén fontos feladat, amely lehetővé teszi például a boltok látogatószámának becslését vagy az éttermek forgalmas időszakainak meghatározását. Ennek a feladatnak a megoldásához képesnek kell lennünk különböző szögekből felismerni az emberi fejeket. Az objektumfelismerő modell betanításához, amely képes az emberi fejek detektálására, használhatjuk a [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/) adathalmazt.
+A videómegfigyelő kamerák képfolyamán látható emberek megszámlálása fontos feladat, amely lehetővé teszi például az üzletek látogatói számának és az éttermek forgalmas időszakainak becslését. A feladat megoldásához különböző szögekből kell tudnunk emberi fejeket felismerni. Az emberi fejek felismerésére szolgáló objektumdetektáló modell tanításához használhatjuk a [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## Az adathalmaz
 
-A [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) 369,846 emberi fejet tartalmaz, amelyek 224,740 hollywoodi filmkockán vannak megjelölve. Az adathalmaz a [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC) formátumban érhető el, ahol minden képhez tartozik egy XML leíró fájl, amely így néz ki:
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) 369 846 emberi fejet tartalmaz, amelyeket 224 740 hollywoodi filmképkockán jelöltek meg. Az adathalmaz a [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) formátumot használja; minden képhez egy ilyen XML-leírófájl is tartozik:
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@ A [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/
 </annotation>
 ```
 
-Ebben az adathalmazban csak egyetlen objektumosztály létezik, a `head`, és minden fejhez megkapjuk a határoló doboz koordinátáit. Az XML fájlokat Python könyvtárakkal lehet feldolgozni, vagy használhatjuk [ezt a könyvtárat](https://pypi.org/project/pascal-voc/), amely közvetlenül a PASCAL VOC formátummal dolgozik.
+Ebben az adathalmazban csak egyetlen objektumosztály van `head`, és minden fejhez megkapjuk a befoglaló keret koordinátáit. Az XML-fájlokat Python-könyvtárakkal is feldolgozhatjuk, vagy használhatjuk [ezt a könyvtárat](https://pypi.org/project/pascal-voc/) a PASCAL VOC-formátum közvetlen kezelésére.
 
-## Objektumfelismerés betanítása
+## Objektumdetektálás tanítása 
 
-Az objektumfelismerő modell betanításához az alábbi módszerek egyikét használhatjuk:
+Az objektumdetektáló modellt az alábbi módok egyikével taníthatod:
 
-* Az [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) és annak Python API-jának használata, hogy programozottan betanítsuk a modellt a felhőben. A Custom Vision csak néhány száz képet tud használni a modell betanításához, így lehet, hogy korlátoznunk kell az adathalmaz méretét.
-* A [Keras tutorial](https://keras.io/examples/vision/retinanet/) példájának használata a RetunaNet modell betanításához.
-* A [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) beépített moduljának használata a torchvision könyvtárban.
+* A [Keras-oktatóanyag](https://keras.io/examples/vision/retinanet/) példáját használva RetinaNet-modell tanításához.
+* A [torchvision RetinaNet-modell](https://pytorch.org/vision/stable/models/retinanet.html).
+* A torchvision előre betanított detektorának finomhangolása a következő oktatóanyagban leírtak szerint: [TorchVision objektumdetektálási finomhangolási oktatóanyag](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html)című. Az [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) jegyzetfüzet bemutatja, hogyan tölthetsz be és futtathatsz egy előre betanított detektort.
 
-## Tanulság
+Az Azure Custom Vision korábban egy másik felhőalapú lehetőség volt, de a Microsoft 2028. szeptember 25-én megszünteti. Lásd az [átállási útmutatót](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) , ha már használod. A fenti helyi megoldásokhoz nincs szükség felhő-előfizetésre.
 
-Az objektumfelismerés egy olyan feladat, amelyre gyakran szükség van az iparban. Bár léteznek szolgáltatások, amelyekkel objektumfelismerést végezhetünk (például az [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), fontos megérteni, hogyan működik az objektumfelismerés, és képesnek lenni saját modellek betanítására.
+## Összefoglalás
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+Az objektumdetektálásra gyakran van szükség az iparban. Működésének megértése segít a saját adataidhoz készült modellek kiértékelésében és tanításában.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

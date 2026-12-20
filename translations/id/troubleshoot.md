@@ -1,36 +1,36 @@
 # Panduan Pemecahan Masalah AI-For-Beginners
 
-Panduan ini membantu Anda mengatasi masalah umum yang sering terjadi saat menggunakan atau berkontribusi pada repositori [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners). Setiap masalah mencakup latar belakang, gejala, penjelasan, dan solusi langkah demi langkah.
+Panduan ini membantu Anda mengatasi masalah umum yang ditemui saat menggunakan atau berkontribusi pada [AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) repositori. Setiap masalah mencakup latar belakang, gejala, penjelasan, dan solusi langkah demi langkah.
 
 ---
 
 ## Daftar Isi
 
-- [Masalah Umum](../..)
-- [Masalah Instalasi](../..)
-- [Masalah Konfigurasi](../..)
-- [Menjalankan Notebook](../..)
-- [Masalah Performa](../..)
-- [Masalah Situs Web Buku Teks](../..)
-- [Masalah Kontribusi](../..)
-- [FAQ](../..)
-- [Mendapatkan Bantuan](../..)
+- [Masalah Umum](#general-issues)
+- [Masalah Instalasi](#installation-issues)
+- [Masalah Konfigurasi](#configuration-issues)
+- [Menjalankan Notebook](#running-notebooks)
+- [Masalah Performa](#performance-problems)
+- [Masalah Situs Web Buku Teks](#textbook-website-problems)
+- [Masalah Kontribusi](#contributing-issues)
+- [FAQ](#faq)
+- [Mendapatkan Bantuan](#getting-help)
 
 ---
 
 ## Masalah Umum
 
-### 1. Repositori Tidak Terkloning dengan Benar
+### 1. Repositori Tidak Berhasil Dikloning
 
-**Latar Belakang:** Kloning memungkinkan Anda menyalin repositori ke mesin Anda.
+**Latar Belakang:** Kloning memungkinkan Anda menyalin repositori ke komputer Anda.
 
 **Gejala:**
-- Error: `fatal: repository not found`
-- Error: `Permission denied (publickey)`
+- Kesalahan: `fatal: repository not found`
+- Kesalahan: `Permission denied (publickey)`
 
 **Kemungkinan Penyebab:**
 - URL repositori salah
-- Izin tidak mencukupi
+- Izin tidak memadai
 - Kunci SSH belum dikonfigurasi
 
 **Solusi:**
@@ -40,8 +40,8 @@ Panduan ini membantu Anda mengatasi masalah umum yang sering terjadi saat menggu
    git clone https://github.com/microsoft/AI-For-Beginners.git
    ```
 2. **Beralih ke HTTPS jika SSH gagal.**  
-   Jika Anda melihat `Permission denied (publickey)`, gunakan tautan HTTPS di atas sebagai pengganti SSH.
-3. **Konfigurasi kunci SSH (opsional).**  
+   Jika Anda melihat `Permission denied (publickey)`, gunakan tautan HTTPS di atas alih-alih SSH.
+3. **Konfigurasikan kunci SSH (opsional).**  
    Jika Anda ingin menggunakan SSH, ikuti [panduan SSH GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
 
 ---
@@ -53,12 +53,12 @@ Panduan ini membantu Anda mengatasi masalah umum yang sering terjadi saat menggu
 **Latar Belakang:** Repositori ini bergantung pada Python dan berbagai pustaka.
 
 **Gejala:**
-- Error: `ModuleNotFoundError: No module named '<package>'`
-- Error impor saat menjalankan skrip atau notebook
+- Kesalahan: `ModuleNotFoundError: No module named '<package>'`
+- Kesalahan impor saat menjalankan skrip atau notebook
 
 **Kemungkinan Penyebab:**
 - Dependensi belum diinstal
-- Versi Python salah
+- Versi Python yang salah
 
 **Solusi:**
 1. **Siapkan lingkungan virtual.**  
@@ -71,18 +71,18 @@ Panduan ini membantu Anda mengatasi masalah umum yang sering terjadi saat menggu
    pip install -r requirements.txt
    ```
 3. **Periksa versi Python.**  
-   Gunakan Python 3.7 atau lebih baru.  
+   Gunakan Python 3.11 atau 3.12. Keras 3.15 dan Transformers 5.27 memerlukan Python 3.11 atau yang lebih baru. Versi NumPy 1.26, SciPy 1.13, dan pandas 2.2.2 yang ditetapkan untuk kursus ini tidak menyediakan paket siap pakai untuk Python 3.13 atau yang lebih baru, meskipun rilis TensorFlow yang lebih baru mendukungnya.
    ```bash
    python --version
    ```
 
-### 3. Jupyter Tidak Terinstal
+### 3. Jupyter Belum Diinstal
 
-**Latar Belakang:** Notebook adalah sumber pembelajaran utama.
+**Latar Belakang:** Notebook merupakan sumber belajar utama.
 
 **Gejala:**
-- Error: `jupyter: command not found`
-- Notebook gagal diluncurkan
+- Kesalahan: `jupyter: command not found`
+- Notebook gagal dijalankan
 
 **Kemungkinan Penyebab:**
 - Jupyter belum diinstal
@@ -96,49 +96,58 @@ Panduan ini membantu Anda mengatasi masalah umum yang sering terjadi saat menggu
    ```bash
    conda install notebook
    ```
-2. **Mulai Jupyter Notebook.**  
+2. **Jalankan Jupyter Notebook.**  
    ```bash
    jupyter notebook
    ```
 
 ### 4. Konflik Versi Dependensi
 
-**Latar Belakang:** Proyek dapat rusak jika versi paket tidak cocok.
+**Latar Belakang:** Proyek dapat bermasalah jika versi paket tidak cocok.
 
 **Gejala:**
-- Error atau peringatan tentang versi yang tidak kompatibel
+- Kesalahan atau peringatan tentang versi yang tidak kompatibel
 
 **Kemungkinan Penyebab:**
-- Paket Python lama atau konflik
+- Paket Python lama atau saling bertentangan
 
 **Solusi:**
 1. **Instal di lingkungan yang bersih.**  
-   Hapus venv/conda env lama dan buat yang baru.
+   Hapus venv lama/conda dan buat lingkungan baru.
 2. **Gunakan versi yang tepat.**  
    Selalu jalankan:
    ```bash
    pip install -r requirements.txt
    ```
-   Jika ini gagal, instal paket yang hilang secara manual seperti yang dijelaskan di README.
+   Jika cara ini gagal, instal paket yang hilang secara manual seperti yang dijelaskan di README.
+3. **`No module named 'importlib_resources'` saat notebook memanggil `tfds.load`.**
+   `tensorflow-datasets` mengimpor paket ini, tetapi hanya mencantumkannya untuk Python versi di bawah 3.9. Persyaratan TensorFlow untuk kursus yang diperbarui dan NLP sama-sama mencantumkannya. Instal ulang persyaratan tersebut atau jalankan:
+   ```bash
+   pip install importlib_resources==7.1.0
+   ```
+4. **`cannot import name 'runtime_version' from 'google.protobuf'` saat Anda mengimpor `tensorflow_datasets`.**
+   Lingkungan kursus yang lebih lama menggunakan TensorFlow 2.17, yang mempertahankan protobuf di bawah versi 5 dan bertentangan dengan metadata TensorFlow Datasets yang lebih baru. Buat lingkungan baru dengan `requirements.txt`, alih-alih hanya meningkatkan versi protobuf. TensorFlow kini tetap di versi 2.21 agar sesuai dengan Binder `tensorflow-text==2.21.1`; persyaratan NLP yang terpisah juga mempertahankan `tf-keras` di versi 2.21. Jangan perbarui salah satunya ke versi 2.22 secara terpisah.
+5. **`ValueError: NoneType copy mode not allowed` saat menyimpan model Keras.**
+   Keras 3.16 meneruskan `copy=None` ke NumPy saat menyimpan bobot, tetapi NumPy 1.26 yang digunakan kursus ini tidak mendukung nilai argumen tersebut. Persyaratan menetapkan Keras 3.15, yang dapat menyimpan dan memuat ulang model dengan NumPy 1.26. Instal ulang persyaratan yang telah diperbarui, alih-alih mengubah NumPy di lingkungan kursus yang sudah ada.
 
 ---
 
 ## Masalah Konfigurasi
 
-### 5. Variabel Lingkungan Tidak Disetel
+### 5. Variabel Lingkungan Belum Ditetapkan
 
 **Latar Belakang:** Beberapa modul mungkin memerlukan kunci, token, atau pengaturan konfigurasi.
 
 **Gejala:**
-- Error: `KeyError` atau peringatan tentang konfigurasi yang hilang
+- Kesalahan: `KeyError` atau peringatan tentang konfigurasi yang belum ditetapkan
 
 **Kemungkinan Penyebab:**
-- Variabel lingkungan yang diperlukan belum disetel
+- Variabel lingkungan yang diperlukan belum ditetapkan
 
 **Solusi:**
-1. **Periksa file `.env.example` atau file serupa.**
+1. **Periksa keberadaan file `.env.example` atau file serupa.**
 2. **Buat file `.env` dan isi nilai yang diperlukan.**
-3. **Muat ulang terminal atau IDE Anda setelah menyetel variabel lingkungan.**
+3. **Muat ulang terminal atau IDE setelah menetapkan variabel lingkungan.**
 
 ---
 
@@ -146,40 +155,40 @@ Panduan ini membantu Anda mengatasi masalah umum yang sering terjadi saat menggu
 
 ### 6. Notebook Tidak Bisa Dibuka atau Dijalankan
 
-**Latar Belakang:** Notebook Jupyter memerlukan pengaturan yang tepat.
+**Latar Belakang:** Notebook Jupyter memerlukan penyiapan yang tepat.
 
 **Gejala:**
-- Notebook gagal diluncurkan
-- Browser tidak terbuka secara otomatis
+- Notebook gagal dijalankan
+- Peramban tidak terbuka secara otomatis
 
 **Kemungkinan Penyebab:**
 - Jupyter belum diinstal
-- Masalah konfigurasi browser
+- Masalah konfigurasi peramban
 
 **Solusi:**
-1. **Instal Jupyter (lihat Masalah Instalasi di atas).**
+1. **Instal Jupyter (lihat bagian Masalah Instalasi di atas).**
 2. **Buka notebook secara manual.**
-   - Salin URL dari terminal (misalnya, `http://localhost:8888/?token=...`) dan tempelkan ke browser Anda.
+   - Salin URL dari terminal (misalnya, `http://localhost:8888/?token=...`) lalu tempelkan ke peramban Anda.
 
-### 7. Kernel Crash atau Membeku
+### 7. Kernel Macet atau Membeku
 
-**Latar Belakang:** Kernel notebook dapat crash karena batas sumber daya atau kesalahan kode.
+**Latar Belakang:** Kernel notebook dapat berhenti karena keterbatasan sumber daya atau kesalahan kode.
 
 **Gejala:**
-- Kernel mati atau restart berulang kali
-- Error out-of-memory
+- Kernel mati atau berulang kali dimulai ulang
+- Kesalahan kehabisan memori
 
 **Kemungkinan Penyebab:**
-- Dataset besar
+- Kumpulan data berukuran besar
 - Kode atau paket yang tidak kompatibel
 
 **Solusi:**
-1. **Restart kernel.**  
+1. **Mulai ulang kernel.**  
    Gunakan tombol "Restart Kernel" di Jupyter.
 2. **Periksa penggunaan memori.**  
    Tutup aplikasi yang tidak digunakan.
 3. **Jalankan notebook di platform cloud.**  
-   Gunakan [Google Colab](https://colab.research.google.com/) atau [Azure Notebooks](https://notebooks.azure.com/).
+   Gunakan [Google Colab](https://colab.research.google.com/) atau [notebook di Azure Machine Learning](https://learn.microsoft.com/azure/machine-learning/how-to-run-jupyter-notebooks).
 
 ---
 
@@ -187,92 +196,116 @@ Panduan ini membantu Anda mengatasi masalah umum yang sering terjadi saat menggu
 
 ### 8. Notebook Berjalan Lambat
 
-**Latar Belakang:** Beberapa tugas AI memerlukan memori dan CPU yang signifikan.
+**Latar Belakang:** Beberapa tugas AI membutuhkan memori dan CPU yang besar.
 
 **Gejala:**
 - Eksekusi lambat
-- Kipas laptop berbunyi keras
+- Kipas laptop berputar kencang
 
 **Kemungkinan Penyebab:**
-- Dataset atau model besar
+- Kumpulan data atau model berukuran besar
 - Sumber daya sistem terbatas
 
 **Solusi:**
 1. **Gunakan platform cloud.**
-   - Unggah notebook ke Colab atau Azure Notebooks.
-2. **Kurangi ukuran dataset.**
-   - Gunakan data sampel untuk latihan.
+   - Unggah notebook ke Colab, atau jalankan di notebook Azure Machine Learning.
+2. **Kurangi ukuran kumpulan data.**
+   - Gunakan data sampel untuk berlatih.
 3. **Tutup program yang tidak diperlukan.**
-   - Bebaskan RAM sistem.
+   - Kosongkan RAM sistem.
+
+### 9. Notebook TensorFlow Tampak Macet Saat Menjalankan Konvolusi
+
+**Latar Belakang:** TensorFlow dapat menggunakan pustaka oneDNN dari Intel untuk mempercepat beberapa operasi pada CPU. Fitur ini aktif secara default, dan TensorFlow mencetak baris yang diawali dengan `oneDNN custom operations are on` saat dijalankan.
+
+**Gejala:**
+- Sel yang menjalankan jaringan konvolusional pada CPU, misalnya prediksi pertama VGG16 dalam `AdversarialCat_TF` notebook pada pelajaran transfer learning, berjalan selama beberapa menit dengan satu atau dua inti CPU sibuk
+- Sel yang sama selesai dalam hitungan detik di komputer lain
+
+**Kemungkinan Penyebab:**
+- Pada satu komputer Windows yang kami uji, TensorFlow 2.22.0 memerlukan 281 detik untuk prediksi VGG16 pertama dengan pengaturan default, dan 0,5 detik saat oneDNN dinonaktifkan. Kami tidak mengetahui prosesor dan versi TensorFlow mana yang terdampak, jadi anggap ini sebagai hal yang patut dicoba, bukan aturan umum.
+- Impor pertama yang lambat atau model yang masih diunduh. Ini masalah yang berbeda: tunggu hingga pengunduhan selesai terlebih dahulu.
+
+**Solusi:**
+1. **Hentikan notebook dan mulai ulang kernel.**
+2. **Nonaktifkan oneDNN sebelum TensorFlow diimpor.** Letakkan baris-baris ini di sel pertama, sebelum pemanggilan `import tensorflow`:
+   ```python
+   import os
+   os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
+   ```
+   Jika TensorFlow sudah diimpor di kernel ini, mulai ulang kernel terlebih dahulu karena pengaturan ini hanya dibaca sekali.
+3. **Biarkan saja jika notebook Anda berjalan dengan kecepatan normal.** Kedua pengaturan menjalankan kalkulasi dengan urutan berbeda, sehingga angka yang Anda lihat mungkin sedikit berbeda.
 
 ---
 
 ## Masalah Situs Web Buku Teks
 
-### 9. Bab Tidak Bisa Dibuka
+### 10. Bab Tidak Dimuat
 
-**Latar Belakang:** Buku teks online menampilkan pelajaran dan bab.
+**Latar Belakang:** Buku teks daring menampilkan pelajaran dan bab.
 
 **Gejala:**
-- Bab (misalnya, Transformers/BERT) hilang atau tidak bisa dibuka
+- Sebuah bab (misalnya, Transformers/BERT) tidak ada atau tidak dapat dibuka
 
 **Masalah yang Diketahui:**  
-- [Masalah #303](https://github.com/microsoft/AI-For-Beginners/issues/303): “18 Transformers. BERT. tidak bisa dibuka di situs web buku teks.” Disebabkan oleh kesalahan nama file (`READMEtransformers.md` alih-alih `README.md`).
+- [Masalah #303](https://github.com/microsoft/AI-For-Beginners/issues/303): “18 Transformers. BERT. tidak dapat dibuka di situs web buku teks.” Disebabkan oleh kesalahan nama berkas (`READMEtransformers.md` alih-alih `README.md`).
 
 **Solusi:**
-1. **Periksa kesalahan penamaan file.**  
-   Jika Anda adalah kontributor, pastikan file bab diberi nama `README.md`.
-2. **Laporkan file yang hilang.**  
-   Buka masalah GitHub dengan nama bab dan detail error.
+1. **Periksa kesalahan penggantian nama berkas.**  
+   Jika Anda berkontribusi, pastikan nama berkas bab adalah `README.md`.
+2. **Laporkan berkas yang hilang.**  
+   Buka issue GitHub dengan nama bab dan detail kesalahannya.
 
 ---
 
 ## Masalah Kontribusi
 
-### 10. PR Tidak Diterima atau Build Gagal
+### 11. PR Tidak Diterima atau Proses Build Gagal
 
-**Latar Belakang:** Kontribusi harus lulus pengujian dan mengikuti pedoman.
+**Latar Belakang:** Kontribusi harus lolos pengujian dan mengikuti pedoman.
 
 **Gejala:**
 - Pull request ditolak
-- Error pipeline CI/CD
+- Kesalahan pipeline/CI/CD
 
 **Kemungkinan Penyebab:**
 - Pengujian gagal
-- Tidak mengikuti standar kode
+- Tidak mengikuti standar pengodean
 
 **Solusi:**
 1. **Baca pedoman kontribusi.**
-   - Ikuti [CONTRIBUTING.md](https://github.com/microsoft/AI-For-Beginners/blob/main/CONTRIBUTING.md) repositori.
-2. **Jalankan pengujian secara lokal sebelum push.**
-3. **Periksa aturan linting atau persyaratan format.**
+   - Ikuti pedoman repositori di [CONTRIBUTING.md](https://github.com/microsoft/AI-For-Beginners/blob/main/CONTRIBUTING.md).
+2. **Jalankan pengujian secara lokal sebelum melakukan push.**
+3. **Periksa aturan linting atau persyaratan pemformatan.**
 
 ---
 
 ## FAQ
 
-### Di mana saya bisa menemukan bantuan untuk modul tertentu?
-- Setiap modul biasanya memiliki README sendiri. Mulailah dari sana untuk tips pengaturan dan penggunaan.
+### Di mana saya bisa mendapatkan bantuan untuk modul tertentu?
+- Setiap modul biasanya memiliki README sendiri. Mulailah dari sana untuk mengetahui kiat penyiapan dan penggunaan.
 
 ### Bagaimana cara melaporkan bug atau meminta fitur?
-- [Buka Masalah GitHub](https://github.com/microsoft/AI-For-Beginners/issues/new) dengan deskripsi yang jelas dan langkah-langkah untuk mereproduksi.
+- [Buat GitHub Issue](https://github.com/microsoft/AI-For-Beginners/issues/new) dengan deskripsi yang jelas dan langkah-langkah untuk mereproduksinya.
 
 ### Bisakah saya meminta bantuan jika masalah saya tidak tercantum?
-- Tentu! Cari masalah yang sudah ada terlebih dahulu, dan jika Anda tidak menemukan masalah Anda, buat masalah baru.
+- Ya! Cari issue yang sudah ada terlebih dahulu. Jika masalah Anda tidak ditemukan, buat issue baru.
 
 ---
 
 ## Mendapatkan Bantuan
 
-- **Periksa Masalah:** [Masalah GitHub](https://github.com/microsoft/AI-For-Beginners/issues)
-- **Ajukan Pertanyaan:** Gunakan Diskusi GitHub atau buka masalah.
-- **Komunitas:** Lihat tautan repositori untuk opsi obrolan/forum.
+- **Periksa Issue:** [GitHub Issues](https://github.com/microsoft/AI-For-Beginners/issues)
+- **Ajukan Pertanyaan:** Gunakan GitHub Discussions atau buka issue.
+- **Komunitas:** Lihat tautan repositori untuk opsi/obrolan/forum.
 
 ---
 
-_Terakhir Diperbarui: 20 September 2025_
+_Terakhir Diperbarui: 2026-12-12_
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

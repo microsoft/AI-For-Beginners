@@ -1,16 +1,16 @@
-# Az Oxford Pets osztályozása transzfer tanulással
+# Az Oxford-IIIT háziállatok osztályozása transzfertanulással
 
-Laborfeladat az [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) anyagából.
+Laborfeladat a [kezdőknek szóló MI-tananyagból](https://github.com/microsoft/ai-for-beginners).
 
 ## Feladat
 
-Képzeld el, hogy egy alkalmazást kell fejlesztened egy kisállat-nevelő számára, amely az összes kisállatot katalogizálja. Egy ilyen alkalmazás nagyszerű funkciója lenne, ha egy fénykép alapján automatikusan felismerné a fajtát. Ebben a feladatban transzfer tanulást fogunk használni, hogy az [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) kisállat-adatkészlet valódi képeit osztályozzuk.
+Képzelje el, hogy egy kisállatmegőrző számára olyan alkalmazást kell fejlesztenie, amely nyilvántartásba veszi az összes háziállatot. Az alkalmazás egyik nagyszerű funkciója lehetne, hogy egy fénykép alapján automatikusan felismeri a fajtát. Ebben a feladatban transzfertanulással fogunk valós háziállatokról készült képeket osztályozni az [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) háziállat-adatkészletből.
 
 ## Az adatkészlet
 
-Az eredeti [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) kisállat-adatkészletet fogjuk használni, amely 35 különböző kutya- és macskafajtát tartalmaz.
+Az eredeti [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) háziállat-adatkészletet fogjuk használni, amely 37 különböző kutya- és macskafajtát tartalmaz.
 
-Az adatkészlet letöltéséhez használd az alábbi kódrészletet:
+Az adatkészlet letöltéséhez használja ezt a kódrészletet:
 
 ```python
 !wget https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
@@ -18,13 +18,17 @@ Az adatkészlet letöltéséhez használd az alábbi kódrészletet:
 !rm images.tar.gz
 ```
 
-## Induló notebook
+## A jegyzetfüzet indítása
 
-Kezdd a labort az [OxfordPets.ipynb](../../../../../../lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb) megnyitásával.
+A laborfeladatot a következő megnyitásával kezdje: [OxfordPets.ipynb](OxfordPets.ipynb)
 
-## Tanulság
+## Összefoglalás
 
-A transzfer tanulás és az előre betanított hálózatok lehetővé teszik, hogy viszonylag könnyen megoldjunk valós képosztályozási problémákat. Azonban az előre betanított hálózatok jól működnek hasonló típusú képeken, és ha nagyon eltérő képeket kezdünk osztályozni (pl. orvosi képek), akkor valószínűleg sokkal rosszabb eredményeket kapunk.
+A transzfertanulás és az előtanított hálózatok lehetővé teszik, hogy viszonylag könnyen oldjunk meg valós képosztályozási feladatokat. Az előtanított hálózatok azonban hasonló típusú képeken működnek jól, és ha egészen eltérő képeket kezdünk osztályozni (pl. orvosi képeket), valószínűleg sokkal rosszabb eredményeket kapunk.
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

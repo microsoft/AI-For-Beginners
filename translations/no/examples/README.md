@@ -1,27 +1,27 @@
-# Nybegynnervennlige AI-eksempler
+# KI-eksempler for nybegynnere
 
-Velkommen! Denne katalogen inneholder enkle, frittstående eksempler som hjelper deg i gang med AI og maskinlæring. Hvert eksempel er designet for å være nybegynnervennlig med detaljerte kommentarer og trinnvise forklaringer.
+Velkommen! Denne katalogen inneholder enkle, frittstående eksempler som hjelper deg med å komme i gang med KI og maskinlæring. Hvert eksempel er laget for nybegynnere, med detaljerte kommentarer og trinnvise forklaringer.
 
-## 📚 Eksempelsammendrag
+## 📚 Oversikt over eksemplene
 
-| Eksempel | Beskrivelse | Vanskelighetsgrad | Forutsetninger |
+| Eksempel | Beskrivelse | Vanskelighetsgrad | Forkunnskaper |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Ditt første AI-program - enkel mønstergjenkjenning | ⭐ Nybegynner | Grunnleggende Python |
-| [Simple Neural Network](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Bygg et nevralt nettverk fra bunnen | ⭐⭐ Nybegynner+ | Python, grunnleggende matte |
-| [Image Classifier](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Klassifiser bilder med en forhåndstrent modell | ⭐⭐ Nybegynner+ | Python, numpy |
-| [Text Sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analyser tekstfølelse (positiv/negativ) | ⭐⭐ Nybegynner+ | Python |
+| [Hei, KI-verden](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Ditt første KI-program – enkel mønstergjenkjenning | ⭐ Nybegynner | Grunnleggende Python |
+| [Enkelt nevralt nettverk](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Bygg et nevralt nettverk fra bunnen av | ⭐⭐ Nybegynner+ | Python, grunnleggende matematikk |
+| [Bildeklassifikator](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Klassifiser bilder med en forhåndstrent modell | ⭐⭐ Nybegynner+ | Python, numpy |
+| [Tekstsentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analyser sentimentet i tekst (positiv/negativ) | ⭐⭐ Nybegynner+ | Python |
 
-## 🚀 Komme i gang
+## 🚀 Kom i gang
 
-### Forutsetninger
+### Forkunnskaper
 
-Pass på at du har Python installert (3.8 eller nyere anbefales). Installer nødvendige pakker:
+Sørg for at du har installert Python (3.8 eller nyere anbefales). Installer nødvendige pakker:
 
 ```bash
-# For Python-skript
+# For Python scripts
 pip install numpy
 
-# For Jupyter-notatbøker (bildefinner)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
@@ -32,52 +32,52 @@ conda env create --name ai4beg --file ../environment.yml
 conda activate ai4beg
 ```
 
-### Kjøre eksemplene
+### Kjør eksemplene
 
-**For Python-skript (.py filer):**
+**For Python-skript (.py-filer):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**For Jupyter-notatbøker (.ipynb filer):**
+**For Jupyter-notatbøker (.ipynb-filer):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
-## 📖 Læringssti
+## 📖 Læringsløp
 
-Vi anbefaler å følge eksemplene i rekkefølge:
+Vi anbefaler at du følger eksemplene i denne rekkefølgen:
 
-1. **Start med "Hello AI World"** - Lær det grunnleggende om mønstergjenkjenning
-2. **Bygg et enkelt nevralt nettverk** - Forstå hvordan nevrale nettverk fungerer
-3. **Prøv bildeklassifikatoren** - Se AI i aksjon med ekte bilder
-4. **Analyser tekstfølelse** - Utforsk naturlig språkbehandling
+1. **Start med "Hei, KI-verden"** – Lær det grunnleggende om mønstergjenkjenning
+2. **Bygg et enkelt nevralt nettverk** – Forstå hvordan nevrale nettverk fungerer
+3. **Prøv bildeklassifikatoren** – Se KI i aksjon med ekte bilder
+4. **Analyser tekstsentiment** – Utforsk naturlig språkbehandling
 
 ## 💡 Tips for nybegynnere
 
-- **Les kodekommentarene nøye** - De forklarer hva hver linje gjør
-- **Eksperimenter!** - Prøv å endre verdier og se hva som skjer
-- **Ikke bekymre deg for å forstå alt med en gang** - Læring tar tid
-- **Still spørsmål** - Bruk [Diskusjonsforumet](https://github.com/microsoft/AI-For-Beginners/discussions)
+- **Les kodekommentarene nøye** – De forklarer hva hver linje gjør
+- **Eksperimenter!** – Prøv å endre verdier og se hva som skjer
+- **Ikke bekymre deg for å forstå alt** – Det tar tid å lære
+- **Still spørsmål** – Bruk [diskusjonsforumet](https://github.com/microsoft/AI-For-Beginners/discussions)
 
 ## 🔗 Neste steg
 
-Etter å ha fullført disse eksemplene, utforsk hele pensumet:
-- [Introduksjon til AI](../lessons/1-Intro/README.md)
+Når du har fullført disse eksemplene, kan du utforske hele pensumet:
+- [Introduksjon til KI](../lessons/1-Intro/README.md)
 - [Nevrale nettverk](../lessons/3-NeuralNetworks/README.md)
-- [Datamaskinsyn](../lessons/4-ComputerVision/README.md)
+- [Datasyn](../lessons/4-ComputerVision/README.md)
 - [Naturlig språkbehandling](../lessons/5-NLP/README.md)
 
 ## 🤝 Bidra
 
-Synes du disse eksemplene var nyttige? Hjelp oss å forbedre dem:
-- Rapportér problemer eller foreslå forbedringer
+Synes du disse eksemplene var nyttige? Hjelp oss med å forbedre dem:
+- Rapporter problemer eller foreslå forbedringer
 - Legg til flere eksempler for nybegynnere
-- Forbedre dokumentasjon og kommentarer
+- Forbedre dokumentasjonen og kommentarene
 
 ---
 
-*Husk: Hver ekspert har en gang vært nybegynner. Lykke til med læringen! 🎓*
+*Husk: Alle eksperter har en gang vært nybegynnere. Lykke til med læringen! 🎓*
 
 ---
 

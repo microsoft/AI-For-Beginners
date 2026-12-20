@@ -1,155 +1,159 @@
-# Sisteme Multi-Agent
+# Sisteme multi-agent
 
-Una dintre modalitățile posibile de a obține inteligență este abordarea așa-numită **emergentă** (sau **sinergică**), care se bazează pe faptul că comportamentul combinat al multor agenți relativ simpli poate duce la un comportament general mai complex (sau inteligent) al sistemului în ansamblu. Teoretic, aceasta se bazează pe principiile [Inteligenței Colective](https://en.wikipedia.org/wiki/Collective_intelligence), [Emergentismului](https://en.wikipedia.org/wiki/Global_brain) și [Ciberneticii Evolutive](https://en.wikipedia.org/wiki/Global_brain), care afirmă că sistemele de nivel superior obțin un fel de valoare adăugată atunci când sunt combinate corespunzător din sisteme de nivel inferior (așa-numitul *principiu al tranziției metasistemului*).
+Una dintre modalitățile posibile de a obține inteligență este așa-numita **emergentă** (sau **sinergică**) abordare, care se bazează pe faptul că comportamentul combinat al multor agenți relativ simpli poate duce la un comportament general mai complex (sau inteligent) al sistemului în ansamblu. Teoretic, aceasta se bazează pe principiile [Inteligenței colective](https://en.wikipedia.org/wiki/Collective_intelligence), [Emergenței](https://en.wikipedia.org/wiki/Emergentism) și [Ciberneticii evolutive](https://en.wikipedia.org/wiki/Global_brain), care susțin că sistemele de nivel superior obțin un fel de valoare adăugată atunci când sunt alcătuite în mod corespunzător din sisteme de nivel inferior (așa-numitul *principiu al tranziției metasistemice*).
 
-## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ai/quiz/45)
+## [Chestionar înainte de curs](https://ff-quizzes.netlify.app/en/ai/quiz/45)
 
-Direcția **Sistemelor Multi-Agent** a apărut în AI în anii 1990 ca răspuns la creșterea Internetului și a sistemelor distribuite. Unul dintre manualele clasice de AI, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), se concentrează pe perspectiva AI clasică din punctul de vedere al sistemelor multi-agent.
+Direcția **sistemelor multi-agent** a apărut în inteligența artificială în anii 1990, ca răspuns la dezvoltarea internetului și a sistemelor distribuite. Unul dintre manualele clasice de inteligență artificială, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), pune accentul pe perspectiva inteligenței artificiale clasice din punctul de vedere al sistemelor multi-agent.
 
-Central în abordarea multi-agent este noțiunea de **Agent** - o entitate care trăiește într-un anumit **mediu**, pe care îl poate percepe și asupra căruia poate acționa. Aceasta este o definiție foarte largă, iar agenții pot fi clasificați în multe moduri diferite:
+Un element central al abordării multi-agent este noțiunea de **agent** — o entitate care trăiește într-un **mediu**, pe care îl poate percepe și asupra căruia poate acționa. Aceasta este o definiție foarte largă și există multe tipuri și clasificări diferite de agenți:
 
-* După abilitatea lor de a raționa:
-   - Agenții **reactivi** au de obicei un comportament simplu de tip cerere-răspuns
-   - Agenții **deliberativi** folosesc un fel de raționament logic și/sau capacități de planificare
-* După locul unde agentul își execută codul:
-   - Agenții **statici** funcționează pe un nod de rețea dedicat
-   - Agenții **mobili** își pot muta codul între nodurile de rețea
-* După comportamentul lor:
-   - Agenții **pasivi** nu au scopuri specifice. Acești agenți pot reacționa la stimuli externi, dar nu vor iniția acțiuni singuri.
-   - Agenții **activi** au anumite scopuri pe care le urmăresc
-   - Agenții **cognitivi** implică planificare și raționament complex
+* După capacitatea de raționare:
+   - **Reactivi** agenții au de obicei un comportament simplu de tip cerere-răspuns
+   - **Deliberativi** agenții folosesc un anumit tip de raționament logic și/sau capacități de planificare
+* După locul în care agentul își execută codul:
+   - **Statici** agenții funcționează pe un nod de rețea dedicat
+   - **Mobili** agenții își pot muta codul între nodurile rețelei
+* După comportament:
+   - **Agenții pasivi** nu au obiective specifice. Acești agenți pot reacționa la stimuli externi, dar nu inițiază singuri nicio acțiune. 
+   - **Agenții activi** au obiective pe care încearcă să le atingă
+   - **Agenții cognitivi** implică planificare și raționament complexe
 
-Sistemele multi-agent sunt utilizate în prezent într-o serie de aplicații:
+În prezent, sistemele multi-agent sunt folosite în numeroase aplicații:
 
-* În jocuri, mulți personaje non-jucător folosesc un fel de AI și pot fi considerați agenți inteligenți
-* În producția video, redarea scenelor 3D complexe care implică mulțimi se face de obicei folosind simulări multi-agent
-* În modelarea sistemelor, abordarea multi-agent este utilizată pentru a simula comportamentul unui model complex. De exemplu, abordarea multi-agent a fost utilizată cu succes pentru a prezice răspândirea bolii COVID-19 la nivel mondial. O abordare similară poate fi utilizată pentru a modela traficul dintr-un oraș și pentru a vedea cum reacționează la schimbările regulilor de circulație.
-* În sistemele complexe de automatizare, fiecare dispozitiv poate acționa ca un agent independent, ceea ce face ca întregul sistem să fie mai puțin monolitic și mai robust.
+* În jocuri, multe personaje nejucabile folosesc un anumit tip de inteligență artificială și pot fi considerate agenți inteligenți
+* În producția video, redarea unor scene 3D complexe care includ mulțimi se realizează, de regulă, prin simulări multi-agent
+* În modelarea sistemelor, abordarea multi-agent este folosită pentru a simula comportamentul unui model complex. De exemplu, abordarea multi-agent a fost folosită cu succes pentru a prezice răspândirea bolii COVID-19 la nivel mondial. O abordare similară poate fi folosită pentru a modela traficul dintr-un oraș și pentru a vedea cum reacționează acesta la modificarea regulilor de circulație.
+* În sistemele complexe de automatizare, fiecare dispozitiv poate acționa ca un agent independent, ceea ce face întregul sistem mai puțin monolitic și mai robust.
 
-Nu vom petrece mult timp aprofundând sistemele multi-agent, dar vom analiza un exemplu de **Modelare Multi-Agent**.
+Nu vom aprofunda sistemele multi-agent, dar vom analiza un exemplu de **Modelare multi-agent**.
 
 ## NetLogo
 
-[NetLogo](https://ccl.northwestern.edu/netlogo/) este un mediu de modelare multi-agent bazat pe o versiune modificată a limbajului de programare [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)). Acest limbaj a fost dezvoltat pentru a învăța concepte de programare copiilor și îți permite să controlezi un agent numit **turtle** (broască țestoasă), care se poate deplasa, lăsând o urmă în spate. Acest lucru permite crearea de figuri geometrice complexe, fiind o modalitate foarte vizuală de a înțelege comportamentul unui agent.
+[NetLogo](https://ccl.northwestern.edu/netlogo/) este un mediu de modelare multi-agent bazat pe o versiune modificată a limbajului de programare [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) . Acest limbaj a fost dezvoltat pentru a preda copiilor concepte de programare și vă permite să controlați un agent numit **țestoasă**, care se poate deplasa, lăsând o urmă în urma sa. Astfel se pot crea figuri geometrice complexe, ceea ce oferă o modalitate foarte vizuală de a înțelege comportamentul unui agent.
 
-În NetLogo, putem crea multe broaște țestoase folosind comanda `create-turtles`. Putem apoi comanda tuturor broaștelor țestoase să facă anumite acțiuni (în exemplul de mai jos - să se deplaseze înainte cu 10 puncte):
+În NetLogo, putem crea multe țestoase folosind `create-turtles` comanda. Apoi le putem comanda tuturor țestoaselor să efectueze anumite acțiuni (în exemplul de mai jos, fiecare țestoasă înaintează 10 pași):
 
-```
+```netlogo
 create-turtles 10
 ask turtles [
   forward 10
 ]
 ```
 
-Desigur, nu este interesant când toate broaștele țestoase fac același lucru, așa că putem `ask` grupuri de broaște țestoase, de exemplu, cele care se află în apropierea unui anumit punct. De asemenea, putem crea broaște țestoase de diferite *rase* folosind comanda `breed [cats cat]`. Aici `cat` este numele unei rase, iar trebuie să specificăm atât forma singulară, cât și cea plurală, deoarece diferite comenzi folosesc forme diferite pentru claritate.
+Desigur, nu este interesant ca toate țestoasele să facă același lucru, așa că putem grupa țestoasele în `ask` grupuri, de exemplu, pe cele aflate în apropierea unui anumit punct. De asemenea, putem crea țestoase de diferite *rase* folosind `breed [cats cat]` comanda. Aici `cat` este numele unei rase și trebuie să specificăm atât forma de singular, cât și pe cea de plural, deoarece comenzile diferite folosesc forme diferite, pentru claritate.
 
-> ✅ Nu vom învăța limbajul NetLogo în detaliu - poți vizita excelenta resursă [Beginner's Interactive NetLogo Dictionary](https://ccl.northwestern.edu/netlogo/bind/) dacă ești interesat să afli mai multe.
+> ✅ Nu vom învăța limbajul NetLogo propriu-zis — puteți consulta excelentul [Beginner's Interactive NetLogo Dictionary](https://ccl.northwestern.edu/netlogo/bind/) dacă doriți să aflați mai multe.
 
-Poți [descărca](https://ccl.northwestern.edu/netlogo/download.shtml) și instala NetLogo pentru a-l încerca.
+Puteți [descărca](https://ccl.northwestern.edu/netlogo/download.shtml) și instala NetLogo pentru a-l încerca.
 
 ### Biblioteca de modele
 
-Un lucru grozav despre NetLogo este că conține o bibliotecă de modele funcționale pe care le poți încerca. Mergi la **File &rightarrow; Models Library**, și vei avea multe categorii de modele din care să alegi.
+Un lucru minunat la NetLogo este că include o bibliotecă de modele funcționale pe care le puteți încerca. Accesați **File &rightarrow; Models Library**, și veți găsi multe categorii de modele din care puteți alege.
 
-<img alt="Biblioteca de modele NetLogo" src="../../../../../translated_images/ro/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
+<img alt="NetLogo Models Library" src="../../../../../translated_images/ro/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
 
-> O captură de ecran a bibliotecii de modele de Dmitry Soshnikov
+> Captură de ecran a bibliotecii de modele, realizată de Dmitry Soshnikov
 
-Poți deschide unul dintre modele, de exemplu **Biology &rightarrow; Flocking**.
+Puteți deschide unul dintre modele, de exemplu **Biology &rightarrow; Flocking**.
 
 ### Principii de bază
 
-După ce deschizi modelul, vei fi dus la ecranul principal NetLogo. Iată un model exemplu care descrie populația de lupi și oi, având resurse finite (iarbă).
+După deschiderea modelului, ajungeți la ecranul principal NetLogo. Iată un model de exemplu care descrie populația de lupi și oi în condițiile unor resurse limitate (iarbă).
 
 ![Ecranul principal NetLogo](../../../../../translated_images/ro/NetLogo-Main.32653711ec1a01b3.webp)
 
-> Captură de ecran de Dmitry Soshnikov
+> Captură de ecran realizată de Dmitry Soshnikov
 
-Pe acest ecran, poți vedea:
+Pe acest ecran puteți vedea:
 
-* Secțiunea **Interface**, care conține:
-  - Câmpul principal, unde trăiesc toți agenții
-  - Diferite controale: butoane, glisoare etc.
-  - Grafice pe care le poți folosi pentru a afișa parametrii simulării
-* Fila **Code**, care conține editorul unde poți scrie programul NetLogo
+* Secțiunea **Interface** care conține:
+  - Câmpul principal, în care trăiesc toți agenții
+  - Diferite elemente de control: butoane, cursoare etc.
+  - Grafice pe care le puteți folosi pentru a afișa parametrii simulării
+* Fila **Code** care conține editorul în care puteți scrie programe NetLogo
 
-În cele mai multe cazuri, interfața va avea un buton **Setup**, care inițializează starea simulării, și un buton **Go**, care începe execuția. Acestea sunt gestionate de manipulatoare corespunzătoare în cod, care arată astfel:
+În majoritatea cazurilor, interfața va avea un buton **Setup** , care inițializează starea simulării, și un buton **Go** , care pornește execuția. Acestea sunt gestionate de funcțiile corespunzătoare din cod, care arată astfel:
 
-```
-to go [
+```netlogo
+to go
 ...
-]
+end
 ```
 
-Lumea NetLogo constă din următoarele obiecte:
+Lumea NetLogo este alcătuită din următoarele obiecte:
 
-* **Agenți** (broaște țestoase) care se pot deplasa pe câmp și pot face ceva. Comanzi agenții folosind sintaxa `ask turtles [...]`, iar codul din paranteze este executat de toți agenții în *modul broască țestoasă*.
-* **Patch-uri** sunt zone pătrate ale câmpului, pe care trăiesc agenții. Poți face referire la toți agenții de pe același patch sau poți schimba culorile patch-urilor și alte proprietăți. De asemenea, poți `ask patches` să facă ceva.
-* **Observer** este un agent unic care controlează lumea. Toate manipulatoarele de butoane sunt executate în *modul observator*.
+* **Agenții** (țestoase) care se pot deplasa pe câmp și pot face anumite lucruri. Agenții sunt comandați folosind sintaxa `ask turtles [...]` , iar codul dintre paranteze este executat de toți agenții în *modul țestoasă*.
+* **Patches** sunt zone pătrate ale câmpului în care trăiesc agenții. Vă puteți referi la toți agenții aflați pe aceeași zonă sau puteți schimba culorile acesteia și alte proprietăți. De asemenea, puteți folosi `ask patches` pentru a efectua o acțiune.
+* **Observatorul** este un agent unic care controlează lumea. Toate funcțiile asociate butoanelor sunt executate în *modul observator*.
 
-> ✅ Frumusețea unui mediu multi-agent constă în faptul că codul care rulează în modul broască țestoasă sau în modul patch este executat simultan de toți agenții în paralel. Astfel, scriind puțin cod și programând comportamentul unui agent individual, poți crea un comportament complex al sistemului de simulare în ansamblu.
+> **Notă:** În NetLogo, `ask` transmite comenzi fiecărui agent dintr-un grup (cum ar fi toate țestoasele) pe rând, într-o ordine aleatorie, nu tuturor simultan. Ordinea poate influența rezultatele (consultați [ghidul de programare NetLogo](https://docs.netlogo.org/programming.html#ask)). Chiar și așa, scrierea unui cod simplu pentru agenți individuali este suficientă pentru a crea un comportament complex al întregii simulări.
 
 ### Flocking
 
-Ca exemplu de comportament multi-agent, să analizăm **[Flocking](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Flocking este un model complex foarte asemănător cu modul în care zboară stolurile de păsări. Privindu-le zburând, ai putea crede că urmează un fel de algoritm colectiv sau că posedă o formă de *inteligență colectivă*. Totuși, acest comportament complex apare atunci când fiecare agent individual (în acest caz, o *pasăre*) observă doar alți agenți pe o distanță scurtă și urmează trei reguli simple:
+Ca exemplu de comportament multi-agent, să analizăm **[Flocking](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Flocking este un tipar complex, foarte asemănător cu modul în care zboară stolurile de păsări. Privindu-le în zbor, ați putea crede că urmează un fel de algoritm colectiv sau că posedă o formă de *inteligență colectivă*. Totuși, acest comportament complex apare atunci când fiecare agent individual (în acest caz, o *pasăre*) observă doar câțiva agenți aflați la mică distanță și urmează trei reguli simple:
 
-* **Aliniere** - se îndreaptă spre direcția medie a agenților vecini
-* **Coeziune** - încearcă să se îndrepte spre poziția medie a vecinilor (*atracție pe termen lung*)
-* **Separare** - când se apropie prea mult de alte păsări, încearcă să se îndepărteze (*repulsie pe termen scurt*)
+* **Aliniere** — își ajustează direcția către direcția medie a agenților învecinați
+* **Coeziune** — încearcă să se deplaseze către poziția medie a vecinilor (*atracție pe distanță mare*)
+* **Separare** — când se apropie prea mult de alte păsări, încearcă să se îndepărteze (*repulsie pe distanță mică*)
 
-Poți rula exemplul de flocking și observa comportamentul. De asemenea, poți ajusta parametrii, cum ar fi *gradul de separare* sau *distanța de vizualizare*, care definește cât de departe poate vedea fiecare pasăre. Observă că dacă reduci distanța de vizualizare la 0, toate păsările devin oarbe și flocking-ul se oprește. Dacă reduci separarea la 0, toate păsările se adună într-o linie dreaptă.
+Puteți rula exemplul de flocking și observa comportamentul. De asemenea, puteți ajusta parametri precum *gradul de separare*, sau *raza vizuală*, , care determină cât de departe poate vedea fiecare pasăre. Rețineți că, dacă reduceți raza vizuală la 0, toate păsările devin oarbe, iar comportamentul de flocking încetează. Dacă reduceți separarea la 0, toate păsările se adună într-o linie dreaptă.
 
-> ✅ Comută la fila **Code** și vezi unde sunt implementate cele trei reguli de flocking (aliniere, coeziune și separare) în cod. Observă cum facem referire doar la acei agenți care sunt în câmpul vizual.
+> ✅ Accesați fila **Code** și vedeți unde sunt implementate în cod cele trei reguli ale comportamentului de flocking: (alinierea, coeziunea și separarea) . Observați că ne referim doar la agenții aflați în raza vizuală.
 
 ### Alte modele de explorat
 
-Există câteva modele interesante pe care le poți experimenta:
+Mai există câteva modele interesante pe care le puteți încerca:
 
-* **Art &rightarrow; Fireworks** arată cum un foc de artificii poate fi considerat un comportament colectiv al fluxurilor individuale de foc
-* **Social Science &rightarrow; Traffic Basic** și **Social Science &rightarrow; Traffic Grid** arată modelul traficului urban în 1D și grilă 2D, cu sau fără semafoare. Fiecare mașină din simulare urmează următoarele reguli:
-   - Dacă spațiul din față este gol - accelerează (până la o anumită viteză maximă)
-   - Dacă vede un obstacol în față - frânează (și poți ajusta cât de departe poate vedea șoferul)
-* **Social Science &rightarrow; Party** arată cum oamenii se grupează în timpul unei petreceri cocktail. Poți găsi combinația de parametri care duce la cea mai rapidă creștere a fericirii grupului.
+* **Artă &rightarrow; Fireworks** arată cum poate fi considerat un foc de artificii un comportament colectiv al jeturilor individuale de scântei
+* **Științe sociale &rightarrow; Traffic Basic** și **Științe sociale &rightarrow; Traffic Grid** prezintă modele ale traficului urban pe o grilă unidimensională și bidimensională, cu sau fără semafoare. Fiecare mașină din simulare urmează regulile de mai jos:
+   - Dacă spațiul din fața ei este liber, accelerează (până la o anumită viteză maximă)
+   - Dacă vede un obstacol în față, frânează (și puteți ajusta distanța până la care poate vedea un șofer)
+* **Științe sociale &rightarrow; Party** arată cum se grupează oamenii în timpul unei petreceri cu cocktailuri. Puteți găsi combinația de parametri care duce la cea mai rapidă creștere a fericirii grupului.
 
-După cum poți vedea din aceste exemple, simulările multi-agent pot fi o modalitate foarte utilă de a înțelege comportamentul unui sistem complex format din indivizi care urmează aceeași logică sau una similară. De asemenea, poate fi utilizat pentru a controla agenți virtuali, cum ar fi [NPC-uri](https://en.wikipedia.org/wiki/NPC) în jocuri pe calculator sau agenți în lumi animate 3D.
+După cum arată aceste exemple, simulările multi-agent pot fi foarte utile pentru înțelegerea comportamentului unui sistem complex alcătuit din indivizi care urmează aceeași logică sau o logică similară. De asemenea, ele pot fi folosite pentru a controla agenți virtuali, cum ar fi [NPC-uri](https://en.wikipedia.org/wiki/NPC) din jocuri pe calculator sau agenți din lumi animate 3D.
 
-## Agenți Deliberativi
+## Agenți deliberativi
 
-Agenții descriși mai sus sunt foarte simpli, reacționând la schimbările din mediu folosind un fel de algoritm. Astfel, ei sunt **agenți reactivi**. Totuși, uneori agenții pot raționa și planifica acțiunile lor, caz în care sunt numiți **deliberativi**.
+Agenții descriși mai sus sunt foarte simpli și reacționează la schimbările din mediu folosind un anumit algoritm. Prin urmare, aceștia sunt agenți **reactivi**. Totuși, uneori agenții pot raționa și își pot planifica acțiunile; în acest caz, sunt numiți agenți **deliberativi**.
 
-Un exemplu tipic ar fi un agent personal care primește o instrucțiune de la un om pentru a rezerva un tur de vacanță. Să presupunem că există mulți agenți care trăiesc pe internet și care îl pot ajuta. Acesta ar trebui să contacteze alți agenți pentru a vedea ce zboruri sunt disponibile, care sunt prețurile hotelurilor pentru diferite date și să încerce să negocieze cel mai bun preț. Când planul de vacanță este complet și confirmat de proprietar, poate continua cu rezervarea.
+Un exemplu ipotetic este un agent personal căruia i se cere să planifice o călătorie. Acesta ar putea contacta alți agenți pe care are permisiunea să-i folosească, cum ar fi agenți ai companiilor aeriene și ai hotelurilor, pentru a găsi zboruri disponibile și prețuri la hoteluri și pentru a încerca să negocieze un preț bun. Înainte de a rezerva sau de a plăti ceva, ar trebui să-i prezinte planul proprietarului și să aștepte aprobarea explicită. Accesul și acțiunile sale ar trebui limitate la ceea ce este necesar pentru îndeplinirea sarcinii.
 
-Pentru a face acest lucru, agenții trebuie să **comunice**. Pentru o comunicare de succes, ei au nevoie de:
+Pentru a face acest lucru, agenții trebuie să **comunice**. Pentru a comunica eficient, au nevoie de:
 
-* Unele **limbaje standard pentru schimbul de cunoștințe**, cum ar fi [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) și [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Aceste limbaje sunt proiectate pe baza [teoriei actului de vorbire](https://en.wikipedia.org/wiki/Speech_act).
-* Aceste limbaje ar trebui să includă și **protocoale pentru negocieri**, bazate pe diferite **tipuri de licitații**.
-* O **ontologie comună** de utilizat, astfel încât să se refere la aceleași concepte cunoscând semantica lor
-* O modalitate de a **descoperi** ce pot face diferiți agenți, bazată tot pe un fel de ontologie
+* Anumite **limbaje standard pentru schimbul de cunoștințe**, precum [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) și [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Aceste limbaje sunt concepute pe baza [teoriei actelor de vorbire](https://en.wikipedia.org/wiki/Speech_act).
+* Aceste limbaje ar trebui să includă și anumite **protocoale de negociere**, bazate pe diferite **tipuri de licitații**.
+* O **ontologie comună** care să fie folosită, astfel încât agenții să se refere la aceleași concepte și să le cunoască semantica
+* O modalitate de a **descoperi** ce pot face diferiți agenți, bazată tot pe un anumit tip de ontologie
 
-Agenții deliberativi sunt mult mai complexi decât cei reactivi, deoarece nu doar reacționează la schimbările din mediu, ci trebuie să fie capabili să *inițieze* acțiuni. Una dintre arhitecturile propuse pentru agenții deliberativi este așa-numitul agent Credință-Dorință-Intenție (BDI):
+Agenții deliberativi sunt mult mai complecși decât cei reactivi, deoarece nu doar reacționează la schimbările din mediu, ci trebuie și să poată *iniția* acțiuni. Una dintre arhitecturile propuse pentru agenții deliberativi este așa-numita arhitectură Belief-Desire-Intention (BDI) a agentului:
 
-* **Credințele** formează un set de cunoștințe despre mediul agentului. Acestea pot fi structurate ca o bază de cunoștințe sau un set de reguli pe care agentul le poate aplica unei situații specifice din mediu.
-* **Dorințele** definesc ceea ce agentul dorește să facă, adică scopurile sale. De exemplu, scopul agentului asistent personal de mai sus este să rezerve un tur, iar scopul unui agent hotelier este să maximizeze profitul.
-* **Intențiile** sunt acțiuni specifice pe care un agent le planifică pentru a-și atinge scopurile. Acțiunile schimbă de obicei mediul și determină comunicarea cu alți agenți.
+* **Convingerile** formează un set de cunoștințe despre mediul agentului. Acesta poate fi structurat ca o bază de cunoștințe sau ca un set de reguli pe care agentul le poate aplica unei situații specifice din mediu.
+* **Dorințele** definesc ceea ce vrea să facă un agent, adică obiectivele sale. De exemplu, obiectivul agentului-asistent personal descris mai sus este să planifice o călătorie aprobată de proprietar, iar obiectivul unui agent hotelier este să maximizeze profitul.
+* **Intențiile** sunt acțiunile concrete pe care un agent intenționează să le întreprindă pentru a-și atinge obiectivele. Acțiunile schimbă, de regulă, mediul și implică comunicarea cu alți agenți.
 
-Există câteva platforme disponibile pentru construirea sistemelor multi-agent, cum ar fi [JADE](https://jade.tilab.com/). [Acest articol](https://arxiv.org/ftp/arxiv/papers/2007/2007.08961.pdf) conține o revizuire a platformelor multi-agent, împreună cu o scurtă istorie a sistemelor multi-agent și diferitele lor scenarii de utilizare.
+Există platforme pentru construirea sistemelor multi-agent, cum ar fi [JADE](https://jade.tilab.com/). [Această lucrare](https://arxiv.org/pdf/2007.08961) prezintă o analiză a platformelor multi-agent, împreună cu o scurtă istorie a sistemelor multi-agent și a diferitelor lor scenarii de utilizare.
 
 ## Concluzie
 
-Sistemele Multi-Agent pot lua forme foarte diferite și pot fi utilizate în multe aplicații diferite. 
-Toate tind să se concentreze pe comportamentul mai simplu al unui agent individual și să obțină un comportament mai complex al sistemului general datorită **efectului sinergic**.
+Sistemele multi-agent pot avea forme foarte diferite și pot fi folosite în numeroase aplicații. 
+Toate tind să se concentreze asupra comportamentului mai simplu al unui agent individual și obțin un comportament mai complex al sistemului în ansamblu datorită **efectului sinergic**.
 
 ## 🚀 Provocare
 
-Aplică această lecție în lumea reală și încearcă să conceptualizezi un sistem multi-agent care poate rezolva o problemă. Ce ar trebui să facă, de exemplu, un sistem multi-agent pentru a optimiza ruta unui autobuz școlar? Cum ar putea funcționa într-o brutărie?
+Aplicați această lecție în lumea reală și încercați să concepeți un sistem multi-agent care să rezolve o problemă. De exemplu, ce ar trebui să facă un sistem multi-agent pentru a optimiza traseul unui autobuz școlar? Cum ar putea funcționa într-o brutărie?
 
-## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ai/quiz/46)
+## [Chestionar după curs](https://ff-quizzes.netlify.app/en/ai/quiz/46)
 
-## Revizuire & Studiu Individual
+## Recapitulare și studiu individual
 
-Revizuiește utilizarea acestui tip de sistem în industrie. Alege un domeniu, cum ar fi producția sau industria jocurilor video, și descoperă cum sistemele multi-agent pot fi utilizate pentru a rezolva probleme unice.
+Analizați utilizarea acestui tip de sistem în industrie. Alegeți un domeniu, cum ar fi industria prelucrătoare sau cea a jocurilor video, și aflați cum pot fi folosite sistemele multi-agent pentru a rezolva probleme specifice.
 
 ## [Temă NetLogo](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

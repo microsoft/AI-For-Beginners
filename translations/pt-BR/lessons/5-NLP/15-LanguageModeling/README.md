@@ -1,45 +1,55 @@
-# Modelagem de Linguagem
+# Modelagem de linguagem
 
-Embeddings semânticos, como Word2Vec e GloVe, são, na verdade, um primeiro passo em direção à **modelagem de linguagem** - criando modelos que de alguma forma *entendem* (ou *representam*) a natureza da linguagem.
+Embeddings semânticos, como Word2Vec e GloVe, são na verdade um primeiro passo em direção à **modelagem de linguagem** - criando modelos que de alguma forma *compreendem* (ou *representam*) a natureza da linguagem.
 
-## [Pré-quiz da aula](https://ff-quizzes.netlify.app/en/ai/quiz/29)
+## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ai/quiz/29)
 
-A ideia principal por trás da modelagem de linguagem é treiná-los em conjuntos de dados não rotulados de forma não supervisionada. Isso é importante porque temos uma enorme quantidade de texto não rotulado disponível, enquanto a quantidade de texto rotulado sempre será limitada pelo esforço que podemos dedicar à rotulagem. Na maioria das vezes, podemos construir modelos de linguagem que conseguem **prever palavras ausentes** no texto, porque é fácil mascarar uma palavra aleatória no texto e usá-la como um exemplo de treinamento.
+A ideia principal por trás da modelagem de linguagem é treiná-los em conjuntos de dados sem rótulos, de maneira não supervisionada. Isso é importante porque temos enormes quantidades de texto sem rótulos disponíveis, enquanto a quantidade de texto rotulado será sempre limitada pelo esforço que podemos dedicar à rotulagem. Na maioria das vezes, podemos criar modelos de linguagem capazes de **prever palavras ausentes** no texto, pois é fácil mascarar uma palavra aleatória no texto e usá-la como amostra de treinamento.
 
-## Treinando Embeddings
+## Treinamento de embeddings
 
-Nos nossos exemplos anteriores, usamos embeddings semânticos pré-treinados, mas é interessante ver como esses embeddings podem ser treinados. Existem várias ideias possíveis que podem ser utilizadas:
+Nos exemplos anteriores, usamos embeddings semânticos pré-treinados, mas é interessante ver como esses embeddings podem ser treinados. Há várias ideias possíveis que podem ser usadas:
 
-* **Modelagem de linguagem N-Gram**, onde prevemos um token olhando para os N tokens anteriores (N-grama).
-* **Continuous Bag-of-Words** (CBoW), onde prevemos o token do meio $W_0$ em uma sequência de tokens $W_{-N}$, ..., $W_N$.
-* **Skip-gram**, onde prevemos um conjunto de tokens vizinhos {$W_{-N},\dots, W_{-1}, W_1,\dots, W_N$} a partir do token do meio $W_0$.
+* **N-Gram** modelagem de linguagem, na qual prevemos um token observando os N tokens anteriores (N-grama)
+* **Saco Contínuo de Palavras** (CBoW), na qual prevemos o token do meio $W_0$ em uma sequência de tokens $W_{-N}$, ..., $W_N$.
+* **Skip-gram**, em que prevemos um conjunto de tokens vizinhos {$W_{-N},\pontos, W_{-1}, W_1,\pontos, W_N$} a partir do token do meio $W_0$.
 
-![imagem do artigo sobre conversão de palavras em vetores](../../../../../translated_images/pt-BR/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
+![imagem do artigo sobre a conversão de palavras em vetores](../../../../../translated_images/pt-BR/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
-> Imagem retirada [deste artigo](https://arxiv.org/pdf/1301.3781.pdf)
+> Imagem de [este artigo](https://arxiv.org/pdf/1301.3781.pdf)
 
-## ✍️ Exemplos de Notebooks: Treinando o modelo CBoW
+## ✍️ Notebooks de exemplo: treinamento de um modelo CBoW
 
 Continue seu aprendizado nos seguintes notebooks:
 
-* [Treinando CBoW Word2Vec com TensorFlow](CBoW-TF.ipynb)
-* [Treinando CBoW Word2Vec com PyTorch](CBoW-PyTorch.ipynb)
+* [Treinamento de Word2Vec CBoW com TensorFlow](CBoW-TF.ipynb)
+* [Treinamento de Word2Vec CBoW com PyTorch](CBoW-PyTorch.ipynb)
+
+## Treinamento de Word2Vec e FastText com Gensim
+
+Depois de escrever você mesmo um loop de treinamento, experimente uma biblioteca que cuide do loop para você. [Treinamento de Word2Vec e FastText com Gensim](Embeddings-Gensim.ipynb), contribuído originalmente por @pravin-python, treina embeddings CBoW, skip-gram e FastText com o AG News. O notebook explora palavras semelhantes, visualiza os vetores, salva e recarrega os embeddings e compara embeddings congelados e ajustados em um classificador de notícias.
+
+Use Python 3.11 ou 3.12 com Gensim 4.4.0. Instale os [requisitos](../../../../../lessons/5-NLP/15-LanguageModeling/requirements-gensim.txt) em um ambiente separado; o arquivo mantém NumPy 1.26.4 e SciPy 1.17.1 juntos. Execuções completas na CPU em Docker Linux, em 2026-12-12, levaram 143 segundos com Python 3.11.18 e 151 segundos com Python 3.12.16, usando um limite de quatro CPUs e as configurações padrão de dados e treinamento. Essas são medições, não limites de tempo; em outras máquinas, a execução pode levar mais tempo. O notebook explica como lida com artigos que não contêm nenhuma palavra conhecida.
 
 ## Conclusão
 
-Na lição anterior, vimos que embeddings de palavras funcionam como mágica! Agora sabemos que treinar embeddings de palavras não é uma tarefa muito complexa, e devemos ser capazes de treinar nossos próprios embeddings para textos específicos de domínio, se necessário.
+Na aula anterior, vimos que os embeddings de palavras funcionam como mágica! Agora sabemos que treinar embeddings de palavras não é uma tarefa muito complexa e que, se necessário, devemos conseguir treinar nossos próprios embeddings de palavras para textos específicos de um domínio. 
 
-## [Pós-quiz da aula](https://ff-quizzes.netlify.app/en/ai/quiz/30)
+## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ai/quiz/30)
 
-## Revisão e Autoestudo
+## Revisão e estudo individual
 
-* [Tutorial oficial do PyTorch sobre Modelagem de Linguagem](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
-* [Tutorial oficial do TensorFlow sobre treinamento do modelo Word2Vec](https://www.TensorFlow.org/tutorials/text/word2vec).
-* O uso do framework **gensim** para treinar os embeddings mais comumente usados em poucas linhas de código é descrito [nesta documentação](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
+* [Tutorial oficial do PyTorch sobre modelagem de linguagem](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
+* [Tutorial oficial do TensorFlow sobre o treinamento de um modelo Word2Vec](https://www.TensorFlow.org/tutorials/text/word2vec).
+* Consulte a [documentação do Word2Vec do Gensim](https://radimrehurek.com/gensim/models/word2vec.html) para ver os parâmetros de treinamento da biblioteca.
 
-## 🚀 [Tarefa: Treinar Modelo Skip-Gram](lab/README.md)
+## 🚀 [Tarefa: treinar um modelo Skip-Gram](lab/README.md)
 
-No laboratório, desafiamos você a modificar o código desta lição para treinar um modelo skip-gram em vez de CBoW. [Leia os detalhes](lab/README.md)
+No laboratório, desafiamos você a modificar o código desta aula para treinar um modelo skip-gram em vez de CBoW. [Leia os detalhes](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

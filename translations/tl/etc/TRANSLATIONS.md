@@ -1,38 +1,35 @@
-# Mag-ambag sa pamamagitan ng pagsasalin ng mga aralin
+# Mga Salin
 
-Malugod naming tinatanggap ang mga pagsasalin para sa mga aralin sa kurikulum na ito!
+Awtomatikong ginagawa ang lahat ng salin ng AI for Beginners ng [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) mula sa pinagmulang tekstong Ingles. Hindi mano-manong isinasalin ng mga tao ang mga aralin sa repositoryong ito.
 
-## Mga Alituntunin
+## Huwag gumawa ng mga manu-manong pagbabago
 
-May mga folder sa bawat folder ng aralin at folder ng panimula ng aralin na naglalaman ng mga isinaling markdown files.
+Huwag gumawa, mag-edit, magpalit ng pangalan, maglipat o magtanggal ng mga file sa mga lugar na ito:
 
-> Tandaan, huwag isalin ang anumang code sa mga file ng halimbawa ng code; ang mga dapat lamang isalin ay ang README, mga takdang-aralin, at mga pagsusulit. Salamat!
+- `translations/` at `translated_images/` sa ugat ng repositoryo.
+- Anumang iba pang folder na may pangalang `translations`, kabilang ang `etc/quiz-app/src/assets/translations/`. Nasa folder ding iyon ang nabuong datos ng pagsusulit para sa Ingles.
+- Anumang file na may language code sa pangalan nito, gaya ng `README.ja.md`.
 
-Ang mga isinaling file ay dapat sundin ang ganitong format ng pangalan:
+Muling ginagawa ng tagasalin ang mga file na ito mula sa pinagmulang tekstong Ingles, kaya napapatungan ang mga manu-manong pag-edit at nagkakaiba-iba ang mga wika. Isinasara ang pull request na nagbabago sa mga ito at itinuturo ang pahinang ito.
 
-**README._[language]_.md**
+## Ano ang dapat gawin sa halip
 
-kung saan ang _[language]_ ay isang dalawang letra na abbreviation ng wika na sumusunod sa pamantayan ng ISO 639-1 (hal. `README.es.md` para sa Espanyol at `README.nl.md` para sa Dutch).
+| Nahanap mo | Ano ang gagawin |
+|---|---|
+| Isang pagkakamali sa aralin, notebook, takdang-aralin o tanong sa pagsusulit na nasa Ingles | Ayusin ang pinagmulang tekstong Ingles sa isang pull request dito. Awtomatikong susunod ang mga salin. Tingnan ang [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Mali o di-natural na pananalita, sirang pag-format o tekstong hindi naisalin sa isang wika | Magbukas ng isyu sa [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) at gamitin ang **Feedback sa pagsasalin** form. |
+| Kahilingan para sa bagong wika | Magbukas ng isyu sa Azure/co-op-translator at gamitin ang **Kahilingan para sa suporta sa wika** form. Ang [mga sinusuportahang wika](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) ay nakalista roon. |
+| Mukhang mali o luma na ang isang pagsusulit sa quiz app | I-edit ang pinagmulang tekstong Ingles `etc/quiz-src/questions-en.txt` at banggitin ito sa pull request para muling mabuo ng tagapangasiwa ang datos ng pagsusulit. |
 
-**assignment._[language]_.md**
+## I-download ang kurso nang walang mga salin
 
-Katulad ng sa README, pakisalin din ang mga takdang-aralin.
+Nasa mga salin ang karamihan ng mga file sa repositoryong ito. Para i-clone ito nang wala ang mga iyon, gamitin ang sparse checkout sa seksyong "Multi-Language Support" ng [README](../README.md).
 
-**Mga Pagsusulit**
-
-1. Idagdag ang iyong pagsasalin sa quiz-app sa pamamagitan ng pagdaragdag ng file dito: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, gamit ang tamang format ng pangalan (en.json, fr.json). **Huwag i-localize ang mga salitang 'true' o 'false'. Salamat!**
-
-2. Idagdag ang code ng iyong wika sa dropdown sa App.vue file ng quiz-app.
-
-3. I-edit ang [translations index.js file](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) ng quiz-app upang idagdag ang iyong wika.
-
-4. Panghuli, i-edit ang LAHAT ng mga link ng pagsusulit sa iyong isinaling README.md files upang direktang ituro sa iyong isinaling pagsusulit: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 ay magiging https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**SALAMAT**
-
-Lubos naming pinahahalagahan ang iyong mga pagsisikap!
+Salamat sa pagtulong sa lahat ng mag-aaral, sa bawat wika.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

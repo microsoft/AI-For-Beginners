@@ -1,83 +1,84 @@
-# Eelnevalt treenitud võrgud ja ülekandeõpe
+# Eeltreenitud võrgud ja ülekandeõpe
 
-CNN-ide treenimine võib võtta palju aega ja nõuda suurt hulka andmeid. Suur osa ajast kulub aga parimate madala taseme filtrite õppimisele, mida võrk saab kasutada mustrite tuvastamiseks piltidelt. Tekib loomulik küsimus – kas saaksime kasutada ühel andmestikul treenitud närvivõrku ja kohandada seda erinevate piltide klassifitseerimiseks ilma täieliku treenimisprotsessita?
+CNN-ide treenimine võib võtta palju aega ning selleks on vaja palju andmeid. Suur osa sellest ajast kulub aga parimate madala taseme filtrite õppimisele, mida võrk saab kasutada piltidelt mustrite eraldamiseks. Tekib loomulik küsimus: kas saame kasutada ühel andmestikul treenitud närvivõrku ja kohandada selle teistsuguste piltide klassifitseerimiseks, ilma et peaksime kogu treeningprotsessi uuesti läbima?
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/15)
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ai/quiz/15)
 
-Seda lähenemist nimetatakse **ülekandeõppeks**, kuna me kanname osa teadmistest ühest närvivõrgumudelist teise. Ülekandeõppes alustame tavaliselt eelnevalt treenitud mudeliga, mis on treenitud mõnel suurel pildianmestikul, näiteks **ImageNet**. Need mudelid suudavad juba hästi tuvastada erinevaid omadusi üldistest piltidest, ja paljudel juhtudel võib nende tuvastatud omaduste peale ehitatud klassifikaator anda häid tulemusi.
+Seda lähenemist nimetatakse **ülekandeõppeks**, , sest kanname osa teadmistest ühest närvivõrgu mudelist teise. Ülekandeõppes alustame tavaliselt eeltreenitud mudeliga, mida on treenitud mõnel suurel pildiandmestikul, näiteks **ImageNet**. Need mudelid suudavad juba hästi eraldada üldistest piltidest erinevaid tunnuseid ning paljudel juhtudel annab hea tulemuse lihtsalt nende eraldatud tunnuste põhjal klassifikaatori ehitamine.
 
-> ✅ Ülekandeõpe on termin, mida leidub ka teistes akadeemilistes valdkondades, näiteks hariduses. See viitab protsessile, kus teadmisi ühest valdkonnast rakendatakse teises.
+> ✅ Ülekandeõpe on termin, mida kasutatakse ka teistes akadeemilistes valdkondades, näiteks hariduses. See tähistab protsessi, mille käigus võetakse teadmisi ühest valdkonnast ja rakendatakse neid teises.
 
-## Eelnevalt treenitud mudelid kui omaduste tuvastajad
+## Eeltreenitud mudelid tunnuste eraldajatena
 
-Konvolutsioonivõrgud, millest rääkisime eelmises osas, sisaldavad mitmeid kihte, millest igaüks peaks tuvastama pildilt teatud omadusi, alustades madala taseme pikslikombinatsioonidest (näiteks horisontaalne/vertikaalne joon või joonistus), kuni kõrgema taseme omaduste kombinatsioonideni, mis vastavad näiteks leegisilmale. Kui treenime CNN-i piisavalt suurel üldiste ja mitmekesiste piltide andmestikul, peaks võrk õppima tuvastama neid ühiseid omadusi.
+Eelmises jaotises käsitletud konvolutsioonvõrgud koosnesid mitmest kihist, millest igaüks peaks pildilt eraldama teatud tunnuseid, alustades madala taseme pikslikombinatsioonidest, (näiteks horisontaalseid/vertikaalseid jooni või pintslitõmbeid), kuni kõrgema taseme tunnuste kombinatsioonideni, mis vastavad näiteks silmale või leegile. Kui treenime CNN-i piisavalt suurel üldiste ja mitmekesiste piltide andmestikul, peaks võrk õppima neid ühiseid tunnuseid eraldama.
 
-Nii Keras kui PyTorch sisaldavad funktsioone, mis võimaldavad hõlpsalt laadida eelnevalt treenitud närvivõrgu kaalusid mõnele levinud arhitektuurile, millest enamik on treenitud ImageNet piltidel. Kõige sagedamini kasutatavad mudelid on kirjeldatud eelmise õppetunni [CNN arhitektuuride](../07-ConvNets/CNN_Architectures.md) lehel. Eelkõige võiksite kaaluda ühe järgmistest kasutamist:
+Nii Keras kui ka PyTorch sisaldavad funktsioone, millega saab hõlpsasti laadida mõnede levinud arhitektuuride eeltreenitud närvivõrgu kaale; enamik neist on treenitud ImageNeti piltidel. Kõige sagedamini kasutatuid kirjeldatakse [CNN-i arhitektuuride](../07-ConvNets/CNN_Architectures.md) lehel eelmises õppetunnis. Eelkõige võiksite kaaluda järgmiste kasutamist:
 
-* **VGG-16/VGG-19**, mis on suhteliselt lihtsad mudelid, kuid annavad siiski head täpsust. Sageli on VGG kasutamine esimese katse jaoks hea valik, et näha, kuidas ülekandeõpe töötab.
-* **ResNet** on mudelite perekond, mille Microsoft Research esitas 2015. aastal. Neil on rohkem kihte ja seetõttu vajavad nad rohkem ressursse.
-* **MobileNet** on mudelite perekond, mille suurus on vähendatud, sobides mobiilseadmetele. Kasutage neid, kui teil on ressursipuudus ja saate ohverdada veidi täpsust.
+* **VGG-16/VGG-19** on suhteliselt lihtsad mudelid, mis annavad siiski hea täpsuse, seega sobivad need hästi esimeseks katseks näha, kuidas ülekandeõpe toimib. Need on aga suured (VGG-16 kaalud on umbes 500 MB), seega saavutate päris projektides sageli uuemate mudelitega, näiteks ResNetiga, sama suuruse juures parema täpsuse.
+* **ResNet** on mudeliperekond, mille pakkus 2015. aastal välja Microsoft Research. Neis on rohkem kihte kui VGG-s, kuid need on tavaliselt täpsemad ja vajavad vähem parameetreid.
+* **MobileNet** on väiksema suurusega mudeliperekond, mis sobib mobiilseadmetele. Kasutage neid, kui ressursse napib ja võite veidi täpsuses järele anda.
 
-Siin on näide omadustest, mille VGG-16 võrk kassipildilt tuvastas:
+Siin on näide VGG-16 võrgu kassi pildilt eraldatud tunnustest:
 
-![VGG-16 tuvastatud omadused](../../../../../translated_images/et/features.6291f9c7ba3a0b95.webp)
+![VGG-16 eraldatud tunnused](../../../../../translated_images/et/features.6291f9c7ba3a0b95.webp)
 
 ## Kasside ja koerte andmestik
 
-Selles näites kasutame [Kasside ja koerte](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste) andmestikku, mis on väga lähedane päriselulisele pildiklassifikatsiooni stsenaariumile.
+Selles näites kasutame andmestikku [Kassid ja koerad](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste), mis on väga sarnane päriselulise piltide klassifitseerimise olukorraga.
 
-## ✍️ Harjutus: Ülekandeõpe
+## ✍️ Harjutus: ülekandeõpe
 
-Vaatame ülekandeõpet tegevuses vastavates märkmikes:
+Vaatame ülekandeõpet praktikas vastavates märkmikes:
 
-* [Ülekandeõpe - PyTorch](TransferLearningPyTorch.ipynb)
-* [Ülekandeõpe - TensorFlow](TransferLearningTF.ipynb)
+* [Ülekandeõpe – PyTorch](TransferLearningPyTorch.ipynb)
+* [Ülekandeõpe – TensorFlow](TransferLearningTF.ipynb)
 
-## Adversariaalse kassi visualiseerimine
+## Vastandliku kassi visualiseerimine
 
-Eelnevalt treenitud närvivõrk sisaldab oma *ajus* erinevaid mustreid, sealhulgas **ideaalse kassi** (samuti ideaalse koera, ideaalse sebra jne) mõisteid. Oleks huvitav kuidagi **visualiseerida seda pilti**. Kuid see pole lihtne, kuna mustrid on hajutatud üle võrgu kaalude ja organiseeritud hierarhilises struktuuris.
+Eeltreenitud närvivõrk sisaldab oma *ajus*, erinevaid mustreid, sealhulgas arusaamu **ideaalsest kassist** (samuti ideaalsest koerast, sebrast jne.). Oleks huvitav kuidagi **seda pilti visualiseerida**. See pole aga lihtne, sest mustrid on jaotunud üle kogu võrgu kaalude ning paiknevad ka hierarhilises struktuuris.
 
-Üks lähenemine, mida saame kasutada, on alustada juhuslikust pildist ja seejärel proovida kasutada **gradientide optimeerimise** tehnikat, et kohandada seda pilti nii, et võrk hakkaks arvama, et see on kass.
+Üks võimalus on alustada juhuslikust pildist ja seejärel kasutada **gradientlaskumise optimeerimise** meetodit pildi muutmiseks nii, et võrk hakkaks arvama, et see kujutab kassi. 
 
 ![Pildi optimeerimise tsükkel](../../../../../translated_images/et/ideal-cat-loop.999fbb8ff306e044.webp)
 
-Kui me seda teeme, saame tulemuseks midagi, mis on väga sarnane juhusliku müraga. See on tingitud sellest, et *on palju viise, kuidas panna võrk arvama, et sisendpilt on kass*, sealhulgas mõned, mis visuaalselt ei ole mõistlikud. Kuigi need pildid sisaldavad palju kassile tüüpilisi mustreid, pole midagi, mis sunniks neid olema visuaalselt eristatavad.
+Kui me seda aga teeme, saame midagi väga sarnast juhusliku müraga. Põhjus on selles, et *võrgu sisendpildi kassina nägema panemiseks on palju võimalusi*, , sealhulgas selliseid, mis pole visuaalselt mõttekad. Kuigi need pildid sisaldavad palju kassile tüüpilisi mustreid, ei piira miski neid nii, et need oleksid visuaalselt selgelt äratuntavad.
 
-Tulemuse parandamiseks saame lisada kaotuse funktsiooni teise termini, mida nimetatakse **variatsioonikaotuseks**. See on mõõdik, mis näitab, kui sarnased on pildi naaberpikslid. Variatsioonikaotuse minimeerimine muudab pildi sujuvamaks ja eemaldab müra – paljastades visuaalselt meeldivamad mustrid. Siin on näide sellistest "ideaalse" piltidest, mis klassifitseeritakse suure tõenäosusega kassiks ja sebraks:
+Tulemuse parandamiseks võime lisada kadufunktsiooni veel ühe liikme, mida nimetatakse **variatsioonikaoks**. See on mõõdik, mis näitab, kui sarnased on pildi kõrvutised pikslid. Variatsioonikao minimeerimine muudab pildi sujuvamaks ja eemaldab müra, tuues nii esile visuaalselt köitvamad mustrid. Siin on näide sellistest „ideaalsetest” piltidest, mis klassifitseeritakse suure tõenäosusega kassiks ja sebraks:
 
 ![Ideaalne kass](../../../../../translated_images/et/ideal-cat.203dd4597643d6b0.webp) | ![Ideaalne sebra](../../../../../translated_images/et/ideal-zebra.7f70e8b54ee15a7a.webp)
 -----|-----
  *Ideaalne kass* | *Ideaalne sebra*
 
-Sarnast lähenemist saab kasutada nn **adversariaalsete rünnakute** läbiviimiseks närvivõrgule. Oletame, et tahame petta närvivõrku ja panna koera välja nägema nagu kass. Kui võtame koera pildi, mida võrk tuvastab koerana, saame seda veidi kohandada, kasutades gradientide optimeerimist, kuni võrk hakkab seda klassifitseerima kassina:
+Sarnast lähenemist saab kasutada niinimetatud **adversariaalsete rünnete** tegemiseks närvivõrgu vastu. Oletame, et tahame närvivõrku petta ja panna koera kassi moodi paistma. Kui võtame koera pildi, mille võrk tunneb ära koerana, saame seda gradientlaskumise optimeerimise abil veidi muuta, kuni võrk hakkab seda kassiks klassifitseerima:
 
-![Koera pilt](../../../../../translated_images/et/original-dog.8f68a67d2fe0911f.webp) | ![Koera pilt, mis klassifitseeritakse kassina](../../../../../translated_images/et/adversarial-dog.d9fc7773b0142b89.webp)
+![Koera pilt](../../../../../translated_images/et/original-dog.8f68a67d2fe0911f.webp) | ![Pilt koerast, mis on klassifitseeritud kassiks](../../../../../translated_images/et/adversarial-dog.d9fc7773b0142b89.webp)
 -----|-----
-*Originaalne koera pilt* | *Koera pilt, mis klassifitseeritakse kassina*
+*Koera algne pilt* | *Pilt koerast, mis on klassifitseeritud kassiks*
 
-Vaadake koodi, et ülaltoodud tulemusi reprodutseerida, järgmises märkmikus:
+Eespool toodud tulemuste taastootmiseks vaadake järgmise märkmiku koodi:
 
-* [Ideaalne ja adversariaalne kass - TensorFlow](AdversarialCat_TF.ipynb)
-
+* [Ideaalne ja vastandlik kass – TensorFlow](AdversarialCat_TF.ipynb)
 ## Kokkuvõte
 
-Ülekandeõppe abil saate kiiresti kokku panna klassifikaatori kohandatud objektide klassifitseerimise ülesande jaoks ja saavutada kõrge täpsuse. Näete, et keerukamad ülesanded, mida me nüüd lahendame, nõuavad suuremat arvutusvõimsust ja neid ei saa lihtsalt lahendada CPU-l. Järgmises osas proovime kasutada kergemat rakendust, et treenida sama mudelit madalamate arvutusressurssidega, mis toob kaasa vaid veidi madalama täpsuse.
+Ülekandeõppe abil saate kiiresti kokku panna klassifikaatori kohandatud objektide klassifitseerimise ülesande jaoks ning saavutada suure täpsuse. Näete, et keerukamad ülesanded, mida nüüd lahendame, nõuavad suuremat arvutusvõimsust ja neid ei saa protsessoril hõlpsasti lahendada. Järgmises üksuses proovime kasutada kergemat teostust, et treenida sama mudelit väiksemate arvutusressurssidega, saavutades vaid veidi väiksema täpsuse.
 
 ## 🚀 Väljakutse
 
-Kaasaolevates märkmikes on märkused selle kohta, kuidas ülekande teadmised toimivad kõige paremini sarnaste treeningandmetega (näiteks uus loomaliik). Katsetage täiesti uute pilditüüpidega, et näha, kui hästi või halvasti teie ülekande teadmiste mudelid toimivad.
+Kaasnevate märkmike allosas on märkused selle kohta, kuidas teadmiste ülekanne toimib kõige paremini mõnevõrra sarnaste treeningandmetega (uut tüüpi loom, võib-olla). Katsetage täiesti uut tüüpi piltidega, et näha, kui hästi või halvasti teie ülekandeteadmiste mudelid toimivad.
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-Lugege läbi [TrainingTricks.md](TrainingTricks.md), et süvendada oma teadmisi mudelite treenimise muudest viisidest.
+Lugege läbi [TrainingTricks.md](TrainingTricks.md) , et süvendada teadmisi mõnest muust mudelite treenimise viisist.
 
 ## [Ülesanne](lab/README.md)
 
-Selles laboris kasutame päriselulist [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) lemmikloomade andmestikku, mis sisaldab 35 kassi- ja koeratõugu, ning ehitame ülekandeõppe klassifikaatori.
+Selles praktikumis kasutame päriselulist [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) lemmikloomade andmestikku, kus on 37 kassi- ja koeratõugu, ning ehitame ülekandeõppel põhineva klassifikaatori.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

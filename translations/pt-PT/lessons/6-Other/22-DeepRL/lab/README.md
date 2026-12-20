@@ -1,22 +1,34 @@
-# Treinar o Carro da Montanha para Escapar
+# Treinar o Mountain Car para escapar
 
-Trabalho prático do [Currículo de IA para Iniciantes](https://github.com/microsoft/ai-for-beginners).
+Trabalho prático do [Currículo de IA para Principiantes](https://github.com/microsoft/ai-for-beginners).
 
 ## Tarefa
 
-O teu objetivo é treinar o agente de RL para controlar o [Mountain Car](https://www.gymlibrary.ml/environments/classic_control/mountain_car/) no Ambiente OpenAI.
+O seu objetivo é treinar um agente de aprendizagem por reforço para controlar [Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/) no Gymnasium.
 
-## O Ambiente
+<img alt="Mountain Car" src="../../../../../../translated_images/pt-PT/mountaincar.f7b7a7f6d4f9933b.webp" width="300"/>
 
-O ambiente Mountain Car consiste num carro preso dentro de um vale. O teu objetivo é saltar para fora do vale e alcançar a bandeira. As ações que podes realizar são acelerar para a esquerda, para a direita ou não fazer nada. Podes observar a posição do carro ao longo do eixo x e a velocidade.
+## O ambiente
 
-## Notebook Inicial
+O Mountain Car consiste num carro preso dentro de um vale. O objetivo é chegar à bandeira na colina à direita. As ações são acelerar para a esquerda, acelerar para a direita ou não acelerar. As observações são a posição e a velocidade. Cada passo tem uma recompensa de -1; um episódio termina quando se alcança o objetivo ou é truncado ao atingir o limite de tempo.
 
-Começa o trabalho prático abrindo [MountainCar.ipynb](../../../../../../lessons/6-Other/22-DeepRL/lab/MountainCar.ipynb)
+## Caderno inicial
+
+Comece o trabalho prático abrindo [MountainCar.ipynb](MountainCar.ipynb)
+
+## O que fazer
+
+Adapte o código do CartPole da aula ao Mountain Car. O Gymnasium fornece a mesma interface a todos os ambientes, mas o seu algoritmo continua a ter de se adequar às observações, ações, recompensas e condições de término de cada ambiente. O Mountain Car tem duas observações (posição e velocidade) e três ações, e as recompensas são diferentes das do CartPole.
+
+Quando terminar, teste a sua política treinada em muitos episódios separados e compare-a com a referência aleatória do caderno. Registe as sementes e as definições para que outras pessoas possam repetir a sua execução.
 
 ## Conclusão
 
-Deverás aprender ao longo deste trabalho que adaptar algoritmos de RL a um novo ambiente é frequentemente bastante simples, porque o OpenAI Gym tem a mesma interface para todos os ambientes, e os algoritmos, como tal, não dependem muito da natureza do ambiente. Podes até reestruturar o código Python de forma a passar qualquer ambiente para o algoritmo de RL como um parâmetro.
+O Gymnasium fornece a mesma interface a todos os ambientes, pelo que experimentar um algoritmo de aprendizagem por reforço num novo ambiente é muitas vezes simples. Ainda assim, tem de verificar se o algoritmo se adequa às observações, ações e recompensas do ambiente.
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original no seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

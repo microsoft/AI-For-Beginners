@@ -1,14 +1,14 @@
-# Détection de têtes avec le dataset Hollywood Heads
+# Détection de têtes à l’aide du jeu de données Hollywood Heads
 
-Travail pratique issu du [Curriculum AI pour les débutants](https://github.com/microsoft/ai-for-beginners).
+Travaux pratiques du programme [IA pour débutants](https://github.com/microsoft/ai-for-beginners).
 
 ## Tâche
 
-Compter le nombre de personnes sur un flux vidéo de caméra de surveillance est une tâche importante qui permet d'estimer le nombre de visiteurs dans les magasins, les heures de pointe dans un restaurant, etc. Pour résoudre cette tâche, nous devons être capables de détecter les têtes humaines sous différents angles. Pour entraîner un modèle de détection d'objets à identifier les têtes humaines, nous pouvons utiliser le [dataset Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/).
+Compter le nombre de personnes filmées par une caméra de vidéosurveillance est une tâche importante qui nous permet d’estimer le nombre de visiteurs dans un magasin, les heures d’affluence dans un restaurant, etc. Pour résoudre cette tâche, nous devons pouvoir détecter des têtes humaines sous différents angles. Pour entraîner un modèle de détection d’objets à détecter des têtes humaines, nous pouvons utiliser le jeu de données [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
 
-## Le Dataset
+## Le jeu de données
 
-Le [dataset Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) contient 369 846 têtes humaines annotées dans 224 740 images extraites de films hollywoodiens. Il est fourni au format [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/), où chaque image est accompagnée d'un fichier XML descriptif ressemblant à ceci :
+[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) contient 369 846 têtes humaines annotées dans 224 740 images de films hollywoodiens. Il est fourni au format [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) où chaque image possède également un fichier de description XML qui ressemble à ceci :
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@ Le [dataset Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection
 </annotation>
 ```
 
-Dans ce dataset, il n'y a qu'une seule classe d'objets `head`, et pour chaque tête, vous obtenez les coordonnées de la boîte englobante. Vous pouvez analyser les fichiers XML en utilisant des bibliothèques Python, ou utiliser [cette bibliothèque](https://pypi.org/project/pascal-voc/) pour travailler directement avec le format PASCAL VOC.
+Dans ce jeu de données, il n’y a qu’une seule classe d’objets `head`, et les coordonnées de la boîte englobante sont fournies pour chaque tête. Vous pouvez analyser les fichiers XML à l’aide de bibliothèques Python, ou utiliser [cette bibliothèque](https://pypi.org/project/pascal-voc/) pour traiter directement le format PASCAL VOC.
 
-## Entraînement de la détection d'objets
+## Entraînement à la détection d’objets 
 
-Vous pouvez entraîner un modèle de détection d'objets en utilisant l'une des méthodes suivantes :
+Vous pouvez entraîner un modèle de détection d’objets de l’une des façons suivantes :
 
-* Utiliser [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) et son API Python pour entraîner le modèle dans le cloud de manière programmatique. Custom Vision ne pourra pas utiliser plus de quelques centaines d'images pour entraîner le modèle, vous devrez donc limiter le dataset.
-* Utiliser l'exemple du [tutoriel Keras](https://keras.io/examples/vision/retinanet/) pour entraîner un modèle RetinaNet.
-* Utiliser le module intégré [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) dans torchvision.
+* En utilisant l’exemple du [tutoriel Keras](https://keras.io/examples/vision/retinanet/) pour entraîner un modèle RetinaNet.
+* En utilisant le modèle [RetinaNet de torchvision](https://pytorch.org/vision/stable/models/retinanet.html).
+* En affinant un détecteur préentraîné de torchvision, comme décrit dans le [tutoriel d’affinage pour la détection d’objets avec TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Le notebook [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) montre comment charger et exécuter un détecteur préentraîné.
 
-## Conclusion
+Azure Custom Vision était une autre option cloud, mais Microsoft la retirera le 25 septembre 2028. Consultez les [instructions de migration](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) si vous l’utilisez déjà. Les approches locales présentées ci-dessus ne nécessitent pas d’abonnement cloud.
 
-La détection d'objets est une tâche fréquemment requise dans l'industrie. Bien qu'il existe des services permettant de réaliser la détection d'objets (comme [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), il est important de comprendre comment fonctionne la détection d'objets et de savoir entraîner vos propres modèles.
+## À retenir
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+La détection d’objets est fréquemment requise dans l’industrie. Comprendre son fonctionnement vous aide à évaluer et à entraîner des modèles pour vos propres données.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

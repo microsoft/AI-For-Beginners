@@ -1,87 +1,91 @@
-# Rekurrente Neurale Netværk
+# Rekurrente neurale netværk
 
-## [Quiz før forelæsning](https://ff-quizzes.netlify.app/en/ai/quiz/31)
+## [Quiz før undervisningen](https://ff-quizzes.netlify.app/en/ai/quiz/31)
 
-I de tidligere afsnit har vi brugt rige semantiske repræsentationer af tekst og en simpel lineær klassifikator oven på embeddings. Denne arkitektur fanger den samlede betydning af ord i en sætning, men tager ikke højde for **rækkefølgen** af ord, da aggregeringsoperationen oven på embeddings fjerner denne information fra den oprindelige tekst. Fordi disse modeller ikke kan modellere ords rækkefølge, kan de ikke løse mere komplekse eller tvetydige opgaver som tekstgenerering eller spørgsmål-svar.
+I de foregående afsnit har vi brugt rige semantiske repræsentationer af tekst og en simpel lineær klassifikator oven på indlejringerne. Denne arkitektur indfanger den samlede betydning af ordene i en sætning, men tager ikke højde for **rækkefølgen** af ordene, fordi aggregeringsoperationen oven på indlejringerne fjernede disse oplysninger fra den oprindelige tekst. Da disse modeller ikke kan modellere ordenes rækkefølge, kan de ikke løse mere komplekse eller tvetydige opgaver som tekstgenerering eller besvarelse af spørgsmål.
 
-For at fange betydningen af tekstsekvenser skal vi bruge en anden neural netværksarkitektur, som kaldes et **rekurrent neuralt netværk**, eller RNN. I RNN sender vi vores sætning gennem netværket én symbol ad gangen, og netværket producerer en **tilstand**, som vi derefter sender tilbage til netværket sammen med det næste symbol.
+For at indfange betydningen af en tekstsekvens skal vi bruge en anden neural netværksarkitektur, der kaldes et **rekurrent neuralt netværk**, eller RNN. I en RNN sender vi sætningen gennem netværket ét symbol ad gangen, og netværket producerer en **tilstand**, som vi derefter sender gennem netværket igen sammen med det næste symbol.
 
 ![RNN](../../../../../translated_images/da/rnn.27f5c29c53d727b5.webp)
 
 > Billede af forfatteren
 
-Givet inputsekvensen af tokens X<sub>0</sub>,...,X<sub>n</sub>, skaber RNN en sekvens af neurale netværksblokke og træner denne sekvens end-to-end ved hjælp af backpropagation. Hver netværksblok tager et par (X<sub>i</sub>,S<sub>i</sub>) som input og producerer S<sub>i+1</sub> som resultat. Den endelige tilstand S<sub>n</sub> eller (output Y<sub>n</sub>) sendes til en lineær klassifikator for at producere resultatet. Alle netværksblokke deler de samme vægte og trænes end-to-end med én backpropagation-pass.
+Givet inputsekvensen af tokens X<sub>0</sub>,...,X<sub>n</sub>, opretter RNN en sekvens af neurale netværksblokke og træner denne sekvens fra start til slut ved hjælp af backpropagation. Hver netværksblok modtager et par (X<sub>i</sub>,S<sub>i</sub>) som input og producerer S<sub>i+1</sub> som resultat. Den endelige tilstand S<sub>n</sub> eller (output Y<sub>n</sub>) sendes til en lineær klassifikator, der producerer resultatet. Alle netværksblokkene deler de samme vægte og trænes fra start til slut med én backpropagation-gennemgang.
 
-Fordi tilstandsvektorerne S<sub>0</sub>,...,S<sub>n</sub> sendes gennem netværket, er det i stand til at lære de sekventielle afhængigheder mellem ord. For eksempel, når ordet *ikke* optræder et sted i sekvensen, kan det lære at negere visse elementer inden for tilstandsvektoren, hvilket resulterer i negation.
+Da tilstandsvektorerne S<sub>0</sub>,...,S<sub>n</sub> sendes gennem netværket, kan det lære de sekventielle afhængigheder mellem ord. Når ordet *ikke* for eksempel optræder et sted i sekvensen, kan netværket lære at negere bestemte elementer i tilstandsvektoren, hvilket resulterer i en negation.
 
-> ✅ Da vægtene for alle RNN-blokke på billedet ovenfor er delt, kan det samme billede repræsenteres som én blok (til højre) med en rekurrent feedback-loop, der sender netværkets outputtilstand tilbage til input.
+> ✅ Da vægtene i alle RNN-blokkene på billedet ovenfor deles, kan det samme billede repræsenteres som én blok (til højre) med en rekurrent tilbagekoblingssløjfe, der sender netværkets outputtilstand tilbage til inputtet.
 
-## Anatomi af en RNN-celle
+## Anatomien i en RNN-celle
 
-Lad os se, hvordan en simpel RNN-celle er organiseret. Den accepterer den tidligere tilstand S<sub>i-1</sub> og det aktuelle symbol X<sub>i</sub> som input og skal producere outputtilstanden S<sub>i</sub> (og nogle gange er vi også interesserede i et andet output Y<sub>i</sub>, som i tilfældet med generative netværk).
+Lad os se på, hvordan en simpel RNN-celle er opbygget. Den modtager den foregående tilstand S<sub>i-1</sub> og det aktuelle symbol X<sub>i</sub> som input og skal producere outputtilstanden S<sub>i</sub> (og nogle gange er vi også interesserede i et andet output Y<sub>i</sub>, som i tilfældet med generative netværk).
 
-En simpel RNN-celle har to vægtmatricer indeni: én transformerer et inputsymbol (lad os kalde den W), og en anden transformerer en inputtilstand (H). I dette tilfælde beregnes netværkets output som &sigma;(W&times;X<sub>i</sub>+H&times;S<sub>i-1</sub>+b), hvor &sigma; er aktiveringsfunktionen, og b er en ekstra bias.
+En simpel RNN-celle indeholder to vægtmatricer: Den ene transformerer et inputsymbol (lad os kalde den W), og den anden transformerer en inputtilstand (H). I dette tilfælde beregnes netværkets output som &sigma;(W&times;X<sub>i</sub>+H&times;S<sub>i-1</sub>+b), hvor &sigma; er aktiveringsfunktionen, og b er en ekstra bias.
 
-<img alt="RNN Celle Anatomi" src="../../../../../translated_images/da/rnn-anatomy.79ee3f3920b3294b.webp" width="50%"/>
+<img alt="RNN Cell Anatomy" src="../../../../../translated_images/da/rnn-anatomy.79ee3f3920b3294b.webp" width="50%"/>
 
 > Billede af forfatteren
 
-I mange tilfælde sendes inputtokens gennem embedding-laget, før de går ind i RNN for at reducere dimensionaliteten. I dette tilfælde, hvis dimensionen af inputvektorerne er *emb_size*, og tilstandsvektoren er *hid_size* - er størrelsen af W *emb_size*&times;*hid_size*, og størrelsen af H er *hid_size*&times;*hid_size*.
+I mange tilfælde sendes inputtokens gennem indlejringslaget, før de går ind i RNN'en, for at reducere dimensionaliteten. I dette tilfælde gælder det, at hvis dimensionen af inputvektorerne er *emb_size*, og tilstandsvektorens dimension er *hid_size* – størrelsen af W er *emb_size*&times;*hid_size*, og størrelsen af H er *hid_size*&times;*hid_size*.
 
 ## Long Short Term Memory (LSTM)
 
-Et af de største problemer med klassiske RNN'er er det såkaldte **vanishing gradients**-problem. Fordi RNN'er trænes end-to-end i én backpropagation-pass, har de svært ved at propagere fejl til de første lag i netværket, og dermed kan netværket ikke lære relationer mellem fjerne tokens. En af måderne at undgå dette problem på er at introducere **eksplicit tilstandshåndtering** ved hjælp af såkaldte **gates**. Der er to velkendte arkitekturer af denne type: **Long Short Term Memory** (LSTM) og **Gated Relay Unit** (GRU).
+Et af de største problemer ved klassiske RNN'er er det såkaldte problem med **forsvindende gradienter** . Da RNN'er trænes fra start til slut i én backpropagation-gennemgang, har de svært ved at føre fejlen tilbage til netværkets første lag, og derfor kan netværket ikke lære relationer mellem tokens, der ligger langt fra hinanden. En måde at undgå dette problem på er at indføre **eksplicit styring af tilstanden** ved hjælp af såkaldte **porte**. Der findes to velkendte arkitekturer af denne type: **Long Short Term Memory** (LSTM) og **Gated Relay Unit** (GRU).
 
-![Billede der viser et eksempel på en long short term memory-celle](../../../../../lessons/5-NLP/16-RNN/images/long-short-term-memory-cell.svg)
+![Billede, der viser et eksempel på en long short term memory-celle](../../../../../lessons/5-NLP/16-RNN/images/long-short-term-memory-cell.svg)
 
-> Billedkilde TBD
+> Billedkilde mangler
 
-LSTM-netværket er organiseret på en måde, der ligner RNN, men der er to tilstande, der sendes fra lag til lag: den faktiske tilstand C og den skjulte vektor H. Ved hver enhed concateneres den skjulte vektor H<sub>i</sub> med input X<sub>i</sub>, og de styrer, hvad der sker med tilstanden C via **gates**. Hver gate er et neuralt netværk med sigmoid-aktivering (output i intervallet [0,1]), som kan betragtes som en bitmaske, når den multipliceres med tilstandsvektoren. Der er følgende gates (fra venstre til højre på billedet ovenfor):
+LSTM-netværket er opbygget på en måde, der minder om en RNN, men der sendes to tilstande fra lag til lag: den egentlige tilstand C og den skjulte vektor H. I hver enhed sammenkædes den skjulte vektor H<sub>i</sub> med inputtet X<sub>i</sub>, og tilsammen styrer de, hvad der sker med tilstanden C via **porte**. Hver port er et neuralt netværk med sigmoid-aktivering og et (output i intervallet [0,1]), som kan betragtes som en bitvis maske, når det multipliceres med tilstandsvektoren. Der findes følgende porte (fra venstre mod højre på billedet ovenfor):
 
-* **Forget gate** tager en skjult vektor og bestemmer, hvilke komponenter af vektoren C vi skal glemme, og hvilke vi skal lade passere.
-* **Input gate** tager noget information fra input- og skjulte vektorer og indsætter det i tilstanden.
-* **Output gate** transformerer tilstanden via et lineært lag med *tanh*-aktivering og vælger derefter nogle af dens komponenter ved hjælp af en skjult vektor H<sub>i</sub> for at producere en ny tilstand C<sub>i+1</sub>.
+* Den **glemmeport** modtager en skjult vektor og afgør, hvilke komponenter i vektoren C vi skal glemme, og hvilke vi skal lade passere.
+* Inputporten **inputport** henter oplysninger fra inputvektorerne og de skjulte vektorer og føjer dem til tilstanden.
+* Den **outputport** transformerer tilstanden via et lineært lag med *tanh* aktivering og udvælger derefter nogle af dens komponenter ved hjælp af en skjult vektor H<sub>i</sub> for at producere en ny tilstand C<sub>i+1</sub>.
 
-Komponenterne i tilstanden C kan betragtes som nogle flag, der kan tændes og slukkes. For eksempel, når vi støder på navnet *Alice* i sekvensen, kan vi antage, at det refererer til en kvindelig karakter og sætte flaget i tilstanden, der angiver, at vi har et kvindeligt substantiv i sætningen. Når vi senere støder på sætningen *og Tom*, vil vi sætte flaget, der angiver, at vi har et flertal substantiv. Ved at manipulere tilstanden kan vi således holde styr på de grammatiske egenskaber ved sætningens dele.
+Komponenter i tilstanden C kan betragtes som flag, der kan slås til og fra. Når vi for eksempel støder på et navn som *Alice* i sekvensen, kan vi antage, at det henviser til en kvindelig person, og sætte flaget i tilstanden, der angiver, at sætningen indeholder et navneord i hunkøn. Når vi senere støder på udtryk som *og Tom*, sætter vi flaget, der angiver, at vi har et navneord i flertal. Ved at manipulere tilstanden kan vi således holde styr på de grammatiske egenskaber ved sætningens dele.
 
-> ✅ En fremragende ressource til at forstå LSTM's interne funktioner er denne fantastiske artikel [Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) af Christopher Olah.
+> ✅ Denne fremragende artikel er en god ressource til at forstå, hvordan LSTM fungerer indvendigt: [Forstå LSTM-netværk](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) af Christopher Olah.
 
-## Bidirektionelle og flerlags RNN'er
+## Tovejs-RNN'er og RNN'er med flere lag
 
-Vi har diskuteret rekurrente netværk, der opererer i én retning, fra begyndelsen af en sekvens til slutningen. Det virker naturligt, fordi det minder om den måde, vi læser og lytter til tale. Men da vi i mange praktiske tilfælde har tilfældig adgang til inputsekvensen, kan det give mening at køre rekurrent beregning i begge retninger. Sådanne netværk kaldes **bidirektionelle** RNN'er. Når vi arbejder med et bidirektionelt netværk, har vi brug for to skjulte tilstandsvektorer, én for hver retning.
+Vi har gennemgået rekurrente netværk, der arbejder i én retning, fra begyndelsen af en sekvens til slutningen. Det virker naturligt, fordi det minder om den måde, vi læser og lytter til tale på. Men da vi i mange praktiske tilfælde har tilfældig adgang til inputsekvensen, kan det give mening at udføre rekurrent beregning i begge retninger. Sådanne netværk kaldes **tovejs** RNN'er. Når man arbejder med et tovejsnetværk, skal man bruge to skjulte tilstandsvektorer, én for hver retning.
 
-Et rekurrent netværk, enten én-retnings eller bidirektionelt, fanger visse mønstre inden for en sekvens og kan gemme dem i en tilstandsvektor eller sende dem til output. Ligesom med konvolutionelle netværk kan vi bygge et andet rekurrent lag oven på det første for at fange højere niveau mønstre og bygge videre på lav-niveau mønstre, der er udtrukket af det første lag. Dette fører os til begrebet **flerlags RNN**, som består af to eller flere rekurrente netværk, hvor output fra det foregående lag sendes til det næste lag som input.
+Et rekurrent netværk, uanset om det arbejder i én retning eller begge retninger, indfanger bestemte mønstre i en sekvens og kan gemme dem i en tilstandsvektor eller sende dem videre til outputtet. Ligesom med konvolutionsnetværk kan vi bygge endnu et rekurrent lag oven på det første for at indfange mønstre på højere niveau og bygge videre på de mønstre på lavt niveau, som det første lag udtrak. Dette fører os til begrebet **RNN med flere lag** som består af to eller flere rekurrente netværk, hvor outputtet fra det foregående lag sendes videre til det næste lag som input.
 
-![Billede der viser et flerlags long-short-term-memory RNN](../../../../../translated_images/da/multi-layer-lstm.dd975e29bb2a59fe.webp)
+![Billede, der viser en RNN med flere long short term memory-lag](../../../../../translated_images/da/multi-layer-lstm.dd975e29bb2a59fe.webp)
 
-*Billede fra [denne vidunderlige artikel](https://towardsdatascience.com/from-a-lstm-cell-to-a-multilayer-lstm-network-with-pytorch-2899eb5696f3) af Fernando López*
+*Billede fra [dette fantastiske indlæg](https://towardsdatascience.com/from-a-lstm-cell-to-a-multilayer-lstm-network-with-pytorch-2899eb5696f3) af Fernando López*
 
-## ✍️ Øvelser: Embeddings
+## ✍️ Øvelser: indlejringer
 
-Fortsæt din læring i følgende notebooks:
+Fortsæt med at lære i følgende notesbøger:
 
 * [RNN'er med PyTorch](RNNPyTorch.ipynb)
 * [RNN'er med TensorFlow](RNNTF.ipynb)
 
 ## Konklusion
 
-I denne enhed har vi set, at RNN'er kan bruges til sekvensklassifikation, men de kan faktisk håndtere mange flere opgaver, såsom tekstgenerering, maskinoversættelse og mere. Vi vil se nærmere på disse opgaver i den næste enhed.
+I dette afsnit har vi set, at RNN'er kan bruges til sekvensklassifikation, men de kan faktisk håndtere mange flere opgaver, såsom tekstgenerering, maskinoversættelse og meget mere. Vi ser nærmere på disse opgaver i næste afsnit.
 
 ## 🚀 Udfordring
 
-Læs noget litteratur om LSTM'er og overvej deres anvendelser:
+Læs noget faglitteratur om LSTM'er, og overvej deres anvendelser:
 
 - [Grid Long Short-Term Memory](https://arxiv.org/pdf/1507.01526v1.pdf)
 - [Show, Attend and Tell: Neural Image Caption
 Generation with Visual Attention](https://arxiv.org/pdf/1502.03044v2.pdf)
 
-## [Quiz efter forelæsning](https://ff-quizzes.netlify.app/en/ai/quiz/32)
+## [Quiz efter undervisningen](https://ff-quizzes.netlify.app/en/ai/quiz/32)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-- [Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) af Christopher Olah.
+- [Forstå LSTM-netværk](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) af Christopher Olah.
 
-## [Opgave: Notebooks](assignment.md)
+## [Opgave: notesbøger](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

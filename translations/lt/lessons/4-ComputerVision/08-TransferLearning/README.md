@@ -1,81 +1,84 @@
 # Iš anksto apmokyti tinklai ir perkėlimo mokymasis
 
-CNN mokymas gali užtrukti daug laiko, o tam reikia daug duomenų. Tačiau didžioji dalis laiko praleidžiama mokantis geriausių žemo lygio filtrų, kuriuos tinklas gali naudoti norėdamas išgauti vaizdų šablonus. Kyla natūralus klausimas – ar galime naudoti neuroninį tinklą, apmokytą viename duomenų rinkinyje, ir pritaikyti jį kitų vaizdų klasifikavimui, nereikalaujant pilno mokymo proceso?
+CNN modelių apmokymas gali užtrukti labai ilgai, be to, šiai užduočiai reikia daug duomenų. Tačiau didžioji dalis laiko skiriama geriausiems žemo lygio filtrams, kuriuos tinklas gali naudoti vaizdų šablonams išskirti, išmokti. Kyla natūralus klausimas – ar galime panaudoti viename duomenų rinkinyje apmokytą neuroninį tinklą ir pritaikyti jį kitiems vaizdams klasifikuoti, neatlikdami viso apmokymo proceso?
 
-## [Prieš paskaitą vykdomas testas](https://ff-quizzes.netlify.app/en/ai/quiz/15)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ai/quiz/15)
 
-Šis metodas vadinamas **perkėlimo mokymusi**, nes mes perkeliam tam tikras žinias iš vieno neuroninio tinklo modelio į kitą. Perkėlimo mokymesi paprastai pradedame nuo iš anksto apmokyto modelio, kuris buvo apmokytas naudojant didelį vaizdų duomenų rinkinį, pvz., **ImageNet**. Tokie modeliai jau geba gerai išgauti įvairias savybes iš bendrų vaizdų, ir daugeliu atvejų tiesiog sukūrus klasifikatorių ant tų išgautų savybių galima pasiekti gerų rezultatų.
+Šis metodas vadinamas **perkėlimo mokymusi**, nes dalį žinių perkeliame iš vieno neuroninio tinklo modelio į kitą. Taikydami perkėlimo mokymąsi paprastai pradedame nuo iš anksto apmokyto modelio, kuris buvo apmokytas naudojant didelį vaizdų duomenų rinkinį, pavyzdžiui, **ImageNet**. Šie modeliai jau geba gerai išskirti įvairius požymius iš bendrinių vaizdų, o daugeliu atvejų, vien iš tų išskirtų požymių sukūrus klasifikatorių, galima pasiekti gerų rezultatų.
 
-> ✅ Perkėlimo mokymasis yra terminas, kurį galima rasti ir kitose akademinėse srityse, pvz., švietime. Jis reiškia procesą, kai žinios iš vienos srities pritaikomos kitoje.
+> ✅ Perkėlimo mokymosi sąvoka vartojama ir kitose akademinėse srityse, pavyzdžiui, švietime. Ji reiškia procesą, kai vienos srities žinios pritaikomos kitoje.
 
-## Iš anksto apmokyti modeliai kaip savybių išgavimo įrankiai
+## Iš anksto apmokyti modeliai kaip požymių išskyrimo priemonės
 
-Konvoliuciniai tinklai, apie kuriuos kalbėjome ankstesniame skyriuje, turi daugybę sluoksnių, kurių kiekvienas skirtas išgauti tam tikras savybes iš vaizdo, pradedant nuo žemo lygio pikselių kombinacijų (pvz., horizontalios/vertikalios linijos ar brūkšniai), iki aukštesnio lygio savybių kombinacijų, atitinkančių, pavyzdžiui, liepsnos akį. Jei apmokysime CNN su pakankamai dideliu bendrų ir įvairių vaizdų duomenų rinkiniu, tinklas turėtų išmokti išgauti tas bendras savybes.
+Ankstesniame skyriuje aptarti konvoliuciniai tinklai turėjo daug sluoksnių, kurių kiekvienas turėtų iš vaizdo išskirti tam tikrus požymius, pradedant žemo lygio pikselių deriniais, (pavyzdžiui, horizontalia/vertikalia linija arba brūkšniu), ir baigiant aukštesnio lygio požymių deriniais, atitinkančiais tokius dalykus kaip akis ar liepsna. Jei CNN apmokysime naudodami pakankamai didelį bendrinių ir įvairių vaizdų duomenų rinkinį, tinklas turėtų išmokti išskirti šiuos bendrus požymius.
 
-Tiek Keras, tiek PyTorch turi funkcijas, leidžiančias lengvai įkelti iš anksto apmokytus neuroninio tinklo svorius kai kurioms įprastoms architektūroms, dauguma kurių buvo apmokytos naudojant ImageNet vaizdus. Dažniausiai naudojamos architektūros aprašytos [CNN Architektūros](../07-ConvNets/CNN_Architectures.md) puslapyje iš ankstesnės pamokos. Ypač galite apsvarstyti vieną iš šių:
+Tiek Keras, tiek PyTorch turi funkcijų, leidžiančių lengvai įkelti iš anksto apmokytų kai kurių įprastų architektūrų neuroninių tinklų svorius. Dauguma jų buvo apmokyti naudojant ImageNet vaizdus. Dažniausiai naudojami modeliai aprašyti ankstesnės pamokos puslapyje [CNN architektūros](../07-ConvNets/CNN_Architectures.md) . Visų pirma, galite apsvarstyti galimybę naudoti vieną iš šių modelių:
 
-* **VGG-16/VGG-19** – tai palyginti paprasti modeliai, kurie vis dar užtikrina gerą tikslumą. Dažnai VGG naudojimas kaip pirmasis bandymas yra geras pasirinkimas norint pamatyti, kaip veikia perkėlimo mokymasis.
-* **ResNet** – tai modelių šeima, kurią 2015 m. pasiūlė Microsoft Research. Jie turi daugiau sluoksnių, todėl reikalauja daugiau resursų.
-* **MobileNet** – tai modelių šeima su sumažintu dydžiu, tinkama mobiliesiems įrenginiams. Naudokite juos, jei turite mažai resursų ir galite paaukoti šiek tiek tikslumo.
+* **VGG-16/VGG-19** yra palyginti paprasti modeliai, kurie vis tiek pasižymi geru tikslumu, todėl jie yra tinkamas pirmasis pasirinkimas norint išbandyti, kaip veikia perkėlimo mokymasis. Tačiau jie dideli (VGG-16 svoriai užima apie 500 MB), todėl realiuose projektuose dažnai pasieksite didesnį tikslumą, palyginti su modelio dydžiu, jei pasirinksite naujesnius modelius, pavyzdžiui, ResNet.
+* **ResNet** yra modelių šeima, kurią 2015 m. pasiūlė „Microsoft Research“. Šie modeliai turi daugiau sluoksnių nei VGG, tačiau paprastai yra tikslesni ir jiems reikia mažiau parametrų.
+* **MobileNet** yra mažesnio dydžio modelių šeima, tinkama mobiliesiems įrenginiams. Naudokite šiuos modelius, jei turite ribotus išteklius ir galite paaukoti šiek tiek tikslumo.
 
-Štai pavyzdinės savybės, išgautos iš katės nuotraukos naudojant VGG-16 tinklą:
+Štai VGG-16 tinklo iš katės nuotraukos išskirti požymiai:
 
-![Savybės, išgautos naudojant VGG-16](../../../../../translated_images/lt/features.6291f9c7ba3a0b95.webp)
+![VGG-16 išskirti požymiai](../../../../../translated_images/lt/features.6291f9c7ba3a0b95.webp)
 
 ## Kačių ir šunų duomenų rinkinys
 
-Šiame pavyzdyje naudosime [Kačių ir šunų](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste) duomenų rinkinį, kuris yra labai artimas realaus gyvenimo vaizdų klasifikavimo scenarijui.
+Šiame pavyzdyje naudosime [kačių ir šunų](https://www.microsoft.com/download/details.aspx?id=54765&WT.mc_id=academic-77998-cacaste)duomenų rinkinį, kuris labai artimas realaus pasaulio vaizdų klasifikavimo scenarijui.
 
-## ✍️ Užduotis: Perkėlimo mokymasis
+## ✍️ Užduotis: perkėlimo mokymasis
 
-Pažiūrėkime, kaip veikia perkėlimo mokymasis atitinkamuose užrašų knygelėse:
+Pažiūrėkime, kaip perkėlimo mokymasis veikia atitinkamuose užrašų sąsiuviniuose:
 
-* [Perkėlimo mokymasis - PyTorch](TransferLearningPyTorch.ipynb)
-* [Perkėlimo mokymasis - TensorFlow](TransferLearningTF.ipynb)
+* [Perkėlimo mokymasis – PyTorch](TransferLearningPyTorch.ipynb)
+* [Perkėlimo mokymasis – TensorFlow](TransferLearningTF.ipynb)
 
-## Vizualizuojame priešišką katę
+## Priešiškos katės vizualizavimas
 
-Iš anksto apmokytas neuroninis tinklas savo „smegenyse“ turi įvairius šablonus, įskaitant **idealios katės** (taip pat idealios šuns, idealios zebros ir kt.) sampratas. Būtų įdomu kažkaip **vizualizuoti šį vaizdą**. Tačiau tai nėra paprasta, nes šablonai yra išsklaidyti visame tinklo svoriuose ir taip pat organizuoti hierarchine struktūra.
+Iš anksto apmokyto neuroninio tinklo „ *smegenyse*, “ yra įvairių šablonų, tarp jų – **idealios katės** (taip pat idealaus šuns, zebro ir kt.). Būtų įdomu kaip nors **vizualizuoti šį vaizdą**. Tačiau tai nėra paprasta, nes šablonai pasklidę po visus tinklo svorius ir yra sudėlioti hierarchiškai.
 
-Vienas iš būdų, kurį galime naudoti, yra pradėti nuo atsitiktinio vaizdo ir tada bandyti naudoti **gradientinio nusileidimo optimizavimo** techniką, kad pakoreguotume tą vaizdą taip, jog tinklas pradėtų manyti, kad tai yra katė.
+Vienas iš būdų – pradėti nuo atsitiktinio vaizdo ir tada pabandyti naudoti **gradiento nusileidimo optimizavimo** metodą vaizdui koreguoti taip, kad tinklas imtų manyti, jog tai katė. 
 
 ![Vaizdo optimizavimo ciklas](../../../../../translated_images/lt/ideal-cat-loop.999fbb8ff306e044.webp)
 
-Tačiau, jei tai padarysime, gausime kažką labai panašaus į atsitiktinį triukšmą. Taip yra todėl, kad *yra daug būdų, kaip tinklas gali manyti, kad įvesties vaizdas yra katė*, įskaitant kai kuriuos, kurie vizualiai neturi prasmės. Nors tie vaizdai turi daug šablonų, būdingų katei, nėra nieko, kas juos apribotų vizualiai išskirtiniais.
+Tačiau taip gausime kažką, kas labai primena atsitiktinį triukšmą. Taip yra todėl, kad *yra daug būdų priversti tinklą manyti, jog įvesties vaizdas yra katė*, įskaitant ir tokius, kurie vizualiai neturi prasmės. Nors šiuose vaizduose yra daug katei būdingų šablonų, nėra nieko, kas užtikrintų, kad jie būtų vizualiai išskirtiniai.
 
-Norėdami pagerinti rezultatą, galime pridėti dar vieną terminą į nuostolių funkciją, vadinamą **variacijos nuostoliu**. Tai metrika, rodanti, kaip panašūs yra kaimyniniai vaizdo pikseliai. Mažinant variacijos nuostolį vaizdas tampa lygesnis ir atsikratoma triukšmo – taip atskleidžiami vizualiai patrauklesni šablonai. Štai pavyzdys tokių „idealių“ vaizdų, kurie su didele tikimybe klasifikuojami kaip katė ir kaip zebra:
+Norėdami pagerinti rezultatą, į nuostolių funkciją galime įtraukti dar vieną dėmenį, vadinamą **variacijos nuostoliu**. Tai metrika, rodanti, kiek panašūs yra gretimi vaizdo pikseliai. Mažinant variacijos nuostolį vaizdas tampa glotnesnis ir pašalinamas triukšmas, todėl atsiskleidžia vizualiai patrauklesni šablonai. Štai tokių „idealių“ vaizdų, kurie su didele tikimybe klasifikuojami kaip katė ir zebras, pavyzdys:
 
-![Ideali katė](../../../../../translated_images/lt/ideal-cat.203dd4597643d6b0.webp) | ![Ideali zebra](../../../../../translated_images/lt/ideal-zebra.7f70e8b54ee15a7a.webp)
+![Ideali katė](../../../../../translated_images/lt/ideal-cat.203dd4597643d6b0.webp) | ![Idealus zebras](../../../../../translated_images/lt/ideal-zebra.7f70e8b54ee15a7a.webp)
 -----|-----
- *Ideali katė* | *Ideali zebra*
+ *Ideali katė* | *Idealus zebras*
 
-Panašus metodas gali būti naudojamas atliekant vadinamuosius **priešiškus išpuolius** prieš neuroninį tinklą. Tarkime, norime apgauti neuroninį tinklą ir priversti šunį atrodyti kaip katę. Jei paimsime šuns vaizdą, kurį tinklas atpažįsta kaip šunį, galime šiek tiek jį pakoreguoti naudodami gradientinio nusileidimo optimizavimą, kol tinklas pradės jį klasifikuoti kaip katę:
+Panašų metodą galima taikyti vadinamiesiems **priešiškiems išpuoliams** prieš neuroninį tinklą. Tarkime, norime apgauti neuroninį tinklą ir priversti jį šunį palaikyti kate. Paimę šuns vaizdą, kurį tinklas atpažįsta kaip šunį, galime jį šiek tiek pakeisti naudodami gradiento nusileidimo optimizavimą, kol tinklas pradės jį klasifikuoti kaip katę:
 
-![Šuns nuotrauka](../../../../../translated_images/lt/original-dog.8f68a67d2fe0911f.webp) | ![Šuns nuotrauka, klasifikuojama kaip katė](../../../../../translated_images/lt/adversarial-dog.d9fc7773b0142b89.webp)
+![Šuns nuotrauka](../../../../../translated_images/lt/original-dog.8f68a67d2fe0911f.webp) | ![Šuns nuotrauka, klasifikuota kaip katė](../../../../../translated_images/lt/adversarial-dog.d9fc7773b0142b89.webp)
 -----|-----
-*Originali šuns nuotrauka* | *Šuns nuotrauka, klasifikuojama kaip katė*
+*Originali šuns nuotrauka* | *Šuns nuotrauka, klasifikuota kaip katė*
 
-Žr. kodą, kaip atkurti aukščiau pateiktus rezultatus, šioje užrašų knygelėje:
+Aukščiau pateiktiems rezultatams atkurti skirtą kodą rasite šiame užrašų sąsiuvinyje:
 
-* [Ideali ir priešiška katė - TensorFlow](AdversarialCat_TF.ipynb)
+* [Ideali ir priešiška katė – TensorFlow](AdversarialCat_TF.ipynb)
+## Išvados
 
-## Išvada
-
-Naudodami perkėlimo mokymąsi, galite greitai sukurti klasifikatorių pagal individualų objektų klasifikavimo uždavinį ir pasiekti aukštą tikslumą. Matote, kad sudėtingesni uždaviniai, kuriuos sprendžiame dabar, reikalauja didesnės skaičiavimo galios ir negali būti lengvai išspręsti naudojant CPU. Kitame skyriuje bandysime naudoti lengvesnę įgyvendinimo versiją, kad apmokytume tą patį modelį naudodami mažesnius skaičiavimo resursus, kas lemia tik šiek tiek mažesnį tikslumą.
+Taikydami perkėlimo mokymąsi galite greitai sukurti klasifikatorių pasirinktų objektų klasifikavimo užduočiai ir pasiekti didelį tikslumą. Matote, kad sudėtingesnėms užduotims, kurias dabar sprendžiame, reikia daugiau skaičiavimo galios, todėl jų negalima lengvai išspręsti CPU. Kitame modulyje išbandysime lengvesnę realizaciją ir apmokysime tą patį modelį naudodami mažiau skaičiavimo išteklių, o tikslumas bus tik šiek tiek mažesnis.
 
 ## 🚀 Iššūkis
 
-Pridedamose užrašų knygelėse yra pastabų apačioje apie tai, kaip perkeltos žinios geriausiai veikia su šiek tiek panašiais mokymo duomenimis (pvz., naujo tipo gyvūnu). Atlikite eksperimentus su visiškai naujais vaizdų tipais, kad pamatytumėte, kaip gerai ar prastai veikia jūsų perkeltų žinių modeliai.
+Pridedamuose užrašų sąsiuviniuose apačioje rasite pastabų apie tai, kad perkėlimo mokymasis geriausiai veikia, kai apmokymo duomenys yra kiek panašūs į (naują gyvūno rūšį, galbūt). Atlikite keletą bandymų su visiškai naujų tipų vaizdais ir patikrinkite, kaip gerai ar prastai veikia jūsų perkėlimo mokymosi modeliai.
 
-## [Po paskaitos vykdomas testas](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Apžvalga ir savarankiškas mokymasis
+## Kartojimas ir savarankiškas mokymasis
 
-Perskaitykite [TrainingTricks.md](TrainingTricks.md), kad pagilintumėte savo žinias apie kitus būdus, kaip mokyti savo modelius.
+Perskaitykite [TrainingTricks.md](TrainingTricks.md) ir pagilinkite žinias apie kitus modelių apmokymo būdus.
 
 ## [Užduotis](lab/README.md)
 
-Šiame laboratoriniame darbe naudosime realaus gyvenimo [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) naminių gyvūnų duomenų rinkinį su 35 kačių ir šunų veislėmis ir sukursime perkėlimo mokymosi klasifikatorių.
+Šioje praktinėje užduotyje naudosime realų [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) naminių gyvūnų duomenų rinkinį, kuriame yra 37 kačių ir šunų veislės, ir sukursime perkėlimo mokymusi pagrįstą klasifikatorių.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
-# Lemmikloomade nägude klassifikatsioon
+# Lemmikloomade nägude klassifitseerimine
 
-Laboriülesanne [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners) programmist.
+Laboriülesanne õppekavast [Tehisintellekt algajatele](https://github.com/microsoft/ai-for-beginners).
 
 ## Ülesanne
 
-Kujutage ette, et peate looma rakenduse lemmikloomade lasteaiale, et kataloogida kõik lemmikloomad. Üks sellise rakenduse suurepäraseid funktsioone oleks tõu automaatne tuvastamine fotolt. Seda saab edukalt teha, kasutades tehisnärvivõrke.
+Kujutage ette, et peate arendama lemmikloomade hoiukodu jaoks rakenduse, mis kataloogib kõik lemmikloomad. Sellise rakenduse üks suurepäraseid funktsioone oleks tõu automaatne tuvastamine foto põhjal. Seda saab edukalt teha närvivõrkude abil.
 
-Te peate treenima konvolutsioonilise närvivõrgu, et klassifitseerida erinevaid kasside ja koerte tõuge, kasutades **Pet Faces** andmestikku.
+Peate treenima konvolutsioonilist närvivõrku, et klassifitseerida eri koera- ja kassitõuge, kasutades **Pet Faces** andmestikku.
 
 ## Andmestik
 
-Me kasutame [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/) andmestikku, mis sisaldab pilte 37 erinevast koerte ja kasside tõust.
+Andmestikuna kasutame [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), mis sisaldab pilte 37 eri koera- ja kassitõust.
 
 ![Andmestik, millega töötame](../../../../../../translated_images/et/data.50b2a9d5484bdbf0.webp)
 
@@ -22,17 +22,19 @@ Andmestiku allalaadimiseks kasutage järgmist koodilõiku:
 !rm images.tar.gz
 ```
 
-**Märkus:** Oxford-IIIT Pet Dataset pildid on organiseeritud failinimede järgi (nt `Abyssinian_1.jpg`, `Bengal_2.jpg`). Märkmik sisaldab koodi, mis organiseerib need pildid tõuspetsiifilistesse alamkataloogidesse, et klassifikatsioon oleks lihtsam.
+**Märkus:** Oxford-IIIT Pet Dataseti pildid on korraldatud failinime järgi (nt `Abyssinian_1.jpg`, `Bengal_2.jpg`). Märkmik sisaldab koodi nende piltide korraldamiseks tõupõhistesse alamkataloogidesse, et klassifitseerimine oleks lihtsam.
 
-## Märkmiku avamine
+## Märkmiku käivitamine
 
 Alustage laborit, avades [PetFaces.ipynb](PetFaces.ipynb)
 
-## Õppetunnid
+## Kokkuvõte
 
-Olete lahendanud suhteliselt keerulise pildiklassifikatsiooni probleemi algusest peale! Tõuge oli üsna palju, kuid suutsite siiski saavutada mõistliku täpsuse! Samuti on mõistlik mõõta top-k täpsust, kuna mõningaid klasse on lihtne segamini ajada, eriti kui need pole isegi inimestele selgelt eristatavad.
+Olete lahendanud suhteliselt keeruka piltide klassifitseerimise probleemi täiesti algusest peale! Klasse oli üsna palju, kuid suutsite siiski saavutada mõistliku täpsuse! Samuti tasub mõõta top-k täpsust, sest mõnda klassi on lihtne segi ajada, kuna need ei erine selgelt isegi inimeste jaoks
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

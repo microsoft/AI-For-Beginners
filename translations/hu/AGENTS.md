@@ -1,317 +1,245 @@
 # AGENTS.md
 
-## Projekt áttekintése
+Útmutató az AI-kódoló ügynököknek és azoknak, akik az **AI for Beginners**. projektben dolgoznak. Mielőtt bármit módosítanál, olvasd el ezt a fájlt. A kézzel közreműködőknek a [CONTRIBUTING.md](./CONTRIBUTING.md) fájlt is el kell olvasniuk.
 
-Az AI for Beginners egy átfogó, 12 hetes, 24 leckéből álló tananyag, amely az alapvető mesterséges intelligencia ismereteket fedi le. Ez az oktatási gyűjtemény gyakorlati leckéket tartalmaz Jupyter Notebooks segítségével, kvízeket és gyakorlati laborokat. A tananyag az alábbiakat tartalmazza:
+Utoljára áttekintve: 2026-12-12. Ha egy újabb dátumú forrás (egy szolgáltató életciklus-oldala vagy egy könyvtár kiadási megjegyzései) ellentmondanak ennek a fájlnak, az újabb forrás az irányadó. Ezután frissítsd ezt a fájlt.
 
-- Szimbolikus AI tudásreprezentációval és szakértői rendszerekkel
-- Neurális hálózatok és mélytanulás TensorFlow-val és PyTorch-csal
-- Számítógépes látás technikák és architektúrák
-- Természetes nyelvfeldolgozás (NLP), beleértve a transformereket és a BERT-et
-- Speciális témák: genetikus algoritmusok, megerősítéses tanulás, többügynökös rendszerek
-- AI etika és felelős AI elvek
+## Mindig érvényes szabályok
 
-**Kulcstechnológiák:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (kvíz alkalmazáshoz)
+1. **Csak angolul. Soha ne szerkessz fordításokat.** Minden fordítást automatikusan készít a [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator). Ne hozz létre, ne szerkessz, ne nevezz át, ne helyezz át és ne törölj lefordított fájlt. Egy nyelvvel kapcsolatos visszajelzést ne ebben a tárolóban, hanem a Co-op Translator projektnek küldj. Lásd: [A fordítások automatikusan készülnek](#translations-are-generated-automatically).
+2. **Ne használj elavult modelleket.** Egyetlen példában, feladatban, laborban vagy útmutatóban sem szerepelhet elavult, kivezetett, örökölt vagy előzetes verziójú modell. Ideális esetben minden modell elérhetősége még legalább hat hónapig biztosított. Ha elavult modellt találsz, cseréld le, majd futtasd újra és javítsd az összes olyan kódmintát és feladatot, amely azt használta, amíg mindegyik működik. Lásd: [A modelleknek aktuálisnak és támogatottnak kell lenniük](#models-must-be-current-and-supported).
+3. **Írd le, mit futtattál.** Futtasd le a módosításaidat. Minden ellenőrzést címkézz fel `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` vagy `NOT RUN`, és soha ne tüntesd fel az egyiket a másikként. Lásd: [Bizonyítékok](#evidence-what-ran-and-what-did-not).
+4. **Írj kezdőknek.** Használj egyszerű szavakat és rövid lépéseket, és minden kifejezést magyarázz el az első előfordulásakor.
+5. **Ne tegyél titkokat és privát forrásokat a tárolóba.** Ne szerepeljenek kódokban, jegyzetfüzetekben, mentett kimenetekben vagy dokumentumokban kulcsok, tokenek, végpontok, személyes adatok vagy privát csomagforrások URL-jei.
+6. **Előbb kérj engedélyt** mielőtt függőséget adsz hozzá, leckét vagy jegyzetfüzetet törölsz, módosítod a kurzus szerkezetét, vagy bármit szerkesztesz itt: `.github/`.
+7. **Ne küldj fel módosításokat, ne végezz összevonást, ne zárj le és ne írj megjegyzést a GitHubon** hacsak az a személy, akinek dolgozol, erre nem kér meg.
 
-**Architektúra:** Oktatási tartalomgyűjtemény Jupyter Notebooks formájában, témakörök szerint rendezve, kiegészítve egy Vue.js alapú kvíz alkalmazással és kiterjedt többnyelvű támogatással.
+## A projekt áttekintése
 
-## Telepítési parancsok
+Az AI for Beginners egy ingyenes, 12 hetes, 24 leckéből álló tananyag. Minden lecke olvasnivalókat és Jupyter-jegyzetfüzeteket tartalmaz (sok esetben PyTorch és TensorFlow használatával/Keras)eszközökkel, egyes témákhoz laborfeladatokat, valamint egy kvízt. A tanulók kezdők, közülük sokan az első projektjükön dolgozó diákok.
 
-### Elsődleges fejlesztési környezet (Python/Jupyter)
+Témák: szimbolikus MI és szakértői rendszerek, neurális hálózatok, számítógépes látás, természetesnyelv-feldolgozás, genetikus algoritmusok, megerősítéses tanulás, többügynökös rendszerek és MI-etika. Az olyan opcionális kiegészítő feladatok, amelyek üzemeltetett modelleket használnak, ezt a lecke elején jelzik, mivel pénzbe kerülhetnek.
 
-A tananyag Python és Jupyter Notebooks használatára van tervezve. Az ajánlott megközelítés a miniconda használata:
+Fő technológiák: Python, Jupyter, PyTorch, TensorFlow és Keras, OpenCV, scikit-learn, Gensim és Hugging Face Transformers. A kvízalkalmazás Vue 3, Vite és Playwright használatával készült. A dokumentációs webhely Docsify használatával készül innen: `index.html` és itt jelenik meg: <https://microsoft.github.io/AI-For-Beginners/>.
 
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
+## A tároló felépítése
 
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### Alternatíva: devcontainer használata
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### Kvíz alkalmazás telepítése
-
-A kvíz alkalmazás egy különálló Vue.js alkalmazás, amely az `etc/quiz-app/` mappában található:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## Fejlesztési munkafolyamat
-
-### Jupyter Notebooks használata
-
-1. **Helyi fejlesztés:**
-   - Aktiváld a conda környezetet: `conda activate ai4beg`
-   - Indítsd el a Jupyter-t: `jupyter notebook` vagy `jupyter lab`
-   - Navigálj a lecke mappákhoz, és nyisd meg a `.ipynb` fájlokat
-   - Futtasd interaktívan a cellákat a leckék követéséhez
-
-2. **VS Code Python bővítménnyel:**
-   - Nyisd meg a gyűjteményt a VS Code-ban
-   - Telepítsd a Python bővítményt
-   - A VS Code automatikusan felismeri és használja a conda környezetet
-   - Nyisd meg közvetlenül a `.ipynb` fájlokat a VS Code-ban
-
-3. **Felhő alapú fejlesztés:**
-   - **GitHub Codespaces:** Kattints a "Code" → "Codespaces" → "Create codespace on main" opcióra
-   - **Binder:** Használd a Binder jelvényt a README-ben a böngészőben való indításhoz
-   - Megjegyzés: A Binder korlátozott erőforrásokkal rendelkezik, és néhány webes hozzáférési korlátozással
-
-### GPU támogatás haladó leckékhez
-
-A későbbi leckék jelentősen profitálnak a GPU gyorsításból:
-
-- **Azure Data Science VM:** Használj NC-sorozatú VM-eket GPU támogatással
-- **Azure Machine Learning:** Használj notebook funkciókat GPU számítással
-- **Google Colab:** Töltsd fel egyenként a notebookokat (ingyenes GPU támogatás)
-
-### Kvíz alkalmazás fejlesztése
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## Tesztelési utasítások
-
-Ez egy oktatási gyűjtemény, amely a tanulási tartalomra összpontosít, nem pedig a szoftver tesztelésére. Nincs hagyományos tesztcsomag.
-
-### Érvényesítési megközelítések:
-
-1. **Jupyter Notebooks:** Futtasd a cellákat sorban, hogy ellenőrizd a kódpéldák működését
-2. **Kvíz alkalmazás tesztelése:** Manuális tesztelés fejlesztési szerveren keresztül
-3. **Fordítás érvényesítése:** Ellenőrizd a fordított tartalmat a `translations/` mappában
-4. **Kvíz alkalmazás lintelése:** `npm run lint` az `etc/quiz-app/` mappában
-
-### Kódpéldák futtatása:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## Kódstílus
-
-### Python kódstílus
-
-- Standard Python konvenciók oktatási kódhoz
-- Tiszta, érthető kód, amely a tanulást helyezi előtérbe az optimalizációval szemben
-- Kommentek, amelyek kulcsfogalmakat magyaráznak
-- Jupyter Notebook-barát: a cellák lehetőség szerint önállóak legyenek
-- Nincs szigorú lintelési követelmény a lecke tartalomhoz
-
-### JavaScript/Vue.js (Kvíz alkalmazás)
-
-- ESLint konfiguráció az `etc/quiz-app/package.json` fájlban
-- Futtasd az `npm run lint` parancsot a problémák ellenőrzéséhez és automatikus javításához
-- Vue 2.x konvenciók
-- Komponens alapú architektúra
-
-### Fájlok szervezése
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## Build és telepítés
+| Rész | Mappa | Leckék |
+|---|---|---|
+| Beállítás | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. Bevezetés | `lessons/1-Intro/` | 01 Bevezetés a mesterséges intelligenciába és annak történetébe |
+| II. Szimbolikus MI | `lessons/2-Symbolic/` | 02 Tudásreprezentáció és szakértői rendszerek |
+| III. Neurális hálózatok | `lessons/3-NeuralNetworks/` | 03 Perceptron, 04 Saját keretrendszer, 05 PyTorch, Keras és túltanulás |
+| IV. Számítógépes látás | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN-ek, 08 Transzfertanulás, 09 Autoenkóderek és VAE-k, 10 GAN-ek és stílustranszfer, 11 Objektumfelismerés, 12 Szemantikus szegmentálás, 12a opcionális MAI képfeldolgozási labor (`X1-MAIVision`, üzemeltetett, pénzbe kerül) |
+| V. Természetesnyelv-feldolgozás | `lessons/5-NLP/` | 13 Szövegreprezentáció, 14 Beágyazások, 15 Nyelvi modellezés, 16 RNN-ek, 17 Generatív hálózatok, 18 Transzformerek és BERT, 19 Névelem-felismerés, 20 Nagy nyelvi modellek |
+| VI. Egyéb technikák | `lessons/6-Other/` | 21 Genetikus algoritmusok, 22 Mély megerősítéses tanulás, 23 Többügynökös rendszerek |
+| VII. Etika | `lessons/7-Ethics/` | 24 MI-etika és felelős MI |
+| VIII. Kiegészítők | `lessons/X-Extras/` | 25 Multimodális hálózatok, CLIP és VQGAN (`X1-MultiModal`). Opcionális laborok: Foundry Local (`X2-FoundryLocal`, a saját számítógépeden fut), Microsoft Foundry (`X3-Foundry`, üzemeltetett, pénzbe kerül) és beágyazások helyi modellel (`X4-Embeddings`) |
 
-### Jupyter tartalom
+A leckék mappája általában tartalmaz egy `README.md`fájlt, egy vagy több jegyzetfüzetet (`*.ipynb`)fájlt, és esetenként egy `lab/` mappát, amelynek saját `README.md`fájlja van. A gyökérmappában található [README.md](./README.md) tartalmazza a mérvadó, hivatkozásokkal ellátott leckelistát.
 
-Nincs szükség build folyamatra - a Jupyter Notebooks közvetlenül futtatható.
+## A fordítások automatikusan készülnek
 
-### Kvíz alkalmazás
+A kurzus minden fordítását automatikusan készíti a [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) az angol forrásból. Minden lefordított fájlt generált kimenetként kezelj.
+
+**Ne módosíts kézzel fordításokat.** Soha ne hozz létre, szerkessz, nevezz át, helyezz át, formázz át vagy törölj:
+
+- `translations/` és `translated_images/` a tároló gyökérmappájában.
+- Bármely más, ilyen nevű mappa: `translations`például `lessons/1-Intro/translations/` és `etc/quiz-app/src/assets/translations/`. Az utóbbi a generált angol kvízadatokat is tartalmazza a `en/` mappájában.
+- Bármely olyan fájl, amelynek nevében nyelvkód szerepel, például `README.ja.md`.
+
+A kézi módosításokat a fordító következő futtatása felülírja, és a nyelvek eltéréséhez vezetnek.
+
+| Ezt találtad | Teendő |
+|---|---|
+| Hiba egy angol nyelvű leckében, jegyzetfüzetben vagy kvízkérdésben | Javítsd ki az angol forrást egy itteni pull requestben. A fordítások automatikusan követik. |
+| Hibás vagy természetellenes megfogalmazás, rossz formázás vagy le nem fordított szöveg egy másik nyelven | Ne javítsd a lefordított fájlt. Nyiss egy hibajegyet itt: [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). Használd a **Fordítási visszajelzés** űrlapot. |
+| Új nyelv hozzáadására vonatkozó kérés | Nyiss egy hibajegyet az Azure/co-op-translator projektben a **Nyelvtámogatási kérelem** űrlappal. A [támogatott nyelvek](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) listája ott található. |
+| Hibásnak vagy elavultnak tűnik a generált kvíz-JSON | Szerkeszd az angol forrást `etc/quiz-src/questions-en.txt`. A pull requestben jelezd, hogy egy karbantartónak újra kell generálnia a JSON-t a következővel: `etc/quiz-src/qzmkjson.py`. Ne szerkeszd a JSON-t. |
+
+Szabályok az ügynököknek:
+
+- Ezeket a mappákat hagyd ki minden keresésből, cseréből, formázásból, hivatkozás-ellenőrzésből, jegyzetfüzet-futtatásból és pillanatfelvételből. Együtt a követett fájlok több mint 90%-át tartalmazzák, így a szűrés nélküli, teljes tárolóra kiterjedő keresés lassú és tele van felesleges találatokkal.
+- Ha valaki egy lefordított fájl szerkesztésére kér, magyarázd el ezt az irányelvet, és inkább a Co-op Translator hibajegyeihez irányítsd.
+- Mielőtt befejezed, futtasd a `git diff --name-only origin/main...HEAD` parancsot, és ellenőrizd, hogy egyetlen elérési út sem tartalmazza a következőt: `translations` vagy `translated_images`.
+- Ha fordítások nélkül szeretnéd klónozni a tárolót, használd a gyökérmappában található README-ben bemutatott részleges checkoutot.
+
+## A modelleknek aktuálisnak és támogatottnak kell lenniük
+
+Ez a kurzus valódi modellekkel oktat, ezért egy elavult modellt megnevező lecke hibás lecke. Ezek a szabályok minden olyan modellre vonatkoznak, amelyet egy **kódminta, feladat, labor, beadandó vagy „próbáld ki” útmutató** használatra kér a tanulótól, akár üzemeltetett, akár helyben futó modellről van szó.
+
+### Követelmények
+
+1. **Ne legyen elavult.** A szolgáltató saját életciklus-dokumentációja szerint egy modell nem lehet elavult, kivezetés alatt álló, kivezetett, örökölt vagy előzetes verziójú. Csak az általánosan elérhető modellek felelnek meg.
+2. **Ideális esetben még legalább hat hónapig legyen elérhető.** A szolgáltatónak közzé kell tennie, hogy a modell az ellenőrzés dátuma után legalább hat hónapig elérhető marad. Az ellenőrzés dátuma utáni hat naptári hónap jelenti a határidőt, és a modell elavulásának, illetve kivezetésének dátumának is ezen túlra kell esnie. A 2026-12-11-i ellenőrzés esetén a határidő 2027-06-11. Ha a modell ennél rövidebb ideig marad elérhető, válassz másikat. Csak akkor tartsd meg, ha egy karbantartó jóváhagyja a pull requestben, és a lecke feltünteti a kivezetés dátumát.
+3. **Bizonyíték, ne emlékezet.** A modellek nevéről, verzióiról és kivezetési dátumairól szerzett saját ismereteid elavultak. Olvasd el a szolgáltató aktuális életciklus-oldalát, és jegyezd fel a pontos modellnevet és -verziót, a régiót és az üzembe helyezés típusát, ha ezek számítanak, a forrás hivatkozását, az ellenőrzés dátumát, az állapotot, valamint az elavulás és kivezetés dátumát. Ha a szolgáltató nem tesz közzé dátumokat, jelöld a modellt úgy, hogy `UNVERIFIED` és részesíts előnyben olyan modellt, amelynél vannak ilyen dátumok.
+4. **Pontos azonosítók.** Nevezd meg a pontos modellt és verziót. Ne hagyatkozz a következőkre: `latest`, `default` vagy `auto` aliasok, illetve olyan üzembe helyezési nevek, amelyek észrevétlenül másik modellre irányíthatnak.
+5. **Modellek a kódban, képességek a szövegben.** Magyarázó szövegben írd le, hogy mire képes egy adott modellfajta, és hivatkozz a szolgáltató modellkatalógusára. Ha egy leckében meg kell nevezni egy modellt, tüntesd fel mellette, hogy „ellenőrizve: <date>”.
+6. **A nyílt súlyú modellek és könyvtárak is számítanak.** Egy ellenőrzőpont csak akkor tekinthető elérhetőnek, ha a rögzített verzió továbbra is letölthető és a rögzített könyvtárverzióval betölthető. Ha egy könyvtár már nem támogatja, egy letöltési hivatkozást eltávolítottak, vagy egy csomagot nem tartanak karban, akkor az elavult függőség. A súlyok betöltéséhez a könyvtár aktuális API-ját használd.
+
+### A történeti említések nem kódminták
+
+Ha egy mondat a történelmet ismerteti („A GPT-3 2020-ban jelent meg”), tartsd meg az eredeti nevet. Ha az olvasó összetévesztheti egy ma használható modellel, jelezd, hogy történeti vagy kivezetett modellről van szó. Ha egy lecke olyan modellpéldát említ, amelyet a tanuló futtathat vagy lemásolhat, frissítsd, és ellenőrizd a mintát.
+
+### Ha elavult modellt találsz
+
+1. **Keresd meg az összes előfordulását** az angol nyelvű tartalomban: jegyzetfüzetek kódjában és mentett kimeneteiben, parancsfájlokban, leírásokban, laborokban és beadandókban, kvízkérdésekben itt: `etc/quiz-src/questions-en.txt`, ábrákon és leírásaikban, követelményfájlokban, konfigurációkban, valamint könyvtárhívásokba rejtett alapértelmezett értékekben. Hagyd ki a lefordított mappákat.
+2. **Válassz helyette másikat** a szolgáltató saját dokumentációjából: legyen általánosan elérhető, ideális esetben még legalább hat hónapig elérhető, és lehetőség szerint ugyanúgy hozzáférhető, illetve hasonló költségű. Ha a hozzáférés módja vagy a költség változik, jelezd a leckében.
+3. **Frissíts mindent, ami megemlíti a modellt:** a kódot, a szöveget, az elvárt kimeneteket, a képernyőképeket, az ábrákat és azok alternatív szövegeit, a kvízkérdéseket és -válaszokat, a rögzített neveket, korlátokat és árakat.
+4. **Ellenőrizd újra, amíg működik.** Futtass le egy friss környezetben, az elejétől a végéig minden olyan kódmintát, jegyzetfüzetet, feladatot és labort, amely az új modellt használja. Ne hagyj ki cellát, és ne tarts meg elavult mentett kimenetet. Ellenőrizd, hogy a kimenetek megfelelnek-e a szövegben leírtaknak, hogy a feladatok kezdőkódja és megoldása egyaránt működik-e, és hogy a labor célja továbbra is elérhető-e. Egy kódminta csak akkor kész, ha teljes egészében működik. Ha nem tudsz valamit futtatni (mert fizetős hozzáférést igényel, vagy korlátozott hozzáférésű), jelöld meg így: `NOT RUN`, indokold meg, és kérj meg egy karbantartót, hogy az összevonás előtt futtassa le. Soha ne írd azt, hogy „működnie kell”.
+5. **Futtasd az előzetes életciklus-ellenőrzést** és illeszd be az ellenőrzési jegyzőkönyvét a pull requestbe.
+6. **Rögzítsd a változtatást itt:** fájlban: [changelog.md](./changelog.md) és frissítsd az „ellenőrizve” dátumokat.
+
+### Előzetes ellenőrzőeszközök
+
+A következő eszközök: [etc/model-preflight](./etc/model-preflight/README.md) csak a Python standard könyvtárát használják, és nem indítanak hálózati kéréseket. Az életciklus-előzetes ellenőrzéshez két JSON-fájlt adj meg: a kódminták leltárát, valamint a szolgáltató dokumentációjából kimásolt életciklus-adatokat:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### Dokumentációs oldal
+A referencia dátuma a mai nap (UTC szerint). Egy korábbi ellenőrzés megismétléséhez add hozzá ezt: `--reference-date YYYY-MM-DD` . A 0-s kilépési kód jelentése: ELFOGADVA, az 1-esé: ELUTASÍTVA, a 2-esé pedig: NEM HAJTOTTÁK VÉGRE (semmit sem igazoltak; ez nem jelent jóváhagyást). Az eszköz elutasítja azokat a modelleket, amelyek elavulási vagy kivezetési dátuma a határidőre vagy az előttre esik, és csak az általánosan elérhető modelleket fogadja el. `etc/model-preflight/foundry_local_preflight.py` ellenőrzi, hogy egy Foundry Local-alias használható-e egy leckében. Az elfogadott eredmény dátummal ellátott feljegyzés, nem garancia: az összevonás előtt, havonta, valamint közvetlenül a szolgáltató bármely értesítése után futtasd le újra. Szándékosan nincs jóváhagyott modelleket tartalmazó lista.
 
-A gyűjtemény Docsify-t használ a dokumentációhoz:
-- Az `index.html` szolgál belépési pontként
-- Nincs szükség buildre - közvetlenül a GitHub Pages-en keresztül szolgáltatva
-- Elérhető itt: https://microsoft.github.io/AI-For-Beginners/
+## Beállítás és futtatás
 
-## Hozzájárulási irányelvek
+- Használj Python 3.11-et vagy 3.12-t. A rögzített TensorFlow-, Keras- és Gensim-verziók más kiadásokra nem telepíthetők (lásd [troubleshoot.md](./troubleshoot.md)). Kövesd a [how-to-run.md](./lessons/0-course-setup/how-to-run.md) útmutatót a kurzuskörnyezet létrehozásához innen: `environment.yml` és `requirements.txt`. Használd a `.devcontainer/` Codespaceshez, a `binder/` pedig a korlátozott erőforrású Binderhez.
+- Minden inkompatibilis függőségi csomaghoz használj külön környezetet, például a TensorFlow- és Keras-leckékhez, illetve a PyTorch NLP-leckékhez. Ne keverd őket egyetlen parancsban való futtatáshoz.
+- A leckéknek saját `requirements.txt`fájlja is lehet. Telepítsd, mielőtt futtatod az adott leckét.
+- A notebookok az első futtatáskor adatokat és modelleket töltenek le, fájlokat írhatnak a lecke mappájába, és CPU-n sokáig futhatnak. Először olvasd el a kódot, egyszerre csak egy nagy erőforrásigényű notebookot futtass, és állíts be időkorlátot cellánként. A letöltött adatokat ne véglegesítsd.
+- GPU-val kapcsolatos segítség: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` és `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`. A TensorFlow natív Windows rendszeren nem használja a GPU-t. GPU-s munkához használj WSL2-t, Azure Machine Learninget vagy Google Colabot.
+- További javítások itt találhatók: [troubleshoot.md](./troubleshoot.md).
 
-### Pull Request folyamat
+## Tesztelés és CI
 
-1. **Cím formátuma:** Tiszta, leíró címek, amelyek a változást ismertetik
-2. **CLA követelmény:** A Microsoft CLA-t alá kell írni (automatikus ellenőrzés)
-3. **Tartalmi irányelvek:**
-   - Tartsd meg az oktatási fókuszt és a kezdőbarát megközelítést
-   - Teszteld az összes kódpéldát a notebookokban
-   - Biztosítsd, hogy a notebookok végigfutnak
-   - Frissítsd a fordításokat, ha módosítod az angol tartalmat
-4. **Kvíz alkalmazás változtatások:** Futtasd az `npm run lint` parancsot a commit előtt
+A parancsokat a repository gyökérkönyvtárából futtasd.
 
-### Fordítási hozzájárulások
+| Mi | Parancs | Szükséges |
+|---|---|---|
+| Notebook-futtató tesztjei | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| Modell-előzetes ellenőrző tesztek | `python -m unittest discover -s etc/model-preflight/tests -v` | Csak a standard könyvtár. Python 3.10–3.15 alatt sikeres. |
+| NLP-segédtesztek | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy. Egy opcionális paritásteszt kimarad, ha nincs telepítve a torchtext. |
+| Kompatibilitás-ellenőrző tesztek | `python -m unittest discover -s etc/compat-check/tests -v` | Csak a standard könyvtár. Maga az ellenőrző hálózati hozzáférést igényel a csomagindexhez. Lásd: [stb./compat-check/README.md](./etc/compat-check/README.md). |
+| MAI képlabor tesztjei | `cd lessons/4-ComputerVision/X1-MAIVision`, majd `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` abban a mappában. A tesztek offline futnak, és egy ál-szervert használnak. |
+| Foundry Local labor tesztjei | `cd lessons/X-Extras/X2-FoundryLocal`, majd `python -W error -m unittest discover -s tests -v` | Csak a standard könyvtár. A tesztek offline futnak, és egy álmodellt használnak. |
+| Microsoft Foundry labor tesztjei | `cd lessons/X-Extras/X3-Foundry`, majd `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` abban a mappában, Python 3.11–3.14 alatt. A tesztek offline futnak: nincs szükség Azure-fiókra, bejelentkezésre vagy hálózatra. |
+| Beágyazásokat használó labor tesztjei | `cd lessons/X-Extras/X4-Embeddings`, majd `python -W error -m unittest discover -s tests -v` | Csak a standard könyvtár. A tesztek offline futnak, és egy ál-SDK-t használnak. |
+| Kvízalkalmazás | `cd etc/quiz-app`, majd `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- A fordításokat GitHub Actions automatizálja a co-op-translator segítségével
-- Manuális fordítások a `translations/<language-code>/` mappába kerülnek
-- Kvíz fordítások az `etc/quiz-app/src/assets/translations/` mappába kerülnek
-- Támogatott nyelvek: 40+ nyelv (lásd README a teljes listáért)
-
-### Aktív hozzájárulási területek
-
-Lásd az `etc/CONTRIBUTING.md` fájlt az aktuális igényekért:
-- Mély megerősítéses tanulás szekciók
-- Objektumfelismerés fejlesztések
-- Névelem felismerés példák
-- Egyedi embedding tréning minták
-
-## Környezet konfiguráció
-
-### Szükséges függőségek
+Futtass egy notebookot, és mentsd el a bizonyítékokat a futtatóval. Az azt elindító Pythont használja, elmenti a végrehajtott példányokat és egy JSON-jelentést, és nem sandbox, ezért előbb olvasd el a notebookot. Válassz egy `--output` mappát a checkout könyvtárán kívül:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### Környezeti változók
+Adj hozzá `--mode smoke --max-cells 2` gyors importellenőrzéshez, és `--timeout <seconds>` a cellák időkorlátozásához. Lásd: [stb./notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-Nincs szükség speciális környezeti változókra az alapvető használathoz.
+A GitHub Actions a következőket futtatja: `.github/workflows/`: `codeql.yml` (CodeQL for Actions, JavaScript/TypeScript és Python), `notebook-security.yml` (Ruff biztonsági ellenőrzés a notebookokon), `quiz-security.yml` (telepítési, audit- és Playwright-tesztek a kvízalkalmazáshoz) és `scorecard.yml` (OpenSSF Scorecard). A Dependabot frissítéseket javasol a GitHub Actionshez, npmhez és piphez. Ne olvassz be függőségi frissítést, ha az ellenőrzései nem sikeresek; főverzió-frissítésről kérdezz meg egy karbantartót.
 
-Azure telepítésekhez (kvíz alkalmazás):
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (automatikusan beállítva Azure által)
+## Bizonyítékok: mi futott le, és mi nem
 
-## Hibakeresés és problémamegoldás
+Minden jelentett ellenőrzést pontosan az alábbi címkék egyikével jelölj:
 
-### Gyakori problémák
+| Címke | Jelentés |
+|---|---|
+| `EXECUTED-FULL` | Az összes kódcellát vagy szkriptet elejétől a végéig futtattad az általad megnevezett környezetben, kihagyott cella nélkül, és elolvastad az eredményeket. |
+| `EXECUTED-SMOKE` | Csak az első cellák futottak le, vagy csökkentett adathalmazon, illetve kevesebb epochával futott a kód. Ez azt mutatja, hogy az importok és a beállítások működnek. Azt nem igazolja, hogy a tanítás vagy az értékelés működik. |
+| `STATIC-ONLY` | Elolvastad, lintelted vagy átkutattad a kódot, de nem futtattad le. |
+| `NOT RUN` | Nem futott le. Mondd el, miért. |
 
-**Probléma:** Conda környezet létrehozása sikertelen
-- **Megoldás:** Frissítsd először a condát: `conda update conda -y`
-- Biztosíts elegendő lemezterületet (ajánlott: 50GB)
+Szabályok:
 
-**Probléma:** Jupyter kernel nem található
-- **Megoldás:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- Add meg a parancsot, az operációs rendszert, a Python-verziót és a fontos csomagok verzióit. Az egyik környezetben elért siker nem bizonyítja, hogy másik környezetben is működik.
+- Egy futtatható notebook önmagában nem bizonyítja, hogy jó a modell. Olvasd el a metrikákat és nézd meg az ábrákat.
+- Állíts be véletlenszám-magot, hogy a futtatás megismételhető legyen, vagy jelezd, ha nem az.
+- Az elmentett notebookkimeneteknek az aktuális kód valódi futtatásából kell származniuk. Ne szerkeszd kézzel a kimeneteket. Ha nem tudod újrafuttatni a notebookot, hagyd érintetlenül a kimeneteit, és jelezd ezt.
+- Ha két forrás nem ért egyet, a későbbi dátumú forrás az irányadó. Hivatkozz a dátumára.
 
-**Probléma:** GPU nem észlelhető a notebookokban
-- **Megoldás:** 
-  - Ellenőrizd a CUDA telepítést: `nvidia-smi`
-  - Ellenőrizd a PyTorch GPU-t: `python -c "import torch; print(torch.cuda.is_available())"`
-  - Ellenőrizd a TensorFlow GPU-t: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## Stílus és konvenciók
 
-**Probléma:** Kvíz alkalmazás nem indul
-- **Megoldás:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **Hangnem.** Barátságos és közvetlen. Rövid mondatok. Minden fogalmat az első előfordulásakor definiálj. Az elvont magyarázat előtt részesítsd előnyben a konkrét példát.
+- **Kód.** A világos és olvasható kód fontosabb az ötletes vagy gyors megoldásnál. Olyan megjegyzéseket írj, amelyek az ötletet magyarázzák, ne a szintaxist. A notebookcellák lehetőleg legyenek önállóak. Ne használj abszolút elérési utakat. A kód fusson Windows, macOS és Linux alatt: shellparancsok, például a (`urllib`, `zipfile`) helyett részesítsd előnyben a Python használatát. `!wget`.
+- **Notebookok.** Őrizd meg a meglévő `nbformat` értékét és a cellák sorrendjét. A diff legyen kicsi; ne mentsd újra az egész notebookot egyetlen cella módosítása miatt. Ha Jupyteren kívül szerkesztettél egy notebookot, ellenőrizd a `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** érvényességét. Használj relatív hivatkozásokat a repositoryn belül és leíró linkszöveget, soha ne azt, hogy „kattints ide”. Minden képhez olyan helyettesítő szöveg kell, amely leírja, mit ábrázol. A címsorok sorrendje legyen helyes. Használj LF soremeléseket.
+- **Kvízalkalmazás.** Az ESLint beállításai itt találhatók: `etc/quiz-app`. Futtasd a `npm run lint` parancsot a véglegesítés előtt.
+- **Hivatkozások.** Ellenőrizd, hogy a hivatkozás továbbra is működik-e, mielőtt hozzáadod vagy megtartod. A hibás hivatkozást cseréld működő forrásra, vagy távolítsd el, és indokold meg.
 
-**Probléma:** Binder időtúllépés vagy letöltési blokkok
-- **Megoldás:** Használj GitHub Codespaces-t vagy helyi beállítást a jobb erőforrás-hozzáférés érdekében
+## Gyakori buktatók régi notebook frissítésekor
 
-### Memória problémák
+- **A shellparancsok.** `!wget`, `!tar` és a `!ls` Windows alatt nem működnek.
+- **Nem működő adatgazdák.** Sok adatkészlet és súlyfájl máshová került. Tiszta mappából teszteld a letöltést.
+- **Rögzítetlen eredmények.** A minden futtatáskor változó pontosság összezavarja a kezdőket, és lehetetlenné teszi az ellenőrzést.
+- **Keras 3.** A `keras.layers.experimental.preprocessing` modul megszűnt. Használd a `keras.layers.TextVectorization` és a többi aktuális réteget.
+- **Gym helyett Gymnasium.** `reset()` értéket ad vissza, az `(observation, info)` pedig `step()` öt értéket ad vissza, `terminated` és az `truncated` helyett a `done`.
+- **NumPy.** `np.int`, `np.float` és a `np.bool` elavultak. Használd a `int`, `float` és a `bool`.
+- **TorchVision.** Használd a `weights=...` helyett, az elavult `pretrained=True`.
+- **Gensim 4.** `size` helyére lépett `vector_size`, `iter` helyére lépett `epochs` és a `wv.vocab` helyére lépett `wv.key_to_index`.
+- **torchtext.** Már nem tartják karban, és nincs hozzá build a jelenlegi PyTorch-verziókhoz. A 13. lecke a standard könyvtár `lessons/5-NLP/13-TextRep/nlpdata.py` segédprogramját használja helyette.
+- **Elavult kimenetek.** Hibának számít az olyan szöveg, amely egy régi eredményt ír le, vagy egy korábbi futtatásból származó ábra.
 
-Néhány lecke jelentős RAM-ot igényel (ajánlott: 8GB+):
-- Használj felhő alapú VM-eket az erőforrásigényes leckékhez
-- Zárd be más alkalmazásokat modellek tanítása közben
-- Csökkentsd a batch méreteket a notebookokban, ha kifogysz a memóriából
+## Pull requestek
 
-## További megjegyzések
+- A pull requesteket a következő ágra nyisd: `main`. Mindegyik csak egyetlen logikai változtatást tartalmazzon, és magyarázd el, miért végezted el. Hivatkozz a kapcsolódó issue-ra. Írd azt, hogy „Relates to #123”, kivéve, ha a változtatás teljesen megoldja az issue-t.
+- A leírásban nevezd meg az ellenőrzött modelleket az előzetes ellenőrzés feljegyzésével, valamint a futtatott ellenőrzéseket a bizonyítékcímkéikkel együtt.
+- Csak angol nyelvű fájlok módosíthatók. A fordított fájlokat módosító pull requestet a fordítási szabályzatra mutató hivatkozással lezárjuk.
+- A függőségeket pontos verziókra rögzítsd. A `requirements.txt` és a `.devcontainer/requirements.txt` legyen azonos. A Bindernek saját `binder/requirements.txt`fájlja van. Használd a nyilvános csomagnyilvántartásokat: (PyPI és npm) a követelmény- és lockfájlokban. Soha ne véglegesíts hitelesítő adatokat vagy privát csomagforrásokra mutató URL-eket.
+- Ne szerkeszd a generált kvíz-JSON-t. Szerkeszd a `etc/quiz-src/questions-en.txt` fájlt, és jelezd ezt a pull requestben.
+- A `.github/`alatti bármi, valamint a `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` és `CODE_OF_CONDUCT.md`módosítása karbantartói ellenőrzést igényel. Soha ne olvassz be ilyen módosítást önállóan.
+- Adj egy sort a következőhöz: [changelog.md](./changelog.md) ha a változást a tanulók is észreveszik.
+- A nagy változtatásokhoz először issue szükséges: új lecke vagy projekt, új függőség vagy eszköz, a webhely vagy a build módosítása, illetve több leckét érintő átírás.
 
-### Tanfolyam oktatóknak
+## Karbantartási dokumentumok
 
-- Lásd a `lessons/0-course-setup/for-teachers.md` fájlt oktatási útmutatóért
-- A leckék önállóak, és sorrendben vagy egyenként választhatók
-- Becsült idő: 12 hét, heti 2 lecke
+| Fájl | Cél |
+|---|---|
+| [changelog.md](./changelog.md) | A legújabb változások elöl, a leckékre mutató hivatkozásokkal. |
+| [study_guide.md](./study_guide.md) | Tanulói útmutató útvonalakkal, tervezett időkkel és gyakori problémákkal. Frissítsd, ha változnak a leckék, a kiegészítők vagy a beállítási lépések. |
+| [troubleshoot.md](./troubleshoot.md) | Beállítási és futtatási problémák megoldása tanulóknak. |
+| [stb./CONTRIBUTING.md](./etc/CONTRIBUTING.md) | Témák, amelyekhez különösen szívesen fogadunk hozzájárulásokat. |
+| [stb./TRANSLATIONS.md](./etc/TRANSLATIONS.md) | A fordítási szabályzat. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Hol kérhetsz segítséget, hogyan jelenthetsz sebezhetőséget, és mik a közösségi elvárások. |
 
-### Felhő erőforrások
+## Mielőtt befejezed
 
-- **Azure for Students:** Ingyenes kreditek elérhetők diákok számára
-- **Microsoft Learn:** Kiegészítő tanulási útvonalak linkelve
-- **Binder:** Ingyenes, de korlátozott erőforrásokkal és néhány hálózati korlátozással
+- [ ] Csak angol nyelvű fájlok módosultak, és egyetlen elérési út sem tartalmazza ezt: `translations` vagy `translated_images`.
+- [ ] A módosított példák összes modellje aktuális, és ezt bizonyíték támasztja alá. A lecserélt modelleket újraellenőrizted, és minden olyan példa és gyakorlat lefut, amely használta őket.
+- [ ] Minden ellenőrzést a hozzá tartozó bizonyítékcímkével jelentesz.
+- [ ] `git diff --check` tiszta, és minden új hivatkozás működik.
+- [ ] Nincsenek titkok, végpontok vagy személyes adatok a kódban, notebookokban vagy elmentett kimenetekben.
+- [ ] Frissítetted a változásnaplót, ha a változást a tanulók is észreveszik.
 
-### Kód futtatási lehetőségek
+## Segítség és irányítás
 
-1. **Helyi (Ajánlott):** Teljes kontroll, legjobb teljesítmény, GPU támogatás
-2. **GitHub Codespaces:** Felhő alapú VS Code, gyors hozzáféréshez
-3. **Binder:** Böngésző alapú Jupyter, ingyenes, de korlátozott
-4. **Azure ML Notebooks:** Vállalati opció GPU támogatással
-5. **Google Colab:** Töltsd fel egyenként a notebookokat, ingyenes GPU szint elérhető
-
-### Notebookok használata
-
-- A notebookok cellánkénti futtatásra vannak tervezve tanulási célból
-- Sok notebook első futtatáskor adatokat tölt le (időigényes lehet)
-- Néhány modell GPU-t igényel a megfelelő tanítási idő érdekében
-- Előre betanított modellek használata csökkenti a számítási igényt
-
-### Teljesítmény szempontok
-
-- A későbbi számítógépes látás leckék (CNN-ek, GAN-ek) GPU-t igényelnek
-- Az NLP transformer leckék jelentős RAM-ot igényelhetnek
-- A nulláról való tanítás oktató jellegű, de időigényes
-- Az átvitel tanulási példák minimalizálják a tanítási időt
+A hibákat és kéréseket a GitHub Issues felületén jelezd, [a GitHub Discussions felületén](https://github.com/microsoft/AI-For-Beginners/discussions) és a [Microsoft Foundry Discordon](https://discord.gg/nTYy5BXMWG) tegyél fel kérdéseket, a sebezhetőségeket pedig a [SECURITY.md](./SECURITY.md) fájlban ismertetett módon jelentsd bizalmasan. A projekt a következő szabályzatot követi: [Microsoft Open Source Code of Conduct](./CODE_OF_CONDUCT.md). A közreműködéshez szükséges a Microsoft Contributor License Agreement elfogadása.
 
 ---
 
-**Felelősségi nyilatkozat**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével került lefordításra. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
