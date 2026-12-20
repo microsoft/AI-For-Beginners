@@ -1,45 +1,55 @@
-# Modeliranje jezika
+# Jezično modeliranje
 
-Semantičke ugrađene reprezentacije, poput Word2Vec i GloVe, zapravo su prvi korak prema **modeliranju jezika** - stvaranju modela koji na neki način *razumiju* (ili *predstavljaju*) prirodu jezika.
+Semantička ugrađivanja, kao što su Word2Vec i GloVe, zapravo su prvi korak prema **jezičnom modeliranju** – stvaranju modela koji nekako *razumiju* (ili *predstavljaju*) prirodu jezika.
 
 ## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/29)
 
-Glavna ideja modeliranja jezika je treniranje na nepodacima bez oznaka na nesuperviziran način. Ovo je važno jer imamo ogromne količine teksta bez oznaka, dok je količina teksta s oznakama uvijek ograničena trudom koji možemo uložiti u označavanje. Najčešće možemo izgraditi modele jezika koji mogu **predvidjeti nedostajuće riječi** u tekstu, jer je lako sakriti nasumičnu riječ u tekstu i koristiti je kao uzorak za treniranje.
+Glavna je ideja jezičnog modeliranja trenirati ih na neoznačenim skupovima podataka na nenadzirani način. To je važno jer imamo goleme količine dostupnog neoznačenog teksta, dok je količina označenog teksta uvijek ograničena količinom truda koju možemo uložiti u označavanje. Najčešće možemo izraditi jezične modele koji mogu **predviđati riječi koje nedostaju** u tekstu jer je lako maskirati nasumičnu riječ u tekstu i upotrijebiti je kao uzorak za treniranje.
 
-## Treniranje ugrađenih reprezentacija
+## Treniranje ugrađivanja
 
-U našim prethodnim primjerima koristili smo unaprijed trenirane semantičke ugrađene reprezentacije, ali zanimljivo je vidjeti kako se te reprezentacije mogu trenirati. Postoji nekoliko mogućih ideja koje se mogu koristiti:
+U prethodnim smo primjerima upotrijebili unaprijed istrenirana semantička ugrađivanja, no zanimljivo je vidjeti kako se ta ugrađivanja mogu istrenirati. Može se upotrijebiti nekoliko mogućih ideja:
 
-* **N-Gram** modeliranje jezika, gdje predviđamo token gledajući N prethodnih tokena (N-gram)
-* **Kontinuirana vreća riječi** (CBoW), gdje predviđamo srednji token $W_0$ u nizu tokena $W_{-N}$, ..., $W_N$.
-* **Skip-gram**, gdje predviđamo skup susjednih tokena {$W_{-N},\dots, W_{-1}, W_1,\dots, W_N$} iz srednjeg tokena $W_0$.
+* **N-gram** jezično modeliranje, pri kojem predviđamo token gledajući N prethodnih tokena (N-gram)
+* **Kontinuirana vreća riječi** (CBoW), pri čemu predviđamo središnji token $W_0$ u nizu tokena $W_{-N}$, ..., $W_N$.
+* **Skip-gram**, pri čemu predviđamo skup susjednih tokena {$W_{-N},\…, W_{-1}, W_1,\…, W_N$} od središnjeg tokena $W_0$.
 
 ![slika iz rada o pretvaranju riječi u vektore](../../../../../translated_images/hr/example-algorithms-for-converting-words-to-vectors.fbe9207a726922f6.webp)
 
 > Slika iz [ovog rada](https://arxiv.org/pdf/1301.3781.pdf)
 
-## ✍️ Primjeri bilježnica: Treniranje CBoW modela
+## ✍️ Primjeri bilježnica: treniranje modela CBoW
 
-Nastavite učiti kroz sljedeće bilježnice:
+Nastavite učiti u sljedećim bilježnicama:
 
-* [Treniranje CBoW Word2Vec s TensorFlowom](CBoW-TF.ipynb)
-* [Treniranje CBoW Word2Vec s PyTorchom](CBoW-PyTorch.ipynb)
+* [Treniranje CBoW Word2Vec modela s TensorFlowom](CBoW-TF.ipynb)
+* [Treniranje CBoW Word2Vec modela s PyTorchem](CBoW-PyTorch.ipynb)
+
+## Treniranje Word2Veca i FastTexta s Gensimom
+
+Nakon što sami napišete petlju za treniranje, isprobajte biblioteku koja je obavlja umjesto vas. [Treniranje Word2Veca i FastTexta s Gensimom](Embeddings-Gensim.ipynb), kojem je izvorni doprinos dao @pravin-python, trenira ugrađivanja CBoW, skip-gram i FastText na skupu podataka AG News. Istražuje slične riječi, vizualizira vektore, sprema ih i ponovno učitava te uspoređuje zamrznuta i fino podešena ugrađivanja u klasifikatoru vijesti.
+
+Upotrijebite Python 3.11 ili 3.12 s Gensimom 4.4.0. Instalirajte [zahtjeve](../../../../../lessons/5-NLP/15-LanguageModeling/requirements-gensim.txt) ove bilježnice u zasebnom okruženju; datoteka upotrebljava NumPy 1.26.4 i SciPy 1.17.1 zajedno. Potpuna izvođenja na CPU-u u Linux Dockeru 2026-12-12 trajala su 143 sekunde s Pythonom 3.11.18 i 151 sekundu s Pythonom 3.12.16, uz ograničenje od četiri CPU-a i zadane postavke podataka i treniranja. To su izmjerena vremena, a ne vremenska ograničenja; na drugim računalima izvođenje može trajati dulje. U bilježnici je objašnjeno kako se obrađuju članci bez poznatih riječi.
 
 ## Zaključak
 
-U prethodnoj lekciji vidjeli smo da ugrađene reprezentacije riječi djeluju kao čarolija! Sada znamo da treniranje ugrađenih reprezentacija riječi nije vrlo složen zadatak, i trebali bismo biti u mogućnosti trenirati vlastite ugrađene reprezentacije za tekst specifičan za određeno područje ako je potrebno.
+U prethodnoj smo lekciji vidjeli da ugrađivanja riječi djeluju poput magije! Sada znamo da treniranje ugrađivanja riječi nije vrlo složen zadatak i da bismo, ako zatreba, trebali moći istrenirati vlastita ugrađivanja riječi za tekst iz određene domene. 
 
 ## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/30)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-* [Službeni PyTorch vodič o modeliranju jezika](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
-* [Službeni TensorFlow vodič o treniranju Word2Vec modela](https://www.TensorFlow.org/tutorials/text/word2vec).
-* Korištenje okvira **gensim** za treniranje najčešće korištenih ugrađenih reprezentacija u nekoliko linija koda opisano je [u ovoj dokumentaciji](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
+* [Službeni vodič za jezično modeliranje za PyTorch](https://pytorch.org/tutorials/beginner/nlp/word_embeddings_tutorial.html).
+* [Službeni vodič za treniranje modela Word2Vec za TensorFlow](https://www.TensorFlow.org/tutorials/text/word2vec).
+* Pogledajte [dokumentaciju za Gensim Word2Vec](https://radimrehurek.com/gensim/models/word2vec.html) za parametre treniranja biblioteke.
 
-## 🚀 [Zadatak: Trenirajte Skip-Gram model](lab/README.md)
+## 🚀 [Zadatak: trenirajte Skip-Gram model](lab/README.md)
 
-U laboratorijskom zadatku izazivamo vas da izmijenite kod iz ove lekcije kako biste trenirali Skip-Gram model umjesto CBoW. [Pročitajte detalje](lab/README.md)
+U laboratorijskoj vježbi izazivamo vas da izmijenite kod iz ove lekcije kako biste umjesto modela CBoW trenirali model skip-gram. [Pročitajte pojedinosti](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

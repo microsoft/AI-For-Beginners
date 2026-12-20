@@ -1,36 +1,35 @@
-# Prispevajte s prevajanjem lekcij
+# Prevodi
 
-Z veseljem sprejemamo prevode lekcij v tem učnem načrtu!
+Vse prevode gradiva AI for Beginners samodejno ustvari [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) na podlagi angleškega izvirnika. Ljudje v tem repozitoriju lekcij ne prevajajo ročno.
 
-## Smernice
+## Ne spreminjajte ročno
 
-V vsaki mapi lekcij in uvodni mapi lekcij so mape, ki vsebujejo prevedene markdown datoteke.
+Na teh mestih ne ustvarjajte, urejajte, preimenujte, premikajte ali brišite datotek:
 
-> Opomba: prosimo, ne prevajajte nobene kode v datotekah z vzorci kode; edine stvari, ki jih je treba prevesti, so README, naloge in kvizi. Hvala!
+- `translations/` in `translated_images/` v korenu repozitorija.
+- Vsaka druga mapa z imenom `translations`, vključno z `etc/quiz-app/src/assets/translations/`. Ta mapa vsebuje tudi ustvarjene podatke za kvize v angleščini.
+- Vsaka datoteka, katere ime vsebuje jezikovno kodo, na primer `README.ja.md`.
 
-Prevedene datoteke naj sledijo temu poimenovanju:
+Prevajalnik te datoteke znova ustvari iz angleškega izvirnika, zato se ročno urejanje prepiše, jeziki pa se začnejo razlikovati. Zahteva za združitev, ki jih spreminja, bo zaprta s povezavo do te strani.
 
-**README._[language]_.md**
+## Kaj storiti namesto tega
 
-kjer je _[language]_ dvomestna oznaka jezika po standardu ISO 639-1 (npr. `README.es.md` za španščino in `README.nl.md` za nizozemščino).
+| Kaj ste našli | Kaj storiti |
+|---|---|
+| Napaka v angleški lekciji, zvezku, nalogi ali vprašanju v kvizu | Popravite angleški izvirnik v zahtevi za združitev tukaj. Prevodi se posodobijo samodejno. Oglejte si [CONTRIBUTING.md](../CONTRIBUTING.md). |
+| Napačno ali nenaravno besedilo, napačno oblikovanje ali neprevedeno besedilo v enem jeziku | Odprite prijavo v [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose) in uporabite obrazec **Povratne informacije o prevodu** . |
+| Zahteva za nov jezik | Odprite prijavo v Azure/co-op-translator in uporabite obrazec **Zahteva za podporo jeziku** . Jeziki, [ki so podprti](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) so navedeni tam. |
+| Kviz v aplikaciji za kvize je videti napačen ali zastarel | Uredite angleški izvirnik `etc/quiz-src/questions-en.txt` in to navedite v zahtevi za združitev, da lahko vzdrževalec znova ustvari podatke za kvize. |
 
-**assignment._[language]_.md**
+## Prenesite gradivo brez prevodov
 
-Podobno kot README datoteke, prosimo, prevedite tudi naloge.
+Prevodi zajemajo večino datotek v tem repozitoriju. Če ga želite klonirati brez njih, uporabite sparse checkout v razdelku »Podpora za več jezikov« v datoteki [README](../README.md).
 
-**Kvizi**
+Hvala, ker pomagate vsem, ki se učijo, v vseh jezikih.
 
-1. Dodajte svoj prevod v aplikacijo za kvize tako, da dodate datoteko tukaj: https://github.com/microsoft/AI-For-Beginners/tree/main/etc/quiz-app/src/assets/translations, z ustreznim poimenovanjem (en.json, fr.json). **Prosimo, ne lokalizirajte besed 'true' ali 'false'. Hvala!**
+---
 
-2. Dodajte kodo svojega jezika v spustni meni v datoteki App.vue aplikacije za kvize.
-
-3. Uredite [index.js datoteko prevodov](https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-app/src/assets/translations/index.js) aplikacije za kvize, da dodate svoj jezik.
-
-4. Na koncu uredite VSE povezave do kvizov v svojih prevedenih README.md datotekah, da neposredno kažejo na vaš prevedeni kviz: https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1 postane https://red-field-0a6ddfd03.1.azurestaticapps.net/quiz/1?loc=id
-
-**HVALA**
-
-Resnično cenimo vaš trud!
-
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

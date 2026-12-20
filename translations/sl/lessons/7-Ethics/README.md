@@ -1,43 +1,47 @@
 # Etična in odgovorna umetna inteligenca
 
-Skoraj ste zaključili ta tečaj in upam, da zdaj jasno vidite, da je umetna inteligenca (UI) osnovana na številnih formalnih matematičnih metodah, ki nam omogočajo iskanje povezav v podatkih in učenje modelov za posnemanje določenih vidikov človeškega vedenja. V tem trenutku zgodovine umetno inteligenco obravnavamo kot zelo močno orodje za pridobivanje vzorcev iz podatkov in uporabo teh vzorcev za reševanje novih težav.
+Ta tečaj ste skoraj končali in upam, da zdaj jasno vidite, da umetna inteligenca temelji na številnih formalnih matematičnih metodah, ki nam omogočajo iskanje povezav v podatkih in učenje modelov, da posnemajo nekatere vidike človeškega vedenja. V tem zgodovinskem obdobju umetno inteligenco obravnavamo kot zelo zmogljivo orodje za pridobivanje vzorcev iz podatkov in uporabo teh vzorcev pri reševanju novih problemov.
 
-## [Predavanje kviz](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-Vendar pa v znanstveni fantastiki pogosto vidimo zgodbe, kjer UI predstavlja nevarnost za človeštvo. Običajno so te zgodbe osredotočene na nekakšen upor UI, ko UI odloči, da se bo soočila s človeškimi bitji. To nakazuje, da ima UI nekakšna čustva ali lahko sprejema odločitve, ki jih njeni razvijalci niso predvideli.
+V znanstveni fantastiki pa pogosto srečamo zgodbe, v katerih umetna inteligenca predstavlja nevarnost za človeštvo. Te zgodbe se običajno osredotočajo na nekakšen upor umetne inteligence, ko se ta odloči spopasti z ljudmi. To namiguje, da ima umetna inteligenca nekakšna čustva ali da se lahko odloča nepredvidljivo za svoje razvijalce.
 
-Vrsta UI, o kateri smo se učili v tem tečaju, ni nič drugega kot obsežna matrična aritmetika. To je zelo močno orodje, ki nam pomaga reševati naše težave, in kot vsako drugo močno orodje - lahko se uporablja za dobre ali slabe namene. Pomembno je, da se lahko tudi *zlorabi*.
+Resnična tveganja so bolj vsakdanja. Številni modeli v tem tečaju uporabljajo numerične izračune za učenje vzorcev, drugi sistemi umetne inteligence pa uporabljajo simbolna pravila. Oboji lahko povzročijo škodo zaradi zlorabe ali napak in oblikovalskih odločitev, tudi kadar nihče ne namerava povzročiti škode.
 
 ## Načela odgovorne umetne inteligence
 
-Da bi se izognili nenamerni ali namerni zlorabi UI, Microsoft navaja pomembna [načela odgovorne umetne inteligence](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Naslednji koncepti so temelj teh načel:
+Da bi preprečili nenamerno ali namerno zlorabo umetne inteligence, Microsoft navaja pomembna [Načela odgovorne umetne inteligence](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Šest načel je:
 
-* **Pravičnost** je povezana s pomembnim problemom *pristranskosti modelov*, ki lahko nastane zaradi uporabe pristranskih podatkov za učenje. Na primer, ko poskušamo napovedati verjetnost, da bo oseba dobila službo razvijalca programske opreme, bo model verjetno dal prednost moškim - zgolj zato, ker je bil učni nabor verjetno pristranski v korist moške populacije. Potrebno je skrbno uravnotežiti učne podatke in raziskati model, da se izognemo pristranskostim ter zagotovimo, da model upošteva bolj relevantne značilnosti.
-* **Zanesljivost in varnost**. Po svoji naravi lahko modeli UI delajo napake. Nevronska mreža vrača verjetnosti, kar moramo upoštevati pri sprejemanju odločitev. Vsak model ima določeno natančnost in priklic, kar moramo razumeti, da preprečimo škodo, ki jo lahko povzročijo napačni nasveti.
-* **Zasebnost in varnost** imata nekatere specifične implikacije za UI. Na primer, ko uporabljamo določene podatke za učenje modela, ti podatki postanejo nekako "integrirani" v model. Po eni strani to povečuje varnost in zasebnost, po drugi strani pa moramo vedeti, kateri podatki so bili uporabljeni za učenje modela.
-* **Vključenost** pomeni, da UI ne gradimo zato, da bi nadomestila ljudi, temveč da bi jih dopolnila in naredila naše delo bolj ustvarjalno. To je povezano tudi s pravičnostjo, saj so pri obravnavi premalo zastopanih skupnosti podatkovni nabori, ki jih zbiramo, pogosto pristranski, zato moramo zagotoviti, da so te skupnosti vključene in pravilno obravnavane z UI.
-* **Transparentnost**. To vključuje zagotavljanje, da smo vedno jasni glede uporabe UI. Kjer je mogoče, želimo uporabljati sisteme UI, ki so *razložljivi*.
-* **Odgovornost**. Ko modeli UI sprejemajo določene odločitve, ni vedno jasno, kdo je odgovoren za te odločitve. Moramo zagotoviti, da razumemo, kje leži odgovornost za odločitve UI. V večini primerov želimo vključiti ljudi v proces sprejemanja pomembnih odločitev, da so dejanske osebe odgovorne.
+* **Pravičnost**: Sistemi umetne inteligence bi morali z vsemi ljudmi ravnati pravično. Model za zaposlovanje, naučen na podlagi preteklih odločitev o zaposlovanju, lahko ponavlja preteklo diskriminacijo. Preverite učne podatke in rezultate za različne skupine ljudi ter vključite ljudi, na katere sistem vpliva. Samo uravnoteženje podatkov še ne zagotavlja pravičnosti sistema.
+* **Zanesljivost in varnost**: Sistemi umetne inteligence bi morali delovati zanesljivo in varno. Modeli delajo napake in se lahko na podatkih, ki se razlikujejo od podatkov, na katerih so bili preizkušeni, vedejo drugače. Model preizkusite v okolju, kjer se bo uporabljal. Premislite, kako bi lahko odpovedal, in uvedite varovalne ukrepe, primerne morebitni škodi. Ocena modela ni vedno prava verjetnost: model, ki pravi »90 % sem prepričan«, ima lahko prav manj kot 90 % časa.
+* **Zasebnost in varnost**: Sistemi umetne inteligence bi morali biti varni in spoštovati zasebnost. Model si lahko zapomni dele učnih podatkov in jih pozneje razkrije. Zbirajte le občutljive podatke, ki jih potrebujete, omejite dostop do njih in ocenjujte tveganja skozi celoten življenjski cikel sistema. Učenje modela na podatkih teh podatkov ne naredi zasebnih.
+* **Vključevanje**: Sistemi umetne inteligence bi morali opolnomočiti vse in vključevati vse ljudi, ne glede na njihovo ozadje. Pri oblikovanju in preizkušanju sistema vključite ljudi z različnimi potrebami in ozadji, tudi invalide. Preverite, ali je sistem dostopen in ali dobro deluje za skupine, ki so v podatkih redko zastopane.
+* **Preglednost**: Sistemi umetne inteligence bi morali biti razumljivi. Ljudem povejte, kdaj se uporablja umetna inteligenca, čemu je namenjena in kakšne so njene omejitve. Razložljiv model je tak, katerega odločitve lahko ljudje pojasnijo. To je koristno, vendar samo po sebi ne dokazuje, da je sistem varen ali pravičen.
+* **Odgovornost**: Ljudje bi morali prevzeti odgovornost za sisteme umetne inteligence. Določite, kateri ljudje in organizacije so odgovorni za odločitve, spremljanje in odpravljanje težav. Človeški nadzor deluje le, če imajo ti ljudje pooblastila, da izpodbijajo ali popravijo rezultat. Samo vključitev človeka v potek dela ne zadostuje.
 
 ## Orodja za odgovorno umetno inteligenco
 
-Microsoft je razvil [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox), ki vsebuje nabor orodij:
+Microsoft je razvil [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) ki vključuje nabor orodij:
 
 * Nadzorna plošča za razložljivost (InterpretML)
 * Nadzorna plošča za pravičnost (FairLearn)
 * Nadzorna plošča za analizo napak
-* Nadzorna plošča za odgovorno UI, ki vključuje:
+* Nadzorna plošča Responsible AI, ki vključuje
 
-   - EconML - orodje za vzročno analizo, ki se osredotoča na vprašanja "kaj če"
-   - DiCE - orodje za analizo kontrafaktov, ki omogoča vpogled v to, katere značilnosti je treba spremeniti, da bi vplivali na odločitev modela
+   - EconML – orodje za vzročno analizo, ki se osredotoča na vprašanja »kaj če«
+   - DiCE – orodje za protipogojno analizo, s katerim lahko vidite, katere značilnosti je treba spremeniti, da bi vplivali na odločitev modela
 
-Za več informacij o etiki UI obiščite [to lekcijo](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) v učnem načrtu strojnega učenja, ki vključuje naloge.
+Več informacij o etiki umetne inteligence najdete v [tej lekciji](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) v učnem načrtu za strojno učenje, ki vključuje naloge.
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-Opravite [učni modul](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste), da se naučite več o odgovorni umetni inteligenci.
+Opravite ta [učni modul](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) in izvedite več o odgovorni umetni inteligenci.
 
-## [Kviz po predavanju](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

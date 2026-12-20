@@ -1,79 +1,117 @@
-# Multi-modalne mreže
+# Multimodalne mreže
 
-Nakon uspjeha transformera u rješavanju zadataka obrade prirodnog jezika (NLP), iste ili slične arhitekture primijenjene su na zadatke računalnog vida. Sve je veći interes za izgradnju modela koji bi *kombinirali* sposobnosti vida i prirodnog jezika. Jedan od takvih pokušaja napravio je OpenAI, a naziva se CLIP i DALL.E.
+Nakon uspjeha modela transformera u rješavanju zadataka obrade prirodnog jezika, slične su arhitekture primijenjene na računalni vid. Multimodalni modeli kombiniraju različite vrste podataka, kao što su slike i tekst. U ovoj lekciji predstavljamo CLIP, koji povezuje slike s tekstom, a zatim i generatore koji stvaraju slike iz teksta: DALL·E (povučeni model, sačuvan kao povijesni primjer) i hostane modele za pretvaranje teksta u sliku koji su ga zamijenili.
 
-## Kontrastivno učenje slika (CLIP)
+## Kontrastivno predtreniranje jezika i slike (CLIP)
 
-Glavna ideja CLIP-a je usporediti tekstualne upite sa slikom i odrediti koliko dobro slika odgovara upitu.
+Osnovna je ideja CLIP-a usporediti tekstualne upite sa slikom i utvrditi koliko slika odgovara upitu.
 
-![CLIP Arhitektura](../../../../../translated_images/hr/clip-arch.b3dbf20b4e8ed8be.webp)
+![CLIP koristi zasebne kodere za slike i tekst kako bi usporedio uparene prikaze](../../../../../translated_images/hr/clip-arch.b3dbf20b4e8ed8be.webp)
 
-> *Slika iz [ovog blog posta](https://openai.com/blog/clip/)*
+> *Slika iz [objave na blogu OpenAI-ja o CLIP-u](https://openai.com/index/clip/)*
 
-Model je treniran na slikama preuzetim s interneta i njihovim opisima. Za svaki batch uzimamo N parova (slika, tekst) i pretvaramo ih u vektorske reprezentacije I, ..., T. Te se reprezentacije zatim međusobno uparuju. Funkcija gubitka definirana je tako da maksimizira kosinusnu sličnost između vektora koji odgovaraju jednom paru (npr. I i T) i minimizira kosinusnu sličnost između svih ostalih parova. Zbog toga se ovaj pristup naziva **kontrastivnim**.
+Model se trenira na slikama s interneta i njihovim opisima. Za svaku seriju uzimamo N parova (slika i tekst), i pretvaramo ih u vektorske prikaze I<sub>1</sub>,..., I<sub>N</sub> / T<sub>1</sub>, ..., T<sub>N</sub>. Zatim se ti prikazi međusobno uparuju. Funkcija gubitka definirana je tako da maksimizira kosinusnu sličnost između vektora koji odgovaraju jednom paru (npr. I<sub>i</sub> i T<sub>i</sub>), a minimizira kosinusnu sličnost između svih ostalih parova. Zato se ovaj pristup naziva **kontrastivnim**.
 
-CLIP model/biblioteka dostupna je na [OpenAI GitHubu](https://github.com/openai/CLIP). Pristup je opisan u [ovom blog postu](https://openai.com/blog/clip/), a detaljnije u [ovom radu](https://arxiv.org/pdf/2103.00020.pdf).
+Model CLIP i biblioteka dostupni su u [repozitoriju OpenAI-ja na GitHubu](https://github.com/openai/CLIP). Pristup je opisan u [objavi na blogu OpenAI-ja o CLIP-u](https://openai.com/index/clip/), a detaljnije u radu [Učenje prenosivih vizualnih modela iz nadzora prirodnim jezikom](https://arxiv.org/pdf/2103.00020.pdf).
 
-Nakon što je ovaj model prethodno treniran, možemo mu dati batch slika i batch tekstualnih upita, a on će vratiti tensor s vjerojatnostima. CLIP se može koristiti za nekoliko zadataka:
+Nakon predtreniranosti modelu možemo zadati slike i tekstualne upite da bismo dobili ocjene sličnosti. Primjena funkcije softmax na ocjene daje relativne vrijednosti za zadane kandidate, a ne kalibrirane vjerojatnosti da je opis točan. Ocjene i predviđanja ovise o odabranim upitima i alternativama. CLIP se može koristiti za nekoliko zadataka:
 
 **Klasifikacija slika**
 
-Pretpostavimo da trebamo klasificirati slike, primjerice, između mačaka, pasa i ljudi. U tom slučaju možemo modelu dati sliku i niz tekstualnih upita: "*slika mačke*", "*slika psa*", "*slika čovjeka*". U rezultirajućem vektoru s 3 vjerojatnosti samo trebamo odabrati indeks s najvećom vrijednošću.
+Pretpostavimo da trebamo razvrstati slike u kategorije, primjerice mačke, psi i ljudi. U tom slučaju modelu možemo zadati sliku i niz tekstualnih upita: "*slika mačke*", "*slika psa*", "*slika čovjeka*". Odaberite upit s najvišom ocjenom sličnosti, imajući na umu da među ponuđenim mogućnostima možda nema točnog opisa.
 
-![CLIP za klasifikaciju slika](../../../../../translated_images/hr/clip-class.3af42ef0b2b19369.webp)
+![Isti dijagram CLIP-a: svaka se slika uspoređuje sa svakim tekstualnim upitom u tablici; za klasifikaciju se odabire najviša ocjena u retku pojedine slike](../../../../../translated_images/hr/clip-class.3af42ef0b2b19369.webp)
 
-> *Slika iz [ovog blog posta](https://openai.com/blog/clip/)*
+> *Slika iz [objave na blogu OpenAI-ja o CLIP-u](https://openai.com/index/clip/)*
 
 **Pretraživanje slika na temelju teksta**
 
-Možemo učiniti i suprotno. Ako imamo kolekciju slika, možemo tu kolekciju proslijediti modelu zajedno s tekstualnim upitom - to će nam dati sliku koja je najviše slična zadanom upitu.
+Možemo učiniti i suprotno. Ako imamo zbirku slika, modelu možemo zadati tu zbirku i tekstualni upit – tada će nam vratiti sliku koja je najsličnija zadanom upitu.
 
-## ✍️ Primjer: [Korištenje CLIP-a za klasifikaciju slika i pretraživanje slika](../../../../../lessons/X-Extras/X1-MultiModal/Clip.ipynb)
+## ✍️ Primjer: [Korištenje CLIP-a za klasifikaciju i pretraživanje slika](Clip.ipynb)
 
-Otvorite bilježnicu [Clip.ipynb](../../../../../lessons/X-Extras/X1-MultiModal/Clip.ipynb) kako biste vidjeli CLIP u akciji.
+Otvorite bilježnicu [Clip.ipynb](Clip.ipynb) da biste vidjeli CLIP na djelu.
 
-## Generiranje slika s VQGAN+CLIP
+## Generiranje slika pomoću VQGAN+CLIP
 
-CLIP se također može koristiti za **generiranje slika** iz tekstualnog upita. Da bismo to učinili, potreban nam je **generatorski model** koji će moći generirati slike na temelju nekog vektorskog ulaza. Jedan od takvih modela naziva se [VQGAN](https://compvis.github.io/taming-transformers/) (Vector-Quantized GAN).
+CLIP se može koristiti i za **generiranje slika** iz tekstualnog upita. Da bismo to učinili, potreban nam je **generativni model** koji može generirati slike na temelju zadanog vektora. Jedan se takav model zove [VQGAN](https://compvis.github.io/taming-transformers/) (generativna suparnička mreža s vektorskom kvantizacijom).
 
-Glavne ideje VQGAN-a koje ga razlikuju od običnog [GAN-a](../../4-ComputerVision/10-GANs/README.md) su sljedeće:
-* Korištenje autoregresivne arhitekture transformera za generiranje sekvence vizualnih dijelova bogatih kontekstom koji čine sliku. Ti vizualni dijelovi se uče pomoću [CNN-a](../../4-ComputerVision/07-ConvNets/README.md).
-* Korištenje diskriminatora podslika koji detektira jesu li dijelovi slike "stvarni" ili "lažni" (za razliku od pristupa "sve ili ništa" u tradicionalnim GAN-ovima).
+Pristup VQGAN kombinira konvolucijski koder i dekoder slika s naučenom **knjigom kodova**, zbirkom dijelova slika koji se mogu ponovno koristiti. Tijekom treniranja, **diskriminator** temeljen na izrescima pomaže dekoderu stvarati realistične detalje. Diskriminator je mreža koja procjenjuje izgleda li svaki izrezak slike stvarno. Autoregresijski transformer zatim uči predviđati nizove unosa iz knjige kodova, čime izvorni rad generira nove slike. Zasebna optimizacija vođena CLIP-om može koristiti dekoder bez uzorkovanja iz tog transformera.
 
-Više o VQGAN-u saznajte na web stranici [Taming Transformers](https://compvis.github.io/taming-transformers/).
+Saznajte više o VQGAN-u na [mrežnoj stranici Taming Transformers](https://compvis.github.io/taming-transformers/) .
 
-Jedna od važnih razlika između VQGAN-a i tradicionalnog GAN-a je ta što potonji može proizvesti pristojnu sliku iz bilo kojeg ulaznog vektora, dok VQGAN vjerojatno neće proizvesti koherentnu sliku. Stoga je potrebno dodatno usmjeriti proces stvaranja slike, a to se može učiniti pomoću CLIP-a.
+Ni VQGAN ni uobičajeni GAN ne jamče koherentnu sliku za svaki unos. Navođenje pomoću CLIP-a omogućuje usmjeravanje generiranja prema tekstualnom opisu, ali ne jamči da će mu rezultat odgovarati.
 
-![VQGAN+CLIP Arhitektura](../../../../../translated_images/hr/vqgan.5027fe05051dfa31.webp)
+![Generator stvara sliku koju CLIP uspoređuje s tekstualnim upitom; usporedba usmjerava optimizaciju](../../../../../translated_images/hr/vqgan.5027fe05051dfa31.webp)
 
-Za generiranje slike koja odgovara tekstualnom upitu, počinjemo s nekim nasumičnim vektorskim kodiranjem koje se prosljeđuje kroz VQGAN kako bi se proizvela slika. Zatim se CLIP koristi za stvaranje funkcije gubitka koja pokazuje koliko dobro slika odgovara tekstualnom upitu. Cilj je minimizirati taj gubitak koristeći backpropagation za prilagodbu parametara ulaznog vektora.
+Da bismo generirali sliku koja odgovara tekstualnom upitu, počinjemo s nasumičnim vektorom kodiranja koji se propušta kroz VQGAN kako bi se dobila slika. Zatim CLIP izračunava funkciju gubitka koja pokazuje koliko slika odgovara tekstualnom upitu. Cilj je potom minimizirati taj gubitak, koristeći povratno prostiranje za prilagodbu parametara ulaznog vektora.
 
-Odlična biblioteka koja implementira VQGAN+CLIP je [Pixray](http://github.com/pixray/pixray).
+Biblioteka koja je implementirala VQGAN+CLIP zvala se [Pixray](https://github.com/pixray/pixray). Njezina se glavna grana nije mijenjala od 2022., stoga je smatrajte povijesnim primjerom, a ne alatom za početak rada.
 
-![Slika generirana Pixrayem](../../../../../translated_images/hr/a_closeup_watercolor_portrait_of_young_male_teacher_of_literature_with_a_book.2384968e9db8a0d0.webp) |  ![Slika generirana Pixrayem](../../../../../translated_images/hr/a_closeup_oil_portrait_of_young_female_teacher_of_computer_science_with_a_computer.e0b6495f210a4390.webp) | ![Slika generirana Pixrayem](../../../../../translated_images/hr/a_closeup_oil_portrait_of_old_male_teacher_of_math.5362e67aa7fc2683.webp)
+![Slika koju je izradio Pixray](../../../../../translated_images/hr/a_closeup_watercolor_portrait_of_young_male_teacher_of_literature_with_a_book.2384968e9db8a0d0.webp) |  ![Slika koju je izradio Pixray](../../../../../translated_images/hr/a_closeup_oil_portrait_of_young_female_teacher_of_computer_science_with_a_computer.e0b6495f210a4390.webp) | ![Slika koju je izradio Pixray](../../../../../translated_images/hr/a_closeup_oil_portrait_of_old_male_teacher_of_math.5362e67aa7fc2683.webp)
 ----|----|----
-Slika generirana iz upita *bliski akvarelni portret mladog učitelja književnosti s knjigom* | Slika generirana iz upita *bliski uljani portret mlade učiteljice računalnih znanosti s računalom* | Slika generirana iz upita *bliski uljani portret starijeg učitelja matematike ispred ploče*
+Slika generirana prema upitu *akvarelni portret izbliza mladog učitelja književnosti s knjigom* | Slika generirana prema upitu *uljni portret izbliza mlade učiteljice informatike s računalom* | Slika generirana prema upitu *uljni portret izbliza starijeg učitelja matematike ispred školske ploče*
 
-> Slike iz kolekcije **Umjetni učitelji** autora [Dmitry Soshnikov](http://soshnikov.com)
+> Slike iz zbirke **Umjetni učitelji** koju je sastavio [Dmitry Soshnikov](http://soshnikov.com)
 
-## DALL-E
-### [DALL-E 1](https://openai.com/research/dall-e)
-DALL-E je verzija GPT-3 trenirana za generiranje slika iz tekstualnih upita. Trenirana je s 12 milijardi parametara.
+## DALL·E (povučen) i ono što ga je zamijenilo
 
-Za razliku od CLIP-a, DALL-E prima tekst i sliku kao jedinstveni niz tokena za slike i tekst. Stoga, iz više upita možete generirati slike na temelju teksta.
+DALL·E je bila prva široko poznata obitelj modela OpenAI-ja za pretvaranje teksta u sliku. Model je **povučen**, pa ga danas ne možete pokrenuti. Ipak ga vrijedi poznavati kao povijesni primjer jer su dvije verzije koristile dvije različite ideje.
 
-### [DALL-E 2](https://openai.com/dall-e-2)
-Glavna razlika između DALL-E 1 i 2 je ta što DALL-E 2 generira realističnije slike i umjetnička djela.
+* **DALL·E 1** ([objavi](https://openai.com/index/dall-e/)) bila je verzija GPT-3 s 12 milijardi parametara. Čitala je tekst i sliku kao jedan niz tokena pa je tekstualni upit mogla nastaviti tokenima slike.
+* **DALL·E 2** ([objavi](https://openai.com/index/dall-e-2/)) koristio je **difuzijski model** vođen CLIP-ovim ugradnjama slika, umjesto jednim nizom tokena. Difuzijski model počinje s nasumičnim šumom i postupno ga uklanja. Pogledajte [istraživački opis autora](https://openai.com/index/hierarchical-text-conditional-image-generation-with-clip-latents/).
 
-Primjeri generiranja slika s DALL-E:
-![Slika generirana Pixrayem](../../../../../translated_images/hr/DALL·E%202023-06-20%2015.56.56%20-%20a%20closeup%20watercolor%20portrait%20of%20young%20male%20teacher%20of%20literature%20with%20a%20book.6c235e8271d9ed10ce985d86aeb241a58518958647973af136912116b9518fce.png) |  ![Slika generirana Pixrayem](../../../../../translated_images/hr/DALL·E%202023-06-20%2015.57.43%20-%20a%20closeup%20oil%20portrait%20of%20young%20female%20teacher%20of%20computer%20science%20with%20a%20computer.f21dc4166340b6c8b4d1cb57efd1e22127407f9b28c9ac7afe11344065369e64.png) | ![Slika generirana Pixrayem](../../../../../translated_images/hr/DALL·E%202023-06-20%2015.58.42%20-%20%20a%20closeup%20oil%20portrait%20of%20old%20male%20teacher%20of%20mathematics%20in%20front%20of%20blackboard.d331c2dfbdc3f7c46aa65c0809066f5e7ed4b49609cd259852e760df21051e4a.png)
+OpenAI-jeva [stranica o zastarijevanju](https://developers.openai.com/api/docs/deprecations) (pročitana 2026-12-11) navodi `dall-e-2` i `dall-e-3` s datumom gašenja 12. svibnja 2026. te kao zamjenu upućuje na svoj vodič za generiranje slika. Na stranici Microsoft Learn s [popisom modela koji se izravno prodaju putem Azurea](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) (pročitanoj 2026-12-11) više se ne navodi nijedan model DALL·E. Nismo uspjeli potvrditi kada je DALL·E 1 prestao biti dostupan.
+
+### Današnji modeli za pretvaranje teksta u sliku
+
+U okruženju Microsoft Foundry modeli za pretvaranje teksta u sliku danas uglavnom dolaze iz dviju obitelji: OpenAI-jevi modeli **gpt-image** i Microsoftovi modeli **MAI-Image** . Na gore navedenoj stranici Learn navedeni su modeli gpt-image, a neobavezni laboratorij za [modele MAI za slike](../../4-ComputerVision/X1-MAIVision/README.md) koristi API MAI-Image.
+
+Po čemu se razlikuju od pristupa iz 2021. i 2022.? Difuzija, ideja na kojoj se temeljio DALL·E 2, danas je uobičajena osnova generatora slika, a Microsoft opisuje MAI-Image 2.7 kao model temeljen na difuziji u svojoj [kartici modela](https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf) (PDF koji smo pregledali datiran je u studeni 2026.). Nismo pronašli usporediv opis arhitekture za modele gpt-image, pa ne iznosimo takvu tvrdnju. Lakše je provjeriti dvije praktične razlike: trenutačni modeli mogu i **uređivati** sliku koju im zadate, a pozivate ih kao hostanu uslugu putem vlastite implementacije, umjesto da sami pokrećete model.
+
+Nazivi modela i datumi brzo se mijenjaju, pa je ova tablica trenutačni prikaz, a ne preporuka. Prije korištenja bilo kojeg modela provjerite [raspored povlačenja modela u okruženju Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) .
+
+**Modeli za generiranje slika u prosincu 2026.** (Microsoft Learn, pročitano 2026-12-11)
+
+| Model | Faza | Datum povlačenja |
+|---|---|---|
+| gpt-image-1 | pretpregled | 2026-10-28 (već povučen) |
+| gpt-image-1-mini | opća dostupnost | 2027-04-07 |
+| gpt-image-1.5 | opća dostupnost | 2027-06-16 |
+| gpt-image-2 | opća dostupnost | 2027-10-21 |
+| gpt-image-2.5-flare | opća dostupnost | 2027-09-09 |
+| gpt-image-2.5-sunburst | opća dostupnost | 2027-09-09 |
+| MAI-Image-2.6 i 2.6-Flash | opća dostupnost u rasporedu povlačenja, pretpregled na stranici s modelima | 2027-05-01 |
+| MAI-Image-2.7 i 2.7-Flash | pretpregled | nije navedeno |
+
+Datumi za vlastiti API OpenAI-ja mogu se razlikovati od datuma za Azure. Primjerice, OpenAI-jeva stranica o zastarijevanju navodi `gpt-image-2` s datumom gašenja 10. veljače 2027., koji je raniji od gore navedenog datuma za Azure. Uvijek provjerite platformu koju ćete koristiti. Nismo uspjeli potvrditi ni jesu li svi modeli dostupni novim korisnicima ili je potrebna registracija; Microsoftova [stranica o ograničenom pristupu](https://learn.microsoft.com/azure/foundry/responsible-ai/openai/limited-access) navodi da je registracija potrebna samo za modele označene kao modeli s ograničenim pristupom.
+
+### Pretvaranje teksta u video
+
+Modeli mogu generirati i kratke videozapise iz teksta. Najpoznatiji je OpenAI-jev Sora. OpenAI-jev [članak pomoći](https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation) (pročitan 2026-12-11) navodi da su web-verzija i aplikacija Sora ukinute 26. travnja 2026., a API Sora 24. rujna 2026. Na istoj stranici o zastarijevanju navodi se `sora-2` bez izravne zamjene. Ipak, na stranici s modelima Microsoft Learn još je istoga dana bio opisan `sora-2` kao „u pretpregledu”, a datum njegova gašenja na Azureu nismo uspjeli provjeriti. Budući da se izvori ne slažu, ova lekcija ne koristi niti preporučuje video model.
+
+## Slike iz 2023.
+
+Ove su tri slike izrađene u lipnju 2023. pomoću DALL·E 2, koji je sada povučen. Pokazuju što su generatori slika tada mogli; ako želite ponoviti eksperiment, upotrijebite aktualni model.
+
+![Akvarelni portret izbliza mladog učitelja književnosti koji drži knjigu](../../../../../translated_images/hr/DALL·E%202023-06-20%2015.56.56%20-%20a%20closeup%20watercolor%20portrait%20of%20young%20male%20teacher%20of%20literature%20with%20a%20book.6c235e8271d9ed10.webp) |  ![Uljni portret izbliza mlade učiteljice informatike s računalom](../../../../../translated_images/hr/DALL·E%202023-06-20%2015.57.43%20-%20a%20closeup%20oil%20portrait%20of%20young%20female%20teacher%20of%20computer%20science%20with%20a%20computer.f21dc4166340b6c8.webp) | ![Uljni portret starijeg učitelja matematike koji stoji ispred školske ploče](../../../../../translated_images/hr/DALL·E%202023-06-20%2015.58.42%20-%20%20a%20closeup%20oil%20portrait%20of%20old%20male%20teacher%20of%20mathematics%20in%20front%20of%20blackboard.d331c2dfbdc3f7c4.webp)
 ----|----|----
-Slika generirana iz upita *bliski akvarelni portret mladog učitelja književnosti s knjigom* | Slika generirana iz upita *bliski uljani portret mlade učiteljice računalnih znanosti s računalom* | Slika generirana iz upita *bliski uljani portret starijeg učitelja matematike ispred ploče*
+Lipanj 2023., DALL·E 2 (povučen). Upit: *akvarelni portret izbliza mladog učitelja književnosti s knjigom* | Lipanj 2023., DALL·E 2 (povučen). Upit: *uljni portret izbliza mlade učiteljice informatike s računalom* | Lipanj 2023., DALL·E 2 (povučen). Upit: *uljni portret izbliza starijeg učitelja matematike ispred školske ploče*
 
-## Reference
+Generirane slike mogu odražavati pristranosti u podacima za treniranje ili pogrešno prikazivati ljude i detalje. Procijenite jesu li rezultati prikladni za namjeravanu upotrebu, obavijestite ljude kada je slika generirana umjetnom inteligencijom i nemojte generirani sadržaj smatrati dokazom.
 
-* VQGAN rad: [Taming Transformers for High-Resolution Image Synthesis](https://compvis.github.io/taming-transformers/paper/paper.pdf)
-* CLIP rad: [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/pdf/2103.00020.pdf)
+## Isprobavanje hostanog modela za pretvaranje teksta u sliku
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+Ako želite generirati i uređivati slike pomoću aktualnog hostanog modela, pogledajte neobavezni laboratorij za [modele MAI za slike](../../4-ComputerVision/X1-MAIVision/README.md). Potreban je račun za Azure, svaka se slika naplaćuje, a 2026-12-11 uživo je testiran jedan model.
+
+## Literatura
+
+* Rad o VQGAN-u: [Taming Transformers za sintezu slika visoke razlučivosti](https://compvis.github.io/taming-transformers/paper/paper.pdf)
+* Rad o CLIP-u: [Učenje prenosivih vizualnih modela iz nadzora prirodnim jezikom](https://arxiv.org/pdf/2103.00020.pdf)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

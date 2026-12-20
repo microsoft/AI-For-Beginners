@@ -1,8 +1,12 @@
-# Zadatak za NetLogo
+# Zadatak u NetLogu
 
-Odaberite jedan od modela iz NetLogo biblioteke i upotrijebite ga za simulaciju stvarne životne situacije što je moguće preciznije. Dobar primjer bio bi prilagoditi model Virus iz mape Alternative Visualizations kako bi pokazao kako se može koristiti za modeliranje širenja COVID-19. Možete li izraditi model koji oponaša stvarno širenje virusa?
+Uzmite jedan od modela iz NetLogoove biblioteke i upotrijebite ga za istraživanje situacije iz stvarnog života. Na primjer, otvorite **Virus** model (u biblioteci modela, u odjeljku *Biologija*) i prilagodite ga kako biste istražili kako promjena učestalosti kontakata utječe na simulirano širenje zaraze. Objasnite što vaš model pretpostavlja, a što izostavlja. Jednostavna simulacija nije pouzdano predviđanje stvarne epidemije.
 
-Pokažite svoj rad tako što ćete spremiti kopiju i izraditi video demonstraciju u kojoj objašnjavate kako je model povezan sa stvarnom situacijom.
+Spremite kopiju i objasnite kako se model odnosi na situaciju iz stvarnog svijeta. Možete izraditi videozapis s titlovima koji prikazuje demonstraciju ili ponuditi pristupačan pisani vodič s prikazima zaslona i opisima.
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

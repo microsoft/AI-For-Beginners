@@ -1,38 +1,38 @@
-# Primjeri Prikladni Za Početnike u AI
+# Primjeri umjetne inteligencije za početnike
 
-Dobro došli! Ovaj direktorij sadrži jednostavne, samostalne primjere koji vam pomažu započeti s AI i strojnim učenjem. Svaki primjer je dizajniran da bude prikladan za početnike s detaljnim komentarima i korak-po-korak objašnjenjima.
+Dobro došli! Ovaj direktorij sadrži jednostavne, samostalne primjere koji će vam pomoći da započnete s umjetnom inteligencijom i strojnim učenjem. Svaki je primjer prilagođen početnicima te uključuje detaljne komentare i objašnjenja korak po korak.
 
-## 📚 Pregled Primjera
+## 📚 Pregled primjera
 
 | Primjer | Opis | Težina | Preduvjeti |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Vaš prvi AI program - jednostavno prepoznavanje obrazaca | ⭐ Početnik | Osnove Pythona |
-| [Simple Neural Network](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Izgradite neuronsku mrežu iz temelja | ⭐⭐ Početnik+ | Python, osnovna matematika |
-| [Image Classifier](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Klasificirajte slike pomoću unaprijed istreniranog modela | ⭐⭐ Početnik+ | Python, numpy |
-| [Text Sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analizirajte sentiment teksta (pozitivan/negativan) | ⭐⭐ Početnik+ | Python |
+| [Pozdrav, AI svijete](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | Vaš prvi program umjetne inteligencije – jednostavno prepoznavanje uzoraka | ⭐ Početnik | Osnove Pythona |
+| [Jednostavna neuronska mreža](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Izradite neuronsku mrežu od nule | ⭐⭐ Početnik+ | Python, osnovna matematika |
+| [Klasifikator slika](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Klasificirajte slike unaprijed treniranim modelom | ⭐⭐ Početnik+ | Python, numpy |
+| [Sentiment teksta](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analizirajte sentiment teksta (pozitivan/negativan) | ⭐⭐ Početnik+ | Python |
 
-## 🚀 Početak
+## 🚀 Početak rada
 
 ### Preduvjeti
 
-Provjerite imate li instaliran Python (preporučeno verzija 3.8 ili novija). Instalirajte potrebne pakete:
+Provjerite je li Python instaliran (preporučuje se verzija 3.8 ili novija). Instalirajte potrebne pakete:
 
 ```bash
-# Za Python skripte
+# For Python scripts
 pip install numpy
 
-# Za Jupyter bilježnice (klasifikator slika)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
-Ili koristite conda okruženje iz glavnog kurikuluma:
+Ili upotrijebite conda okruženje iz glavnog kurikuluma:
 
 ```bash
 conda env create --name ai4beg --file ../environment.yml
 conda activate ai4beg
 ```
 
-### Pokretanje Primjera
+### Pokretanje primjera
 
 **Za Python skripte (.py datoteke):**
 ```bash
@@ -44,40 +44,40 @@ python 01-hello-ai-world.py
 jupyter notebook 03-image-classifier.ipynb
 ```
 
-## 📖 Put Učenja
+## 📖 Plan učenja
 
-Preporučujemo da slijedite primjere redom:
+Preporučujemo da primjere prolazite redom:
 
-1. **Započnite s "Hello AI World"** - Naučite osnove prepoznavanja obrazaca
-2. **Izgradite Jednostavnu Neuronsku Mrežu** - Razumite kako neuronske mreže funkcioniraju
-3. **Isprobajte Image Classifier** - Pogledajte AI u akciji s pravim slikama
-4. **Analizirajte Sentiment Teksta** - Istražite obradu prirodnog jezika
+1. **Započnite s "Pozdrav, AI svijete"** - Naučite osnove prepoznavanja uzoraka
+2. **Izradite jednostavnu neuronsku mrežu** - Shvatite kako neuronske mreže funkcioniraju
+3. **Isprobajte klasifikator slika** - Pogledajte umjetnu inteligenciju na djelu uz stvarne slike
+4. **Analizirajte sentiment teksta** - Istražite obradu prirodnog jezika
 
-## 💡 Savjeti za Početnike
+## 💡 Savjeti za početnike
 
-- **Pažljivo čitajte komentare u kodu** - Oni objašnjavaju što koja linija radi
-- **Eksperimentirajte!** - Pokušajte mijenjati vrijednosti i vidjeti što se događa
-- **Ne brinite ako ne razumijete sve odmah** - Učenje zahtijeva vrijeme
-- **Postavljajte pitanja** - Koristite [Discussion board](https://github.com/microsoft/AI-For-Beginners/discussions)
+- **Pažljivo pročitajte komentare u kodu** - Objašnjavaju što radi svaki redak
+- **Eksperimentirajte!** - Pokušajte mijenjati vrijednosti i promatrajte što će se dogoditi
+- **Ne brinite ako ne razumijete sve** - Za učenje je potrebno vrijeme
+- **Postavljajte pitanja** - Upotrijebite [forum za raspravu](https://github.com/microsoft/AI-For-Beginners/discussions)
 
-## 🔗 Sljedeći Koraci
+## 🔗 Sljedeći koraci
 
-Nakon što završite ove primjere, istražite cijeli kurikulum:
-- [Uvod u AI](../lessons/1-Intro/README.md)
-- [Neuronske Mreže](../lessons/3-NeuralNetworks/README.md)
-- [Računalni Vid](../lessons/4-ComputerVision/README.md)
-- [Obrada Prirodnog Jezika](../lessons/5-NLP/README.md)
+Nakon što prođete ove primjere, istražite cijeli kurikulum:
+- [Uvod u umjetnu inteligenciju](../lessons/1-Intro/README.md)
+- [Neuronske mreže](../lessons/3-NeuralNetworks/README.md)
+- [Računalni vid](../lessons/4-ComputerVision/README.md)
+- [Obrada prirodnog jezika](../lessons/5-NLP/README.md)
 
-## 🤝 Sudjelovanje
+## 🤝 Doprinos
 
-Jesu li vam ovi primjeri pomogli? Pomozite nam ih poboljšati:
+Jesu li vam ovi primjeri bili korisni? Pomozite nam da ih poboljšamo:
 - Prijavite probleme ili predložite poboljšanja
-- Dodajte više primjera za početnike
+- Dodajte još primjera za početnike
 - Poboljšajte dokumentaciju i komentare
 
 ---
 
-*Zapamtite: Svaki stručnjak nekada je bio početnik. Sretno u učenju! 🎓*
+*Zapamtite: svaki stručnjak nekoć je bio početnik. Sretno u učenju! 🎓*
 
 ---
 

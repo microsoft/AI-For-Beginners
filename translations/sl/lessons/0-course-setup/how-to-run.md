@@ -1,21 +1,25 @@
 # Kako zagnati kodo
 
-Ta učni načrt vsebuje veliko izvajalnih primerov in laboratorijskih vaj, ki jih boste želeli zagnati. Za to potrebujete sposobnost izvajanja Python kode v Jupyter zvezkih, ki so priloženi temu učnemu načrtu. Za zagon kode imate več možnosti:
+Ta učni načrt vsebuje veliko primerov in vaj z izvedljivo kodo, ki jih boste verjetno želeli zagnati. Za to morate imeti možnost izvajanja kode Python v zvezkih Jupyter, ki so del tega učnega načrta. Kodo lahko zaženete na več načinov:
 
-## Zagon lokalno na vašem računalniku
+## Lokalni zagon v računalniku
 
-Za zagon kode lokalno na vašem računalniku potrebujete nameščen Python. Ena izmed priporočil je namestitev **[miniconda](https://conda.io/en/latest/miniconda.html)** - to je dokaj lahka namestitev, ki podpira upravljalnik paketov `conda` za različna Python **virtualna okolja**.
+Za lokalni zagon kode v računalniku potrebujete nameščen Python. Priporočamo namestitev **[miniconda](https://conda.io/en/latest/miniconda.html)** – gre za razmeroma lahko namestitev, ki podpira `conda` upravitelja paketov za različna okolja Python **virtualna okolja**.
 
-Ko namestite minicondo, klonirajte repozitorij in ustvarite virtualno okolje za uporabo v tem tečaju:
+Ko namestite miniconda, klonirajte repozitorij in ustvarite virtualno okolje za ta tečaj:
 
 ```bash
-git clone http://github.com/microsoft/ai-for-beginners
+git clone https://github.com/microsoft/ai-for-beginners
 cd ai-for-beginners
 conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-> **Opomba za Windows**: Če ustvarjanje okolja spodleti med nameščanjem `gdk-pixbuf` z `UnicodeDecodeError`, ki omenja `gbk` kodočenje, omogočite UTF-8 način v Pythonu v vaši terminalski lupini in poskusite znova. Uporabite sintakso za terminal, ki ga uporabljate:
+Tečaj uporablja TensorFlow 2.21 z NumPy 1.26, SciPy 1.13 in pandas 2.2.2. Datoteka `environment.yml` določa Python 3.12, okolje Binder pa uporablja različico 3.11. Če namesto tega ustvarite svoje okolje, uporabite Python 3.11 ali 3.12, da boste lahko skupaj namestili celoten nabor zaklenjenih paketov.
+
+Nekaj lekcij je bilo napisanih za druge različice TensorFlowa ali PyTorcha, kar je v nekaj primerih navedeno v datoteki README ali zvezku. Pred namestitvijo dodatnih paketov preberite morebitno takšno opombo. Če lekcija zahteva druge različice, zanjo ustvarite ločeno okolje namesto nadgrajevanja paketov v `ai4beg`.
+
+> **Opomba za Windows**: Če ustvarjanje okolja ne uspe med nameščanjem `gdk-pixbuf` z `UnicodeDecodeError` ki omenja `gbk` kodek, v terminalu omogočite način UTF-8 za Python in poskusite znova. Uporabite sintakso za terminal, ki ga uporabljate:
 >
 > **PowerShell:**
 >
@@ -24,7 +28,7 @@ conda activate ai4beg
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> **Ukazni poziv (`cmd.exe`) ali Anaconda poziv:**
+> **Ukazni poziv (`cmd.exe`) ali Anaconda Prompt:**
 >
 > ```cmd
 > set PYTHONUTF8=1
@@ -38,60 +42,78 @@ conda activate ai4beg
 > conda env create --name ai4beg --file .devcontainer/environment.yml
 > ```
 >
-> Če je neuspešen poskus pustil za sabo `ai4beg` okolje, ga deaktivirajte in odstranite, preden poskusite znova. Najprej uporabite `conda deactivate`, kadar je okolje aktivno:
+> Če je po neuspelem poskusu ostalo `ai4beg` okolje, ga pred ponovnim poskusom deaktivirajte in odstranite. Če je okolje aktivno, najprej uporabite `conda deactivate` :
 >
 > ```text
 > conda deactivate
 > conda env remove --name ai4beg
 > ```
 
-### Uporaba Visual Studio Code z Python razširitvijo
+### Uporaba Visual Studio Code z razširitvijo Python
 
-Ta učni načrt je najbolje uporabljati tako, da ga odprete v [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) z [Python razširitvijo](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste).
+Odprite učni načrt v [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) z [razširitvijo Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) in [razširitvijo Jupyter](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-> **Opomba**: Ko klonirate in odprete imenik v VS Code, vam bo samodejno predlagal namestitev Python razširitev. Prav tako boste morali namestiti minicondo, kot je opisano zgoraj.
+Odprite zvezek in v zgornjem desnem kotu kliknite **Izberi jedro** , da izberete
+svoje `ai4beg` okolje. Jedro je proces Python, ki izvaja celice zvezka
+; z izbiro pravilnega jedra omogočite uporabo nameščenih paketov.
+Če okolje ni prikazano, si oglejte [vodnik za zvezke v VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) .
 
-> **Opomba**: Če vam VS Code predlaga ponovno odpiranje repozitorija v vsebniku, to zavrnite, da boste uporabljali lokalno namestitev Pythona.
+> **Opomba**: Če vam VS Code predlaga, da znova odprete repozitorij v vsebniku, to zavrnite, če želite uporabljati lokalno namestitev Pythona. 
 
-### Uporaba Jupyter v brskalniku
+### Uporaba Jupyterja v brskalniku
 
-Jupyter okolje lahko uporabite tudi iz brskalnika na vašem računalniku. Tako klasični Jupyter kot JupyterHub nudita priročno razvojno okolje z avtomatskim dopolnjevanjem, poudarjanjem kode itd.
+Jupyter Notebook ali JupyterLab lahko uporabljate tudi v brskalniku v svojem računalniku.
+Oba ponujata interaktivno okolje za urejanje in izvajanje celic zvezka.
 
-Za zagon Jupyter lokalno pojdite v imenik tečaja in izvedite:
+Če želite Jupyter zagnati lokalno, aktivirajte okolje z `conda activate ai4beg`, pojdite v imenik tečaja in zaženite:
 
 ```bash
 jupyter notebook
 ```
 ali
 ```bash
-jupyterhub
+jupyter lab
 ```
-Nato lahko odprete katerokoli od `.ipynb` datotek, jih odprete in začnete z delom.
+Nato se lahko pomaknete do katere koli od `.ipynb` datotek, jih odprete in začnete delati.
+
+Pri preverjanju primera zaženite celice od zgoraj navzdol v novem jedru. Stari izpisi ne pokažejo, ali se trenutna koda izvaja. Pred zagonom preglejte kodo in ne odpirajte zvezkov ali prenesenih modelov iz virov, ki jim ne zaupate.
+
+> **Za sodelavce**: za preizkušanje zvezkov in beleženje rezultatov si oglejte [vodnik za izvajanje zvezkov](../../etc/notebook-tests/README.md).
 
 ### Zagon v vsebniku
 
-Ena alternativa namestitvi Pythona je zagon kode v vsebniku. Ker naš repozitorij vsebuje posebno `.devcontainer` mapo, ki vsebuje navodila za gradnjo vsebnika za ta repozitorij, VS Code omogoča ponovno odprtje kode v vsebniku. To zahteva namestitev Dockerja in je bolj kompleksno, zato to priporočamo bolj izkušenim uporabnikom.
+Druga možnost namestitvi Pythona je zagon kode v vsebniku. Ker naš repozitorij vsebuje posebno `.devcontainer` mapo z navodili za izdelavo vsebnika za ta repozitorij, VS Code ponuja možnost, da kodo znova odprete v vsebniku. Za to je treba namestiti Docker, poleg tega pa je postopek bolj zapleten, zato to možnost priporočamo izkušenejšim uporabnikom.
 
 ## Zagon v oblaku
 
-Če ne želite namestiti Pythona lokalno in imate dostop do oblačnih virov, je dobra alternativa zagon kode v oblaku. Obstaja več načinov, kako to storiti:
+Če Pythona ne želite namestiti lokalno in imate dostop do nekaterih virov v oblaku, je dobra alternativa zagon kode v oblaku. To lahko storite na več načinov:
 
-* Uporaba **[GitHub Codespaces](https://github.com/features/codespaces)**, ki je virtualno okolje, ustvarjeno za vas na GitHubu, dostopno preko VS Code brskalniškega vmesnika. Če imate dostop do Codespaces, lahko preprosto kliknete gumb **Code** v repozitoriju, začnete codespace in hitro začnete z delom.
-* Uporaba **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) ponuja brezplačne računalniške vire v oblaku, da lahko preizkusite kodo na GitHubu. Na uvodni strani je gumb za odprtje repozitorija v Binderju - to vas hitro pripelje do Binder strani, ki bo zgradila osnovni vsebnik in brezhibno zagnala Jupyter spletni vmesnik.
+* Uporaba **[GitHub Codespaces](https://github.com/features/codespaces)**, ki je navidezno okolje, ustvarjeno za vas v GitHubu in dostopno prek brskalniškega vmesnika VS Code. Če imate dostop do Codespaces, preprosto kliknite gumb **Code** v repozitoriju, zaženite codespace in lahko boste takoj začeli.
+* Uporaba **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) ponuja brezplačne računalniške vire v oblaku, s katerimi lahko preizkušate kodo v GitHubu. Na naslovni strani je gumb za odpiranje repozitorija v Binderju – ta vas bo hitro preusmeril na spletno mesto Binder, kjer se bo v ozadju zgradil vsebnik in za vas nemoteno zagnal spletni vmesnik Jupyter.
 
-> **Opomba**: Da bi preprečili zlorabe, ima Binder blokiran dostop do nekaterih spletnih virov. To lahko prepreči delovanje nekaterih delov kode, ki pridobivajo modele in/ali podatkovne zbirke z javnega interneta. Morda boste morali poiskati rešitve. Prav tako so računalniški viri, ki jih nudi Binder, dokaj osnovni, zato bo učenje počasno, še posebej v poznejših, bolj zahtevnih lekcijah.
+> **Opomba**: Binder blokira dostop do nekaterih spletnih virov, zato zvezki, ki prenašajo modele ali nabore podatkov, tam morda ne bodo delovali. Namesto obhajanja omejitev uporabite združljivo lokalno okolje ali storitev v oblaku, do katere imate dostop. Binder ima tudi omejene računalniške vire, zato je lahko učenje v poznejših lekcijah počasno.
 
-## Zagon v oblaku z GPU-jem
+## Zagon v oblaku z grafičnim procesorjem
 
-Nekatere poznejše lekcije v tem učnem načrtu bi zelo koristile GPU podporo. Na primer, učenje modela je lahko sicer zelo počasno. Na voljo imate nekaj možnosti, še posebej če imate dostop do oblaka preko [Azure za študente](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste) ali preko vaše institucije:
+Nekaterim poznejšim lekcijam v tem učnem načrtu bi zelo koristila podpora grafičnemu procesorju. Učenje modelov je lahko brez nje na primer izjemno počasno. Na voljo je nekaj možnosti, zlasti če imate dostop do oblaka prek [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste), ali prek svoje ustanove:
 
-* Ustvarite [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) in se povežite nanjo preko Jupyterja. Na stroj lahko neposredno klonirate repozitorij in začnete z učenjem. NC-serija VM-jev ima podporo za GPU.
+* Ustvarite [navidezni računalnik za podatkovno znanost](https://azure.microsoft.com/products/virtual-machines/data-science-virtual-machines/?WT.mc_id=academic-77998-cacaste) in se povežite z njim prek Jupyterja. Nato lahko klonirate repozitorij neposredno v računalnik in začnete z učenjem. Navidezni računalniki serije NC podpirajo GPU.
 
-> **Opomba**: Nekatere naročnine, vključno z Azure za študente, ne nudijo podpore za GPU takoj. Morda boste morali zahtevati dodatna GPU jedra s tehnično podporo.
+> **Opomba**: Nekatere naročnine, vključno z Azure for Students, privzeto ne podpirajo GPU. Morda boste morali z zahtevo za tehnično podporo zaprositi za dodatna jedra GPU.
 
-* Ustvarite [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) in nato uporabite funkcijo Notebook tam. [Ta video](https://azure-for-academics.github.io/quickstart/azureml-papers/) prikazuje, kako klonirati repozitorij v Azure ML notebook in ga začeti uporabljati.
+* Ustvarite [delovni prostor Azure Machine Learning](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) in tam uporabite funkcijo zvezkov. [Ta videoposnetek](https://azure-for-academics.github.io/quickstart/azureml-papers/) prikazuje, kako klonirati repozitorij v zvezek Azure ML in ga začeti uporabljati.
 
-Lahko pa uporabite Google Colab, ki ima nekaj brezplačne GPU podpore, in tam naložite Jupyter zvezke za izvedbo enega za drugim.
+Uporabite lahko tudi Google Colab, ki ponuja nekaj brezplačne podpore za GPU, in vanj naložite zvezke Jupyter ter jih izvajate enega za drugim.
+
+**Preden se zanesete na GPU**
+
+* Razpoložljivost GPU je odvisna od vaše strojne opreme, omejitev storitve in naročnine. Preverite cene in po končanem delu ustavite računalniške vire v oblaku.
+* TensorFlow 2.11 in novejše različice ne morejo uporabljati GPU CUDA v izvornem okolju Windows. Uporabite WSL2 ali Linux oziroma izvajajte na CPU.
+* Upoštevajte [vodnik za namestitev TensorFlowa](https://www.tensorflow.org/install/pip) ali [izbirnik namestitve PyTorcha](https://pytorch.org/get-started/locally/) za svojo platformo. Ne mešajte različic paketov CUDA.
+
+## Izbirno: dodatki za jezikovne modele
+
+Kje se izvaja Jupyter in kje se izvaja jezikovni model, sta ločeni izbiri. Osnovni tečaj lahko opravite v svojem računalniku, ne da bi potrebovali račun Azure, naročnino ali ključ API za model. Če želite poleg lekcij preizkusiti še jezikovni model, sta na voljo dve izbirni možnosti: [Foundry Local](../X-Extras/X2-FoundryLocal/README.md) izvaja model v vašem računalniku, medtem ko [Microsoft Foundry](../X-Extras/X3-Foundry/README.md) uporablja namestitev modela v vaši naročnini Azure, kar je lahko plačljivo.
 
 ---
 

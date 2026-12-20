@@ -1,40 +1,48 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.7 BLOCK -->
+
 ## Varnost
 
-Microsoft jemlje varnost svojih programsko-opremskih izdelkov in storitev resno, kar vključuje vse repozitorije izvorne kode, ki jih upravljajo naše GitHub organizacije, med katerimi so [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin) in [naše GitHub organizacije](https://opensource.microsoft.com/).
+Microsoft resno jemlje varnost svojih programskih izdelkov in storitev, vključno z vso izvorno kodo v repozitorijih, ki jih upravlja prek svojih organizacij GitHub, med katere spadajo [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), in [naše organizacije GitHub](https://opensource.microsoft.com/).
 
-Če menite, da ste odkrili varnostno ranljivost v katerem koli repozitoriju v lasti Microsofta, ki ustreza [Microsoftovi definiciji varnostne ranljivosti](https://aka.ms/opensource/security/definition), nam to, prosimo, prijavite, kot je opisano spodaj.
+Če menite, da ste v katerem koli Microsoftovem repozitoriju odkrili varnostno ranljivost, ki ustreza [Microsoftovi opredelitvi varnostne ranljivosti](https://aka.ms/opensource/security/definition), nam jo prijavite na spodaj opisan način.
 
-## Prijava varnostnih težav
+## Prijavljanje varnostnih težav
 
-**Prosimo, ne prijavljajte varnostnih ranljivosti prek javnih GitHub težav.**
+**Varnostnih ranljivosti ne prijavljajte prek javnih težav na GitHubu.**
 
-Namesto tega jih prijavite Microsoftovemu centru za odzivanje na varnost (MSRC) na [https://msrc.microsoft.com/create-report](https://aka.ms/opensource/security/create-report).
+Namesto tega jih prijavite Microsoftovemu centru za odzivanje na varnostne incidente (MSRC) na [https://msrc.microsoft.com/create-report](https://aka.ms/opensource/security/create-report).
 
-Če želite prijavo oddati brez prijave, pošljite e-pošto na [secure@microsoft.com](mailto:secure@microsoft.com). Če je mogoče, šifrirajte svoje sporočilo z našim PGP ključem; prenesite ga s strani [Microsoft Security Response Center PGP Key](https://aka.ms/opensource/security/pgpkey).
+Če želite prijavo poslati brez prijave v račun, pišite na [secure@microsoft.com](mailto:secure@microsoft.com). Če je mogoče, šifrirajte sporočilo z našim ključem PGP; prenesete ga lahko s strani [s ključem PGP Microsoftovega centra za odzivanje na varnostne incidente](https://aka.ms/opensource/security/pgpkey).
 
-Odgovor bi morali prejeti v 24 urah. Če ga iz kakršnega koli razloga ne prejmete, nas ponovno kontaktirajte prek e-pošte, da zagotovite, da smo prejeli vaše prvotno sporočilo. Dodatne informacije najdete na [microsoft.com/msrc](https://aka.ms/opensource/security/msrc).
+Odgovor bi morali prejeti v 24 urah. Če ga iz kakršnega koli razloga ne prejmete, nam pišite in preverite, ali smo prejeli vaše prvotno sporočilo. Dodatne informacije so na voljo na [microsoft.com/msrc](https://aka.ms/opensource/security/msrc). 
 
-Prosimo, vključite spodaj navedene zahtevane informacije (kolikor jih lahko zagotovite), da nam pomagate bolje razumeti naravo in obseg možne težave:
+Vključite spodaj navedene zahtevane informacije (kolikor jih lahko navedete) da bomo lažje razumeli naravo in obseg morebitne težave:
 
-  * Vrsta težave (npr. prekoračitev medpomnilnika, SQL vbrizgavanje, skriptanje na strani odjemalca itd.)
-  * Polne poti do izvornih datotek, povezanih z manifestacijo težave
-  * Lokacija prizadete izvorne kode (oznaka/veja/commita ali neposredni URL)
-  * Kakršna koli posebna konfiguracija, potrebna za ponovitev težave
-  * Korak za korakom navodila za ponovitev težave
-  * Dokaz koncepta ali izkoriščevalna koda (če je mogoče)
-  * Vpliv težave, vključno s tem, kako bi napadalec lahko izkoristil težavo
+  * Vrsta težave (npr. prekoračitev medpomnilnika, vbrizgavanje SQL, skriptno izvajanje med spletnimi mesti itd.)
+  * Celotne poti do izvorne datotek(e) v zvezi z nastankom težave
+  * Mesto prizadete izvorne kode (oznake/veje/zapis ali neposredni URL)
+  * Morebitna posebna konfiguracija, potrebna za ponovitev težave
+  * Navodila po korakih za ponovitev težave
+  * Dokaz koncepta ali koda za izkoriščanje ranljivosti (če je mogoče)
+  * Vpliv težave, vključno s tem, kako bi lahko napadalec težavo izkoristil
 
-Te informacije nam bodo pomagale hitreje obravnavati vaše poročilo.
+Te informacije nam bodo pomagale hitreje oceniti vaše poročilo.
 
-Če poročate v okviru programa za nagrade za napake, lahko bolj popolna poročila prispevajo k višji nagradi. Prosimo, obiščite našo stran [Microsoft Bug Bounty Program](https://aka.ms/opensource/security/bounty) za več podrobnosti o naših aktivnih programih.
+Če prijavo oddajate v okviru programa za nagrade za odpravljanje napak, lahko podrobnejša poročila prispevajo k višji nagradi. Obiščite našo stran [Microsoftov program za nagrade za odpravljanje napak](https://aka.ms/opensource/security/bounty) za več podrobnosti o naših aktivnih programih.
 
 ## Prednostni jeziki
 
-Zaželeno je, da so vsa sporočila v angleščini.
+Želimo, da vsa komunikacija poteka v angleščini.
 
-## Politika
+## Pravilnik
 
-Microsoft sledi načelu [usklajenega razkritja ranljivosti](https://aka.ms/opensource/security/cvd).
+Microsoft sledi načelu [usklajenega razkrivanja ranljivosti](https://aka.ms/opensource/security/cvd).
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

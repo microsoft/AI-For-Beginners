@@ -1,24 +1,24 @@
-Priznanje-avtorstva-Deljenje pod enakimi pogoji 4.0 Mednarodna
+Priznanje avtorstva-Deljenje pod enakimi pogoji 4.0 Mednarodna
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") ni odvetniška pisarna in
-ne nudi pravnih storitev ali pravnih nasvetov. Razširjanje
-javnih licenc Creative Commons ne ustvarja odnosa odvetnik-stranka ali
-drugega odnosa. Creative Commons svoje licence in povezane
-informacije zagotavlja "takšne, kot so". Creative Commons ne daje
-nobenih jamstev glede svojih licenc, katerega koli gradiva, licenciranega pod njihovimi
-pogoji, ali katere koli povezane informacije. Creative Commons
-odklanja vso odgovornost za škodo, ki izhaja iz njihove uporabe, kolikor je to
-mogoče.
+Creative Commons Corporation (»Creative Commons«) ni odvetniška pisarna in
+ne zagotavlja pravnih storitev ali pravnega svetovanja. Z distribucijo
+javnih licenc Creative Commons ne nastane razmerje med odvetnikom in stranko ali
+kakršno koli drugo razmerje. Creative Commons daje svoje licence in povezane
+informacije na voljo »take, kot so«. Creative Commons ne daje nobenih
+jamstev v zvezi s svojimi licencami, gradivom, za katerega veljajo njihovi
+pogoji, ali povezanimi informacijami. Creative Commons
+v največji možni meri zavrača vso odgovornost za škodo, ki nastane zaradi njihove uporabe.
+v največjem možnem obsegu.
 
 Uporaba javnih licenc Creative Commons
 
-Javne licence Creative Commons zagotavljajo standardni nabor pogojev in
-določil, ki jih lahko ustvarjalci in drugi imetniki pravic uporabijo za deljenje
-izvirnih del avtorstva in drugega gradiva, ki je predmet avtorskih pravic
-in določenih drugih pravic navedenih v spodnji javni licenci. Naslednja
-pojasnila so zgolj informativne narave, niso
+Javne licence Creative Commons zagotavljajo standardni nabor pogojev,
+ki ga lahko ustvarjalci in drugi imetniki pravic uporabijo za deljenje
+izvirnih avtorskih del in drugega gradiva, za katerega veljajo avtorske
+in nekatere druge pravice, določene v spodnji javni licenci. Naslednja
+pojasnila so zgolj informativna, niso
 izčrpna in niso del naših licenc.
 
      Considerations for licensors: Our public licenses are
@@ -54,93 +54,93 @@ izčrpna in niso del naših licenc.
 
 =======================================================================
 
-Javno dovoljenje Creative Commons Priznanje-avtorstva-Deljenje pod enakimi pogoji 4.0 Mednarodna
-Licenca
+Javna licenca Creative Commons Priznanje avtorstva-Deljenje pod enakimi pogoji 4.0 Mednarodna
+licenca
 
-Z izvrševanjem Licenciranih pravic (opisanih spodaj) sprejmete in soglašate,
-da boste spoštovali pogoje te javne licence Creative Commons
-Priznanje-avtorstva-Deljenje pod enakimi pogoji 4.0 Mednarodna ("Javna
-Licenca"). V obsegu, v katerem je ta javna licenca lahko razlagana kot
-pogodba, Vam je Licencirane pravice podeljeno v zameno za Vaše
-sprejetje teh pogojev, in Dajalec licence Vam podeli
-takšne pravice v zameno za koristi, ki jih Dajalec licence prejme
-z omogočanjem Licenciranega materiala pod temi pogoji in
-določili.
+Z uveljavljanjem Licenciranih pravic (kot so opredeljene spodaj), sprejemate in se strinjate,
+da vas zavezujejo pogoji te javne licence Creative Commons
+Priznanje avtorstva-Deljenje pod enakimi pogoji 4.0 Mednarodna (»Javna
+licenca«). Če se ta Javna licenca lahko razlaga kot pogodba, se vam Licencirane pravice podelijo v zameno za vaše
+sprejetje teh pogojev, Dajalec licence pa vam podeli
+te pravice v zameno za koristi, ki jih Dajalec licence prejme
+zaradi tega, ker daje Licencirano gradivo na voljo pod temi
+pogoji.
+«
 
 
-Člen 1 -- Opredelitve.
+Razdelek 1 – Opredelitve.
 
-  a. Prilagojeni material pomeni gradivo, ki je predmet avtorskih pravic in
-     podobnih pravic, ki izhaja iz ali temelji na Licenciranem materialu
-     in v katerem je Licencirani material preveden, spremenjen,
-     urejen, preoblikovan ali drugače spremenjen na način, ki zahteva
-     dovoljenje po avtorskih pravicah in podobnih pravicah, ki jih ima
-     Dajalec licence. Za potrebe te javne licence, kadar je Licencirani
-     material glasbeno delo, izvedba ali zvočni zapis,
-     je Prilagojeni material vedno ustvarjen, kadar je Licencirani material
-     sinhroniziran s časovno usklajenim gibljivim posnetkom.
+  a. Prilagojeno gradivo pomeni gradivo, za katero veljajo avtorske in sorodne
+     pravice ter ki izhaja iz Licenciranega gradiva ali temelji na njem
+     in v katerem je Licencirano gradivo prevedeno, spremenjeno,
+     preurejeno, preoblikovano ali drugače spremenjeno na način, za katerega
+     je potrebno dovoljenje na podlagi avtorskih in sorodnih pravic, ki jih ima
+     Dajalec licence. Za namene te Javne licence se Prilagojeno gradivo vedno ustvari, kadar je Licencirano
+     gradivo glasbeno delo, izvedba ali zvočni posnetek,
+     če je Licencirano gradivo
+     sinhronizirano s premikajočo se sliko.
 
   b. Licenca prilagoditelja pomeni licenco, ki jo uporabite za svoje avtorske
-     pravice in podobne pravice na svojih prispevkih k Prilagojenemu materialu
-     v skladu s pogoji te javne licence.
+     in sorodne pravice v svojih prispevkih k Prilagojenemu gradivu,
+     skladno s pogoji te Javne licence.
 
-  c. Licenca združljiva s BY-SA pomeni licenco, navedeno na
+  c. Združljiva licenca BY-SA pomeni licenco, navedeno na
      creativecommons.org/compatiblelicenses, ki jo je Creative
-     Commons odobril kot na splošno ekvivalentno tej javni licenci.
+     Commons odobril kot vsebinsko enakovredno tej Javni licenci.
 
-  d. Avtorske in podobne pravice pomeni avtorske pravice in/ali podobne pravice,
-     tesno povezane z avtorskimi pravicami, vključno, brez omejitve,
-     pravico do izvedbe, oddajanja, zvočnega zapisa in sui generis pravice do baz podatkov,
-     ne glede na to, kako so pravice označene ali
-     kategorizirane. Za potrebe te javne licence, pravice
-     navedene v odstavku 2(b)(1)-(2) niso avtorske in podobne pravice.
+  d. Avtorske in sorodne pravice pomenijo avtorske pravice/in/ali podobne pravice,
+     tesno povezane z avtorskimi pravicami, vključno, vendar ne omejeno na,
+     pravice izvajalcev, pravice RTV-organizacij, pravice na zvočnih posnetkih in pravice sui generis na podatkovnih zbirkah,
+     ne glede na to, kako so pravice poimenovane ali
+     razvrščene. Za namene te Javne licence pravice,
+     določene v razdelku 2(b)(1)-(2) niso avtorske ali sorodne
+     pravice.
+
+  e. Učinkoviti tehnološki ukrepi pomenijo ukrepe, ki jih brez ustreznega pooblastila
+     ni dovoljeno zaobiti na podlagi zakonov, ki izpolnjujejo obveznosti iz 11. člena Pogodbe WIPO o avtorski pravici,
+     sprejete 20. decembra 1996, in
+     ali podobnih mednarodnih/sporazumov,
+     «
+
+  f. Izjeme in omejitve pomenijo pošteno uporabo, pošteno ravnanje in/ali
+     katero koli drugo izjemo ali omejitev avtorskih in sorodnih pravic,
+     ki se uporablja za vašo uporabo Licenciranega gradiva.
+
+  g. Elementi licence pomenijo značilnosti licence, navedene v imenu
+     javne licence Creative Commons. Elementa licence v tej
+     Javni licenci sta priznanje avtorstva in deljenje pod enakimi pogoji.
+
+  h. Licencirano gradivo pomeni umetniško ali književno delo, podatkovno zbirko
+     ali drugo gradivo, za katero je Dajalec licence uporabil to javno
+     licenco.
+
+  i. Licencirane pravice pomenijo pravice, ki so vam podeljene ob upoštevanju
+     pogojev te Javne licence in so omejene na
+     vse avtorske in sorodne pravice, ki se uporabljajo za vašo uporabo
+     Licenciranega gradiva in za katere lahko Dajalec licence podeli licenco.
+
+  j. Dajalec licence pomeni posameznika(ali) pravno osebo(ali pravne osebe,) ki podeljuje pravice
+     na podlagi te Javne licence.
+
+  k. Deliti pomeni dati gradivo na voljo javnosti na kakršen koli način ali
+     s postopkom, za katerega je potrebno dovoljenje na podlagi Licenciranih pravic, kot so
+     razmnoževanje, javni prikaz, javna izvedba, distribucija,
+     razširjanje, priobčitev ali uvoz, ter dati gradivo na voljo javnosti,
+     tudi na načine, ki članom
+     javnosti omogočajo dostop do gradiva z mesta in ob času,
+     ki si ju izberejo sami.
+
+  l. Pravice sui generis na podatkovnih zbirkah pomenijo pravice, ki niso avtorske pravice
+     in izhajajo iz Direktive 96/9/ES Evropskega parlamenta in
+     Sveta z dne 11. marca 1996 o pravnem varstvu podatkovnih zbirk,
+     kakor je bila spremenjena in/ali nadomeščena, ter druge vsebinsko
+     enakovredne pravice kjer koli po svetu.
+
+  m. Vi pomeni posameznika ali pravno osebo, ki uveljavlja Licencirane pravice
+     na podlagi te Javne licence. Vaš ima ustrezen pomen.
 
 
-     odsotnosti ustrezne pristojnosti ni dovoljeno obiti po zakonih,
-     ki izpolnjujejo obveznosti iz 11. člena Pogodbe WIPO o avtorskih pravicah,
-     sprejete 20. decembra 1996, in/ali podobnih mednarodnih
-     sporazumov.
-
-
-     katero koli drugo izjemo ali omejitev avtorskih pravic in podobnih pravic,
-     ki velja za Vašo uporabo Licenciranega materiala.
-
-
-     javne licence Creative Commons. Elementi licence te
-     javne licence sta Priznanje avtorstva in Deljenje pod enakimi pogoji.
-
-
-     ali drugo gradivo, na katerega je Dajalec licence uporabil to
-     javno licenco.
-
-
-     spoštovanja pogojev te javne licence, ki so omejene na
-     vse avtorske pravice in podobne pravice, ki veljajo za Vašo uporabo
-     Licenciranega materiala in za katere je Dajalec licence pooblaščen podeliti dovoljenje.
-
-
-     v skladu s to javno licenco.
-
-
-     postopkom, ki zahteva dovoljenje po Licenciranih pravicah, kot so
-     reprodukcija, javna predstavitev, javna izvedba, distribucija,
-     razširjanje, komuniciranje ali uvoz, ter narediti gradivo
-     dostopno javnosti na načine, ki omogočajo članom
-     javnosti dostop do gradiva z mesta in ob času po njihovi
-     lastni izbiri.
-
-
-     pravice, ki izhajajo iz Direktive 96/9/ES Evropskega parlamenta in Sveta
-     z dne 11. marca 1996 o pravni zaščiti baz podatkov,
-     v spremenjeni in/ali nadomeščeni različici, ter drugih bistveno
-     enakovrednih pravic kjerkoli na svetu.
-
-
-     v skladu s to javno licenco. Vaš ima ustrezni pomen.
-
-
-
-
+Razdelek 2 – Obseg.
 
   a. Podelitev licence.
 
@@ -223,9 +223,9 @@ določili.
           reserves any right to collect such royalties.
 
 
-Oddelek 3 -- Pogoji licence.
+Razdelek 3 – Pogoji licence.
 
-Vaša uporaba Licenciranih pravic je izrecno podrejena
+Vaše uveljavljanje Licenciranih pravic je izrecno podrejeno
 naslednjim pogojem.
 
   a. Priznanje avtorstva.
@@ -270,7 +270,7 @@ naslednjim pogojem.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. DelitePodobno.
+  b. Deljenje pod enakimi pogoji.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ naslednjim pogojem.
           rights granted under the Adapter's License You apply.
 
 
-Oddelek 4 -- Sui Generis pravice do baz podatkov.
+Razdelek 4 – Pravice sui generis na podatkovnih zbirkah.
 
-Kjer Licencirane pravice vključujejo Sui Generis pravice do baz podatkov, ki
-veljajo za Vašo uporabo Licenciranega gradiva:
+Kadar Licencirane pravice vključujejo pravice sui generis na podatkovnih zbirkah, ki
+se uporabljajo za vašo uporabo Licenciranega gradiva:
 
-  a. za izogib dvomom, člen 2(a)(1) Vam podeljuje pravico
-     izvleči, ponovno uporabiti, reprodukcirati in deliti celoten ali znaten
-     delež vsebine baze podatkov;
+  a. da ne bo dvoma, razdelek 2(a)(1) vam podeljuje pravico
+     izvleči, ponovno uporabiti, razmnoževati in deliti celotno ali znatno
+     večino vsebine podatkovne zbirke;
 
-  b. če vključite celoten ali znaten delež vsebine baze podatkov
-     v bazo podatkov, pri kateri imate Sui Generis pravice do baz podatkov,
-     potem je baza podatkov, pri kateri imate Sui Generis pravice do baz podatkov
-     (vendar ne njena posamezna vsebina), prilagojeno gradivo,
+  b. če celotno ali znatno večino vsebine podatkovne zbirke vključite
+     v podatkovno zbirko, za katero imate pravice sui generis na podatkovnih zbirkah,
+     potem je podatkovna zbirka, za katero imate pravice sui generis na podatkovnih zbirkah,
+     vendar ne njena posamezna vsebina, (prilagojeno gradivo,) ;
 
      including for purposes of Section 3(b); and
-  c. Upoštevati morate pogoje iz člena 3(a), če delite
-     celoten ali znaten delež vsebine baze podatkov.
+  c. če delite(a) celotno ali znatno večino vsebine podatkovne zbirke,
+     morate izpolnjevati pogoje iz razdelka 3.
 
-Za izogib dvomom, ta oddelek 4 dopolnjuje in ne nadomešča Vaših obveznosti po tej
-Javnosti licenci, kadar Licencirane pravice vključujejo druge avtorske in podobne pravice.
-
-
-
+Da ne bo dvoma, ta razdelek 4 dopolnjuje vaše obveznosti na podlagi te Javne licence, kadar Licencirane
+pravice vključujejo druge avtorske in sorodne pravice, in jih ne
+nadomešča.
 
 
-     MOŽNEM OBSEGU PODELJEVALEC LICENCE PONUJA LICENCIRANO GRADIVO TAKO,
-     KAKOR JE, IN TAKO, KOT JE NA VOLJO, BREZ KAKRŠNIH KOLI IZRAŽENIH,
-     IMPLICITNIH, ZAKONSKIH ALI DRUGIH JAMSTEV. TO VKLJUČUJE, BREZ OMEJITVE,
-     JAMSTVA ZA LASTNIŠTVO, PRIMERNOST ZA TRG, PRIMERNOST ZA DOLOČEN
-     NAMEN, NEKRŠITEV, ODSOTNOST SKRITIH ALI DRUGIH NAPAK, TOČNOST ALI
-     PRISOTNOST ALI ODSOTNOST NAPAK, NE GLEDE NA TO, ALI SO ZNANE ALI ODKRITEVNE.
-     KJER JAMSTVA NISO V CELOTI ALI DELNO DOVOLJENA, MORA ZA VAS TA
-     ODSLOVITEV JAMSTEV MOGOČE NE VELJATI.
+Razdelek 5 – Izjava o omejitvi jamstev in omejitev odgovornosti.
 
-  b. V MOŽNEM OBSEGU NE BO PODELJEVALEC LICENCE V NIKAKRŠNEM PRIMERU
+  RAZEN ČE SE DAJALEC LICENCE IZRECNO ZAVEŽE DRUGAČE, DAJALEC LICENCE V
+     NAJVEČJEM MOŽNEM OBSEGU PONUJA LICENCIRANO GRADIVO TAKO, KOT JE,
+     IN KOT JE NA VOLJO, TER NE DAJE NOBENIH IZJAV ALI JAMSTEV
+     KAKRŠNE KOLI VRSTE GLEDE LICENCIRANEGA GRADIVA, IZRECNIH,
+     IMPLICITNIH, ZAKONSKIH ALI DRUGIH. TO VKLJUČUJE, VENDAR NI OMEJENO NA,
+     JAMSTVA GLEDE LASTNINSKE PRAVICE, PRIMERNOSTI ZA PRODAJO, PRIMERNOSTI ZA DOLOČEN
+     NAMEN, NEKRŠITVE PRAVIC, ODSOTNOSTI SKRITIH ALI DRUGIH NAPAK,
+     TOČNOSTI ALI PRISOTNOSTI OZIROMA ODSOTNOSTI NAPAK, NE GLEDE NA TO, ALI SO
+     ZNANE ALI JIH JE MOGOČE ODKRITI. ČE OMEJITEV JAMSTEV NI DOVOLJENA
+     V CELOTI ALI DELNO, TA IZJAVA O OMEJITVI JAMSTEV ZA VAS MORDA NE VELJA.
 
-     Z NEPREVIDNOSTJO) ALI NA DRUG NAČIN ZA KAKRŠNO KOLI PRIZADETEVNO, POSEBNO,
-     POSREDNO, PRILOŽNOSTNO, POSLEDIČNO, KAZENSKO, VZORČNO ALI DRUGO
-     IZGUBO, STROŠKE, IZDATKE ALI ŠKODO, KI IZHAJA IZ TE JAVNE LICENCE ALI
-     UPORABE LICENCIRANEGA GRADIVA, TUDI ČE JE PODELJEVALEC LICENCE
-     BIL OBVEŠČEN O MOŽNOSTI TAKIH IZGUB, STROŠKOV, IZDATKOV ALI ŠKODE.
-     KJER OMEJITEV ODGOVORNOSTI NI DOVOLJENA V CELOTI ALI DELNO, MORA ZA VAS
-     TA OMEJITEV MOGOČE NE VELJATI.
+  b. DAJALEC LICENCE V NAJVEČJEM MOŽNEM OBSEGU V NOBENEM PRIMERU NE ODGOVARJA
+     VAM NA PODLAGI KATERE KOLI PRAVNE TEORIJE, (VKLJUČNO, VENDAR NE OMEJENO NA,
+     MALOMARNOST,) ALI Sicer ZA KAKRŠNO KOLI NEPOSREDNO, POSEBNO, POSREDNO,
+     NAKLJUČNO, POSLEDIČNO, KAZNOVALNO, ZGLEDNO ALI DRUGO IZGUBO,
+     STROŠKE, IZDATKE ALI ŠKODO, KI IZHAJAJO IZ TE JAVNE LICENCE ALI
+     UPORABE LICENCIRANEGA GRADIVA, TUDI ČE JE BIL DAJALEC LICENCE
+     OBVEŠČEN O MOŽNOSTI TAKŠNIH IZGUB, STROŠKOV, IZDATKOV ALI
+     ŠKODE. ČE OMEJITEV ODGOVORNOSTI NI DOVOLJENA V CELOTI ALI
+     DELNO, TA OMEJITEV ZA VAS MORDA NE VELJA.
 
-  c. Odsobnost jamstev in omejitev odgovornosti, kot je navedeno zgoraj,
-
-     opustitvi vseh odgovornosti, kolikor je mogoče.
-
-
-Oddelek 6 -- Trajanje in prenehanje.
-
-
-     Vendar, če ne upoštevate te javne licence, Vaše pravice v skladu s to
+  c. Izjavo o omejitvi jamstev in omejitev odgovornosti iz
+     prejšnjega besedila je treba razlagati tako, da se, kolikor je
+     mogoče, čim bolj približa popolni izključitvi jamstev in
+     odpovedi vsej odgovornosti.
 
 
-  b. Kjer je Vaša pravica do uporabe licenciranega gradiva prenehala po
-     ta javna licenca, potem se Vaše pravice po tej javni licenci
+Razdelek 6 – Trajanje in prenehanje.
+
+  a. Ta Javna licenca velja za čas trajanja avtorskih in
+     sorodnih pravic, ki so licencirane s to licenco. Če pa kršite
+     to Javno licenco, vaše pravice na podlagi te Javne licence
      samodejno prenehajo.
 
-  b. Če je Vaša pravica do uporabe licenciranega gradiva prenehala
-     Člen 6(a) ponovno uvaja:
+  b. Če je vaša pravica do uporabe Licenciranega gradiva prenehala na podlagi
+     razdelka 6(a), se ponovno vzpostavi:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ Oddelek 6 -- Trajanje in prenehanje.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Za jasno izraženo dvom, lahko Licenčnik prav tako ponudi
-     Licencirani material pod ločenimi pogoji ali preneha z
-     distribucijo Licenciranega materiala kadarkoli; vendarle to ne
-     bo preklicalo to Javno licenco.
+  c. Da ne bo dvoma, lahko Dajalec licence Licencirano gradivo ponudi tudi pod ločenimi pogoji ali
+     določi, da ne bo več
+     distribuiral Licenciranega gradiva, kadar koli; vendar s tem
+     ta Javna licenca ne preneha.
 
-  d. Členi 1, 5, 6, 7 in 8 ostanejo v veljavi tudi po preklicu te Javne
+  d. Razdelki 1, 5, 6, 7 in 8 ostanejo v veljavi tudi po prenehanju te Javne
      licence.
 
 
-Člen 7 -- Drugi pogoji.
+Razdelek 7 – Drugi pogoji.
 
-  a. Licenčnik ni zavezan k dodatnim ali drugačnim pogojem, ki jih sporoči
-     Vi, razen če je to izrecno dogovorjeno.
+  a. Dajalca licence ne zavezujejo nobeni dodatni ali drugačni
+     pogoji, ki jih sporočite, razen če se z njimi izrecno strinja.
 
-  b. Vsi dogovori, razumevanja ali sporazumi glede Licenciranega materiala,
-     ki niso navedeni tukaj, so ločeni od in neodvisni od pogojev te Javne
-     licence.
-
-
-Člen 8 -- Razlaga.
-
-  a. Za jasno izraženo dvom, ta Javna licenca ne zmanjšuje, ne omejuje,
-     ne uvaja pogojev za kakršnokoli uporabo Licenciranega materiala, ki bi
-     bila zakonito mogoča brez dovoljenja po tej Javni licenci.
+  b. Vsi dogovori, razumevanja ali sporazumi glede
+     Licenciranega gradiva, ki niso navedeni v tem dokumentu, so ločeni od pogojev te Javne licence in
+     niso od njih odvisni.
 
 
-  b. Kolikor je mogoče, če je katera koli določba te Javne licence
-     neizvršljiva, se samodejno preoblikuje do najmanjšega potrebnega
-     obsega, da postane izvršljiva. Če določbe ni mogoče preoblikovati,
-     se loči od te Javne licence brez vpliva na izvršljivost preostalih
-     pogojev.
+Razdelek 8 – Razlaga.
 
+  a. Da ne bo dvoma, ta Javna licenca ne zmanjšuje,
+     omejuje, omejuje ali nalaga pogojev za nobeno uporabo Licenciranega gradiva, ki bi jo bilo mogoče zakonito izvesti
+     brez dovoljenja na podlagi te Javne licence, in
+     se je tudi ne sme razlagati tako.
 
-  c. Noben pogoj te Javne licence ne bo opuščen in nobena kršitev ne bo
-     odpuščena, razen če to izrecno dovoli Licenčnik.
+  b. Če se katera koli določba te Javne licence šteje za neizvršljivo, se jo, kolikor je
+     mogoče, samodejno spremeni v najmanjšem potrebnem obsegu, da postane izvršljiva. Če določbe
+     ni mogoče spremeniti, se jo
+     izloči iz te Javne licence, ne da bi to vplivalo na izvršljivost preostalih pogojev
+     in
+     določb.
 
+  c. Nobenemu pogoju te Javne licence se ni mogoče odpovedati in nobeno
+     nespoštovanje ni odobreno, razen če se s tem izrecno strinja
+     Dajalec licence.
 
-  d. Nič v tej Javni licenci ne predstavlja in ne sme biti razloženo kot
-     omejitev ali opustitev kakršnihkoli privilegijev in imunitet, ki veljajo
-     za Licenčnika ali Vas, vključno z imunitetami pred pravnimi postopki v
-     katerikoli jurisdikciji ali oblasti.
+  d. Nič v tej Javni licenci ne pomeni niti se ne sme razlagati
+     kot omejitev ali odpoved kakršnim koli privilegijem in imunitetam,
+     ki veljajo za Dajalca licence ali za vas, vključno s privilegiji in imunitetami pred
+     pravnimi postopki v kateri koli jurisdikciji ali pred katerim koli organom.
 
 
 =======================================================================
 
 Creative Commons ni stranka svojih javnih
-licenc. Kljub temu lahko Creative Commons odloči uporabiti eno izmed
-svojih javnih licenc za material, ki ga izdaja, in v takih primerih
-bo veljal kot „Licenčnik.“ Besedilo javnih licenc Creative Commonsa je
-dano v javno domeno pod CC0 javno
-domeno. Razen za omejen namen nakazovanja, da je
-material deljen pod javno licenco Creative Commons ali kot
-dovoljujejo politike Creative Commons, objavljene na
-creativecommons.org/policies, Creative Commons ne dovoljuje
-uporabe blagovne znamke "Creative Commons" ali katere koli druge blagovne znamke ali logotipa
-Creative Commons brez njene predhodne pisne privolitve, vključno,
-brez omejitve, v povezavi z nepooblaščenimi spremembami
-katere koli izmed svojih javnih licenc ali kakršnimi koli drugimi dogovori,
-razumevanji ali sporazumi glede uporabe licenciranega materiala. Za
-jasno izraženo dvom, ta odstavek ni del
+licenc. Ne glede na navedeno lahko Creative Commons eno od svojih javnih licenc uporabi za gradivo, ki ga objavi, in v teh primerih
+se šteje za »Dajalca licence«. Besedilo javnih licenc Creative Commons
+je namenjeno javni domeni na podlagi instrumenta CC0 za posvetitev javni domeni.
+Razen za omejeni namen navedbe, da
+je gradivo deljeno na podlagi javne licence Creative Commons, ali
+kot sicer dovoljujejo pravilniki Creative Commons, objavljeni na
+creativecommons.org
+policies, Creative Commons ne dovoljuje/uporabe blagovne znamke »Creative Commons« ali katere koli druge blagovne znamke ali logotipa
+Creative Commons brez predhodnega pisnega soglasja, vključno,
+vendar ne omejeno na, v povezavi z nepooblaščenimi spremembami
+katere koli od svojih javnih licenc ali drugimi dogovori,
+razumevanji ali sporazumi o uporabi licenciranega gradiva. Da
+ne bo dvoma, ta odstavek ni del
 javnih licenc.
+«
 
-Creative Commons je mogoče kontaktirati na creativecommons.org.
+Creative Commons lahko kontaktirate na creativecommons.org.
 
 ---
 

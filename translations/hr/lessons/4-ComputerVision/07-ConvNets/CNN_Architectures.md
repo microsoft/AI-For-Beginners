@@ -1,64 +1,68 @@
-# Dobro poznate CNN arhitekture
+# Poznate arhitekture CNN-ova
 
 ### VGG-16
 
-VGG-16 je mreža koja je postigla 92.7% točnosti u ImageNet top-5 klasifikaciji 2014. godine. Ima sljedeću strukturu slojeva:
+VGG-16 je mreža koja je 2014. postigla točnost od 92,7 % u klasifikaciji top-5 na ImageNetu. Ima sljedeću strukturu slojeva:
 
-![ImageNet Layers](../../../../../translated_images/hr/vgg-16-arch1.d901a5583b3a51ba.webp)
+![Slojevi na ImageNetu](../../../../../translated_images/hr/vgg-16-arch1.d901a5583b3a51ba.webp)
 
-Kao što možete vidjeti, VGG slijedi tradicionalnu piramidalnu arhitekturu, koja je niz slojeva konvolucije i pooling-a.
+Kao što možete vidjeti, VGG slijedi tradicionalnu piramidalnu arhitekturu, koja je niz konvolucijsko-pooling slojeva.
 
-![ImageNet Pyramid](../../../../../translated_images/hr/vgg-16-arch.64ff2137f50dd49f.webp)
+![Piramida ImageNeta](../../../../../translated_images/hr/vgg-16-arch.64ff2137f50dd49f.webp)
 
-> Slika preuzeta s [Researchgate](https://www.researchgate.net/figure/Vgg16-model-structure-To-get-the-VGG-NIN-model-we-replace-the-2-nd-4-th-6-th-7-th_fig2_335194493)
+> Slika preuzeta s [Researchgatea](https://www.researchgate.net/figure/Vgg16-model-structure-To-get-the-VGG-NIN-model-we-replace-the-2-nd-4-th-6-th-7-th_fig2_335194493)
 
 ### ResNet
 
-ResNet je obitelj modela koju je predložio Microsoft Research 2015. godine. Glavna ideja ResNet-a je korištenje **rezidualnih blokova**:
+ResNet je obitelj modela koju je Microsoft Research predložio 2015. godine. Glavna je ideja ResNeta upotreba **rezidualnih blokova**:
 
-<img src="../../../../../translated_images/hr/resnet-block.aba4ccbcc0944434.webp" width="300"/>
+<img src="../../../../../translated_images/hr/resnet-block.aba4ccbcc0944434.webp" width="300" alt="Residual block: the input x goes through two weight layers with a ReLU between them to give F(x), while an identity shortcut carries x around them; the two are added to give F(x) + x, followed by a ReLU."/>
 
 > Slika preuzeta iz [ovog rada](https://arxiv.org/pdf/1512.03385.pdf)
 
-Razlog korištenja identitetskog prijenosa je da sloj predviđa **razliku** između rezultata prethodnog sloja i izlaza rezidualnog bloka - otuda naziv *rezidual*. Ti blokovi su mnogo lakši za treniranje, a moguće je konstruirati mreže s nekoliko stotina takvih blokova (najčešće varijante su ResNet-52, ResNet-101 i ResNet-152).
+Razlog upotrebe identičnog prolaza jest da naš sloj predvidi **razliku** između rezultata prethodnog sloja i izlaza rezidualnog bloka – otuda naziv *rezidualni*. Te je blokove mnogo lakše trenirati, a slaganjem mnogih takvih blokova moguće je izgraditi vrlo duboke mreže (najčešće su varijante ResNet-50, ResNet-101 i ResNet-152, pri čemu broj označava broj slojeva).
 
-Ovu mrežu možete zamisliti i kao mrežu koja prilagođava svoju složenost datasetu. Na početku, kada započinjete treniranje mreže, vrijednosti težina su male i većina signala prolazi kroz slojeve identitetskog prijenosa. Kako treniranje napreduje i težine postaju veće, značaj parametara mreže raste, a mreža se prilagođava kako bi osigurala potrebnu izražajnu moć za ispravnu klasifikaciju slika za treniranje.
+O ovu mrežu možete razmišljati i kao o mreži koja može prilagoditi svoju složenost skupu podataka. U početku, dok tek počinjete trenirati mrežu, vrijednosti težina su male i većina signala prolazi kroz identične prolazne slojeve. Kako treniranje napreduje i težine postaju veće, važnost parametara mreže raste, a mreža se prilagođava potrebnoj izražajnoj moći kako bi ispravno klasificirala slike za treniranje.
 
 ### Google Inception
 
-Google Inception arhitektura ide korak dalje i gradi svaki sloj mreže kao kombinaciju nekoliko različitih putova:
+Arhitektura Google Inception ide korak dalje s tom idejom i gradi svaki sloj mreže kao kombinaciju nekoliko različitih putanja:
 
-<img src="../../../../../translated_images/hr/inception.a6605b85bcbc6f52.webp" width="400"/>
+<img src="../../../../../translated_images/hr/inception.a6605b85bcbc6f52.webp" width="400" alt="Inception module: the previous layer feeds four parallel paths (a 1x1 convolution; a 1x1 then a 3x3 convolution; a 1x1 then a 5x5 convolution; 3x3 max pooling then a 1x1 convolution) whose outputs are joined by filter concatenation."/>
 
-> Slika preuzeta s [Researchgate](https://www.researchgate.net/figure/Inception-module-with-dimension-reductions-left-and-schema-for-Inception-ResNet-v1_fig2_355547454)
+> Slika preuzeta s [Researchgatea](https://www.researchgate.net/figure/Inception-module-with-dimension-reductions-left-and-schema-for-Inception-ResNet-v1_fig2_355547454)
 
-Ovdje trebamo naglasiti ulogu konvolucija 1x1, jer na prvi pogled nemaju smisla. Zašto bismo trebali prolaziti kroz sliku s filterom 1x1? Međutim, treba zapamtiti da konvolucijski filteri također rade s nekoliko dubinskih kanala (izvorno - RGB boje, u kasnijim slojevima - kanali za različite filtere), a konvolucija 1x1 koristi se za miješanje tih ulaznih kanala pomoću različitih trenirajućih težina. Također se može promatrati kao downsampling (pooling) preko dimenzije kanala.
+Ovdje trebamo istaknuti ulogu konvolucija 1x1 jer se na prvi pogled čine besmislenima. Zašto bismo trebali primijeniti filtar 1x1 na sliku? Međutim, treba imati na umu da konvolucijski filtri rade i s više kanala dubine (izvorno – bojama RGB, a u sljedećim slojevima – kanalima za različite filtre), a konvolucija 1x1 služi za miješanje tih ulaznih kanala pomoću različitih težina koje se mogu trenirati. Može se promatrati i kao smanjivanje uzorkovanja (udruživanjem) duž dimenzije kanala.
 
-Evo [dobrog blog posta](https://medium.com/analytics-vidhya/talented-mr-1x1-comprehensive-look-at-1x1-convolution-in-deep-learning-f6b355825578) o ovoj temi i [originalnog rada](https://arxiv.org/pdf/1312.4400.pdf).
+Evo [dobrog članka na blogu](https://medium.com/analytics-vidhya/talented-mr-1x1-comprehensive-look-at-1x1-convolution-in-deep-learning-f6b355825578) o toj temi, kao i [izvornog rada](https://arxiv.org/pdf/1312.4400.pdf).
 
 ### MobileNet
 
-MobileNet je obitelj modela smanjenih dimenzija, pogodnih za mobilne uređaje. Koristite ih ako imate ograničene resurse i možete žrtvovati malo točnosti. Glavna ideja iza njih je takozvana **depthwise separable convolution**, koja omogućuje predstavljanje konvolucijskih filtera kao kompoziciju prostorne konvolucije i konvolucije 1x1 preko dubinskih kanala. To značajno smanjuje broj parametara, čineći mrežu manjom i lakšom za treniranje s manje podataka.
+MobileNet je obitelj modela smanjene veličine, prikladnih za mobilne uređaje. Upotrebljavajte ih ako imate ograničene resurse i možete žrtvovati nešto točnosti. Glavna je ideja na kojoj se temelje takozvana **dubinski separabilna konvolucija**, koja omogućuje prikaz konvolucijskih filtara kao kombinacije prostornih konvolucija i konvolucije 1x1 preko kanala dubine. Time se znatno smanjuje broj parametara, pa je mreža manja i lakše ju je trenirati s manje podataka.
 
-Evo [dobrog blog posta o MobileNetu](https://medium.com/analytics-vidhya/image-classification-with-mobilenet-cc6fbb2cd470).
+Evo [dobrog članka na blogu o MobileNetu](https://medium.com/analytics-vidhya/image-classification-with-mobilenet-cc6fbb2cd470).
 
 ## Zaključak
 
-U ovoj jedinici ste naučili glavne koncepte iza neuronskih mreža za računalni vid - konvolucijske mreže. Arhitekture iz stvarnog života koje omogućuju klasifikaciju slika, detekciju objekata, pa čak i generiranje slika, sve se temelje na CNN-ovima, samo s više slojeva i nekim dodatnim trikovima za treniranje.
+U ovoj ste cjelini naučili glavni koncept na kojem se temelje neuronske mreže za računalni vid – konvolucijske mreže. Arhitekture koje se upotrebljavaju u stvarnim sustavima za klasifikaciju slika, detekciju objekata, pa čak i generiranje slika, temelje se na CNN-ovima, samo s više slojeva i nekim dodatnim trikovima za treniranje.
 
 ## 🚀 Izazov
 
-U pratećim bilježnicama postoje bilješke na dnu o tome kako postići veću točnost. Napravite nekoliko eksperimenata kako biste vidjeli možete li postići veću točnost.
+U priloženim bilježnicama pri dnu se nalaze napomene o tome kako postići veću točnost. Provedite nekoliko eksperimenata i provjerite možete li postići veću točnost.
 
-## [Post-predavanje kviz](https://ff-quizzes.netlify.app/en/ai/quiz/14)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/14)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Iako se CNN-ovi najčešće koriste za zadatke računalnog vida, općenito su dobri za izdvajanje uzoraka fiksne veličine. Na primjer, ako se bavimo zvukovima, možda ćemo također htjeti koristiti CNN-ove za traženje specifičnih uzoraka u audio signalu - u tom slučaju filteri bi bili jednodimenzionalni (i taj CNN bi se zvao 1D-CNN). Također, ponekad se koristi 3D-CNN za izdvajanje značajki u višedimenzionalnom prostoru, poput određenih događaja koji se pojavljuju na videu - CNN može uhvatiti određene uzorke promjena značajki tijekom vremena. Napravite pregled i samostalno istraživanje o drugim zadacima koji se mogu obaviti pomoću CNN-ova.
+Iako se CNN-ovi najčešće upotrebljavaju za zadatke računalnog vida, općenito su dobri za izdvajanje uzoraka fiksne veličine. Primjerice, ako radimo sa zvukovima, možda ćemo htjeti upotrijebiti CNN-ove za traženje određenih uzoraka u audio signalu – u tom bi slučaju filtri bili jednodimenzionalni (a ta bi se CNN mreža nazivala 1D-CNN). Ponekad se upotrebljava i 3D-CNN za izdvajanje značajki u višedimenzionalnom prostoru, primjerice određenih događaja koji se odvijaju u videozapisu – CNN može prepoznati određene obrasce promjene značajki tijekom vremena. Proučite i samostalno istražite druge zadatke za koje se mogu upotrebljavati CNN-ovi.
 
 ## [Zadatak](lab/README.md)
 
-U ovom laboratoriju vaš je zadatak klasificirati različite pasmine mačaka i pasa. Ove slike su složenije od MNIST dataset-a, imaju veće dimenzije i više od 10 klasa.
+U ovom laboratoriju vaš je zadatak klasificirati različite pasmine mačaka i pasa. Te su slike složenije od skupa podataka MNIST i imaju veće dimenzije, a postoji i više od 10 klasa.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,69 +1,73 @@
 # အပိုင်းခွဲခြားခြင်း
 
-ယခင်က ကျွန်တော်တို့ Object Detection အကြောင်းကို လေ့လာခဲ့ပြီး၊ *bounding boxes* ကိုခန့်မှန်းခြင်းဖြင့် ပုံထဲမှာရှိတဲ့ objects တွေကို ရှာဖွေနိုင်ခဲ့ပါတယ်။ သို့သော် တချို့သောအလုပ်များအတွက် bounding boxes ပဲမဟုတ်ဘဲ၊ ပိုမိုတိကျတဲ့ object localization လည်းလိုအပ်ပါတယ်။ ဒီအလုပ်ကို **segmentation** လို့ခေါ်ပါတယ်။
+ယခင်က Object Detection အကြောင်း လေ့လာခဲ့ပြီး၊ ၎င်းသည် ပုံထဲရှိ အရာဝတ္ထုများ၏ *bounding boxes*. ကို ခန့်မှန်းခြင်းဖြင့် အရာဝတ္ထုများကို ရှာဖွေသတ်မှတ်နိုင်စေသည်။ သို့သော် အချို့လုပ်ငန်းများအတွက် bounding boxes များသာမက အရာဝတ္ထုတည်နေရာကို ပိုမိုတိကျစွာ သတ်မှတ်ရန်လည်း လိုအပ်သည်။ ဤလုပ်ငန်းကို  **segmentation**.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/23)
+## [သင်ခန်းစာမတိုင်မီ ဉာဏ်စမ်း](https://ff-quizzes.netlify.app/en/ai/quiz/23)
 
-Segmentation ကို **pixel classification** အနေနဲ့ကြည့်နိုင်ပြီး၊ ပုံရဲ့ **တစ်ခုချင်းစီ** pixel အတွက် class ကိုခန့်မှန်းရမယ် (*background* က classes တွေထဲကတစ်ခုဖြစ်ပါတယ်)။ Segmentation algorithm နှစ်မျိုးရှိပါတယ်-
+အပိုင်းခွဲခြားခြင်းကို **pixel အမျိုးအစားခွဲခြားခြင်း**, ဟု ရှုမြင်နိုင်ပြီး၊ **ပုံ၏** pixel တစ်ခုစီ၏ အမျိုးအစားကို ခန့်မှန်းရမည် (*နောက်ခံ* သည် အမျိုးအစားများထဲမှ တစ်ခုဖြစ်သည်)။ အပိုင်းခွဲခြားခြင်း အယ်လဂိုရစ်သမ် အဓိက နှစ်မျိုးရှိသည်။
 
-* **Semantic segmentation** က pixel class ကိုသာပြောပြပြီး၊ အတူတူ class ရဲ့ object တွေကို ခွဲခြားမပြုလုပ်ပါဘူး။
-* **Instance segmentation** ကတော့ class တွေကို အခြားသော instances တွေအဖြစ် ခွဲခြားပေးပါတယ်။
+* **Semantic segmentation** သည် pixel ၏ အမျိုးအစားကိုသာ ဖော်ပြပြီး၊ အမျိုးအစားတူ အရာဝတ္ထုများကို တစ်ခုနှင့်တစ်ခု ခွဲခြားမပေးပါ
+* **Instance segmentation** သည် အမျိုးအစားများကို သီးခြား instance များအဖြစ် ခွဲခြားသည်။
 
-ဥပမာအားဖြင့် instance segmentation မှာ ဒီသိုးတွေက object အနေနဲ့ ခွဲခြားထားပြီး၊ semantic segmentation မှာတော့ သိုးအားလုံးကို class တစ်ခုအနေနဲ့သာ ဖော်ပြထားပါတယ်။
+ဥပမာအားဖြင့် instance segmentation အတွက် ဤသိုးများသည် မတူညီသော အရာဝတ္ထုများဖြစ်သော်လည်း semantic segmentation အတွက် သိုးအားလုံးကို အမျိုးအစားတစ်ခုတည်းအဖြစ် ကိုယ်စားပြုသည်။
 
-<img src="../../../../../translated_images/my/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="../../../../../translated_images/my/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
 
-> ပုံကို [ဒီ blog post](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50) မှရယူထားပါသည်။
+> ပုံရင်းမြစ် [ဤဘလော့ဂ်ပို့စ်](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
-Segmentation အတွက် neural architectures မျိုးစုံရှိပေမယ့်၊ အားလုံးမှာ တူညီတဲ့ဖွဲ့စည်းပုံရှိပါတယ်။ တစ်နည်းအားဖြင့်၊ autoencoder ကို သင်ယခင်ကလေ့လာခဲ့သလိုပုံစံတူပေမယ့်၊ original image ကို deconstruct လုပ်တာမဟုတ်ဘဲ **mask** ကို deconstruct လုပ်ဖို့ရည်ရွယ်ပါတယ်။ ထို့ကြောင့် segmentation network မှာ အောက်ပါအစိတ်အပိုင်းတွေပါဝင်ပါတယ်-
+အပိုင်းခွဲခြားရန်အတွက် အာရုံကြောကွန်ရက် ဗိသုကာပုံစံများ အမျိုးမျိုးရှိသော်လည်း ၎င်းတို့အားလုံးတွင် တူညီသော ဖွဲ့စည်းပုံရှိသည်။ တစ်နည်းအားဖြင့် ယခင်က သင်လေ့လာခဲ့သော autoencoder နှင့် ဆင်တူသော်လည်း မူရင်းပုံကို ဖြိုခွဲခြင်းအစား ကျွန်ုပ်တို့၏ ရည်မှန်းချက်မှာ **mask**. ကို ဖြိုခွဲရန်ဖြစ်သည်။ ထို့ကြောင့် အပိုင်းခွဲခြားမှုကွန်ရက်တွင် အောက်ပါအစိတ်အပိုင်းများ ပါဝင်သည်။
 
-* **Encoder** က input image မှ feature တွေကို extract လုပ်ပေးပါတယ်။
-* **Decoder** က feature တွေကို **mask image** အဖြစ်ပြောင်းပေးပြီး၊ အရွယ်အစားတူညီပြီး channel အရေအတွက်က class အရေအတွက်နဲ့ကိုက်ညီပါတယ်။
+* **Encoder** သည် ထည့်သွင်းပုံမှ အင်္ဂါရပ်များကို ထုတ်ယူသည်
+* **Decoder** သည် ထိုအင်္ဂါရပ်များကို **mask ပုံ**, အဖြစ် ပြောင်းလဲပြီး၊ ပုံအရွယ်အစားသည် တူညီကာ channel အရေအတွက်မှာ အမျိုးအစားအရေအတွက်နှင့် ကိုက်ညီသည်။
 
-<img src="../../../../../translated_images/my/segm.92442f2cb42ff4fa.webp" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="../../../../../translated_images/my/segm.92442f2cb42ff4fa.webp" width="80%">
 
-> ပုံကို [ဒီ publication](https://arxiv.org/pdf/2001.05566.pdf) မှရယူထားပါသည်။
+> ပုံရင်းမြစ် [ဤထုတ်ဝေမှု](https://arxiv.org/pdf/2001.05566.pdf)
 
-Segmentation အတွက် အသုံးပြုတဲ့ loss function ကို အထူးသတိပြုဖို့လိုပါတယ်။ Classical autoencoders အသုံးပြုတဲ့အခါမှာ၊ ပုံနှစ်ပုံကြားမှာ တူညီမှုကိုတိုင်းတာဖို့လိုအပ်ပြီး၊ mean square error (MSE) ကိုအသုံးပြုနိုင်ပါတယ်။ Segmentation မှာတော့၊ target mask image ရဲ့ pixel တစ်ခုချင်းစီက class number ကို (third dimension မှာ one-hot-encoded) ကိုယ်စားပြုထားပြီး၊ classification-specific loss functions - cross-entropy loss ကို pixel အားလုံးအပေါ်မှာ အလယ်ပေါင်းတွက်ပြီးအသုံးပြုရပါတယ်။ Mask က binary ဖြစ်တဲ့အခါမှာ **binary cross-entropy loss** (BCE) ကိုအသုံးပြုပါတယ်။
+အပိုင်းခွဲခြားရာတွင် အသုံးပြုသည့် loss function ကို အထူးဖော်ပြသင့်သည်။ ရိုးရိုး autoencoder များကို အသုံးပြုသည့်အခါ ပုံနှစ်ပုံကြား ဆင်တူမှုကို တိုင်းတာရန် လိုအပ်ပြီး mean square error (MSE) ကို အသုံးပြုနိုင်သည်။ အပိုင်းခွဲခြားရာတွင် target mask ပုံရှိ pixel တစ်ခုစီသည် အမျိုးအစားနံပါတ်ကို ကိုယ်စားပြုပြီး (တတိယ dimension တစ်လျှောက် one-hot encoding လုပ်ထားသည်)၊ ထို့ကြောင့် အမျိုးအစားခွဲခြားမှုအတွက် သီးသန့် loss function များဖြစ်သော pixel အားလုံးအပေါ် ပျမ်းမျှတွက်ထားသည့် cross-entropy loss ကို အသုံးပြုရသည်။ mask သည် binary ဖြစ်ပါက **binary cross-entropy loss** (BCE) ကို အသုံးပြုသည်။
 
-> ✅ One-hot encoding က class label ကို class အရေအတွက်နဲ့တူညီတဲ့အရှည်ရှိတဲ့ vector အဖြစ် encode လုပ်တဲ့နည်းလမ်းတစ်ခုဖြစ်ပါတယ်။ [ဒီဆောင်းပါး](https://datagy.io/sklearn-one-hot-encode/) ကိုကြည့်ပြီး နည်းလမ်းအကြောင်းပိုမိုလေ့လာပါ။
+> ✅ One-hot encoding ဆိုသည်မှာ အမျိုးအစား label တစ်ခုကို အမျိုးအစားအရေအတွက်နှင့် အလျားတူသော vector အဖြစ် encode လုပ်သည့်နည်းလမ်းဖြစ်သည်။ ဤနည်းလမ်းအကြောင်း [ဤဆောင်းပါး](https://datagy.io/sklearn-one-hot-encode/) ကို ကြည့်ပါ။
 
-## ဆေးဘက်ပုံရိပ်များအတွက် Segmentation
+## ဆေးဘက်ဆိုင်ရာပုံရိပ်များအတွက် အပိုင်းခွဲခြားခြင်း
 
-ဒီသင်ခန်းစာမှာ၊ လူ့ nevi (moles လို့လည်းခေါ်ပါတယ်) ကို ဆေးဘက်ပုံရိပ်များမှာ အသိအမှတ်ပြုနိုင်ဖို့ network ကို training လုပ်ခြင်းအားဖြင့် segmentation ကို လက်တွေ့ကျကျမြင်တွေ့ပါမယ်။ <a href="https://www.fc.up.pt/addi/ph2%20database.html">PH<sup>2</sup> Database</a> မှ dermoscopy images ကို image source အနေနဲ့အသုံးပြုပါမယ်။ ဒီ dataset မှာ typical nevus, atypical nevus, နှင့် melanoma ဆိုတဲ့ class သုံးခုပါဝင်တဲ့ပုံ 200 ပုံပါဝင်ပြီး၊ အပုံတိုင်းမှာ nevus ကို outline လုပ်ထားတဲ့ **mask** ပါဝင်ပါတယ်။
+ဤသင်ခန်းစာတွင် ဆေးဘက်ဆိုင်ရာပုံများပေါ်ရှိ လူ့အရေပြားမှဲ့များကို ခွဲခြားသိရှိရန် ကွန်ရက်ကို လေ့ကျင့်ပေးခြင်းဖြင့် အပိုင်းခွဲခြားမှုကို လက်တွေ့အသုံးချမည် (မှဲ့ဟုလည်း လူသိများသည်) ။ ပုံများ၏ ရင်းမြစ်မှာ PH² dermoscopic image database ဖြစ်ပြီး၊ ၎င်းကို [Mendonça နှင့် လုပ်ဖော်ကိုင်ဖက်များ၏ ၂၀၁၃ ခုနှစ် စာတမ်း](https://doi.org/10.1109/EMBC.2013.6610779)တွင် ဖော်ပြထားသည်။ ယခင် archive လင့်ခ်ကို မရရှိနိုင်တော့သည့်အပြင် လက်ရှိခွင့်ပြုထားသော ဒေါင်းလုဒ်နှင့် ၎င်း၏စည်းကမ်းချက်များကိုလည်း အတည်ပြုမထားပါ။ ဆက်လက်မလုပ်ဆောင်မီ notebook တစ်ခုခုရှိ dataset setup မှတ်စုကို ကြည့်ပါ။ ဤ dataset တွင် အမျိုးအစားသုံးမျိုးဖြစ်သော ပုံမှန်မှဲ့၊ ပုံမှန်မဟုတ်သောမှဲ့နှင့် melanoma တို့၏ ပုံ ၂၀၀ ပါဝင်သည်။ ပုံအားလုံးတွင် သက်ဆိုင်ရာ **mask** လည်းပါရှိပြီး၊ ၎င်းက မှဲ့၏ အနားသတ်ကို ဖော်ပြထားသည်။
 
-> ✅ ဒီနည်းလမ်းက ဆေးဘက်ပုံရိပ်အမျိုးအစားအတွက် အထူးသင့်လျော်ပါတယ်၊ ဒါပေမယ့် သင်အခြားသော အကွက်များမှာလည်း အသုံးချနိုင်မယ့် နည်းလမ်းတွေကို စဉ်းစားနိုင်ပါသလား?
+> ✅ ဤနည်းလမ်းသည် ဤဆေးဘက်ဆိုင်ရာပုံရိပ်အမျိုးအစားအတွက် အထူးသင့်လျော်သည်၊ သို့သော် လက်တွေ့ဘဝတွင် အခြားမည်သည့်အသုံးချမှုများကို သင်စိတ်ကူးနိုင်သနည်း။
 
 <img alt="navi" src="../../../../../translated_images/my/navi.2f20b727910110ea.webp"/>
 
-> ပုံကို PH<sup>2</sup> Database မှရယူထားပါသည်။
+> PH မှ ပုံ<sup>2</sup> Database
 
-ကျွန်တော်တို့ model ကို training လုပ်ပြီး၊ background မှ nevus ကို segmentation လုပ်နိုင်အောင်လုပ်ပါမယ်။
+မှဲ့အားလုံးကို နောက်ခံမှ ခွဲထုတ်ရန် မော်ဒယ်တစ်ခုကို လေ့ကျင့်ပေးမည်။
 
-## ✍️ လေ့ကျင့်မှုများ: Semantic Segmentation
+## ✍️ လေ့ကျင့်ခန်းများ- Semantic Segmentation
 
-အောက်ပါ notebooks တွေကိုဖွင့်ပြီး၊ semantic segmentation architectures မျိုးစုံအကြောင်းပိုမိုလေ့လာပါ၊ အလုပ်လုပ်ပုံကိုလေ့ကျင့်ပါ၊ နှင့် လက်တွေ့ကျကျမြင်တွေ့ပါ။
+Semantic segmentation ဗိသုကာပုံစံအမျိုးမျိုးအကြောင်း ပိုမိုလေ့လာရန်၊ ၎င်းတို့ကို လက်တွေ့အသုံးပြုလေ့ကျင့်ရန်နှင့် လက်တွေ့လုပ်ဆောင်ပုံကို ကြည့်ရှုရန် အောက်ပါ notebook များကို ဖွင့်ပါ။
 
 * [Semantic Segmentation Pytorch](SemanticSegmentationPytorch.ipynb)
 * [Semantic Segmentation TensorFlow](SemanticSegmentationTF.ipynb)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/24)
+## [သင်ခန်းစာပြီးနောက် ဉာဏ်စမ်း](https://ff-quizzes.netlify.app/en/ai/quiz/24)
 
-## နိဂုံး
+## နိဂုံးချုပ်
 
-Segmentation က image classification အတွက် အလွန်အစွမ်းထက်တဲ့နည်းလမ်းဖြစ်ပြီး၊ bounding boxes ကိုကျော်လွန်ပြီး pixel-level classification ကိုလုပ်ဆောင်ပါတယ်။ ဆေးဘက်ပုံရိပ်များအတွက် အသုံးပြုနိုင်သလို၊ အခြားသော application များအတွက်လည်း အသုံးဝင်ပါတယ်။
+အပိုင်းခွဲခြားခြင်းသည် bounding boxes များထက်ကျော်လွန်၍ pixel အဆင့်အထိ အမျိုးအစားခွဲခြားနိုင်သော အလွန်အစွမ်းထက်သည့် ပုံအမျိုးအစားခွဲခြားနည်းတစ်ခုဖြစ်သည်။ ၎င်းကို ဆေးဘက်ဆိုင်ရာပုံရိပ်များအပါအဝင် အခြားအသုံးချမှုများတွင် အသုံးပြုသည်။
 
 ## 🚀 စိန်ခေါ်မှု
 
-ကိုယ်ခန္ဓာ segmentation က လူပုံရိပ်များနဲ့လုပ်ဆောင်နိုင်တဲ့ အလုပ်များထဲက တစ်ခုသာဖြစ်ပါတယ်။ အခြားသောအရေးကြီးတဲ့အလုပ်များမှာ **skeleton detection** နှင့် **pose detection** ပါဝင်ပါတယ်။ [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) library ကိုစမ်းသပ်ပြီး pose detection ကိုဘယ်လိုအသုံးချနိုင်သလဲကြည့်ပါ။
+လူ့ခန္ဓာကိုယ်အပိုင်းခွဲခြားခြင်းသည် လူပုံများဖြင့် လုပ်ဆောင်နိုင်သော အသုံးများသည့် လုပ်ငန်းတစ်ခုသာဖြစ်သည်။ အခြားအရေးကြီးသော လုပ်ငန်းများတွင် **skeleton detection** နှင့် **pose detection**. တို့ ပါဝင်သည်။ [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) library ကို စမ်းသုံးကြည့်ပြီး pose detection ကို မည်သို့အသုံးပြုနိုင်သည်ကို ကြည့်ပါ။
 
-## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
+## ပြန်လည်လေ့လာခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
 
-ဒီ [wikipedia article](https://wikipedia.org/wiki/Image_segmentation) မှ Segmentation နည်းလမ်းရဲ့ application မျိုးစုံအကြောင်းကို အကျဉ်းချုပ်ဖော်ပြထားပါတယ်။ Instance segmentation နှင့် Panoptic segmentation ရဲ့ subdomains အကြောင်းကို ကိုယ်တိုင်ပိုမိုလေ့လာပါ။
+ဤ [ဝီကီပီးဒီးယားဆောင်းပါး](https://wikipedia.org/wiki/Image_segmentation) တွင် ဤနည်းလမ်း၏ အသုံးချမှုအမျိုးမျိုးကို ကောင်းစွာခြုံငုံဖော်ပြထားသည်။ ဤသုတေသနနယ်ပယ်ရှိ Instance segmentation နှင့် Panoptic segmentation ၏ ခွဲနယ်များအကြောင်း ကိုယ်တိုင်ထပ်မံလေ့လာပါ။
 
-## [Assignment](lab/README.md)
+## [အိမ်စာ](lab/README.md)
 
-ဒီ lab မှာ [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) ကို Kaggle မှရယူပြီး **လူ့ကိုယ်ခန္ဓာ segmentation** ကိုစမ်းသပ်ပါ။
+ဤ lab တွင် စမ်းသုံးကြည့်ပါ **လူ့ခန္ဓာကိုယ် အပိုင်းခွဲခြားခြင်း** ကို [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) ကို Kaggle မှ အသုံးပြု၍ စမ်းကြည့်ပါ။
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,67 +1,119 @@
-# ကုဒ်ကို run လုပ်နည်း
+# ကုဒ်ကို မည်သို့ လုပ်ဆောင်မည်နည်း
 
-ဒီသင်ရိုးတွင် run လုပ်လိုစိတ်ရှိမယ့် executable ဥပမာနဲ့ စမ်းသပ်မှုတွေ များပြားနေပါတယ်။ ဒါကိုလုပ်ဖို့အတွက်, သင်ရိုးအချက်အချာတွင်ပါဝင်တဲ့ Jupyter Notebooks ဂြိုဟ်တွင် Python ကုဒ်ကို run လုပ်နိုင်စွမ်းလိုအပ်ပါတယ်။ Run လုပ်ရာမှာတော့ ရွေးချယ်စရာစုံရှိပါတယ်။
+ဤသင်ရိုးတွင် သင်လုပ်ဆောင်ကြည့်လိုမည့် လုပ်ဆောင်နိုင်သော ဥပမာများနှင့် လက်တွေ့ခန်းများစွာ ပါဝင်သည်။ ထိုသို့လုပ်ဆောင်ရန် ဤသင်ရိုး၏ တစ်စိတ်တစ်ပိုင်းအဖြစ် ပံ့ပိုးထားသော Jupyter Notebooks တွင် Python ကုဒ်ကို လုပ်ဆောင်နိုင်ရန် လိုအပ်သည်။ ကုဒ်ကို လုပ်ဆောင်ရန် နည်းလမ်းအချို့ရှိသည်-
 
-## ကိုယ့်ကွန်ပျူတာပေါ်မှာ locally run လုပ်ခြင်း
+## သင့်ကွန်ပျူတာတွင် စက်တွင်း၌ လုပ်ဆောင်ခြင်း
 
-ကိုယ့်ကွန်ပျူတာပေါ်မှာ locally run လုပ်ဖို့ Python installation လိုအပ်ပါတယ်။ တစ်ခုအကြံပြုချင်တာက **[miniconda](https://conda.io/en/latest/miniconda.html)** ကို install လုပ်တာပါ - ဒါက လွယ်ကူဘဲ 설치 ဖြစ်ပြီး Python နဲ့အမျိုးမျိုးသော **virtual environments** အတွက် `conda` package manager ကို support လုပ်ပါတယ်။
+ကုဒ်ကို သင့်ကွန်ပျူတာတွင် စက်တွင်း၌ လုပ်ဆောင်ရန် Python ကို ထည့်သွင်းထားရန် လိုအပ်သည်။ အကြံပြုထားသော နည်းလမ်းတစ်ခုမှာ **[miniconda](https://conda.io/en/latest/miniconda.html)** ကို ထည့်သွင်းခြင်းဖြစ်သည်။ ၎င်းသည် အတော်လေးပေါ့ပါးပြီး အောက်ပါအရာကို ပံ့ပိုးပေးသည်- `conda` Python ပက်ကေ့ဂျ်များအတွက် ပက်ကေ့ဂျ်စီမံခန့်ခွဲမှုနှင့် မတူညီသော **virtual environment များ**.
 
-miniconda install လုပ်ပြီးတဲ့နောက်, repository ကို clone လုပ်ပြီး သင်တန်းအတွက် အသုံးပြုမယ့် virtual environment တစ်ခုကို တည်ဆောက်ပါ။
+miniconda ကို ထည့်သွင်းပြီးနောက် repository ကို clone လုပ်ကာ ဤသင်တန်းအတွက် အသုံးပြုမည့် virtual environment တစ်ခု ဖန်တီးပါ-
 
 ```bash
-git clone http://github.com/microsoft/ai-for-beginners
+git clone https://github.com/microsoft/ai-for-beginners
 cd ai-for-beginners
 conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
 ```
 
-### Visual Studio Code ကို Python Extension နှင့် သုံးခြင်း
+ဤသင်တန်းတွင် TensorFlow 2.21၊ NumPy 1.26၊ SciPy 1.13 နှင့် pandas 2.2.2 ကို အသုံးပြုသည်။ `environment.yml` ဖိုင်တွင် Python 3.12 ကို သတ်မှတ်ထားပြီး Binder environment တွင် 3.11 ကို အသုံးပြုသည်။ သင်ကိုယ်တိုင် environment တစ်ခု ဖန်တီးမည်ဆိုလျှင် သတ်မှတ်ထားသော ပက်ကေ့ဂျ်အားလုံးကို အတူတကွ ထည့်သွင်းနိုင်ရန် Python 3.11 သို့မဟုတ် 3.12 ကို အသုံးပြုပါ။
 
-ဒီသင်ရိုးကို အကောင်းဆုံးအသုံးပြုဖို့အတွက် [Visual Studio Code](http://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) ကို [Python Extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) နဲ့ကောင်းကောင်းဖွင့်သုံးပါ။
+အချို့သင်ခန်းစာများကို TensorFlow သို့မဟုတ် PyTorch ၏ အခြားဗားရှင်းများအတွက် ရေးသားထားပြီး၊ အချို့တွင် README သို့မဟုတ် notebook ၌ ထိုအကြောင်း ဖော်ပြထားသည်။ အပိုပက်ကေ့ဂျ်များ မထည့်သွင်းမီ ထိုမှတ်ချက်များကို ဖတ်ပါ။ သင်ခန်းစာတစ်ခုအတွက် ဗားရှင်းကွဲပြားရန် လိုအပ်ပါက ပက်ကေ့ဂျ်များကို အဆင့်မြှင့်တင်မည့်အစား သီးခြား environment တစ်ခု ဖန်တီးပါ `ai4beg`.
 
-> **မှတ်ချက်**: repository ကို clone လုပ်ပြီး VS Code မှာဖွင့်မယ်ဆိုရင် Python extensions ကို install လုပ်ဖို့ အလိုအလျောက် sugesst လုပ်ပါလိမ့်မယ်။ အထက်ဖေါ်ပြခဲ့တဲ့အတိုင်း miniconda ကိုလည်း install လုပ်ထားဖို့လိုပါပဲ။
+> **Windows အသုံးပြုသူများအတွက် မှတ်ချက်**: ထည့်သွင်းနေစဉ် environment ဖန်တီးမှု မအောင်မြင်ပါက `gdk-pixbuf` ကို `UnicodeDecodeError` တွင် `gbk` codec ဟူသော အကြောင်းကြားချက် ပါလာပါက သင့် terminal တွင် Python ၏ UTF-8 mode ကို ဖွင့်ပြီး ထပ်မံကြိုးစားပါ။ သင်အသုံးပြုနေသော terminal အတွက် သင့်လျော်သည့် syntax ကို အသုံးပြုပါ-
+>
+> **PowerShell:**
+>
+> ```powershell
+> $env:PYTHONUTF8 = "1"
+> conda env create --name ai4beg --file .devcontainer/environment.yml
+> ```
+>
+> **Command Prompt (`cmd.exe`) သို့မဟုတ် Anaconda Prompt:**
+>
+> ```cmd
+> set PYTHONUTF8=1
+> conda env create --name ai4beg --file .devcontainer/environment.yml
+> ```
+>
+> **Git Bash အပါအဝင် Bash:**
+>
+> ```bash
+> export PYTHONUTF8=1
+> conda env create --name ai4beg --file .devcontainer/environment.yml
+> ```
+>
+> မအောင်မြင်သော ကြိုးစားမှုကြောင့် `ai4beg` environment ကျန်ခဲ့ပါက ထပ်မံမကြိုးစားမီ ၎င်းကို deactivate လုပ်ပြီး ဖယ်ရှားပါ။ `conda deactivate` environment တစ်ခု အသုံးပြုနေပါက အရင်ဆုံး
+>
+> ```text
+> conda deactivate
+> conda env remove --name ai4beg
+> ```
 
-> **မှတ်ချက်**: VS Code က repository ကို container တစ်ခုအဖြစ်ပြန်ဖွင့်ဖို့ sugesst လုပ်လာရင် local Python installation သုံးဖို့ အဲ့ဒီတောင်းဆိုမှုကို ပယ်ချသင့်ပါတယ်။
+### Python Extension ဖြင့် Visual Studio Code ကို အသုံးပြုခြင်း
 
-### Browser မှ Jupyter သုံးခြင်း
+သင်ရိုးကို [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77998-cacaste) နှင့် [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-77998-cacaste) အပြင် [Jupyter extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-ကိုယ့်ကိုယ်ပိုင်ကွန်ပျူတာပေါ်မှာ browser ကနေ Jupyter environment ကိုသုံးနိုင်ပါတယ်။ classic Jupyter နဲ့ JupyterHub ဖွင့်တဲ့အခါမှာ auto-completion, code highlighting စတာတွေပါဝင်တဲ့ ထောက်ပံ့ရေးကောင်းတဲ့ဖွံ့ဖြိုးရေး အခြေအနေကိုရရှိပါတယ်။
+တို့တွင် ဖွင့်ပါ။ Notebook တစ်ခုကို ဖွင့်ပြီး **Kernel ကို ရွေးချယ်ရန်** ၎င်း၏ ညာဘက်အပေါ်ထောင့်ရှိ ခလုတ်ကို နှိပ်ကာ
+သင့် `ai4beg` environment ကို ရွေးပါ။ Kernel ဆိုသည်မှာ notebook ၏
+cell များကို လုပ်ဆောင်ပေးသော Python process ဖြစ်သည်။ မှန်ကန်သည့် kernel ကို ရွေးချယ်ခြင်းဖြင့် သင်ထည့်သွင်းထားသော ပက်ကေ့ဂျ်များကို အသုံးပြုနိုင်မည်ဖြစ်သည်။
+environment မပေါ်လာပါက [VS Code notebook လမ်းညွှန်](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) ကို ကြည့်ပါ။
 
-Jupyter ကို locally စလိုချင်ရင် သင်တန်းဖိုင်ရှိတဲ့ directory ကို သွားပြီး အောက်ပါ command ကို run လုပ်ပါ -
+> **မှတ်ချက်**: VS Code က repository ကို container ထဲတွင် ပြန်ဖွင့်ရန် အကြံပြုပါက စက်တွင်းရှိ Python installation ကို အသုံးပြုရန် ထိုအကြံပြုချက်ကို ငြင်းပယ်ပါ။ 
+
+### Browser တွင် Jupyter ကို အသုံးပြုခြင်း
+
+သင့်ကိုယ်ပိုင်ကွန်ပျူတာပေါ်ရှိ browser တွင် Jupyter Notebook သို့မဟုတ် JupyterLab ကိုလည်း အသုံးပြုနိုင်သည်။
+နှစ်မျိုးလုံးတွင် notebook cell များကို တည်းဖြတ်ပြီး လုပ်ဆောင်နိုင်သည့် အပြန်အလှန်တုံ့ပြန်နိုင်သော ပတ်ဝန်းကျင်တစ်ခု ပါဝင်သည်။
+
+Jupyter ကို စက်တွင်း၌ စတင်ရန် သင့် environment ကို အသက်သွင်းပြီး `conda activate ai4beg`၊ သင်တန်း၏ လမ်းညွှန်သို့ သွားကာ အောက်ပါအမိန့်ကို လုပ်ဆောင်ပါ-
 
 ```bash
 jupyter notebook
 ```
-or
+သို့မဟုတ်
 ```bash
-jupyterhub
+jupyter lab
 ```
-ပြီးရင် `.ipynb` ဖိုင်တွေကိုရွေးပြီးဖွင့်နိုင်ပါပြီ၊ မိမိလုပ်ဆောင်စတင်နိုင်ပါပြီ။
+ထို့နောက် မည်သည့် `.ipynb` ဖိုင်ကိုမဆို သွားရောက်ဖွင့်ပြီး စတင်လုပ်ဆောင်နိုင်သည်။
 
-### Container ထဲမှာ run လုပ်ခြင်း
+ဥပမာတစ်ခုကို စစ်ဆေးသည့်အခါ အသစ်စတင်ထားသော kernel တွင် cell များကို အပေါ်မှအောက်သို့ လုပ်ဆောင်ပါ။ ယခင်ရလဒ်များသည် လက်ရှိကုဒ် အလုပ်လုပ်ကြောင်း မပြသပါ။ မလုပ်ဆောင်မီ ကုဒ်ကို စစ်ဆေးပြီး ယုံကြည်စိတ်ချရမှုမရှိသော ရင်းမြစ်များမှ notebook သို့မဟုတ် ဒေါင်းလုဒ်လုပ်ထားသော model များကို မဖွင့်ပါနှင့်။
 
-Python installation အစား container ထဲ run လုပ်နိုင်ပါတယ်။ ကျွန်တော်တို့ repo မှာ `.devcontainer` ဆိုတဲ့ folder တစ်ခု ထည့်ထားပြီး container ပြုပြင်ဖွဲ့စည်းနည်း ဖော်ပြပေးထားတာကြောင့် VS Code မှာ container အဖြစ် အလွယ်တကူဖွင့်စီမံရန် အခွင့်အရေးပေးပါတယ်။ ဒါအတွက် Docker installation လိုအပ်ပြီး အနည်းငယ်ရှုပ်ထွေးတာကြောင့် အတွေ့အကြုံရှိသူတွေကို အကြံပြုပါတယ်။
+> **ပါဝင်ကူညီသူများအတွက်**: notebook များကို စမ်းသပ်ပြီး ရလဒ်များ မှတ်တမ်းတင်ရန် [notebook လုပ်ဆောင်မှုလမ်းညွှန်](../../etc/notebook-tests/README.md).
 
-## Cloud မှာ run လုပ်ခြင်း
+### Container တွင် လုပ်ဆောင်ခြင်း
 
-Python ကို ကိုယ့်ကွန်ပျူတာမှာ install မလုပ်ချင်ဘူးဆိုရင်နဲ့ cloud resource တွေကိုအသုံးချနိုင်တယ်ဆိုရင် cloud မှာ run လုပ်ရတာကောင်းသောရွေးချယ်စရာတခုဖြစ်ပါတယ်။ တွဲချိတ် run လုပ်နည်းအများအပြားရှိတယ် -
+Python ကို ထည့်သွင်းခြင်းအစား ကုဒ်ကို container တစ်ခုတွင် လုပ်ဆောင်နိုင်သည်။ ကျွန်ုပ်တို့၏ repository တွင် `.devcontainer` ဤ repo အတွက် container တည်ဆောက်ပုံကို ညွှန်ကြားသည့် အထူးဖိုင်တွဲတစ်ခု ပါဝင်သောကြောင့် VS Code က ကုဒ်ကို container ထဲတွင် ပြန်ဖွင့်ရန် ရွေးချယ်ခွင့်ပေးသည်။ ၎င်းအတွက် Docker ကို ထည့်သွင်းရန် လိုအပ်ပြီး ပိုမိုရှုပ်ထွေးနိုင်သောကြောင့် အတွေ့အကြုံပိုရှိသူများကိုသာ ဤနည်းလမ်းကို အကြံပြုပါသည်။
 
-* **[GitHub Codespaces](https://github.com/features/codespaces)** ကိုသုံးခြင်း - GitHub ပေါ်မှာ virtual environment တစ်ခု ဖန်တီးပေးပြီး VS Code browser interface ကနေ ဝင်ရောက် အသုံးပြုနိုင်ပါတယ်။ Codespaces ကိုရနိုင်သူဆိုရင် repo မှာ **Code** ခလုတ်ကိုနှိပ်ပြီး codespace ကို စတင်၍ အချိန်မကုန် run လုပ်လို့ရပါတယ်။
-* **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)** ကိုသုံးခြင်း။ [Binder](https://mybinder.org) က GitHub အတွက် cloud ပေါ်က ဝေစုစရင်းလွတ်လပ်သော computing resource ကို ပေးသည်။ Repo ကို Binder နှင့်ဖွင့်ရန် အရင်စာမျက်နှာမှာ ခလုတ်ရှိပြီး အဲ့ဒီနေရာကို ဦးတည်သွားသလို container တည်ဆောက်ပြီး Jupyter web interface ကို မည်သည့်အဆင်ပြေလွယ်ကူစွာ စတင်ပေးပါမယ်။
+## Cloud တွင် လုပ်ဆောင်ခြင်း
 
-> **မှတ်ချက်**: မမှန်ကန်သင့်စွဲမှုများကို ကာကွယ်ရန် Binder မှ အချို့ web resource များကို ပိတ်ထားသည်။ ဒါက model များနဲ့ ဒေတာကို ပြင်ပ အင်တာနက်မှ ရယူတဲ့ ကုဒ်များ အလုပ်မလုပ်ပဲရပ်တန့်နိုင်သလို အခြားနည်းလမ်းရှာဖွေရန် လိုအပ်နိုင်ပါတယ်။ ထို့အပြင် Binder ကပေးတဲ့ တိုက္ခိုက်မှု resource များမကြာခဏမလုံလောက်ကြောင်းကြောင့် စိတ်ဝင်စားဖွယ် training တွေ အထူးသဖြင့် နောက်ပိုင်း ရှုပ်ထွေးတဲ့ သင်ခန်းစာတွင် နှေးကွေးတတ်ပါတယ်။
+Python ကို စက်တွင်း၌ မထည့်သွင်းလိုပါက၊ cloud ရင်းမြစ်အချို့ကို အသုံးပြုခွင့်ရှိလျှင် ကုဒ်ကို cloud တွင် လုပ်ဆောင်ခြင်းသည် ကောင်းမွန်သော အခြားရွေးချယ်စရာတစ်ခုဖြစ်သည်။ ထိုသို့လုပ်ဆောင်ရန် နည်းလမ်းများစွာရှိသည်-
 
-## GPU ပါရှိသည့် Cloud မှာ run လုပ်ခြင်း
+* အသုံးပြုခြင်း **[GitHub Codespaces](https://github.com/features/codespaces)**, သည် GitHub ပေါ်တွင် သင့်အတွက် ဖန်တီးပေးထားသော virtual environment ဖြစ်ပြီး browser ရှိ VS Code interface မှတစ်ဆင့် အသုံးပြုနိုင်သည်။ Codespaces ကို အသုံးပြုခွင့်ရှိပါက repository ရှိ **Code** ခလုတ်ကို နှိပ်၍ codespace တစ်ခု စတင်လိုက်ရုံဖြင့် ချက်ချင်း စတင်လုပ်ဆောင်နိုင်သည်။
+* အသုံးပြုခြင်း **[Binder](https://mybinder.org/v2/gh/microsoft/ai-for-beginners/HEAD)**. [Binder](https://mybinder.org) သည် သင်ကဲ့သို့သောသူများ GitHub ပေါ်ရှိ ကုဒ်အချို့ကို စမ်းသပ်ကြည့်နိုင်ရန် cloud မှ အခမဲ့ကွန်ပျူတာရင်းမြစ်များ ပံ့ပိုးပေးသည်။ ပင်မစာမျက်နှာတွင် repository ကို Binder ဖြင့်ဖွင့်ရန် ခလုတ်တစ်ခုရှိသည်။ ၎င်းကိုနှိပ်လိုက်ပါက Binder ဝဘ်ဆိုက်သို့ လျင်မြန်စွာ ရောက်ရှိသွားမည်ဖြစ်ပြီး၊ ထိုနေရာတွင် အခြေခံ container တစ်ခုကို တည်ဆောက်ကာ သင့်အတွက် Jupyter ဝဘ်အင်တာဖေ့စ်ကို အလိုအလျောက် စတင်ပေးမည်ဖြစ်သည်။
 
-ဒီသင်ရိုးအချို့ နောက်ပိုင်းသင်ခန်းစာများအတွက် GPU support ရှိဖို့ အရေးကြီးပါတယ်။ နမူနာအတွက် model training က မဖြစ်မနေမြန်ကာတတ်ပါတယ်။ cloud ကို အသုံးပြုခြင်းအထူးသဖြင့် [Azure for Students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste) သို့မဟုတ် သင်တန်းတက်နေလို့ ရနိုင်တဲ့ အဖွဲ့အစည်းမှ cloud ကို မှတ်ပုံတင်ထားပြီးပိုမိုကောင်းမွန်သော အစီအစဉ်များအတွက် အောက်ပါနည်းလမ်းများ ရှိပါတယ်။
+> **မှတ်ချက်**: Binder သည် ဝဘ်ရင်းမြစ်အချို့ကို ဝင်ရောက်အသုံးပြုခွင့် ပိတ်ပင်ထားသောကြောင့် model သို့မဟုတ် dataset များကို ဒေါင်းလုဒ်လုပ်သည့် notebook များသည် ထိုနေရာတွင် အလုပ်မလုပ်နိုင်ပါ။ ကန့်သတ်ချက်များကို ကျော်လွှားရန် ကြိုးစားမည့်အစား ကိုက်ညီသော စက်တွင်း environment သို့မဟုတ် သင်အသုံးပြုခွင့်ရှိသည့် cloud ဝန်ဆောင်မှုကို အသုံးပြုပါ။ Binder တွင် ကွန်ပျူတာရင်းမြစ်လည်း အကန့်အသတ်ရှိသဖြင့် နောက်ပိုင်းသင်ခန်းစာများတွင် training လုပ်ဆောင်မှု နှေးကွေးနိုင်သည်။
 
-* [Data Science Virtual Machine](https://docs.microsoft.com/learn/modules/intro-to-azure-data-science-virtual-machine/?WT.mc_id=academic-77998-cacaste) တစ်ခု ဖန်တီးပြီး Jupyter နဲ့ချိတ်ဆက်ပါ။ အဲဒီအခြေအနေမှာ repo ကို တိုက်ရိုက် machine ထဲ clone လုပ်ပြီး သင်ယူစတင်နိုင်ပါတယ်။ NC-series VM များတွင် GPU support ပါဝင်သည်။
+## GPU ပါဝင်သော Cloud တွင် လုပ်ဆောင်ခြင်း
 
-> **မှတ်ချက်**: Azure for Students အပါအဝင် အချို့ subscription များတွင် GPU support ကို ပူးတွဲပေးခြင်း မရှိနိုင်ပါ။ အပို GPU core များရရန် နည်းပညာဆိုင်ရာ မေးခွန်းတင်ရန် လိုအပ်တတ်ပါသည်။
+ဤသင်ရိုး၏ နောက်ပိုင်းသင်ခန်းစာအချို့တွင် GPU အထောက်အပံ့သည် များစွာအကျိုးရှိနိုင်သည်။ ဥပမာအားဖြင့် GPU မရှိပါက model training သည် အလွန်နှေးကွေးနိုင်သည်။ အထူးသဖြင့် cloud ကို အသုံးပြုခွင့်ရှိပါက လိုက်နာနိုင်သည့် ရွေးချယ်စရာအချို့ရှိသည်၊ ဥပမာ [ကျောင်းသားများအတွက် Azure](https://azure.microsoft.com/free/students/?WT.mc_id=academic-77998-cacaste)သို့မဟုတ် သင့်အဖွဲ့အစည်းမှတစ်ဆင့် အသုံးပြုခြင်း-
 
-* [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) တည်ဆောက်ပြီး အဲဒီမှာ Notebook အပြင်ဆင်ချက်ကို အသုံးပြုနိုင်သည်။ [ဒီဗွီဒီယို](https://azure-for-academics.github.io/quickstart/azureml-papers/) မှာ Azure ML notebook တွင် repository ကို clone လုပ်ပြီး သုံးပုံပြပေးထားပါတယ်။
+* ဖန်တီးပါ [Data Science Virtual Machine](https://azure.microsoft.com/products/virtual-machines/data-science-virtual-machines/?WT.mc_id=academic-77998-cacaste) ပြီးလျှင် Jupyter မှတစ်ဆင့် ချိတ်ဆက်ပါ။ ထို့နောက် repository ကို ထိုစက်ထဲသို့ တိုက်ရိုက် clone လုပ်ပြီး စတင်လေ့လာနိုင်သည်။ NC-series VM များတွင် GPU အထောက်အပံ့ ပါဝင်သည်။
 
-Google Colab ကိုလည်း အသုံးပြုနိုင်ပြီး ဒါဟာ အခမဲ့ GPU မှာရှိ၊ Jupyter Notebooks ကို တစ်ခါတိုင်းတင်ပြီး run လုပ်နိုင်ပါတယ်။
+> **မှတ်ချက်**: Azure for Students အပါအဝင် အချို့ subscription များတွင် GPU အထောက်အပံ့ကို မူလအတိုင်း မပေးထားပါ။ နည်းပညာအကူအညီ တောင်းခံမှုတစ်ခု တင်သွင်းပြီး GPU core များ ထပ်မံတောင်းဆိုရန် လိုအပ်နိုင်သည်။
+
+* ဖန်တီးပါ [Azure Machine Learning Workspace](https://azure.microsoft.com/services/machine-learning/?WT.mc_id=academic-77998-cacaste) ထို့နောက် ထိုနေရာရှိ Notebook အင်္ဂါရပ်ကို အသုံးပြုပါ။ [ဤဗီဒီယို](https://azure-for-academics.github.io/quickstart/azureml-papers/) တွင် repository တစ်ခုကို Azure ML notebook ထဲသို့ clone လုပ်ပြီး စတင်အသုံးပြုပုံကို ပြသထားသည်။
+
+အခမဲ့ GPU အထောက်အပံ့အချို့ ပါဝင်သော Google Colab ကိုလည်း အသုံးပြုနိုင်ပြီး Jupyter Notebook များကို ထိုနေရာသို့ တင်ကာ တစ်ခုချင်းစီ လုပ်ဆောင်နိုင်သည်။
+
+**GPU ကို အသုံးပြုမည်ဆိုပါက ကြိုတင်သိထားရန်**
+
+* GPU ရရှိနိုင်မှုသည် သင့် hardware၊ ဝန်ဆောင်မှု quota များနှင့် subscription အပေါ် မူတည်သည်။ ကုန်ကျစရိတ်ကို စစ်ဆေးပြီး အလုပ်ပြီးပါက cloud ကွန်ပျူတာရင်းမြစ်များကို ရပ်တန့်ပါ။
+* TensorFlow 2.11 နှင့် နောက်ပိုင်းဗားရှင်းများသည် မူရင်း Windows တွင် CUDA GPU ကို အသုံးမပြုနိုင်ပါ။ WSL2 သို့မဟုတ် Linux ကို အသုံးပြုပါ၊ သို့မဟုတ် CPU ဖြင့် လုပ်ဆောင်ပါ။
+* သင့် platform အတွက် [TensorFlow ထည့်သွင်းမှုလမ်းညွှန်](https://www.tensorflow.org/install/pip) သို့မဟုတ် [PyTorch ထည့်သွင်းမှုရွေးချယ်ကိရိယာ](https://pytorch.org/get-started/locally/) ကို လိုက်နာပါ။ CUDA ပက်ကေ့ဂျ်ဗားရှင်းများကို ရောနှောမသုံးပါနှင့်။
+
+## ရွေးချယ်နိုင်သည်- language model အပိုဆောင်းများ
+
+Jupyter လုပ်ဆောင်သည့်နေရာနှင့် language model လုပ်ဆောင်သည့်နေရာသည် သီးခြားရွေးချယ်မှုများဖြစ်သည်။ Azure အကောင့်၊ subscription သို့မဟုတ် model API key မရှိဘဲ သင့်ကွန်ပျူတာတွင် အဓိကသင်တန်းကို လိုက်လုပ်နိုင်သည်။ သင်ခန်းစာများနှင့်အတူ language model တစ်ခုကို စမ်းသုံးလိုပါက ရွေးချယ်နိုင်သော အပိုဆောင်းနှစ်မျိုး ရှိသည်- [Foundry Local](../X-Extras/X2-FoundryLocal/README.md) သည် သင့်ကွန်ပျူတာပေါ်တွင် model တစ်ခုကို လုပ်ဆောင်ပေးပြီး [Microsoft Foundry](../X-Extras/X3-Foundry/README.md) သည် သင့်ကိုယ်ပိုင် Azure subscription ရှိ model deployment တစ်ခုကို အသုံးပြုသည်။ ၎င်းအတွက် ကုန်ကျစရိတ် ရှိနိုင်သည်။
 
 ---
 

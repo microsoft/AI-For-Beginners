@@ -1,43 +1,47 @@
-# Etička i odgovorna umjetna inteligencija
+# Etična i odgovorna umjetna inteligencija
 
-Skoro ste završili ovaj tečaj i nadam se da sada jasno vidite da se umjetna inteligencija temelji na nizu formalnih matematičkih metoda koje nam omogućuju pronalaženje odnosa u podacima i treniranje modela za repliciranje nekih aspekata ljudskog ponašanja. U ovom trenutku povijesti smatramo umjetnu inteligenciju vrlo moćnim alatom za izdvajanje uzoraka iz podataka i primjenu tih uzoraka za rješavanje novih problema.
+Gotovo ste završili ovaj tečaj i nadam se da vam je sada jasno da se umjetna inteligencija temelji na nizu formalnih matematičkih metoda koje nam omogućuju pronalaženje odnosa u podacima i uvježbavanje modela za oponašanje nekih aspekata ljudskog ponašanja. U ovom trenutku povijesti umjetnu inteligenciju smatramo vrlo moćnim alatom za izdvajanje obrazaca iz podataka i primjenu tih obrazaca na rješavanje novih problema.
 
-## [Kviz prije predavanja](https://white-water-09ec41f0f.azurestaticapps.net/quiz/5/)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/47/)
 
-Međutim, u znanstvenoj fantastici često vidimo priče u kojima umjetna inteligencija predstavlja opasnost za čovječanstvo. Obično su te priče usredotočene na neku vrstu pobune umjetne inteligencije, kada AI odluči suprotstaviti se ljudima. To implicira da AI ima neku vrstu emocija ili može donositi odluke koje njezini programeri nisu predvidjeli.
+Međutim, u znanstvenoj fantastici često susrećemo priče u kojima umjetna inteligencija predstavlja opasnost za čovječanstvo. Te se priče obično vrte oko neke vrste pobune umjetne inteligencije, kada ona odluči suprotstaviti se ljudima. To podrazumijeva da umjetna inteligencija ima neku vrstu emocija ili može donositi odluke koje njezini razvojni inženjeri nisu predvidjeli.
 
-Vrsta umjetne inteligencije o kojoj smo učili u ovom tečaju nije ništa drugo nego velika matriksna aritmetika. To je vrlo moćan alat koji nam pomaže u rješavanju problema, i kao svaki drugi moćan alat - može se koristiti u dobre i loše svrhe. Važno je napomenuti da se može i *zloupotrijebiti*.
+Stvarni su rizici uobičajeniji. Mnogi modeli u ovom tečaju koriste numeričke izračune za učenje obrazaca, dok se drugi sustavi umjetne inteligencije koriste simboličkim pravilima. Obje vrste mogu nanijeti štetu zbog zloupotrebe ili pogrešaka i odabira u dizajnu, čak i kada nitko ne namjerava nanijeti štetu.
 
 ## Načela odgovorne umjetne inteligencije
 
-Kako bismo izbjegli slučajnu ili namjernu zloupotrebu umjetne inteligencije, Microsoft ističe važna [Načela odgovorne umjetne inteligencije](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Sljedeći koncepti čine temelj tih načela:
+Kako bi se izbjegla slučajna ili namjerna zloupotreba umjetne inteligencije, Microsoft navodi važna [Načela odgovorne umjetne inteligencije](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-77998-cacaste). Šest je načela:
 
-* **Pravednost** je povezana s važnim problemom *pristranosti modela*, koja može nastati korištenjem pristranih podataka za treniranje. Na primjer, kada pokušavamo predvidjeti vjerojatnost zapošljavanja osobe kao softverskog inženjera, model će vjerojatno dati prednost muškarcima - samo zato što je skup podataka za treniranje vjerojatno bio pristran prema muškoj populaciji. Moramo pažljivo uravnotežiti podatke za treniranje i istražiti model kako bismo izbjegli pristranosti te osigurali da model uzima u obzir relevantnije značajke.
-* **Pouzdanost i sigurnost**. Po svojoj prirodi, AI modeli mogu griješiti. Neuronska mreža vraća vjerojatnosti, i to moramo uzeti u obzir pri donošenju odluka. Svaki model ima određenu preciznost i odziv, i to moramo razumjeti kako bismo spriječili štetu koju pogrešni savjeti mogu uzrokovati.
-* **Privatnost i sigurnost** imaju specifične implikacije za umjetnu inteligenciju. Na primjer, kada koristimo neke podatke za treniranje modela, ti podaci na neki način postaju "integrirani" u model. S jedne strane, to povećava sigurnost i privatnost, a s druge strane - moramo se sjetiti na kojim je podacima model treniran.
-* **Uključivost** znači da ne gradimo umjetnu inteligenciju kako bismo zamijenili ljude, već kako bismo ih nadopunili i učinili naš rad kreativnijim. To je također povezano s pravednošću, jer kada se bavimo nedovoljno zastupljenim zajednicama, većina podataka koje prikupljamo vjerojatno će biti pristrana, i moramo osigurati da su te zajednice uključene i ispravno obrađene od strane umjetne inteligencije.
-* **Transparentnost**. Ovo uključuje osiguravanje da uvijek jasno komuniciramo kada se koristi umjetna inteligencija. Također, gdje god je to moguće, želimo koristiti AI sustave koji su *interpretabilni*.
-* **Odgovornost**. Kada AI modeli donose neke odluke, nije uvijek jasno tko je odgovoran za te odluke. Moramo osigurati da razumijemo gdje leži odgovornost za odluke umjetne inteligencije. U većini slučajeva želimo uključiti ljude u proces donošenja važnih odluka, kako bi stvarne osobe bile odgovorne.
+* **Pravednost**: Sustavi umjetne inteligencije trebali bi pravedno postupati prema svim ljudima. Model za zapošljavanje uvježban na temelju prošlih odluka o zapošljavanju može ponoviti diskriminaciju iz prošlosti. Provjerite podatke za uvježbavanje i rezultate za različite skupine ljudi te uključite osobe na koje sustav utječe. Samo uravnotežavanje podataka ne čini sustav pravednim.
+* **Pouzdanost i sigurnost**: Sustavi umjetne inteligencije trebali bi pouzdano i sigurno funkcionirati. Modeli griješe i mogu se ponašati drukčije na podacima koji se razlikuju od podataka na kojima su testirani. Testirajte model u okruženju u kojem će se koristiti. Razmislite o tome kako bi mogao zakazati i dodajte zaštitne mjere primjerene mogućoj šteti. Ocjena modela ne predstavlja uvijek stvarnu vjerojatnost: model koji kaže „siguran sam 90 %” možda je u pravu manje od 90 % vremena.
+* **Privatnost i sigurnost**: Sustavi umjetne inteligencije trebali bi biti sigurni i poštovati privatnost. Model može zapamtiti dijelove podataka za uvježbavanje i naknadno ih otkriti. Prikupljajte samo osjetljive podatke koji su vam potrebni, ograničite pristup njima i procijenite rizike tijekom cijelog životnog vijeka sustava. Uvježbavanje modela na podacima ne čini te podatke privatnima.
+* **Uključivost**: Sustavi umjetne inteligencije trebali bi osnaživati sve ljude i uključivati ih, bez obzira na njihovu pozadinu. Pri osmišljavanju i testiranju sustava uključite ljude s različitim potrebama i životnim okolnostima, uključujući osobe s invaliditetom. Provjerite je li sustav pristupačan i funkcionira li dobro za skupine koje su rijetko zastupljene u podacima.
+* **Transparentnost**: Sustavi umjetne inteligencije trebali bi biti razumljivi. Obavijestite ljude o tome kada se koristi umjetna inteligencija, čemu služi i koja su njezina ograničenja. Interpretabilan je onaj model čije odluke ljudi mogu objasniti. To je korisno, ali samo po sebi ne dokazuje da je sustav siguran ili pravedan.
+* **Odgovornost**: Ljudi bi trebali snositi odgovornost za sustave umjetne inteligencije. Odredite koje su osobe i organizacije odgovorne za odluke, nadzor i rješavanje problema. Ljudski nadzor djeluje samo ako te osobe imaju ovlasti osporiti ili ispraviti rezultat. Nije dovoljno samo dodati osobu u radni tijek.
 
 ## Alati za odgovornu umjetnu inteligenciju
 
-Microsoft je razvio [Alatni okvir za odgovornu umjetnu inteligenciju](https://github.com/microsoft/responsible-ai-toolbox) koji sadrži niz alata:
+Microsoft je razvio alat [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) koji sadrži skup alata:
 
 * Nadzorna ploča za interpretabilnost (InterpretML)
 * Nadzorna ploča za pravednost (FairLearn)
 * Nadzorna ploča za analizu pogrešaka
-* Nadzorna ploča za odgovornu umjetnu inteligenciju koja uključuje:
+* Nadzorna ploča za odgovornu umjetnu inteligenciju koja obuhvaća
 
-   - EconML - alat za uzročnu analizu, koji se fokusira na pitanja "što ako"
-   - DiCE - alat za kontrafaktualnu analizu koji vam omogućuje da vidite koje značajke treba promijeniti kako bi se utjecalo na odluku modela
+   - EconML – alat za uzročnu analizu usmjeren na pitanja tipa „što ako”
+   - DiCE – alat za kontrafaktualnu analizu koji vam omogućuje da vidite koje značajke treba promijeniti kako bi se utjecalo na odluku modela
 
-Za više informacija o etici umjetne inteligencije, posjetite [ovu lekciju](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) u kurikulumu strojnog učenja koja uključuje zadatke.
+Više informacija o etici umjetne inteligencije potražite u [ovoj lekciji](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/3-fairness?WT.mc_id=academic-77998-cacaste) u nastavnom programu strojnog učenja, koja sadrži zadatke.
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Prođite kroz ovaj [Put učenja](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77998-cacaste) kako biste saznali više o odgovornoj umjetnoj inteligenciji.
+Prođite ovaj [modul Learn](https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/?WT.mc_id=academic-77998-cacaste) kako biste saznali više o odgovornoj umjetnoj inteligenciji.
 
-## [Kviz nakon predavanja](https://white-water-09ec41f0f.azurestaticapps.net/quiz/6/)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/48/)
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

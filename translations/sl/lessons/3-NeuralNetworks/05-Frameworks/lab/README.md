@@ -1,19 +1,23 @@
-# Klasifikacija s PyTorch/TensorFlow
+# Klasifikacija s PyTorchom/TensorFlow
 
-Laboratorijska naloga iz [Učnega načrta za začetnike v umetni inteligenci](https://github.com/microsoft/ai-for-beginners).
+Laboratorijska naloga iz [učnega načrta AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Naloga
 
-Rešite dve klasifikacijski nalogi z uporabo enoslojnih in večslojnih popolnoma povezanih mrež s PyTorch ali TensorFlow:
+Rešite dva klasifikacijska problema z uporabo enoslojnih in večslojnih popolnoma povezanih omrežij v PyTorchu ali TensorFlowu:
 
-1. **[Klasifikacija irisa](https://en.wikipedia.org/wiki/Iris_flower_data_set)** - primer problema s tabelaričnimi vhodnimi podatki, ki jih je mogoče obdelati s klasičnim strojnih učenjem. Vaša naloga bo razvrstiti irise v 3 razrede na podlagi 4 numeričnih parametrov.
-2. **MNIST** problem klasifikacije ročno napisanih številk, ki smo ga že obravnavali.
+1. **[Klasifikacija perunik](https://en.wikipedia.org/wiki/Iris_flower_data_set)** problem – primer problema s tabelaričnimi vhodnimi podatki, ki ga je mogoče rešiti s klasičnim strojnim učenjem. Vaš cilj je razvrstiti perunike v 3 razrede na podlagi 4 numeričnih parametrov.
+1. **MNIST** problem klasifikacije ročno napisanih števk, ki smo ga že obravnavali.
 
-Preizkusite različne arhitekture mrež, da dosežete najboljšo možno natančnost.
+Preizkusite različne arhitekture omrežij, da dosežete čim boljšo natančnost.
 
-## Začetni zvezek
+## Zagon zvezka
 
-Začnite laboratorijsko nalogo z odpiranjem [LabFrameworks.ipynb](../../../../../../lessons/3-NeuralNetworks/05-Frameworks/lab/LabFrameworks.ipynb)
+Laboratorijsko nalogo začnite tako, da odprete [LabFrameworks.ipynb](LabFrameworks.ipynb)
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

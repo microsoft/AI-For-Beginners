@@ -1,112 +1,116 @@
-# အာရုံစိုက်မှု Mechanisms နှင့် Transformers
+# Attention ယန္တရားများနှင့် Transformer များ
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/35)
+## [သင်ခန်းစာမစမီ စစ်ဆေးမေးခွန်း](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-NLP နယ်ပယ်တွင် အရေးကြီးဆုံးပြဿနာများထဲမှ တစ်ခုမှာ **စက်တင်ဘာသာပြန်ခြင်း** ဖြစ်ပြီး၊ Google Translate ကဲ့သို့သော ကိရိယာများ၏ အခြေခံအလုပ်ဖြစ်သည်။ ဒီအပိုင်းမှာ ကျွန်တော်တို့ **စက်တင်ဘာသာပြန်ခြင်း** (သို့မဟုတ် **sequence-to-sequence** task) ကို အဓိကထားပြီး လေ့လာပါမည်။ 
+NLP နယ်ပယ်တွင် အရေးအကြီးဆုံး ပြဿနာများထဲမှ တစ်ခုမှာ **စက်ဘာသာပြန်ခြင်း**, Google Translate ကဲ့သို့ ကိရိယာများ၏ အခြေခံဖြစ်သော မရှိမဖြစ်လုပ်ငန်းတစ်ခုဖြစ်သည်။ ဤအပိုင်းတွင် စက်ဘာသာပြန်ခြင်းကို အာရုံစိုက်မည်၊ သို့မဟုတ် ပိုမိုယေဘုယျအားဖြင့် *sequence-to-sequence* လုပ်ငန်း (ဟုလည်း ခေါ်ဆိုသော **sentence transduction**).
 
-RNNs အသုံးပြု၍ sequence-to-sequence ကို **encoder** နှင့် **decoder** ဆိုသော recurrent networks နှစ်ခုဖြင့် အကောင်အထည်ဖော်သည်။ Encoder သည် input sequence ကို hidden state အဖြစ်သို့ ပြောင်းလဲပြီး၊ Decoder သည် hidden state ကို ပြန်လည်ဖော်ထုတ်ကာ ဘာသာပြန်ရလဒ်ကို ထုတ်ပေးသည်။ သို့သော် ဒီနည်းလမ်းတွင် အခက်အခဲများ ရှိသည်-
+RNN များတွင် sequence-to-sequence ကို ထပ်တလဲလဲလုပ်ဆောင်သော ကွန်ရက်နှစ်ခုဖြင့် အကောင်အထည်ဖော်ပြီး၊ ကွန်ရက်တစ်ခုဖြစ်သော **encoder**, သည် ထည့်သွင်းသည့် sequence ကို hidden state တစ်ခုအဖြစ် ချုံ့သိမ်းပြီး အခြားကွန်ရက်ဖြစ်သော **decoder**, သည် ထို hidden state ကို ဘာသာပြန်ရလဒ်အဖြစ် ဖြန့်ထုတ်သည်။ ဤနည်းလမ်းတွင် ပြဿနာအချို့ရှိသည်။
 
-* Encoder network ၏ နောက်ဆုံး state သည် စာကြောင်းအစကို မှတ်မိရန် အခက်အခဲရှိပြီး၊ အရှည်ကြီးသော စာကြောင်းများအတွက် မော်ဒယ်အရည်အသွေးကို ကျဆင်းစေသည်။
-* Sequence အတွင်းရှိ စကားလုံးအားလုံးသည် ရလဒ်အပေါ် တူညီသော သက်ရောက်မှုရှိသည်ဟု သတ်မှတ်ထားသည်။ သို့သော် အမှန်တကယ်တွင် input sequence အတွင်းရှိ အချို့သော စကားလုံးများသည် အခြားစကားလုံးများထက် output အပေါ် သက်ရောက်မှုပိုရှိသည်။
+* encoder ကွန်ရက်၏ နောက်ဆုံး state သည် ဝါကျအစပိုင်းကို မှတ်မိထားရန် ခက်ခဲသောကြောင့် ဝါကျရှည်များအတွက် မော်ဒယ်အရည်အသွေး ညံ့ဖျင်းလာသည်
+* sequence တစ်ခုရှိ စကားလုံးအားလုံးသည် ရလဒ်အပေါ် သက်ရောက်မှုတူညီသည်။ သို့သော် လက်တွေ့တွင် ထည့်သွင်းသည့် sequence ရှိ အချို့သော စကားလုံးများသည် အခြားစကားလုံးများထက် အစဉ်လိုက်ထွက်လာသော output များအပေါ် ပိုမိုသက်ရောက်မှုရှိလေ့ရှိသည်။
 
-**Attention Mechanisms** သည် RNN ၏ output prediction အပေါ် input vector တစ်ခုချင်းစီ၏ context သက်ရောက်မှုကို အလေးပေးရန် နည်းလမ်းတစ်ခုဖြစ်သည်။ ဒီနည်းလမ်းကို input RNN ၏ intermediate states နှင့် output RNN အကြား shortcut များဖန်တီးခြင်းဖြင့် အကောင်အထည်ဖော်သည်။ ထို့ကြောင့် output symbol y<sub>t</sub> ကို ဖန်တီးသောအခါ input hidden states h<sub>i</sub> အားလုံးကို အလေးပေး coefficient &alpha;<sub>t,i</sub> များဖြင့် ထည့်သွင်းစဉ်းစားမည်။
+**Attention ယန္တရားများ** သည် RNN ၏ output ခန့်မှန်းချက်တစ်ခုစီအပေါ် input vector တစ်ခုစီ၏ ဆက်စပ်အကြောင်းအရာ သက်ရောက်မှုကို အလေးချိန်သတ်မှတ်ပေးနိုင်သည်။ ၎င်းကို အကောင်အထည်ဖော်ပုံမှာ input RNN နှင့် output RNN တို့၏ အလယ်အလတ် state များကြားတွင် တိုက်ရိုက်ချိတ်ဆက်မှုများ ဖန်တီးခြင်းဖြစ်သည်။ ဤနည်းဖြင့် output သင်္ကေတ y ကို ထုတ်ပေးသောအခါ<sub>t</sub>ကို ထည့်သွင်းစဉ်းစားမည်ဖြစ်ပြီး input hidden state အားလုံး h<sub>i</sub>ကိုလည်း အလေးချိန်ကိန်းများ မတူညီစွာ သတ်မှတ်၍ ထည့်သွင်းစဉ်းစားမည် &alpha;<sub>t,i</sub>.
 
-![Image showing an encoder/decoder model with an additive attention layer](../../../../../translated_images/my/encoder-decoder-attention.7a726296894fb567.webp)
+![encoder တစ်ခုကို ပြသထားသောပုံ/additive attention layer ပါသော decoder မော်ဒယ်](../../../../../translated_images/my/encoder-decoder-attention.7a726296894fb567.webp)
 
-> Encoder-decoder မော်ဒယ်နှင့် additive attention mechanism ကို [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) မှ ရယူထားသည်။ [ဒီ blog post](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html) မှာလည်း ရှင်းပြထားသည်။
+> additive attention ယန္တရားပါသော encoder-decoder မော်ဒယ်ကို [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf)မှ ကိုးကားထားပြီး [ဤဘလော့ဂ်ပို့စ်မှ](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-Attention matrix {&alpha;<sub>i,j</sub>} သည် output sequence အတွင်း စကားလုံးတစ်ခုကို ဖန်တီးရာတွင် input စကားလုံးတစ်ခုချင်းစီ၏ သက်ရောက်မှုကို ကိုယ်စားပြုသည်။ အောက်တွင် matrix ၏ ဥပမာတစ်ခုကို ဖော်ပြထားသည်-
+attention matrix {&alpha;<sub>i,j</sub>} သည် output sequence ထဲရှိ သတ်မှတ်ထားသော စကားလုံးတစ်လုံးကို ဖန်တီးရာတွင် အချို့ input စကားလုံးများက မည်မျှပါဝင်သက်ရောက်သည်ကို ဖော်ပြမည်ဖြစ်သည်။ အောက်တွင် ထိုကဲ့သို့သော matrix ဥပမာတစ်ခုကို ပြထားသည်။
 
-![Image showing a sample alignment found by RNNsearch-50, taken from Bahdanau - arviz.org](../../../../../translated_images/my/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Bahdanau - arviz.org မှ ရယူထားသော RNNsearch-50 တွင် တွေ့ရှိသည့် alignment နမူနာကို ပြသသောပုံ](../../../../../translated_images/my/bahdanau-fig3.09ba2d37f202a6af.webp)
 
-> [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) မှာပါရှိသော (Fig.3) ပုံ
+> ပုံသည် [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (ပုံ ၃)
 
-Attention mechanisms သည် NLP နယ်ပယ်တွင် လက်ရှိ state-of-the-art မော်ဒယ်များ၏ အခြေခံဖြစ်သည်။ သို့သော် attention ကို ထည့်သွင်းခြင်းသည် မော်ဒယ် parameters အရေအတွက်ကို တိုးစေပြီး RNNs တွင် scaling ပြဿနာများ ဖြစ်ပေါ်စေသည်။ RNNs ၏ key constraint တစ်ခုမှာ recurrent nature ဖြစ်ပြီး၊ sequence အတွင်းရှိ element တစ်ခုချင်းစီကို အဆက်မပြတ် စဉ်ဆက်မပြတ် process လုပ်ရမည်ဖြစ်သောကြောင့် training ကို parallelize လုပ်ရန် အခက်အခဲရှိသည်။
+လက်ရှိ သို့မဟုတ် လက်ရှိနီးပါး NLP ခေတ်မီအဆင့်မြင့်နည်းပညာများ၏ အဓိကအများစုမှာ attention ယန္တရားများကြောင့် ဖြစ်သည်။ သို့သော် attention ထည့်သွင်းခြင်းသည် မော်ဒယ်ပါရာမီတာအရေအတွက်ကို များစွာတိုးစေပြီး RNN များတွင် အရွယ်အစားချဲ့ထွင်ရေးပြဿနာများ ဖြစ်စေခဲ့သည်။ RNN များကို ချဲ့ထွင်ရာတွင် အဓိကကန့်သတ်ချက်တစ်ခုမှာ မော်ဒယ်များ၏ ထပ်တလဲလဲသဘောသဘာဝကြောင့် လေ့ကျင့်မှုကို batch လုပ်ခြင်းနှင့် parallelize လုပ်ခြင်း ခက်ခဲခြင်းဖြစ်သည်။ RNN တစ်ခုတွင် sequence ၏ အစိတ်အပိုင်းတစ်ခုစီကို အစဉ်လိုက်လုပ်ဆောင်ရသဖြင့် အလွယ်တကူ parallelize လုပ်၍မရပါ။
 
-![Encoder Decoder with Attention](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![encoder သည် တရုတ်အက္ခရာများကို ဖတ်ရှုနေစဉ် decoder သည် အင်္ဂလိပ်စကားစု “Knowledge is power” ကို ထုတ်ပေးနေသည်။](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
-> [Google's Blog](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html) မှ ပုံ
+> ပုံသည် [Google ၏ ဘလော့ဂ်မှ](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-Attention mechanisms ကို RNNs ၏ constraint နှင့် ပေါင်းစပ်ပြီး၊ ယနေ့ကျွန်တော်တို့အသုံးပြုနေသော BERT နှင့် Open-GPT3 ကဲ့သို့သော state-of-the-art Transformer Models များကို ဖန်တီးခဲ့သည်။
+ဤကန့်သတ်ချက်နှင့် ပေါင်းစပ်ထားသော attention ယန္တရားများကို လက်ခံအသုံးပြုလာမှုကြောင့် ယနေ့ ကျွန်ုပ်တို့ သိရှိအသုံးပြုနေသော Transformer မော်ဒယ်များကို ဖန်တီးလာခဲ့ပြီး BERT မှ (2018) GPT မိသားစုဝင် ကြီးမားသော ဘာသာစကားမော်ဒယ်များအထိ ပါဝင်သည်။
 
-## Transformer models
+## Transformer မော်ဒယ်များ
 
-Transformers ၏ အဓိကအယူအဆတစ်ခုမှာ RNNs ၏ sequential nature ကို ရှောင်ရှားပြီး၊ training အတွင်း parallelize လုပ်နိုင်သော မော်ဒယ်တစ်ခုကို ဖန်တီးရန်ဖြစ်သည်။ ဒါကို အောက်ပါအယူအဆနှစ်ခုကို အသုံးပြုခြင်းဖြင့် အကောင်အထည်ဖော်သည်-
+Transformer များ၏ အဓိကအယူအဆများထဲမှ တစ်ခုမှာ RNN များ၏ အစဉ်လိုက်သဘောသဘာဝကို ရှောင်ရှားပြီး လေ့ကျင့်စဉ်အတွင်း parallelize လုပ်နိုင်သော မော်ဒယ်တစ်ခုကို ဖန်တီးရန်ဖြစ်သည်။ ၎င်းကို အယူအဆနှစ်ခု အကောင်အထည်ဖော်ခြင်းဖြင့် ရရှိသည်။
 
-* positional encoding
-* RNNs (သို့မဟုတ် CNNs) အစား pattern များကို ဖမ်းဆီးရန် self-attention mechanism ကို အသုံးပြုခြင်း (ဒါကြောင့် transformers ကို ဖော်ပြသော စာတမ်းကို *[Attention is all you need](https://arxiv.org/abs/1706.03762)* ဟု အမည်ပေးထားသည်)
+* တည်နေရာကုဒ်သွင်းခြင်း
+* RNN များအစား ပုံစံများကို ဖမ်းယူရန် self-attention ယန္တရားကို အသုံးပြုခြင်း (သို့မဟုတ် CNN များ) (ထို့ကြောင့် Transformer ကို မိတ်ဆက်ပေးသည့် စာတမ်း၏ ခေါင်းစဉ်မှာ *[Attention is all you need](https://arxiv.org/abs/1706.03762)*
 
-### Positional Encoding/Embedding
+### တည်နေရာကုဒ်သွင်းခြင်း/Embedding
 
-Positional encoding ၏ အယူအဆမှာ အောက်ပါအတိုင်းဖြစ်သည်-
-1. RNNs အသုံးပြုသောအခါ token များ၏ relative position ကို အဆင့်အနစ်အနစ်ဖြင့် ကိုယ်စားပြုထားပြီး၊ ထို့ကြောင့် ထပ်မံကိုယ်စားပြုရန် မလိုအပ်ပါ။
-2. သို့သော် attention ကို အသုံးပြုသောအခါ sequence အတွင်း token များ၏ relative position ကို သိရန်လိုအပ်သည်။
-3. Positional encoding ရရန် token များ၏ sequence ကို token position များဖြင့် ထပ်ဆောင်းပါသည် (ဥပမာ- 0, 1, ... စသည်ဖြင့် အနစ်အနစ်များ)။
-4. ထို့နောက် token position ကို token embedding vector နှင့် ရောနှောပါသည်။ Position (integer) ကို vector အဖြစ် ပြောင်းရန် အနည်းအမျိုးမျိုးရှိသည်-
+တည်နေရာကုဒ်သွင်းခြင်း၏ အယူအဆမှာ အောက်ပါအတိုင်းဖြစ်သည်။ 
+1. RNN များကို အသုံးပြုသောအခါ token များ၏ နှိုင်းယှဉ်တည်နေရာကို အဆင့်အရေအတွက်ဖြင့် ကိုယ်စားပြုထားသဖြင့် သီးခြားဖော်ပြရန် မလိုအပ်ပါ။ 
+2. သို့သော် attention သို့ ပြောင်းလဲသည့်အခါ sequence တစ်ခုအတွင်း token များ၏ နှိုင်းယှဉ်တည်နေရာများကို သိရှိရန် လိုအပ်သည်။ 
+3. တည်နေရာကုဒ်သွင်းမှုရရှိရန် token sequence တွင် sequence အတွင်းရှိ token တည်နေရာများ၏ sequence တစ်ခုကို ဖြည့်စွက်ပေါင်းထည့်သည် (ဆိုလိုသည်မှာ 0, 1, 2, ... ကဲ့သို့ ကိန်းဂဏန်းအစဉ်တစ်ခုဖြစ်သည်။ အောက်ပါပုံတွင် 1 မှ စတင်ရေတွက်ထားသော်လည်း အတူတူပင် အလုပ်လုပ်သည်).
+4. ထို့နောက် token တည်နေရာကို token embedding vector နှင့် ရောစပ်သည်။ တည်နေရာ (ကိန်းပြည့်) ကို vector အဖြစ် ပြောင်းရန် နည်းလမ်းအမျိုးမျိုးကို အသုံးပြုနိုင်သည်။
 
-* Token embedding ကဲ့သို့ trainable embedding ကို အသုံးပြုခြင်း။ ဒီနည်းလမ်းကို ဒီမှာ သုံးပါမည်။ Token နှင့် position နှစ်ခုစလုံးကို embedding layers တွင် ထည့်သွင်းပြီး၊ အချင်းချင်းတူညီသော dimension ရရှိသော embedding vectors ကို ထည့်ပေါင်းပါသည်။
-* Original paper တွင် အကြံပြုထားသော fixed position encoding function ကို အသုံးပြုခြင်း။
+* လေ့ကျင့်နိုင်သော embedding၊ token embedding နှင့် ဆင်တူသည်။ ဤနေရာတွင် ကျွန်ုပ်တို့စဉ်းစားမည့် နည်းလမ်းဖြစ်သည်။ token များနှင့် ၎င်းတို့၏ တည်နေရာများ နှစ်မျိုးစလုံးအပေါ် embedding layer များကို အသုံးပြုပြီး၊ အရွယ်အစားတူညီသော embedding vector များကို ရရှိစေကာ ထို့နောက် ၎င်းတို့ကို ပေါင်းထည့်သည်။
+* မူရင်းစာတမ်းတွင် အဆိုပြုထားသည့်အတိုင်း ပုံသေတည်နေရာကုဒ်သွင်းမှု လုပ်ဆောင်ချက်။
 
-<img src="../../../../../translated_images/my/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/my/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
-> ပုံကို အတောအတွင်းရေးသားသူမှ ဖန်တီးထားသည်
+> စာရေးသူ၏ပုံ
 
-Positional embedding ရလဒ်သည် original token နှင့် sequence အတွင်း position နှစ်ခုစလုံးကို embed လုပ်ထားသည်။
+positional embedding ဖြင့် ရရှိသည့်ရလဒ်သည် မူလ token နှင့် sequence အတွင်းရှိ ၎င်း၏တည်နေရာ နှစ်ခုစလုံးကို embedding အဖြစ် ထည့်သွင်းဖော်ပြသည်။
 
 ### Multi-Head Self-Attention
 
-ထို့နောက် sequence အတွင်း pattern များကို ဖမ်းဆီးရန်လိုအပ်သည်။ Transformers တွင် **self-attention** mechanism ကို အသုံးပြုသည်။ Self-attention သည် input နှင့် output အဖြစ် တူညီသော sequence အပေါ် attention ကို အသုံးပြုခြင်းဖြစ်သည်။ Self-attention ကို အသုံးပြုခြင်းဖြင့် sentence အတွင်း context ကို စဉ်းစားနိုင်ပြီး၊ စကားလုံးများ၏ inter-relationship ကို တွေ့နိုင်သည်။ ဥပမာ- *it* ကဲ့သို့သော coreferences ကို ရှာဖွေနိုင်သည်။
+ထို့နောက် sequence အတွင်းရှိ ပုံစံအချို့ကို ဖမ်းယူရန် လိုအပ်သည်။ ၎င်းအတွက် Transformer များသည် **self-attention** ယန္တရားကို အသုံးပြုသည်။ ၎င်းသည် input နှင့် output အဖြစ် တူညီသော sequence ကို အသုံးပြုသည့် attention ဖြစ်သည်။ self-attention ကို အသုံးပြုခြင်းဖြင့် **context** ကို ဝါကျအတွင်း ထည့်သွင်းစဉ်းစားနိုင်ပြီး မည်သည့်စကားလုံးများ အပြန်အလှန်ဆက်နွယ်နေသည်ကို မြင်နိုင်သည်။ ဥပမာအားဖြင့် coreference ကဲ့သို့သော ရည်ညွှန်းမှုများဖြင့် မည်သည့်စကားလုံးများကို ရည်ညွှန်းထားသည်ကို ကြည့်နိုင်သည်၊ ဥပမာ *it*, နှင့် အကြောင်းအရာဆက်စပ်မှုကိုလည်း ထည့်သွင်းစဉ်းစားနိုင်သည်။
 
-![](../../../../../translated_images/my/CoreferenceResolution.861924d6d384a7d6.webp)
+![“The animal didn't cross the street because it was too tired” ဝါကျတွင် “it” မှ attention သည် “animal” အပေါ် အပြင်းထန်ဆုံးဖြစ်သည်။ “tired” ကို “wide” ဖြင့် ပြောင်းလဲလိုက်သောအခါ “street” အပေါ် အပြင်းထန်ဆုံးဖြစ်သည်။](../../../../../translated_images/my/CoreferenceResolution.861924d6d384a7d6.webp)
 
-> [Google Blog](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html) မှ ပုံ
+> ပုံသည် [Google Blog မှဖြစ်သည်](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-Transformers တွင် **Multi-Head Attention** ကို အသုံးပြုသည်။ ဒါဟာ network ကို အမျိုးမျိုးသော dependency များကို ဖမ်းဆီးနိုင်စွမ်းပေးသည်။ ဥပမာ- long-term vs. short-term word relations, co-reference vs. အခြားတစ်ခုစသည်ဖြင့်။
+Transformer များတွင် ကျွန်ုပ်တို့သည် **Multi-Head Attention** ကွန်ရက်အား ရေရှည်နှင့် ရေတို စကားလုံးဆက်နွယ်မှုများ၊ coreference နှင့် အခြားဆက်နွယ်မှုများ စသည်တို့ကဲ့သို့ မတူညီသော မှီခိုဆက်နွယ်မှုအမျိုးအစားများစွာကို ဖမ်းယူနိုင်စွမ်းပေးရန် အသုံးပြုသည်။
 
-[TensorFlow Notebook](TransformersTF.ipynb) တွင် transformer layers ၏ implementation အကြောင်းကို ပိုမိုအသေးစိတ်ရှင်းပြထားသည်။
+[TensorFlow Notebook](TransformersTF.ipynb) တွင် Transformer layer များကို အကောင်အထည်ဖော်ပုံနှင့်ပတ်သက်သည့် အသေးစိတ်အချက်အလက်များ ပိုမိုပါဝင်သည်။
 
 ### Encoder-Decoder Attention
 
-Transformers တွင် attention ကို အောက်ပါနေရာနှစ်ခုတွင် အသုံးပြုသည်-
+Transformer များတွင် attention ကို နေရာနှစ်ခု၌ အသုံးပြုသည်။
 
-* Input text အတွင်း pattern များကို self-attention ဖြင့် ဖမ်းဆီးရန်
-* Sequence translation ကို ဆောင်ရွက်ရန် - encoder နှင့် decoder အကြား attention layer ဖြစ်သည်။
+* self-attention ကို အသုံးပြုပြီး input စာသားအတွင်းရှိ ပုံစံများကို ဖမ်းယူရန်
+* sequence ဘာသာပြန်ခြင်းကို လုပ်ဆောင်ရန် — ၎င်းသည် encoder နှင့် decoder အကြားရှိ attention layer ဖြစ်သည်။
 
-Encoder-decoder attention သည် RNNs တွင် အသုံးပြုသော attention mechanism နှင့် အလွန်ဆင်တူသည်။ ဒီ animated diagram သည် encoder-decoder attention ၏ အခန်းကဏ္ဍကို ရှင်းပြထားသည်။
+Encoder-decoder attention သည် ဤအပိုင်းအစပိုင်းတွင် ဖော်ပြခဲ့သော RNN များတွင် အသုံးပြုသည့် attention ယန္တရားနှင့် အလွန်ဆင်တူသည်။ ဤလှုပ်ရှားပုံကားချပ်သည် encoder-decoder attention ၏ အခန်းကဏ္ဍကို ရှင်းပြထားသည်။
 
-![Animated GIF showing how the evaluations are performed in transformer models.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![Transformer မော်ဒယ်များတွင် အကဲဖြတ်မှုများ မည်သို့လုပ်ဆောင်သည်ကို ပြသသော လှုပ်ရှား GIF။](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Input position တစ်ခုချင်းစီကို output position တစ်ခုချင်းစီနှင့် independently map လုပ်နိုင်သောကြောင့် transformers သည် RNNs ထက် parallelize လုပ်နိုင်စွမ်းပိုရှိသည်။ ဒါဟာ Natural Language Processing tasks များကို တိုးတက်စေသော စကားလုံးများအကြား relationship များကို သင်ယူရန် attention head တစ်ခုချင်းစီကို အသုံးပြုနိုင်သည်။
+input တည်နေရာတစ်ခုစီကို output တည်နေရာတစ်ခုစီနှင့် သီးခြားစီ ချိတ်ဆက်ထားသောကြောင့် Transformer များသည် RNN များထက် ပိုမိုကောင်းမွန်စွာ parallelize လုပ်နိုင်ပြီး ပိုမိုကြီးမားကာ ပိုမိုဖော်ပြနိုင်စွမ်းရှိသော ဘာသာစကားမော်ဒယ်များကို ဖန်တီးနိုင်စေသည်။ attention head တစ်ခုစီကို စကားလုံးများအကြား မတူညီသော ဆက်နွယ်မှုများကို သင်ယူရန် အသုံးပြုနိုင်ပြီး ၎င်းက နောက်ဆက်တွဲ Natural Language Processing လုပ်ငန်းများကို တိုးတက်စေသည်။
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) သည် *BERT-base* အတွက် 12 layers နှင့် *BERT-large* အတွက် 24 layers ပါဝင်သော အလွန်ကြီးမားသော multi-layer transformer network ဖြစ်သည်။ မော်ဒယ်ကို WikiPedia နှင့် books ကဲ့သို့သော text data အကြီးအကျယ်ကို unsupervised training (sentence အတွင်း masked words များကို ခန့်မှန်းခြင်း) ဖြင့် ပထမဦးဆုံး pre-train လုပ်သည်။ Pre-training အတွင်း မော်ဒယ်သည် language understanding အဆင့်များကို စွမ်းဆောင်နိုင်ပြီး၊ အခြား datasets များနှင့် fine-tuning ဖြင့် အသုံးပြုနိုင်သည်။ ဒီလုပ်ငန်းစဉ်ကို **transfer learning** ဟု ခေါ်သည်။
+**BERT** (Transformers မှ Bidirectional Encoder Representations) သည် အလွန်ကြီးမားသော အလွှာများစွာပါဝင်သည့် Transformer ကွန်ရက်ဖြစ်ပြီး အလွှာ ၁၂ ခုရှိသည်၊ *BERT-base*, အတွက်၊ *BERT-large*. အတွက် ၂၄ ခုဖြစ်သည်။ မော်ဒယ်ကို ပထမဦးစွာ စာသားဒေတာအစုအဝေးကြီးတစ်ခုဖြင့် ကြိုတင်လေ့ကျင့်သည် (Wikipedia + စာအုပ်များ) ကြီးကြပ်မှုမဲ့ လေ့ကျင့်မှုကို အသုံးပြု၍ (ဝါကျတစ်ခုအတွင်း ဖုံးကွယ်ထားသော စကားလုံးများကို ခန့်မှန်းခြင်း)ဖြင့်ဖြစ်သည်။ ကြိုတင်လေ့ကျင့်မှုအတွင်း မော်ဒယ်သည် ဘာသာစကားနားလည်မှု အဆင့်မြင့်စွာကို ရယူထားပြီး ထိုနားလည်မှုကို fine-tuning အသုံးပြုကာ အခြားဒေတာအစုများနှင့် အသုံးချနိုင်သည်။ ဤလုပ်ငန်းစဉ်ကို **transfer learning**.
 
-![picture from http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/my/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![ဟု ခေါ်သည်။ BERT သည် ဖုံးကွယ်ထားသော စကားလုံးပါဝင်သည့် ဝါကျတစ်ခုကို လက်ခံပြီး ဖုံးကွယ်ထားသည့်နေရာရှိ output မှတစ်ဆင့် ထိုစကားလုံးကို ခန့်မှန်းသည်။](../../../../../translated_images/my/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
-> ပုံ [source](http://jalammar.github.io/illustrated-bert/)
+> ပုံ [မူရင်းရင်းမြစ်](http://jalammar.github.io/illustrated-bert/)
 
-## ✍️ Exercises: Transformers
+## ✍️ လေ့ကျင့်ခန်းများ- Transformers
 
-အောက်ပါ notebooks များတွင် သင့်လေ့လာမှုကို ဆက်လက်လုပ်ဆောင်ပါ-
+အောက်ပါ notebook များတွင် သင်ယူမှုကို ဆက်လက်လုပ်ဆောင်ပါ။
 
-* [Transformers in PyTorch](TransformersPyTorch.ipynb)
-* [Transformers in TensorFlow](TransformersTF.ipynb)
+* [PyTorch ရှိ Transformers](TransformersPyTorch.ipynb)
+* [TensorFlow ရှိ Transformers](TransformersTF.ipynb)
 
-## Conclusion
+## နိဂုံးချုပ်
 
-ဒီသင်ခန်းစာတွင် Transformers နှင့် Attention Mechanisms အကြောင်းကို လေ့လာခဲ့ပြီး၊ NLP toolbox အတွက် အရေးကြီးသော ကိရိယာများဖြစ်သည်။ Transformer architectures များတွင် BERT, DistilBERT, BigBird, OpenGPT3 စသည်ဖြင့် အမျိုးမျိုးသော variation များရှိပြီး၊ fine-tuning လုပ်နိုင်သည်။ [HuggingFace package](https://github.com/huggingface/) သည် PyTorch နှင့် TensorFlow နှစ်ခုစလုံးဖြင့် architecture များစွာကို training လုပ်ရန် repository ကို ပေးထားသည်။
+ဤသင်ခန်းစာတွင် NLP ကိရိယာစုတွင် မရှိမဖြစ်လိုအပ်သော Transformer များနှင့် Attention ယန္တရားများအကြောင်း သင်ယူခဲ့သည်။ BERT၊ DistilBERT၊ BigBird၊ GPT နှင့် အခြားအရာများအပါအဝင် Transformer ဗိသုကာပုံစံ အမျိုးမျိုးရှိပြီး fine-tune လုပ်နိုင်သည်။ [HuggingFace package](https://github.com/huggingface/) သည် PyTorch ဖြင့် ဤဗိသုကာပုံစံများစွာကို လေ့ကျင့်ရန် repository ကို ပံ့ပိုးပေးသည်။ Transformers v5 သည် TensorFlow ကို မထောက်ပံ့တော့သဖြင့် [TensorFlow notebook](TransformersTF.ipynb) သည် Keras ဖြင့် transformer block တစ်ခုကို အကောင်အထည်ဖော်ထားပြီး Hugging Face မော်ဒယ်များကို အသုံးမပြုပါ။
 
-## 🚀 Challenge
+## 🚀 စိန်ခေါ်မှု
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ai/quiz/36)
+## [သင်ခန်းစာပြီးနောက် စစ်ဆေးမေးခွန်း](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Review & Self Study
+## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
 
-* [Blog post](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), classical [Attention is all you need](https://arxiv.org/abs/1706.03762) paper ကို ရှင်းပြထားသည်။
-* [A series of blog posts](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) တွင် transformers ၏ architecture ကို အသေးစိတ်ရှင်းပြထားသည်။
+* [ဘလော့ဂ်ပို့စ်](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/)ဂန္ထဝင် [Attention is all you need](https://arxiv.org/abs/1706.03762) Transformer များအကြောင်း စာတမ်းကို ရှင်းပြထားသည်။
+* [ဘလော့ဂ်ပို့စ်များစွာပါဝင်သည့် စီးရီးတစ်ခု](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) Transformer ဗိသုကာကို အသေးစိတ်ရှင်းပြထားသည်။
 
-## [Assignment](assignment.md)
+## [လုပ်ငန်းတာဝန်](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

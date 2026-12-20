@@ -1,23 +1,27 @@
-# Klasifikacija MNIST-a s Našim Okvirom
+# Klasifikacija skupa MNIST pomoću vlastitog okvira
 
-Laboratorijska vježba iz [AI za Početnike Kurikulum](https://github.com/microsoft/ai-for-beginners).
+Laboratorijska vježba iz programa [Umjetna inteligencija za početnike](https://github.com/microsoft/ai-for-beginners).
 
 ## Zadatak
 
-Riješite problem klasifikacije rukom pisanih znamenki MNIST koristeći perceptron s 1, 2 i 3 sloja. Koristite okvir za neuronske mreže koji smo razvili tijekom lekcije.
+Riješite problem klasifikacije rukom pisanih znamenki iz skupa MNIST pomoću perceptrona s 1, 2 i 3 sloja. Upotrijebite okvir za neuronske mreže koji smo razvili na lekciji.
 
-## Početna Bilježnica
+## Početna bilježnica
 
-Započnite laboratorij otvaranjem [MyFW_MNIST.ipynb](../../../../../../lessons/3-NeuralNetworks/04-OwnFramework/lab/MyFW_MNIST.ipynb)
+Započnite laboratorijsku vježbu otvaranjem [MyFW_MNIST.ipynb](MyFW_MNIST.ipynb)
 
 ## Pitanja
 
-Kao rezultat ovog laboratorija, pokušajte odgovoriti na sljedeća pitanja:
+Na temelju ove laboratorijske vježbe pokušajte odgovoriti na sljedeća pitanja:
 
-- Utječe li funkcija aktivacije između slojeva na performanse mreže?
-- Trebamo li mrežu s 2 ili 3 sloja za ovaj zadatak?
-- Jeste li imali problema s treniranjem mreže? Pogotovo kako se broj slojeva povećavao.
-- Kako se težine mreže ponašaju tijekom treniranja? Možete nacrtati maksimalnu apsolutnu vrijednost težina u odnosu na epohe kako biste razumjeli povezanost.
+- Utječe li aktivacijska funkcija između slojeva na performanse mreže?
+- Trebamo li za ovaj zadatak mrežu s 2 ili 3 sloja?
+- Jeste li naišli na probleme pri treniranju mreže? Osobito kako se povećavao broj slojeva.
+- Kako se težine mreže ponašaju tijekom treniranja? Možete iscrtati maksimalnu apsolutnu vrijednost težina u ovisnosti o epohi kako biste razumjeli odnos.
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

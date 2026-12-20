@@ -1,20 +1,20 @@
 # Razvrščanje obrazov hišnih ljubljenčkov
 
-Laboratorijska naloga iz [Učnega načrta za začetnike v AI](https://github.com/microsoft/ai-for-beginners).
+Laboratorijska naloga iz učnega načrta [AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Naloga
 
-Predstavljajte si, da morate razviti aplikacijo za vrtec hišnih ljubljenčkov, ki bo katalogizirala vse živali. Ena izmed odličnih funkcij takšne aplikacije bi bila samodejno prepoznavanje pasme s fotografije. To je mogoče uspešno doseči z uporabo nevronskih mrež.
+Predstavljajte si, da morate razviti aplikacijo za zavetišče za hišne ljubljenčke, ki bi katalogizirala vse živali. Ena od odličnih funkcij takšne aplikacije bi bila samodejno prepoznavanje pasme na fotografiji. To je mogoče uspešno doseči z uporabo nevronskih mrež.
 
-Vaša naloga je, da usposobite konvolucijsko nevronsko mrežo za razvrščanje različnih pasem mačk in psov z uporabo podatkovne zbirke **Pet Faces**.
+Za razvrščanje različnih pasem mačk in psov morate naučiti konvolucijsko nevronsko mrežo z uporabo nabora podatkov **Pet Faces** .
 
-## Podatkovna zbirka
+## Nabor podatkov
 
 Uporabili bomo [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), ki vsebuje slike 37 različnih pasem psov in mačk.
 
-![Podatkovna zbirka, s katero bomo delali](../../../../../../translated_images/sl/data.50b2a9d5484bdbf0.webp)
+![Nabor podatkov, s katerim bomo delali](../../../../../../translated_images/sl/data.50b2a9d5484bdbf0.webp)
 
-Za prenos podatkovne zbirke uporabite naslednji del kode:
+Za prenos nabora podatkov uporabite ta delček kode:
 
 ```python
 !wget https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz
@@ -22,17 +22,19 @@ Za prenos podatkovne zbirke uporabite naslednji del kode:
 !rm images.tar.gz
 ```
 
-**Opomba:** Slike v podatkovni zbirki Oxford-IIIT Pet Dataset so organizirane po imenu datoteke (npr. `Abyssinian_1.jpg`, `Bengal_2.jpg`). Zvezek vključuje kodo za organizacijo teh slik v podimenike, specifične za pasme, kar olajša razvrščanje.
+**Opomba:** Slike v naboru podatkov Oxford-IIIT Pet Dataset so organizirane po imenih datotek (npr. `Abyssinian_1.jpg`, `Bengal_2.jpg`). Beležnica vsebuje kodo za razvrščanje teh slik v podimenike glede na pasmo, kar olajša razvrščanje.
 
-## Začetni zvezek
+## Zagon beležnice
 
-Začnite laboratorijsko nalogo z odpiranjem [PetFaces.ipynb](PetFaces.ipynb)
+Laboratorijsko nalogo začnite tako, da odprete [PetFaces.ipynb](PetFaces.ipynb)
 
-## Ključne ugotovitve
+## Povzetek
 
-Rešili ste razmeroma zapleten problem razvrščanja slik od začetka! Kljub velikemu številu razredov ste uspeli doseči razumno natančnost! Smiselno je tudi meriti top-k natančnost, saj je enostavno zamenjati nekatere razrede, ki niso jasno različni niti za ljudi.
+Od začetka ste rešili razmeroma zapleten problem razvrščanja slik! Razredov je bilo precej, a vam je kljub temu uspelo doseči zadovoljivo natančnost! Smiselno je meriti tudi natančnost top-k, saj je nekatere razrede, ki se ne razlikujejo jasno niti človeškemu očesu, lahko zamenjati.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

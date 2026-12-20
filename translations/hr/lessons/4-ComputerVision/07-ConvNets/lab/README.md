@@ -1,20 +1,20 @@
 # Klasifikacija lica kućnih ljubimaca
 
-Laboratorijska vježba iz [AI za početnike](https://github.com/microsoft/ai-for-beginners).
+Laboratorijska vježba iz [nastavnog programa AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
 ## Zadatak
 
-Zamislite da trebate razviti aplikaciju za vrtić za kućne ljubimce kako biste katalogizirali sve ljubimce. Jedna od sjajnih značajki takve aplikacije bila bi automatsko prepoznavanje pasmine s fotografije. Ovo se može uspješno postići korištenjem neuronskih mreža.
+Zamislite da trebate razviti aplikaciju za prihvatilište kućnih ljubimaca koja bi katalogizirala sve ljubimce. Jedna od sjajnih značajki takve aplikacije bila bi automatsko prepoznavanje pasmine na temelju fotografije. To se može uspješno postići neuronskim mrežama.
 
-Vaš zadatak je trenirati konvolucijsku neuronsku mrežu za klasifikaciju različitih pasmina mačaka i pasa koristeći **Pet Faces** skup podataka.
+Trebate uvježbati konvolucijsku neuronsku mrežu za klasifikaciju različitih pasmina mačaka i pasa pomoću **Pet Faces** skupa podataka.
 
 ## Skup podataka
 
-Koristit ćemo [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), koji sadrži slike 37 različitih pasmina pasa i mačaka.
+Koristit ćemo [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/), koji sadržava slike 37 različitih pasmina pasa i mačaka.
 
 ![Skup podataka s kojim ćemo raditi](../../../../../../translated_images/hr/data.50b2a9d5484bdbf0.webp)
 
-Za preuzimanje skupa podataka, koristite ovaj isječak koda:
+Za preuzimanje skupa podataka upotrijebite ovaj isječak koda:
 
 ```python
 !wget https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz
@@ -22,17 +22,19 @@ Za preuzimanje skupa podataka, koristite ovaj isječak koda:
 !rm images.tar.gz
 ```
 
-**Napomena:** Slike u Oxford-IIIT Pet Datasetu organizirane su prema nazivima datoteka (npr. `Abyssinian_1.jpg`, `Bengal_2.jpg`). Notebook uključuje kod za organizaciju ovih slika u poddirektorije specifične za pasmine radi lakše klasifikacije.
+**Napomena:** Slike skupa Oxford-IIIT Pet Dataset organizirane su prema nazivima datoteka (npr. `Abyssinian_1.jpg`, `Bengal_2.jpg`). Bilježnica sadrži kod za organiziranje tih slika u poddirektorije prema pasmini radi lakše klasifikacije.
 
-## Početni Notebook
+## Pokretanje bilježnice
 
-Započnite laboratorij otvaranjem [PetFaces.ipynb](PetFaces.ipynb)
+Započnite laboratorijsku vježbu otvaranjem [PetFaces.ipynb](PetFaces.ipynb)
 
 ## Zaključak
 
-Riješili ste relativno složen problem klasifikacije slika od nule! Postojalo je prilično mnogo klasa, a ipak ste uspjeli postići razumnu točnost! Također ima smisla mjeriti top-k točnost, jer je lako zamijeniti neke klase koje čak i ljudima nisu jasno različite.
+Uspjeli ste riješiti razmjerno složen problem klasifikacije slika od nule! Bilo je prilično mnogo klasa, a ipak ste uspjeli postići zadovoljavajuću točnost! Ima smisla mjeriti i točnost top-k jer je lako zamijeniti neke klase koje se ne razlikuju jasno čak ni ljudima.
 
 ---
 
-**Izjava o odricanju odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

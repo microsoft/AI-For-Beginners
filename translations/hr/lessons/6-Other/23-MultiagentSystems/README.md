@@ -1,155 +1,159 @@
-# Višeagentski sustavi
+# Sustavi s više agenata
 
-Jedan od mogućih načina postizanja inteligencije je takozvani **emergentni** (ili **sinergijski**) pristup, koji se temelji na činjenici da kombinirano ponašanje mnogih relativno jednostavnih agenata može rezultirati ukupno složenijim (ili inteligentnijim) ponašanjem sustava u cjelini. Teoretski, ovo se temelji na principima [kolektivne inteligencije](https://en.wikipedia.org/wiki/Collective_intelligence), [emergentizma](https://en.wikipedia.org/wiki/Global_brain) i [evolucijske kibernetike](https://en.wikipedia.org/wiki/Global_brain), koji tvrde da sustavi višeg nivoa dobivaju neku vrstu dodane vrijednosti kada se pravilno kombiniraju iz sustava nižeg nivoa (tzv. *princip prijelaza metasustava*).
+Jedan od mogućih načina postizanja inteligencije jest takozvani **emergentni** (odnosno **sinergijski**) pristup, koji se temelji na činjenici da kombinirano ponašanje mnogih relativno jednostavnih agenata može rezultirati složenijim ukupnim (ili inteligentnim) ponašanjem sustava kao cjeline. Teorijski se to temelji na načelima [Kolektivne inteligencije](https://en.wikipedia.org/wiki/Collective_intelligence), [emergentizma](https://en.wikipedia.org/wiki/Emergentism) i [Evolucijske kibernetike](https://en.wikipedia.org/wiki/Global_brain), prema kojima sustavi više razine dobivaju određenu dodatnu vrijednost kada se pravilno sastave od sustava niže razine (takozvanog *načela prijelaza metasustava*).
 
 ## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/45)
 
-Smjer **višeagentskih sustava** pojavio se u AI-u 1990-ih kao odgovor na rast Interneta i distribuiranih sustava. Jedan od klasičnih udžbenika o AI-u, [Artificial Intelligence: A Modern Approach](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), fokusira se na klasični pogled na AI iz perspektive višeagentskih sustava.
+Smjer **sustava s više agenata** pojavio se u umjetnoj inteligenciji 1990-ih kao odgovor na rast interneta i distribuiranih sustava. Jedan od klasičnih udžbenika o umjetnoj inteligenciji, [Umjetna inteligencija: suvremeni pristup](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach), usredotočuje se na klasičnu umjetnu inteligenciju iz perspektive sustava s više agenata.
 
-Središnji pojam višeagentskog pristupa je **agent** - entitet koji živi u nekom **okruženju**, koje može opažati i na njega djelovati. Ovo je vrlo široka definicija, i može postojati mnogo različitih vrsta i klasifikacija agenata:
+Središnji pojam pristupa s više agenata jest **agent** — entitet koji živi u nekom **okruženju**, koje može opažati i na koje može djelovati. To je vrlo široka definicija, pa postoji mnogo različitih vrsta i klasifikacija agenata:
 
 * Prema sposobnosti zaključivanja:
-   - **Reaktivni** agenti obično imaju jednostavno ponašanje tipa zahtjev-odgovor
-   - **Promišljeni** agenti koriste neku vrstu logičkog zaključivanja i/ili sposobnosti planiranja
-* Prema mjestu gdje agent izvršava svoj kod:
-   - **Statični** agenti rade na posvećenom mrežnom čvoru
+   - **Reaktivni** agenti obično se ponašaju jednostavno, po načelu zahtjev–odgovor
+   - **Deliberativni** agenti primjenjuju neku vrstu logičkog zaključivanja i/ili sposobnosti planiranja
+* Prema mjestu na kojem agent izvršava svoj kod:
+   - **Statični** agenti rade na namjenskom mrežnom čvoru
    - **Mobilni** agenti mogu premještati svoj kod između mrežnih čvorova
 * Prema ponašanju:
-   - **Pasivni agenti** nemaju specifične ciljeve. Takvi agenti mogu reagirati na vanjske podražaje, ali neće sami inicirati nikakve radnje.
-   - **Aktivni agenti** imaju neke ciljeve koje slijede
+   - **Pasivni agenti** nemaju određene ciljeve. Takvi agenti mogu reagirati na vanjske podražaje, ali sami neće pokretati nikakve radnje. 
+   - **Aktivni agenti** imaju ciljeve koje nastoje ostvariti
    - **Kognitivni agenti** uključuju složeno planiranje i zaključivanje
 
-Višeagentski sustavi danas se koriste u brojnim aplikacijama:
+Sustavi s više agenata danas se koriste u brojnim primjenama:
 
-* U igrama, mnogi likovi koji nisu igrači koriste neku vrstu AI-a i mogu se smatrati inteligentnim agentima
-* U video produkciji, renderiranje složenih 3D scena koje uključuju gužve obično se radi pomoću simulacije više agenata
-* U modeliranju sustava, višeagentski pristup koristi se za simulaciju ponašanja složenog modela. Na primjer, višeagentski pristup uspješno se koristio za predviđanje širenja bolesti COVID-19 diljem svijeta. Sličan pristup može se koristiti za modeliranje prometa u gradu i promatranje kako reagira na promjene prometnih pravila.
-* U složenim automatizacijskim sustavima, svaki uređaj može djelovati kao neovisni agent, što čini cijeli sustav manje monolitnim i robusnijim.
+* U igrama mnogi likovi kojima ne upravlja igrač primjenjuju neku vrstu umjetne inteligencije pa ih se može smatrati inteligentnim agentima
+* U videoprodukciji se za iscrtavanje složenih 3D scena s mnoštvom likova obično koristi simulacija s više agenata
+* U modeliranju sustava pristup s više agenata koristi se za simuliranje ponašanja složenog modela. Primjerice, uspješno je primijenjen za predviđanje širenja bolesti COVID-19 diljem svijeta. Sličan se pristup može primijeniti za modeliranje gradskog prometa i proučavanje njegova reagiranja na promjene prometnih pravila.
+* U složenim sustavima automatizacije svaki uređaj može djelovati kao neovisan agent, čime cijeli sustav postaje manje monolitan i otporniji.
 
-Nećemo trošiti puno vremena na duboko proučavanje višeagentskih sustava, ali razmotrit ćemo jedan primjer **modeliranja više agenata**.
+Nećemo se detaljno baviti sustavima s više agenata, ali razmotrit ćemo jedan primjer **modeliranja s više agenata**.
 
 ## NetLogo
 
-[NetLogo](https://ccl.northwestern.edu/netlogo/) je okruženje za modeliranje više agenata temeljeno na modificiranoj verziji programskog jezika [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)). Ovaj jezik razvijen je za podučavanje programskih koncepata djeci, i omogućuje vam kontrolu agenta zvanog **kornjača**, koji se može kretati ostavljajući trag iza sebe. To omogućuje stvaranje složenih geometrijskih figura, što je vrlo vizualan način za razumijevanje ponašanja agenta.
+[NetLogo](https://ccl.northwestern.edu/netlogo/) je okruženje za modeliranje s više agenata koje se temelji na izmijenjenoj verziji jezika [Logo](https://en.wikipedia.org/wiki/Logo_(programming_language)) za programiranje. Taj je jezik razvijen za poučavanje djece programskim konceptima i omogućuje upravljanje agentom koji se naziva **kornjača**, i može se kretati ostavljajući trag. Tako je moguće stvarati složene geometrijske likove, što je vrlo vizualan način razumijevanja ponašanja agenta.
 
-U NetLogu možemo stvoriti mnogo kornjača pomoću naredbe `create-turtles`. Zatim možemo zapovjediti svim kornjačama da izvrše neke radnje (u primjeru ispod - pomaknu se 10 točaka naprijed):
+U NetLogu možemo stvoriti mnogo kornjača pomoću naredbe `create-turtles` Zatim možemo zadati svim kornjačama da izvrše neke radnje (u primjeru u nastavku svaka se kornjača pomiče naprijed za 10 koraka):
 
-```
+```netlogo
 create-turtles 10
 ask turtles [
   forward 10
 ]
 ```
 
-Naravno, nije zanimljivo kada sve kornjače rade istu stvar, pa možemo `ask` grupama kornjača, npr. onima koje su u blizini određene točke. Također možemo stvoriti kornjače različitih *vrsta* pomoću naredbe `breed [cats cat]`. Ovdje je `cat` naziv vrste, a moramo navesti i jedninu i množinu riječi, jer različite naredbe koriste različite oblike radi jasnoće.
+Naravno, nije zanimljivo kada sve kornjače rade isto, stoga možemo grupirati `ask` kornjače, primjerice one koje se nalaze u blizini određene točke. Možemo stvoriti i kornjače različitih *pasmina* pomoću naredbe `breed [cats cat]` Ovdje `cat` je naziv pasmine. Trebamo navesti i jedninu i množinu jer se u različitim naredbama radi jasnoće upotrebljavaju različiti oblici.
 
-> ✅ Nećemo ulaziti u učenje samog jezika NetLogo - možete posjetiti izvrsni [Interaktivni rječnik za početnike NetLogo](https://ccl.northwestern.edu/netlogo/bind/) ako ste zainteresirani za detaljnije učenje.
+> ✅ Nećemo se baviti učenjem samog jezika NetLogo — ako želite saznati više, posjetite izvrstan izvor [Interaktivni rječnik NetLogo za početnike](https://ccl.northwestern.edu/netlogo/bind/) .
 
-Možete [preuzeti](https://ccl.northwestern.edu/netlogo/download.shtml) i instalirati NetLogo kako biste ga isprobali.
+Možete [preuzeti](https://ccl.northwestern.edu/netlogo/download.shtml) i instalirati NetLogo te ga isprobati.
 
 ### Biblioteka modela
 
-Sjajna stvar kod NetLoga je da sadrži biblioteku radnih modela koje možete isprobati. Idite na **File &rightarrow; Models Library**, i imate mnogo kategorija modela za odabir.
+Sjajno je to što NetLogo sadrži biblioteku funkcionalnih modela koje možete isprobati. Otvorite izbornik **Datoteka &rightarrow; Biblioteka modela**, u kojem možete birati među brojnim kategorijama modela.
 
 <img alt="NetLogo Models Library" src="../../../../../translated_images/hr/NetLogo-ModelLib.efe023afb4763c05.webp" width="60%"/>
 
-> Snimka zaslona biblioteke modela Dmitryja Soshnikova
+> Snimka zaslona biblioteke modela, autor Dmitry Soshnikov
 
-Možete otvoriti jedan od modela, na primjer **Biology &rightarrow; Flocking**.
+Možete otvoriti neki od modela, primjerice **Biologija &rightarrow; Kretanje u jatu**.
 
-### Glavni principi
+### Glavna načela
 
-Nakon otvaranja modela, dolazite na glavni ekran NetLoga. Evo uzorka modela koji opisuje populaciju vukova i ovaca, s obzirom na ograničene resurse (trava).
+Nakon otvaranja modela prikazuje se glavni zaslon NetLogo. Ovo je primjer modela koji prikazuje populaciju vukova i ovaca uz ograničene resurse (travu).
 
-![NetLogo Main Screen](../../../../../translated_images/hr/NetLogo-Main.32653711ec1a01b3.webp)
+![Glavni zaslon NetLogo](../../../../../translated_images/hr/NetLogo-Main.32653711ec1a01b3.webp)
 
-> Snimka zaslona Dmitryja Soshnikova
+> Snimka zaslona: Dmitry Soshnikov
 
-Na ovom ekranu možete vidjeti:
+Na ovom zaslonu možete vidjeti:
 
-* Sekciju **Interface** koja sadrži:
-  - Glavno polje, gdje svi agenti žive
+* odjeljak **Sučelje** koji sadrži:
+  - Glavno polje u kojem žive svi agenti
   - Različite kontrole: gumbe, klizače itd.
-  - Grafove koje možete koristiti za prikaz parametara simulacije
-* Karticu **Code** koja sadrži editor, gdje možete pisati NetLogo program
+  - Grafikone pomoću kojih možete prikazati parametre simulacije
+* karticu **Kod** s uređivačem u koji možete upisati program za NetLogo
 
-U većini slučajeva sučelje bi imalo gumb **Setup**, koji inicijalizira stanje simulacije, i gumb **Go** koji pokreće izvršenje. Njima upravljaju odgovarajući rukovatelji u kodu koji izgledaju ovako:
+U većini slučajeva sučelje će imati gumb **Postavi** koji inicijalizira stanje simulacije, te gumb **Pokreni** koji pokreće izvršavanje. Njima upravljaju odgovarajući rukovatelji u kodu, koji izgledaju ovako:
 
-```
-to go [
+```netlogo
+to go
 ...
-]
+end
 ```
 
-NetLogo svijet sastoji se od sljedećih objekata:
+Svijet NetLogo sastoji se od sljedećih objekata:
 
-* **Agenti** (kornjače) koji se mogu kretati po polju i nešto raditi. Agentima zapovijedate pomoću sintakse `ask turtles [...]`, a kod u zagradama izvršavaju svi agenti u *načinu rada kornjače*.
-* **Patches** su kvadratna područja polja na kojima agenti žive. Možete se referirati na sve agente na istom patchu, ili možete mijenjati boje patcha i neka druga svojstva. Također možete `ask patches` da nešto učine.
-* **Promatrač** je jedinstveni agent koji kontrolira svijet. Svi rukovatelji gumba izvršavaju se u *načinu rada promatrača*.
+* **Agenti** (kornjače) koje se mogu kretati po polju i nešto raditi. Agentima zadajete naredbe pomoću sintakse `ask turtles [...]` , a kod u zagradama izvršavaju svi agenti u *načinu rada kornjače*.
+* **Polja** su kvadratna područja polja na kojima žive agenti. Možete se obratiti svim agentima na istom polju ili promijeniti boju polja i neka druga svojstva. Možete i `ask patches` kako biste nešto učinili.
+* **Promatrač** je jedinstveni agent koji upravlja svijetom. Svi rukovatelji gumbima izvršavaju se u *načinu rada promatrača*.
 
-> ✅ Ljepota okruženja više agenata je u tome što se kod koji se izvršava u načinu rada kornjače ili patcha istovremeno izvršava od strane svih agenata paralelno. Dakle, pisanjem malo koda i programiranjem ponašanja pojedinog agenta, možete stvoriti složeno ponašanje simulacijskog sustava u cjelini.
+> **Napomena:** U NetLogu naredba `ask` zadaje naredbe svakom agentu u skupini (kao što su sve kornjače) jednu po jednu, nasumičnim redoslijedom, a ne sve istodobno. Redoslijed može utjecati na rezultate (pogledajte [vodič za programiranje u NetLogu](https://docs.netlogo.org/programming.html#ask)). Ipak, dovoljno je napisati malo koda za pojedinačne agente da bi se stvorilo složeno ponašanje simulacije kao cjeline.
 
-### Flocking
+### Kretanje u jatu
 
-Kao primjer ponašanja više agenata, razmotrimo **[Flocking](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Flocking je složen uzorak koji je vrlo sličan načinu na koji jata ptica lete. Promatrajući njihov let, možete pomisliti da slijede neku vrstu kolektivnog algoritma ili da posjeduju neku formu *kolektivne inteligencije*. Međutim, ovo složeno ponašanje nastaje kada svaki pojedini agent (u ovom slučaju, *ptica*) promatra samo neke druge agente na kratkoj udaljenosti od sebe i slijedi tri jednostavna pravila:
+Kao primjer ponašanja više agenata razmotrimo **[kretanje u jatu](https://en.wikipedia.org/wiki/Flocking_(behavior))**. Kretanje u jatu složen je obrazac, vrlo sličan načinu na koji lete jata ptica. Dok ih promatrate, mogli biste pomisliti da slijede neku vrstu kolektivnog algoritma ili da posjeduju oblik *kolektivne inteligencije*. Međutim, takvo složeno ponašanje nastaje kada svaki pojedinačni agent (u ovom slučaju *ptica*) promatra samo neke druge agente u svojoj neposrednoj blizini i slijedi tri jednostavna pravila:
 
-* **Poravnanje** - usmjerava se prema prosječnom smjeru susjednih agenata
-* **Kohezija** - pokušava se usmjeriti prema prosječnom položaju susjeda (*dugoročna privlačnost*)
-* **Razdvajanje** - kada se previše približi drugim pticama, pokušava se udaljiti (*kratkoročno odbijanje*)
+* **Usklađivanje smjera** — skreće prema prosječnom smjeru kretanja susjednih agenata
+* **Kohezija** — nastoji se kretati prema prosječnom položaju susjeda (*privlačenje na velikoj udaljenosti*)
+* **Razdvajanje** — kada se previše približi drugim pticama, nastoji se udaljiti (*odbijanje na maloj udaljenosti*)
 
-Možete pokrenuti primjer flockinga i promatrati ponašanje. Također možete prilagoditi parametre, poput *stupnja razdvajanja* ili *raspona vidljivosti*, koji definira koliko daleko svaka ptica može vidjeti. Primijetite da ako smanjite raspon vidljivosti na 0, sve ptice postaju slijepe i flocking prestaje. Ako smanjite razdvajanje na 0, sve ptice se okupljaju u ravnu liniju.
+Možete pokrenuti primjer kretanja u jatu i promatrati ponašanje. Možete i prilagoditi parametre, primjerice *stupanj razdvajanja*, ili *vidno polje*, koje određuje koliko daleko svaka ptica može vidjeti. Imajte na umu da će sve ptice oslijepiti i jato će se raspršiti ako smanjite vidno polje na 0. Ako smanjite razdvajanje na 0, sve će se ptice okupiti u ravnoj liniji.
 
-> ✅ Prebacite se na karticu **Code** i pogledajte gdje su tri pravila flockinga (poravnanje, kohezija i razdvajanje) implementirana u kodu. Primijetite kako se referiramo samo na one agente koji su u vidokrugu.
+> ✅ Prijeđite na karticu **Kod** i pogledajte gdje su u kodu implementirana tri pravila kretanja u jatu: (usklađivanje smjera, kohezija i razdvajanje) . Obratite pozornost na to da se referiramo samo na agente koji su u vidnom polju.
 
-### Ostali modeli za istraživanje
+### Još modela za pregled
 
-Postoji još nekoliko zanimljivih modela koje možete eksperimentirati:
+Postoji još nekoliko zanimljivih modela koje možete isprobati:
 
-* **Art &rightarrow; Fireworks** prikazuje kako se vatromet može smatrati kolektivnim ponašanjem pojedinih struja vatre
-* **Social Science &rightarrow; Traffic Basic** i **Social Science &rightarrow; Traffic Grid** prikazuju model gradskog prometa u 1D i 2D mreži s ili bez semafora. Svaki automobil u simulaciji slijedi sljedeća pravila:
-   - Ako je prostor ispred njega prazan - ubrzaj (do određenog maksimalnog brzine)
-   - Ako vidi prepreku ispred - koči (i možete prilagoditi koliko daleko vozač može vidjeti)
-* **Social Science &rightarrow; Party** prikazuje kako se ljudi grupiraju tijekom koktel zabave. Možete pronaći kombinaciju parametara koja dovodi do najbržeg povećanja sreće grupe.
+* **Umjetnost &rightarrow; Vatromet** prikazuje kako se vatromet može smatrati kolektivnim ponašanjem pojedinačnih mlazova iskre
+* **Društvene znanosti &rightarrow; Osnovni promet** i **Društvene znanosti &rightarrow; Promet na mreži** prikazuju model gradskog prometa na jednodimenzionalnoj i dvodimenzionalnoj mreži, sa semaforima ili bez njih. Svaki automobil u simulaciji slijedi ova pravila:
+   - Ako je prostor ispred njega prazan — ubrzava (do određene najveće brzine)
+   - Ako ispred sebe vidi prepreku — koči (a vi možete prilagoditi udaljenost na koju vozač može vidjeti)
+* **Društvene znanosti &rightarrow; Zabava** prikazuje kako se ljudi okupljaju tijekom koktel-zabave. Možete pronaći kombinaciju parametara koja najbrže povećava sreću skupine.
 
-Kao što možete vidjeti iz ovih primjera, simulacije više agenata mogu biti vrlo koristan način za razumijevanje ponašanja složenog sustava koji se sastoji od pojedinaca koji slijede istu ili sličnu logiku. Također se može koristiti za kontrolu virtualnih agenata, poput [NPC-a](https://en.wikipedia.org/wiki/NPC) u računalnim igrama ili agenata u 3D animiranim svjetovima.
+Kao što pokazuju ovi primjeri, simulacije s više agenata mogu biti vrlo koristan način razumijevanja ponašanja složenog sustava sastavljenog od pojedinaca koji slijede istu ili sličnu logiku. Mogu se koristiti i za upravljanje virtualnim agentima kao što su [NPC-jevi](https://en.wikipedia.org/wiki/NPC) u računalnim igrama ili agenti u 3D animiranim svjetovima.
 
-## Promišljeni agenti
+## Deliberativni agenti
 
-Agenti opisani gore su vrlo jednostavni, reagirajući na promjene u okruženju koristeći neku vrstu algoritma. Kao takvi, oni su **reaktivni agenti**. Međutim, ponekad agenti mogu zaključivati i planirati svoje radnje, u kojem slučaju se nazivaju **promišljenim**.
+Gore opisani agenti vrlo su jednostavni: reagiraju na promjene u okruženju primjenom neke vrste algoritma. Takvi se agenti nazivaju **reaktivnim agentima**. Međutim, agenti ponekad mogu zaključivati i planirati svoje djelovanje; tada se nazivaju **deliberativnima**.
 
-Tipičan primjer bio bi osobni agent koji prima instrukciju od čovjeka da rezervira turistički aranžman. Pretpostavimo da na internetu postoji mnogo agenata koji mu mogu pomoći. Trebao bi kontaktirati druge agente kako bi vidio koji su letovi dostupni, koje su cijene hotela za različite datume i pokušati pregovarati o najboljoj cijeni. Kada je plan putovanja dovršen i potvrđen od strane vlasnika, može nastaviti s rezervacijom.
+Zamislimo, primjerice, osobnog agenta kojemu je povjereno planiranje putovanja. Mogao bi kontaktirati druge agente kojima se smije služiti, primjerice agente zrakoplovnih prijevoznika i hotela, kako bi pronašao dostupne letove i cijene hotela te pokušao dogovoriti povoljnu cijenu. Prije nego što nešto rezervira ili plati, trebao bi vlasniku prikazati plan i pričekati izričito odobrenje. Njegov pristup i radnje trebali bi biti ograničeni na ono što je potrebno za zadatak.
 
-Da bi to učinili, agenti moraju **komunicirati**. Za uspješnu komunikaciju potrebni su im:
+Da bi to mogli učiniti, agenti moraju **komunicirati**. Za uspješnu komunikaciju potrebno im je:
 
-* Neki **standardni jezici za razmjenu znanja**, poput [Knowledge Interchange Format](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) i [Knowledge Query and Manipulation Language](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Ti jezici su dizajnirani na temelju [teorije govornog čina](https://en.wikipedia.org/wiki/Speech_act).
-* Ti jezici također trebaju uključivati neke **protokole za pregovore**, temeljene na različitim **vrstama aukcija**.
-* **Zajednička ontologija** koju koriste, kako bi se referirali na iste pojmove poznajući njihovu semantiku
-* Način za **otkrivanje** što različiti agenti mogu učiniti, također temeljen na nekoj vrsti ontologije
+* neki **standardni jezici za razmjenu znanja**, kao što su [Format za razmjenu znanja](https://en.wikipedia.org/wiki/Knowledge_Interchange_Format) (KIF) i [Jezik za upite i obradu znanja](https://en.wikipedia.org/wiki/Knowledge_Query_and_Manipulation_Language) (KQML). Ti su jezici osmišljeni na temelju [teorije govornih činova](https://en.wikipedia.org/wiki/Speech_act).
+* Ti bi jezici trebali uključivati i neke **protokole za pregovaranje**, utemeljene na različitim **vrstama aukcija**.
+* zajedničku **ontologiju** za uporabu, kako bi se referirali na iste pojmove i poznavali njihovu semantiku
+* način za **otkrivanje** mogućnosti različitih agenata, također na temelju neke vrste ontologije
 
-Promišljeni agenti su mnogo složeniji od reaktivnih, jer ne samo da reagiraju na promjene u okruženju, već također moraju biti sposobni *inicirati* radnje. Jedna od predloženih arhitektura za promišljene agente je tzv. agent vjerovanja-želje-namjere (BDI):
+Deliberativni agenti mnogo su složeniji od reaktivnih jer ne reagiraju samo na promjene u okruženju, nego bi trebali moći i *pokretati* radnje. Jedna od predloženih arhitektura za deliberativne agente jest takozvani model uvjerenja, želja i namjera (BDI) agenta:
 
-* **Vjerovanja** čine skup znanja o okruženju agenta. To može biti strukturirano kao baza znanja ili skup pravila koje agent može primijeniti na određenu situaciju u okruženju.
-* **Želje** definiraju što agent želi učiniti, tj. njegove ciljeve. Na primjer, cilj osobnog asistenta gore je rezervirati aranžman, a cilj agenta hotela je maksimizirati profit.
-* **Namjere** su specifične radnje koje agent planira poduzeti kako bi postigao svoje ciljeve. Radnje obično mijenjaju okruženje i uzrokuju komunikaciju s drugim agentima.
+* **Uvjerenja** čine skup znanja o okruženju agenta. Mogu biti strukturirana kao baza znanja ili skup pravila koja agent može primijeniti u određenoj situaciji u okruženju.
+* **Želje** određuju što agent želi učiniti, odnosno njegove ciljeve. Primjerice, cilj je gore spomenutog agenta osobnog asistenta isplanirati putovanje koje odobri njegov vlasnik, a cilj je hotelskog agenta povećati dobit.
+* **Namjere** konkretne su radnje koje agent planira poduzeti kako bi ostvario svoje ciljeve. Radnje obično mijenjaju okruženje i uključuju komunikaciju s drugim agentima.
 
-Postoje neke platforme dostupne za izgradnju višeagentskih sustava, poput [JADE](https://jade.tilab.com/). [Ovaj rad](https://arxiv.org/ftp/arxiv/papers/2007/2007.08961.pdf) sadrži pregled platformi za višeagentske sustave, zajedno s kratkom poviješću višeagentskih sustava i njihovim različitim scenarijima uporabe.
+Dostupne su neke platforme za izgradnju sustava s više agenata, kao što je [JADE](https://jade.tilab.com/). [Ovaj rad](https://arxiv.org/pdf/2007.08961) donosi pregled platformi za sustave s više agenata, zajedno s kratkom poviješću tih sustava i različitim scenarijima njihove uporabe.
 
 ## Zaključak
 
-Višeagentski sustavi mogu poprimiti vrlo različite oblike i koristiti se u mnogim različitim aplikacijama. 
-Svi oni teže fokusiranju na jednostavnije ponašanje pojedinog agenta i postizanju složenijeg ponašanja cijelog sustava zbog **sinergijskog učinka**.
+Sustavi s više agenata mogu poprimiti vrlo različite oblike i upotrebljavati se u brojnim primjenama. 
+U pravilu se usredotočuju na jednostavnije ponašanje pojedinačnih agenata, a složenije ponašanje sustava kao cjeline postižu zahvaljujući **sinergijskom učinku**.
 
 ## 🚀 Izazov
 
-Primijenite ovu lekciju u stvarnom svijetu i pokušajte konceptualizirati višeagentski sustav koji može riješiti problem. Što bi, na primjer, višeagentski sustav trebao učiniti kako bi optimizirao rutu školskog autobusa? Kako bi mogao funkcionirati u pekarnici?
+Primijenite ovu lekciju u stvarnom svijetu i pokušajte osmisliti sustav s više agenata koji može riješiti neki problem. Što bi, primjerice, takav sustav trebao učiniti da optimizira rutu školskog autobusa? Kako bi mogao funkcionirati u pekarnici?
 
 ## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ai/quiz/46)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Pregledajte uporabu ove vrste sustava u industriji. Odaberite područje poput proizvodnje ili industrije videoigara i otkrijte kako se višeagentski sustavi mogu koristiti za rješavanje jedinstvenih problema.
+Proučite uporabu ovakvih sustava u industriji. Odaberite područje, primjerice proizvodnju ili industriju videoigara, i istražite kako se sustavi s više agenata mogu primijeniti za rješavanje specifičnih problema.
 
-## [Zadatak NetLogo](assignment.md)
+## [Zadatak za NetLogo](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
