@@ -1,26 +1,38 @@
 {
   "AGENTS.md": {
-    "original_hash": "6b11a37115944252ab3ed04e358d830d",
-    "translation_date": "2025-10-03T09:20:14+00:00",
+    "original_hash": "5c1a66510e6c12ffc417d0da5837e675163c2c7e34c7637581c02f625623b8a7",
+    "translation_date": "2026-12-20T18:25:40+00:00",
     "source_file": "AGENTS.md",
     "language_code": "it"
   },
+  "CODE_OF_CONDUCT.md": {
+    "original_hash": "9daeae709a0bd71bcfd1c96dc5822ecec5210327eff929da64b0ae7f8faf1444",
+    "translation_date": "2026-12-20T18:44:44+00:00",
+    "source_file": "CODE_OF_CONDUCT.md",
+    "language_code": "it"
+  },
   "CONTRIBUTING.md": {
-    "original_hash": "c6fd7e781b67111a90abd166d0ce4aa0",
-    "translation_date": "2026-07-08T21:15:35+00:00",
+    "original_hash": "c2b0b899ffe1670201032e9002f8ee87940411ddf6296e4cf5145319df9a12ac",
+    "translation_date": "2026-12-20T18:26:23+00:00",
     "source_file": "CONTRIBUTING.md",
     "language_code": "it"
   },
   "README.md": {
-    "original_hash": "a55c625d6c63edff877655fbe41597cb",
-    "translation_date": "2026-11-04T13:37:14+00:00",
+    "original_hash": "dea77a688392cc15de49f8a25806e79110c279e7640b620598568f2f207a2e66",
+    "translation_date": "2026-12-20T18:24:51+00:00",
     "source_file": "README.md",
     "language_code": "it"
   },
   "SECURITY.md": {
-    "original_hash": "a583f49d359c7ebba61433e4dfcd05a9",
-    "translation_date": "2025-08-26T06:54:25+00:00",
+    "original_hash": "89c4e4b9ba7ec705482e2de05135d0626d33bf8c2c66119c65d7a306dd83459c",
+    "translation_date": "2026-12-20T18:26:07+00:00",
     "source_file": "SECURITY.md",
+    "language_code": "it"
+  },
+  "SUPPORT.md": {
+    "original_hash": "f961ffe30ff3b692844e2d3f4dc3bdbefd52c7d34788735166d28d807b3da7e6",
+    "translation_date": "2026-12-20T18:42:26+00:00",
+    "source_file": "SUPPORT.md",
     "language_code": "it"
   },
   "Untitled.ipynb": {
@@ -29,417 +41,819 @@
     "source_file": "Untitled.ipynb",
     "language_code": "it"
   },
+  "changelog.md": {
+    "original_hash": "9e42fbfe65b2354990b7ac82f14900ce05037d44aff8e664dba910fcf8d3c3fc",
+    "translation_date": "2026-12-20T18:44:33+00:00",
+    "source_file": "changelog.md",
+    "language_code": "it"
+  },
   "etc/CODE_OF_CONDUCT.md": {
-    "original_hash": "c06b12caf3c901eb3156e3dd5b0aea56",
-    "translation_date": "2025-08-26T07:15:49+00:00",
+    "original_hash": "9daeae709a0bd71bcfd1c96dc5822ecec5210327eff929da64b0ae7f8faf1444",
+    "translation_date": "2026-12-20T18:26:47+00:00",
     "source_file": "etc/CODE_OF_CONDUCT.md",
     "language_code": "it"
   },
   "etc/CONTRIBUTING.md": {
-    "original_hash": "847a587aa1b83f4d00858183ff3ed18a",
-    "translation_date": "2025-08-26T07:16:05+00:00",
+    "original_hash": "70cf552bae5d8d517ef13b673f0a46a0d673ed6acdb6eafb517acd8d529876ae",
+    "translation_date": "2026-12-20T18:26:43+00:00",
     "source_file": "etc/CONTRIBUTING.md",
     "language_code": "it"
   },
   "etc/Mindmap.md": {
-    "original_hash": "10abe483dbfb1e1ff695848f4d2e84a8",
-    "translation_date": "2026-04-20T16:25:11+00:00",
+    "original_hash": "381639a02723d84b65fecb9ca2d6d2f7c0a6c9ec80ff2db7fba98680ff51b433",
+    "translation_date": "2026-12-20T18:26:53+00:00",
     "source_file": "etc/Mindmap.md",
     "language_code": "it"
   },
   "etc/SUPPORT.md": {
-    "original_hash": "fdfc08baee91e402938a2b1f94fe0949",
-    "translation_date": "2025-08-26T07:15:43+00:00",
+    "original_hash": "8699dc56662a2855c0388cf427ee9f260a5df5620379a3ab56063f11cbcb388c",
+    "translation_date": "2026-12-20T18:26:36+00:00",
     "source_file": "etc/SUPPORT.md",
     "language_code": "it"
   },
   "etc/TRANSLATIONS.md": {
-    "original_hash": "62b3e3ad5182edb905eec649a87eeeb4",
-    "translation_date": "2025-08-26T07:15:54+00:00",
+    "original_hash": "4f0ae9fc8a345a67173c81f5d2bc0517a54602f450b948b64b2207c5ce8d9851",
+    "translation_date": "2026-12-20T18:26:32+00:00",
     "source_file": "etc/TRANSLATIONS.md",
     "language_code": "it"
   },
+  "etc/compat-check/README.md": {
+    "original_hash": "e90281903ce45ec287e8cc5182bba76ccb0568b66485b0690eb5ec2ea6b62a3c",
+    "translation_date": "2026-12-20T18:51:52+00:00",
+    "source_file": "etc/compat-check/README.md",
+    "language_code": "it"
+  },
+  "etc/model-preflight/README.md": {
+    "original_hash": "b1099bdaef4a61c66b7beb908228cbafd4a92bf01ab9cc2d2dcdf97d22713789",
+    "translation_date": "2026-12-20T18:49:48+00:00",
+    "source_file": "etc/model-preflight/README.md",
+    "language_code": "it"
+  },
+  "etc/notebook-tests/README.md": {
+    "original_hash": "f788e359af0e4da668a1bb29e38cb452cfdb3eda6f4a4883f2ee18111c0aebc8",
+    "translation_date": "2026-12-20T18:46:37+00:00",
+    "source_file": "etc/notebook-tests/README.md",
+    "language_code": "it"
+  },
   "etc/quiz-app/README.md": {
-    "original_hash": "d699cf8509f74baa5b0b838de5cf0662",
-    "translation_date": "2025-08-26T07:16:47+00:00",
+    "original_hash": "2e04bdd28ea39583221dcc5c1f98e9691b360d1157f2053fc8d306682651e4ca",
+    "translation_date": "2026-12-20T18:27:17+00:00",
     "source_file": "etc/quiz-app/README.md",
     "language_code": "it"
   },
+  "examples/03-image-classifier.ipynb": {
+    "original_hash": "46efbc4547b9e86b0a6a71ae3bfb01f165f28bbe0be7dd594e8f654b32220ea2",
+    "translation_date": "2026-12-20T19:07:24+00:00",
+    "source_file": "examples/03-image-classifier.ipynb",
+    "language_code": "it"
+  },
   "examples/README.md": {
-    "original_hash": "7883d52c2e2a221e0b07a7b112a149b9",
-    "translation_date": "2026-07-08T21:09:55+00:00",
+    "original_hash": "d6b62bddd9412705c96d3bbf5e54d1c18addd08be29ee81894340cc2e9bc1b7e",
+    "translation_date": "2026-12-20T18:27:02+00:00",
     "source_file": "examples/README.md",
     "language_code": "it"
   },
   "lessons/0-course-setup/for-teachers.md": {
-    "original_hash": "a094ef9927883de1cfcee51dbd143381",
-    "translation_date": "2025-08-26T07:15:19+00:00",
+    "original_hash": "58cb30ae82d8e555c7c1824ede32ccacbf6727aa307a69cb534a68302f0502c3",
+    "translation_date": "2026-12-20T18:27:25+00:00",
     "source_file": "lessons/0-course-setup/for-teachers.md",
     "language_code": "it"
   },
   "lessons/0-course-setup/how-to-run.md": {
-    "original_hash": "15d1beb2119c08776923b99b6314fab0",
-    "translation_date": "2026-11-04T13:37:33+00:00",
+    "original_hash": "b923fd433d3920c8e5ec14188ce9c4084fd0d379848f480436bcfcc11e02361b",
+    "translation_date": "2026-12-20T18:27:41+00:00",
     "source_file": "lessons/0-course-setup/how-to-run.md",
     "language_code": "it"
   },
   "lessons/0-course-setup/setup.md": {
-    "original_hash": "7b4e5b8956915870d0a0ed3cc5890042",
-    "translation_date": "2025-12-12T19:41:09+00:00",
+    "original_hash": "aa3e3956d8b161fd8dec19da2bea2942e5347d87f590d5c1c158d95e85cb4378",
+    "translation_date": "2026-12-20T18:27:49+00:00",
     "source_file": "lessons/0-course-setup/setup.md",
     "language_code": "it"
   },
   "lessons/1-Intro/README.md": {
-    "original_hash": "f57e8aa46141fd220b16ffed8f11aec7",
-    "translation_date": "2025-11-18T21:20:38+00:00",
+    "original_hash": "54fcdbc43452529679284602de2847fe1ffa797e1a87e88a70e80c36c52b14a9",
+    "translation_date": "2026-12-20T18:29:56+00:00",
     "source_file": "lessons/1-Intro/README.md",
     "language_code": "it"
   },
   "lessons/1-Intro/assignment.md": {
-    "original_hash": "a334df77a82aaaf2a29c77065d3e481e",
-    "translation_date": "2025-11-18T21:21:55+00:00",
+    "original_hash": "0e7c24c736ce47b45c3565c81d99bcaacc93ff5dc52e9ffef0f0bf4dfeb1808d",
+    "translation_date": "2026-12-20T18:30:00+00:00",
     "source_file": "lessons/1-Intro/assignment.md",
     "language_code": "it"
   },
+  "lessons/2-Symbolic/Animals.ipynb": {
+    "original_hash": "0fe9f756ea3b9b835967a3e2f05d24c1d6b9f363ce9c98f5105c1d6c89bd2223",
+    "translation_date": "2026-12-20T19:09:56+00:00",
+    "source_file": "lessons/2-Symbolic/Animals.ipynb",
+    "language_code": "it"
+  },
+  "lessons/2-Symbolic/FamilyOntology.ipynb": {
+    "original_hash": "cbc90466c9f87685dc437beb218a984fc1f8254d7eb3d1024fa4840b7130cffb",
+    "translation_date": "2026-12-20T19:12:12+00:00",
+    "source_file": "lessons/2-Symbolic/FamilyOntology.ipynb",
+    "language_code": "it"
+  },
   "lessons/2-Symbolic/MSConceptGraph.ipynb": {
-    "original_hash": "e5690bbc6e5119a96a8172ec7261db67",
-    "translation_date": "2026-02-28T08:20:50+00:00",
+    "original_hash": "398bde7ed78d64198023363f40b599f8690f4e31745d664577833c277aae8966",
+    "translation_date": "2026-12-20T19:13:10+00:00",
     "source_file": "lessons/2-Symbolic/MSConceptGraph.ipynb",
     "language_code": "it"
   },
   "lessons/2-Symbolic/README.md": {
-    "original_hash": "f9f06b266b8b2bfc6b8792ff2bb1bea4",
-    "translation_date": "2026-01-15T14:22:06+00:00",
+    "original_hash": "f52c2fdfa7d061d6a38464eb236a7f648c40f4274814406dc8d1019e17b7bbf2",
+    "translation_date": "2026-12-20T18:29:19+00:00",
     "source_file": "lessons/2-Symbolic/README.md",
     "language_code": "it"
   },
   "lessons/2-Symbolic/assignment.md": {
-    "original_hash": "a057a8604f3976c3e309884453f1fad0",
-    "translation_date": "2025-08-26T07:14:33+00:00",
+    "original_hash": "994b2c83c2d92edb9a37db6f3a8f0165b5358610b32076f75ac4bd28fe193a07",
+    "translation_date": "2026-12-20T18:29:23+00:00",
     "source_file": "lessons/2-Symbolic/assignment.md",
     "language_code": "it"
   },
   "lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb": {
-    "original_hash": "6906a25cc2b3c2ddcbb8edd211d3ddc5",
-    "translation_date": "2026-11-04T13:17:43+00:00",
+    "original_hash": "1a667f01c92205cfd7ca559c27084a36aa148b0847a77500d4a1d9ec8f8fdcfc",
+    "translation_date": "2026-12-20T21:57:23+00:00",
     "source_file": "lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb",
     "language_code": "it"
   },
   "lessons/3-NeuralNetworks/03-Perceptron/README.md": {
-    "original_hash": "c34cbba802058b6fa267e1a294d4e510",
-    "translation_date": "2025-09-23T08:33:32+00:00",
+    "original_hash": "2db1aec12129782cc246aff36989107225ac606b70360c0ebcd8afa56049de5c",
+    "translation_date": "2026-12-20T18:37:46+00:00",
     "source_file": "lessons/3-NeuralNetworks/03-Perceptron/README.md",
     "language_code": "it"
   },
+  "lessons/3-NeuralNetworks/03-Perceptron/lab/PerceptronMultiClass.ipynb": {
+    "original_hash": "0721799a75b4f24c50f552c255f40bce7b9375edc5aab090e2240de3222e488d",
+    "translation_date": "2026-12-20T22:01:03+00:00",
+    "source_file": "lessons/3-NeuralNetworks/03-Perceptron/lab/PerceptronMultiClass.ipynb",
+    "language_code": "it"
+  },
   "lessons/3-NeuralNetworks/03-Perceptron/lab/README.md": {
-    "original_hash": "ba5d1eb353d20d3e7181066b3c424b99",
-    "translation_date": "2025-08-29T08:20:31+00:00",
+    "original_hash": "66f5bb9585d655d435d4fdffe371115514cb8392fb33e685a1f98fa5f8a4b721",
+    "translation_date": "2026-12-20T18:38:02+00:00",
     "source_file": "lessons/3-NeuralNetworks/03-Perceptron/lab/README.md",
     "language_code": "it"
   },
   "lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb": {
-    "original_hash": "8fe1b5eabec2dc444b6d645c203bb1ad",
-    "translation_date": "2026-11-04T13:16:08+00:00",
+    "original_hash": "e62d13e69d74b1f8e75478a0de460d3599ef9a39a881376f62fcc50b63908261",
+    "translation_date": "2026-12-20T21:53:11+00:00",
     "source_file": "lessons/3-NeuralNetworks/04-OwnFramework/OwnFramework.ipynb",
     "language_code": "it"
   },
   "lessons/3-NeuralNetworks/04-OwnFramework/README.md": {
-    "original_hash": "789d6c3fb6fc7948a470b33078a5983a",
-    "translation_date": "2025-09-23T08:33:10+00:00",
+    "original_hash": "08dc2842625ac3d35f58ad2f60f6cf8264436eb289145878ef70a801b227b8b6",
+    "translation_date": "2026-12-20T18:37:34+00:00",
     "source_file": "lessons/3-NeuralNetworks/04-OwnFramework/README.md",
     "language_code": "it"
   },
+  "lessons/3-NeuralNetworks/04-OwnFramework/lab/MyFW_MNIST.ipynb": {
+    "original_hash": "eaba382708736534fd203a08fe09d1114dd81c4a6af4175c14dce0b4609f143e",
+    "translation_date": "2026-12-20T21:59:48+00:00",
+    "source_file": "lessons/3-NeuralNetworks/04-OwnFramework/lab/MyFW_MNIST.ipynb",
+    "language_code": "it"
+  },
   "lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md": {
-    "original_hash": "48fdd704d483e19bc3d7464074c9fcbe",
-    "translation_date": "2025-08-26T07:09:07+00:00",
+    "original_hash": "786ec4f8ecc6bb65d6df03f2a7363eb36d36c77441d29cd11979c695fd48e5c1",
+    "translation_date": "2026-12-20T18:37:55+00:00",
     "source_file": "lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md",
     "language_code": "it"
   },
+  "lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb": {
+    "original_hash": "8b710ea9d4e6065ec909572c6eda16ca02d2b9ce295c799410d976377f567a62",
+    "translation_date": "2026-12-20T21:23:26+00:00",
+    "source_file": "lessons/3-NeuralNetworks/05-Frameworks/IntroKeras.ipynb",
+    "language_code": "it"
+  },
+  "lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb": {
+    "original_hash": "bb9bee9b198531f5e4b2ac73505d7eb9735406073aa83b166a0ed6d7bedbf1c1",
+    "translation_date": "2026-12-20T21:35:33+00:00",
+    "source_file": "lessons/3-NeuralNetworks/05-Frameworks/IntroKerasTF.ipynb",
+    "language_code": "it"
+  },
+  "lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb": {
+    "original_hash": "e2beee98a52b125599850d25f5544ea5c5f1c70485bad174b7591b655b5f2a4c",
+    "translation_date": "2026-12-20T21:45:37+00:00",
+    "source_file": "lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorchLightning.ipynb": {
+    "original_hash": "22ebe2c71a910ebd67bccdb1557643b81ecc828bf5dfbf80f922721b65601a33",
+    "translation_date": "2026-12-20T21:28:29+00:00",
+    "source_file": "lessons/3-NeuralNetworks/05-Frameworks/IntroPyTorchLightning.ipynb",
+    "language_code": "it"
+  },
   "lessons/3-NeuralNetworks/05-Frameworks/README.md": {
-    "original_hash": "ddd216f558a255260a9374008002c971",
-    "translation_date": "2025-09-23T08:33:54+00:00",
+    "original_hash": "c4c3cf9ddbd93040b6cc15e1a374f6a8926724ebde93917f138cde842f4e701e",
+    "translation_date": "2026-12-20T18:37:13+00:00",
     "source_file": "lessons/3-NeuralNetworks/05-Frameworks/README.md",
     "language_code": "it"
   },
+  "lessons/3-NeuralNetworks/05-Frameworks/lab/LabFrameworks.ipynb": {
+    "original_hash": "c0b240419be73eb39187f19f6d918be897a12b64243fdafea0d75b20fc077e75",
+    "translation_date": "2026-12-20T21:59:09+00:00",
+    "source_file": "lessons/3-NeuralNetworks/05-Frameworks/lab/LabFrameworks.ipynb",
+    "language_code": "it"
+  },
   "lessons/3-NeuralNetworks/05-Frameworks/lab/README.md": {
-    "original_hash": "e452d897efb9a89700f41021834cf6e5",
-    "translation_date": "2025-08-26T07:09:48+00:00",
+    "original_hash": "b71a6d46598c8acd0d838abf3bbf820983c893fc3d4c99f7d73648f33584edc6",
+    "translation_date": "2026-12-20T18:37:51+00:00",
     "source_file": "lessons/3-NeuralNetworks/05-Frameworks/lab/README.md",
     "language_code": "it"
   },
   "lessons/3-NeuralNetworks/README.md": {
-    "original_hash": "8236f9a923dd3ef5bd90b94109cbfa0d",
-    "translation_date": "2026-11-04T13:37:52+00:00",
+    "original_hash": "8ea73c9c1dc751b98fb41242f2d63f0feeedd2ca4b2fdba22f57fecce61c8f76",
+    "translation_date": "2026-12-20T18:30:20+00:00",
     "source_file": "lessons/3-NeuralNetworks/README.md",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb": {
+    "original_hash": "b482b81d529f481ae4ac6ddf3d8fc2f7073c4610507d771f6b626dc6053f183e",
+    "translation_date": "2026-12-20T20:27:26+00:00",
+    "source_file": "lessons/4-ComputerVision/06-IntroCV/OpenCV.ipynb",
+    "language_code": "it"
+  },
   "lessons/4-ComputerVision/06-IntroCV/README.md": {
-    "original_hash": "feeca98225cb420afc89415f24f63d92",
-    "translation_date": "2025-09-23T08:29:01+00:00",
+    "original_hash": "7b8ed77817f053248dc4e51cc5277b911e7aaf3adefd2b123840577e05595392",
+    "translation_date": "2026-12-20T18:34:32+00:00",
     "source_file": "lessons/4-ComputerVision/06-IntroCV/README.md",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/06-IntroCV/lab/MovementDetection.ipynb": {
+    "original_hash": "c48d729f7138fbfcf5b7042488ce8cc286f35d8728b9a147822423b9868abe4e",
+    "translation_date": "2026-12-20T21:05:19+00:00",
+    "source_file": "lessons/4-ComputerVision/06-IntroCV/lab/MovementDetection.ipynb",
+    "language_code": "it"
+  },
   "lessons/4-ComputerVision/06-IntroCV/lab/README.md": {
-    "original_hash": "3d53d6409f80970f7281a45dee35328a",
-    "translation_date": "2025-08-26T07:04:05+00:00",
+    "original_hash": "56fa6817795fbe67a7ebaf187bf9f2c94980b1f5027526fd59336424b7fb3126",
+    "translation_date": "2026-12-20T18:36:13+00:00",
     "source_file": "lessons/4-ComputerVision/06-IntroCV/lab/README.md",
     "language_code": "it"
   },
   "lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md": {
-    "original_hash": "53faab85adfcebd8c10bcd71dc2fa557",
-    "translation_date": "2025-09-23T08:28:25+00:00",
+    "original_hash": "efd1d637e79979ec6b70ed2606ab0496600f18cca55935729e7d5885cbaa7027",
+    "translation_date": "2026-12-20T18:33:48+00:00",
     "source_file": "lessons/4-ComputerVision/07-ConvNets/CNN_Architectures.md",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb": {
+    "original_hash": "c89f2a288e95e655773035859794cfa897c038b9df035aaeee8aea6b758ff0b2",
+    "translation_date": "2026-12-20T20:17:18+00:00",
+    "source_file": "lessons/4-ComputerVision/07-ConvNets/ConvNetsPyTorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb": {
+    "original_hash": "97430498a5933d0027c83cc6225bdb782722cc447e4f179f86c9b4db0f8a97ca",
+    "translation_date": "2026-12-20T20:14:30+00:00",
+    "source_file": "lessons/4-ComputerVision/07-ConvNets/ConvNetsTF.ipynb",
+    "language_code": "it"
+  },
   "lessons/4-ComputerVision/07-ConvNets/README.md": {
-    "original_hash": "a560d5b845962cf33dc102266e409568",
-    "translation_date": "2025-09-23T08:28:11+00:00",
+    "original_hash": "555d77c9e282c1faacf1dcf407973b9f3998428349677a919e7c4ffe2ce385ac",
+    "translation_date": "2026-12-20T18:33:38+00:00",
     "source_file": "lessons/4-ComputerVision/07-ConvNets/README.md",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/07-ConvNets/lab/PetFaces.ipynb": {
+    "original_hash": "87532d81cdb670c57c1ce6c788b01f9f0b5b350f555ccf84c0071e982d8c4161",
+    "translation_date": "2026-12-20T21:04:19+00:00",
+    "source_file": "lessons/4-ComputerVision/07-ConvNets/lab/PetFaces.ipynb",
+    "language_code": "it"
+  },
   "lessons/4-ComputerVision/07-ConvNets/lab/README.md": {
-    "original_hash": "b70fcf7fcee862990f848c679090943f",
-    "translation_date": "2025-10-03T14:54:34+00:00",
+    "original_hash": "e55eaa99a7163df17eb05852c691429567f8d70464a9b2e53f28f0ed7a12deff",
+    "translation_date": "2026-12-20T18:35:59+00:00",
     "source_file": "lessons/4-ComputerVision/07-ConvNets/lab/README.md",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/08-TransferLearning/AdversarialCat_TF.ipynb": {
+    "original_hash": "edc0b0ed551d4444fa410162a2b9afe032d9cc459644a281498d6bf38a202f13",
+    "translation_date": "2026-12-20T20:41:55+00:00",
+    "source_file": "lessons/4-ComputerVision/08-TransferLearning/AdversarialCat_TF.ipynb",
+    "language_code": "it"
+  },
+  "lessons/4-ComputerVision/08-TransferLearning/Dropout.ipynb": {
+    "original_hash": "e77fd57823c71d4d52d5d7582add98aa00173d657ebd3666033c774d6c16e7c4",
+    "translation_date": "2026-12-20T20:38:57+00:00",
+    "source_file": "lessons/4-ComputerVision/08-TransferLearning/Dropout.ipynb",
+    "language_code": "it"
+  },
   "lessons/4-ComputerVision/08-TransferLearning/README.md": {
-    "original_hash": "178c0b5ee5395733eb18aec51e71a0a9",
-    "translation_date": "2025-09-23T08:28:42+00:00",
+    "original_hash": "9cba1ade0a4b6feb673c0e849ee531b7a6983baf2eafbfd9c574155d4669e8f2",
+    "translation_date": "2026-12-20T18:35:36+00:00",
     "source_file": "lessons/4-ComputerVision/08-TransferLearning/README.md",
     "language_code": "it"
   },
   "lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md": {
-    "original_hash": "9f29eb6d195fe962fb7efce6f3dbdf45",
-    "translation_date": "2026-11-04T13:42:11+00:00",
+    "original_hash": "5743de82d6f3cc2a9bc3dbb19313208cffb97986b8f83254a840809edd9bfa03",
+    "translation_date": "2026-12-20T18:35:23+00:00",
     "source_file": "lessons/4-ComputerVision/08-TransferLearning/TrainingTricks.md",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb": {
+    "original_hash": "9506c3fc34fc2606aeec484e70e38d541e3fe1eb9c7ab618a3f680810bc5e0fd",
+    "translation_date": "2026-12-20T20:46:44+00:00",
+    "source_file": "lessons/4-ComputerVision/08-TransferLearning/TransferLearningPyTorch.ipynb",
+    "language_code": "it"
+  },
   "lessons/4-ComputerVision/08-TransferLearning/TransferLearningTF.ipynb": {
-    "original_hash": "99b816b6a4957ef4100cee4c4221dff9",
-    "translation_date": "2026-07-08T20:58:18+00:00",
+    "original_hash": "84ec7546c89e515c22c450663c84422f539f2eee3b6cf1c49ab8a524b5d3cca9",
+    "translation_date": "2026-12-20T20:52:34+00:00",
     "source_file": "lessons/4-ComputerVision/08-TransferLearning/TransferLearningTF.ipynb",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb": {
+    "original_hash": "c7e160732dff02722b9c47d4439ed9698c58ddcaeff3fb81e7a6082382f4db72",
+    "translation_date": "2026-12-20T21:08:11+00:00",
+    "source_file": "lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb",
+    "language_code": "it"
+  },
   "lessons/4-ComputerVision/08-TransferLearning/lab/README.md": {
-    "original_hash": "7765935c35fcee69b9fe2d0cfd6963e2",
-    "translation_date": "2025-08-26T07:05:08+00:00",
+    "original_hash": "7a64964575eb2d5edbf94681d4a60372499b489aec5e703101ffaf21ee62af92",
+    "translation_date": "2026-12-20T18:36:31+00:00",
     "source_file": "lessons/4-ComputerVision/08-TransferLearning/lab/README.md",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb": {
+    "original_hash": "836e6f81f4498aa69c0af4debad27ba674fcc05bba479e2d12720aa8a6442de7",
+    "translation_date": "2026-12-20T20:35:49+00:00",
+    "source_file": "lessons/4-ComputerVision/09-Autoencoders/AutoEncodersPyTorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb": {
+    "original_hash": "c5c3e0286d6225a71e6754687262f38b7c07eaeca230e6aca9dee7dcce5d0440",
+    "translation_date": "2026-12-20T20:38:17+00:00",
+    "source_file": "lessons/4-ComputerVision/09-Autoencoders/AutoencodersTF.ipynb",
+    "language_code": "it"
+  },
   "lessons/4-ComputerVision/09-Autoencoders/README.md": {
-    "original_hash": "1b8d9e1b3a6f1daa864b1ff3dfc3076d",
-    "translation_date": "2025-09-23T08:30:07+00:00",
+    "original_hash": "97426313df473c760832d8654a7a8c01792a08eff4d6538e0f37ccdbda80739b",
+    "translation_date": "2026-12-20T18:35:04+00:00",
     "source_file": "lessons/4-ComputerVision/09-Autoencoders/README.md",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb": {
+    "original_hash": "1de8a1643253cc9bb6b15585cfa89b5402efa1eb5a2dbeb5c9364ea5578a7848",
+    "translation_date": "2026-12-20T20:55:08+00:00",
+    "source_file": "lessons/4-ComputerVision/10-GANs/GANPyTorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/4-ComputerVision/10-GANs/GANTF.ipynb": {
+    "original_hash": "456e1bf46795d2ee0a2c897be0ebd4a83dff4b0dcf6f416fe6e4f25e25fd0bf8",
+    "translation_date": "2026-12-20T20:59:41+00:00",
+    "source_file": "lessons/4-ComputerVision/10-GANs/GANTF.ipynb",
+    "language_code": "it"
+  },
   "lessons/4-ComputerVision/10-GANs/README.md": {
-    "original_hash": "0ff65b4da07b23697235de2beb2a3c25",
-    "translation_date": "2025-09-23T08:30:53+00:00",
+    "original_hash": "1ee77b169f598cb3024d7226891c188f7dbb81fff83aa145cb27816bd7f12127",
+    "translation_date": "2026-12-20T18:35:51+00:00",
     "source_file": "lessons/4-ComputerVision/10-GANs/README.md",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/10-GANs/StyleTransfer.ipynb": {
+    "original_hash": "4d840b3e17b5ef40e062209a60e02521a794bc11d3787fe4f10a88a6cdf71976",
+    "translation_date": "2026-12-20T20:57:33+00:00",
+    "source_file": "lessons/4-ComputerVision/10-GANs/StyleTransfer.ipynb",
+    "language_code": "it"
+  },
+  "lessons/4-ComputerVision/10-GANs/StyleTransfer_Keras.ipynb": {
+    "original_hash": "ffee21a8a972e14672972e87b0b529815beb96adc908e9b6a578c5c414387d2f",
+    "translation_date": "2026-12-20T21:02:11+00:00",
+    "source_file": "lessons/4-ComputerVision/10-GANs/StyleTransfer_Keras.ipynb",
+    "language_code": "it"
+  },
+  "lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb": {
+    "original_hash": "040fcf1f6a980eb42bdd3e4840fbd59e4e2cd2eaf5a59c61a72209c0f6fde5a9",
+    "translation_date": "2026-12-20T20:19:29+00:00",
+    "source_file": "lessons/4-ComputerVision/11-ObjectDetection/ObjectDetection.ipynb",
+    "language_code": "it"
+  },
+  "lessons/4-ComputerVision/11-ObjectDetection/ObjectDetectionPyTorch.ipynb": {
+    "original_hash": "a870a44bb7ce440adcdc2e76d5be228dc0b081835e4e968a4c41f1d0ee31ede9",
+    "translation_date": "2026-12-20T20:24:16+00:00",
+    "source_file": "lessons/4-ComputerVision/11-ObjectDetection/ObjectDetectionPyTorch.ipynb",
+    "language_code": "it"
+  },
   "lessons/4-ComputerVision/11-ObjectDetection/README.md": {
-    "original_hash": "d76a7eda28de5210c8b1ba50a6216c69",
-    "translation_date": "2025-09-23T08:29:30+00:00",
+    "original_hash": "53941fc841894e3b3332cd0eb222a42fad3b0ded30eb5a194a4e26dd92cbbd74",
+    "translation_date": "2026-12-20T18:34:15+00:00",
     "source_file": "lessons/4-ComputerVision/11-ObjectDetection/README.md",
     "language_code": "it"
   },
   "lessons/4-ComputerVision/11-ObjectDetection/lab/README.md": {
-    "original_hash": "ad568d55ae65c856fe929fc2b278510a",
-    "translation_date": "2025-08-26T07:02:16+00:00",
+    "original_hash": "2c79a00124042352a15106bee8f1cb85adcf4620a334c93d569b0949c8be70c0",
+    "translation_date": "2026-12-20T18:36:06+00:00",
     "source_file": "lessons/4-ComputerVision/11-ObjectDetection/lab/README.md",
     "language_code": "it"
   },
   "lessons/4-ComputerVision/12-Segmentation/README.md": {
-    "original_hash": "6568aaae7e0e4afed4b5d74b5b223700",
-    "translation_date": "2025-09-23T08:30:36+00:00",
+    "original_hash": "b58411a2f0a9d4e25d3fc1fb1f0b244ed6ab242df0e6917b33700e325351a44a",
+    "translation_date": "2026-12-20T18:34:45+00:00",
     "source_file": "lessons/4-ComputerVision/12-Segmentation/README.md",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb": {
+    "original_hash": "faa218c02bf2818320f812773f795abb001565e5b7b723c46a2aa6f4fceed76e",
+    "translation_date": "2026-12-20T20:32:57+00:00",
+    "source_file": "lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationPytorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb": {
+    "original_hash": "65e212bc0a54cc49ba5c0e9ea33dd2ae3aac08c0b09fe91c0e74e4cde27d038f",
+    "translation_date": "2026-12-20T20:30:34+00:00",
+    "source_file": "lessons/4-ComputerVision/12-Segmentation/SemanticSegmentationTF.ipynb",
+    "language_code": "it"
+  },
+  "lessons/4-ComputerVision/12-Segmentation/lab/BodySegmentation.ipynb": {
+    "original_hash": "2cd94482853ec0991c408e1678b3ef543dbafcc7993a2dfc8e32e02852051625",
+    "translation_date": "2026-12-20T21:05:39+00:00",
+    "source_file": "lessons/4-ComputerVision/12-Segmentation/lab/BodySegmentation.ipynb",
+    "language_code": "it"
+  },
   "lessons/4-ComputerVision/12-Segmentation/lab/README.md": {
-    "original_hash": "365f0decfe0f47b460bbde8227c5009d",
-    "translation_date": "2025-08-26T07:00:56+00:00",
+    "original_hash": "c0c361e2bb87eb734424cc859eabe68baf278593e4c546fea000cb6e1f41c8a0",
+    "translation_date": "2026-12-20T18:36:24+00:00",
     "source_file": "lessons/4-ComputerVision/12-Segmentation/lab/README.md",
     "language_code": "it"
   },
   "lessons/4-ComputerVision/README.md": {
-    "original_hash": "58a52f000089c1d8906a4daa4ab1169b",
-    "translation_date": "2025-08-26T06:59:57+00:00",
+    "original_hash": "37476257fcf9cd4a65e500849053d1c6ba378d136a7e239da141c42c838f28cc",
+    "translation_date": "2026-12-20T18:28:42+00:00",
     "source_file": "lessons/4-ComputerVision/README.md",
     "language_code": "it"
   },
+  "lessons/4-ComputerVision/X1-MAIVision/MAIImageFoundry.ipynb": {
+    "original_hash": "6455032200189e273f0cad8963a731729aa5fb402b2c235563f4205fcb609602",
+    "translation_date": "2026-12-20T20:29:35+00:00",
+    "source_file": "lessons/4-ComputerVision/X1-MAIVision/MAIImageFoundry.ipynb",
+    "language_code": "it"
+  },
+  "lessons/4-ComputerVision/X1-MAIVision/README.md": {
+    "original_hash": "7276a61ed7fc2ed6777ba3b2dd209025d9ade7fbf27fbe03eb8456e266b667a2",
+    "translation_date": "2026-12-20T18:52:44+00:00",
+    "source_file": "lessons/4-ComputerVision/X1-MAIVision/README.md",
+    "language_code": "it"
+  },
+  "lessons/4-ComputerVision/X1-MAIVision/assignment.md": {
+    "original_hash": "11cd5bc781a817d740109b117f993d1fc9c0bd28a631e3784adc2b78c2ea8dc7",
+    "translation_date": "2026-12-20T18:53:06+00:00",
+    "source_file": "lessons/4-ComputerVision/X1-MAIVision/assignment.md",
+    "language_code": "it"
+  },
   "lessons/5-NLP/13-TextRep/README.md": {
-    "original_hash": "dbd3f73e4139f030ecb2e20387d70fee",
-    "translation_date": "2025-09-23T08:36:44+00:00",
+    "original_hash": "7592c411c6122720dae5962677f7e29c2713b940ce6a10bb8a5a88f62d488204",
+    "translation_date": "2026-12-20T18:32:19+00:00",
     "source_file": "lessons/5-NLP/13-TextRep/README.md",
     "language_code": "it"
   },
+  "lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb": {
+    "original_hash": "00e31fc082ef461b5a4d2bf89eb6d1ea72ba50aac5f485c1f375bd187949185d",
+    "translation_date": "2026-12-20T19:55:03+00:00",
+    "source_file": "lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb": {
+    "original_hash": "28de556b0c4cd6230b0dab2aeb6a760842f1eac4d7a228a2a54412b1be02b3c9",
+    "translation_date": "2026-12-20T19:59:12+00:00",
+    "source_file": "lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb",
+    "language_code": "it"
+  },
   "lessons/5-NLP/13-TextRep/assignment.md": {
-    "original_hash": "cdc1f2e631f055f3473b36d18e4760b3",
-    "translation_date": "2025-08-26T06:57:41+00:00",
+    "original_hash": "a70245b4950ba1437039effbfac5c298a712fec1cc00b366422fe0770b2606f7",
+    "translation_date": "2026-12-20T18:32:25+00:00",
     "source_file": "lessons/5-NLP/13-TextRep/assignment.md",
     "language_code": "it"
   },
   "lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb": {
-    "original_hash": "548df3e9a938f8f598f89e805d535c43",
-    "translation_date": "2026-11-04T13:20:29+00:00",
+    "original_hash": "60aa3ceefb62a19b5dcf2e9337496b7d2f8f04745fc4ab6f6fdc1803f0ef30b7",
+    "translation_date": "2026-12-20T19:51:02+00:00",
     "source_file": "lessons/5-NLP/14-Embeddings/EmbeddingsPyTorch.ipynb",
     "language_code": "it"
   },
+  "lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb": {
+    "original_hash": "9147be8a38abc0974699a24cd6e5bbf8f8a6c8927507fef06dbab8c471d78cbf",
+    "translation_date": "2026-12-20T19:46:11+00:00",
+    "source_file": "lessons/5-NLP/14-Embeddings/EmbeddingsTF.ipynb",
+    "language_code": "it"
+  },
   "lessons/5-NLP/14-Embeddings/README.md": {
-    "original_hash": "b708c9b85b833864c73c6281f1e6b96e",
-    "translation_date": "2025-09-23T08:36:23+00:00",
+    "original_hash": "8caf772a6276aca1e155f4eeb2b23a7486c86d1a97bdfe31e5f3117d7e88697c",
+    "translation_date": "2026-12-20T18:32:02+00:00",
     "source_file": "lessons/5-NLP/14-Embeddings/README.md",
     "language_code": "it"
   },
   "lessons/5-NLP/14-Embeddings/assignment.md": {
-    "original_hash": "bc690ecf68b38d311cc9e12f3144a28c",
-    "translation_date": "2025-08-26T06:56:36+00:00",
+    "original_hash": "447bb2898917f067c3c54eacf64edbb7539f429abfb1e2b8c3e3230d08a68be7",
+    "translation_date": "2026-12-20T18:32:07+00:00",
     "source_file": "lessons/5-NLP/14-Embeddings/assignment.md",
     "language_code": "it"
   },
+  "lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb": {
+    "original_hash": "4ab00547cb71f16031007d68d255dc3da913f699308d97c255fb7f03f0ed9198",
+    "translation_date": "2026-12-20T19:15:27+00:00",
+    "source_file": "lessons/5-NLP/15-LanguageModeling/CBoW-PyTorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb": {
+    "original_hash": "998bffc22d268af67eb799b962b4586add6daa25beb1b6b393b84e1f1f820be1",
+    "translation_date": "2026-12-20T19:17:51+00:00",
+    "source_file": "lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb",
+    "language_code": "it"
+  },
+  "lessons/5-NLP/15-LanguageModeling/Embeddings-Gensim.ipynb": {
+    "original_hash": "74adde8aa7dce65ca08fe42bbf686744562d3a14532b23077d40ae6dedc1b8e2",
+    "translation_date": "2026-12-20T19:23:29+00:00",
+    "source_file": "lessons/5-NLP/15-LanguageModeling/Embeddings-Gensim.ipynb",
+    "language_code": "it"
+  },
   "lessons/5-NLP/15-LanguageModeling/README.md": {
-    "original_hash": "7ba20f54a5bfcd6521018cdfb17c7c57",
-    "translation_date": "2025-09-23T08:34:42+00:00",
+    "original_hash": "4eaa2c38a209fe2f2e32c5a011457bb490d522a141f43b450a3cf170c3a32234",
+    "translation_date": "2026-12-20T18:30:29+00:00",
     "source_file": "lessons/5-NLP/15-LanguageModeling/README.md",
     "language_code": "it"
   },
   "lessons/5-NLP/15-LanguageModeling/lab/README.md": {
-    "original_hash": "5130f01fdc5ebb83032b23d489027aac",
-    "translation_date": "2025-08-26T06:58:01+00:00",
+    "original_hash": "e08ce10af48962ab0228a1400bd7e9f438528702d2bbadc4a90f7342e1fbff33",
+    "translation_date": "2026-12-20T18:33:08+00:00",
     "source_file": "lessons/5-NLP/15-LanguageModeling/lab/README.md",
     "language_code": "it"
   },
   "lessons/5-NLP/16-RNN/README.md": {
-    "original_hash": "e2273cc150380a5e191903cea858f021",
-    "translation_date": "2025-09-23T08:35:58+00:00",
+    "original_hash": "8d54a5c2b7fd4bbb4fd1ca69a82fbc102143b78bdae198439fed7bf9bb190c30",
+    "translation_date": "2026-12-20T18:31:43+00:00",
     "source_file": "lessons/5-NLP/16-RNN/README.md",
     "language_code": "it"
   },
+  "lessons/5-NLP/16-RNN/RNNPyTorch.ipynb": {
+    "original_hash": "79328f1bd909a70deff8e72ac814c9cab1473eba5421d0f5e056fb3e4ec9515d",
+    "translation_date": "2026-12-20T19:40:01+00:00",
+    "source_file": "lessons/5-NLP/16-RNN/RNNPyTorch.ipynb",
+    "language_code": "it"
+  },
   "lessons/5-NLP/16-RNN/RNNTF.ipynb": {
-    "original_hash": "dbc06e04f4c87c8ca88258bc977f4bfc",
-    "translation_date": "2026-11-04T13:19:17+00:00",
+    "original_hash": "b0ef55fa4a9f5ea93bef1daab383631259611f79a569387d3d757bd2b85cf0e4",
+    "translation_date": "2026-12-20T19:36:22+00:00",
     "source_file": "lessons/5-NLP/16-RNN/RNNTF.ipynb",
     "language_code": "it"
   },
   "lessons/5-NLP/16-RNN/assignment.md": {
-    "original_hash": "47f7d3c6a5373543e051e4d1140ce898",
-    "translation_date": "2025-08-26T06:56:03+00:00",
+    "original_hash": "2894790f1db4d8369549ab190d0aa653a9010c1ed721f5f7e70e1d09feaa3e0d",
+    "translation_date": "2026-12-20T18:31:48+00:00",
     "source_file": "lessons/5-NLP/16-RNN/assignment.md",
     "language_code": "it"
   },
+  "lessons/5-NLP/17-GenerativeNetworks/GenerativePyTorch.ipynb": {
+    "original_hash": "84cbcab625a81a20b03412d4882a090962b8107b9a468d00b5464c4bfddf628d",
+    "translation_date": "2026-12-20T20:07:05+00:00",
+    "source_file": "lessons/5-NLP/17-GenerativeNetworks/GenerativePyTorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/5-NLP/17-GenerativeNetworks/GenerativeTF.ipynb": {
+    "original_hash": "65c501a27573c23d288bd88e1a7cbb5d6ffdb37d444a0ca96d78ccf3e4eeefe3",
+    "translation_date": "2026-12-20T20:11:13+00:00",
+    "source_file": "lessons/5-NLP/17-GenerativeNetworks/GenerativeTF.ipynb",
+    "language_code": "it"
+  },
   "lessons/5-NLP/17-GenerativeNetworks/README.md": {
-    "original_hash": "51be6057374d01d70e07dd5ec88ebc0d",
-    "translation_date": "2025-09-23T08:34:23+00:00",
+    "original_hash": "b4a993d8d2f8fb286c417e3a5047784c1dc3f30911ae5514473e64af17b4003a",
+    "translation_date": "2026-12-20T18:33:00+00:00",
     "source_file": "lessons/5-NLP/17-GenerativeNetworks/README.md",
     "language_code": "it"
   },
   "lessons/5-NLP/17-GenerativeNetworks/lab/README.md": {
-    "original_hash": "439e12796197a90e7623d4c9c057b9c2",
-    "translation_date": "2025-08-26T06:57:09+00:00",
+    "original_hash": "27ef6a4b667e1196bd993bcf8e7e6b1e6c0a71faf0f6cc34a5ddc385fd48c678",
+    "translation_date": "2026-12-20T18:33:26+00:00",
     "source_file": "lessons/5-NLP/17-GenerativeNetworks/lab/README.md",
     "language_code": "it"
   },
   "lessons/5-NLP/18-Transformers/README.md": {
-    "original_hash": "f335dfcb4a993920504c387973a36957",
-    "translation_date": "2025-09-23T08:34:51+00:00",
+    "original_hash": "1b28cf10a780a8ce9f5dc67f273f7fc42aaa2cf8af5cafa4d0590222371f75d3",
+    "translation_date": "2026-12-20T18:32:41+00:00",
     "source_file": "lessons/5-NLP/18-Transformers/README.md",
     "language_code": "it"
   },
+  "lessons/5-NLP/18-Transformers/TransformersPyTorch.ipynb": {
+    "original_hash": "61f04cb9898bc01398f2290c55a418f0ebd834dce9e12c025f339f96ed91e742",
+    "translation_date": "2026-12-20T20:01:26+00:00",
+    "source_file": "lessons/5-NLP/18-Transformers/TransformersPyTorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/5-NLP/18-Transformers/TransformersTF.ipynb": {
+    "original_hash": "e6c796842eba0975009ebc7d81e0755313f9acd1bb7352a5594f53ddd051d318",
+    "translation_date": "2026-12-20T20:04:00+00:00",
+    "source_file": "lessons/5-NLP/18-Transformers/TransformersTF.ipynb",
+    "language_code": "it"
+  },
   "lessons/5-NLP/18-Transformers/assignment.md": {
-    "original_hash": "177f3ea3995d725e6f9f5c66af16edcd",
-    "translation_date": "2025-08-26T06:58:09+00:00",
+    "original_hash": "6a93aefaf5b469fc345e4016e2912fa8d1165bf141c1739278e339670c734082",
+    "translation_date": "2026-12-20T18:32:44+00:00",
     "source_file": "lessons/5-NLP/18-Transformers/assignment.md",
     "language_code": "it"
   },
+  "lessons/5-NLP/19-NER/NER-PyTorch.ipynb": {
+    "original_hash": "f4e8a328c6e8589c0af70b030313ecef14b57ce8e665e49e7f2a2a91beec6676",
+    "translation_date": "2026-12-20T19:30:44+00:00",
+    "source_file": "lessons/5-NLP/19-NER/NER-PyTorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/5-NLP/19-NER/NER-TF.ipynb": {
+    "original_hash": "96cfabe3cea7ee0184e60de391be40f2f2d2fc53f0bb0b506d1e2eab652bf23f",
+    "translation_date": "2026-12-20T19:32:33+00:00",
+    "source_file": "lessons/5-NLP/19-NER/NER-TF.ipynb",
+    "language_code": "it"
+  },
   "lessons/5-NLP/19-NER/README.md": {
-    "original_hash": "6522312ff835796ca34136a9462fafb2",
-    "translation_date": "2025-09-23T08:35:38+00:00",
+    "original_hash": "1e3ce6cd96287d19ef5d632a8868b4496823e206e7a760c883253818bb910b0a",
+    "translation_date": "2026-12-20T18:31:27+00:00",
     "source_file": "lessons/5-NLP/19-NER/README.md",
     "language_code": "it"
   },
   "lessons/5-NLP/19-NER/lab/README.md": {
-    "original_hash": "032bda5068f543d6c1fcb30c34231461",
-    "translation_date": "2025-08-26T06:58:41+00:00",
+    "original_hash": "60f2302ad7d7f77ab2748a2e4655a5dbd20b3dd728e4838f6fcc86ecc41d88b7",
+    "translation_date": "2026-12-20T18:33:21+00:00",
     "source_file": "lessons/5-NLP/19-NER/lab/README.md",
     "language_code": "it"
   },
+  "lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb": {
+    "original_hash": "91d2351edd9c726edcc6bccc230e62f7c3fa2e0882998a1dd76a9ecce3c5fdc1",
+    "translation_date": "2026-12-20T19:25:15+00:00",
+    "source_file": "lessons/5-NLP/20-LangModels/GPT-PyTorch.ipynb",
+    "language_code": "it"
+  },
   "lessons/5-NLP/20-LangModels/README.md": {
-    "original_hash": "97836d30a6bec736f8e3b4411c572bc2",
-    "translation_date": "2025-09-23T08:35:20+00:00",
+    "original_hash": "1b1ac6b144d1f9bd4fa999bdabf10ba87152af62a5808f26026064c09dbca1d5",
+    "translation_date": "2026-12-20T18:30:48+00:00",
     "source_file": "lessons/5-NLP/20-LangModels/README.md",
     "language_code": "it"
   },
   "lessons/5-NLP/README.md": {
-    "original_hash": "af891212e50ea1ce4aa63db5d3178f86",
-    "translation_date": "2026-11-04T13:38:15+00:00",
+    "original_hash": "629e14e89e0a65d42610a03818e13e2f2678693e9bce274ab192a736ec60c58e",
+    "translation_date": "2026-12-20T18:28:39+00:00",
     "source_file": "lessons/5-NLP/README.md",
     "language_code": "it"
   },
+  "lessons/6-Other/21-GeneticAlgorithms/Diophantine.ipynb": {
+    "original_hash": "0388cf9b557bd72b1407d154b82ee83fc0c46b81214f80cea810f56405493d48",
+    "translation_date": "2026-12-20T22:18:13+00:00",
+    "source_file": "lessons/6-Other/21-GeneticAlgorithms/Diophantine.ipynb",
+    "language_code": "it"
+  },
+  "lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb": {
+    "original_hash": "9331bd90c85511b14de26e3b68fa7699649085236986da9116f827f415562f9e",
+    "translation_date": "2026-12-20T22:17:49+00:00",
+    "source_file": "lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb",
+    "language_code": "it"
+  },
   "lessons/6-Other/21-GeneticAlgorithms/README.md": {
-    "original_hash": "6bbd632dfe6c62e5f66bb51fd78c174a",
-    "translation_date": "2025-09-23T08:26:43+00:00",
+    "original_hash": "4252739a176e2a8eb9c693473bae27b9b1fd3ae6196232a4691cc362729193aa",
+    "translation_date": "2026-12-20T18:39:17+00:00",
     "source_file": "lessons/6-Other/21-GeneticAlgorithms/README.md",
     "language_code": "it"
   },
+  "lessons/6-Other/22-DeepRL/CartPole-DQN-PyTorch.ipynb": {
+    "original_hash": "9ab439ac2a38b0e2802af88007bf46402c4ae305cc7fee91672db90c65a72178",
+    "translation_date": "2026-12-20T22:10:10+00:00",
+    "source_file": "lessons/6-Other/22-DeepRL/CartPole-DQN-PyTorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb": {
+    "original_hash": "c9dec8cfa66431c3568ec773ffd851e140903d9d2f2dc540888771905ffd9cc7",
+    "translation_date": "2026-12-20T22:13:15+00:00",
+    "source_file": "lessons/6-Other/22-DeepRL/CartPole-RL-PyTorch.ipynb",
+    "language_code": "it"
+  },
+  "lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb": {
+    "original_hash": "3f0a8c73e809e29bff89419eadddd61f2dd34c775e88ae055551ad1e905171fc",
+    "translation_date": "2026-12-20T22:06:22+00:00",
+    "source_file": "lessons/6-Other/22-DeepRL/CartPole-RL-TF.ipynb",
+    "language_code": "it"
+  },
   "lessons/6-Other/22-DeepRL/README.md": {
-    "original_hash": "04395657fc01648f8f70484d0e55ab67",
-    "translation_date": "2025-09-23T08:27:43+00:00",
+    "original_hash": "49d1f0fa7ddbbc75a686f1ffc735d2447be4391c9f932fffc9b0445975d115b1",
+    "translation_date": "2026-12-20T18:38:38+00:00",
     "source_file": "lessons/6-Other/22-DeepRL/README.md",
     "language_code": "it"
   },
+  "lessons/6-Other/22-DeepRL/lab/MountainCar.ipynb": {
+    "original_hash": "ce83ee4bf093f18a1265bf13301bab5b3c0699d144d03e1f05590f37651d97fa",
+    "translation_date": "2026-12-20T22:18:40+00:00",
+    "source_file": "lessons/6-Other/22-DeepRL/lab/MountainCar.ipynb",
+    "language_code": "it"
+  },
   "lessons/6-Other/22-DeepRL/lab/README.md": {
-    "original_hash": "7bd8dc72040e98e35e7225e34058cd4e",
-    "translation_date": "2025-08-26T07:07:24+00:00",
+    "original_hash": "b15f6d3a16cfa15795e4c92ce89c7c0ff0abf64e949fe193145000b17a70bd34",
+    "translation_date": "2026-12-20T18:39:23+00:00",
     "source_file": "lessons/6-Other/22-DeepRL/lab/README.md",
     "language_code": "it"
   },
+  "lessons/6-Other/22-DeepRL/notebook.ipynb": {
+    "original_hash": "d5cbd392e6231df72ea1a39174d2b3842eb83210c655b85b3d2ed444247468cc",
+    "translation_date": "2026-12-20T22:03:13+00:00",
+    "source_file": "lessons/6-Other/22-DeepRL/notebook.ipynb",
+    "language_code": "it"
+  },
   "lessons/6-Other/23-MultiagentSystems/README.md": {
-    "original_hash": "38a1185ae3d54b180378bbd71ae3ef16",
-    "translation_date": "2025-09-23T08:26:56+00:00",
+    "original_hash": "c52ea0d4ad6c7121bb71f23262f6c369ae5935088cea6b95adea6c4e459ed499",
+    "translation_date": "2026-12-20T18:39:00+00:00",
     "source_file": "lessons/6-Other/23-MultiagentSystems/README.md",
     "language_code": "it"
   },
   "lessons/6-Other/23-MultiagentSystems/assignment.md": {
-    "original_hash": "cf654ca60c7f86c8dad28596fb42994b",
-    "translation_date": "2025-08-26T07:06:41+00:00",
+    "original_hash": "26162cfb2346ba1ab049ba2dae8f7fb3e2a08d60a5293db06764a0b0956fc533",
+    "translation_date": "2026-12-20T18:39:06+00:00",
     "source_file": "lessons/6-Other/23-MultiagentSystems/assignment.md",
     "language_code": "it"
   },
   "lessons/7-Ethics/README.md": {
-    "original_hash": "437c988596e751072e41a5aad3fcc5d9",
-    "translation_date": "2025-08-26T06:54:45+00:00",
+    "original_hash": "142f8e28ad7afd35aad25c07a8434f60f506d68591e7b15d4ed0cf18fdaa5c77",
+    "translation_date": "2026-12-20T18:30:10+00:00",
     "source_file": "lessons/7-Ethics/README.md",
     "language_code": "it"
   },
   "lessons/README.md": {
-    "original_hash": "5fef1a0b22498d7188959e2a2cb08af7",
-    "translation_date": "2025-08-26T06:54:40+00:00",
+    "original_hash": "8a79be2b2017db2f04d4ac82fb3fb027bf1a510209cc3c48c7352884e1386097",
+    "translation_date": "2026-12-20T18:27:06+00:00",
     "source_file": "lessons/README.md",
     "language_code": "it"
   },
+  "lessons/X-Extras/X1-MultiModal/Clip.ipynb": {
+    "original_hash": "5942c21b7d34a72530c5055ce2cac36987fd136aa0ecdb185f430e968673ef7b",
+    "translation_date": "2026-12-20T21:09:19+00:00",
+    "source_file": "lessons/X-Extras/X1-MultiModal/Clip.ipynb",
+    "language_code": "it"
+  },
   "lessons/X-Extras/X1-MultiModal/README.md": {
-    "original_hash": "9c592c26aca16ca085d268c732284187",
-    "translation_date": "2025-08-26T07:07:34+00:00",
+    "original_hash": "a70b0bbb32dd2c80119f039c06a7fcb181d7810c0f51842fc1ce234e9c5ec3cb",
+    "translation_date": "2026-12-20T18:36:53+00:00",
     "source_file": "lessons/X-Extras/X1-MultiModal/README.md",
     "language_code": "it"
   },
+  "lessons/X-Extras/X2-FoundryLocal/README.md": {
+    "original_hash": "1b9314140eb7aa0b8030ff56c55eeb80e047e7fb089ffe9f0df4eadf268a6d8d",
+    "translation_date": "2026-12-20T18:56:19+00:00",
+    "source_file": "lessons/X-Extras/X2-FoundryLocal/README.md",
+    "language_code": "it"
+  },
+  "lessons/X-Extras/X2-FoundryLocal/X2-FoundryLocal.ipynb": {
+    "original_hash": "05c1fa7467eee6b3992704c2047e072c5a1729ce201e5c0d34552762aba2601b",
+    "translation_date": "2026-12-20T21:18:18+00:00",
+    "source_file": "lessons/X-Extras/X2-FoundryLocal/X2-FoundryLocal.ipynb",
+    "language_code": "it"
+  },
+  "lessons/X-Extras/X3-Foundry/02_model_connections.md": {
+    "original_hash": "5a373e0a96bb5548e7f42098aef24518aa4cb65377377904c46d573dbe220425",
+    "translation_date": "2026-12-20T19:03:17+00:00",
+    "source_file": "lessons/X-Extras/X3-Foundry/02_model_connections.md",
+    "language_code": "it"
+  },
+  "lessons/X-Extras/X3-Foundry/README.md": {
+    "original_hash": "a349d03efef4aa3f9e48c2bd22f38ce8cedbc033a045f953c168eafa7e243ec6",
+    "translation_date": "2026-12-20T19:00:54+00:00",
+    "source_file": "lessons/X-Extras/X3-Foundry/README.md",
+    "language_code": "it"
+  },
+  "lessons/X-Extras/X3-Foundry/skills/support-triage/SKILL.md": {
+    "original_hash": "7c73714bff678bf19cc14eae7ec519a5f1b7c7080e4a470d8d5fd6d009f62fdb",
+    "translation_date": "2026-12-20T19:05:46+00:00",
+    "source_file": "lessons/X-Extras/X3-Foundry/skills/support-triage/SKILL.md",
+    "language_code": "it"
+  },
+  "lessons/X-Extras/X3-Foundry/skills/support-triage/references/examples.md": {
+    "original_hash": "33432d522f1155fde28e2ba9c23035a0c2ae00a7d55ab25b1235e703d031c681",
+    "translation_date": "2026-12-20T19:05:59+00:00",
+    "source_file": "lessons/X-Extras/X3-Foundry/skills/support-triage/references/examples.md",
+    "language_code": "it"
+  },
+  "lessons/X-Extras/X4-Embeddings/README.md": {
+    "original_hash": "5315d0d5eeff8a298b25c1541400c577e8d4369fc52e6a9a7b1a73feeb5daa2e",
+    "translation_date": "2026-12-20T19:05:11+00:00",
+    "source_file": "lessons/X-Extras/X4-Embeddings/README.md",
+    "language_code": "it"
+  },
   "lessons/sketchnotes/LICENSE.md": {
-    "original_hash": "45ab63a2cd8f5faef6c9b150618837a4",
-    "translation_date": "2026-11-04T13:41:33+00:00",
+    "original_hash": "da89f9867822be4b8adb1e601d9e9226c195016c6508015eb7593e68ead0c98a",
+    "translation_date": "2026-12-20T18:28:21+00:00",
     "source_file": "lessons/sketchnotes/LICENSE.md",
     "language_code": "it"
   },
   "lessons/sketchnotes/README.md": {
-    "original_hash": "050b8bddebafba55b129414e6ab096ab",
-    "translation_date": "2025-08-26T07:10:28+00:00",
+    "original_hash": "e81c478452d7ed618a490662709f505e458958bf1a3561f64fd5f3a9ad9eba99",
+    "translation_date": "2026-12-20T18:27:53+00:00",
     "source_file": "lessons/sketchnotes/README.md",
     "language_code": "it"
   },
+  "study_guide.md": {
+    "original_hash": "83da60f8a73be18661fce390a1fa144f1a93baaa29d9a5795e49ec816a321e06",
+    "translation_date": "2026-12-20T18:42:08+00:00",
+    "source_file": "study_guide.md",
+    "language_code": "it"
+  },
   "troubleshoot.md": {
-    "original_hash": "8d9c5a4a7c7798d699672a22cb7fea86",
-    "translation_date": "2025-10-03T09:42:41+00:00",
+    "original_hash": "e1ba88a8be95bc1873059b89e4601ac83f7300d6bd8c0388fa2d3ce3e2cfdcae",
+    "translation_date": "2026-12-20T18:25:58+00:00",
     "source_file": "troubleshoot.md",
     "language_code": "it"
   }

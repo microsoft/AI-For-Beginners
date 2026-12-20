@@ -1,16 +1,16 @@
-# Classificação de Oxford Pets usando Transfer Learning
+# Classificação de animais de estimação de Oxford através da aprendizagem por transferência
 
-Trabalho prático do [Currículo AI for Beginners](https://github.com/microsoft/ai-for-beginners).
+Trabalho de laboratório do [Currículo de IA para principiantes](https://github.com/microsoft/ai-for-beginners).
 
 ## Tarefa
 
-Imagine que precisa desenvolver uma aplicação para um berçário de animais de estimação para catalogar todos os animais. Uma das grandes funcionalidades de tal aplicação seria identificar automaticamente a raça a partir de uma fotografia. Neste trabalho, vamos usar transfer learning para classificar imagens reais de animais de estimação do conjunto de dados [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/).
+Imagine que precisa de desenvolver uma aplicação para uma creche de animais de estimação, para catalogar todos os animais. Uma das grandes funcionalidades de uma aplicação deste tipo seria identificar automaticamente a raça a partir de uma fotografia. Nesta tarefa, vamos utilizar a aprendizagem por transferência para classificar imagens de animais de estimação reais do [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) conjunto de dados de animais de estimação.
 
-## O Conjunto de Dados
+## O conjunto de dados
 
-Usaremos o conjunto de dados original [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/), que contém 35 raças diferentes de cães e gatos.
+Vamos utilizar o conjunto de dados original [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) de animais de estimação, que contém 37 raças diferentes de cães e gatos.
 
-Para descarregar o conjunto de dados, utilize este trecho de código:
+Para transferir o conjunto de dados, utilize este excerto de código:
 
 ```python
 !wget https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
@@ -18,13 +18,17 @@ Para descarregar o conjunto de dados, utilize este trecho de código:
 !rm images.tar.gz
 ```
 
-## Notebook Inicial
+## Caderno de início
 
-Comece o trabalho prático abrindo [OxfordPets.ipynb](../../../../../../lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb)
+Comece o laboratório abrindo o ficheiro [OxfordPets.ipynb](OxfordPets.ipynb)
 
 ## Conclusão
 
-Transfer learning e redes pré-treinadas permitem-nos resolver problemas reais de classificação de imagens de forma relativamente simples. No entanto, redes pré-treinadas funcionam bem em imagens de tipos semelhantes, e se começarmos a classificar imagens muito diferentes (por exemplo, imagens médicas), é provável que obtenhamos resultados significativamente piores.
+A aprendizagem por transferência e as redes pré-treinadas permitem-nos resolver problemas reais de classificação de imagens com relativa facilidade. No entanto, as redes pré-treinadas funcionam bem com imagens de tipos semelhantes e, se começarmos a classificar imagens muito diferentes (por exemplo, imagens médicas), é provável que obtenhamos resultados muito piores.
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

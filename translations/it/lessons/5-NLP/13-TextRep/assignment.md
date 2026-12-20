@@ -1,6 +1,10 @@
-# Compito: Notebook
+# Compito: notebook
 
-Utilizzando i notebook associati a questa lezione (sia la versione PyTorch che quella TensorFlow), eseguili nuovamente utilizzando il tuo dataset, magari uno preso da Kaggle, utilizzato con attribuzione. Riscrivi il notebook per evidenziare le tue scoperte. Prova alcuni dataset innovativi che potrebbero risultare sorprendenti, come [questo sui avvistamenti di UFO](https://www.kaggle.com/datasets/NUFORC/ufo-sightings) di NUFORC.
+Utilizzando i notebook associati a questa lezione (la versione PyTorch o quella TensorFlow), eseguili nuovamente usando il tuo dataset, magari uno di Kaggle, citandone la fonte. Riscrivi il notebook per mettere in risalto i tuoi risultati. Prova alcuni dataset innovativi che potrebbero riservare sorprese, come [questo sugli avvistamenti UFO](https://www.kaggle.com/datasets/NUFORC/ufo-sightings) di NUFORC.
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,6 +1,10 @@
-# Costruire un'ontologia
+# Crea un’ontologia
 
-Costruire una base di conoscenza significa categorizzare un modello che rappresenta fatti su un argomento. Scegli un argomento - come una persona, un luogo o un oggetto - e poi costruisci un modello di quell'argomento. Utilizza alcune delle tecniche e strategie di costruzione del modello descritte in questa lezione. Un esempio potrebbe essere creare un'ontologia di un soggiorno con mobili, luci e così via. In che modo il soggiorno si differenzia dalla cucina? Dal bagno? Come fai a sapere che è un soggiorno e non una sala da pranzo? Usa [Protégé](https://protege.stanford.edu/) per costruire la tua ontologia.
+Creare una base di conoscenze consiste nel categorizzare un modello che rappresenta fatti relativi a un argomento. Scegli un argomento, come una persona, un luogo o una cosa, e poi crea un modello di quell’argomento. Usa alcune delle tecniche e strategie di modellazione descritte in questa lezione. Per esempio, potresti creare un’ontologia di un soggiorno con mobili, lampade e così via. In che modo il soggiorno è diverso dalla cucina? E dal bagno? Come fai a sapere che è un soggiorno e non una sala da pranzo? Usa [Protégé](https://protege.stanford.edu/) per creare la tua ontologia.
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un esperto umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

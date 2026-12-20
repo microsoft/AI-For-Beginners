@@ -1,27 +1,27 @@
-# Exemplos de IA para Iniciantes
+# Exemplos de IA para principiantes
 
-Bem-vindo! Este diretório contém exemplos simples e autónomos para ajudar a iniciar-se em IA e aprendizagem automática. Cada exemplo foi desenhado para ser acessível a iniciantes, com comentários detalhados e explicações passo a passo.
+Bem-vindo! Este diretório contém exemplos simples e autónomos para ajudar a começar a trabalhar com inteligência artificial e aprendizagem automática. Cada exemplo foi concebido para principiantes, com comentários detalhados e explicações passo a passo.
 
-## 📚 Visão Geral dos Exemplos
+## 📚 Visão geral dos exemplos
 
 | Exemplo | Descrição | Dificuldade | Pré-requisitos |
 |---------|-------------|------------|---------------|
-| [Hello AI World](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | O seu primeiro programa de IA - reconhecimento simples de padrões | ⭐ Iniciante | Noções básicas de Python |
-| [Simple Neural Network](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Construir uma rede neural do zero | ⭐⭐ Iniciante+ | Python, matemática básica |
-| [Image Classifier](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Classificar imagens com um modelo pré-treinado | ⭐⭐ Iniciante+ | Python, numpy |
-| [Text Sentiment](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analisar o sentimento de texto (positivo/negativo) | ⭐⭐ Iniciante+ | Python |
+| [Olá, Mundo da IA](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/01-hello-ai-world.py) | O seu primeiro programa de IA — reconhecimento simples de padrões | ⭐ Principiante | Noções básicas de Python |
+| [Rede neuronal simples](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/02-simple-neural-network.py) | Crie uma rede neuronal de raiz | ⭐⭐ Principiante+ | Python, matemática básica |
+| [Classificador de imagens](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/03-image-classifier.ipynb) | Classifique imagens com um modelo pré-treinado | ⭐⭐ Principiante+ | Python, numpy |
+| [Sentimento do texto](https://github.com/microsoft/AI-For-Beginners/blob/main/examples/04-text-sentiment.py) | Analise o sentimento de um texto (positivo/negativo) | ⭐⭐ Principiante+ | Python |
 
-## 🚀 Começar
+## 🚀 Como começar
 
 ### Pré-requisitos
 
-Certifique-se de que tem Python instalado (recomendado 3.8 ou superior). Instale os pacotes necessários:
+Certifique-se de que tem o Python instalado ((recomenda-se a versão 3.8 ou superior)). Instale os pacotes necessários:
 
 ```bash
-# Para scripts Python
+# For Python scripts
 pip install numpy
 
-# Para notebooks Jupyter (classificador de imagens)
+# For Jupyter notebooks (image classifier)
 pip install jupyter numpy pillow tensorflow
 ```
 
@@ -32,52 +32,52 @@ conda env create --name ai4beg --file ../environment.yml
 conda activate ai4beg
 ```
 
-### Executar os Exemplos
+### Executar os exemplos
 
-**Para scripts Python (.py):**
+**Para scripts Python (ficheiros .py):**
 ```bash
 python 01-hello-ai-world.py
 ```
 
-**Para notebooks Jupyter (.ipynb):**
+**Para blocos de notas Jupyter (ficheiros .ipynb):**
 ```bash
 jupyter notebook 03-image-classifier.ipynb
 ```
 
-## 📖 Rota de Aprendizagem
+## 📖 Percurso de aprendizagem
 
-Recomendamos seguir os exemplos pela ordem:
+Recomendamos que siga os exemplos pela ordem indicada:
 
-1. **Comece com "Hello AI World"** - Aprenda o básico sobre reconhecimento de padrões
-2. **Construa uma Rede Neural Simples** - Compreenda como funcionam as redes neurais
-3. **Experimente o Classificador de Imagens** - Veja a IA em ação com imagens reais
-4. **Analise o Sentimento de Texto** - Explore o processamento de linguagem natural
+1. **Comece por "Olá, Mundo da IA"** - Aprenda os conceitos básicos do reconhecimento de padrões
+2. **Crie uma rede neuronal simples** - Compreenda como funcionam as redes neuronais
+3. **Experimente o classificador de imagens** - Veja a IA em ação com imagens reais
+4. **Analise o sentimento do texto** - Explore o processamento de linguagem natural
 
-## 💡 Dicas para Iniciantes
+## 💡 Dicas para principiantes
 
-- **Leia os comentários do código com atenção** - Eles explicam o que cada linha faz
-- **Experimente!** - Tente mudar valores e veja o que acontece
-- **Não se preocupe por entender tudo** - Aprender leva tempo
-- **Faça perguntas** - Use o [Fórum de Discussão](https://github.com/microsoft/AI-For-Beginners/discussions)
+- **Leia atentamente os comentários do código** - Explicam o que faz cada linha
+- **Experimente!** - Altere os valores e veja o que acontece
+- **Não se preocupe se não compreender tudo** - Aprender leva tempo
+- **Faça perguntas** - Utilize o [fórum de discussão](https://github.com/microsoft/AI-For-Beginners/discussions)
 
-## 🔗 Próximos Passos
+## 🔗 Próximos passos
 
-Depois de completar estes exemplos, explore o currículo completo:
-- [Introdução a IA](../lessons/1-Intro/README.md)
-- [Redes Neurais](../lessons/3-NeuralNetworks/README.md)
-- [Visão Computacional](../lessons/4-ComputerVision/README.md)
-- [Processamento de Linguagem Natural](../lessons/5-NLP/README.md)
+Depois de concluir estes exemplos, explore o currículo completo:
+- [Introdução à IA](../lessons/1-Intro/README.md)
+- [Redes neuronais](../lessons/3-NeuralNetworks/README.md)
+- [Visão por computador](../lessons/4-ComputerVision/README.md)
+- [Processamento de linguagem natural](../lessons/5-NLP/README.md)
 
 ## 🤝 Contribuir
 
-Gostou destes exemplos? Ajude-nos a melhorá-los:
-- Reporte problemas ou sugira melhorias
-- Adicione mais exemplos para iniciantes
+Estes exemplos foram úteis? Ajude-nos a melhorá-los:
+- Comunique problemas ou sugira melhorias
+- Acrescente mais exemplos para principiantes
 - Melhore a documentação e os comentários
 
 ---
 
-*Lembre-se: Todo especialista foi uma vez um iniciante. Boa aprendizagem! 🎓*
+*Lembre-se: todos os especialistas já foram principiantes. Boas aprendizagens!! 🎓*
 
 ---
 

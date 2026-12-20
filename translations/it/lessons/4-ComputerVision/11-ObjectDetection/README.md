@@ -1,65 +1,65 @@
-# Rilevamento degli Oggetti
+# Rilevamento degli oggetti
 
-I modelli di classificazione delle immagini che abbiamo trattato finora prendevano un'immagine e producevano un risultato categorico, come la classe 'numero' in un problema MNIST. Tuttavia, in molti casi non vogliamo solo sapere che un'immagine rappresenta degli oggetti - vogliamo essere in grado di determinare la loro posizione precisa. Questo è esattamente l'obiettivo del **rilevamento degli oggetti**.
+I modelli di classificazione delle immagini che abbiamo esaminato finora prendevano un'immagine e producevano un risultato categoriale, come la classe «numero» in un problema MNIST. Tuttavia, in molti casi non vogliamo sapere soltanto che un'immagine raffigura degli oggetti: vogliamo essere in grado di determinarne la posizione esatta. È proprio questo l'obiettivo del **rilevamento degli oggetti**.
 
 ## [Quiz pre-lezione](https://ff-quizzes.netlify.app/en/ai/quiz/21)
 
-![Rilevamento degli Oggetti](../../../../../translated_images/it/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
+![Rilevamento degli oggetti](../../../../../translated_images/it/Screen_Shot_2016-11-17_at_11.14.54_AM.b4bb3769353287be.webp)
 
-> Immagine dal [sito web di YOLO v2](https://pjreddie.com/darknet/yolov2/)
+> Immagine da [sito web di YOLO v2](https://pjreddie.com/darknet/yolov2/)
 
-## Un Approccio Naïf al Rilevamento degli Oggetti
+## Un approccio ingenuo al rilevamento degli oggetti
 
-Supponendo di voler trovare un gatto in un'immagine, un approccio molto semplice al rilevamento degli oggetti potrebbe essere il seguente:
+Supponiamo di voler trovare un gatto in un'immagine: un approccio molto ingenuo al rilevamento degli oggetti sarebbe il seguente:
 
-1. Suddividere l'immagine in un certo numero di riquadri.
-2. Eseguire la classificazione delle immagini su ciascun riquadro.
-3. I riquadri che producono un'attivazione sufficientemente alta possono essere considerati contenere l'oggetto in questione.
+1. Suddividere l'immagine in un certo numero di tasselli
+2. Eseguire la classificazione delle immagini su ogni tassello.
+3. Si può considerare che i tasselli con un'attivazione sufficientemente elevata contengano l'oggetto in questione.
 
-![Rilevamento Naïf](../../../../../translated_images/it/naive-detection.e7f1ba220ccd08c6.webp)
+![Rilevamento ingenuo degli oggetti](../../../../../translated_images/it/naive-detection.e7f1ba220ccd08c6.webp)
 
-> *Immagine dal [Notebook di Esercizi](ObjectDetection-TF.ipynb)*
+> *Immagine da [Notebook degli esercizi](ObjectDetection.ipynb)*
 
-Tuttavia, questo approccio è tutt'altro che ideale, poiché consente all'algoritmo di localizzare il riquadro dell'oggetto in modo molto impreciso. Per una localizzazione più precisa, dobbiamo eseguire una sorta di **regressione** per prevedere le coordinate dei riquadri - e per questo, abbiamo bisogno di dataset specifici.
+Tuttavia, questo approccio è tutt'altro che ideale, perché consente all'algoritmo di individuare il riquadro di delimitazione dell'oggetto solo in modo molto impreciso. Per localizzarlo con maggiore precisione, dobbiamo eseguire una qualche forma di **regressione** per prevedere le coordinate dei riquadri di delimitazione; a questo scopo servono dataset specifici.
 
-## Regressione per il Rilevamento degli Oggetti
+## Regressione per il rilevamento degli oggetti
 
-[Questo post sul blog](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) offre un'ottima introduzione al rilevamento delle forme.
+[Questo articolo del blog](https://towardsdatascience.com/object-detection-with-neural-networks-a4e2c46b4491) offre un'ottima e semplice introduzione al rilevamento delle forme.
 
-## Dataset per il Rilevamento degli Oggetti
+## Dataset per il rilevamento degli oggetti
 
-Potresti imbatterti nei seguenti dataset per questo compito:
+Per questo compito potresti imbatterti nei seguenti dataset:
 
 * [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) - 20 classi
-* [COCO](http://cocodataset.org/#home) - Common Objects in Context. 80 classi, riquadri delimitatori e maschere di segmentazione
+* [COCO](http://cocodataset.org/#home) - Common Objects in Context. 80 classi, riquadri di delimitazione e maschere di segmentazione
 
 ![COCO](../../../../../translated_images/it/coco-examples.71bc60380fa6cceb.webp)
 
-## Metriche per il Rilevamento degli Oggetti
+## Metriche di rilevamento degli oggetti
 
-### Intersezione su Unione
+### Intersezione su unione
 
-Mentre per la classificazione delle immagini è facile misurare quanto bene l'algoritmo performa, per il rilevamento degli oggetti dobbiamo misurare sia la correttezza della classe, sia la precisione della posizione del riquadro delimitatore inferito. Per quest'ultimo, utilizziamo la cosiddetta **Intersezione su Unione** (IoU), che misura quanto bene due riquadri (o due aree arbitrarie) si sovrappongono.
+Mentre per la classificazione delle immagini è facile misurare le prestazioni dell'algoritmo, per il rilevamento degli oggetti dobbiamo misurare sia la correttezza della classe, sia la precisione della posizione stimata del riquadro di delimitazione. Per quest'ultima usiamo la cosiddetta **Intersezione su unione** (IoU), che misura quanto si sovrappongono due riquadri (o due aree qualsiasi) .
 
 ![IoU](../../../../../translated_images/it/iou_equation.9a4751d40fff4e11.webp)
 
-> *Figura 2 da [questo eccellente post sul blog su IoU](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
+> *Figura 2 da [questo eccellente articolo del blog sull'IoU](https://pyimagesearch.com/2016/11/07/intersection-over-union-iou-for-object-detection/)*
 
-L'idea è semplice - dividiamo l'area di intersezione tra due figure per l'area della loro unione. Per due aree identiche, IoU sarebbe 1, mentre per aree completamente disgiunte sarà 0. Altrimenti varierà da 0 a 1. Consideriamo tipicamente solo quei riquadri delimitatori per cui IoU supera un certo valore.
+L'idea è semplice: dividiamo l'area di intersezione tra due figure per l'area della loro unione. Per due aree identiche, l'IoU sarebbe 1, mentre per aree completamente disgiunte sarebbe 0. Negli altri casi varia da 0 a 1. In genere consideriamo solo i riquadri di delimitazione il cui valore IoU supera una determinata soglia.
 
-### Precisione Media
+### Average Precision
 
-Supponiamo di voler misurare quanto bene una determinata classe di oggetti $C$ viene riconosciuta. Per misurarla, utilizziamo la metrica di **Precisione Media**, che viene calcolata come segue:
+Supponiamo di voler misurare quanto bene viene riconosciuta una determinata classe di oggetti $C$ . Per misurarla usiamo le metriche di **Average Precision** , che si calcola nel modo seguente:
 
-1. Considera la curva Precisione-Richiamo che mostra l'accuratezza in base a un valore di soglia di rilevamento (da 0 a 1).
-2. A seconda della soglia, rileveremo più o meno oggetti nell'immagine, e valori diversi di precisione e richiamo.
-3. La curva avrà questo aspetto:
+1. Consideriamo la curva Precision-Recall, che mostra la precisione in funzione del valore della soglia di rilevamento (da 0 a 1).
+2. A seconda della soglia, verrà rilevato nell'immagine un numero maggiore o minore di oggetti e si otterranno valori diversi di precisione e richiamo.
+3. La curva sarà simile a questa:
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecall.png" alt="Precision-recall curve for the class Person: precision stays close to 1.0 as recall rises to about 0.8, then drops sharply toward 0.2."/>
 
 > *Immagine da [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-La Precisione Media per una data classe $C$ è l'area sotto questa curva. Più precisamente, l'asse del Richiamo è tipicamente diviso in 10 parti, e la Precisione è mediata su tutti questi punti:
+L'Average Precision per una determinata classe $C$ è l'area sotto questa curva. Più precisamente, l'asse del richiamo viene in genere suddiviso in 10 parti e la precisione viene calcolata come media su tutti quei punti:
 
 $$
 AP = {1\over11}\sum_{i=0}^{10}\mbox{Precision}(\mbox{Recall}={i\over10})
@@ -67,113 +67,136 @@ $$
 
 ### AP e IoU
 
-Considereremo solo quei rilevamenti per cui IoU supera un certo valore. Ad esempio, nel dataset PASCAL VOC tipicamente $\mbox{IoU Threshold} = 0.5$ è assunto, mentre in COCO AP viene misurato per diversi valori di $\mbox{IoU Threshold}$.
+Considereremo solo i rilevamenti per i quali l'IoU supera una determinata soglia. Per esempio, nel dataset PASCAL VOC si assume in genere che $\mbox{Soglia IoU} = 0.5$ mentre in COCO l'AP viene misurata per diversi valori della $\mbox{soglia IoU}$.
 
-<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png"/>
+<img src="https://github.com/shwars/NeuroWorkshop/raw/master/images/ObjDetectionPrecisionRecallIoU.png" alt="Precision-recall curves for the class Person at IoU thresholds from 0.50 to 0.95. The stricter the threshold, the lower the maximum recall: about 1.0 at 0.50, about 0.5 at 0.80 and almost 0 at 0.95."/>
 
 > *Immagine da [NeuroWorkshop](http://github.com/shwars/NeuroWorkshop)*
 
-### Precisione Media Media - mAP
+### Mean Average Precision - mAP
 
-La metrica principale per il rilevamento degli oggetti è chiamata **Precisione Media Media**, o **mAP**. È il valore della Precisione Media, mediato su tutte le classi di oggetti, e talvolta anche su $\mbox{IoU Threshold}$. In dettaglio, il processo di calcolo di **mAP** è descritto
-[in questo post sul blog](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3)), e anche [qui con esempi di codice](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
+La metrica principale per il rilevamento degli oggetti si chiama **Mean Average Precision**, o **mAP**. È il valore dell'Average Precision mediato su tutte le classi di oggetti e talvolta anche su $\mbox{Soglia IoU}$. Più in dettaglio, la procedura per calcolare la **mAP** è descritta
+[in questo articolo del blog](https://medium.com/@timothycarlen/understanding-the-map-evaluation-metric-for-object-detection-a07fe6962cf3), e anche [qui, con esempi di codice](https://gist.github.com/tarlen5/008809c3decf19313de216b9208f3734).
 
-## Diversi Approcci al Rilevamento degli Oggetti
+## Soppressione dei massimi non locali
 
-Esistono due grandi classi di algoritmi di rilevamento degli oggetti:
+I rilevatori di solito prevedono diversi riquadri sovrapposti per lo stesso oggetto. Per mantenerne uno solo per oggetto, quasi tutti i rilevatori terminano con la **soppressione dei massimi non locali** (NMS):
 
-* **Reti di Proposta di Regione** (R-CNN, Fast R-CNN, Faster R-CNN). L'idea principale è generare **Regioni di Interesse** (ROI) ed eseguire CNN su di esse, cercando l'attivazione massima. È un po' simile all'approccio naïf, con l'eccezione che le ROI vengono generate in modo più intelligente. Uno dei principali svantaggi di tali metodi è che sono lenti, poiché necessitano di molti passaggi del classificatore CNN sull'immagine.
-* Metodi **One-pass** (YOLO, SSD, RetinaNet). In queste architetture progettiamo la rete per prevedere sia le classi che le ROI in un unico passaggio.
+1. Ordina i riquadri in base al punteggio di confidenza e mantieni quello migliore.
+2. Scarta tutti i riquadri rimanenti che si sovrappongono a quello mantenuto con un valore IoU superiore a una soglia (per esempio 0,5) : molto probabilmente descrivono lo stesso oggetto.
+3. Ripeti l'operazione con i riquadri rimanenti.
 
-### R-CNN: CNN Basata su Regione
+Una soglia **di punteggio** separata rimuove i riquadri con bassa confidenza. Insieme, questi due parametri controllano il compromesso tra oggetti mancati e falsi allarmi. Puoi implementare da te IoU, NMS e AP nel [notebook PyTorch](ObjectDetectionPyTorch.ipynb).
 
-[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) utilizza [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) per generare una struttura gerarchica di regioni ROI, che vengono poi passate attraverso estrattori di caratteristiche CNN e classificatori SVM per determinare la classe dell'oggetto, e regressione lineare per determinare le coordinate del *riquadro delimitatore*. [Paper ufficiale](https://arxiv.org/pdf/1506.01497v1.pdf)
+## Diversi approcci al rilevamento degli oggetti
+
+Esistono due grandi categorie di algoritmi per il rilevamento degli oggetti:
+
+* **Reti di proposte di regioni** (R-CNN, Fast R-CNN, Faster R-CNN). L'idea principale è generare **regioni di interesse** (ROI) ed eseguire una CNN su di esse, cercando l'attivazione massima. È un approccio simile a quello ingenuo, con la differenza che le ROI vengono generate in modo più intelligente. Uno dei principali svantaggi di questi metodi è la lentezza, perché dobbiamo eseguire molti passaggi del classificatore CNN sull'immagine.
+* **A passaggio singolo** (YOLO, SSD, RetinaNet) metodi. In queste architetture progettiamo la rete in modo che preveda classi e ROI in un solo passaggio.
+
+### R-CNN: CNN basata su regioni
+
+[R-CNN](http://islab.ulsan.ac.kr/files/announcement/513/rcnn_pami.pdf) usa [Selective Search](http://www.huppelen.nl/publications/selectiveSearchDraft.pdf) per generare una struttura gerarchica di regioni ROI, che vengono poi passate a estrattori di caratteristiche CNN e classificatori SVM per determinare la classe dell'oggetto, e a una regressione lineare per determinare le coordinate del *riquadro di delimitazione* . [Articolo ufficiale](https://arxiv.org/abs/1311.2524)
 
 ![RCNN](../../../../../translated_images/it/rcnn1.cae407020dfb1d1f.webp)
 
-> *Immagine da van de Sande et al. ICCV’11*
+> *Immagine da van de Sande et al., ICCV’11*
 
 ![RCNN-1](../../../../../translated_images/it/rcnn2.2d9530bb83516484.webp)
 
-> *Immagini da [questo blog](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)
+> *Immagini da [questo blog](https://towardsdatascience.com/r-cnn-fast-r-cnn-faster-r-cnn-yolo-object-detection-algorithms-36d53571365e)*
 
 ### F-RCNN - Fast R-CNN
 
-Questo approccio è simile a R-CNN, ma le regioni vengono definite dopo che i livelli di convoluzione sono stati applicati.
+Questo approccio è simile a R-CNN, ma le regioni vengono definite dopo l'applicazione dei livelli convoluzionali.
 
 ![FRCNN](../../../../../translated_images/it/f-rcnn.3cda6d9bb4188875.webp)
 
-> Immagine dal [Paper ufficiale](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
+> Immagine da [l'articolo ufficiale](https://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Girshick_Fast_R-CNN_ICCV_2015_paper.pdf), [arXiv](https://arxiv.org/pdf/1504.08083.pdf), 2015
 
 ### Faster R-CNN
 
-L'idea principale di questo approccio è utilizzare una rete neurale per prevedere le ROI - la cosiddetta *Rete di Proposta di Regione*. [Paper](https://arxiv.org/pdf/1506.01497.pdf), 2016
+L'idea principale di questo approccio è usare una rete neurale per prevedere le ROI: la cosiddetta *Region Proposal Network*. [Articolo](https://arxiv.org/pdf/1506.01497.pdf), 2016
 
 ![FasterRCNN](../../../../../translated_images/it/faster-rcnn.8d46c099b87ef30a.webp)
 
-> Immagine dal [Paper ufficiale](https://arxiv.org/pdf/1506.01497.pdf)
+> Immagine da [l'articolo ufficiale](https://arxiv.org/pdf/1506.01497.pdf)
 
-### R-FCN: Rete Completamente Convoluzionale Basata su Regione
+### R-FCN: rete completamente convoluzionale basata su regioni
 
 Questo algoritmo è ancora più veloce di Faster R-CNN. L'idea principale è la seguente:
 
-1. Estrarre caratteristiche utilizzando ResNet-101
-1. Le caratteristiche vengono elaborate da **Position-Sensitive Score Map**. Ogni oggetto delle classi $C$ è suddiviso in regioni $k\times k$, e si addestra per prevedere parti degli oggetti.
-1. Per ogni parte delle regioni $k\times k$ tutte le reti votano per le classi degli oggetti, e la classe dell'oggetto con il massimo voto viene selezionata.
+1. Estraiamo le caratteristiche usando ResNet-101
+1. Le caratteristiche vengono elaborate da una **mappa di punteggi sensibile alla posizione**. Ogni oggetto delle $C$ classi viene suddiviso in $k\per k$ regioni e addestriamo il modello a prevedere le parti degli oggetti.
+1. Per ogni parte delle $k\per k$ regioni, tutte le reti votano per le classi degli oggetti e viene selezionata la classe che riceve il maggior numero di voti.
 
-![r-fcn image](../../../../../translated_images/it/r-fcn.13eb88158b99a3da.webp)
+![immagine r-fcn](../../../../../translated_images/it/r-fcn.13eb88158b99a3da.webp)
 
-> Immagine dal [Paper ufficiale](https://arxiv.org/abs/1605.06409)
+> Immagine tratta dall' [articolo ufficiale](https://arxiv.org/abs/1605.06409)
 
 ### YOLO - You Only Look Once
 
-YOLO è un algoritmo in tempo reale a passaggio unico. L'idea principale è la seguente:
+YOLO è un algoritmo in tempo reale a passaggio singolo. L'idea principale è la seguente:
 
- * L'immagine è suddivisa in regioni $S\times S$
- * Per ogni regione, **CNN** prevede $n$ oggetti possibili, le coordinate del *riquadro delimitatore* e la *confidence*=*probabilità* * IoU.
+ * L'immagine viene suddivisa in $S\per S$ regioni
+ * Per ogni regione, la **CNN** prevede $n$ possibili oggetti, le coordinate del *riquadro di delimitazione* e la probabilità di *confidenza*=*dell'* * IoU.
 
  ![YOLO](../../../../../translated_images/it/yolo.a2648ec82ee8bb4e.webp)
 
-> Immagine dal [Paper ufficiale](https://arxiv.org/abs/1506.02640)
+> Immagine tratta dall' [articolo ufficiale](https://arxiv.org/abs/1506.02640)
 
-### Altri Algoritmi
+### Altri algoritmi
 
-* RetinaNet: [Paper ufficiale](https://arxiv.org/abs/1708.02002)
+* RetinaNet: [articolo ufficiale](https://arxiv.org/abs/1708.02002)
    - [Implementazione PyTorch in Torchvision](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html)
-   - [Implementazione Keras](https://github.com/fizyr/keras-retinanet)
-   - [Rilevamento degli Oggetti con RetinaNet](https://keras.io/examples/vision/retinanet/) nei campioni di Keras
-* SSD (Single Shot Detector): [Paper ufficiale](https://arxiv.org/abs/1512.02325)
+   - [Implementazione Keras](https://github.com/fizyr/keras-retinanet) (storica, non aggiornata da marzo 2023)
+   - [Rilevamento degli oggetti con RetinaNet](https://keras.io/examples/vision/retinanet/) negli esempi Keras
+* SSD (Single Shot Detector): [articolo ufficiale](https://arxiv.org/abs/1512.02325)
 
-## ✍️ Esercizi: Rilevamento degli Oggetti
+### Rilevatori moderni
 
-Continua il tuo apprendimento nel seguente notebook:
+Il rilevamento degli oggetti è un campo in rapida evoluzione e le architetture descritte sopra sono alla base dei metodi usati oggi:
 
-[ObjectDetection.ipynb](ObjectDetection.ipynb)
+* La **famiglia YOLO** ha continuato a evolversi ben oltre la versione originale (YOLOv2, v3, ... e i modelli mantenuti [Ultralytics YOLO](https://docs.ultralytics.com/) modelli). Questi modelli sono diffusi nelle applicazioni in tempo reale e sono facili da usare con poche righe di Python.
+* **DETR** ([articolo](https://arxiv.org/abs/2005.12872)) usa un transformer per prevedere un *insieme* di riquadri di dimensione fissa direttamente, quindi non ha bisogno di NMS né di proposte di regioni progettate manualmente. I modelli DETR preaddestrati sono disponibili nella libreria [Hugging Face Transformers](https://huggingface.co/docs/transformers/tasks/object_detection) .
+* I modelli preaddestrati Faster R-CNN, RetinaNet, SSD e altri rilevatori addestrati su COCO sono disponibili direttamente in [torchvision](https://pytorch.org/vision/stable/models.html#object-detection-instance-segmentation-and-person-keypoint-detection). In pratica, spesso si parte da uno di questi modelli e lo si perfeziona sui propri dati.
+
+## ✍️ Esercizi: rilevamento degli oggetti
+
+Continua ad approfondire con i seguenti notebook:
+
+* [ObjectDetection.ipynb](ObjectDetection.ipynb) - l'approccio ingenuo basato sui tasselli e un semplice modello di regressione dei riquadri di delimitazione in Keras.
+* [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) - implementare da zero IoU, soppressione dei massimi non locali e Average Precision, ed eseguire un rilevatore di oggetti preaddestrato `torchvision` su un'immagine reale.
 
 ## Conclusione
 
-In questa lezione hai fatto un tour rapido di tutti i vari modi in cui il rilevamento degli oggetti può essere realizzato!
+In questa lezione hai esplorato rapidamente i diversi modi in cui è possibile eseguire il rilevamento degli oggetti!
 
 ## 🚀 Sfida
 
-Leggi questi articoli e notebook su YOLO e prova a usarli tu stesso
+Leggi questi articoli e notebook su YOLO. Sono risorse storiche: trattano YOLO originale e YOLOv2 e usano codice dell'epoca di Keras 2 e TensorFlow 1, che non viene aggiornato dal 2023; leggili quindi per comprenderne le idee, non per eseguirli. Per provare un rilevatore, usa i modelli torchvision preaddestrati in [ObjectDetectionPyTorch.ipynb](ObjectDetectionPyTorch.ipynb) oppure i modelli aggiornati [Ultralytics YOLO](https://docs.ultralytics.com/models/) .
 
-* [Un buon post sul blog](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) che descrive YOLO
+* [Un buon articolo del blog](https://www.analyticsvidhya.com/blog/2018/12/practical-guide-object-detection-yolo-framewor-python/) che descrive YOLO (2018)
  * [Sito ufficiale](https://pjreddie.com/darknet/yolo/)
- * Yolo: [Implementazione Keras](https://github.com/experiencor/keras-yolo2), [notebook passo-passo](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
- * Yolo v2: [Implementazione Keras](https://github.com/experiencor/keras-yolo2), [notebook passo-passo](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo: [implementazione Keras](https://github.com/experiencor/keras-yolo2) (storica, aggiornata l'ultima volta a marzo 2023), [notebook passo passo](https://github.com/experiencor/basic-yolo-keras/blob/master/Yolo%20Step-by-Step.ipynb)
+ * Yolo v2: [implementazione Keras](https://github.com/experiencor/keras-yolo2) (storica), [notebook passo passo](https://github.com/experiencor/keras-yolo2/blob/master/Yolo%20Step-by-Step.ipynb)
 
 ## [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ai/quiz/22)
 
-## Revisione & Studio Autonomo
+## Ripasso e studio autonomo
 
-* [Rilevamento degli Oggetti](https://tjmachinelearning.com/lectures/1718/obj/) di Nikhil Sardana
+* [Rilevamento degli oggetti](https://tjmachinelearning.com/lectures/1718/obj/) di Nikhil Sardana
 * [Un buon confronto tra algoritmi di rilevamento degli oggetti](https://lilianweng.github.io/lil-log/2018/12/27/object-detection-part-4.html)
-* [Revisione degli algoritmi di deep learning per il rilevamento degli oggetti](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
-* [Introduzione passo-passo agli algoritmi di rilevamento degli oggetti di base](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
+* [Rassegna degli algoritmi di deep learning per il rilevamento degli oggetti](https://medium.com/comet-app/review-of-deep-learning-algorithms-for-object-detection-c1f3d437b852)
+* [Introduzione passo passo agli algoritmi fondamentali per il rilevamento degli oggetti](https://www.analyticsvidhya.com/blog/2018/10/a-step-by-step-introduction-to-the-basic-object-detection-algorithms-part-1/)
 * [Implementazione di Faster R-CNN in Python per il rilevamento degli oggetti](https://www.analyticsvidhya.com/blog/2018/11/implementation-faster-r-cnn-python-object-detection/)
 
-## [Compito: Rilevamento degli Oggetti](lab/README.md)
+## [Compito: Rilevamento degli oggetti](lab/README.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

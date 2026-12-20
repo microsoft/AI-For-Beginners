@@ -1,49 +1,49 @@
-# Começar com este Currículo
+# Começar a utilizar este currículo
 
-## És estudante?
+## É estudante?
 
-Começa com os seguintes recursos:
+Comece com os seguintes recursos:
 
-* [Página do Student Hub](https://docs.microsoft.com/learn/student-hub?WT.mc_id=academic-77998-cacaste) Nesta página, encontrarás recursos para principiantes, pacotes para estudantes e até formas de obter um voucher gratuito para certificação. Esta é uma página que deves marcar como favorita e consultar de tempos a tempos, pois atualizamos o conteúdo pelo menos mensalmente.
-* [Microsoft Student Learn Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Junta-te a uma comunidade global de embaixadores estudantis, esta pode ser a tua porta de entrada para a Microsoft.
+* [Página Student Hub](https://learn.microsoft.com/training/student-hub/?WT.mc_id=academic-77998-cacaste) Explore recursos de aprendizagem e oportunidades para estudantes. As ofertas e os critérios de elegibilidade podem mudar, por isso consulte os detalhes no site.
+* [Microsoft Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77998-cacaste) Saiba mais sobre uma comunidade de estudantes que partilham conhecimentos técnicos e ajudam outras pessoas a aprender.
 
-**Estudantes**, há algumas formas de usar o currículo. Em primeiro lugar, podes simplesmente ler o texto e explorar o código diretamente no GitHub. Se quiseres executar o código em algum dos notebooks - [lê as nossas instruções](./how-to-run.md) e encontra mais conselhos sobre como fazê-lo [neste post no blog](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+**Estudantes**, Existem algumas formas de utilizar o currículo. Antes de mais, pode simplesmente ler o texto e consultar diretamente o código no GitHub. Se quiser executar o código em qualquer um dos notebooks — [leia as nossas instruções](./how-to-run.md), e consulte mais conselhos sobre como o fazer [nesta publicação do blogue](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-> **Note**: [Instruções sobre como executar o código neste currículo](./how-to-run.md)
+> **Nota**: [Instruções sobre como executar o código neste currículo](./how-to-run.md)
 
-## Estudo Autónomo
+## Autoestudo
 
-No entanto, se preferires fazer o curso como um projeto de estudo autónomo, sugerimos que faças um fork de todo o repositório para a tua própria conta GitHub e completes os exercícios sozinho ou em grupo:
+No entanto, se pretender fazer o curso como projeto de autoestudo, sugerimos que crie um fork de todo o repositório na sua própria conta do GitHub e conclua os exercícios por conta própria ou em grupo:
 
-* Começa com um questionário pré-aula.
-* Lê o texto introdutório da aula.
-* Se a aula tiver notebooks adicionais, explora-os, lendo e executando o código. Se forem fornecidos notebooks tanto para TensorFlow como para PyTorch, podes focar-te num deles - escolhe a tua framework favorita.
-* Os notebooks frequentemente contêm desafios que te pedem para ajustar o código um pouco e experimentar.
-* Faz o questionário pós-aula.
-* Se houver um laboratório associado ao módulo - completa a tarefa.
-* Visita o [Fórum de Discussão](https://github.com/microsoft/AI-For-Beginners/discussions) para "aprender em voz alta".
+* Comece com um questionário pré-aula.
+* Leia o texto introdutório da aula.
+* Se a aula tiver notebooks adicionais, consulte-os, lendo e executando o código. Se forem fornecidos notebooks de TensorFlow e PyTorch, pode concentrar-se num deles — escolha a sua framework favorita.
+* Os notebooks incluem frequentemente alguns desafios que exigem que ajuste um pouco o código para experimentar.
+* Faça o questionário pós-aula.
+* Se houver um laboratório associado ao módulo, conclua a tarefa.
+* Visite o [fórum de discussão](https://github.com/microsoft/AI-For-Beginners/discussions) para «aprender em voz alta».
 
-> Para estudo adicional, recomendamos seguir estes módulos e percursos de aprendizagem do [Microsoft Learn](https://docs.microsoft.com/en-us/users/dmitrysoshnikov-9132/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste).
+> Para aprofundar os estudos, recomendamos que siga estes [Microsoft Learn](https://learn.microsoft.com/en-us/collections/31zgizg2p418yo/?WT.mc_id=academic-77998-cacaste) módulos e percursos de aprendizagem.
 
-**Professores**, incluímos [algumas sugestões](./for-teachers.md) sobre como usar este currículo.
+**Professores**, temos [incluído algumas sugestões](./for-teachers.md) sobre como utilizar este currículo.
 
 ---
 
 ## Pedagogia
 
-Escolhemos dois princípios pedagógicos ao construir este currículo: garantir que é **baseado em projetos práticos** e que inclui **questionários frequentes**.
+Optámos por dois princípios pedagógicos ao criar este currículo: garantir que é prático **baseado em projetos** e que inclui **questionários frequentes**.
 
-Ao garantir que o conteúdo está alinhado com projetos, o processo torna-se mais envolvente para os estudantes e a retenção dos conceitos será aumentada. Além disso, um questionário de baixa pressão antes de uma aula define a intenção do estudante para aprender um tópico, enquanto um segundo questionário após a aula garante uma maior retenção. Este currículo foi desenhado para ser flexível e divertido, podendo ser seguido na totalidade ou em parte. Os projetos começam pequenos e tornam-se progressivamente mais complexos ao longo do ciclo de 12 semanas.
+Ao garantir que o conteúdo está alinhado com projetos, o processo torna-se mais envolvente para os estudantes e a retenção dos conceitos aumenta. Além disso, um questionário de baixo risco antes de uma aula define a intenção do estudante de aprender um tópico, enquanto um segundo questionário após a aula garante uma maior retenção. Este currículo foi concebido para ser flexível e divertido, e pode ser seguido na totalidade ou em parte. Os projetos começam de forma simples e tornam-se cada vez mais complexos até ao final do ciclo de 12 semanas.
 
-> **Uma nota sobre os questionários**: Todos os questionários estão contidos [nesta aplicação](https://red-field-0a6ddfd03.1.azurestaticapps.net/), num total de 50 questionários com três perguntas cada. Estão ligados dentro das lições, mas a aplicação de questionários pode ser executada localmente; segue as instruções na pasta `etc/quiz-app`.
+> **Nota sobre os questionários**: Todos os questionários estão na [aplicação de questionários](https://ff-quizzes.netlify.app/en/ai/), dois para cada uma das 24 aulas. Estão associados às aulas, mas também pode executar a aplicação de questionários localmente; siga as instruções na `etc/quiz-app` pasta.
 
-## Acesso Offline
+## Acesso offline
 
-Podes executar esta documentação offline usando o [Docsify](https://docsify.js.org/#/). Faz um fork deste repositório, [instala o Docsify](https://docsify.js.org/#/quickstart) na tua máquina local e, na pasta raiz deste repositório, escreve `docsify serve`. O website será servido na porta 3000 no teu localhost: `localhost:3000`. Um PDF do currículo está disponível [neste link](../../../../../../../../../etc/pdf/readme.pdf).
+Pode executar esta documentação offline utilizando [Docsify](https://docsify.js.org/#/). Faça fork deste repositório, [instale o Docsify](https://docsify.js.org/#/quickstart) na sua máquina local e, em seguida, na pasta raiz deste repositório, escreva `docsify serve`. O site será servido na porta 3000 no seu localhost: `localhost:3000`. Está disponível um PDF do currículo, exportado em maio de 2022 e não atualizado desde então, [nesta ligação](../../../../etc/pdf/readme.pdf). As páginas das aulas neste repositório são a versão atual.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

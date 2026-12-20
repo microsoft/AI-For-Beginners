@@ -1,14 +1,14 @@
-# Classificação de Oxford Pets usando Transfer Learning
+# Classificação de animais de estimação de Oxford usando aprendizado por transferência
 
-Trabalho prático do [Currículo AI for Beginners](https://github.com/microsoft/ai-for-beginners).
+Atividade de laboratório de [Currículo de IA para Iniciantes](https://github.com/microsoft/ai-for-beginners).
 
 ## Tarefa
 
-Imagine que você precisa desenvolver um aplicativo para uma creche de animais para catalogar todos os pets. Uma das grandes funcionalidades de tal aplicativo seria identificar automaticamente a raça a partir de uma fotografia. Neste exercício, usaremos transfer learning para classificar imagens reais de animais de estimação do conjunto de dados [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/).
+Imagine que você precisa desenvolver um aplicativo para uma creche de animais de estimação, a fim de catalogar todos os animais. Um dos ótimos recursos desse aplicativo seria descobrir automaticamente a raça a partir de uma fotografia. Nesta atividade, usaremos aprendizado por transferência para classificar imagens de animais de estimação do mundo real do conjunto de dados [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) de animais de estimação.
 
-## O Conjunto de Dados
+## O conjunto de dados
 
-Usaremos o conjunto de dados original [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/), que contém 35 raças diferentes de cães e gatos.
+Usaremos o conjunto de dados original de animais de estimação [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) , que contém 37 raças diferentes de cães e gatos.
 
 Para baixar o conjunto de dados, use este trecho de código:
 
@@ -18,13 +18,17 @@ Para baixar o conjunto de dados, use este trecho de código:
 !rm images.tar.gz
 ```
 
-## Iniciando o Notebook
+## Notebook inicial
 
-Comece o exercício abrindo [OxfordPets.ipynb](../../../../../../lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb)
+Comece o laboratório abrindo [OxfordPets.ipynb](OxfordPets.ipynb)
 
 ## Conclusão
 
-Transfer learning e redes pré-treinadas nos permitem resolver problemas reais de classificação de imagens de forma relativamente simples. No entanto, redes pré-treinadas funcionam bem em imagens de tipos semelhantes, e se começarmos a classificar imagens muito diferentes (por exemplo, imagens médicas), é provável que obtenhamos resultados muito piores.
+O aprendizado por transferência e as redes pré-treinadas nos permitem resolver problemas reais de classificação de imagens com relativa facilidade. No entanto, as redes pré-treinadas funcionam bem com imagens de tipos semelhantes e, se começarmos a classificar imagens muito diferentes (por exemplo, imagens médicas), é provável que obtenhamos resultados muito piores.
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte oficial. Para informações críticas, recomenda-se a tradução profissional feita por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

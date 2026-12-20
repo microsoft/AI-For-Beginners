@@ -1,24 +1,24 @@
-Attribution-ShareAlike 4.0 International
+Attribuzione-Condividi allo stesso modo 4.0 Internazionale
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") non è uno studio legale e
-non fornisce servizi legali o consulenza legale. La distribuzione delle
-licenze pubbliche Creative Commons non crea alcun rapporto avvocato-cliente o altro tipo di
-rapporto. Creative Commons mette a disposizione le sue licenze e le informazioni correlate
-"così come sono". Creative Commons non offre
-garanzie riguardo alle sue licenze, a qualsiasi materiale concesso in licenza secondo i loro
-termini e condizioni, o a qualsiasi informazione correlata. Creative Commons
-declina ogni responsabilità per danni derivanti dal loro utilizzo nella
+Creative Commons Corporation («Creative Commons») non è uno studio legale e
+non fornisce servizi legali né consulenza legale. La distribuzione delle
+licenze pubbliche Creative Commons non crea un rapporto avvocato-cliente né
+alcun altro rapporto. Creative Commons rende disponibili le proprie licenze e le relative
+informazioni «così come sono». Creative Commons non fornisce
+garanzie in merito alle proprie licenze, ai materiali concessi in licenza secondo i relativi
+termini e condizioni o alle informazioni correlate. Creative Commons
+declina ogni responsabilità per i danni derivanti dal loro utilizzo nella
 misura massima consentita.
 
-Utilizzo delle Licenze Pubbliche Creative Commons
+Utilizzo delle licenze pubbliche Creative Commons
 
 Le licenze pubbliche Creative Commons forniscono un insieme standard di termini e
-condizioni che i creatori e altri titolari di diritti possono usare per condividere
-opere originali di paternità e altro materiale soggetto a copyright
-e a certi altri diritti specificati nella licenza pubblica sottostante. Le
-seguenti considerazioni sono a solo scopo informativo, non sono
+condizioni che i creatori e altri titolari di diritti possono utilizzare per condividere
+opere originali dell’ingegno e altri materiali soggetti al diritto d’autore
+e a determinati altri diritti specificati nella licenza pubblica riportata di seguito. Le
+considerazioni seguenti hanno solo scopo informativo, non sono
 esaustive e non fanno parte delle nostre licenze.
 
      Considerations for licensors: Our public licenses are
@@ -54,93 +54,93 @@ esaustive e non fanno parte delle nostre licenze.
 
 =======================================================================
 
-Licenza Pubblica Internazionale Creative Commons Attribuzione-Condividi allo stesso modo 4.0
+Licenza pubblica Creative Commons Attribuzione-Condividi allo stesso modo 4.0 Internazionale
+Licenza
 
-
-di essere vincolato dai termini e condizioni di questa Licenza Pubblica Creative Commons
-Attribuzione-Condividi allo stesso modo 4.0 Internazionale ("Licenza
-Pubblica"). Nella misura in cui questa Licenza Pubblica possa essere interpretata come un
-contratto, ti vengono concessi i Diritti Concessi in considerazione della tua
-accettazione di tali termini e condizioni, e il Licenziante ti
-concede tali diritti in considerazione dei vantaggi che il Licenziante riceve dal
-rendere il Materiale Concesso in Licenza disponibile secondo tali termini e
+Esercitando i Diritti concessi in licenza (definiti di seguito), accetti e convieni
+di essere vincolato dai termini e dalle condizioni della presente
+Licenza pubblica Creative Commons Attribuzione-Condividi allo stesso modo 4.0 Internazionale («Licenza
+Pubblica»). Nella misura in cui la presente Licenza Pubblica possa essere interpretata come un
+contratto, ti vengono concessi i Diritti concessi in licenza in considerazione della tua
+accettazione di questi termini e condizioni, e il Licenziante ti concede
+tali diritti in considerazione dei vantaggi che riceve rendendo
+disponibile il Materiale concesso in licenza secondo questi termini e
 condizioni.
 
 
+Sezione 1 — Definizioni.
 
+  a. Per Materiale adattato si intende il materiale soggetto al Diritto d’autore e ai Diritti connessi
+     che deriva dal o si basa sul Materiale concesso in licenza
+     e nel quale il Materiale concesso in licenza è tradotto, alterato,
+     riorganizzato, trasformato o altrimenti modificato in un modo che richiede
+     un’autorizzazione ai sensi del Diritto d’autore e dei Diritti connessi detenuti dal
+     Licenziante. Ai fini della presente Licenza Pubblica, qualora il Materiale concesso in licenza
+     sia un’opera musicale, un’esecuzione o una registrazione sonora,
+     si produce sempre Materiale adattato quando il Materiale concesso in licenza è
+     sincronizzato a tempo con un’immagine in movimento.
 
+  b. Per Licenza dell’adattatore si intende la licenza che applichi ai tuoi Diritti d’autore
+     e Diritti connessi sui tuoi contributi al Materiale adattato, in
+     conformità ai termini e alle condizioni della presente Licenza Pubblica.
 
-     che deriva o si basa sul Materiale Concesso in Licenza
-     e in cui il Materiale Concesso in Licenza è tradotto, alterato,
-     disposto, trasformato o altrimenti modificato in modo da richiedere
-     permesso ai sensi dei Diritti d'Autore e Diritti Simili detenuti dal
-     Licenziante. Ai fini di questa Licenza Pubblica, quando il Materiale Concesso in Licenza è
-     un'opera musicale, una performance o una registrazione sonora,
-     il Materiale Adattato è sempre prodotto quando il Materiale Concesso in Licenza è
-     sincronizzato in relazione temporale con un'immagine in movimento.
-
-
-     e Diritti Simili sui tuoi contributi al Materiale Adattato in
-     conformità con i termini e le condizioni di questa Licenza Pubblica.
-
-
+  c. Per Licenza compatibile BY-SA si intende una licenza elencata su
      creativecommons.org/compatiblelicenses, approvata da Creative
-     Commons come essenzialmente equivalente a questa Licenza Pubblica.
+     Commons come sostanzialmente equivalente alla presente Licenza Pubblica.
 
+  d. Per Diritto d’autore e Diritti connessi si intendono il diritto d’autore/e/o diritti analoghi
+     strettamente correlati al diritto d’autore, inclusi, a titolo esemplificativo,
+     i diritti sulle esecuzioni, sulle trasmissioni, sulle registrazioni sonore e i diritti sui generis sulle banche dati,
+     indipendentemente da come tali diritti siano denominati o
+     classificati. Ai fini della presente Licenza Pubblica, i diritti
+     specificati nella Sezione 2(b)(1)-(2) non sono Diritto d’autore né Diritti connessi
+     .
 
-     strettamente correlati al diritto d'autore inclusi, senza limitazione,
-     la performance, la trasmissione, la registrazione sonora e i Diritti su Database Sui Generis,
-     indipendentemente da come i diritti siano etichettati o
-     categorizzati. Ai fini di questa Licenza Pubblica, i diritti
-     specificati nella Sezione 2(b)(1)-(2) non sono Diritti d'Autore e Diritti Simili.
+  e. Per Misure tecnologiche efficaci si intendono le misure che, in assenza di un’apposita autorizzazione,
+     non possono essere eluse ai sensi delle leggi che adempiono agli obblighi
+     previsti dall’articolo 11 del Trattato dell’OMPI sul diritto d’autore,
+     adottato il 20 dicembre 1996, e/o da accordi internazionali analoghi.
+     accordi.
 
-  e. Misure Tecnologiche Efficaci sono quelle misure che, in assenza di
+  f. Per Eccezioni e limitazioni si intendono il fair use, il fair dealing e/o
+     qualsiasi altra eccezione o limitazione al Diritto d’autore e ai Diritti connessi
+     applicabile al tuo utilizzo del Materiale concesso in licenza.
 
-     che soddisfano gli obblighi ai sensi dell'Articolo 11 del Trattato OMPI sul Diritto d'Autore
-     adottato il 20 dicembre 1996, e/o accordi internazionali simili.
+  g. Per Elementi della licenza si intendono gli attributi della licenza indicati nel nome
+     di una Licenza pubblica Creative Commons. Gli Elementi della licenza della presente
+     Licenza Pubblica sono Attribuzione e Condividi allo stesso modo.
 
-  f. Eccezioni e Limitazioni indicano il fair use, il fair dealing e/o
-     qualsiasi altra eccezione o limitazione ai Diritti d'Autore e Diritti Simili
+  h. Per Materiale concesso in licenza si intende l’opera artistica o letteraria, la banca dati
+     o altro materiale a cui il Licenziante ha applicato la presente
+     Licenza Pubblica.
 
+  i. Per Diritti concessi in licenza si intendono i diritti concessi a te, soggetti ai
+     termini e alle condizioni della presente Licenza Pubblica, limitati a
+     tutti i Diritti d’autore e i Diritti connessi applicabili al tuo utilizzo del
+     Materiale concesso in licenza e che il Licenziante è autorizzato a concedere in licenza.
 
-  g. Elementi della Licenza significa gli attributi di licenza elencati nel nome
-     di una Licenza Pubblica Creative Commons. Gli Elementi della Licenza di questa
+  j. Per Licenziante si intende la persona(o le persone) o l’entità(o le entità) che concede o concedono i diritti
+     ai sensi della presente Licenza Pubblica.
 
-
-  h. Materiale Concesso in Licenza significa l'opera artistica o letteraria, il database,
-     o altro materiale a cui il Licenziante ha applicato questa Licenza
-
-
-  i. Diritti Concessi indicano i diritti concessi a te soggetti ai
-     termini e condizioni di questa Licenza Pubblica, che sono limitati a
-
-     Materiale Concesso in Licenza e che il Licenziante ha autorità di concedere in licenza.
-
-  j. Licenziante indica l'individuo o l'entità che concede diritti
-     ai sensi di questa Licenza Pubblica.
-
-  k. Condividere significa fornire materiale al pubblico con qualsiasi mezzo o
-     procedimento che richiede permesso ai sensi dei Diritti Concessi, come
-
-     diffusione, comunicazione o importazione, e rendere il materiale
-     disponibile al pubblico anche in modi in cui i membri del
+  k. Per Condividere si intende fornire materiale al pubblico con qualsiasi mezzo o
+     procedura che richieda un’autorizzazione ai sensi dei Diritti concessi in licenza, come
+     la riproduzione, l’esposizione al pubblico, l’esecuzione in pubblico, la distribuzione,
+     la diffusione, la comunicazione o l’importazione, nonché rendere il materiale
+     disponibile al pubblico, anche in modo che i membri del
      pubblico possano accedere al materiale da un luogo e in un momento
      scelti individualmente da loro.
 
-  l. Diritti su Database Sui Generis indicano diritti diversi dal diritto d'autore
-     derivanti dalla Direttiva 96/9/CE del Parlamento Europeo e del
+  l. Per Diritti sui generis sulle banche dati si intendono i diritti diversi dal diritto d’autore
+     derivanti dalla Direttiva 96/9//9/CE del Parlamento europeo e del
+     Consiglio dell’11 marzo 1996 sulla tutela giuridica delle banche dati,
+     come modificata e/o sostituita, nonché altri diritti sostanzialmente
+     equivalenti in qualsiasi parte del mondo.
 
-     modificata e/o sostituita, nonché altri diritti essenzialmente
-     equivalenti ovunque nel mondo.
-
-  m. Tu indica l'individuo o entità che esercita i Diritti Concessi
-     ai sensi di questa Licenza Pubblica. Your ha un significato corrispondente.
-
-
-Sezione 2 -- Ambito.
+  m. Per Tu si intende la persona o l’entità che esercita i Diritti concessi in licenza
+     ai sensi della presente Licenza Pubblica. Tuo ha un significato corrispondente.
 
 
-Sezione 2 -- Ambito.
+Sezione 2 — Ambito.
 
   a. Concessione della licenza.
 
@@ -223,9 +223,9 @@ Sezione 2 -- Ambito.
           reserves any right to collect such royalties.
 
 
-Sezione 3 -- Condizioni della Licenza.
+Sezione 3 — Condizioni della licenza.
 
-L'esercizio dei Diritti Licenziati da parte tua è espressamente soggetto alle
+L’esercizio dei Diritti concessi in licenza è espressamente subordinato alle
 seguenti condizioni.
 
   a. Attribuzione.
@@ -290,67 +290,67 @@ seguenti condizioni.
           rights granted under the Adapter's License You apply.
 
 
-Sezione 4 -- Diritti Sui Generis sul Database.
+Sezione 4 — Diritti sui generis sulle banche dati.
 
-Nel caso in cui i Diritti Licenziati includano Diritti Sui Generis sul Database che
-si applicano al tuo uso del Materiale Licenziato:
+Qualora i Diritti concessi in licenza includano Diritti sui generis sulle banche dati applicabili
+al tuo utilizzo del Materiale concesso in licenza:
 
-  a. per evitare dubbi, la Sezione 2(a)(1) ti concede il diritto
-     di estrarre, riutilizzare, riprodurre e Condividere tutto o una parte sostanziale
-     del contenuto del database;
+  a. per evitare ogni dubbio, la Sezione 2(a)(1) ti concede il diritto
+     di estrarre, riutilizzare, riprodurre e condividere tutto o una parte sostanziale
+     del contenuto della banca dati;
 
-  b. se includi tutto o una parte sostanziale del contenuto del database
-     in un database nel quale possiedi Diritti Sui Generis sul Database,
-     allora il database in cui possiedi Diritti Sui Generis sul Database
-     (ma non i suoi contenuti individuali) è Materiale Adattato,
+  b. se includi tutto o una parte sostanziale del contenuto della banca dati
+     in una banca dati sulla quale detieni Diritti sui generis sulle banche dati,
+     allora la banca dati sulla quale detieni Diritti sui generis sulle banche dati
+     ma non i singoli contenuti (costituisce Materiale adattato,) c. devi rispettare le condizioni della Sezione 3
 
      including for purposes of Section 3(b); and
-  c. Devi rispettare le condizioni della Sezione 3(a) se Condividi
-     tutto o una parte sostanziale del contenuto del database.
+  a(se condividi) tutto o una parte sostanziale del contenuto della banca dati.
+     Per evitare ogni dubbio, la presente Sezione 4 integra e non
 
-Per evitare dubbi, questa Sezione 4 integra e non sostituisce i tuoi obblighi
-previsti da questa Licenza Pubblica nel caso in cui i Diritti Licenziati includano
-altri Diritti d'Autore e Diritti Simili.
-
-
-Sezione 5 -- Esclusione di Garanzie e Limitazione di Responsabilità.
-
-  a. SALVO DIVERSA PREDISPOSIZIONE SEPARATA DA PARTE DEL LICENZIANTE, NELLA
-     MASSIMA MISURA PERMESSA, IL LICENZIANTE OFFRE IL MATERIALE LICENZIATO COSÌ
-     COM'È E COME DISPONIBILE, E NON RILASCIA ALCUNA DICHIARAZIONE O GARANZIA
-     DI ALCUN TIPO RIGUARDO AL MATERIALE LICENZIATO, CHE SIA ESPRESSA,
-     IMPLICITA, LEGALE O DI ALTRO TIPO. QUESTO INCLUSE, SENZA LIMITAZIONE,
-     GARANZIE DI TITOLO, COMMERCIABILITÀ, IDONEITÀ PER UNO SCOPO PARTICOLARE,
-     NON VIOLAZIONE, ASSENZA DI DIFETTI LATENTI O DI ALTRO TIPO,
-     ACCURATEZZA, O LA PRESENZA O ASSENZA DI ERRORI, SIA CONOSCIUTI CHE
-     SCOPRIBILI. LADDOVE LE ESCLUSIONI DI GARANZIE NON SIANO CONSENTITE
-     IN TOTO O IN PARTE, QUESTA ESCLUSIONE POTREBBE NON APPLICARSI A TE.
-
-  b. NELLA MASSIMA MISURA POSSIBILE, IN NESSUN CASO IL LICENZIANTE SARÀ
-     RESPONSABILE NEI TUOI CONFRONTI IN BASE A QUALSIASI TEORIA GIURIDICA
-     (INCLUSO, SENZA LIMITAZIONE, NEGLIGENZA) O ALTRO PER QUALSIASI DANNO
-     DIRETTO, SPECIALE, INDIRETTO, INCIDENTALE, CONSEQUENZIALE, PUNITIVO,
-     ESEMPLARE O DI ALTRO TIPO, COSTI, SPESE O DANNI DERIVANTI DA QUESTA
-     LICENZA PUBBLICA O DALL’USO DEL MATERIALE LICENZIATO, ANCHE SE IL
-     LICENZIANTE È STATO AVVISATO DELLA POSSIBILITÀ DI TALI DANNI, COSTI,
-     SPESE O DANNI. LADDOVE UNA LIMITAZIONE DI RESPONSABILITÀ NON SIA
-     CONSENTITA IN TOTO O IN PARTE, QUESTA LIMITAZIONE POTREBBE NON APPLICARSI
+sostituisce gli obblighi previsti dalla presente Licenza Pubblica qualora i Diritti
+concessi in licenza includano altri Diritti d’autore e Diritti connessi.
+Sezione 5 — Esclusione di garanzie e limitazione di responsabilità.
 
 
-  c. L’esclusione delle garanzie e la limitazione della responsabilità sopra
-     indicate verranno interpretate in modo tale da avvicinarsi, nella misura
-     possibile, a una completa esclusione e rinuncia di ogni responsabilità.
+a. SALVO DIVERSI ACCORDI SEPARATI CON IL LICENZIANTE, NELLA
+
+  MISURA MASSIMA CONSENTITA, IL LICENZIANTE OFFRE IL MATERIALE CONCESSO IN LICENZA «COSÌ COM’È»
+     E «COME DISPONIBILE» E NON RILASCIA DICHIARAZIONI O GARANZIE DI
+     ALCUN TIPO RELATIVE AL MATERIALE CONCESSO IN LICENZA, ESPRESSE,
+     IMPLICITE, DI LEGGE O DI ALTRA NATURA. CIÒ INCLUDE, A TITOLO
+     ESEMPLIFICATIVO E NON ESAUSTIVO, GARANZIE DI TITOLARITÀ, COMMERCIABILITÀ,
+     IDONEITÀ A UNO SCOPO PARTICOLARE, NON VIOLAZIONE, ASSENZA DI DIFETTI LATENTI O DI ALTRO TIPO,
+     ACCURATEZZA O PRESENZA O ASSENZA DI ERRORI, INDIPENDENTEMENTE DAL FATTO CHE SIANO
+     NOTI O RILEVABILI. QUALORA LE ESCLUSIONI DI GARANZIA NON SIANO
+     CONSENTITE IN TUTTO O IN PARTE, LA PRESENTE ESCLUSIONE POTREBBE NON ESSERE APPLICABILE A TE.
+     b. NELLA MISURA MASSIMA CONSENTITA, IN NESSUN CASO IL LICENZIANTE SARÀ RESPONSABILE
+
+  NEI TUOI CONFRONTI IN BASE A QUALSIASI TEORIA GIURIDICA
+     INCLUSI, A TITOLO ESEMPLIFICATIVO E NON ESAUSTIVO, (LA NEGLIGENZA
+     O ALTRO, PER PERDITE DIRETTE, SPECIALI, INDIRETTE,) INCIDENTALI, CONSEQUENZIALI, PUNITIVE, ESEMPLARI O DI ALTRO TIPO,
+     COSTI, SPESE O DANNI DERIVANTI DALLA PRESENTE LICENZA PUBBLICA O
+     DALL’UTILIZZO DEL MATERIALE CONCESSO IN LICENZA, ANCHE SE IL LICENZIANTE È STATO
+     AVVISATO DELLA POSSIBILITÀ DI TALI PERDITE, COSTI, SPESE O
+     DANNI. QUALORA UNA LIMITAZIONE DI RESPONSABILITÀ NON SIA CONSENTITA IN TUTTO O
+     IN PARTE, LA PRESENTE LIMITAZIONE POTREBBE NON ESSERE APPLICABILE A TE.
+     c. L’esclusione di garanzie e la limitazione di responsabilità di cui
+
+  sopra devono essere interpretate in modo da avvicinarsi il più possibile, nella
+     misura consentita, a un’esclusione assoluta e a una
+     rinuncia a ogni responsabilità.
+     Sezione 6 — Durata e cessazione.
 
 
-Sezione 6 -- Durata e Risoluzione.
+a. La presente Licenza Pubblica si applica per la durata del Diritto d’autore e dei
 
-  a. Questa Licenza Pubblica si applica per la durata dei Diritti d'Autore e
-     di diritti simili concessi in licenza qui. Tuttavia, se non rispetti
-     questa Licenza Pubblica, i tuoi diritti ai sensi di questa Licenza Pubblica
-     termineranno automaticamente.
+  Diritti connessi concessi in licenza. Tuttavia, se non rispetti la
+     presente Licenza Pubblica, i tuoi diritti ai sensi della presente Licenza Pubblica
+     cessano automaticamente.
+     b. Qualora il tuo diritto di utilizzare il Materiale concesso in licenza sia cessato ai sensi della
 
-  b. Quando il tuo diritto a utilizzare il Materiale Licenziato è terminato ai sensi
-     della Sezione 6(a), esso si ristabilisce:
+  Sezione 6
+     a(, esso è ripristinato:)c. Per evitare ogni dubbio, il Licenziante può anche offrire il
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ Sezione 6 -- Durata e Risoluzione.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Per evitare dubbi, il Licenziante può anche offrire il Materiale Licenziato
-     con termini o condizioni separate o interrompere la distribuzione del Materiale
-     Licenziato in qualsiasi momento; tuttavia, ciò non termina questa Licenza Pubblica.
+  Materiale concesso in licenza secondo termini o condizioni separati oppure interromperne
+     la distribuzione in qualsiasi momento; tuttavia, ciò
+     non comporta la cessazione della presente Licenza Pubblica.
+     d. Le Sezioni 1, 5, 6, 7 e 8 restano valide dopo la cessazione della presente
+
+  Licenza Pubblica.
+     Sezione 7 — Altri termini e condizioni.
 
 
-     Pubblica.
+a. Il Licenziante non è vincolato da termini o condizioni aggiuntivi o diversi
+
+  comunicati da te, salvo che li abbia espressamente accettati.
+     b. Qualsiasi intesa, accordo o convenzione relativa al
+
+  Materiale concesso in licenza non indicata nel presente documento è separata e
+     indipendente dai termini e dalle condizioni della presente Licenza Pubblica.
+     Sezione 8 — Interpretazione.
 
 
+a. Per evitare ogni dubbio, la presente Licenza Pubblica non riduce, né
 
+  deve essere interpretata in modo da ridurre, limitare, restringere o imporre
+     condizioni a qualsiasi utilizzo del Materiale concesso in licenza che potrebbe essere legittimamente
+     effettuato senza autorizzazione ai sensi della presente Licenza Pubblica.
+     b. Nella misura consentita, qualora una disposizione della presente Licenza Pubblica sia
 
+  ritenuta inapplicabile, sarà automaticamente modificata nella misura
+     minima necessaria a renderla applicabile. Se la disposizione
+     non può essere modificata, sarà separata dalla presente Licenza Pubblica
+     senza pregiudicare l’applicabilità dei restanti termini e
+     condizioni.
+     c. Nessun termine o condizione della presente Licenza Pubblica sarà rinunciato e nessuna
 
-     comunicati da te a meno che non siano espressamente concordati.
+  mancata conformità sarà accettata, salvo che il Licenziante lo abbia espressamente
+     accettato.
+     d. Nulla nella presente Licenza Pubblica costituisce o può essere interpretato
 
-
-     specificato nel presente documento è separato e indipendente dalle
-     condizioni di questa Licenza Pubblica.
-
-
-
-
-
-     impone condizioni su alcun uso del Materiale Licenziato che possa essere
-     effettuato legalmente senza permesso ai sensi di questa Licenza Pubblica.
-
-  b. Nella misura possibile, se una qualsiasi disposizione di questa Licenza Pubblica
-
-     minima necessaria per renderla applicabile. Se la disposizione non può essere
-     modificata, sarà separata da questa Licenza Pubblica senza influenzare la
-     validità delle restanti condizioni.
-
-  c. Nessun termine o condizione di questa Licenza Pubblica potrà essere rinunciato
-     e nessuna inosservanza accettata a meno che non sia espressamente concordato
-
-
-  d. Nulla in questa Licenza Pubblica costituisce o può essere interpretato come una
-     limitazione o rinuncia di privilegi o immunità che si applicano al Licenziante
-
-     o autorità.
+  come limitazione o rinuncia a qualsiasi privilegio o immunità
+     applicabile al Licenziante o a te, anche rispetto alle
+     procedure legali di qualsiasi giurisdizione o autorità.
+     Creative Commons non è parte delle proprie licenze
 
 
 =======================================================================
 
-
-può decidere di applicare una delle sue licenze pubbliche al materiale che pubblica
-
-Creative Commons è dedicato al pubblico dominio sotto la Dedica al Dominio Pubblico
-CC0. Ad eccezione del limitato scopo di indicare che il materiale è condiviso sotto
-una licenza pubblica Creative Commons o come diversamente consentito dalle politiche
-di Creative Commons pubblicate su creativecommons.org/policies, Creative Commons non
-autorizza l'uso del marchio "Creative Commons" o di qualsiasi altro marchio o logo di
-Creative Commons senza il suo previo consenso scritto, incluso, senza limitazione,
-in relazione a qualsiasi modifica non autorizzata alle sue licenze pubbliche o ad altri
-accordi, intese o patti riguardanti l'uso del materiale concesso in licenza. Per evitare
-dubbi, questo paragrafo non fa parte delle licenze pubbliche.
-
-Creative Commons può essere contattata su creativecommons.org.
-senza limitazioni, in relazione a qualsiasi modifica non autorizzata
-a una qualsiasi delle sue licenze pubbliche o a qualsiasi altro accordo,
-intesa o contratto riguardante l'uso del materiale concesso in licenza. Per
-evitare dubbi, questo paragrafo non fa parte delle
+pubbliche. Ciononostante, Creative Commons può scegliere di applicare una delle proprie
+licenze pubbliche ai materiali che pubblica e, in tali casi,
+sarà considerata il «Licenziante». Il testo delle licenze pubbliche Creative Commons
+è dedicato al pubblico dominio ai sensi della Dedica al pubblico dominio CC0.
+Fatta eccezione per il solo scopo di indicare che
+il materiale è condiviso secondo una licenza pubblica Creative Commons o nei casi
+altrimenti consentiti dalle politiche di Creative Commons pubblicate su
+creativecommons.org
+policies, Creative Commons non autorizza l’/utilizzo del marchio «Creative Commons» né di qualsiasi altro marchio o logo
+di Creative Commons senza il suo previo consenso scritto, inclusi,
+a titolo esemplificativo e non esaustivo, in relazione a modifiche non autorizzate
+a una qualsiasi delle sue licenze pubbliche o ad altri accordi,
+intese o convenzioni riguardanti l’utilizzo di materiale concesso in licenza. Per
+evitare ogni dubbio, il presente paragrafo non fa parte delle
 licenze pubbliche.
+È possibile contattare Creative Commons all’indirizzo creativecommons.org.
 
-Creative Commons può essere contattata su creativecommons.org.
+Creative Commons potrebbe essere contattata all’indirizzo creativecommons.org.
 
 ---
 

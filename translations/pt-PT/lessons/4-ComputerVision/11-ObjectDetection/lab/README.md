@@ -1,14 +1,14 @@
-# Deteção de Cabeças usando o Hollywood Heads Dataset
+# Deteção de cabeças utilizando o conjunto de dados Hollywood Heads
 
-Trabalho prático do [Currículo de IA para Iniciantes](https://github.com/microsoft/ai-for-beginners).
+Trabalho prático do [Currículo de IA para Principiantes](https://github.com/microsoft/ai-for-beginners).
 
 ## Tarefa
 
-Contar o número de pessoas num fluxo de vídeo de uma câmara de vigilância é uma tarefa importante que nos permite estimar o número de visitantes em lojas, as horas de maior movimento num restaurante, etc. Para resolver esta tarefa, precisamos de ser capazes de detetar cabeças humanas a partir de diferentes ângulos. Para treinar um modelo de deteção de objetos para identificar cabeças humanas, podemos usar o [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
+Contar o número de pessoas numa transmissão de vídeo de uma câmara de vigilância é uma tarefa importante que nos permite estimar o número de visitantes numa loja, as horas de maior movimento num restaurante, etc. Para resolver esta tarefa, precisamos de conseguir detetar cabeças humanas de diferentes ângulos. Para treinar um modelo de deteção de objetos para detetar cabeças humanas, podemos utilizar o [conjunto de dados Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/).
 
-## O Conjunto de Dados
+## O conjunto de dados
 
-O [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) contém 369.846 cabeças humanas anotadas em 224.740 frames de filmes de Hollywood. É fornecido no formato [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC), onde para cada imagem existe também um ficheiro de descrição XML que se parece com isto:
+[O conjunto de dados Hollywood Heads](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) contém 369 846 cabeças humanas anotadas em 224 740 fotogramas de filmes de Hollywood. É fornecido no formato [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) , em que cada imagem também tem um ficheiro de descrição XML semelhante a este:
 
 ```xml
 <annotation>
@@ -48,19 +48,25 @@ O [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/
 </annotation>
 ```
 
-Neste conjunto de dados, existe apenas uma classe de objetos, `head`, e para cada cabeça, obtém-se as coordenadas da caixa delimitadora. Pode-se analisar os ficheiros XML usando bibliotecas Python ou usar [esta biblioteca](https://pypi.org/project/pascal-voc/) para lidar diretamente com o formato PASCAL VOC.
+Neste conjunto de dados, existe apenas uma classe de objetos `head`, e para cada cabeça são fornecidas as coordenadas da caixa delimitadora. Pode analisar o XML utilizando bibliotecas Python ou utilizar [esta biblioteca](https://pypi.org/project/pascal-voc/) para trabalhar diretamente com o formato PASCAL VOC.
 
-## Treinar a Deteção de Objetos
+## Treino da deteção de objetos 
 
-Pode treinar um modelo de deteção de objetos utilizando uma das seguintes abordagens:
+Pode treinar um modelo de deteção de objetos de uma das seguintes formas:
 
-* Usar o [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) e a sua API Python para treinar programaticamente o modelo na cloud. O Custom Vision não consegue usar mais do que algumas centenas de imagens para treinar o modelo, por isso pode ser necessário limitar o conjunto de dados.
-* Usar o exemplo do [tutorial do Keras](https://keras.io/examples/vision/retinanet/) para treinar o modelo RetunaNet.
-* Usar o módulo integrado [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) no torchvision.
+* Utilizando o exemplo do [tutorial do Keras](https://keras.io/examples/vision/retinanet/) para treinar um modelo RetinaNet.
+* Utilizando o [modelo RetinaNet do torchvision](https://pytorch.org/vision/stable/models/retinanet.html).
+* Ajustando um detetor pré-treinado do torchvision, conforme descrito no [tutorial de ajuste fino da deteção de objetos do TorchVision](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). O [bloco de notas ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) mostra como carregar e executar um detetor pré-treinado.
+
+O Azure Custom Vision era outra opção na nuvem, mas a Microsoft vai descontinuá-lo em 25 de setembro de 2028. Consulte as [orientações de migração](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) se já o utiliza. As abordagens locais acima não requerem uma subscrição na nuvem.
 
 ## Conclusão
 
-A deteção de objetos é uma tarefa frequentemente necessária na indústria. Embora existam alguns serviços que podem ser usados para realizar a deteção de objetos (como o [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), é importante compreender como funciona a deteção de objetos e ser capaz de treinar os seus próprios modelos.
+A deteção de objetos é frequentemente necessária na indústria. Compreender como funciona ajuda a avaliar e a treinar modelos com os seus próprios dados.
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, tenha em atenção que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

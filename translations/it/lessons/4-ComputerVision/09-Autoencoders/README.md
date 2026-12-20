@@ -1,100 +1,106 @@
 # Autoencoder
 
-Quando si allenano le CNN, uno dei problemi è che abbiamo bisogno di molti dati etichettati. Nel caso della classificazione delle immagini, dobbiamo separare le immagini in diverse classi, il che richiede un lavoro manuale.
+Quando si addestrano le CNN, uno dei problemi è che servono molti dati etichettati. Nel caso della classificazione delle immagini, dobbiamo suddividerle in classi diverse, un lavoro manuale.
 
-## [Quiz pre-lezione](https://ff-quizzes.netlify.app/en/ai/quiz/17)
+## [Quiz prima della lezione](https://ff-quizzes.netlify.app/en/ai/quiz/17)
 
-Tuttavia, potremmo voler utilizzare dati grezzi (non etichettati) per allenare gli estrattori di caratteristiche delle CNN, il che viene chiamato **apprendimento auto-supervisionato**. Invece delle etichette, utilizzeremo le immagini di allenamento sia come input che come output della rete. L'idea principale dell'**autoencoder** è che avremo una **rete encoder** che converte l'immagine di input in uno spazio latente (**latent space**) (normalmente è solo un vettore di dimensioni ridotte), e poi una **rete decoder**, il cui obiettivo sarà ricostruire l'immagine originale.
+Tuttavia, potremmo voler usare dati grezzi (non etichettati) per addestrare gli estrattori di caratteristiche delle CNN: questo approccio si chiama **apprendimento autosupervisionato**. Invece delle etichette, useremo le immagini di training sia come input sia come output della rete. L'idea principale dell' **autoencoder** è che avremo una **rete encoder** che converte l'immagine di input in uno **spazio latente** (normalmente, è semplicemente un vettore di dimensioni ridotte), quindi la **rete decoder**, avrà l'obiettivo di ricostruire l'immagine originale.
 
-> ✅ Un [autoencoder](https://wikipedia.org/wiki/Autoencoder) è "un tipo di rete neurale artificiale utilizzata per apprendere codifiche efficienti di dati non etichettati."
+> ✅ Un [autoencoder](https://wikipedia.org/wiki/Autoencoder) è «un tipo di rete neurale artificiale usata per apprendere codifiche efficienti di dati non etichettati».
 
-Poiché stiamo allenando un autoencoder per catturare quante più informazioni possibili dall'immagine originale per una ricostruzione accurata, la rete cerca di trovare il miglior **embedding** delle immagini di input per catturarne il significato.
+Poiché addestriamo un autoencoder per acquisire quante più informazioni possibili dall'immagine originale e ricostruirla accuratamente, la rete cerca di trovare il miglior **embedding** delle immagini di input per coglierne il significato.
 
-![Diagramma AutoEncoder](../../../../../translated_images/it/autoencoder_schema.5e6fc9ad98a5eb61.webp)
+![Diagramma di un autoencoder](../../../../../translated_images/it/autoencoder_schema.5e6fc9ad98a5eb61.webp)
 
-> Immagine dal [blog di Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
+> Immagine tratta dal [blog di Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
 
-## Scenari di utilizzo degli Autoencoder
+## Scenari di utilizzo degli autoencoder
 
-Sebbene la ricostruzione delle immagini originali possa non sembrare utile di per sé, ci sono alcuni scenari in cui gli autoencoder sono particolarmente utili:
+Anche se ricostruire le immagini originali non sembra utile di per sé, ci sono alcuni scenari in cui gli autoencoder sono particolarmente utili:
 
-* **Riduzione della dimensione delle immagini per la visualizzazione** o **allenamento degli embedding delle immagini**. Di solito gli autoencoder danno risultati migliori rispetto al PCA, perché tengono conto della natura spaziale delle immagini e delle caratteristiche gerarchiche.
-* **Rimozione del rumore**, ovvero eliminare il rumore dall'immagine. Poiché il rumore trasporta molte informazioni inutili, l'autoencoder non riesce a inserirlo tutto nello spazio latente relativamente piccolo e quindi cattura solo la parte importante dell'immagine. Quando si allenano denoiser, si parte dalle immagini originali e si utilizzano immagini con rumore aggiunto artificialmente come input per l'autoencoder.
-* **Super-risoluzione**, ovvero aumentare la risoluzione delle immagini. Si parte da immagini ad alta risoluzione e si utilizza l'immagine a risoluzione inferiore come input per l'autoencoder.
-* **Modelli generativi**. Una volta allenato l'autoencoder, la parte decoder può essere utilizzata per creare nuovi oggetti partendo da vettori latenti casuali.
+* **Riduzione della dimensionalità delle immagini per visualizzarle** oppure per **addestrare embedding delle immagini**. Di solito gli autoencoder danno risultati migliori della PCA, perché tengono conto della natura spaziale delle immagini e delle caratteristiche gerarchiche.
+* **Rimozione del rumore**, ovvero, eliminazione del rumore dall'immagine. Poiché il rumore contiene molte informazioni inutili, l'autoencoder non riesce a rappresentarlo tutto in uno spazio latente relativamente piccolo e quindi acquisisce solo la parte importante dell'immagine. Per addestrare i modelli di denoising, partiamo dalle immagini originali e usiamo come input dell'autoencoder immagini a cui è stato aggiunto artificialmente del rumore.
+* **Super-risoluzione**, aumento della risoluzione delle immagini. Partiamo da immagini ad alta risoluzione e usiamo come input dell'autoencoder le stesse immagini a risoluzione inferiore.
+* **Modelli generativi**. Dopo aver addestrato l'autoencoder, la parte decoder può essere usata per creare nuovi oggetti a partire da vettori latenti casuali.
 
-## Autoencoder Variazionale (VAE)
+## Autoencoder variazionali (VAE)
 
-Gli autoencoder tradizionali riducono la dimensione dei dati di input in qualche modo, individuando le caratteristiche importanti delle immagini di input. Tuttavia, i vettori latenti spesso non hanno molto senso. In altre parole, prendendo come esempio il dataset MNIST, capire quali cifre corrispondono ai diversi vettori latenti non è un compito facile, perché vettori latenti vicini non corrispondono necessariamente alle stesse cifre.
+Gli autoencoder tradizionali riducono in qualche modo la dimensionalità dei dati di input, individuando le caratteristiche importanti delle immagini. Tuttavia, spesso i vettori latenti non hanno molto senso. In altre parole, prendendo come esempio il dataset MNIST, non è facile capire quali cifre corrispondano a vettori latenti diversi, perché vettori latenti vicini non corrispondono necessariamente alle stesse cifre.
 
-D'altra parte, per allenare modelli *generativi* è meglio avere una certa comprensione dello spazio latente. Questa idea ci porta agli **autoencoder variazionali** (VAE).
+D'altra parte, per addestrare *generativi* modelli è meglio avere una certa comprensione dello spazio latente. Questa idea ci porta agli **autoencoder variazionali** (VAE).
 
-Il VAE è un autoencoder che apprende a prevedere la *distribuzione statistica* dei parametri latenti, la cosiddetta **distribuzione latente**. Ad esempio, potremmo voler che i vettori latenti siano distribuiti normalmente con una certa media z<sub>mean</sub> e deviazione standard z<sub>sigma</sub> (sia la media che la deviazione standard sono vettori di una certa dimensionalità d). L'encoder nel VAE apprende a prevedere questi parametri, e poi il decoder prende un vettore casuale da questa distribuzione per ricostruire l'oggetto.
+Il VAE è un autoencoder che impara a prevedere una *distribuzione statistica* dei parametri latenti, la cosiddetta **distribuzione latente**. Ad esempio, potremmo volere che i vettori latenti abbiano una distribuzione normale con una media z<sub>media</sub> e una deviazione standard z<sub>sigma</sub> (sia la media sia la deviazione standard sono vettori di dimensione d). L'encoder del VAE impara a prevedere questi parametri, poi il decoder estrae un vettore casuale da questa distribuzione per ricostruire l'oggetto.
 
-Riassumendo:
+In sintesi:
 
- * Dal vettore di input, prevediamo `z_mean` e `z_log_sigma` (invece di prevedere direttamente la deviazione standard, prevediamo il suo logaritmo)
- * Campioniamo un vettore `sample` dalla distribuzione N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
- * Il decoder cerca di decodificare l'immagine originale utilizzando `sample` come vettore di input
+ * Dal vettore di input, prevediamo `z_mean` e `z_log_sigma` (invece di prevedere direttamente la deviazione standard, ne prevediamo il logaritmo)
+ * Estraiamo un vettore `sample` dalla distribuzione N(z<sub>media</sub>,exp(z<sub>log\_sigma</sub>))
+ * Il decoder cerca di decodificare l'immagine originale usando `sample` come vettore di input
 
- <img src="../../../../../translated_images/it/vae.464c465a5b6a9e25.webp" width="50%">
+ <img src="../../../../../translated_images/it/vae.464c465a5b6a9e25.webp" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
-> Immagine da [questo post sul blog](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) di Isaak Dykeman
+> Immagine tratta da [questo articolo del blog](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) di Isaak Dykeman
 
-Gli autoencoder variazionali utilizzano una funzione di perdita complessa composta da due parti:
+Gli autoencoder variazionali usano una funzione di perdita complessa composta da due parti:
 
-* **Perdita di ricostruzione** è la funzione di perdita che mostra quanto l'immagine ricostruita sia vicina al target (può essere l'Errore Quadratico Medio, o MSE). È la stessa funzione di perdita degli autoencoder normali.
-* **Perdita KL**, che garantisce che le distribuzioni delle variabili latenti rimangano vicine alla distribuzione normale. Si basa sul concetto di [divergenza di Kullback-Leibler](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) - una metrica per stimare quanto due distribuzioni statistiche siano simili.
+* **Perdita di ricostruzione** è la funzione di perdita che indica quanto un'immagine ricostruita sia vicina all'immagine target (può essere l'errore quadratico medio, o MSE). È la stessa funzione di perdita usata negli autoencoder normali.
+* **Perdita KL**, che garantisce che le distribuzioni delle variabili latenti restino vicine alla distribuzione normale. Si basa sul concetto di [divergenza di Kullback-Leibler](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) : una misura per stimare quanto siano simili due distribuzioni statistiche.
 
-Un vantaggio importante dei VAE è che permettono di generare nuove immagini relativamente facilmente, perché sappiamo da quale distribuzione campionare i vettori latenti. Ad esempio, se alleniamo un VAE con un vettore latente 2D su MNIST, possiamo poi variare i componenti del vettore latente per ottenere cifre diverse:
+Un importante vantaggio dei VAE è che permettono di generare nuove immagini con relativa facilità, perché sappiamo da quale distribuzione estrarre i vettori latenti. Ad esempio, se addestriamo un VAE con un vettore latente 2D su MNIST, possiamo poi variare le componenti del vettore latente per ottenere cifre diverse:
 
 <img alt="vaemnist" src="../../../../../translated_images/it/vaemnist.cab9e602dc08dc50.webp" width="50%"/>
 
 > Immagine di [Dmitry Soshnikov](http://soshnikov.com)
 
-Osserva come le immagini si fondono l'una nell'altra, mentre iniziamo a ottenere vettori latenti da diverse porzioni dello spazio dei parametri latenti. Possiamo anche visualizzare questo spazio in 2D:
+Osserva come le immagini si fondono tra loro quando iniziamo a estrarre vettori latenti da diverse porzioni dello spazio dei parametri latenti. Possiamo anche visualizzare questo spazio in 2D:
 
 <img alt="vaemnist cluster" src="../../../../../translated_images/it/vaemnist-diag.694315f775d5d666.webp" width="50%"/> 
 
 > Immagine di [Dmitry Soshnikov](http://soshnikov.com)
 
-## ✍️ Esercizi: Autoencoder
+## ✍️ Esercizi: autoencoder
 
-Scopri di più sugli autoencoder in questi notebook corrispondenti:
+Approfondisci gli autoencoder con questi notebook:
 
 * [Autoencoder in TensorFlow](AutoencodersTF.ipynb)
 * [Autoencoder in PyTorch](AutoEncodersPyTorch.ipynb)
 
-## Proprietà degli Autoencoder
+La sezione VAE del notebook TensorFlow usa API legacy in modalità grafo e non è compatibile con Keras 3. Per un'implementazione aggiornata, usa l'esempio [di VAE in Keras](https://keras.io/examples/generative/vae/).
 
-* **Specifici per i dati** - funzionano bene solo con il tipo di immagini su cui sono stati allenati. Ad esempio, se alleniamo una rete di super-risoluzione sui fiori, non funzionerà bene sui ritratti. Questo perché la rete può produrre immagini ad alta risoluzione prendendo dettagli fini dalle caratteristiche apprese dal dataset di allenamento.
-* **Lossy** - l'immagine ricostruita non è identica all'immagine originale. La natura della perdita è definita dalla *funzione di perdita* utilizzata durante l'allenamento.
-* Funziona su **dati non etichettati**
+## Proprietà degli autoencoder
 
-## [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ai/quiz/18)
+* **Specifici per i dati** : funzionano bene solo con il tipo di immagini su cui sono stati addestrati. Ad esempio, se addestriamo una rete di super-risoluzione sui fiori, non funzionerà bene sui ritratti. Questo perché la rete può aumentare la risoluzione di un'immagine ricavando i dettagli più fini dalle caratteristiche apprese dal dataset di training.
+* **Con perdita** : l'immagine ricostruita non è uguale a quella originale. La natura della perdita è definita dalla *funzione di perdita* usata durante l'addestramento
+* Funzionano con dati **non etichettati**
+
+## [Quiz dopo la lezione](https://ff-quizzes.netlify.app/en/ai/quiz/18)
 
 ## Conclusione
 
-In questa lezione, hai imparato i vari tipi di autoencoder disponibili per lo scienziato AI. Hai imparato come costruirli e come usarli per ricostruire immagini. Hai anche imparato il VAE e come usarlo per generare nuove immagini.
+In questa lezione hai scoperto i vari tipi di autoencoder a disposizione di chi lavora nel campo dell'IA. Hai imparato a costruirli e a usarli per ricostruire immagini. Hai anche imparato a conoscere i VAE e a usarli per generare nuove immagini.
 
 ## 🚀 Sfida
 
-In questa lezione, hai imparato a utilizzare gli autoencoder per le immagini. Ma possono essere utilizzati anche per la musica! Dai un'occhiata al progetto Magenta [MusicVAE](https://magenta.tensorflow.org/music-vae), che utilizza gli autoencoder per apprendere a ricostruire la musica. Fai alcuni [esperimenti](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) con questa libreria per vedere cosa puoi creare.
+In questa lezione hai imparato a usare gli autoencoder per le immagini. Ma possono essere usati anche per la musica! Scopri il progetto Magenta [MusicVAE](https://magenta.tensorflow.org/music-vae) , che usa gli autoencoder per imparare a ricostruire la musica. Fai alcuni [esperimenti](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) con questa libreria per vedere cosa riesci a creare.
 
-## [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ai/quiz/16)
+## [Quiz dopo la lezione](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Revisione & Studio Autonomo
+## Ripasso e studio autonomo
 
-Per riferimento, leggi di più sugli autoencoder in queste risorse:
+Per approfondire, leggi altre informazioni sugli autoencoder in queste risorse:
 
-* [Costruire Autoencoder in Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
-* [Post sul blog di NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
-* [Autoencoder Variazionali Spiegati](https://kvfrans.com/variational-autoencoders-explained/)
-* [Autoencoder Variazionali Condizionali](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
+* [Creare autoencoder in Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
+* [Articolo del blog di NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
+* [Spiegazione degli autoencoder variazionali](https://kvfrans.com/variational-autoencoders-explained/)
+* [Autoencoder variazionali condizionali](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
 
 ## Compito
 
-Alla fine di [questo notebook con TensorFlow](AutoencodersTF.ipynb), troverai un 'task' - usalo come tuo compito.
+Alla fine di [questo notebook con TensorFlow](AutoencodersTF.ipynb)troverai un «task»: usalo come compito.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

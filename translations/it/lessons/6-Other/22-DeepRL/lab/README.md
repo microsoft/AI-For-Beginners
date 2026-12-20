@@ -1,22 +1,34 @@
-# Addestrare Mountain Car a Fuggire
+# Addestrare Mountain Car a fuggire
 
-Compito del laboratorio tratto da [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Esercitazione di laboratorio dal [Curriculum AI per principianti](https://github.com/microsoft/ai-for-beginners).
 
-## Obiettivo
+## Attività
 
-Il tuo obiettivo è addestrare l'agente RL a controllare [Mountain Car](https://www.gymlibrary.ml/environments/classic_control/mountain_car/) nell'ambiente OpenAI.
+Il tuo obiettivo è addestrare un agente RL a controllare [Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/) in Gymnasium.
 
-## L'Ambiente
+<img alt="Mountain Car" src="../../../../../../translated_images/it/mountaincar.f7b7a7f6d4f9933b.webp" width="300"/>
 
-L'ambiente Mountain Car consiste in un'auto intrappolata in una valle. Il tuo obiettivo è saltare fuori dalla valle e raggiungere la bandiera. Le azioni che puoi compiere sono accelerare a sinistra, a destra o non fare nulla. Puoi osservare la posizione dell'auto lungo l'asse x e la velocità.
+## L’ambiente
 
-## Notebook di Partenza
+Mountain Car consiste in un’auto intrappolata in una valle. L’obiettivo è raggiungere la bandiera sulla collina a destra. Le azioni consistono nell’accelerare verso sinistra, accelerare verso destra o non accelerare. Le osservazioni sono la posizione e la velocità. Ogni passo ha una ricompensa di -1; un episodio termina al raggiungimento dell’obiettivo oppure viene troncato allo scadere del tempo limite.
 
-Inizia il laboratorio aprendo [MountainCar.ipynb](../../../../../../lessons/6-Other/22-DeepRL/lab/MountainCar.ipynb)
+## Notebook iniziale
+
+Inizia il laboratorio aprendo [MountainCar.ipynb](MountainCar.ipynb)
+
+## Cosa fare
+
+Adatta il codice di CartPole della lezione a Mountain Car. Gymnasium fornisce a ogni ambiente la stessa interfaccia, ma il tuo algoritmo deve comunque adattarsi alle osservazioni, alle azioni, alle ricompense e alle condizioni di terminazione di ciascun ambiente. Mountain Car ha due osservazioni (posizione e velocità) e tre azioni, e le sue ricompense differiscono da quelle di CartPole.
+
+Al termine, prova la tua policy addestrata in molti episodi distinti e confrontala con la baseline casuale del notebook. Annota i seed e le impostazioni, così che altri possano ripetere la tua esecuzione.
 
 ## Conclusione
 
-Durante questo laboratorio dovresti imparare che adattare gli algoritmi RL a un nuovo ambiente è spesso piuttosto semplice, poiché OpenAI Gym ha la stessa interfaccia per tutti gli ambienti, e gli algoritmi in quanto tali non dipendono in gran parte dalla natura dell'ambiente. Puoi persino ristrutturare il codice Python in modo da passare qualsiasi ambiente all'algoritmo RL come parametro.
+Gymnasium fornisce a ogni ambiente la stessa interfaccia, quindi provare un algoritmo RL in un nuovo ambiente è spesso semplice. Devi comunque verificare che l’algoritmo sia adatto alle osservazioni, alle azioni e alle ricompense dell’ambiente.
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche potrebbero contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

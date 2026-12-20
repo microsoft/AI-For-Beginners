@@ -1,161 +1,163 @@
 # Introdução à IA
 
-![Resumo do conteúdo de Introdução à IA em um desenho](../../../../translated_images/pt-PT/ai-intro.bf28d1ac4235881c.webp)
+![Resumo da introdução à IA em forma de desenho](../../../../translated_images/pt-PT/ai-intro.bf28d1ac4235881c.webp)
 
-> Sketchnote por [Tomomi Imura](https://twitter.com/girlie_mac)
+> Esquema visual por [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ai/quiz/1)
 
-**Inteligência Artificial** é uma disciplina científica fascinante que estuda como podemos fazer com que os computadores exibam comportamentos inteligentes, ou seja, realizem aquelas coisas em que os seres humanos são bons.
+**Inteligência Artificial** (abreviada como IA) é uma disciplina científica fascinante que estuda como podemos fazer com que os computadores exibam comportamentos inteligentes, por exemplo, executem tarefas em que os seres humanos são bons.
 
-Originalmente, os computadores foram inventados por [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) para operar com números seguindo um procedimento bem definido - um algoritmo. Os computadores modernos, embora significativamente mais avançados do que o modelo original proposto no século XIX, ainda seguem a mesma ideia de cálculos controlados. Assim, é possível programar um computador para fazer algo se soubermos a sequência exata de passos necessários para alcançar o objetivo.
+Originalmente, os computadores foram inventados por [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) para operar com números seguindo um procedimento bem definido — um algoritmo. Os computadores modernos, apesar de serem significativamente mais avançados do que o modelo original proposto no século XIX, continuam a seguir a mesma ideia de cálculos controlados. Assim, é possível programar um computador para fazer algo se conhecermos a sequência exata de passos que temos de executar para atingir o objetivo.
 
-![Foto de uma pessoa](../../../../translated_images/pt-PT/dsh_age.d212a30d4e54fb5f.webp)
+![Fotografia de uma pessoa](../../../../translated_images/pt-PT/dsh_age.d212a30d4e54fb5f.webp)
 
-> Foto por [Vickie Soshnikova](http://twitter.com/vickievalerie)
+> Fotografia de [Vickie Soshnikova](http://twitter.com/vickievalerie)
 
-> ✅ Definir a idade de uma pessoa a partir de sua fotografia é uma tarefa que não pode ser explicitamente programada, porque não sabemos como chegamos a um número na nossa cabeça ao fazer isso.
+> ✅ É difícil expressar a estimativa da idade de uma pessoa a partir de uma fotografia como um conjunto completo de regras explícitas. Uma estimativa pode estar errada ou ser enviesada, pelo que não deve ser tratada como a idade confirmada de uma pessoa.
 
 ---
 
-Existem algumas tarefas, no entanto, que não sabemos explicitamente como resolver. Considere determinar a idade de uma pessoa a partir de sua fotografia. De alguma forma, aprendemos a fazer isso porque vimos muitos exemplos de pessoas de diferentes idades, mas não conseguimos explicar explicitamente como fazemos isso, nem podemos programar o computador para fazê-lo. Este é exatamente o tipo de tarefa que interessa à **Inteligência Artificial** (IA).
+No entanto, há tarefas para as quais é difícil escrever regras completas. Pensemos na estimativa da idade de uma pessoa a partir de uma fotografia. Em vez de escrever as regras à mão, um computador pode aprender com muitas fotografias acompanhadas da idade correta. Esta abordagem chama-se **aprendizagem automática**, e irá conhecê-la mais à frente nesta lição. Ainda assim, as estimativas podem ser imprecisas.
 
-✅ Pense em algumas tarefas que você poderia delegar a um computador e que se beneficiariam da IA. Considere os campos de finanças, medicina e artes - como esses campos estão se beneficiando hoje da IA?
+✅ Pense em algumas tarefas que poderia delegar num computador e que beneficiariam da IA. Pense nas áreas das finanças, da medicina e das artes: de que forma estão estas áreas a beneficiar da IA atualmente?
 
-## IA Fraca vs. IA Forte
+## IA fraca vs. IA forte
 
-IA Fraca | IA Forte
+IA fraca | IA forte
 ---------------------------------------|-------------------------------------
-IA Fraca refere-se a sistemas de IA projetados e treinados para uma tarefa específica ou um conjunto limitado de tarefas.|IA Forte, ou Inteligência Artificial Geral (AGI), refere-se a sistemas de IA com inteligência e compreensão ao nível humano.
-Esses sistemas de IA não são geralmente inteligentes; eles se destacam em realizar uma tarefa predefinida, mas não possuem verdadeira compreensão ou consciência.|Esses sistemas de IA têm a capacidade de realizar qualquer tarefa intelectual que um ser humano pode fazer, adaptar-se a diferentes domínios e possuir uma forma de consciência ou autoconsciência.
-Exemplos de IA fraca incluem assistentes virtuais como Siri ou Alexa, algoritmos de recomendação usados por serviços de streaming e chatbots projetados para tarefas específicas de atendimento ao cliente.|Alcançar a IA Forte é um objetivo de longo prazo da pesquisa em IA e exigiria o desenvolvimento de sistemas de IA que possam raciocinar, aprender, compreender e se adaptar a uma ampla gama de tarefas e contextos.
-IA Fraca é altamente especializada e não possui habilidades cognitivas semelhantes às humanas ou capacidades gerais de resolução de problemas além de seu domínio limitado.|IA Forte é atualmente um conceito teórico, e nenhum sistema de IA atingiu esse nível de inteligência geral.
+A IA fraca refere-se a sistemas de IA concebidos e treinados para uma tarefa específica ou um conjunto restrito de tarefas.|A IA forte, ou Inteligência Artificial Geral (AGI), refere-se a sistemas de IA com inteligência e compreensão ao nível humano.
+Estes sistemas de IA conseguem executar as tarefas para as quais foram concebidos ou treinados, muitas vezes muito bem, mas isso, por si só, não demonstra uma inteligência geral ao nível humano.|As definições variam, mas a AGI refere-se geralmente à capacidade de aprender e executar uma vasta gama de tarefas intelectuais. A consciência é uma questão distinta e debatida, e não um requisito consensual.
+Entre os exemplos de IA fraca contam-se assistentes virtuais como a Siri ou a Alexa, algoritmos de recomendação utilizados por serviços de streaming e chatbots concebidos para tarefas específicas de atendimento ao cliente.|Alcançar a IA forte é um objetivo a longo prazo da investigação em IA e exigiria o desenvolvimento de sistemas de IA capazes de raciocinar, aprender, compreender e adaptar-se a uma vasta gama de tarefas e contextos.
+A IA fraca é altamente especializada e não possui capacidades cognitivas semelhantes às humanas nem capacidades gerais de resolução de problemas para além do seu domínio restrito.|A IA forte é atualmente um conceito teórico e nenhum sistema de IA atingiu este nível de inteligência geral.
 
 Para mais informações, consulte **[Inteligência Artificial Geral](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
+## A definição de inteligência e o Teste de Turing
 
-## A Definição de Inteligência e o Teste de Turing
+Um dos problemas relacionados com o termo **[inteligência](https://en.wikipedia.org/wiki/Intelligence)** é não haver uma definição clara deste termo. Pode argumentar-se que a inteligência está relacionada com o **pensamento abstrato**, ou com a **autoconsciência**, mas não conseguimos defini-la corretamente.
 
-Um dos problemas ao lidar com o termo **[Inteligência](https://en.wikipedia.org/wiki/Intelligence)** é que não há uma definição clara para este termo. Pode-se argumentar que inteligência está conectada ao **pensamento abstrato** ou à **autoconsciência**, mas não conseguimos defini-la adequadamente.
+![Fotografia de um gato](../../../../translated_images/pt-PT/photo-cat.8c8e8fb760ffe457.webp)
 
-![Foto de um gato](../../../../translated_images/pt-PT/photo-cat.8c8e8fb760ffe457.webp)
+> [Fotografia](https://unsplash.com/photos/75715CVEJhI) de [Amber Kipp](https://unsplash.com/@sadmax) no Unsplash
 
-> [Foto](https://unsplash.com/photos/75715CVEJhI) por [Amber Kipp](https://unsplash.com/@sadmax) do Unsplash
+Para perceber a ambiguidade do termo *inteligência*, tente responder a esta pergunta: «Um gato é inteligente?». Pessoas diferentes tendem a dar respostas diferentes, pois não existe um teste universalmente aceite que prove se a afirmação é verdadeira ou não. E, se acha que existe, experimente submeter o seu gato a um teste de QI...
 
-Para ver a ambiguidade do termo *inteligência*, tente responder à pergunta: "Um gato é inteligente?". Pessoas diferentes tendem a dar respostas diferentes a essa pergunta, já que não há um teste universalmente aceito para provar se a afirmação é verdadeira ou não. E se você acha que há - tente aplicar um teste de QI ao seu gato...
-
-✅ Pense por um minuto sobre como você define inteligência. Um corvo que consegue resolver um labirinto para alcançar comida é inteligente? Uma criança é inteligente?
+✅ Pense durante um minuto na forma como define inteligência. Um corvo que consegue resolver um labirinto e chegar a alguma comida é inteligente? E uma criança?
 
 ---
 
-Ao falar sobre AGI, precisamos ter alguma forma de dizer se criamos um sistema verdadeiramente inteligente. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) propôs uma maneira chamada **[Teste de Turing](https://en.wikipedia.org/wiki/Turing_test)**, que também funciona como uma definição de inteligência. O teste compara um sistema dado com algo inerentemente inteligente - um ser humano real, e como qualquer comparação automática pode ser burlada por um programa de computador, usamos um interrogador humano. Assim, se um ser humano não conseguir distinguir entre uma pessoa real e um sistema de computador em um diálogo baseado em texto - o sistema é considerado inteligente.
+Ao discutir a AGI, os investigadores ponderam como avaliar as capacidades de um sistema. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) propôs um jogo da imitação, hoje geralmente chamado **[Teste de Turing](https://en.wikipedia.org/wiki/Turing_test)**. Numa das versões, um juiz humano conversa por texto para tentar distinguir um computador de uma pessoa. O resultado mede o desempenho nesse contexto; por si só, não demonstra inteligência geral nem consciência.
 
-> Um chatbot chamado [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), desenvolvido em São Petersburgo, chegou perto de passar no Teste de Turing em 2014 usando um truque de personalidade inteligente. Ele anunciou desde o início que era um menino ucraniano de 13 anos, o que explicaria a falta de conhecimento e algumas discrepâncias no texto. O bot convenceu 30% dos juízes de que era humano após um diálogo de 5 minutos, uma métrica que Turing acreditava que uma máquina seria capaz de passar até 2000. No entanto, deve-se entender que isso não indica que criamos um sistema inteligente ou que um sistema de computador enganou o interrogador humano - o sistema não enganou os humanos, mas sim os criadores do bot!
+> Um chatbot chamado [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), desenvolvido em São Petersburgo, esteve perto de passar o Teste de Turing em 2014, recorrendo a um engenhoso truque de personalidade. Anunciava logo de início que era um rapaz ucraniano de 13 anos, o que explicaria a falta de conhecimentos e algumas incoerências no texto. O bot convenceu 30% dos juízes de que era humano após um diálogo de 5 minutos, uma métrica que Turing acreditava que uma máquina conseguiria superar até ao ano 2000. No entanto, é importante compreender que isto não indica que tenhamos criado um sistema inteligente, nem que um sistema informático tenha enganado o interrogador humano: o sistema não enganou as pessoas; foram antes os criadores do bot que o fizeram!
 
-✅ Alguma vez você já foi enganado por um chatbot pensando que estava falando com um humano? Como ele te convenceu?
+✅ Alguma vez foi levado por um chatbot a pensar que estava a falar com um ser humano? Como é que o convenceu?
 
-## Diferentes Abordagens para IA
+## Diferentes abordagens à IA
 
-Se quisermos que um computador se comporte como um humano, precisamos de alguma forma modelar dentro do computador nossa maneira de pensar. Consequentemente, precisamos tentar entender o que torna um ser humano inteligente.
+Se quisermos que um computador se comporte como um ser humano, temos de modelar de alguma forma, dentro do computador, a nossa maneira de pensar. Por conseguinte, temos de tentar compreender o que torna um ser humano inteligente.
 
-> Para ser capaz de programar inteligência em uma máquina, precisamos entender como funcionam nossos próprios processos de tomada de decisão. Se você fizer um pouco de autoanálise, perceberá que há alguns processos que acontecem subconscientemente – por exemplo, conseguimos distinguir um gato de um cão sem pensar nisso - enquanto outros envolvem raciocínio.
+> Para conseguirmos programar inteligência numa máquina, temos de compreender como funcionam os nossos próprios processos de tomada de decisão. Se fizer um pouco de introspeção, perceberá que alguns processos ocorrem subconscientemente — por exemplo, conseguimos distinguir um gato de um cão sem pensar nisso —, enquanto outros envolvem raciocínio.
 
-Existem duas abordagens possíveis para este problema:
+Há duas abordagens possíveis para este problema:
 
-Abordagem de Cima para Baixo (Raciocínio Simbólico) | Abordagem de Baixo para Cima (Redes Neurais)
+Abordagem descendente (Raciocínio simbólico) | Abordagem ascendente (Redes neuronais)
 ---------------------------------------|-------------------------------------
-Uma abordagem de cima para baixo modela a maneira como uma pessoa raciocina para resolver um problema. Envolve extrair **conhecimento** de um ser humano e representá-lo em uma forma legível por computador. Também precisamos desenvolver uma maneira de modelar o **raciocínio** dentro de um computador. | Uma abordagem de baixo para cima modela a estrutura do cérebro humano, consistindo em um grande número de unidades simples chamadas **neurónios**. Cada neurónio age como uma média ponderada de suas entradas, e podemos treinar uma rede de neurónios para resolver problemas úteis fornecendo **dados de treino**.
+Uma abordagem descendente modela a forma como uma pessoa raciocina para resolver um problema. Envolve extrair **conhecimento** de um ser humano e representá-lo num formato legível por computador. Também temos de desenvolver uma forma de modelar o **raciocínio** dentro de um computador. | Uma abordagem ascendente modela a estrutura do cérebro humano, constituído por um enorme número de unidades simples chamadas **neurónios**. Cada neurónio funciona como uma média ponderada das suas entradas e podemos treinar uma rede de neurónios para resolver problemas úteis, fornecendo-lhe **dados de treino**.
 
-Existem também outras abordagens possíveis para inteligência:
+Existem ainda outras abordagens possíveis à inteligência:
 
-* Uma abordagem **Emergente**, **Sinergética** ou **multiagente** baseia-se no fato de que comportamentos inteligentes complexos podem ser obtidos pela interação de um grande número de agentes simples. De acordo com a [cibernética evolutiva](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics), a inteligência pode *emergir* de comportamentos mais simples e reativos no processo de *transição de metasistema*.
+* Uma abordagem **emergente**, **sinergética** ou **multiagente** baseia-se no facto de que se pode obter um comportamento inteligente complexo através da interação de um grande número de agentes simples. Segundo a [cibernética evolutiva](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics), a inteligência pode *emergir* de comportamentos mais simples e reativos, no processo de *transição metasistémica*.
 
-* Uma abordagem **Evolutiva**, ou **algoritmo genético**, é um processo de otimização baseado nos princípios da evolução.
+* Uma abordagem **evolutiva**, ou um **algoritmo genético** é um processo de otimização baseado nos princípios da evolução.
 
-Consideraremos essas abordagens mais tarde no curso, mas agora vamos nos concentrar em duas direções principais: de cima para baixo e de baixo para cima.
+Iremos abordar estas abordagens mais à frente no curso, mas, por agora, vamos concentrar-nos em duas direções principais: descendente e ascendente.
 
-### A Abordagem de Cima para Baixo
+### A abordagem descendente
 
-Na abordagem **de cima para baixo**, tentamos modelar nosso raciocínio. Como podemos seguir nossos pensamentos ao raciocinar, podemos tentar formalizar esse processo e programá-lo dentro do computador. Isso é chamado de **raciocínio simbólico**.
+Numa **abordagem descendente**, tentamos modelar o nosso raciocínio. Como conseguimos acompanhar os nossos pensamentos quando raciocinamos, podemos tentar formalizar este processo e programá-lo no computador. A isto chama-se **raciocínio simbólico**.
 
-As pessoas tendem a ter algumas regras em sua mente que orientam seus processos de tomada de decisão. Por exemplo, quando um médico está diagnosticando um paciente, ele ou ela pode perceber que a pessoa tem febre e, portanto, pode haver alguma inflamação ocorrendo no corpo. Ao aplicar um grande conjunto de regras a um problema específico, o médico pode ser capaz de chegar ao diagnóstico final.
+As pessoas tendem a ter regras na cabeça que orientam os seus processos de tomada de decisão. Por exemplo, ao diagnosticar um paciente, um médico pode verificar que a pessoa tem febre e, por isso, poderá haver uma inflamação no organismo. Ao aplicar um grande conjunto de regras a um problema específico, um médico poderá chegar a um diagnóstico final.
 
-Essa abordagem depende muito da **representação de conhecimento** e do **raciocínio**. Extrair conhecimento de um especialista humano pode ser a parte mais difícil, porque um médico, em muitos casos, não saberia exatamente por que está chegando a um diagnóstico específico. Às vezes, a solução simplesmente surge em sua mente sem pensar explicitamente. Algumas tarefas, como determinar a idade de uma pessoa a partir de uma fotografia, não podem ser reduzidas à manipulação de conhecimento.
+Esta abordagem depende fortemente da **representação do conhecimento** e do **raciocínio**. A extração de conhecimento de um especialista humano pode ser difícil, porque as pessoas nem sempre conseguem explicar cada etapa de uma decisão. Em tarefas como estimar a idade a partir de uma fotografia, pode ser especialmente difícil escrever um conjunto de regras completo e fiável.
 
-### Abordagem de Baixo para Cima
+### Abordagem ascendente
 
-Alternativamente, podemos tentar modelar os elementos mais simples dentro do nosso cérebro – um neurónio. Podemos construir uma chamada **rede neural artificial** dentro de um computador e, em seguida, tentar ensiná-la a resolver problemas fornecendo exemplos. Esse processo é semelhante à forma como um recém-nascido aprende sobre seu ambiente ao fazer observações.
+Em alternativa, podemos tentar modelar os elementos mais simples do nosso cérebro: um neurónio. Podemos construir aquilo a que se chama uma **rede neuronal artificial** dentro de um computador e, em seguida, tentar ensiná-lo a resolver problemas, fornecendo-lhe exemplos. Este processo é semelhante à forma como um bebé aprende sobre o que o rodeia através da observação.
 
-✅ Faça uma pequena pesquisa sobre como os bebés aprendem. Quais são os elementos básicos do cérebro de um bebé?
+✅ Pesquise um pouco sobre a forma como os bebés aprendem. Quais são os elementos básicos do cérebro de um bebé?
 
-> | E o ML?         |      |
+> | E a aprendizagem automática?         |      |
 > |--------------|-----------|
-> | Parte da Inteligência Artificial que se baseia no computador aprendendo a resolver um problema com base em alguns dados é chamada de **Machine Learning**. Não consideraremos o aprendizado de máquina clássico neste curso - recomendamos o currículo separado [Machine Learning para Iniciantes](http://aka.ms/ml-beginners). |   ![ML para Iniciantes](../../../../translated_images/pt-PT/ml-for-beginners.9e4fed176fd5817d.webp)    |
+> | A parte da Inteligência Artificial que se baseia na aprendizagem por computador para resolver um problema a partir de dados chama-se **Aprendizagem automática**. Não iremos abordar a aprendizagem automática clássica neste curso — recomendamos antes um programa de estudos separado: [Aprendizagem automática para principiantes](http://aka.ms/ml-beginners) . |   ![Aprendizagem automática para principiantes](../../../../translated_images/pt-PT/ml-for-beginners.9e4fed176fd5817d.webp)    |
 
-## Um Breve Histórico da IA
+## Breve história da IA
 
-A Inteligência Artificial começou como um campo no meio do século XX. Inicialmente, o raciocínio simbólico era a abordagem predominante, e isso levou a uma série de sucessos importantes, como sistemas especialistas – programas de computador que eram capazes de agir como especialistas em alguns domínios de problemas limitados. No entanto, logo ficou claro que essa abordagem não escala bem. Extrair o conhecimento de um especialista, representá-lo em um computador e manter essa base de conhecimento precisa acaba sendo uma tarefa muito complexa e cara demais para ser prática em muitos casos. Isso levou ao chamado [Inverno da IA](https://en.wikipedia.org/wiki/AI_winter) na década de 1970.
+A Inteligência Artificial surgiu como área de estudo em meados do século XX. Inicialmente, o raciocínio simbólico era uma abordagem predominante e levou a vários êxitos importantes, como os sistemas periciais — programas informáticos capazes de atuar como especialistas em domínios problemáticos limitados. No entanto, depressa se tornou claro que esta abordagem não era facilmente escalável. Extrair o conhecimento de um especialista, representá-lo num computador e manter essa base de conhecimento atualizada revelou-se uma tarefa muito complexa e demasiado dispendiosa para ser prática em muitos casos. Isto levou ao chamado [inverno da IA](https://en.wikipedia.org/wiki/AI_winter) na década de 1970.
 
-<img alt="Breve Histórico da IA" src="../../../../translated_images/pt-PT/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
+<img alt="Brief History of AI" src="../../../../translated_images/pt-PT/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
 
-> Imagem por [Dmitry Soshnikov](http://soshnikov.com)
+> Imagem de [Dmitry Soshnikov](http://soshnikov.com)
 
-Com o passar do tempo, os recursos computacionais tornaram-se mais baratos e mais dados ficaram disponíveis, então as abordagens de redes neurais começaram a demonstrar grande desempenho ao competir com seres humanos em muitas áreas, como visão computacional ou compreensão de fala. Na última década, o termo Inteligência Artificial tem sido usado principalmente como sinônimo de Redes Neurais, porque a maioria dos sucessos da IA que ouvimos falar são baseados nelas.
+Com o passar do tempo, os recursos informáticos tornaram-se mais baratos e passaram a estar disponíveis mais dados, pelo que as abordagens baseadas em redes neuronais começaram a demonstrar um desempenho notável em comparação com os seres humanos em muitas áreas, como a visão por computador e a compreensão da fala. Na última década, o termo Inteligência Artificial tem sido usado sobretudo como sinónimo de redes neuronais, porque muitos dos êxitos da IA de que ouvimos falar se baseiam nelas.
 
-Podemos observar como as abordagens mudaram, por exemplo, na criação de um programa de computador para jogar xadrez:
+Podemos observar a mudança de abordagens, por exemplo, na criação de um programa informático para jogar xadrez:
 
-* Os primeiros programas de xadrez eram baseados em busca – um programa tentava explicitamente estimar os possíveis movimentos de um oponente para um determinado número de próximos movimentos e selecionava um movimento ótimo com base na posição ideal que poderia ser alcançada em alguns movimentos. Isso levou ao desenvolvimento do chamado algoritmo de busca [alpha-beta pruning](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning).
-* Estratégias de busca funcionam bem no final do jogo, onde o espaço de busca é limitado por um pequeno número de movimentos possíveis. No entanto, no início do jogo, o espaço de busca é enorme, e o algoritmo pode ser melhorado aprendendo com partidas existentes entre jogadores humanos. Experimentos subsequentes empregaram o chamado [raciocínio baseado em casos](https://en.wikipedia.org/wiki/Case-based_reasoning), onde o programa procurava casos na base de conhecimento muito semelhantes à posição atual no jogo.
-* Programas modernos que vencem jogadores humanos são baseados em redes neurais e [aprendizado por reforço](https://en.wikipedia.org/wiki/Reinforcement_learning), onde os programas aprendem a jogar exclusivamente jogando contra si mesmos por muito tempo e aprendendo com seus próprios erros – muito parecido com o que os seres humanos fazem ao aprender a jogar xadrez. No entanto, um programa de computador pode jogar muito mais partidas em muito menos tempo e, assim, aprender muito mais rápido.
+* Os primeiros programas de xadrez baseavam-se na pesquisa: o programa tentava explicitamente estimar as jogadas possíveis de um adversário para um determinado número de jogadas seguintes e selecionava uma jogada ótima com base na posição mais favorável que se poderia alcançar em poucas jogadas. Isto levou ao desenvolvimento do chamado algoritmo de pesquisa [com poda alfa-beta](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) .
+* As estratégias de pesquisa funcionam bem no final do jogo, quando o espaço de pesquisa é limitado por um pequeno número de jogadas possíveis. No entanto, no início do jogo, o espaço de pesquisa é enorme e o algoritmo pode ser melhorado aprendendo com partidas entre jogadores humanos. As experiências seguintes recorreram ao chamado [raciocínio baseado em casos](https://en.wikipedia.org/wiki/Case-based_reasoning), em que o programa procurava na base de conhecimento casos muito semelhantes à posição atual do jogo.
+* Os programas modernos que vencem jogadores humanos baseiam-se em redes neuronais e na [aprendizagem por reforço](https://en.wikipedia.org/wiki/Reinforcement_learning), em que os programas aprendem a jogar jogando durante muito tempo contra si próprios e aprendendo com os seus erros — tal como os seres humanos aprendem a jogar xadrez. No entanto, um programa informático consegue jogar muito mais partidas em muito menos tempo e, por isso, pode aprender muito mais depressa.
 
-✅ Faça uma pequena pesquisa sobre outros jogos que foram jogados por IA.
+✅ Pesquise um pouco sobre outros jogos que tenham sido jogados por IA.
 
-Da mesma forma, podemos ver como a abordagem para criar “programas falantes” (que podem passar no Teste de Turing) mudou:
+De forma semelhante, podemos observar como mudou a abordagem à criação de «programas falantes» (que possam passar no Teste de Turing) :
 
-* Programas iniciais desse tipo, como [Eliza](https://en.wikipedia.org/wiki/ELIZA), eram baseados em regras gramaticais muito simples e na reformulação da frase de entrada em uma pergunta.
-* Assistentes modernos, como Cortana, Siri ou Google Assistant, são todos sistemas híbridos que usam redes neurais para converter fala em texto e reconhecer nossa intenção, e depois empregam algum raciocínio ou algoritmos explícitos para realizar as ações necessárias.
-* No futuro, podemos esperar um modelo completamente baseado em redes neurais para lidar com diálogos por conta própria. As recentes redes neurais da família GPT e [Turing-NLG](https://www.microsoft.com/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft) mostram grande sucesso nisso.
+* Os primeiros programas deste tipo, como o [Eliza](https://en.wikipedia.org/wiki/ELIZA), baseavam-se em regras gramaticais muito simples e na reformulação da frase de entrada sob a forma de uma pergunta.
+* Os assistentes de voz, como a Siri ou a Alexa, são sistemas híbridos. Utilizam redes neuronais para converter a fala em texto e reconhecer a nossa intenção e, em seguida, recorrem a algum raciocínio ou a algoritmos explícitos para executar as ações necessárias. Os produtos nesta área evoluem rapidamente: a Microsoft descontinuou a Cortana em 2023 e 2024, e a Google começou a substituir o Google Assistant pelo Gemini nos telemóveis em setembro de 2026.
+* Os grandes modelos de linguagem modernos conseguem gerar diálogos sobre muitos temas. As aplicações podem combiná-los com ferramentas ou outros componentes, mas as respostas fluentes podem continuar a estar incorretas.
 
-<img alt="a evolução do Teste de Turing" src="../../../../translated_images/pt-PT/turing-test-evol.4184696701293ead.webp" width="70%"/>
-> Imagem de Dmitry Soshnikov, [foto](https://unsplash.com/photos/r8LmVbUKgns) de [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
+<img alt="the Turing test's evolution" src="../../../../translated_images/pt-PT/turing-test-evol.4184696701293ead.webp" width="70%"/>
 
-## Investigação Recente em IA
+> Imagem de Dmitry Soshnikov, [fotografia](https://unsplash.com/photos/r8LmVbUKgns) de [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
 
-O grande crescimento recente na investigação sobre redes neurais começou por volta de 2010, quando grandes conjuntos de dados públicos começaram a estar disponíveis. Uma enorme coleção de imagens chamada [ImageNet](https://en.wikipedia.org/wiki/ImageNet), que contém cerca de 14 milhões de imagens anotadas, deu origem ao [ImageNet Large Scale Visual Recognition Challenge](https://image-net.org/challenges/LSVRC/).
+## Investigação recente em IA
+
+O enorme crescimento recente da investigação em redes neuronais começou por volta de 2010, quando começaram a ficar disponíveis grandes conjuntos de dados públicos. Uma enorme coleção de imagens chamada [ImageNet](https://en.wikipedia.org/wiki/ImageNet), que contém cerca de 14 milhões de imagens anotadas, deu origem ao [Desafio de reconhecimento visual em larga escala ImageNet](https://image-net.org/challenges/LSVRC/).
 
 ![Precisão do ILSVRC](../../../../lessons/1-Intro/images/ilsvrc.gif)
 
 > Imagem de [Dmitry Soshnikov](http://soshnikov.com)
 
-Em 2012, as [Redes Neurais Convolucionais](../4-ComputerVision/07-ConvNets/README.md) foram usadas pela primeira vez na classificação de imagens, o que levou a uma queda significativa nos erros de classificação (de quase 30% para 16,4%). Em 2015, a arquitetura ResNet da Microsoft Research [alcançou precisão ao nível humano](https://doi.org/10.1109/ICCV.2015.123).
+Em 2012, [o AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) demonstrou a eficácia das redes neuronais [convolucionais profundas](../4-ComputerVision/07-ConvNets/README.md) na classificação de imagens no ImageNet. As CNN já eram utilizadas na classificação de imagens antes de 2012. Em 2015, a arquitetura ResNet alcançou uma melhoria adicional no benchmark de classificação de imagens do ImageNet ([artigo sobre o ResNet](https://doi.org/10.1109/CVPR.2016.90)).
 
-Desde então, as Redes Neurais demonstraram um comportamento muito bem-sucedido em várias tarefas:
+Desde então, as redes neuronais demonstraram resultados muito bons em muitas tarefas:
 
 ---
 
-Ano | Paridade Humana alcançada
+Ano | Comparações de benchmark publicadas com seres humanos
 -----|--------
-2015 | [Classificação de Imagens](https://doi.org/10.1109/ICCV.2015.123)
-2016 | [Reconhecimento de Fala Conversacional](https://arxiv.org/abs/1610.05256)
-2018 | [Tradução Automática de Máquinas](https://arxiv.org/abs/1803.05567) (Chinês para Inglês)
-2020 | [Legenda de Imagens](https://arxiv.org/abs/2009.13682)
+2015 | [Classificação de imagens](https://doi.org/10.1109/ICCV.2015.123)
+2016 | [Reconhecimento automático de fala conversacional](https://arxiv.org/abs/1610.05256)
+2018 | [Tradução automática](https://arxiv.org/abs/1803.05567) (do chinês para o inglês)
+2020 | [Geração de legendas para imagens](https://arxiv.org/abs/2009.13682)
 
-Nos últimos anos, testemunhámos grandes sucessos com modelos de linguagem de grande escala, como BERT e GPT-3. Isto aconteceu principalmente devido ao facto de haver uma grande quantidade de dados de texto geral disponíveis, permitindo treinar modelos para capturar a estrutura e o significado dos textos, pré-treiná-los em coleções de texto geral e, depois, especializar esses modelos para tarefas mais específicas. Vamos aprender mais sobre [Processamento de Linguagem Natural](../5-NLP/README.md) mais tarde neste curso.
+Estas comparações aplicam-se a conjuntos de dados, métodos de avaliação e tarefas específicos; não significam que um sistema iguale a capacidade humana em todas as situações.
+
+Os grandes modelos de linguagem, como o BERT e o GPT, são treinados com grandes coleções de texto e podem ser adaptados a tarefas mais específicas. Os seus resultados têm de ser avaliados, sobretudo quando os erros podem causar danos. Aprenderemos mais sobre [Processamento de Linguagem Natural](../5-NLP/README.md) mais adiante neste curso.
 
 ## 🚀 Desafio
 
-Faça uma pesquisa na internet para determinar onde, na sua opinião, a IA é mais eficazmente utilizada. Será numa aplicação de mapeamento, num serviço de conversão de fala para texto ou num videojogo? Investigue como o sistema foi construído.
+Explore a Internet para determinar onde, na sua opinião, a IA é utilizada de forma mais eficaz. Será numa aplicação de mapas, num serviço de conversão de voz em texto ou num videojogo? Pesquise como o sistema foi desenvolvido.
 
 ## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ai/quiz/2)
 
-## Revisão & Estudo Individual
+## Revisão e estudo autónomo
 
-Revise a história da IA e ML lendo [esta lição](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Escolha um elemento do sketchnote no início dessa lição ou desta e pesquise-o mais profundamente para compreender o contexto cultural que informa a sua evolução.
+Reveja a história da IA e da aprendizagem automática lendo [esta lição](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Escolha um elemento do sketchnote no início dessa lição ou desta e pesquise-o mais aprofundadamente para compreender o contexto cultural que influenciou a sua evolução.
 
-**Tarefa**: [Game Jam](assignment.md)
+**Trabalho**: [Game Jam](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

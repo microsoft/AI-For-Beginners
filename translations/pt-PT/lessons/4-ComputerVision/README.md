@@ -1,16 +1,21 @@
-# Visão Computacional
+# Visão por Computador
 
-![Resumo do conteúdo de Visão Computacional em um desenho](../../../../lessons/sketchnotes/ai-computervision.png)
+![Resumo do conteúdo sobre Visão por Computador num doodle](../../../../translated_images/pt-PT/ai-computervision.6506ebebac3fbf76.webp)
 
-Nesta seção, vamos aprender sobre:
+Nesta secção, vamos aprender sobre:
 
-* [Introdução à Visão Computacional e OpenCV](06-IntroCV/README.md)
-* [Redes Neurais Convolucionais](07-ConvNets/README.md)
-* [Redes Pré-treinadas e Aprendizagem por Transferência](08-TransferLearning/README.md) 
+* [Introdução à Visão por Computador e ao OpenCV](06-IntroCV/README.md)
+* [Redes Neuronais Convolucionais](07-ConvNets/README.md)
+* [Redes pré-treinadas e aprendizagem por transferência](08-TransferLearning/README.md) 
 * [Autoencoders](09-Autoencoders/README.md)
-* [Redes Adversárias Generativas](10-GANs/README.md)
-* [Deteção de Objetos](11-ObjectDetection/README.md)
-* [Segmentação Semântica](12-Segmentation/README.md)
+* [Redes Adversariais Generativas](10-GANs/README.md)
+* [Deteção de objetos](11-ObjectDetection/README.md)
+* [Segmentação semântica](12-Segmentation/README.md)
+* [Opcional: gerar e editar imagens com um modelo de imagem MAI](X1-MAIVision/README.md) (alojado, tem custos, testado em direto num modelo em 2026-12-11)
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, tenha em atenção que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
-# Classificazione degli Oxford Pets utilizzando il Transfer Learning
+# Classificazione degli animali domestici di Oxford usando l'apprendimento per trasferimento
 
-Compito del laboratorio tratto dal [Curriculum AI for Beginners](https://github.com/microsoft/ai-for-beginners).
+Esercitazione di laboratorio dal programma [AI for Beginners](https://github.com/microsoft/ai-for-beginners).
 
-## Compito
+## Attività
 
-Immagina di dover sviluppare un'applicazione per un asilo per animali domestici per catalogare tutti gli animali. Una delle funzionalità più utili di tale applicazione sarebbe quella di riconoscere automaticamente la razza da una fotografia. In questo compito, utilizzeremo il transfer learning per classificare immagini reali di animali domestici tratte dal dataset [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/).
+Immagina di dover sviluppare un'applicazione per un asilo per animali che cataloghi tutti gli animali domestici. Una delle funzionalità più utili di un'applicazione del genere sarebbe il riconoscimento automatico della razza a partire da una fotografia. In questa attività useremo l'apprendimento per trasferimento per classificare immagini di animali domestici reali tratte dal [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) dataset di animali domestici.
 
-## Il Dataset
+## Il dataset
 
-Utilizzeremo il dataset originale [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/), che contiene 35 diverse razze di cani e gatti.
+Utilizzeremo il dataset originale [Oxford-IIIT](https://www.robots.ox.ac.uk/~vgg/data/pets/) di animali domestici, che contiene 37 razze diverse di cani e gatti.
 
-Per scaricare il dataset, utilizza questo frammento di codice:
+Per scaricare il dataset, usa questo frammento di codice:
 
 ```python
 !wget https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
@@ -18,13 +18,17 @@ Per scaricare il dataset, utilizza questo frammento di codice:
 !rm images.tar.gz
 ```
 
-## Notebook di Partenza
+## Avvio del notebook
 
-Inizia il laboratorio aprendo [OxfordPets.ipynb](../../../../../../lessons/4-ComputerVision/08-TransferLearning/lab/OxfordPets.ipynb)
+Inizia il laboratorio aprendo [OxfordPets.ipynb](OxfordPets.ipynb)
 
-## Conclusione
+## Conclusioni
 
-Il transfer learning e le reti pre-addestrate ci permettono di risolvere problemi di classificazione delle immagini del mondo reale in modo relativamente semplice. Tuttavia, le reti pre-addestrate funzionano bene su immagini di tipo simile e, se iniziamo a classificare immagini molto diverse (ad esempio immagini mediche), è probabile che i risultati siano molto peggiori.
+L'apprendimento per trasferimento e le reti preaddestrate ci consentono di risolvere con relativa facilità problemi reali di classificazione delle immagini. Tuttavia, le reti preaddestrate funzionano bene con immagini di tipo simile e, se iniziamo a classificare immagini molto diverse (ad es. immagini mediche), è probabile che otteniamo risultati molto peggiori.
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
