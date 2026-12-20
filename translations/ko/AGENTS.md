@@ -1,317 +1,245 @@
 # AGENTS.md
 
+AI for Beginners에서 작업하는 AI 코딩 에이전트와 그들과 함께 일하는 사람을 위한 지침입니다 **AI for Beginners**. 무언가를 변경하기 전에 이 파일을 읽으세요. 직접 기여하는 사람은 다음도 읽어야 합니다 [CONTRIBUTING.md](./CONTRIBUTING.md) 도 함께 읽으세요.
+
+마지막 검토일: 2026-12-12. 날짜가 더 최신인 원본 (공급자의 수명 주기 페이지, 라이브러리의 릴리스 노트가) 이 파일의 내용과 다르면 더 최신인 원본을 따르세요. 그런 다음 이 파일을 업데이트하세요.
+
+## 항상 적용되는 규칙
+
+1. **영어만 사용하세요. 번역 파일은 절대 수정하지 마세요.** 모든 번역은 자동으로 생성됩니다. 번역은 [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator)에서 생성됩니다. 번역된 파일을 만들거나, 편집하거나, 이름을 바꾸거나, 이동하거나, 삭제하지 마세요. 언어에 대한 의견은 이 저장소가 아니라 Co-op Translator 프로젝트에 보내세요. 자세한 내용은 다음을 참조하세요 [번역은 자동으로 생성됩니다](#translations-are-generated-automatically).
+2. **더 이상 사용되지 않는 모델 금지.** 예제, 연습, 실습 또는 지침에 더 이상 사용되지 않거나, 지원이 종료되었거나, 레거시이거나, 미리 보기 상태인 모델을 포함하지 마세요. 각 모델은 게시된 사용 가능 기간이 최소 6개월 이상 남아 있는 것이 좋습니다. 더 이상 사용되지 않는 모델을 발견하면 교체한 다음, 해당 모델을 사용한 모든 코드 예제와 연습을 다시 실행하고 모두 작동할 때까지 수정하세요. 자세한 내용은 다음을 참조하세요 [모델은 최신 상태이며 지원되어야 합니다](#models-must-be-current-and-supported).
+3. **실행한 내용을 명시하세요.** 변경한 항목을 실행하세요. 모든 검사를 구분해 표시하세요 `EXECUTED-FULL`, `EXECUTED-SMOKE`, `STATIC-ONLY` 또는 `NOT RUN`로 표시하고, 어느 하나를 다른 것으로 나타내지 마세요. 자세한 내용은 다음을 참조하세요 [검증 근거](#evidence-what-ran-and-what-did-not).
+4. **초보자를 위한 글을 쓰세요.** 쉬운 단어와 작은 단계로 설명하고, 용어가 처음 나올 때마다 풀이하세요.
+5. **비밀 정보와 비공개 출처를 저장소에 넣지 마세요.** 코드, 노트북, 저장된 출력 또는 문서에 키, 토큰, 엔드포인트, 개인 데이터 또는 비공개 패키지 원본 URL을 넣지 마세요.
+6. **먼저 허락을 받으세요** 의존성을 추가하거나, 강의 또는 노트북을 삭제하거나, 강의 구조를 변경하거나, 다음 경로 아래의 항목을 편집하기 전에 `.github/`.
+7. **GitHub에서 푸시, 병합, 닫기 또는 댓글 작성은 하지 마세요** 함께 작업하는 사람이 요청한 경우는 예외입니다.
+
 ## 프로젝트 개요
 
-AI for Beginners는 인공지능 기초를 다루는 12주, 24강의 종합 커리큘럼입니다. 이 교육용 저장소는 Jupyter Notebooks, 퀴즈, 실습을 포함한 실질적인 학습 자료를 제공합니다. 커리큘럼은 다음을 포함합니다:
+AI for Beginners는 12주 동안 진행되는 무료 24강 커리큘럼입니다. 각 강의에는 읽기 자료, Jupyter 노트북이 포함됩니다 (대부분 PyTorch와 TensorFlow 모두 제공/Keras)를 사용한 실습(일부 주제)과 퀴즈도 있습니다. 학습자는 초보자이며, 많은 수가 첫 프로젝트를 진행하는 학생입니다.
 
-- 지식 표현 및 전문가 시스템을 활용한 기호 기반 AI
-- TensorFlow와 PyTorch를 활용한 신경망 및 딥러닝
-- 컴퓨터 비전 기술 및 아키텍처
-- 변환기(transformers)와 BERT를 포함한 자연어 처리(NLP)
-- 특화 주제: 유전 알고리즘, 강화 학습, 다중 에이전트 시스템
-- AI 윤리 및 책임 있는 AI 원칙
+주제: 기호 AI와 전문가 시스템, 신경망, 컴퓨터 비전, 자연어 처리, 유전 알고리즘, 강화 학습, 다중 에이전트 시스템, AI 윤리. 호스팅 모델을 호출하는 선택 항목은 비용이 발생할 수 있으므로 강의 맨 위에 이를 알립니다.
 
-**주요 기술:** Python 3, Jupyter Notebooks, TensorFlow, PyTorch, Keras, OpenCV, Vue.js (퀴즈 앱용)
+주요 기술: Python, Jupyter, PyTorch, TensorFlow 및 Keras, OpenCV, scikit-learn, Gensim, Hugging Face Transformers. 퀴즈 앱은 Vue 3, Vite, Playwright를 사용합니다. 문서 사이트는 Docsify로 빌드되며, `index.html` 에서 게시됩니다 <https://microsoft.github.io/AI-For-Beginners/>.
 
-**아키텍처:** 주제별로 구성된 Jupyter Notebooks와 Vue.js 기반 퀴즈 애플리케이션, 다국어 지원을 포함한 교육 콘텐츠 저장소
+## 저장소 구조
 
-## 설정 명령어
-
-### 주요 개발 환경 (Python/Jupyter)
-
-이 커리큘럼은 Python과 Jupyter Notebooks에서 실행되도록 설계되었습니다. 권장 방법은 miniconda를 사용하는 것입니다:
-
-```bash
-# Clone the repository
-git clone https://github.com/microsoft/ai-for-beginners
-cd ai-for-beginners
-
-# Create and activate conda environment
-conda env create --name ai4beg --file environment.yml
-conda activate ai4beg
-
-# Start Jupyter Notebook
-jupyter notebook
-# OR
-jupyter lab
-```
-
-### 대안: devcontainer 사용
-
-```bash
-# Open in VS Code and select "Reopen in Container" when prompted
-# The devcontainer will automatically set up the environment
-```
-
-### 퀴즈 애플리케이션 설정
-
-퀴즈 앱은 `etc/quiz-app/`에 위치한 별도의 Vue.js 애플리케이션입니다:
-
-```bash
-cd etc/quiz-app
-npm install
-npm run serve  # Development server
-npm run build  # Production build
-npm run lint   # Lint and fix files
-```
-
-## 개발 워크플로우
-
-### Jupyter Notebooks 작업
-
-1. **로컬 개발:**
-   - conda 환경 활성화: `conda activate ai4beg`
-   - Jupyter 시작: `jupyter notebook` 또는 `jupyter lab`
-   - 강의 폴더로 이동하여 `.ipynb` 파일 열기
-   - 셀을 인터랙티브하게 실행하며 강의 따라가기
-
-2. **VS Code와 Python 확장 사용:**
-   - VS Code에서 저장소 열기
-   - Python 확장 설치
-   - VS Code가 conda 환경을 자동으로 감지 및 사용
-   - `.ipynb` 파일을 VS Code에서 직접 열기
-
-3. **클라우드 개발:**
-   - **GitHub Codespaces:** "Code" → "Codespaces" → "Create codespace on main" 클릭
-   - **Binder:** README의 Binder 배지를 사용하여 브라우저에서 실행
-   - 참고: Binder는 리소스가 제한적이며 일부 웹 액세스 제한이 있음
-
-### 고급 강의를 위한 GPU 지원
-
-후반부 강의는 GPU 가속의 이점을 크게 누릴 수 있습니다:
-
-- **Azure Data Science VM:** GPU 지원이 있는 NC 시리즈 VM 사용
-- **Azure Machine Learning:** GPU 컴퓨팅 기능이 있는 노트북 사용
-- **Google Colab:** 개별 노트북 업로드 (무료 GPU 지원 제공)
-
-### 퀴즈 앱 개발
-
-```bash
-cd etc/quiz-app
-npm run serve  # Hot-reload development server at http://localhost:8080
-```
-
-## 테스트 지침
-
-이 저장소는 학습 콘텐츠에 중점을 두고 있으며 소프트웨어 테스트를 위한 전통적인 테스트 스위트는 없습니다.
-
-### 검증 방법:
-
-1. **Jupyter Notebooks:** 셀을 순차적으로 실행하여 코드 예제가 작동하는지 확인
-2. **퀴즈 앱 테스트:** 개발 서버를 통한 수동 테스트
-3. **번역 검증:** `translations/` 폴더의 번역된 콘텐츠 확인
-4. **퀴즈 앱 린팅:** `etc/quiz-app/`에서 `npm run lint` 실행
-
-### 코드 예제 실행:
-
-```bash
-# Activate environment first
-conda activate ai4beg
-
-# Run Python scripts directly
-python lessons/4-ComputerVision/07-ConvNets/pytorchcv.py
-
-# Or execute notebooks
-jupyter notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb
-```
-
-## 코드 스타일
-
-### Python 코드 스타일
-
-- 교육용 코드에 적합한 표준 Python 규칙
-- 최적화보다는 학습에 중점을 둔 명확하고 읽기 쉬운 코드
-- 주요 개념을 설명하는 주석
-- Jupyter Notebook 친화적: 가능한 한 셀이 독립적이어야 함
-- 강의 콘텐츠에 대해 엄격한 린팅 요구 사항 없음
-
-### JavaScript/Vue.js (퀴즈 앱)
-
-- `etc/quiz-app/package.json`에 ESLint 구성
-- `npm run lint` 실행하여 문제 확인 및 자동 수정
-- Vue 2.x 규칙 준수
-- 컴포넌트 기반 아키텍처
-
-### 파일 구성
-
-```
-lessons/
-  ├── 0-course-setup/          # Setup instructions
-  ├── 1-Intro/                 # Introduction to AI
-  ├── 2-Symbolic/              # Symbolic AI
-  ├── 3-NeuralNetworks/        # Neural Networks basics
-  ├── 4-ComputerVision/        # Computer Vision
-  ├── 5-NLP/                   # Natural Language Processing
-  ├── 6-Other/                 # Other AI techniques
-  ├── 7-Ethics/                # AI Ethics
-  └── X-Extras/                # Additional content
-
+```text
+README.md              Course home page and the lesson table
+study_guide.md         Learner study guide: paths, planning times and common problems
+changelog.md           What changed, newest first
+lessons/               The course content, in English
+  0-course-setup/      Setup, how to run the code, notes for teachers
+  1-Intro/ ... 7-Ethics/
+  X-Extras/            Optional extras
+  sketchnotes/         Visual summaries
+examples/              Short beginner examples; start here if you are new to AI
 etc/
-  ├── quiz-app/                # Vue.js quiz application
-  └── quiz-src/                # Quiz source files
-
-translations/                  # Multi-language translations
+  quiz-app/            Vue 3 quiz app
+  quiz-src/            English quiz source (questions-en.txt) and its generator (qzmkjson.py)
+  notebook-tests/      Harness that runs notebooks and saves evidence
+  model-preflight/     Model lifecycle and Foundry Local checks
+  compat-check/        Python version compatibility checker (pip resolver dry runs)
+  CONTRIBUTING.md      The "Looking for Contributions" list
+  TRANSLATIONS.md      Translation policy
+data/, images/         Shared data and images
+environment.yml, requirements.txt   Course Python environment (conda and pip)
+.devcontainer/, binder/             Dev container (Codespaces) and Binder environments
+.github/               CI workflows, Dependabot, issue forms and the pull request template
+index.html             Docsify site entry point
+translations/, translated_images/   GENERATED by Co-op Translator. Never edit.
 ```
 
-## 빌드 및 배포
+| 파트 | 폴더 | 강의 |
+|---|---|---|
+| 설정 | `lessons/0-course-setup/` | `setup.md`, `how-to-run.md`, `for-teachers.md` |
+| I. 입문 | `lessons/1-Intro/` | 01 AI 소개와 역사 |
+| II. 기호 AI | `lessons/2-Symbolic/` | 02 지식 표현과 전문가 시스템 |
+| III. 신경망 | `lessons/3-NeuralNetworks/` | 03 퍼셉트론, 04 자체 프레임워크 만들기, 05 PyTorch, Keras 및 과적합 |
+| IV. 컴퓨터 비전 | `lessons/4-ComputerVision/` | 06 OpenCV, 07 CNN, 08 전이 학습, 09 오토인코더와 VAE, 10 GAN과 스타일 전이, 11 객체 감지, 12 분할, 12a 선택형 MAI 이미지 실습 (`X1-MAIVision`(호스팅 방식이며 비용 발생)) |
+| V. 자연어 처리 | `lessons/5-NLP/` | 13 텍스트 표현, 14 임베딩, 15 언어 모델링, 16 RNN, 17 생성 네트워크, 18 트랜스포머와 BERT, 19 개체명 인식, 20 대규모 언어 모델 |
+| VI. 기타 기법 | `lessons/6-Other/` | 21 유전 알고리즘, 22 심층 강화 학습, 23 다중 에이전트 시스템 |
+| VII. 윤리 | `lessons/7-Ethics/` | 24 AI 윤리와 책임감 있는 AI |
+| VIII. 추가 주제 | `lessons/X-Extras/` | 25 멀티모달 네트워크, CLIP 및 VQGAN (`X1-MultiModal`). 선택형 실습: Foundry Local (`X2-FoundryLocal`(자체 컴퓨터에서 실행)), Microsoft Foundry (`X3-Foundry`(호스팅 방식이며 비용 발생)) 및 로컬 모델을 사용한 임베딩 (`X4-Embeddings`) |
 
-### Jupyter 콘텐츠
+일반적으로 강의 폴더에는 다음 항목이 있습니다: `README.md`, 하나 이상의 노트북 (`*.ipynb`), 때로는 `lab/` 자체 `README.md`폴더. 루트의 [README.md](./README.md) 에는 링크가 포함된 기준 강의 표가 있습니다.
 
-빌드 프로세스가 필요하지 않음 - Jupyter Notebooks는 직접 실행됩니다.
+## 번역은 자동으로 생성됩니다
 
-### 퀴즈 애플리케이션
+이 강의의 모든 번역은 자동으로 완료됩니다. 번역은 [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator) 가 영어 원본을 바탕으로 생성합니다. 모든 번역 파일을 생성된 출력물로 취급하세요.
+
+**번역을 직접 수정하지 마세요.** 다음 항목을 만들거나, 편집하거나, 이름을 바꾸거나, 이동하거나, 서식을 변경하거나, 삭제하지 마세요:
+
+- `translations/` 및 `translated_images/` 저장소 루트에 있는 항목.
+- 이름이 다음과 같은 다른 모든 폴더: `translations`예를 들어 `lessons/1-Intro/translations/` 및 `etc/quiz-app/src/assets/translations/`. 마지막 폴더에는 해당 `en/` 폴더에 생성된 영어 퀴즈 데이터도 있습니다.
+- 파일 이름에 언어 코드가 포함된 모든 파일. 예를 들어 `README.ja.md`.
+
+다음에 번역기가 실행될 때 직접 수정한 내용은 덮어쓰기되며, 언어 간에 번역이 서로 달라집니다.
+
+| 발견한 문제 | 해야 할 일 |
+|---|---|
+| 영어 강의, 노트북 또는 퀴즈 질문의 오류 | 여기에서 풀 리퀘스트를 만들어 영어 원본을 수정하세요. 번역은 자동으로 반영됩니다. |
+| 특정 언어에서 잘못되거나 부자연스러운 표현, 깨진 서식 또는 번역되지 않은 텍스트 | 번역 파일을 수정하지 마세요. 다음 위치에 이슈를 여세요 [Azure/co-op-translator](https://github.com/Azure/co-op-translator/issues/new/choose). **번역 피드백** 양식을 사용하세요. |
+| 새 언어 추가 요청 | Azure에서 이슈를 여세요/co-op-translator에서 **언어 지원 요청** 양식을 사용하세요. 다음 항목은 [지원되는 언어](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) 해당 위치에 나열되어 있습니다. |
+| 생성된 퀴즈 JSON이 잘못되었거나 오래된 경우 | 영어 원본을 편집하세요 `etc/quiz-src/questions-en.txt`. 풀 리퀘스트에 유지 관리 담당자가 JSON을 다시 생성해야 한다고 적으세요. 이때 `etc/quiz-src/qzmkjson.py`를 사용해야 합니다. JSON을 직접 편집하지 마세요. |
+
+에이전트 규칙:
+
+- 모든 검색, 바꾸기, 포맷터, 링크 검사, 노트북 실행 및 스냅샷에서 이 폴더들을 제외하세요. 이 폴더들에는 추적 중인 파일의 90% 이상이 있으므로, 필터링하지 않은 저장소 전체 검색은 느리고 불필요한 결과가 많습니다.
+- 번역 파일을 편집해 달라는 요청을 받으면 이 정책을 설명하고 대신 Co-op Translator 이슈를 이용하도록 안내하세요.
+- 작업을 마치기 전에 다음을 실행하세요 `git diff --name-only origin/main...HEAD` 그리고 경로에 다음이 포함되지 않는지 확인하세요 `translations` 또는 `translated_images`.
+- 번역 파일 없이 복제하려면 루트 README에 나온 스파스 체크아웃을 사용하세요.
+
+## 모델은 최신 상태이며 지원되어야 합니다
+
+이 강의에서는 실제 모델을 사용하므로, 지원이 종료된 모델을 언급하는 강의는 제대로 된 강의가 아닙니다. 다음 항목에 이름이 나오는 모든 모델에 이 규칙을 적용하세요: **코드 예제, 연습, 실습, 과제 또는 '직접 해보기' 지침** 이는 호스팅 방식인지 로컬에서 실행되는지와 관계없이 학습자에게 사용을 요구하는 항목입니다.
+
+### 요구 사항
+
+1. **지원 종료되지 않은 모델.** 모델 제공자의 자체 수명 주기 문서에 따라 모델이 지원 종료 예정, 지원 종료, 사용 중단, 레거시 또는 미리 보기 상태여서는 안 됩니다. 정식 출시된 모델만 허용됩니다.
+2. **가능하면 사용 가능 기간이 최소 6개월 남아 있어야 합니다.** 제공자는 확인한 날짜로부터 최소 6개월 동안 해당 모델을 계속 사용할 수 있다고 공지해야 합니다. 확인 날짜에 달력 기준 6개월을 더한 날이 마감일이며, 모델의 지원 종료 예정일과 지원 종료일은 모두 그 이후여야 합니다. 2026-12-11에 확인했다면 마감일은 2027-06-11입니다. 남은 기간이 그보다 짧으면 다른 모델을 선택하세요. 유지 관리 담당자가 풀 리퀘스트에서 동의하고 강의에 지원 종료 시점이 명시된 경우에만 해당 모델을 유지하세요.
+3. **기억이 아닌 근거.** 모델 이름, 버전, 지원 종료 날짜에 관한 자신의 지식은 최신이 아닙니다. 제공자의 최신 수명 주기 페이지를 읽고 정확한 모델 이름과 버전, 해당하는 경우 지역 및 배포 유형, 출처 링크, 확인 날짜, 단계, 지원 종료 예정일 및 지원 종료일을 기록하세요. 제공자가 날짜를 게시하지 않았다면 모델을 `UNVERIFIED` 로 표시하고 날짜가 게시된 모델을 우선적으로 선택하세요.
+4. **정확한 식별자.** 정확한 모델과 버전을 명시하세요. 다음에 의존하지 마세요: `latest`, `default` 또는 `auto` 별칭이나 다른 모델을 가리키도록 조용히 바뀔 수 있는 배포 이름.
+5. **코드에는 모델을, 설명에는 기능을.** 설명문에서는 모델 종류가 하는 일을 설명하고 제공자의 모델 카탈로그로 링크하세요. 강의에서 모델 이름을 명시해야 하는 경우, 모델 이름 옆에 "확인 날짜: <date>"를 추가하세요.
+6. **오픈 웨이트 모델과 라이브러리도 포함됩니다.** 고정한 버전을 여전히 다운로드할 수 있고 고정한 라이브러리 버전으로 불러올 수 있어야 체크포인트를 사용할 수 있습니다. 지원을 중단한 라이브러리, 삭제된 다운로드 링크 또는 유지 관리되지 않는 패키지는 더 이상 사용되지 않는 의존성입니다. 가중치를 불러올 때는 라이브러리의 최신 API를 사용하세요.
+
+### 역사적 언급은 예제가 아닙니다
+
+문장이 역사를 설명하는 경우 ("GPT-3는 2020년에 등장했습니다")처럼 원래 이름을 유지하세요. 독자가 이를 현재 사용할 수 있는 것으로 오해할 수 있다면 역사적 모델이거나 지원이 종료되었다고 명시하세요. 강의에서 학습자가 실행하거나 복사할 수 있는 예로 모델을 언급한다면 업데이트하고 예제가 작동하는지 검증하세요.
+
+### 더 이상 사용되지 않는 모델을 발견했을 때
+
+1. **모든 사용 사례를 찾으세요** 영어 콘텐츠에서: 노트북 코드와 저장된 출력, 스크립트, 강의 텍스트, 실습과 과제, 퀴즈 질문의 `etc/quiz-src/questions-en.txt`, 다이어그램과 설명, 요구 사항 파일, 구성, 라이브러리 호출 내부에 숨겨진 기본값을 확인하세요. 번역 폴더는 제외하세요.
+2. **대체 모델을 선택하세요** 제공자의 자체 문서에서 확인하세요. 정식 출시된 모델이어야 하고, 가능하면 사용 가능 기간이 6개월 이상 남아 있어야 하며, 가능한 경우 같은 접근 방식과 비용 구조를 유지해야 합니다. 접근 방식이나 비용이 바뀌면 강의에 이를 명시하세요.
+3. **해당 모델을 언급하는 모든 항목을 업데이트하세요:** 코드, 설명문, 예상 출력, 스크린샷, 다이어그램과 대체 텍스트, 퀴즈 질문과 답변, 하드코딩된 이름, 제한 및 가격을 모두 업데이트하세요.
+4. **작동할 때까지 다시 검증하세요.** 새 환경에서 대체 모델을 사용하는 모든 코드 예제, 노트북, 연습 및 실습을 처음부터 끝까지 실행하세요. 셀을 건너뛰지 말고 오래된 저장 출력을 남기지 마세요. 출력이 설명과 일치하는지, 연습 시작 코드와 해답이 모두 작동하는지, 실습의 목표를 여전히 달성할 수 있는지 확인하세요. 완전히 작동하기 전에는 예제를 완료한 것으로 볼 수 없습니다. 실행할 수 없는 경우 (유료 액세스 또는 제한된 액세스가 필요한 경우)그렇게 표시하고 `NOT RUN`이유를 설명한 뒤 병합 전에 유지 관리 담당자에게 실행을 요청하세요. "작동할 것입니다"라고 쓰지 마세요.
+5. **사전 수명 주기 검사를 실행하세요** 그리고 검토 기록을 풀 리퀘스트에 붙여 넣으세요.
+6. **변경 사항을 기록하세요** 파일 [changelog.md](./changelog.md) 의 "확인 날짜"도 새로 고치세요.
+
+### 사전 검사 도구
+
+다음 위치의 도구 [등/model-preflight](./etc/model-preflight/README.md) 는 Python 표준 라이브러리만 사용하며 네트워크 호출을 하지 않습니다. 수명 주기 사전 검사에는 JSON 파일 두 개를 제공합니다. 하나는 예제 목록이고, 다른 하나는 제공자 문서에서 복사한 수명 주기 기록입니다:
 
 ```bash
-cd etc/quiz-app
-
-# Development
-npm run serve
-
-# Production build
-npm run build  # Outputs to etc/quiz-app/dist/
-
-# Deploy to Azure Static Web Apps
-# Azure automatically creates GitHub Actions workflow
-# See etc/quiz-app/README.md for detailed deployment instructions
+python etc/model-preflight/lifecycle_preflight.py --inventory my-inventory.json --lifecycle my-lifecycle.json --reviewer "Your Name"
 ```
 
-### 문서 사이트
+기준 날짜는 오늘입니다 (UTC 기준). 이전 검사를 반복하려면 `--reference-date YYYY-MM-DD` 를 추가하세요. 종료 코드 0은 ACCEPTED, 1은 REJECTED, 2는 NOT EXECUTED를 의미합니다 (어떤 사항도 입증되지 않았으며 승인도 아닙니다). 이 도구는 지원 종료 예정일 또는 지원 종료일이 마감일과 같거나 이전인 모델을 거부하며, 정식 출시된 모델만 허용합니다. `etc/model-preflight/foundry_local_preflight.py` 는 Foundry Local 별칭을 강의에서 사용할 수 있는지 확인합니다. 승인 결과는 날짜가 기록된 결과일 뿐 보증이 아닙니다. 병합 전, 매월, 그리고 제공자의 공지가 있을 때마다 즉시 다시 실행하세요. 승인된 모델 목록은 의도적으로 제공하지 않습니다.
 
-이 저장소는 Docsify를 사용하여 문서를 제공합니다:
-- `index.html`이 진입점으로 사용됨
-- 빌드가 필요하지 않음 - GitHub Pages를 통해 직접 제공됨
-- 액세스: https://microsoft.github.io/AI-For-Beginners/
+## 설정 및 실행
 
-## 기여 가이드라인
+- Python 3.11 또는 3.12를 사용하세요. 고정된 TensorFlow, Keras 및 Gensim 버전은 다른 릴리스에 설치되지 않습니다 (자세한 내용은 [troubleshoot.md](./troubleshoot.md))을 참조하세요. 다음 안내를 따르세요: [how-to-run.md](./lessons/0-course-setup/how-to-run.md) 에서 강의 환경을 만들려면 `environment.yml` 및 `requirements.txt`을 사용하세요. Codespaces에는 `.devcontainer/` 를, `binder/` 리소스가 제한적인 Binder에는 를 사용하세요.
+- 예를 들어 TensorFlow 및 Keras 강의와 PyTorch NLP 강의처럼 서로 호환되지 않는 종속성 스택마다 별도의 환경을 사용하세요. 모든 작업을 한 번의 명령으로 실행하기 위해 환경을 섞지 마세요.
+- 강의별로 별도의 `requirements.txt`가 있을 수 있습니다. 해당 강의를 실행하기 전에 설치하세요.
+- 노트북은 처음 실행할 때 데이터와 모델을 다운로드하고, 강의 폴더에 파일을 기록할 수 있으며 CPU에서 실행하면 오래 걸릴 수 있습니다. 먼저 코드를 읽고, 시간이 오래 걸리는 노트북은 한 번에 하나씩 실행하며, 각 셀에 시간 제한을 설정하세요. 다운로드한 데이터는 커밋하지 마세요.
+- GPU 도움말: `nvidia-smi`, `python -c "import torch; print(torch.cuda.is_available())"` 및 `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`를 참조하세요. TensorFlow는 기본 Windows에서 GPU를 사용하지 않습니다. GPU 작업에는 WSL2, Azure Machine Learning 또는 Google Colab을 사용하세요.
+- 다른 해결 방법은 [troubleshoot.md](./troubleshoot.md).
 
-### Pull Request 프로세스
+## 테스트 및 CI
 
-1. **제목 형식:** 변경 사항을 명확히 설명하는 제목
-2. **CLA 요구 사항:** Microsoft CLA 서명 필요 (자동 확인)
-3. **콘텐츠 가이드라인:**
-   - 교육적 초점과 초보자 친화적 접근 유지
-   - 노트북의 모든 코드 예제 테스트
-   - 노트북이 처음부터 끝까지 실행되도록 보장
-   - 영어 콘텐츠를 수정할 경우 번역 업데이트
-4. **퀴즈 앱 변경 사항:** 커밋 전에 `npm run lint` 실행
+저장소 루트에서 명령을 실행하세요.
 
-### 번역 기여
+| 항목 | 명령 | 필요 항목 |
+|---|---|---|
+| 노트북 하네스 테스트 | `python -m unittest discover -s etc/notebook-tests -p "test_*.py" -v` | `pip install -r etc/notebook-tests/requirements.txt` |
+| 모델 사전 검사 테스트 | `python -m unittest discover -s etc/model-preflight/tests -v` | 표준 라이브러리만 필요합니다. Python 3.10~3.15에서 통과합니다. |
+| NLP 도우미 테스트 | `python -m unittest discover -s lessons/5-NLP -p "test_*.py" -v` | NumPy가 필요합니다. torchtext를 설치하지 않으면 선택적 동등성 테스트 하나가 건너뛰어집니다. |
+| 호환성 검사기 테스트 | `python -m unittest discover -s etc/compat-check/tests -v` | 표준 라이브러리만 필요합니다. 검사기 자체에는 패키지 인덱스에 대한 네트워크 액세스가 필요합니다. 자세한 내용은 [등의/compat-check/README.md](./etc/compat-check/README.md). |
+| MAI 이미지 실습 테스트 | `cd lessons/4-ComputerVision/X1-MAIVision`를 실행한 다음 `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` 해당 폴더에서 실행하세요. 테스트는 오프라인으로 진행되며 가짜 서버를 사용합니다. |
+| Foundry Local 실습 테스트 | `cd lessons/X-Extras/X2-FoundryLocal`를 실행한 다음 `python -W error -m unittest discover -s tests -v` | 표준 라이브러리만 필요합니다. 테스트는 오프라인으로 진행되며 가짜 모델을 사용합니다. |
+| Microsoft Foundry 실습 테스트 | `cd lessons/X-Extras/X3-Foundry`를 실행한 다음 `python -m unittest discover -s tests -v` | `pip install -r requirements.txt` Python 3.11~3.14에서 해당 폴더에서 실행하세요. 테스트는 오프라인으로 진행됩니다. Azure 계정, 로그인 또는 네트워크가 필요하지 않습니다. |
+| 임베딩 실습 테스트 | `cd lessons/X-Extras/X4-Embeddings`를 실행한 다음 `python -W error -m unittest discover -s tests -v` | 표준 라이브러리만 필요합니다. 테스트는 오프라인으로 진행되며 가짜 SDK를 사용합니다. |
+| 퀴즈 앱 | `cd etc/quiz-app`을 실행한 다음 `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium`, `npm test` | Node 24 |
 
-- 번역은 GitHub Actions를 통해 자동화됨 (co-op-translator 사용)
-- 수동 번역은 `translations/<language-code>/`에 저장
-- 퀴즈 번역은 `etc/quiz-app/src/assets/translations/`에 저장
-- 지원 언어: 40개 이상 (전체 목록은 README 참조)
-
-### 활성 기여 영역
-
-현재 필요 사항은 `etc/CONTRIBUTING.md`를 참조:
-- 심층 강화 학습 섹션
-- 객체 탐지 개선
-- 개체명 인식 예제
-- 사용자 정의 임베딩 학습 샘플
-
-## 환경 구성
-
-### 필수 종속성
+하네스를 사용해 노트북을 실행하고 증거를 저장하세요. 하네스는 실행에 사용한 Python을 이용해 실행된 사본과 JSON 보고서를 저장합니다. 하네스는 샌드박스가 아니므로 먼저 노트북을 읽으세요. 체크아웃 디렉터리 밖에 둘 `--output` 폴더를 선택하세요:
 
 ```bash
-# Core Python packages (from requirements.txt)
-tensorflow==2.17.0
-torch (via conda)
-torchvision (via conda)
-keras==3.5.0
-opencv (via conda)
-scikit-learn
-numpy==1.26
-pandas==2.2.2
-matplotlib==3.9
-jupyter
+python etc/notebook-tests/run_notebooks.py --root . --notebook lessons/3-NeuralNetworks/03-Perceptron/Perceptron.ipynb --output ../ai-evidence/perceptron-run-1
 ```
 
-### 환경 변수
+빠른 가져오기 검사를 위해 `--mode smoke --max-cells 2` 를 추가하고 각 셀의 실행 시간을 제한하려면 `--timeout <seconds>` 를 추가하세요. 자세한 내용은 [등의/notebook-tests/README.md](./etc/notebook-tests/README.md).
 
-기본 사용을 위한 특별한 환경 변수가 필요하지 않음.
+GitHub Actions에서는 `.github/workflows/`: `codeql.yml` (CodeQL for Actions, JavaScript/TypeScript 및 Python), `notebook-security.yml` (노트북에 대한 Ruff 보안 검사), `quiz-security.yml` (퀴즈 앱의 설치, 감사 및 Playwright 테스트) 와 `scorecard.yml` (OpenSSF Scorecard)를 실행합니다. Dependabot은 GitHub Actions, npm 및 pip 업데이트를 제안합니다. 검사를 통과하지 않은 종속성 업데이트는 병합하지 말고, 주요 버전 업데이트는 유지관리자에게 문의하세요.
 
-Azure 배포(퀴즈 앱)의 경우:
-- `AZURE_STATIC_WEB_APPS_API_TOKEN` (Azure에서 자동 설정)
+## 증거: 실행한 항목과 실행하지 않은 항목
 
-## 디버깅 및 문제 해결
+보고하는 각 검사에는 다음 중 정확히 하나의 라벨을 붙이세요:
 
-### 일반적인 문제
+| 라벨 | 의미 |
+|---|---|
+| `EXECUTED-FULL` | 명시한 환경에서 모든 코드 셀 또는 스크립트를 건너뛴 셀 없이 처음부터 끝까지 실행하고 결과를 확인했습니다. |
+| `EXECUTED-SMOKE` | 첫 번째 셀만 실행했거나 데이터 세트 또는 에포크 수를 줄여 실행했습니다. 가져오기와 설정이 작동한다는 점은 보여 주지만, 학습이나 평가가 작동한다는 점까지 보여 주지는 않습니다. |
+| `STATIC-ONLY` | 코드를 읽거나 린트 또는 검색했지만 실행하지 않았습니다. |
+| `NOT RUN` | 실행하지 않았습니다. 이유를 밝히세요. |
 
-**문제:** Conda 환경 생성 실패
-- **해결 방법:** 먼저 conda 업데이트: `conda update conda -y`
-- 충분한 디스크 공간 확보 (50GB 권장)
+규칙:
 
-**문제:** Jupyter 커널을 찾을 수 없음
-- **해결 방법:** 
-  ```bash
-  conda activate ai4beg
-  python -m ipykernel install --user --name ai4beg
-  ```
+- 명령, 운영 체제, Python 버전 및 주요 패키지의 버전을 명시하세요. 한 환경에서 통과했다고 해서 다른 환경에서도 통과한다는 뜻은 아닙니다.
+- 노트북이 실행된다고 해서 모델의 성능이 좋다는 증거는 아닙니다. 측정 지표와 그래프를 확인하세요.
+- 다시 실행해도 같은 결과를 얻을 수 있도록 난수를 시드로 초기화하거나, 그렇지 않다면 그 사실을 밝히세요.
+- 저장된 노트북 출력은 현재 코드의 실제 실행 결과여야 합니다. 출력을 수동으로 편집하지 마세요. 노트북을 다시 실행할 수 없다면 출력을 그대로 두고 그 사실을 밝히세요.
+- 두 출처의 내용이 서로 다르면 날짜가 더 최근인 출처를 따르세요. 해당 날짜를 인용하세요.
 
-**문제:** 노트북에서 GPU가 감지되지 않음
-- **해결 방법:** 
-  - CUDA 설치 확인: `nvidia-smi`
-  - PyTorch GPU 확인: `python -c "import torch; print(torch.cuda.is_available())"`
-  - TensorFlow GPU 확인: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+## 스타일 및 규칙
 
-**문제:** 퀴즈 앱이 시작되지 않음
-- **해결 방법:**
-  ```bash
-  cd etc/quiz-app
-  rm -rf node_modules package-lock.json
-  npm install
-  npm run serve
-  ```
+- **문체.** 친근하고 직접적으로 쓰세요. 문장은 짧게 쓰세요. 용어는 처음 사용할 때마다 정의하세요. 추상적인 설명보다 구체적인 예를 먼저 드세요.
+- **코드.** 명확하고 읽기 쉬운 코드가 기발하거나 빠른 코드보다 낫습니다. 문법이 아니라 아이디어를 설명하는 주석을 추가하세요. 가능한 경우 노트북 셀을 독립적으로 실행할 수 있도록 작성하세요. 절대 경로를 사용하지 마세요. Windows, macOS 및 Linux에서 코드가 실행되도록 하세요. 셸 명령보다 Python의 (`urllib`, `zipfile`) 를 우선하고, 다음과 같은 셸 명령 대신 사용하세요: `!wget`.
+- **노트북.** 기존 `nbformat` 과 셀 순서를 유지하세요. 변경 사항은 작게 유지하고, 셀 하나를 바꾸기 위해 노트북 전체를 다시 저장하지 마세요. Jupyter 외부에서 노트북을 편집한 뒤에는 다음을 사용해 유효한지 확인하세요: `python -c "import nbformat, sys; nbformat.validate(nbformat.read(sys.argv[1], as_version=4))" path/to/notebook.ipynb`.
+- **Markdown.** 저장소 내부 링크에는 상대 경로와 설명이 명확한 링크 텍스트를 사용하고, "여기를 클릭"은 사용하지 마세요. 모든 이미지에는 이미지가 무엇을 보여 주는지 설명하는 대체 텍스트가 필요합니다. 제목의 순서를 유지하세요. 줄바꿈은 LF를 사용하세요.
+- **퀴즈 앱.** ESLint는 다음에 설정되어 있습니다: `etc/quiz-app`를 실행하세요 `npm run lint` 커밋하기 전에.
+- **링크.** 링크를 추가하거나 유지하기 전에 해당 링크가 여전히 유효한지 확인하세요. 작동하는 출처로 끊어진 링크를 교체하거나, 링크를 삭제하고 이유를 밝히세요.
 
-**문제:** Binder가 시간 초과되거나 다운로드를 차단함
-- **해결 방법:** 더 나은 리소스 액세스를 위해 GitHub Codespaces 또는 로컬 설정 사용
+## 오래된 노트북을 업데이트할 때 흔히 놓치는 점
 
-### 메모리 문제
+- **셸 명령.** `!wget`, `!tar` 및 `!ls` 은 Windows에서 작동하지 않습니다.
+- **접속할 수 없는 데이터 호스트.** 많은 데이터 세트와 가중치의 위치가 바뀌었습니다. 비어 있는 폴더에서 다운로드를 테스트하세요.
+- **시드가 설정되지 않은 결과.** 실행할 때마다 달라지는 정확도는 초보자를 혼란스럽게 하고 검토를 불가능하게 합니다.
+- **Keras 3.** 모듈은 더 이상 존재하지 않습니다. 다음을 사용하세요: `keras.layers.experimental.preprocessing` 및 `keras.layers.TextVectorization` 그 밖의 최신 레이어를 사용하세요.
+- **Gym에서 Gymnasium으로.** `reset()` 은 `(observation, info)` 을 반환하고 `step()` 은 다섯 개의 값을 반환합니다. `terminated` 은 `truncated` 대신 사용하세요: `done`.
+- **NumPy.** `np.int`, `np.float` 및 `np.bool` 은 제거되었습니다. 다음을 사용하세요: `int`, `float` 및 `bool`.
+- **TorchVision.** 다음 대신 사용하세요: `weights=...` 더 이상 사용되지 않는 `pretrained=True`.
+- **Gensim 4.** `size` 은 다음으로 바뀌었습니다: `vector_size`, `iter` 은 다음으로 바뀌었습니다: `epochs` 그리고 `wv.vocab` 은 다음으로 바뀌었습니다: `wv.key_to_index`.
+- **torchtext.** 는 더 이상 유지관리되지 않으며 현재 PyTorch용 빌드가 없습니다. 13강에서는 표준 라이브러리 도우미인 `lessons/5-NLP/13-TextRep/nlpdata.py` 를 대신 사용합니다.
+- **오래된 출력.** 이전 결과를 설명하는 텍스트나 이전 실행에서 만든 그래프는 버그입니다.
 
-일부 강의는 상당한 RAM(8GB 이상 권장)을 요구합니다:
-- 리소스 집약적인 강의를 위해 클라우드 VM 사용
-- 모델 학습 시 다른 애플리케이션 닫기
-- 메모리가 부족할 경우 노트북에서 배치 크기 줄이기
+## 풀 리퀘스트
 
-## 추가 참고 사항
+- 다음 저장소를 대상으로 풀 리퀘스트를 여세요: `main`. 각 풀 리퀘스트는 하나의 논리적인 변경만 포함해야 하며, 변경한 이유를 설명하세요. 관련 이슈 링크를 추가하세요. 변경 사항으로 이슈가 완전히 해결되는 경우가 아니라면 "Relates to #123"이라고 작성하세요.
+- 설명에 사전 검사 기록과 함께 확인한 모델을 명시하고, 증거 라벨과 함께 실행한 검사를 적으세요.
+- 영어 파일만 수정하세요. 번역된 파일을 변경하는 풀 리퀘스트는 번역 정책을 안내하는 댓글과 함께 종료됩니다.
+- 종속성은 정확한 버전으로 고정하세요. `requirements.txt` 및 `.devcontainer/requirements.txt` 를 동일하게 유지하세요. Binder에는 자체 `binder/requirements.txt`가 있습니다. 공개 레지스트리인 (PyPI 및 npm) 를 요구사항 파일과 잠금 파일에 사용하세요. 인증 정보나 비공개 패키지 소스 URL은 절대 커밋하지 마세요.
+- 생성된 퀴즈 JSON은 편집하지 마세요. 다음 파일을 편집하고 `etc/quiz-src/questions-en.txt` 풀 리퀘스트에 해당 사실을 적으세요.
+- 다음 경로 아래의 모든 항목 `.github/`및 `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` 그리고 `CODE_OF_CONDUCT.md`는 유지관리자의 검토가 필요합니다. 이러한 변경 사항을 혼자서 병합하지 마세요.
+- 다음 파일에 한 줄을 추가하세요: [changelog.md](./changelog.md) 학습자가 변경 사항을 알게 될 경우 추가하세요.
+- 큰 변경 사항은 먼저 이슈를 만들어야 합니다. 새 강의나 프로젝트, 새 종속성 또는 도구, 사이트나 빌드의 변경, 여러 강의에 걸친 전면 개편이 여기에 해당합니다.
 
-### 강사용
+## 유지관리 문서
 
-- 강의 지침은 `lessons/0-course-setup/for-teachers.md` 참조
-- 강의는 독립적으로 구성되어 있으며 순서대로 또는 개별적으로 진행 가능
-- 예상 소요 시간: 주당 2강 기준 12주
+| 파일 | 용도 |
+|---|---|
+| [changelog.md](./changelog.md) | 변경된 내용을 최신 항목부터 기록하고 강의 링크를 포함합니다. |
+| [study_guide.md](./study_guide.md) | 경로, 계획 시간 및 흔히 발생하는 문제를 담은 학습자 안내서입니다. 강의, 추가 자료 또는 설정 단계가 바뀌면 업데이트하세요. |
+| [troubleshoot.md](./troubleshoot.md) | 학습자를 위한 설정 및 실행 문제 해결 방법입니다. |
+| [등의/CONTRIBUTING.md](./etc/CONTRIBUTING.md) | 기여를 특히 환영하는 주제입니다. |
+| [등의/TRANSLATIONS.md](./etc/TRANSLATIONS.md) | 번역 정책입니다. |
+| [SUPPORT.md](./SUPPORT.md), [SECURITY.md](./SECURITY.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | 도움을 받을 곳, 취약점 신고 방법 및 커뮤니티의 기대 사항을 안내합니다. |
 
-### 클라우드 리소스
+## 마치기 전에
 
-- **Azure for Students:** 학생을 위한 무료 크레딧 제공
-- **Microsoft Learn:** 학습 경로가 강의 전반에 걸쳐 연결됨
-- **Binder:** 무료이지만 리소스 제한 및 일부 네트워크 제한 존재
+- [ ] 영어 파일만 변경했고 경로에 다음 항목이 포함되지 않았습니다: `translations` 또는 `translated_images`.
+- [ ] 변경한 샘플의 모든 모델이 최신 상태이며 증거가 있습니다. 교체한 모델은 다시 검증했으며, 해당 모델을 사용한 모든 샘플과 연습 문제를 실행했습니다.
+- [ ] 각 검사 결과에 증거 라벨을 붙였습니다.
+- [ ] `git diff --check` 에 문제가 없고 새 링크가 모두 유효합니다.
+- [ ] 코드, 노트북 또는 저장된 출력에 비밀 정보, 엔드포인트 또는 개인 데이터가 없습니다.
+- [ ] 학습자가 변경 사항을 알게 될 경우 변경 기록을 업데이트했습니다.
 
-### 코드 실행 옵션
+## 도움말 및 거버넌스
 
-1. **로컬 (권장):** 완전한 제어, 최고의 성능, GPU 지원
-2. **GitHub Codespaces:** 클라우드 기반 VS Code, 빠른 액세스에 적합
-3. **Binder:** 브라우저 기반 Jupyter, 무료이지만 제한적
-4. **Azure ML Notebooks:** GPU 지원이 포함된 엔터프라이즈 옵션
-5. **Google Colab:** 개별 노트북 업로드, 무료 GPU 계층 제공
-
-### 노트북 작업
-
-- 노트북은 학습을 위해 셀 단위로 실행되도록 설계됨
-- 많은 노트북이 첫 실행 시 데이터셋을 다운로드함 (시간 소요 가능)
-- 일부 모델은 합리적인 학습 시간을 위해 GPU가 필요함
-- 사전 학습된 모델을 사용하여 컴퓨팅 요구 사항 감소
-
-### 성능 고려 사항
-
-- 후반부 컴퓨터 비전 강의(CNN, GAN)는 GPU의 이점을 누림
-- NLP 변환기 강의는 상당한 RAM이 필요할 수 있음
-- 처음부터 학습은 교육적이지만 시간이 많이 소요됨
-- 전이 학습 예제는 학습 시간을 최소화함
+오류 신고 및 요청에는 GitHub Issues를 사용하고, [GitHub Discussions](https://github.com/microsoft/AI-For-Beginners/discussions) 와 [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) 에서는 질문을 하고, 취약점을 비공개로 신고하려면 [SECURITY.md](./SECURITY.md) 를 참조하세요. 이 프로젝트는 다음을 따릅니다: [Microsoft 오픈 소스 행동 강령](./CODE_OF_CONDUCT.md). 기여하려면 Microsoft Contributor License Agreement에 동의해야 합니다.
 
 ---
 
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있으나, 자동 번역에는 오류나 부정확성이 포함될 수 있습니다. 원본 문서의 원어 버전이 권위 있는 출처로 간주되어야 합니다. 중요한 정보의 경우, 전문적인 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
