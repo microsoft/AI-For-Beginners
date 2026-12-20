@@ -509,6 +509,12 @@
     "source_file": "lessons/5-NLP/13-TextRep/README.md",
     "translation_date": "2026-12-18T22:00:37+00:00"
   },
+  "lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb": {
+    "original_hash": "00e31fc082ef461b5a4d2bf89eb6d1ea72ba50aac5f485c1f375bd187949185d",
+    "translation_date": "2026-12-20T03:21:44+00:00",
+    "source_file": "lessons/5-NLP/13-TextRep/TextRepresentationPyTorch.ipynb",
+    "language_code": "uk"
+  },
   "lessons/5-NLP/13-TextRep/TextRepresentationTF.ipynb": {
     "language_code": "uk",
     "original_hash": "28de556b0c4cd6230b0dab2aeb6a760842f1eac4d7a228a2a54412b1be02b3c9",
