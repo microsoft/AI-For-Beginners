@@ -1,18 +1,20 @@
 # Support
 
-## Sådan indsender du problemer og får hjælp  
+## Sådan indsender du sager og får hjælp  
 
-Dette projekt bruger GitHub Issues til at spore fejl og funktionsanmodninger. Søg venligst blandt de eksisterende 
-problemer, før du opretter nye, for at undgå dubletter. For nye problemer skal du indsende din fejl eller 
-funktionsanmodning som et nyt Issue.
+Dette projekt bruger GitHub Issues til at holde styr på fejl og funktionsønsker. Søg venligst blandt de eksisterende 
+sager, før du indsender nye sager, for at undgå dubletter. Indsend fejl eller 
+funktionsønsker som en ny sag.
 
-For hjælp og spørgsmål om brugen af dette projekt, bedes du bruge diskussionsforaene.
+Brug venligst diskussionsforaene til hjælp og spørgsmål om brugen af dette projekt.
 
 ## Microsofts supportpolitik  
 
-Support til dette projekt er begrænset til de ressourcer, der er nævnt ovenfor.
+Support til dette projekt er begrænset til de ressourcer, der er anført ovenfor.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

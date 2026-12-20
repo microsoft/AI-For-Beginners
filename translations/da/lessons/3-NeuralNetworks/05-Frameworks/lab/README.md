@@ -1,21 +1,23 @@
 # Klassifikation med PyTorch/TensorFlow
 
-Laboratorieopgave fra [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorieopgave fra [AI for Beginners-pensum](https://github.com/microsoft/ai-for-beginners).
 
 ## Opgave
 
-Løs to klassifikationsproblemer ved hjælp af enkelt- og flerlagede fuldt forbundne netværk med PyTorch eller TensorFlow:
+Løs to klassifikationsproblemer ved hjælp af fuldt forbundne netværk med ét eller flere lag i PyTorch eller TensorFlow:
 
-1. **[Iris klassifikation](https://en.wikipedia.org/wiki/Iris_flower_data_set)** problem - et eksempel på et problem med tabelbaserede inputdata, som kan håndteres af klassisk maskinlæring. Dit mål vil være at klassificere irisblomster i 3 klasser baseret på 4 numeriske parametre.
-1. **MNIST** håndskrevne cifre klassifikationsproblem, som vi har set før.
+1. **[Iris-klassifikation](https://en.wikipedia.org/wiki/Iris_flower_data_set)** — et eksempel på et problem med tabeldata, som kan løses med klassisk maskinlæring. Målet er at klassificere irisblomster i 3 klasser ud fra 4 numeriske parametre.
+1. **MNIST** problem med klassifikation af håndskrevne cifre, som vi har set før.
 
-Prøv forskellige netværksarkitekturer for at opnå den bedste nøjagtighed, du kan få.
+Prøv forskellige netværksarkitekturer for at opnå den bedst mulige nøjagtighed.
 
-## Start Notebook
+## Start af notebook
 
-Start laboratoriet ved at åbne [LabFrameworks.ipynb](LabFrameworks.ipynb)
+Start laboratorieøvelsen ved at åbne [LabFrameworks.ipynb](LabFrameworks.ipynb)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

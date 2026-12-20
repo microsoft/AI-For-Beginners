@@ -1,107 +1,107 @@
-# Videnrepræsentation og Ekspertsystemer
+# Vidensrepræsentation og ekspertsystemer
 
-![Oversigt over Symbolsk AI indhold](../../../../translated_images/da/ai-symbolic.715a30cb610411a6.webp)
+![Oversigt over indholdet om symbolsk AI](../../../../translated_images/da/ai-symbolic.715a30cb610411a6.webp)
 
 > Sketchnote af [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Jagten på kunstig intelligens bygger på en søgen efter viden, for at forstå verden på en måde, der ligner, hvordan mennesker gør det. Men hvordan kan man nærme sig dette?
+Jagten på kunstig intelligens bygger på en søgen efter viden, så man kan forstå verden på samme måde som mennesker. Men hvordan griber man det an?
 
-## [For-forelæsning quiz](https://ff-quizzes.netlify.app/en/ai/quiz/3)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/3)
 
-I AI's tidlige dage var top-down tilgangen til at skabe intelligente systemer (beskrevet i den forrige lektion) populær. Ideen var at udvinde viden fra mennesker i en maskinlæsbar form og derefter bruge den til automatisk at løse problemer. Denne tilgang var baseret på to store ideer:
+I AI's tidlige dage var den top-down-tilgang til at skabe intelligente systemer (omtalt i den foregående lektion) populær. Idéen var at udtrække viden fra mennesker i en form, der kunne læses af maskiner, og derefter bruge den til automatisk at løse problemer. Denne tilgang byggede på to store idéer:
 
-* Videnrepræsentation
-* Resonnering
+* Vidensrepræsentation
+* Ræsonnement
 
-## Videnrepræsentation
+## Vidensrepræsentation
 
-Et af de vigtige begreber i Symbolsk AI er **viden**. Det er vigtigt at skelne mellem viden og *information* eller *data*. For eksempel kan man sige, at bøger indeholder viden, fordi man kan studere bøger og blive ekspert. Men det, bøger egentlig indeholder, kaldes *data*, og ved at læse bøger og integrere disse data i vores verdensmodel omdanner vi data til viden.
+Et af de vigtige begreber inden for symbolsk AI er **viden**. Det er vigtigt at skelne viden fra *information* eller *data*. Man kan for eksempel sige, at bøger indeholder viden, fordi man kan studere bøger og blive ekspert. Men det, bøger indeholder, kaldes faktisk *data*, og ved at læse bøger og integrere disse data i vores verdensmodel omdanner vi dem til viden.
 
-> ✅ **Viden** er noget, der findes i vores hoved og repræsenterer vores forståelse af verden. Det opnås gennem en aktiv **læringsproces**, som integrerer de informationsstykker, vi modtager, i vores aktive model af verden.
+> ✅ **Viden** er noget, der findes i vores hoveder og repræsenterer vores forståelse af verden. Den opnås gennem en aktiv **lærings** proces, der integrerer de informationer, vi modtager, i vores aktive model af verden.
 
-Ofte definerer vi ikke viden strengt, men vi placerer den i forhold til andre relaterede begreber ved hjælp af [DIKW-pyramiden](https://en.wikipedia.org/wiki/DIKW_pyramid). Den indeholder følgende begreber:
+Oftest definerer vi ikke viden strengt, men relaterer den til andre beslægtede begreber ved hjælp af [DIKW-pyramiden](https://en.wikipedia.org/wiki/DIKW_pyramid). Den indeholder følgende begreber:
 
-* **Data** er noget, der er repræsenteret i fysisk materiale som skrevet tekst eller talte ord. Data eksisterer uafhængigt af mennesker og kan overføres mellem personer.
-* **Information** er, hvordan vi fortolker data i vores hoved. For eksempel, når vi hører ordet *computer*, har vi en vis forståelse af, hvad det er.
-* **Viden** er information, der er integreret i vores verdensmodel. For eksempel, når vi har lært, hvad en computer er, begynder vi at have ideer om, hvordan den virker, hvor meget den koster, og hvad den kan bruges til. Dette netværk af sammenkoblede begreber udgør vores viden.
-* **Visdom** er endnu et niveau af vores forståelse af verden, og det repræsenterer *meta-viden*, fx et begreb om hvordan og hvornår viden bør anvendes.
+* **Data** er noget, der er repræsenteret på fysiske medier, såsom skrevet tekst eller talte ord. Data eksisterer uafhængigt af mennesker og kan overføres mellem dem.
+* **Information** er den måde, vi fortolker data på i vores hoveder. Når vi for eksempel hører ordet *computer*, har vi en vis forståelse af, hvad det er.
+* **Viden** er information, der er blevet integreret i vores verdensmodel. Når vi for eksempel først har lært, hvad en computer er, begynder vi at danne os idéer om, hvordan den fungerer, hvor meget den koster, og hvad den kan bruges til. Dette netværk af indbyrdes forbundne begreber udgør vores viden.
+* **Visdom** er endnu et niveau af vores forståelse af verden, og repræsenterer *metaviden*, f.eks. en forestilling om, hvordan og hvornår viden bør bruges.
 
-<img src="../../../../translated_images/da/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%"/>
+<img src="../../../../translated_images/da/DIKW_Pyramid.94126f7d2bd8db5b.webp" width="30%" alt="DIKW pyramid: data, information, knowledge, and wisdom in ascending order"/>
 
-*Billede [fra Wikipedia](https://commons.wikimedia.org/w/index.php?curid=37705247), af Longlivetheux - Eget arbejde, CC BY-SA 4.0*
+*Billede [fra Wikipedia](https://commons.wikimedia.org/w/index.php?curid=37705247), af Longlivetheux – eget arbejde, CC BY-SA 4.0*
 
-Derfor er problemet med **videnrepræsentation** at finde en effektiv måde at repræsentere viden inden i en computer i form af data, så det kan bruges automatisk. Dette kan ses som et spektrum:
+Problemet med **vidensrepræsentation** er altså at finde en effektiv måde at repræsentere viden på i en computer som data, så den kan bruges automatisk. Det kan ses som et spektrum:
 
-![Spektrum af videnrepræsentation](../../../../translated_images/da/knowledge-spectrum.b60df631852c0217.webp)
+![Spektrum for vidensrepræsentation](../../../../translated_images/da/knowledge-spectrum.b60df631852c0217.webp)
 
 > Billede af [Dmitry Soshnikov](http://soshnikov.com)
 
-* Til venstre findes meget simple typer af videnrepræsentation, som computere effektivt kan bruge. Den simpleste er algoritmisk, når viden er repræsenteret som et computerprogram. Dette er dog ikke den bedste måde at repræsentere viden på, fordi det ikke er fleksibelt. Viden i vores hoved er ofte ikke-algoritmisk.
-* Til højre findes repræsentationer såsom naturlig tekst. Det er den mest magtfulde, men kan ikke bruges til automatisk ræsonnering.
+* Til venstre findes meget enkle former for vidensrepræsentation, som computere effektivt kan bruge. Den enkleste er algoritmisk, hvor viden repræsenteres af et computerprogram. Det er dog ikke den bedste måde at repræsentere viden på, fordi den ikke er fleksibel. Viden i vores hoveder er ofte ikke-algoritmisk.
+* Til højre findes repræsentationer som naturligt sprog. Det er den mest udtryksfulde form, men den kan ikke bruges til automatisk ræsonnement.
 
-> ✅ Tænk et øjeblik over, hvordan du repræsenterer viden i dit hoved og omdanner det til noter. Er der et bestemt format, der fungerer godt for dig til at hjælpe med at fastholde det?
+> ✅ Tænk et øjeblik over, hvordan du repræsenterer viden i dit hoved og omsætter den til noter. Er der et bestemt format, der hjælper dig med at huske stoffet?
 
-## Klassificering af computerbaserede videnrepræsentationer
+## Klassificering af computerbaserede vidensrepræsentationer
 
-Vi kan klassificere forskellige metoder til computerbaseret videnrepræsentation i følgende kategorier:
+Vi kan inddele forskellige metoder til computerbaseret vidensrepræsentation i følgende kategorier:
 
-* **Netværksrepræsentationer** er baseret på det faktum, at vi har et netværk af indbyrdes forbundne begreber i vores hoved. Vi kan forsøge at genskabe de samme netværk som en graf inde i en computer – et såkaldt **semantisk netværk**.
+* **Netværksrepræsentationer** bygger på, at vi har et netværk af indbyrdes forbundne begreber i vores hoveder. Vi kan forsøge at gengive de samme netværk som en graf i en computer – et såkaldt **semantisk netværk**.
 
-1. **Objekt-Attribut-Værdi tripletter** eller **attribut-værdi par**. Da en graf kan repræsenteres i en computer som en liste over noder og kanter, kan vi repræsentere et semantisk netværk som en liste af tripletter, der indeholder objekter, attributter og værdier. For eksempel kan vi bygge følgende tripletter om programmeringssprog:
+1. **Objekt-attribut-værdi-tripler** eller **attribut-værdi-par**. Da en graf kan repræsenteres i en computer som en liste over knuder og kanter, kan vi repræsentere et semantisk netværk med en liste over tripler, der indeholder objekter, attributter og værdier. Vi kan for eksempel opbygge følgende tripler om programmeringssprog:
 
 Objekt | Attribut | Værdi
--------|----------|------
-Python | er | Untyped-Language
-Python | opfundet-af | Guido van Rossum
-Python | blok-syntaks | indrykning
-Untyped-Language | har ikke | typedefinitioner
+-------|-----------|------
+Python | er | dynamisk typet sprog
+Python | opfundet af | Guido van Rossum
+Python | bloksyntaks | indrykning
+dynamisk typet sprog | forbinder | typer med værdier under kørsel
 
-> ✅ Tænk over, hvordan tripletter kan bruges til at repræsentere andre typer viden.
+> ✅ Tænk over, hvordan tripler kan bruges til at repræsentere andre typer viden.
 
-2. **Hierarkiske repræsentationer** understreger det faktum, at vi ofte skaber et hierarki af objekter i vores hoved. For eksempel ved vi, at kanariefugl er en fugl, og alle fugle har vinger. Vi har også en idé om, hvilken farve en kanariefugl typisk har, og deres flyvehastighed.
+2. **Hierarkiske repræsentationer** fremhæver, at vi ofte danner et hierarki af objekter i vores hoveder. Vi ved for eksempel, at en kanariefugl er en fugl, og at alle fugle har vinger. Vi har også en idé om, hvilken farve en kanariefugl normalt har, og hvor hurtigt den flyver.
 
-   - **Frame-repræsentation** er baseret på at repræsentere hvert objekt eller klasse af objekter som en **frame**, der indeholder **slots**. Slots har mulige standardværdier, værdibegrænsninger eller lagrede procedurer, der kan kaldes for at få slotværdien. Alle frames danner et hierarki svarende til et objekthierarki i objektorienterede programmeringssprog.
-   - **Scenarier** er en særlig slags frames, der repræsenterer komplekse situationer, som kan udvikle sig over tid.
+   - **Rammerepræsentation** bygger på at repræsentere hvert objekt eller hver klasse af objekter som en **ramme** der indeholder **pladser**. Pladser kan have mulige standardværdier, værdibegrænsninger eller lagrede procedurer, der kan kaldes for at hente værdien af en plads. Alle rammer indgår i et hierarki, der minder om et objekthierarki i objektorienterede programmeringssprog.
+   - **Scenarier** er særlige typer rammer, der repræsenterer komplekse situationer, som kan udfolde sig over tid.
 
 **Python**
 
-Slot | Værdi | Standardværdi | Interval |
------|--------|--------------|----------|
+Plads | Værdi | Standardværdi | Interval |
+-----|-------|---------------|----------|
 Navn | Python | | |
-Er-En | Untyped-Language | | |
-Variabel Case | | CamelCase | |
+Er-en | Dynamisk typet sprog | | |
+Variabelnavnets store og små bogstaver | | CamelCase | |
 Programlængde | | | 5-5000 linjer |
-Blok-syntaks | Indrykning | | |
+Bloksyntaks | Indrykning | | |
 
-3. **Procedurale repræsentationer** er baseret på at repræsentere viden som en liste af handlinger, der kan udføres, når en bestemt betingelse indtræder.
-   - Produktionsregler er hvis-så udsagn, der tillader os at drage konklusioner. For eksempel kan en læge have en regel, der siger, at **HVIS** en patient har høj feber **ELLER** et højt niveau af C-reaktivt protein i blodprøven, **SÅ** har patienten en betændelse. Når vi møder en af betingelserne, kan vi konkludere, at der er betændelse, og derefter bruge det i videre ræsonnering.
-   - Algoritmer kan betragtes som en anden form for procedural repræsentation, selvom de næsten aldrig bruges direkte i videnbaserede systemer.
+3. **Procedurelle repræsentationer** bygger på at repræsentere viden som en liste over handlinger, der kan udføres, når en bestemt betingelse indtræffer.
+   - Produktionsregler er hvis-så-udsagn, der gør det muligt at drage konklusioner. En tænkt regel kunne for eksempel sige **HVIS** et dyr har fjer **SÅ** klassificér det som en fugl. Regler i den virkelige verden har som regel undtagelser, så eksperter skal gennemgå dem, før et system baserer sig på dem.
+   - Algoritmer kan betragtes som en anden form for procedurel repræsentation, selvom de næsten aldrig bruges direkte i vidensbaserede systemer.
 
 4. **Logik** blev oprindeligt foreslået af Aristoteles som en måde at repræsentere universel menneskelig viden på.
-   - Predikatlogik som matematisk teori er for rig til at kunne beregnes, derfor bruges normalt et delmængde af den, som f.eks. Horn-klausuler brugt i Prolog.
-   - Beskrivende logik er en familie af logiske systemer, der bruges til at repræsentere og ræsonnere om hierarkier af objekter i distribuerede videnrepræsentationer som *semantisk web*.
+   - Prædikatlogik er som matematisk teori for udtryksfuld til at kunne beregnes, så man bruger normalt en delmængde af den, såsom Horn-klausuler, der bruges i Prolog.
+   - Beskrivelseslogik er en familie af logiske systemer, der bruges til at repræsentere og ræsonnere om objekthierarkier og distribuerede vidensrepræsentationer såsom *det semantiske web*.
 
 ## Ekspertsystemer
 
-En af de tidlige succeser inden for symbolsk AI var de såkaldte **ekspertsystemer** – computersystemer designet til at optræde som eksperter inden for et begrænset problemområde. De var baseret på en **videndatabase** udvundet fra én eller flere menneskelige eksperter, og indeholdt en **inferenmotor**, der udførte ræsonnering ovenpå denne.
+En af de tidlige succeser inden for symbolsk AI var de såkaldte **ekspertsystemer** – computersystemer, der var designet til at fungere som eksperter inden for et afgrænset problemområde. De byggede på en **vidensbase** udtrukket fra en eller flere menneskelige eksperter, og de indeholdt en **inferensmotor** der foretog ræsonnementer på grundlag af den.
 
-![Human Architecture](../../../../translated_images/da/arch-human.5d4d35f1bba3ab1c.webp) | ![Knowledge-Based System](../../../../translated_images/da/arch-kbs.3ec5c150b09fa8da.webp)
+![Menneskelig arkitektur](../../../../translated_images/da/arch-human.5d4d35f1bba3ab1c.webp) | ![Vidensbaseret system](../../../../translated_images/da/arch-kbs.3ec5c150b09fa8da.webp)
 ---------------------------------------------|------------------------------------------------
-Forenklet struktur af et menneskeligt neuralt system | Arkitektur af et videnbaseret system
+Forenklet struktur af et menneskeligt nervesystem | Arkitektur for et vidensbaseret system
 
-Ekspertsystemer er bygget som det menneskelige ræsonneringssystem, der indeholder **korttidshukommelse** og **langtidshukommelse**. Ligeledes skelnes der i videnbaserede systemer mellem følgende komponenter:
+Ekspertsystemer er bygget som det menneskelige ræsonnementssystem, der indeholder **korttidshukommelse** og **langtidshukommelse**. På tilsvarende vis skelner vi mellem følgende komponenter i vidensbaserede systemer:
 
-* **Problemhukommelse**: indeholder viden om det problem, der aktuelt bliver løst, fx en patients temperatur eller blodtryk, om patienten har betændelse eller ikke, osv. Denne viden kaldes også **statisk viden**, fordi den indeholder et øjebliksbillede af, hvad vi aktuelt ved om problemet – den såkaldte *problemtilstand*.
-* **Videndatabase**: repræsenterer langsigtet viden om et problemområde. Den udvindes manuelt fra menneskelige eksperter og ændres ikke fra konsultation til konsultation. Da den tillader os at navigere fra én problemtilstand til en anden, kaldes den også **dynamisk viden**.
-* **Inferenzmotor**: orkestrerer hele processen med at søge i problemtilstandsrummet og spørger brugeren, når det er nødvendigt. Den er også ansvarlig for at finde de rigtige regler, der skal anvendes på hver tilstand.
+* **Problemlager**: indeholder viden om det problem, der aktuelt løses, dvs. patientens temperatur eller blodtryk, om vedkommende har en betændelsestilstand eller ej osv. Denne viden kaldes også **statisk viden**, fordi den indeholder et øjebliksbillede af det, vi aktuelt ved om problemet – den såkaldte *problemtilstand*.
+* **Vidensbase**: repræsenterer langsigtet viden om et problemområde. Den udtrækkes manuelt fra menneskelige eksperter og ændres ikke fra konsultation til konsultation. Fordi den gør det muligt at navigere fra én problemtilstand til en anden, kaldes den også **dynamisk viden**.
+* **Inferensmotor**: styrer hele processen med at søge i problemets tilstandsrum og stille brugeren spørgsmål, når det er nødvendigt. Den er også ansvarlig for at finde de rette regler, der skal anvendes på hver tilstand.
 
-Som eksempel kan vi tage følgende ekspertsystem til at bestemme et dyr baseret på dets fysiske karakteristika:
+Lad os som eksempel se på følgende ekspertsystem, der bestemmer et dyrs art ud fra dets fysiske kendetegn:
 
-![AND-OR Tree](../../../../translated_images/da/AND-OR-Tree.5592d2c70187f283.webp)
+![AND-OR-træ](../../../../translated_images/da/AND-OR-Tree.5592d2c70187f283.webp)
 
 > Billede af [Dmitry Soshnikov](http://soshnikov.com)
 
-Dette diagram kaldes et **AND-OR træ**, og det er en grafisk repræsentation af et sæt produktionsregler. At tegne et træ er nyttigt i starten af videnudvinding fra eksperten. For at repræsentere viden inde i computeren er det mere bekvemt at bruge regler:
+Dette diagram kaldes et **AND-OR-træ**, og er en grafisk repræsentation af et sæt produktionsregler. Det er nyttigt at tegne et træ i begyndelsen af processen med at udtrække viden fra eksperten. For at repræsentere viden i computeren er det mere praktisk at bruge regler:
 
 ```
 IF the animal eats meat
@@ -112,78 +112,80 @@ OR (animal has sharp teeth
 THEN the animal is a carnivore
 ```
 
-Du kan bemærke, at hver betingelse på venstresiden af reglen og handlingen i det væsentlige er objekt-attribut-værdi (OAV) tripletter. **Arbejds hukommelse** indeholder sættet af OAV-tripletter, der svarer til det problem, der aktuelt bliver løst. En **regelmotor** søger efter regler, hvor betingelsen er opfyldt, og anvender dem, hvilket tilføjer en ny triplet til arbejds hukommelsen.
+Du kan bemærke, at hver betingelse på regelens venstre side og handlingen i bund og grund er objekt-attribut-værdi- (OAV) tripler. **Arbejdshukommelsen** indeholder det sæt OAV-tripler, der svarer til det problem, der aktuelt løses. En **regelmotor** leder efter regler, hvor betingelsen er opfyldt, og anvender dem ved at føje endnu en tripel til arbejdshukommelsen.
 
-> ✅ Skriv dit eget AND-OR træ om et emne, du godt kan lide!
+> ✅ Tegn dit eget AND-OR-træ om et emne, du kan lide!
 
-### Fremadrettet vs. Bagudrettet inference
+### Fremadrettet vs. bagudrettet inferens
 
-Den beskrevne proces kaldes **fremadrettet inference**. Den starter med nogle initielle data om problemet, der findes i arbejds hukommelsen, og udfører herefter følgende ræsonneringsloop:
+Processen beskrevet ovenfor kaldes **fremadrettet inferens**. Den begynder med nogle indledende data om problemet i arbejdshukommelsen og udfører derefter følgende ræsonnementsforløb:
 
-1. Hvis mål-attributten er til stede i arbejds hukommelsen – stop og giv resultatet
-2. Søg efter alle regler, hvis betingelse er opfyldt lige nu – få **konfliktsæt** af regler.
-3. Udfør **konfliktløsning** – vælg en regel, der skal udføres dette trin. Der kan være forskellige konfliktløsningsstrategier:
-   - Vælg den første anvendelige regel i videndatabasen
+1. Hvis målattributten findes i arbejdshukommelsen, så stop og giv resultatet
+2. Find alle regler, hvis betingelse aktuelt er opfyldt – udtræk **konfliktmængden** af regler.
+3. Udfør **konfliktløsning** – vælg én regel, der skal udføres i dette trin. Der kan være forskellige strategier til konfliktløsning:
+   - Vælg den første anvendelige regel i vidensbasen
    - Vælg en tilfældig regel
-   - Vælg en *mere specifik* regel, dvs. den, der opfylder flest betingelser i venstresiden (LHS)
-4. Anvend den valgte regel og indsæt ny viden i problemtilstanden
+   - Vælg en *mere specifik* regel, dvs. den, der opfylder flest betingelser på »venstre side« (LHS)
+4. Anvend den valgte regel, og indsæt et nyt stykke viden i problemtilstanden
 5. Gentag fra trin 1.
 
-Men i nogle tilfælde ønsker vi måske at starte med tom viden om problemet og stille spørgsmål, som vil hjælpe os til at nå frem til konklusionen. For eksempel, når vi laver medicinsk diagnostik, foretager vi normalt ikke alle medicinske analyser på forhånd, før vi begynder at diagnosticere patienten. Vi ønsker snarere at foretage analyser, når en beslutning skal træffes.
+I nogle tilfælde vil vi dog gerne begynde uden nogen viden om problemet og stille spørgsmål, der hjælper os frem til en konklusion. Når vi for eksempel stiller en medicinsk diagnose, udfører vi normalt ikke alle medicinske analyser på forhånd, før vi begynder at diagnosticere patienten. Vi vil hellere udføre analyser, når en beslutning skal træffes.
 
-Denne proces kan modelleres ved hjælp af **bagudrettet inference**. Den drives af **målet** – den attributværdi, vi søger at finde:
+Denne proces kan modelleres ved hjælp af **bagudrettet inferens**. Den styres af **målet** – attributværdien, som vi forsøger at finde:
 
-1. Vælg alle regler, der kan give os værdien af et mål (dvs. med målet på højresiden (RHS)) – et konfliktsæt
-1. Hvis der ikke findes regler for denne attribut, eller der er en regel, der siger, at vi skal spørge brugeren efter værdien – spørg om den, ellers:
-1. Brug konfliktløsningsstrategi til at vælge en regel, som vi bruger som *hypotese* – vi vil forsøge at bevise den
-1. Gentag processen rekursivt for alle attributter i venstresiden (LHS) af reglen, og prøv at bevise disse som mål
-1. Hvis processen fejler på et tidspunkt – brug en anden regel i trin 3.
+1. Vælg alle regler, der kan give os værdien af et mål (dvs. med målet på RHS (»højre side«)) – en konfliktmængde
+1. Hvis der ikke findes regler for denne attribut, eller hvis en regel siger, at vi skal spørge brugeren om værdien, så spørg efter den. Ellers:
+1. Brug konfliktløsningsstrategien til at vælge én regel, som vi vil bruge som *hypotese* – vi vil forsøge at bevise den
+1. Gentag processen rekursivt for alle attributter i reglens LHS, og forsøg at bevise dem som mål
+1. Hvis processen mislykkes på noget tidspunkt, så brug en anden regel i trin 3.
 
-> ✅ I hvilke situationer er fremadrettet inference mere passende? Hvad med bagudrettet inference?
+> ✅ I hvilke situationer er fremadrettet inferens mest hensigtsmæssig? Hvad med bagudrettet inferens?
 
 ### Implementering af ekspertsystemer
 
 Ekspertsystemer kan implementeres ved hjælp af forskellige værktøjer:
 
-* Programmere dem direkte i et højniveau programmeringssprog. Dette er ikke den bedste idé, fordi hovedfordelen ved et videnbaseret system er, at viden er adskilt fra inference, og potentielt burde en fagdomæneekspert kunne skrive regler uden at forstå detaljerne i inferenceprocessen.
-* Bruge et **ekspertsystem-skal**, dvs. et system specielt designet til at blive fyldt med viden ved hjælp af et videnrepræsentationssprog.
+* Programmering direkte i et programmeringssprog på højt niveau. Det er ikke den bedste idé, fordi den største fordel ved et vidensbaseret system er, at viden er adskilt fra inferens, og en ekspert inden for problemområdet bør potentielt kunne skrive regler uden at forstå detaljerne i inferensprocessen
+* Brug af en **skal til ekspertsystemer**, dvs. et system, der er særligt udviklet til at blive forsynet med viden ved hjælp af et vidensrepræsentationssprog.
 
-## ✍️ Øvelse: Dyreinference
+## ✍️ Øvelse: Inferens om dyr
 
-Se [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) for et eksempel på implementering af fremadrettet og bagudrettet ekspertsystem.
+Se [Animals.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/Animals.ipynb) for et eksempel på implementering af et ekspertsystem med fremadrettet og bagudrettet inferens.
 
-> **Bemærk**: Dette eksempel er ret enkelt og giver kun en idé om, hvordan et ekspertsystem ser ud. Når du begynder at lave et sådant system, vil det først vise noget *intelligent* adfærd, når du når et vist antal regler, omkring 200+. På et tidspunkt bliver reglerne for komplicerede til at holde styr på dem alle, og da kan du begynde at undre dig over, hvorfor systemet træffer bestemte beslutninger. Men den vigtige egenskab ved videnbaserede systemer er, at du altid kan *forklare* præcist, hvordan nogen af beslutningerne blev taget.
+> **Bemærk**: Dette eksempel er ret enkelt og giver kun en idé om, hvordan et ekspertsystem ser ud. Når du først begynder at skabe et sådant system, vil du først opleve en vis *intelligent* adfærd, når du når op på et vist antal regler, omkring 200 eller flere. På et tidspunkt bliver reglerne for komplekse til, at man kan holde dem alle i hovedet, og så begynder man måske at spekulere på, hvorfor systemet træffer bestemte beslutninger. En vigtig egenskab ved vidensbaserede systemer er dog, at du altid kan *forklare* præcis, hvordan enhver beslutning blev truffet.
 
-## Ontologier og det Semantiske Web
+## Ontologier og det semantiske web
 
-I slutningen af det 20. århundrede var der et initiativ til at bruge videnrepræsentation til at annotere internetressourcer, så det ville være muligt at finde ressourcer, der svarer til meget specifikke forespørgsler. Denne bevægelse blev kaldt **Semantisk Web**, og den byggede på flere koncepter:
+I slutningen af det 20. århundrede var der et initiativ om at bruge vidensrepræsentation til at annotere internetressourcer, så det blev muligt at finde ressourcer, der svarede til meget specifikke forespørgsler. Dette initiativ blev kaldt **det semantiske web**, og byggede på flere begreber:
 
-- En særlig videnrepræsentation baseret på **[beskrivende logikker](https://en.wikipedia.org/wiki/Description_logic)** (DL). Den ligner frame-videnrepræsentation, fordi den bygger et hierarki af objekter med egenskaber, men har formel logisk semantik og inferens. Der findes en hel familie af DL'er, som balancerer mellem udtryksfuldhed og algoritmisk kompleksitet af inferens.
-- Distribueret videnrepræsentation, hvor alle begreber repræsenteres med en global URI-identifikator, hvilket gør det muligt at skabe videnhierarkier, der spænder over internettet.
-- En familie af XML-baserede sprog til vidensbeskrivelse: RDF (Resource Description Framework), RDFS (RDF Schema), OWL (Ontology Web Language).
+- En særlig vidensrepræsentation baseret på **[beskrivelseslogik](https://en.wikipedia.org/wiki/Description_logic)** (DL). Den minder om rammerepræsentation af viden, fordi den opbygger et hierarki af objekter med egenskaber, men den har formel logisk semantik og inferens. Der findes en hel familie af DL'er, som afvejer udtrykskraft mod inferensens algoritmiske kompleksitet.
+- Distribueret vidensrepræsentation, hvor alle begreber repræsenteres med en global identifikator kaldet en IRI, så det er muligt at oprette videnshierarkier, der strækker sig over hele internettet.
+- En familie af standarder til beskrivelse af viden: RDF (Ressourcebeskrivelsesrammeværk), RDFS (RDF-skema), og OWL (Webontologisprog). RDF kan skrives i flere tekstformater, f.eks. Turtle og RDF/XML, så det er ikke begrænset til XML.
 
-Et kernebegreb i det Semantiske Web er et begreb om **Ontologi**. Det henviser til en eksplicit specifikation af et problemområde ved hjælp af en formel videnrepræsentation. Den simpleste ontologi kan blot være en hierarki af objekter inden for et problemområde, men mere komplekse ontologier vil inkludere regler, der kan bruges til inferens.
+Et kernebegreb i det semantiske web er begrebet **ontologi**. Det henviser til en eksplicit specifikation af et problemområde ved hjælp af en formel vidensrepræsentation. Den enkleste ontologi kan blot være et hierarki af objekter inden for et problemområde, men mere komplekse ontologier omfatter regler, der kan bruges til inferens.
 
-I det semantiske web er alle repræsentationer baseret på tripler. Hvert objekt og hver relation identificeres entydigt ved URI. For eksempel, hvis vi vil angive faktaet, at dette AI Curriculum er udviklet af Dmitry Soshnikov den 1. januar 2022 - her er de tripler, vi kan bruge:
+RDF gemmer hvert faktum som en **tripel**: : subjekt, prædikat, objekt. Subjekter og prædikater identificeres normalt ved hjælp af IRI'er, som ligner webadresser. Objektet kan være en IRI eller en almindelig værdi, f.eks. en dato. Disse illustrative tripler angiver f.eks. en oprettelsesdato og en skaber:
 
-<img src="../../../../translated_images/da/triplet.4b9b332587593298.webp" width="30%"/>
+<img src="../../../../translated_images/da/triplet.4b9b332587593298.webp" width="30%" alt="Example RDF triples connecting the curriculum to its creation date and creator"/>
 
 ```
 http://github.com/microsoft/ai-for-beginners http://www.example.com/terms/creation-date “Jan 1, 2022”
 http://github.com/microsoft/ai-for-beginners http://purl.org/dc/elements/1.1/creator http://soshnikov.com
 ```
 
-> ✅ Her er `http://www.example.com/terms/creation-date` og `http://purl.org/dc/elements/1.1/creator` nogle velkendte og universelt accepterede URI'er til at udtrykke begreberne *skaber* og *oprettelsesdato*.
+> ✅ Identifikatoren `example.com` er illustrativ og ikke et standardiseret begreb. Skaberidentifikatoren er et begreb fra Dublin Core-vokabularet.
 
-I et mere komplekst tilfælde, hvis vi vil definere en liste af skabere, kan vi bruge nogle datastrukturer defineret i RDF.
+RDF-tripler minder om objekt-attribut-værdi-tripletterne tidligere i denne lektion, men bruger andre navne. RDF-subjektet svarer til det tidligere objekt, prædikatet svarer til attributten, og RDF-objektet svarer til værdien.
 
-<img src="../../../../translated_images/da/triplet-complex.32094972c7b4441b.webp" width="40%"/>
+I et mere komplekst tilfælde, hvor vi vil definere en liste over skabere, kan vi bruge nogle datastrukturer, der er defineret i RDF.
 
-> Diagrammer ovenfor af [Dmitry Soshnikov](http://soshnikov.com)
+<img src="../../../../translated_images/da/triplet-complex.32094972c7b4441b.webp" width="40%" alt="RDF graph illustrating a list of creators"/>
 
-Fremskridtene med opbygningen af det Semantiske Web blev på en måde bremset af succesen med søgemaskiner og teknikker til behandling af naturligt sprog, som gør det muligt at udtrække strukturerede data fra tekst. Dog er der i nogle områder stadig betydelige bestræbelser på at vedligeholde ontologier og vidensbaser. Et par projekter, der er værd at bemærke:
+> Diagrammerne ovenfor er lavet af [Dmitry Soshnikov](http://soshnikov.com)
 
-* [WikiData](https://wikidata.org/) er en samling af maskinlæsbare vidensbaser knyttet til Wikipedia. Det meste af dataene bliver udvundet fra Wikipedias *InfoBoxes*, stykker af struktureret indhold inde i Wikipedia-sider. Du kan [forespørge](https://query.wikidata.org/) wikidata i SPARQL, et specielt forespørgselssprog til det Semantiske Web. Her er et eksempel på en forespørgsel, der viser de mest populære øjenfarver blandt mennesker:
+Udviklingen af det semantiske web blev til en vis grad bremset af søgemaskinernes og teknikkerne til naturlig sprogbehandlings succes, fordi de gør det muligt at udtrække strukturerede data fra tekst. Der er dog stadig en betydelig indsats for at vedligeholde ontologier og vidensbaser inden for visse områder. Her er nogle projekter, der er værd at bemærke:
+
+* [WikiData](https://wikidata.org/) er en samling maskinlæsbare vidensbaser, der er knyttet til Wikipedia. De fleste data er udtrukket fra Wikipedia *infobokse*, stykker struktureret indhold på Wikipedia-sider. Du kan [forespørge i](https://query.wikidata.org/) Wikidata med SPARQL, et særligt forespørgselssprog til det semantiske web. Her er et eksempel på en forespørgsel, der viser de mest populære øjenfarver blandt mennesker:
 
 ```sparql
 #defaultView:BubbleChart
@@ -197,51 +199,52 @@ WHERE
 GROUP BY ?eyeColorLabel
 ```
 
-* [DBpedia](https://www.dbpedia.org/) er en anden indsats, der ligner WikiData.
+* [DBpedia](https://www.dbpedia.org/) er et andet projekt, der minder om WikiData.
 
-> ✅ Hvis du vil eksperimentere med at opbygge dine egne ontologier eller åbne eksisterende, er der en fremragende visuel ontologiredigerer kaldet [Protégé](https://protege.stanford.edu/). Download det, eller brug det online.
+> ✅ Hvis du vil eksperimentere med at bygge dine egne ontologier eller åbne eksisterende, findes der et fremragende visuelt ontologiredigeringsværktøj, der hedder [Protégé](https://protege.stanford.edu/). Download det, eller brug det online.
 
-<img src="../../../../translated_images/da/protege.274177ceeac13b38.webp" width="70%"/>
+<img src="../../../../translated_images/da/protege.274177ceeac13b38.webp" width="70%" alt="Web Protégé displaying the Romanov family ontology"/>
 
-*Web Protégé editor åben med Romanov-familiens ontologi. Skærmbillede af Dmitry Soshnikov*
+*Web Protégé-redigeringsværktøjet åbent med Romanov-familiens ontologi. Skærmbillede af Dmitry Soshnikov*
 
-## ✍️ Øvelse: En Familieontologi
+## ✍️ Øvelse: En familieontologi
 
-Se [FamilyOntology.ipynb](https://github.com/Ezana135/AI-For-Beginners/blob/main/lessons/2-Symbolic/FamilyOntology.ipynb) for et eksempel på brug af semantiske web-teknikker til at ræsonnere om familierelationer. Vi tager et stamtræ repræsenteret i det almindelige GEDCOM-format og en ontologi af familierelationer og bygger en graf over alle familierelationer for et givet sæt af individer.
 
-## Microsoft Concept Graph
+Se [notesbogen om familieontologi](FamilyOntology.ipynb) for at se et eksempel på brug af teknikker fra det semantiske web til at ræsonnere om familierelationer. Vi tager et stamtræ repræsenteret i det almindelige GEDCOM-format og en ontologi over familierelationer og bygger en graf over alle familierelationer for et givet sæt personer.
 
-I de fleste tilfælde bliver ontologier omhyggeligt skabt manuelt. Det er dog også muligt at **udvinde** ontologier fra ustrukturerede data, for eksempel fra naturlige sprogtekster.
+## Microsofts konceptgraf
 
-Et sådant forsøg blev lavet af Microsoft Research og resulterede i [Microsoft Concept Graph](https://blogs.microsoft.com/ai/microsoft-researchers-release-graph-that-helps-machines-conceptualize/?WT.mc_id=academic-77998-cacaste).
+I de fleste tilfælde oprettes ontologier omhyggeligt i hånden. Det er dog også muligt at **udvinde** ontologier fra ustrukturerede data, f.eks. fra naturlige sprogte tekster.
 
-Det er en stor samling af entiteter grupperet sammen ved hjælp af `is-a` arv-relation. Det tillader at besvare spørgsmål som "Hvad er Microsoft?" – svaret er noget i retning af "et firma med sandsynlighed 0,87, og et mærke med sandsynlighed 0,75".
+Et sådant forsøg blev gjort af Microsoft Research og resulterede i [Microsofts konceptgraf](https://www.microsoft.com/en-us/research/project/probase/) (forskningsprojektet Probase).
 
-Grafen er tilgængelig enten som REST API eller som en stor downloadbar tekstfil, der oplister alle entitetpar.
+Det er en stor samling entiteter, der er grupperet ved hjælp af `is-a` arverelationer. Den gør det muligt at besvare spørgsmål som "Hvad er Microsoft?" – svaret kunne være noget i retning af "en virksomhed med sandsynligheden 0,87 og et brand med sandsynligheden 0,75".
 
-## ✍️ Øvelse: En Konceptgraf
+Det oprindelige projekt offentliggjorde også en tekstfil med entitetspar, som kunne downloades. Øvelsen nedenfor bruger ConceptNet i stedet for den oprindelige Microsoft Concept Graph-API.
 
-Prøv [MSConceptGraph.ipynb](https://github.com/microsoft/AI-For-Beginners/blob/main/lessons/2-Symbolic/MSConceptGraph.ipynb) notebooken for at se, hvordan vi kan bruge Microsoft Concept Graph til at gruppere nyhedsartikler i flere kategorier.
+## ✍️ Øvelse: En konceptgraf
+
+Prøv [notesbogen om konceptgrafer](MSConceptGraph.ipynb) for at undersøge, hvordan ConceptNet-relationer kan hjælpe med at gruppere nyhedsartikler i flere kategorier.
 
 ## Konklusion
 
-I dag betragtes AI ofte som synonymt med *Maskinlæring* eller *Neurale Netværk*. Dog udviser et menneske også eksplicit ræsonnering, hvilket i øjeblikket ikke håndteres af neurale netværk. I virkelige projekter bruges eksplicit ræsonnering stadig til at udføre opgaver, der kræver forklaringer eller mulighed for at modificere systemets adfærd på en kontrolleret måde.
+I dag betragtes AI ofte som et synonym for *maskinlæring* eller *neurale netværk*. Men mennesker udviser også eksplicit ræsonnement, hvilket er noget, neurale netværk i øjeblikket ikke håndterer. I virkelige projekter bruges eksplicit ræsonnement stadig til at udføre opgaver, der kræver forklaringer, eller hvor systemets adfærd skal kunne ændres på en kontrolleret måde.
 
 ## 🚀 Udfordring
 
-I Family Ontology-notebooken tilknyttet denne lektion er der mulighed for at eksperimentere med andre familierelationer. Prøv at opdage nye forbindelser mellem folk i stamtræet.
+I notesbogen om familieontologi, der hører til denne lektion, kan du eksperimentere med andre familierelationer. Prøv at finde nye forbindelser mellem personer i stamtræet.
 
-## [Quiz efter forelæsning](https://ff-quizzes.netlify.app/en/ai/quiz/4)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/4)
 
-## Review & Selvstudie
+## Gennemgang og selvstudium
 
-Undersøg på internettet for at opdage områder, hvor mennesker har forsøgt at kvantificere og kodeificere viden. Tag et kig på Blooms Taksonomi, og gå tilbage i historien for at lære, hvordan mennesker har forsøgt at forstå deres verden. Udforsk Linnaeus’ arbejde med at skabe en taksonomi af organismer, og observer, hvordan Dmitri Mendeleev skabte en måde for kemiske elementer at blive beskrevet og grupperet på. Hvilke andre interessante eksempler kan du finde?
+Undersøg på internettet, på hvilke områder mennesker har forsøgt at kvantificere og kodificere viden. Se nærmere på Blooms taksonomi, og gå tilbage i historien for at lære, hvordan mennesker har forsøgt at forstå deres verden. Undersøg Linnés arbejde med at skabe en taksonomi over organismer, og se, hvordan Dmitri Mendelejev skabte en metode til at beskrive og gruppere grundstofferne. Hvilke andre interessante eksempler kan du finde?
 
-**Opgave**: [Byg en Ontologi](assignment.md)
+**Opgave**: [Byg en ontologi](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfraskrivelse**:
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det oprindelige dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For vigtig information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger som følge af brugen af denne oversættelse.
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

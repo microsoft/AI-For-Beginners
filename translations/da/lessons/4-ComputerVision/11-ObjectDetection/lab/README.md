@@ -1,14 +1,14 @@
-# Hoveddetektion ved brug af Hollywood Heads Dataset
+# Hoveddetektion med Hollywood Heads-datasættet
 
-Lab-opgave fra [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorieopgave fra [AI for Beginners-læseplanen](https://github.com/microsoft/ai-for-beginners).
 
 ## Opgave
 
-At tælle antallet af personer på en videoovervågningsstrøm er en vigtig opgave, der gør det muligt for os at estimere antallet af besøgende i butikker, travle timer i en restaurant osv. For at løse denne opgave skal vi kunne detektere menneskehovedet fra forskellige vinkler. For at træne en objektdetekteringsmodel til at finde menneskehovedet kan vi bruge [Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/).
+At tælle antallet af personer på en videoovervågningskameras videostream er en vigtig opgave, som gør det muligt for os at anslå antallet af besøgende i butikker, travle perioder på restauranter osv. For at løse denne opgave skal vi kunne detektere menneskehoveder fra forskellige vinkler. Til at træne en objektdetektionsmodel til at detektere menneskehoveder kan vi bruge [Hollywood Heads-datasættet](https://www.di.ens.fr/willow/research/headdetection/).
 
 ## Datasættet
 
-[Hollywood Heads Dataset](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) indeholder 369.846 menneskehoved-annoteringer i 224.740 filmrammer fra Hollywood-film. Det leveres i [https://host.robots.ox.ac.uk/pascal/VOC/](../../../../../../lessons/4-ComputerVision/11-ObjectDetection/lab/PASCAL VOC)-format, hvor der for hvert billede også er en XML-beskrivelsesfil, der ser sådan ud:
+[Hollywood Heads-datasættet](https://www.di.ens.fr/willow/research/headdetection/release/HollywoodHeads.zip) indeholder 369.846 menneskehoveder, der er annoteret i 224.740 filmrammer fra Hollywood-film. Det leveres i [PASCAL VOC](https://host.robots.ox.ac.uk/pascal/VOC/) -format, hvor der også findes en XML-beskrivelsesfil for hvert billede, som ser sådan ud:
 
 ```xml
 <annotation>
@@ -48,21 +48,25 @@ At tælle antallet af personer på en videoovervågningsstrøm er en vigtig opga
 </annotation>
 ```
 
-I dette datasæt er der kun én klasse af objekter, `head`, og for hvert hoved får du koordinaterne for afgrænsningsboksen. Du kan parse XML ved hjælp af Python-biblioteker eller bruge [dette bibliotek](https://pypi.org/project/pascal-voc/) til at arbejde direkte med PASCAL VOC-formatet.
+I dette datasæt findes der kun én objektklasse `head`, og for hvert hoved får du koordinaterne for afgrænsningsboksen. Du kan fortolke XML ved hjælp af Python-biblioteker eller bruge [dette bibliotek](https://pypi.org/project/pascal-voc/) til at arbejde direkte med PASCAL VOC-formatet.
 
-## Træning af objektdetektering
+## Træning af objektdetektion 
 
-Du kan træne en objektdetekteringsmodel ved hjælp af en af følgende metoder:
+Du kan træne en objektdetektionsmodel på en af følgende måder:
 
-* Brug [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste) og dets Python API til programmatisk at træne modellen i skyen. Custom Vision vil ikke kunne bruge mere end et par hundrede billeder til at træne modellen, så du kan være nødt til at begrænse datasættet.
-* Brug eksemplet fra [Keras tutorial](https://keras.io/examples/vision/retinanet/) til at træne RetunaNet-modellen.
-* Brug [torchvision.models.detection.RetinaNet](https://pytorch.org/vision/stable/_modules/torchvision/models/detection/retinanet.html) indbygget modul i torchvision.
+* Ved at bruge eksemplet fra [Keras-vejledningen](https://keras.io/examples/vision/retinanet/) til at træne en RetinaNet-model.
+* Ved at bruge [torchvisions RetinaNet-model](https://pytorch.org/vision/stable/models/retinanet.html).
+* Finjustering af en forudtrænet detektor fra torchvision som beskrevet i [TorchVision-vejledningen til finjustering af objektdetektion](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html). Den [ObjectDetectionPyTorch.ipynb](../ObjectDetectionPyTorch.ipynb) -notesbog viser, hvordan man indlæser og kører en forudtrænet detektor.
 
-## Læringspunkt
+Azure Custom Vision var endnu en cloudbaseret mulighed, men Microsoft udfaser tjenesten den 25. september 2028. Se [vejledningen til migrering](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options) hvis du allerede bruger den. De lokale metoder ovenfor kræver ikke et cloudabonnement.
 
-Objektdetektering er en opgave, der ofte kræves i industrien. Selvom der findes nogle tjenester, der kan bruges til at udføre objektdetektering (såsom [Azure Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/object-detection?tabs=visual-studio&WT.mc_id=academic-77998-cacaste)), er det vigtigt at forstå, hvordan objektdetektering fungerer, og at kunne træne dine egne modeller.
+## Vigtig pointe
+
+Objektdetektion er ofte nødvendig i industrien. Hvis du forstår, hvordan det fungerer, kan du evaluere og træne modeller til dine egne data.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

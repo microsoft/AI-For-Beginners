@@ -1,58 +1,58 @@
 # Autoencodere
 
-Når vi træner CNN'er, er en af udfordringerne, at vi har brug for en stor mængde mærkede data. I tilfælde af billedklassifikation skal vi opdele billeder i forskellige klasser, hvilket kræver manuelt arbejde.
+Når vi træner CNN'er, er et af problemerne, at vi har brug for en stor mængde mærkede data. Ved billedklassificering skal vi opdele billeder i forskellige klasser, hvilket kræver manuelt arbejde.
 
 ## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/17)
 
-Vi kan dog ønske at bruge rå (umærkede) data til at træne CNN-featureekstraktorer, hvilket kaldes **selv-superviseret læring**. I stedet for labels bruger vi træningsbilleder som både netværksinput og -output. Hovedideen bag en **autoencoder** er, at vi har et **encoder-netværk**, der konverterer inputbilledet til et **latent rum** (normalt en vektor af mindre størrelse), og derefter et **decoder-netværk**, hvis mål er at rekonstruere det oprindelige billede.
+Men vi vil måske gerne bruge rå (umærkede) data til træning af CNN-funktionsudtrækkere, hvilket kaldes **selvovervåget læring**. I stedet for mærkater bruger vi træningsbilleder både som netværkets input og output. Hovedidéen bag en **autoencoder** er, at vi har et **encodernetværk** der konverterer inputbilledet til et **latent rum** (normalt er det blot en vektor af en mindre størrelse), og derefter et **decodernetværk**, hvis mål er at rekonstruere det oprindelige billede.
 
 > ✅ En [autoencoder](https://wikipedia.org/wiki/Autoencoder) er "en type kunstigt neuralt netværk, der bruges til at lære effektive kodninger af umærkede data."
 
-Da vi træner en autoencoder til at fange så meget information som muligt fra det oprindelige billede for at opnå en præcis rekonstruktion, forsøger netværket at finde den bedste **indlejring** af inputbilleder for at fange meningen.
+Da vi træner en autoencoder til at indfange så meget information som muligt fra det oprindelige billede med henblik på en nøjagtig rekonstruktion, forsøger netværket at finde den bedste **indlejring** af inputbilleder, så betydningen indfanges.
 
-![AutoEncoder Diagram](../../../../../translated_images/da/autoencoder_schema.5e6fc9ad98a5eb61.webp)
+![Diagram over en autoencoder](../../../../../translated_images/da/autoencoder_schema.5e6fc9ad98a5eb61.webp)
 
-> Billede fra [Keras blog](https://blog.keras.io/building-autoencoders-in-keras.html)
+> Billede fra [Keras-bloggen](https://blog.keras.io/building-autoencoders-in-keras.html)
 
-## Scenarier for brug af autoencodere
+## Scenarier, hvor autoencodere kan bruges
 
-Selvom rekonstruktion af oprindelige billeder måske ikke virker nyttigt i sig selv, er der nogle scenarier, hvor autoencodere er særligt anvendelige:
+Selvom det ikke umiddelbart virker nyttigt at rekonstruere oprindelige billeder, er der nogle scenarier, hvor autoencodere er særligt nyttige:
 
-* **Reducering af billeddimensioner til visualisering** eller **træning af billedindlejringer**. Autoencodere giver ofte bedre resultater end PCA, fordi de tager højde for billedernes rumlige natur og hierarkiske træk.
-* **Denoising**, dvs. fjernelse af støj fra billeder. Da støj indeholder en masse unyttig information, kan autoencoderen ikke passe det hele ind i det relativt lille latente rum og fanger derfor kun de vigtige dele af billedet. Når vi træner støjfjernerne, starter vi med oprindelige billeder og bruger billeder med kunstigt tilføjet støj som input til autoencoderen.
-* **Superopløsning**, dvs. øgning af billedopløsning. Vi starter med billeder i høj opløsning og bruger billeder med lavere opløsning som input til autoencoderen.
-* **Generative modeller**. Når vi har trænet autoencoderen, kan decoder-delen bruges til at skabe nye objekter ud fra tilfældige latente vektorer.
+* **Reduktion af billeders dimensioner med henblik på visualisering** eller **træning af billedindlejringer**. Autoencodere giver som regel bedre resultater end PCA, fordi de tager højde for billedernes rumlige karakter og hierarkiske egenskaber.
+* **Støjreduktion**, dvs. fjernelse af støj fra billedet. Da støj indeholder en masse ubrugelig information, kan en autoencoder ikke få plads til det hele i et relativt lille latent rum, og den indfanger derfor kun den vigtige del af billedet. Når vi træner modeller til støjreduktion, starter vi med oprindelige billeder og bruger billeder med kunstigt tilføjet støj som input til autoencoderen.
+* **Superopløsning**, forøgelse af billedopløsningen. Vi starter med billeder i høj opløsning og bruger et billede med lavere opløsning som input til autoencoderen.
+* **Generative modeller**. Når vi har trænet autoencoderen, kan dekoderdelen bruges til at skabe nye objekter ud fra tilfældige latente vektorer.
 
-## Variationsautoencodere (VAE)
+## Variationsbaserede autoencodere (VAE)
 
-Traditionelle autoencodere reducerer inputdataens dimensioner og finder de vigtige træk ved inputbillederne. Dog giver latente vektorer ofte ikke meget mening. Med andre ord, hvis vi tager MNIST-datasættet som eksempel, er det ikke nemt at finde ud af, hvilke cifre der svarer til forskellige latente vektorer, fordi nærliggende latente vektorer ikke nødvendigvis svarer til de samme cifre.
+Traditionelle autoencodere reducerer på en eller anden måde dimensionen af inputdataene og finder de vigtige egenskaber ved inputbillederne. De latente vektorer giver dog ofte ikke meget mening. Hvis vi for eksempel tager MNIST-datasættet, er det ikke nogen enkel opgave at finde ud af, hvilke cifre der svarer til forskellige latente vektorer, fordi vektorer, der ligger tæt på hinanden, ikke nødvendigvis svarer til de samme cifre.
 
-For at træne *generative* modeller er det derimod bedre at have en forståelse af det latente rum. Denne idé fører os til **variationsautoencoder** (VAE).
+Når vi derimod skal træne *generative* modeller, er det bedre at have en vis forståelse af det latente rum. Denne idé fører os til en **variationsbaseret autoencoder** (VAE).
 
-En VAE er en autoencoder, der lærer at forudsige en *statistisk fordeling* af de latente parametre, det såkaldte **latente fordeling**. For eksempel kan vi ønske, at latente vektorer er normalfordelte med en middelværdi z<sub>mean</sub> og en standardafvigelse z<sub>sigma</sub> (både middelværdi og standardafvigelse er vektorer med en vis dimensionalitet d). Encoderen i VAE lærer at forudsige disse parametre, og decoder-delen tager en tilfældig vektor fra denne fordeling for at rekonstruere objektet.
+VAE er en autoencoder, der lærer at forudsige en *statistisk fordeling* af de latente parametre, den såkaldte **latente fordeling**. Vi ønsker for eksempel måske, at de latente vektorer skal være normalfordelte med et gennemsnit z<sub>mean</sub> og en standardafvigelse z<sub>sigma</sub> (både gennemsnittet og standardafvigelsen er vektorer med en vis dimensionalitet d). Encoderen i en VAE lærer at forudsige disse parametre, hvorefter dekoderen tager en tilfældig vektor fra denne fordeling for at rekonstruere objektet.
 
-Opsummeret:
+For at opsummere:
 
- * Fra inputvektoren forudsiger vi `z_mean` og `z_log_sigma` (i stedet for at forudsige standardafvigelsen direkte, forudsiger vi dens logaritme).
- * Vi sampler en vektor `sample` fra fordelingen N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>)).
- * Decoderen forsøger at dekode det oprindelige billede ved hjælp af `sample` som inputvektor.
+ * Ud fra inputvektoren forudsiger vi `z_mean` og `z_log_sigma` (i stedet for at forudsige selve standardafvigelsen forudsiger vi dens logaritme)
+ * Vi sampler en vektor `sample` fra fordelingen N(z<sub>mean</sub>,exp(z<sub>log\_sigma</sub>))
+ * Dekoderen forsøger at afkode det oprindelige billede ved hjælp af `sample` som inputvektor
 
- <img src="../../../../../translated_images/da/vae.464c465a5b6a9e25.webp" width="50%">
+ <img src="../../../../../translated_images/da/vae.464c465a5b6a9e25.webp" alt="Variational autoencoder: an encoder maps a digit image to a probability cloud in a 2-D latent space, and a decoder turns a sample from that cloud back into an image of the digit." width="50%">
 
-> Billede fra [denne blogpost](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) af Isaak Dykeman
+> Billede fra [dette blogindlæg](https://ijdykeman.github.io/ml/2016/12/21/cvae.html) af Isaak Dykeman
 
-Variationsautoencodere bruger en kompleks tab-funktion, der består af to dele:
+Variationsbaserede autoencodere bruger en kompleks tabsfunktion, der består af to dele:
 
-* **Rekonstruktionstab** er tab-funktionen, der viser, hvor tæt det rekonstruerede billede er på målet (det kan være Mean Squared Error eller MSE). Det er den samme tab-funktion som i normale autoencodere.
-* **KL-tab**, som sikrer, at de latente variabels fordelinger forbliver tæt på normalfordelingen. Det er baseret på begrebet [Kullback-Leibler-divergens](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) - en metrik til at estimere, hvor ens to statistiske fordelinger er.
+* **Rekonstruktionstab** er tabsfunktionen, der viser, hvor tæt et rekonstrueret billede er på målbilledet (det kan være middelkvadratfejl (MSE)). Det er den samme tabsfunktion som i almindelige autoencodere.
+* **KL-tab**, som sikrer, at fordelingen af den latente variabel forbliver tæt på normalfordelingen. Den bygger på begrebet [Kullback-Leibler-divergens](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) - et mål til at estimere, hvor ens to statistiske fordelinger er.
 
-En vigtig fordel ved VAE'er er, at de gør det relativt nemt at generere nye billeder, fordi vi ved, hvilken fordeling vi skal sample latente vektorer fra. For eksempel, hvis vi træner en VAE med en 2D latent vektor på MNIST, kan vi derefter variere komponenterne i den latente vektor for at få forskellige cifre:
+En vigtig fordel ved VAE'er er, at de gør det relativt nemt at generere nye billeder, fordi vi ved, hvilken fordeling vi skal sample latente vektorer fra. Hvis vi for eksempel træner en VAE med en 2D-latent vektor på MNIST, kan vi derefter variere komponenterne i den latente vektor for at få forskellige cifre:
 
 <img alt="vaemnist" src="../../../../../translated_images/da/vaemnist.cab9e602dc08dc50.webp" width="50%"/>
 
 > Billede af [Dmitry Soshnikov](http://soshnikov.com)
 
-Bemærk, hvordan billederne flyder ind i hinanden, når vi begynder at tage latente vektorer fra forskellige dele af det latente parameter-rum. Vi kan også visualisere dette rum i 2D:
+Bemærk, hvordan billederne glider over i hinanden, når vi begynder at hente latente vektorer fra forskellige dele af det latente parameterområde. Vi kan også visualisere dette rum i 2D:
 
 <img alt="vaemnist cluster" src="../../../../../translated_images/da/vaemnist-diag.694315f775d5d666.webp" width="50%"/> 
 
@@ -65,36 +65,42 @@ Lær mere om autoencodere i disse tilhørende notebooks:
 * [Autoencodere i TensorFlow](AutoencodersTF.ipynb)
 * [Autoencodere i PyTorch](AutoEncodersPyTorch.ipynb)
 
+VAE-afsnittet i TensorFlow-notebooken bruger forældede API'er til grafisk tilstand og er ikke kompatibelt med Keras 3. Brug [Keras' VAE-eksempel](https://keras.io/examples/generative/vae/).
+
 ## Egenskaber ved autoencodere
 
-* **Dataspecifikke** - de fungerer kun godt med den type billeder, de er blevet trænet på. For eksempel, hvis vi træner et superopløsningsnetværk på blomster, vil det ikke fungere godt på portrætter. Dette skyldes, at netværket kan producere billeder i højere opløsning ved at tage fine detaljer fra træk, der er lært fra træningsdatasættet.
-* **Tabsgivende** - det rekonstruerede billede er ikke det samme som det oprindelige billede. Arten af tabet defineres af den *tab-funktion*, der bruges under træningen.
+* **Dataspecifikke** - de fungerer kun godt med den type billeder, de er blevet trænet på. Hvis vi for eksempel træner et superopløsningsnetværk på blomster, fungerer det ikke godt på portrætter. Det skyldes, at netværket kan skabe billeder med højere opløsning ved at hente fine detaljer fra egenskaber, det har lært fra træningsdatasættet.
+* **Med tab** - det rekonstruerede billede er ikke det samme som det oprindelige billede. Tabet afhænger af den *tabsfunktion* der bruges under træningen
 * Fungerer på **umærkede data**
 
 ## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/18)
 
 ## Konklusion
 
-I denne lektion lærte du om de forskellige typer autoencodere, der er tilgængelige for AI-forskeren. Du lærte, hvordan man bygger dem, og hvordan man bruger dem til at rekonstruere billeder. Du lærte også om VAE og hvordan man bruger det til at generere nye billeder.
+I denne lektion har du lært om de forskellige typer autoencodere, som AI-forskere kan bruge. Du har lært at bygge dem og bruge dem til at rekonstruere billeder. Du har også lært om VAE'er, og hvordan man bruger dem til at generere nye billeder.
 
 ## 🚀 Udfordring
 
-I denne lektion lærte du om brugen af autoencodere til billeder. Men de kan også bruges til musik! Tjek Magenta-projektets [MusicVAE](https://magenta.tensorflow.org/music-vae)-projekt, som bruger autoencodere til at lære at rekonstruere musik. Lav nogle [eksperimenter](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) med dette bibliotek for at se, hvad du kan skabe.
+I denne lektion har du lært om at bruge autoencodere til billeder. Men de kan også bruges til musik! Se [MusicVAE](https://magenta.tensorflow.org/music-vae) -projektet fra Magenta-projektet, som bruger autoencodere til at lære at rekonstruere musik. Lav nogle [eksperimenter](https://colab.research.google.com/github/magenta/magenta-demos/blob/master/colab-notebooks/Multitrack_MusicVAE.ipynb) med dette bibliotek for at se, hvad du kan skabe.
 
 ## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/16)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-Til reference kan du læse mere om autoencodere i disse ressourcer:
+Læs mere om autoencodere i disse ressourcer:
 
-* [Building Autoencoders in Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
-* [Blogpost på NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
-* [Variational Autoencoders Explained](https://kvfrans.com/variational-autoencoders-explained/)
-* [Conditional Variational Autoencoders](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
+* [Bygning af autoencodere i Keras](https://blog.keras.io/building-autoencoders-in-keras.html)
+* [Blogindlæg på NeuroHive](https://neurohive.io/ru/osnovy-data-science/variacionnyj-avtojenkoder-vae/)
+* [Variationsbaserede autoencodere forklaret](https://kvfrans.com/variational-autoencoders-explained/)
+* [Betingede variationsbaserede autoencodere](https://ijdykeman.github.io/ml/2016/12/21/cvae.html)
 
 ## Opgave
 
-I slutningen af [denne notebook med TensorFlow](AutoencodersTF.ipynb) finder du en 'opgave' - brug denne som din opgave.
+I slutningen af [denne notebook med TensorFlow](AutoencodersTF.ipynb)finder du en "opgave" – brug den som din afleveringsopgave.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

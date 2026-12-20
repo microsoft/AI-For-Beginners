@@ -1,112 +1,116 @@
-# Uppmärksamhetsmekanismer och Transformatorer
+# Attentionmekanismer och Transformer-modeller
 
-## [Quiz före föreläsningen](https://ff-quizzes.netlify.app/en/ai/quiz/35)
+## [Förkunskapstest](https://ff-quizzes.netlify.app/en/ai/quiz/35)
 
-Ett av de viktigaste problemen inom NLP-området är **maskinöversättning**, en grundläggande uppgift som ligger till grund för verktyg som Google Translate. I detta avsnitt kommer vi att fokusera på maskinöversättning, eller mer generellt, på alla *sekvens-till-sekvens*-uppgifter (som också kallas **meningstransduktion**).
+Ett av de viktigaste problemen inom NLP-området är **maskinöversättning**, , en grundläggande uppgift som ligger till grund för verktyg som Google Translate. I det här avsnittet fokuserar vi på maskinöversättning, eller mer generellt på alla *sekvens-till-sekvens-* uppgifter ((som också kallas **meningstransduktion)**).
 
-Med RNNs implementeras sekvens-till-sekvens med två rekurrenta nätverk, där ett nätverk, **kodaren**, komprimerar en inmatningssekvens till ett dolt tillstånd, medan ett annat nätverk, **avkodaren**, vecklar ut detta dolda tillstånd till ett översatt resultat. Det finns ett par problem med detta tillvägagångssätt:
+Med RNN:er implementeras sekvens-till-sekvens med två rekurrenta nätverk, där det ena nätverket, **kodaren**, komprimerar en indatasekvens till ett dolt tillstånd, medan det andra nätverket, **avkodaren**, vecklar ut detta dolda tillstånd till ett översatt resultat. Det finns ett par problem med det här tillvägagångssättet:
 
-* Det slutliga tillståndet i kodarnätverket har svårt att komma ihåg början av en mening, vilket leder till dålig modellkvalitet för långa meningar.
-* Alla ord i en sekvens har samma påverkan på resultatet. I verkligheten har dock specifika ord i inmatningssekvensen ofta större påverkan på sekventiella utgångar än andra.
+* Det sista tillståndet i kodarnätverket har svårt att komma ihåg början av en mening, vilket leder till sämre modellkvalitet för långa meningar
+* Alla ord i en sekvens har samma inverkan på resultatet. I verkligheten har dock vissa ord i indatasekvensen ofta större inverkan på sekvensens utdata än andra.
 
-**Uppmärksamhetsmekanismer** ger ett sätt att vikta den kontextuella påverkan av varje inmatningsvektor på varje utgångsprediktion av RNN. Detta implementeras genom att skapa genvägar mellan mellanliggande tillstånd i inmatnings-RNN och utgångs-RNN. På detta sätt, när vi genererar utgångssymbolen y<sub>t</sub>, tar vi hänsyn till alla dolda inmatningstillstånd h<sub>i</sub>, med olika viktkoefficienter &alpha;<sub>t,i</sub>.
+**Attentionmekanismer** ger ett sätt att vikta varje indatavektors kontextuella inverkan på varje utdataförutsägelse från RNN:et. Det implementeras genom att skapa genvägar mellan indatans RNN:s och utdatanätverkets mellanliggande tillstånd. På så sätt tar vi, när utdatasymbolen y genereras<sub>t</sub>, hänsyn till alla dolda indatatillstånd h<sub>i</sub>, med olika viktkoefficienter &alpha;<sub>t,i</sub>.
 
-![Bild som visar en kodare/avkodare-modell med ett additivt uppmärksamhetslager](../../../../../translated_images/sv/encoder-decoder-attention.7a726296894fb567.webp)
+![Bild som visar en kodar-/avkodarmodell med ett additivt attentionlager](../../../../../translated_images/sv/encoder-decoder-attention.7a726296894fb567.webp)
 
-> Kodare-avkodare-modellen med additiv uppmärksamhetsmekanism i [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), citerad från [denna bloggpost](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
+> Kodar-avkodarmodellen med additiv attentionmekanism i [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf), citerad från [det här blogginlägget](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html)
 
-Uppmärksamhetsmatrisen {&alpha;<sub>i,j</sub>} representerar graden av påverkan som vissa inmatningsord har på genereringen av ett givet ord i utgångssekvensen. Nedan är ett exempel på en sådan matris:
+Attentionmatrisen {&alpha;<sub>i,j</sub>} visar i vilken grad vissa indatord bidrar till genereringen av ett visst ord i utdatasekvensen. Nedan visas ett exempel på en sådan matris:
 
-![Bild som visar ett exempel på justering funnen av RNNsearch-50, hämtad från Bahdanau - arviz.org](../../../../../translated_images/sv/bahdanau-fig3.09ba2d37f202a6af.webp)
+![Bild som visar en exempeljustering från RNNsearch-50, hämtad från Bahdanau – arviz.org](../../../../../translated_images/sv/bahdanau-fig3.09ba2d37f202a6af.webp)
 
-> Figur från [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Fig.3)
+> Figur från [Bahdanau et al., 2015](https://arxiv.org/pdf/1409.0473.pdf) (Fig. 3)
 
-Uppmärksamhetsmekanismer är ansvariga för mycket av den nuvarande eller nära nuvarande topprestandan inom NLP. Att lägga till uppmärksamhet ökar dock kraftigt antalet modellparametrar, vilket ledde till skalningsproblem med RNNs. En viktig begränsning för att skala RNNs är att modellernas rekurrenta natur gör det utmanande att batcha och parallellisera träning. I en RNN måste varje element i en sekvens bearbetas i sekventiell ordning, vilket innebär att det inte kan parallelliseras enkelt.
+Attentionmekanismer ligger bakom en stor del av den nuvarande eller näst intill senaste toppnivån inom NLP. Attention ökar dock antalet modellparametrar avsevärt, vilket ledde till skalningsproblem med RNN:er. Ett viktigt hinder för att skala upp RNN:er är att modellernas rekurrenta natur gör det svårt att gruppera och parallellisera träningen. I ett RNN måste varje element i en sekvens behandlas i ordningsföljd, vilket innebär att det inte enkelt kan parallelliseras.
 
-![Kodare Avkodare med Uppmärksamhet](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
+![En kodare läser kinesiska tecken medan en avkodare producerar den engelska frasen ”Knowledge is power”.](../../../../../lessons/5-NLP/18-Transformers/images/EncDecAttention.gif)
 
-> Figur från [Googles Blogg](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
+> Figur från [Googles blogg](https://research.googleblog.com/2016/09/a-neural-network-for-machine.html)
 
-Adoptionen av uppmärksamhetsmekanismer kombinerat med denna begränsning ledde till skapandet av de nuvarande toppmodellerna för transformatorer som vi känner till och använder idag, såsom BERT och Open-GPT3.
+Kombinationen av attentionmekanismer och den här begränsningen ledde till att Transformer-modellerna skapades, de som vi känner till och använder i dag, från BERT (2018) till GPT-familjen av stora språkmodeller.
 
-## Transformator-modeller
+## Transformer-modeller
 
-En av huvudidéerna bakom transformatorer är att undvika den sekventiella naturen hos RNNs och skapa en modell som kan parallelliseras under träning. Detta uppnås genom att implementera två idéer:
+En av huvudidéerna bakom transformermodeller är att undvika RNN:ernas sekventiella natur och skapa en modell som kan parallelliseras under träningen. Detta uppnås genom att implementera två idéer:
 
 * positionskodning
-* använda självuppmärksamhetsmekanism för att fånga mönster istället för RNNs (eller CNNs) (därav namnet på artikeln som introducerar transformatorer: *[Attention is all you need](https://arxiv.org/abs/1706.03762)*)
+* att använda självattention för att fånga mönster i stället för RNN:er (eller CNN:er) (därför heter artikeln som introducerar transformermodeller *[Attention Is All You Need](https://arxiv.org/abs/1706.03762)*
 
-### Positionskodning/Positionsinbäddning
+### Positionskodning/Inbäddning
 
 Idén med positionskodning är följande. 
-1. När man använder RNNs representeras den relativa positionen för token av antalet steg och behöver därför inte representeras explicit. 
-2. När vi däremot byter till uppmärksamhet måste vi veta de relativa positionerna för token inom en sekvens. 
-3. För att få positionskodning förstärker vi vår sekvens av token med en sekvens av tokenpositioner i sekvensen (dvs. en sekvens av siffror 0,1, ...).
-4. Vi blandar sedan tokenpositionen med en tokeninbäddningsvektor. För att transformera positionen (heltal) till en vektor kan vi använda olika tillvägagångssätt:
+1. När vi använder RNN:er representeras tokenens relativa position av antalet steg och behöver därför inte representeras uttryckligen. 
+2. Men när vi går över till attention behöver vi känna till tokenens relativa positioner i en sekvens. 
+3. För att få positionskodning kompletterar vi vår sekvens av token med en sekvens av tokenpositioner i sekvensen (det vill säga en sekvens med talen 0, 1, 2, ...; i figuren nedan börjar räkningen på 1, vilket fungerar på samma sätt).
+4. Sedan kombinerar vi tokenpositionen med en tokeninbäddningsvektor. För att omvandla positions- (heltalet) till en vektor kan vi använda olika metoder:
 
-* Träningsbar inbäddning, liknande tokeninbäddning. Detta är tillvägagångssättet vi överväger här. Vi applicerar inbäddningslager ovanpå både token och deras positioner, vilket resulterar i inbäddningsvektorer med samma dimensioner, som vi sedan lägger ihop.
-* Fast positionskodningsfunktion, som föreslogs i den ursprungliga artikeln.
+* Träningsbar inbäddning, liknande tokeninbäddning. Det är den metod vi använder här. Vi tillämpar inbäddningslager på både token och deras positioner, vilket ger inbäddningsvektorer med samma dimensioner som vi sedan adderar.
+* En fast positionskodningsfunktion, som föreslogs i originalartikeln.
 
-<img src="../../../../../translated_images/sv/pos-embedding.e41ce9b6cf6078af.webp" width="50%"/>
+<img src="../../../../../translated_images/sv/pos-embedding.e41ce9b6cf6078af.webp" width="50%" alt="Token embeddings and positional embeddings are added to represent both words and their positions."/>
 
 > Bild av författaren
 
-Resultatet vi får med positionsinbäddning inbäddar både den ursprungliga token och dess position inom en sekvens.
+Resultatet av positionsinbäddningen representerar både den ursprungliga tokenen och dess position i sekvensen.
 
-### Multi-Head Självuppmärksamhet
+### Självattention med flera huvuden
 
-Nästa steg är att fånga vissa mönster inom vår sekvens. För att göra detta använder transformatorer en **självuppmärksamhetsmekanism**, som i grunden är uppmärksamhet applicerad på samma sekvens som inmatning och utgång. Att applicera självuppmärksamhet gör att vi kan ta hänsyn till **kontext** inom meningen och se vilka ord som är relaterade till varandra. Till exempel gör det att vi kan se vilka ord som refereras av korreferenser, såsom *det*, och också ta kontexten i beaktande:
+Därefter behöver vi fånga mönster i sekvensen. För att göra det använder transformermodeller en **självattention-** mekanism, som i princip innebär att attention tillämpas på samma sekvens som både indata och utdata. Med självattention kan vi ta hänsyn till **kontexten** i meningen och se vilka ord som är relaterade till varandra. Den kan till exempel visa vilka ord som syftar på varandra genom koreferens, som *det*, och samtidigt ta hänsyn till kontexten:
 
-![](../../../../../translated_images/sv/CoreferenceResolution.861924d6d384a7d6.webp)
+![I ”Djuret korsade inte gatan eftersom det var för trött” är attention från ”det” starkast riktad mot ”djuret”. När ”trött” ändras till ”bred” är den i stället starkast riktad mot ”gatan”.](../../../../../translated_images/sv/CoreferenceResolution.861924d6d384a7d6.webp)
 
 > Bild från [Google Blog](https://research.googleblog.com/2017/08/transformer-novel-neural-network.html)
 
-I transformatorer använder vi **Multi-Head Attention** för att ge nätverket kraften att fånga flera olika typer av beroenden, t.ex. långsiktiga kontra kortsiktiga ordrelationer, korreferens kontra något annat, etc.
+I transformermodeller använder vi **attention med flera huvuden** för att ge nätverket förmågan att fånga flera olika typer av beroenden, till exempel relationer mellan ord på lång respektive kort sikt, koreferens respektive andra relationer och så vidare.
 
-[TensorFlow Notebook](TransformersTF.ipynb) innehåller fler detaljer om implementeringen av transformatorlager.
+[TensorFlow-anteckningsboken](TransformersTF.ipynb) innehåller fler detaljer om implementeringen av transformerlager.
 
-### Kodare-Avkodare Uppmärksamhet
+### Kodare-avkodar-attention
 
-I transformatorer används uppmärksamhet på två ställen:
+I transformermodeller används attention på två ställen:
 
-* För att fånga mönster inom inmatningstexten med hjälp av självuppmärksamhet.
-* För att utföra sekvensöversättning - det är uppmärksamhetslagret mellan kodaren och avkodaren.
+* För att fånga mönster i indatatexten med hjälp av självattention
+* För att översätta sekvenser – det är attentionlagret mellan kodaren och avkodaren.
 
-Kodare-avkodare-uppmärksamhet är mycket lik den uppmärksamhetsmekanism som används i RNNs, som beskrivs i början av detta avsnitt. Denna animerade diagram förklarar rollen av kodare-avkodare-uppmärksamhet.
+Kodare-avkodar-attention liknar mycket den attentionmekanism som används i RNN:er och beskrevs i början av det här avsnittet. Den här animerade bilden förklarar vilken roll kodare-avkodar-attention spelar.
 
-![Animerad GIF som visar hur utvärderingarna utförs i transformator-modeller.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
+![Animerad GIF som visar hur beräkningarna utförs i transformermodeller.](../../../../../lessons/5-NLP/18-Transformers/images/transformer-animated-explanation.gif)
 
-Eftersom varje inmatningsposition mappas oberoende till varje utgångsposition kan transformatorer parallellisera bättre än RNNs, vilket möjliggör mycket större och mer uttrycksfulla språkmodeller. Varje uppmärksamhetshuvud kan användas för att lära sig olika relationer mellan ord som förbättrar nedströmsuppgifter inom naturlig språkbehandling.
+Eftersom varje indataposition mappas oberoende till varje utdataposition kan transformermodeller parallellisera bättre än RNN:er, vilket möjliggör mycket större och mer uttrycksfulla språkmodeller. Varje attentionhuvud kan användas för att lära sig olika relationer mellan ord, vilket förbättrar nedströmsuppgifter inom naturlig språkbehandling.
 
 ## BERT
 
-**BERT** (Bidirectional Encoder Representations from Transformers) är ett mycket stort flerskikts transformatornätverk med 12 lager för *BERT-base* och 24 för *BERT-large*. Modellen förtränas först på en stor textkorpus (Wikipedia + böcker) med hjälp av oövervakad träning (förutsäga maskerade ord i en mening). Under förträningen absorberar modellen betydande nivåer av språkförståelse som sedan kan utnyttjas med andra dataset genom finjustering. Denna process kallas **transfer learning**.
+**BERT** (Bidirectional Encoder Representations from Transformers) är ett mycket stort transformernätverk med flera lager, med 12 lager för *BERT-base*, och 24 för *BERT-large*. Modellen förtränas först på en stor textkorpus (Wikipedia + böcker) med oövervakad träning genom att (förutsäga maskerade ord i en mening). Under förträningen tillägnar sig modellen en omfattande språkförståelse, som sedan kan utnyttjas med andra datauppsättningar genom finjustering. Den här processen kallas **transfer learning**.
 
-![bild från http://jalammar.github.io/illustrated-bert/](../../../../../translated_images/sv/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
+![BERT får en mening med ett maskerat ord och förutsäger ordet utifrån utdata på den maskerade positionen.](../../../../../translated_images/sv/jalammarBERT-language-modeling-masked-lm.34f113ea5fec4362.webp)
 
 > Bild [källa](http://jalammar.github.io/illustrated-bert/)
 
-## ✍️ Övningar: Transformatorer
+## ✍️ Övningar: Transformer-modeller
 
-Fortsätt ditt lärande i följande notebooks:
+Fortsätt lära dig i följande anteckningsböcker:
 
-* [Transformatorer i PyTorch](TransformersPyTorch.ipynb)
-* [Transformatorer i TensorFlow](TransformersTF.ipynb)
+* [Transformer-modeller i PyTorch](TransformersPyTorch.ipynb)
+* [Transformer-modeller i TensorFlow](TransformersTF.ipynb)
 
 ## Slutsats
 
-I denna lektion lärde du dig om transformatorer och uppmärksamhetsmekanismer, alla viktiga verktyg i NLP-verktygslådan. Det finns många variationer av transformatorarkitekturer, inklusive BERT, DistilBERT, BigBird, OpenGPT3 och fler som kan finjusteras. [HuggingFace-paketet](https://github.com/huggingface/) tillhandahåller ett arkiv för att träna många av dessa arkitekturer med både PyTorch och TensorFlow.
+I den här lektionen har du lärt dig om Transformer-modeller och attentionmekanismer, som alla är viktiga verktyg i NLP-verktygslådan. Det finns många varianter av Transformer-arkitekturer, bland annat BERT, DistilBERT, BigBird, GPT och fler, som kan finjusteras. Paketet [HuggingFace](https://github.com/huggingface/) tillhandahåller ett arkiv för träning av många av dessa arkitekturer med PyTorch. Transformers v5 har inte längre stöd för TensorFlow, så [TensorFlow-anteckningsboken](TransformersTF.ipynb) implementerar ett transformerblock med Keras och använder inte Hugging Face-modeller.
 
 ## 🚀 Utmaning
 
-## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ai/quiz/36)
+## [Efterföreläsningstest](https://ff-quizzes.netlify.app/en/ai/quiz/36)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-* [Bloggpost](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), som förklarar den klassiska [Attention is all you need](https://arxiv.org/abs/1706.03762)-artikeln om transformatorer.
-* [En serie bloggposter](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) om transformatorer, som förklarar arkitekturen i detalj.
+* [Blogginlägg](https://mchromiak.github.io/articles/2017/Sep/12/Transformer-Attention-is-all-you-need/), som förklarar den klassiska artikeln [Attention Is All You Need](https://arxiv.org/abs/1706.03762) om transformermodeller.
+* [En serie blogginlägg](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd460452) om transformermodeller, där arkitekturen förklaras i detalj.
 
-## [Uppgift](assignment.md)
+## [Inlämningsuppgift](assignment.md)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

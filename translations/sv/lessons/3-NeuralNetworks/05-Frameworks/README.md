@@ -1,107 +1,109 @@
 # Ramverk för neurala nätverk
 
-Som vi redan har lärt oss, för att kunna träna neurala nätverk effektivt behöver vi göra två saker:
+Som vi redan har lärt oss behöver vi göra två saker för att kunna träna neurala nätverk effektivt:
 
-* Arbeta med tensorer, t.ex. multiplicera, addera och beräkna funktioner som sigmoid eller softmax.
-* Beräkna gradienter för alla uttryck för att kunna utföra gradientnedstigningsoptimering.
+* Utföra operationer på tensorer, t.ex. multiplicera, addera och beräkna vissa funktioner som sigmoid eller softmax
+* Beräkna gradienter för alla uttryck för att utföra optimering med gradient descent
 
-## [Förtest](https://ff-quizzes.netlify.app/en/ai/quiz/9)
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/9)
 
-Medan biblioteket `numpy` kan hantera den första delen, behöver vi en mekanism för att beräkna gradienter. I [vårt ramverk](../04-OwnFramework/OwnFramework.ipynb) som vi utvecklade i föregående avsnitt var vi tvungna att manuellt programmera alla derivatafunktioner i metoden `backward`, som utför backpropagation. Idealt sett bör ett ramverk ge oss möjlighet att beräkna gradienter för *vilket uttryck som helst* som vi kan definiera.
+Även om biblioteket `numpy` kan utföra den första delen behöver vi en mekanism för att beräkna gradienter. I [vårt ramverk](../04-OwnFramework/OwnFramework.ipynb) som vi utvecklade i föregående avsnitt var vi tvungna att manuellt programmera alla derivatafunktioner i `backward` metoden, som utför backpropagation. Helst bör ett ramverk ge oss möjlighet att beräkna gradienter för *vilket uttryck som helst* som vi kan definiera.
 
-En annan viktig aspekt är att kunna utföra beräkningar på GPU eller andra specialiserade beräkningsenheter, som [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Träning av djupa neurala nätverk kräver *väldigt mycket* beräkningar, och att kunna parallellisera dessa beräkningar på GPU:er är mycket viktigt.
+En annan viktig sak är att kunna utföra beräkningar på GPU eller andra specialiserade beräkningsenheter, till exempel [TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit). Träning av djupa neurala nätverk kräver *många* beräkningar, och det är mycket viktigt att kunna parallellisera dem på GPU:er.
 
-> ✅ Begreppet 'parallellisera' betyder att fördela beräkningarna över flera enheter.
+> ✅ Att **parallellisera** en beräkning innebär att utföra oberoende delar samtidigt, till exempel på många processorenheter inom en GPU eller på flera enheter.
 
-De två mest populära ramverken för neurala nätverk idag är: [TensorFlow](http://TensorFlow.org) och [PyTorch](https://pytorch.org/). Båda erbjuder ett låg-nivå API för att arbeta med tensorer på både CPU och GPU. Utöver låg-nivå API finns det också hög-nivå API, kallade [Keras](https://keras.io/) respektive [PyTorch Lightning](https://pytorchlightning.ai/).
+Två ofta använda ramverk för neurala nätverk är [TensorFlow](https://www.tensorflow.org/) och [PyTorch](https://pytorch.org/). Båda tillhandahåller tensoroperationer och automatisk derivering. [Keras](https://keras.io/keras_3/) erbjuder API:er på högre nivå för att skapa och träna modeller; Keras 3 kan använda TensorFlow, PyTorch eller JAX som backend. [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/) tillhandahåller träningsverktyg på högre nivå för PyTorch.
 
-Låg-nivå API | [TensorFlow](http://TensorFlow.org) | [PyTorch](https://pytorch.org/)
--------------|-------------------------------------|--------------------------------
-Hög-nivå API | [Keras](https://keras.io/) | [PyTorch Lightning](https://pytorchlightning.ai/)
+API på låg nivå | [TensorFlow](https://www.tensorflow.org/) | [PyTorch](https://pytorch.org/)
+--------------|-------------------------------------|--------------------------------
+API på hög nivå| [Keras](https://keras.io/) | [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/)
 
-**Låg-nivå API** i båda ramverken låter dig bygga så kallade **beräkningsgrafer**. Denna graf definierar hur man beräknar utdata (vanligtvis förlustfunktionen) med givna indata och kan skickas för beräkning på GPU, om sådan finns tillgänglig. Det finns funktioner för att differentiera denna beräkningsgraf och beräkna gradienter, som sedan kan användas för att optimera modellparametrar.
+> Keras 3 kan också köras med PyTorch eller JAX, så tabellen visar den vanliga kombinationen, inte den enda möjliga.
 
-**Hög-nivå API** betraktar i stort sett neurala nätverk som en **sekvens av lager**, vilket gör konstruktionen av de flesta neurala nätverk mycket enklare. Att träna modellen kräver vanligtvis att man förbereder data och sedan anropar en `fit`-funktion för att utföra jobbet.
+**API:er på låg nivå** i båda ramverken gör det möjligt att skapa så kallade **beräkningsgrafer**. Den här grafen beskriver hur utdata beräknas (vanligtvis förlustfunktionen) utifrån givna indataparametrar och kan skickas för beräkning på en GPU, om en sådan finns tillgänglig. Det finns funktioner för att derivera beräkningsgrafen och beräkna gradienter, som sedan kan användas för att optimera modellparametrar.
 
-Hög-nivå API gör det möjligt att snabbt konstruera typiska neurala nätverk utan att behöva oroa sig för många detaljer. Samtidigt erbjuder låg-nivå API mycket mer kontroll över träningsprocessen och används därför ofta inom forskning, när man arbetar med nya arkitekturer för neurala nätverk.
+**API:er på hög nivå** gör det enklare att skapa och träna neurala nätverk. En enkel modell kan bestå av en sekvens av lager, medan mer komplexa modeller kan ha förgreningar eller delade lager. Keras tillhandahåller en `fit` metod; andra bibliotek kan organisera sina träningsgränssnitt på andra sätt.
 
-Det är också viktigt att förstå att du kan använda båda API:erna tillsammans, t.ex. kan du utveckla din egen nätverkslagerarkitektur med låg-nivå API och sedan använda den i ett större nätverk som konstrueras och tränas med hög-nivå API. Eller så kan du definiera ett nätverk med hög-nivå API som en sekvens av lager och sedan använda din egen låg-nivå träningsloop för att utföra optimering. Båda API:erna bygger på samma grundläggande koncept och är designade för att fungera bra tillsammans.
+Med API:et på hög nivå kan du skapa typiska neurala nätverk mycket snabbt utan att behöva bekymra dig om en mängd detaljer. Samtidigt ger API:et på låg nivå mycket större kontroll över träningsprocessen och används därför ofta inom forskning, när man arbetar med nya arkitekturer för neurala nätverk.
 
-## Lärande
+Det är också viktigt att förstå att du kan använda båda API:erna tillsammans. Du kan till exempel utveckla en egen arkitektur för nätverkslager med API:et på låg nivå och sedan använda den i ett större nätverk som skapats och tränats med API:et på hög nivå. Eller så kan du definiera ett nätverk som en sekvens av lager med API:et på hög nivå och sedan använda en egen träningsloop på låg nivå för att utföra optimeringen. Båda API:erna bygger på samma grundläggande koncept och är utformade för att fungera bra tillsammans.
 
-I den här kursen erbjuder vi det mesta av innehållet både för PyTorch och TensorFlow. Du kan välja ditt föredragna ramverk och endast gå igenom motsvarande anteckningsböcker. Om du inte är säker på vilket ramverk du ska välja, läs några diskussioner på internet om **PyTorch vs. TensorFlow**. Du kan också titta på båda ramverken för att få en bättre förståelse.
+## Inlärning
 
-Där det är möjligt kommer vi att använda hög-nivå API för enkelhetens skull. Men vi anser att det är viktigt att förstå hur neurala nätverk fungerar från grunden, så i början börjar vi med att arbeta med låg-nivå API och tensorer. Om du däremot vill komma igång snabbt och inte vill spendera mycket tid på att lära dig dessa detaljer, kan du hoppa över dem och gå direkt till anteckningsböckerna för hög-nivå API.
+I den här kursen erbjuder vi det mesta av innehållet både för PyTorch och TensorFlow. Du kan välja det ramverk du föredrar och bara gå igenom motsvarande notebook-filer. Om du är osäker på vilket ramverk du ska välja kan du läsa diskussioner på internet om **PyTorch kontra TensorFlow**. Du kan också titta närmare på båda ramverken för att få en bättre förståelse.
 
-## ✍️ Övningar: Ramverk
+När det är möjligt använder vi API:er på hög nivå för enkelhetens skull. Vi anser dock att det är viktigt att förstå hur neurala nätverk fungerar från grunden, så i början arbetar vi med API:er på låg nivå och tensorer. Om du däremot vill komma igång snabbt och inte vill lägga mycket tid på att lära dig de här detaljerna kan du hoppa över dem och gå direkt till notebook-filerna med API:er på hög nivå.
 
-Fortsätt ditt lärande i följande anteckningsböcker:
+## ✍️ Övningar: ramverk
 
-Låg-nivå API | [TensorFlow+Keras Notebook](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
--------------|-------------------------------------|--------------------------------
-Hög-nivå API | [Keras](IntroKeras.ipynb) | *PyTorch Lightning*
+Fortsätt dina studier i följande notebook-filer:
 
-Efter att ha bemästrat ramverken, låt oss repetera begreppet överanpassning.
+API på låg nivå | [TensorFlow+Keras-notebook](IntroKerasTF.ipynb) | [PyTorch](IntroPyTorch.ipynb)
+--------------|-------------------------------------|--------------------------------
+API på hög nivå| [Keras](IntroKeras.ipynb) | [PyTorch Lightning](IntroPyTorchLightning.ipynb)
+
+När vi nu har lärt oss ramverken kan vi repetera begreppet överanpassning.
 
 # Överanpassning
 
-Överanpassning är ett extremt viktigt koncept inom maskininlärning, och det är mycket viktigt att förstå det rätt!
+Överanpassning är ett oerhört viktigt begrepp inom maskininlärning, och det är mycket viktigt att förstå det rätt!
 
-Tänk på följande problem med att approximera 5 punkter (representerade av `x` på graferna nedan):
+Betrakta följande problem där 5 punkter ska approximeras (representerade av `x` i graferna nedan):
 
-![linear](../../../../../translated_images/sv/overfit1.f24b71c6f652e59e.webp) | ![overfit](../../../../../translated_images/sv/overfit2.131f5800ae10ca5e.webp)
+![linjär](../../../../../translated_images/sv/overfit1.f24b71c6f652e59e.webp) | ![överanpassad](../../../../../translated_images/sv/overfit2.131f5800ae10ca5e.webp)
 -------------------------|--------------------------
 **Linjär modell, 2 parametrar** | **Icke-linjär modell, 7 parametrar**
-Träningsfel = 5.3 | Träningsfel = 0
-Valideringsfel = 5.1 | Valideringsfel = 20
+Träningsfel = 5,3 | Träningsfel = 0
+Valideringsfel = 5,1 | Valideringsfel = 20
 
-* Till vänster ser vi en bra rak linje-approximation. Eftersom antalet parametrar är tillräckligt, fångar modellen korrekt punkternas fördelning.
-* Till höger är modellen för kraftfull. Eftersom vi bara har 5 punkter och modellen har 7 parametrar, kan den justeras så att den passerar genom alla punkter, vilket gör träningsfelet till 0. Detta hindrar dock modellen från att förstå det korrekta mönstret i data, vilket resulterar i ett mycket högt valideringsfel.
+* Till vänster ser vi en bra approximation med en rät linje. Eftersom antalet parametrar är lagom stort fångar modellen upp hur punkterna är fördelade.
+* Till höger är modellen alltför kraftfull. Eftersom vi bara har 5 punkter och modellen har 7 parametrar kan den anpassas så att den går genom alla punkter, vilket ger ett träningsfel på 0. Det hindrar dock modellen från att förstå det korrekta mönstret i data, så valideringsfelet blir mycket högt.
 
-Det är mycket viktigt att hitta en korrekt balans mellan modellens komplexitet (antal parametrar) och antalet träningsprover.
+Det är mycket viktigt att hitta rätt balans mellan modellens komplexitet (antalet parametrar) och antalet träningsprover.
 
 ## Varför överanpassning uppstår
 
   * För lite träningsdata
-  * För kraftfull modell
+  * Alltför kraftfull modell
   * För mycket brus i indata
 
-## Hur man upptäcker överanpassning
+## Så upptäcker du överanpassning
 
-Som du kan se från grafen ovan kan överanpassning upptäckas genom ett mycket lågt träningsfel och ett högt valideringsfel. Normalt under träning ser vi både tränings- och valideringsfel minska, och sedan vid någon punkt kan valideringsfelet sluta minska och börja öka. Detta är ett tecken på överanpassning och en indikation på att vi förmodligen bör sluta träna vid denna punkt (eller åtminstone spara en ögonblicksbild av modellen).
+Som du kan se i grafen ovan kan överanpassning upptäckas genom ett mycket lågt träningsfel och ett högt valideringsfel. Vanligtvis börjar både träningsfelet och valideringsfelet minska under träningen, men vid någon tidpunkt kan valideringsfelet sluta minska och börja öka. Det är ett tecken på överanpassning och en indikation på att vi förmodligen bör avsluta träningen då (eller åtminstone spara en ögonblicksbild av modellen).
 
-![overfitting](../../../../../translated_images/sv/Overfitting.408ad91cd90b4371.webp)
+![överanpassning](../../../../../translated_images/sv/Overfitting.408ad91cd90b4371.webp)
 
-## Hur man förhindrar överanpassning
+## Så förebygger du överanpassning
 
-Om du märker att överanpassning uppstår kan du göra något av följande:
+Om du ser att överanpassning uppstår kan du göra något av följande:
 
  * Öka mängden träningsdata
  * Minska modellens komplexitet
- * Använd någon [regulariseringsteknik](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), som [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#Dropout), vilket vi kommer att gå igenom senare.
+ * Använd någon [regulariseringsteknik](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md), till exempel [Dropout](../../4-ComputerVision/08-TransferLearning/TrainingTricks.md#dropout), som vi går igenom senare.
 
-## Överanpassning och Bias-Variance-avvägning
+## Överanpassning och bias-varians-avvägningen
 
-Överanpassning är faktiskt ett fall av ett mer generellt problem inom statistik som kallas [Bias-Variance-avvägning](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Om vi betraktar möjliga felkällor i vår modell kan vi se två typer av fel:
+Överanpassning är i själva verket ett fall av ett mer generellt statistiskt problem som kallas [bias-varians-avvägningen](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff). Om vi tittar på de möjliga felkällorna i vår modell ser vi två typer av fel:
 
-* **Bias-fel** orsakas av att vår algoritm inte kan fånga relationen mellan träningsdata korrekt. Det kan bero på att vår modell inte är tillräckligt kraftfull (**underanpassning**).
-* **Variansfel**, som orsakas av att modellen approximera brus i indata istället för meningsfulla relationer (**överanpassning**).
+* **Biasfel** orsakas av att vår algoritm inte kan fånga sambandet i träningsdata på rätt sätt. Det kan bero på att modellen inte är tillräckligt kraftfull (**underanpassning**).
+* **Variansfel**, orsakas av att modellen approximerar brus i indatan i stället för meningsfulla samband (**överanpassning**).
 
-Under träning minskar bias-fel (eftersom vår modell lär sig att approximera data), och variansfel ökar. Det är viktigt att sluta träna - antingen manuellt (när vi upptäcker överanpassning) eller automatiskt (genom att införa regularisering) - för att förhindra överanpassning.
+I termer av bias och varians anpassar sig en modell med hög varians till bruset i träningsdata. Träningsfelet kan därför fortsätta minska samtidigt som valideringsfelet börjar öka. **Tidig avbrytning** innebär att avsluta träningen när valideringsfelet slutar förbättras. Regularisering är ett annat sätt att minska överanpassning. Inget av dessa tillvägagångssätt garanterar att modellen generaliserar väl.
 
-## Slutsats
+## Sammanfattning
 
-I denna lektion lärde du dig om skillnaderna mellan de olika API:erna för de två mest populära AI-ramverken, TensorFlow och PyTorch. Dessutom lärde du dig om ett mycket viktigt ämne, överanpassning.
+I den här lektionen har du lärt dig om skillnaderna mellan de olika API:erna för de två populäraste AI-ramverken, TensorFlow och PyTorch. Du har också lärt dig om ett mycket viktigt ämne: överanpassning.
 
 ## 🚀 Utmaning
 
-I de medföljande anteckningsböckerna hittar du 'uppgifter' längst ner; arbeta igenom anteckningsböckerna och slutför uppgifterna.
+I de tillhörande notebook-filerna hittar du ”uppgifter” längst ner. Gå igenom notebook-filerna och slutför uppgifterna.
 
-## [Eftertest](https://ff-quizzes.netlify.app/en/ai/quiz/10)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/10)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-Gör lite forskning om följande ämnen:
+Ta reda på mer om följande ämnen:
 
 - TensorFlow
 - PyTorch
@@ -114,10 +116,14 @@ Ställ dig själv följande frågor:
 
 ## [Uppgift](lab/README.md)
 
-I denna labb ska du lösa två klassificeringsproblem med hjälp av enkla och flerskiktade fullt anslutna nätverk med PyTorch eller TensorFlow.
+I den här laborationen ska du lösa två klassificeringsproblem med hjälp av helkopplade nätverk med ett eller flera lager i PyTorch eller TensorFlow.
 
 * [Instruktioner](lab/README.md)
-* [Anteckningsbok](lab/LabFrameworks.ipynb)
+* [Notebook](lab/LabFrameworks.ipynb)
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

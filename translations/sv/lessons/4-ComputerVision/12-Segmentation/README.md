@@ -1,69 +1,73 @@
 # Segmentering
 
-Vi har tidigare lärt oss om objektigenkänning, som gör det möjligt att lokalisera objekt i en bild genom att förutsäga deras *begränsningsramar*. Men för vissa uppgifter behöver vi inte bara begränsningsramar, utan också mer exakt objektlokalisering. Denna uppgift kallas **segmentering**.
+Vi har tidigare lärt oss om objektdetektering, som gör det möjligt att hitta objekt i bilden genom att förutsäga deras *begränsningsrutor*. Men för vissa uppgifter behöver vi inte bara begränsningsrutor, utan också mer exakt lokalisering av objekt. Den här uppgiften kallas  **segmentering**.
 
-## [Quiz före föreläsningen](https://ff-quizzes.netlify.app/en/ai/quiz/23)
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/23)
 
-Segmentering kan ses som **pixelklassificering**, där vi för **varje** pixel i bilden måste förutsäga dess klass (*bakgrund* är en av klasserna). Det finns två huvudsakliga segmenteringsalgoritmer:
+Segmentering kan ses som **pixelklassificering**, medan för **varje** pixel i bilden måste vi förutsäga dess klass (*bakgrund* är en av klasserna). Det finns två huvudsakliga segmenteringsalgoritmer:
 
-* **Semantisk segmentering** anger endast pixelklassen och gör ingen skillnad mellan olika objekt av samma klass.
-* **Instancesegmentering** delar upp klasser i olika instanser.
+* **Semantisk segmentering** anger bara pixelns klass och skiljer inte mellan olika objekt av samma klass
+* **Instanssegmentering** delar upp klasser i olika instanser.
 
-Vid instancesegmentering är dessa får olika objekt, men vid semantisk segmentering representeras alla får av en och samma klass.
+Vid instanssegmentering är fåren olika objekt, men vid semantisk segmentering representeras alla får av en enda klass.
 
-<img src="../../../../../translated_images/sv/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
+<img alt="Four views of three sheep: one group box, individual detection boxes, one semantic sheep class, and separate instance masks for each sheep." src="../../../../../translated_images/sv/instance_vs_semantic.eee9812bebf8cd45.webp" width="50%">
 
-> Bild från [denna bloggpost](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
+> Bild från [det här blogginlägget](https://nirmalamurali.medium.com/image-classification-vs-semantic-segmentation-vs-instance-segmentation-625c33a08d50)
 
-Det finns olika neurala arkitekturer för segmentering, men de har alla samma struktur. På sätt och vis liknar det den autoencoder du tidigare lärt dig om, men istället för att dekonstruera den ursprungliga bilden är vårt mål att dekonstruera en **mask**. En segmenteringsnätverk har följande delar:
+Det finns olika neurala arkitekturer för segmentering, men de har alla samma struktur. På sätt och vis liknar det den autokodare som du tidigare har lärt dig om, men i stället för att dekonstruera originalbilden är målet att dekonstruera en **mask**. Därför består ett segmenteringsnätverk av följande delar:
 
-* **Encoder** extraherar funktioner från inmatningsbilden.
-* **Decoder** omvandlar dessa funktioner till **maskbilden**, med samma storlek och antal kanaler som motsvarar antalet klasser.
+* **Kodare** extraherar egenskaper från indatabilden
+* **Avkodare** omvandlar dessa egenskaper till **maskbilden**, med samma storlek och ett antal kanaler som motsvarar antalet klasser.
 
-<img src="../../../../../translated_images/sv/segm.92442f2cb42ff4fa.webp" width="80%">
+<img alt="An encoder reduces an image to a small feature map using convolutions and pooling; a decoder uses unpooling and deconvolutions to produce a segmentation mask." src="../../../../../translated_images/sv/segm.92442f2cb42ff4fa.webp" width="80%">
 
-> Bild från [denna publikation](https://arxiv.org/pdf/2001.05566.pdf)
+> Bild från [den här publikationen](https://arxiv.org/pdf/2001.05566.pdf)
 
-Vi bör särskilt nämna förlustfunktionen som används för segmentering. När vi använder klassiska autoencoders behöver vi mäta likheten mellan två bilder, och vi kan använda medelkvadratfel (MSE) för att göra det. Vid segmentering representerar varje pixel i målmaskbilden klassnumret (one-hot-kodad längs den tredje dimensionen), så vi behöver använda förlustfunktioner specifika för klassificering - korsentropiförlust, genomsnittligt över alla pixlar. Om masken är binär används **binär korsentropiförlust** (BCE).
+Vi bör särskilt nämna den förlustfunktion som används för segmentering. När vi använder klassiska autokodare behöver vi mäta likheten mellan två bilder, och vi kan använda medelkvadratfelet (MSE) för att göra det. Vid segmentering representerar varje pixel i målmaskbilden klassnumret (one-hot-kodat längs den tredje dimensionen), så vi behöver använda förlustfunktioner som är specifika för klassificering – korsentropiförlust, beräknad som medelvärde över alla pixlar. Om masken är binär används **binär korsentropiförlust** (BCE) .
 
-> ✅ One-hot-kodning är ett sätt att koda en klassetikett till en vektor med längd som motsvarar antalet klasser. Ta en titt på [denna artikel](https://datagy.io/sklearn-one-hot-encode/) om denna teknik.
+> ✅ One-hot-kodning är ett sätt att koda en klassetikett som en vektor med en längd som motsvarar antalet klasser. Läs [den här artikeln](https://datagy.io/sklearn-one-hot-encode/) om tekniken.
 
 ## Segmentering för medicinsk bildbehandling
 
-I denna lektion kommer vi att se segmentering i praktiken genom att träna nätverket att känna igen mänskliga nevi (även kända som födelsemärken) på medicinska bilder. Vi kommer att använda <a href="https://www.fc.up.pt/addi/ph2%20database.html">PH<sup>2</sup>-databasen</a> med dermoskopibilder som bildkälla. Denna datamängd innehåller 200 bilder av tre klasser: typisk nevus, atypisk nevus och melanom. Alla bilder innehåller också en motsvarande **mask** som markerar nevusen.
+I den här lektionen ska vi se segmentering i praktiken genom att träna nätverket att känna igen mänskliga nevi (även kallade födelsemärken) i medicinska bilder. Bildkällan är databasen med dermoskopibilder PH², som beskrivs i [artikeln av Mendonça och kollegor från 2013](https://doi.org/10.1109/EMBC.2013.6610779). Länken till det tidigare arkivet är inte längre tillgänglig, och en aktuell auktoriserad nedladdning samt dess villkor har inte verifierats. Läs anvisningarna om datauppsättningen i någon av anteckningsböckerna innan du fortsätter. Datauppsättningen innehåller 200 bilder av tre klasser: typiskt nevus, atypiskt nevus och melanom. Alla bilder innehåller också en motsvarande **mask** som avgränsar nevuset.
 
-> ✅ Denna teknik är särskilt lämplig för denna typ av medicinsk bildbehandling, men vilka andra verkliga tillämpningar kan du föreställa dig?
+> ✅ Den här tekniken passar särskilt bra för den här typen av medicinsk bildbehandling, men vilka andra tillämpningar i verkligheten kan du tänka dig?
 
 <img alt="navi" src="../../../../../translated_images/sv/navi.2f20b727910110ea.webp"/>
 
-> Bild från PH<sup>2</sup>-databasen
+> Bild från PH<sup>2</sup> -databasen
 
-Vi kommer att träna en modell för att segmentera vilken nevus som helst från dess bakgrund.
+Vi tränar en modell att segmentera alla nevi från deras bakgrund.
 
-## ✍️ Övningar: Semantisk segmentering
+## ✍️ Övningar: semantisk segmentering
 
-Öppna nedanstående notebooks för att lära dig mer om olika semantiska segmenteringsarkitekturer, öva på att arbeta med dem och se dem i praktiken.
+Öppna anteckningsböckerna nedan för att lära dig mer om olika arkitekturer för semantisk segmentering, öva på att arbeta med dem och se dem i praktiken.
 
-* [Semantisk segmentering Pytorch](SemanticSegmentationPytorch.ipynb)
-* [Semantisk segmentering TensorFlow](SemanticSegmentationTF.ipynb)
+* [Semantisk segmentering med PyTorch](SemanticSegmentationPytorch.ipynb)
+* [Semantisk segmentering med TensorFlow](SemanticSegmentationTF.ipynb)
 
-## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ai/quiz/24)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/24)
 
-## Slutsats
+## Sammanfattning
 
-Segmentering är en mycket kraftfull teknik för bildklassificering, som går bortom begränsningsramar till pixelnivåklassificering. Det är en teknik som används inom medicinsk bildbehandling, bland andra tillämpningar.
+Segmentering är en mycket kraftfull teknik för bildklassificering som går bortom begränsningsrutor och klassificerar på pixelnivå. Tekniken används bland annat inom medicinsk bildbehandling.
 
 ## 🚀 Utmaning
 
-Kroppssegmentering är bara en av de vanliga uppgifterna vi kan utföra med bilder av människor. Andra viktiga uppgifter inkluderar **skelettdetektion** och **posedetektion**. Prova [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose)-biblioteket för att se hur posedetektion kan användas.
+Kroppssegmentering är bara en av de vanliga uppgifter vi kan utföra med bilder av människor. Andra viktiga uppgifter är **skelettdetektering** och **posdetektering**. Prova [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) -biblioteket för att se hur posdetektering kan användas.
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-Denna [Wikipedia-artikel](https://wikipedia.org/wiki/Image_segmentation) erbjuder en bra översikt över de olika tillämpningarna av denna teknik. Lär dig mer på egen hand om subdomänerna instancesegmentering och panoptisk segmentering inom detta område.
+Den här [Wikipediaartikeln](https://wikipedia.org/wiki/Image_segmentation) ger en bra översikt över teknikens olika tillämpningar. Läs på egen hand mer om delområdena instanssegmentering och panoptisk segmentering inom det här forskningsfältet.
 
 ## [Uppgift](lab/README.md)
 
-I detta labb, prova **segmentering av människokroppar** med [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) från Kaggle.
+I den här laborationen kan du prova **segmentering av människokroppen** med hjälp av [Segmentation Full Body MADS Dataset](https://www.kaggle.com/datasets/tapakah68/segmentation-full-body-mads-dataset) från Kaggle.
 
 ---
 
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

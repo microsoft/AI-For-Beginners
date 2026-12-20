@@ -1,14 +1,14 @@
 # NER
 
-Labøvelse fra [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
+Laboratorieopgave fra [AI for Beginners Curriculum](https://github.com/microsoft/ai-for-beginners).
 
 ## Opgave
 
-I denne øvelse skal du træne en model til genkendelse af navngivne enheder (NER) for medicinske termer.
+I denne øvelse skal du træne en model til genkendelse af navngivne entiteter for medicinske termer.
 
 ## Datasættet
 
-For at træne en NER-model har vi brug for et korrekt mærket datasæt med medicinske enheder. [BC5CDR-datasættet](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) indeholder mærkede sygdoms- og kemikalieenheder fra mere end 1500 artikler. Du kan downloade datasættet efter registrering på deres hjemmeside.
+For at træne en NER-model skal vi bruge et korrekt mærket datasæt med medicinske entiteter. [BC5CDR-datasættet](https://biocreative.bioinformatics.udel.edu/tasks/biocreative-v/track-3-cdr/) indeholder mærkede sygdoms- og kemikalieentiteter fra mere end 1.500 artikler. Du kan downloade datasættet, når du har oprettet en konto på deres websted.
 
 BC5CDR-datasættet ser sådan ud:
 
@@ -21,32 +21,34 @@ BC5CDR-datasættet ser sådan ud:
 ...
 ```
 
-I dette datasæt er der en artikeloverskrift og et abstrakt på de første to linjer, og derefter er der individuelle enheder med start- og slutpositioner inden for overskrift+abstrakt-blokken. Ud over enhedstypen får du også enhedens ontologi-ID inden for en medicinsk ontologi.
+I dette datasæt indeholder de to første linjer artiklens titel og abstract, og derefter følger de enkelte entiteter med start- og slutpositioner i titel- og abstractblokken. Ud over entitetstypen får du entitetens ontologi-id i en medicinsk ontologi.
 
 Du skal skrive noget Python-kode for at konvertere dette til BIO-kodning.
 
 ## Netværket
 
-Et første forsøg på NER kan udføres ved hjælp af et LSTM-netværk, som i vores eksempel, du har set under lektionen. Men inden for NLP-opgaver viser [transformer-arkitekturen](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)) og specifikt [BERT-sproglige modeller](https://en.wikipedia.org/wiki/BERT_(language_model)) langt bedre resultater. Forudtrænede BERT-modeller forstår den generelle struktur af et sprog og kan finjusteres til specifikke opgaver med relativt små datasæt og lave beregningsomkostninger.
+Et første forsøg på NER kan gøres ved at bruge et LSTM-netværk, som i vores eksempel, du så under lektionen. I NLP-opgaver giver [transformerarkitekturen](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), og især [BERT-sprogmodeller](https://en.wikipedia.org/wiki/BERT_(language_model)) langt bedre resultater. Fortrænede BERT-modeller forstår sprogets generelle struktur og kan finjusteres til specifikke opgaver med relativt små datasæt og lave beregningsomkostninger.
 
-Da vi planlægger at anvende NER i en medicinsk kontekst, giver det mening at bruge en BERT-model, der er trænet på medicinske tekster. Microsoft Research har udgivet en forudtrænet model kaldet [PubMedBERT][PubMedBERT] ([publikation][PubMedBERT-Pub]), som er finjusteret ved hjælp af tekster fra [PubMed](https://pubmed.ncbi.nlm.nih.gov/) repository.
+Da vi planlægger at anvende NER inden for det medicinske område, giver det mening at bruge en BERT-model, der er trænet på medicinske tekster. Microsoft Research har udgivet en fortrænet model kaldet [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract) (den hed tidligere *PubMedBERT*; se [publikationen](https://arxiv.org/abs/2007.15779)). Den blev fortrænet fra bunden på abstracts fra [PubMed](https://pubmed.ncbi.nlm.nih.gov/) -arkivet.
 
-Den *de facto* standard for træning af transformer-modeller er [Hugging Face Transformers](https://huggingface.co/) biblioteket. Det indeholder også et repository med fællesskabsvedligeholdte forudtrænede modeller, inklusive PubMedBERT. For at indlæse og bruge denne model skal vi blot bruge et par linjer kode:
+Den *de facto* standard for træning af transformermodeller er [Hugging Face Transformers](https://huggingface.co/) -biblioteket. Det indeholder også et arkiv med fortrænede modeller, der vedligeholdes af fællesskabet, herunder BiomedBERT. For at indlæse og bruge denne model skal vi blot bruge et par linjer kode:
 
 ```python
-model_name = "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"
+model_name = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
 classes = ... # number of classes: 2*entities+1
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = BertForTokenClassification.from_pretrained(model_name, classes)
+model = BertForTokenClassification.from_pretrained(model_name, num_labels=classes)
 ```
 
-Dette giver os selve `model`, bygget til token-klassifikationsopgaver med `classes` antal klasser, samt `tokenizer`-objektet, der kan opdele inputtekst i tokens. Du skal konvertere datasættet til BIO-format og tage PubMedBERT-tokenisering i betragtning. Du kan bruge [denne Python-kode](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) som inspiration.
+Dette giver os `model` , der er bygget til tokenklassificering ved hjælp af `classes` klasser samt et `tokenizer` objekt, der kan opdele inputteksten i tokens. Du skal konvertere datasættet til BIO-format og tage højde for BiomedBERT-tokeniseringen. Du kan bruge [dette stykke Python-kode](https://gist.github.com/shwars/580b55684be3328eb39ecf01b9cbbd88) som inspiration.
 
 ## Konklusion
 
-Denne opgave ligger meget tæt på den faktiske opgave, du sandsynligvis vil have, hvis du ønsker at få mere indsigt i store mængder af naturlige sproglige tekster. I vores tilfælde kan vi anvende vores trænet model på [datasættet med COVID-relaterede artikler](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) og se, hvilke indsigter vi kan opnå. [Denne blogpost](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) og [denne artikel](https://www.mdpi.com/2504-2289/6/1/4) beskriver den forskning, der kan udføres på dette korpus af artikler ved hjælp af NER.
+Denne opgave ligger meget tæt på den slags opgaver, du sandsynligvis vil stå over for, hvis du vil få mere indsigt i store mængder naturlige sprogtekster. I vores tilfælde kan vi anvende den trænede model på [datasættet med COVID-relaterede artikler](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) og se, hvilken indsigt vi kan få. [Dette blogindlæg](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/) og [denne artikel](https://www.mdpi.com/2504-2289/6/1/4) beskriver den forskning, der kan udføres på dette korpus af artikler ved hjælp af NER.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at opnå nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

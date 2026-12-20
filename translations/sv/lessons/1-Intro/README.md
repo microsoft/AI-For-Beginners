@@ -1,161 +1,163 @@
 # Introduktion till AI
 
-![Sammanfattning av innehållet i Introduktion till AI i en skiss](../../../../translated_images/sv/ai-intro.bf28d1ac4235881c.webp)
+![Sammanfattning av innehållet i introduktionen till AI i en sketchnote](../../../../translated_images/sv/ai-intro.bf28d1ac4235881c.webp)
 
-> Skiss av [Tomomi Imura](https://twitter.com/girlie_mac)
+> Sketchnote av [Tomomi Imura](https://twitter.com/girlie_mac)
 
-## [Quiz före föreläsningen](https://ff-quizzes.netlify.app/en/ai/quiz/1)
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ai/quiz/1)
 
-**Artificiell intelligens** är en spännande vetenskaplig disciplin som studerar hur vi kan få datorer att uppvisa intelligent beteende, t.ex. utföra sådana saker som människor är bra på att göra.
+**Artificiell intelligens** (förkortat AI) är en spännande vetenskaplig disciplin som undersöker hur vi kan få datorer att uppvisa intelligent beteende, till exempel genom att göra sådant som människor är bra på.
 
-Ursprungligen uppfanns datorer av [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) för att arbeta med siffror enligt en väl definierad procedur - en algoritm. Moderna datorer, även om de är betydligt mer avancerade än den ursprungliga modellen som föreslogs på 1800-talet, följer fortfarande samma idé om kontrollerade beräkningar. Därför är det möjligt att programmera en dator att göra något om vi vet den exakta sekvensen av steg som behövs för att uppnå målet.
+Ursprungligen uppfanns datorer av [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) för att utföra beräkningar enligt ett väldefinierat förfarande – en algoritm. Moderna datorer är visserligen betydligt mer avancerade än den ursprungliga modellen som föreslogs på 1800-talet, men följer fortfarande samma idé om styrda beräkningar. Därför går det att programmera en dator att göra något om vi känner till den exakta följden av steg som krävs för att nå målet.
 
 ![Foto av en person](../../../../translated_images/sv/dsh_age.d212a30d4e54fb5f.webp)
 
 > Foto av [Vickie Soshnikova](http://twitter.com/vickievalerie)
 
-> ✅ Att definiera en persons ålder från ett fotografi är en uppgift som inte kan programmeras explicit, eftersom vi inte vet hur vi kommer fram till ett nummer i vårt huvud när vi gör det.
+> ✅ Det är svårt att uttrycka uppskattningen av en persons ålder utifrån ett foto som en fullständig uppsättning uttryckliga regler. En uppskattning kan vara felaktig eller partisk, så den bör inte betraktas som personens verifierade ålder.
 
 ---
 
-Det finns dock vissa uppgifter som vi inte explicit vet hur vi ska lösa. Tänk på att bestämma en persons ålder från ett fotografi. Vi lär oss på något sätt att göra det, eftersom vi har sett många exempel på människor i olika åldrar, men vi kan inte förklara exakt hur vi gör det, och vi kan inte heller programmera datorn att göra det. Det är precis den typen av uppgifter som är intressanta för **artificiell intelligens** (AI).
+Det finns dock uppgifter som det är svårt att skriva fullständiga regler för. Tänk på att uppskatta en persons ålder utifrån ett foto. I stället för handskrivna regler kan en dator lära sig från många foton som har rätt ålder angiven. Det här tillvägagångssättet kallas **maskininlärning**, och du kommer att stöta på det senare i den här lektionen. Uppskattningarna kan fortfarande vara felaktiga.
 
-✅ Fundera på några uppgifter som du skulle kunna överlåta till en dator som skulle dra nytta av AI. Tänk på områden som finans, medicin och konst - hur drar dessa områden nytta av AI idag?
+✅ Tänk på några uppgifter som du skulle kunna överlåta åt en dator och som skulle kunna dra nytta av AI. Fundera på områdena finans, medicin och konst – hur drar de nytta av AI i dag?
 
-## Svag AI vs. Stark AI
+## Svag AI och stark AI
 
 Svag AI | Stark AI
 ---------------------------------------|-------------------------------------
-Svag AI avser AI-system som är designade och tränade för en specifik uppgift eller en begränsad uppsättning uppgifter.|Stark AI, eller Artificiell General Intelligens (AGI), avser AI-system med mänsklig nivå av intelligens och förståelse.
-Dessa AI-system är inte generellt intelligenta; de är utmärkta på att utföra en fördefinierad uppgift men saknar verklig förståelse eller medvetenhet.|Dessa AI-system har förmågan att utföra alla intellektuella uppgifter som en människa kan göra, anpassa sig till olika områden och besitter en form av medvetenhet eller självinsikt.
-Exempel på svag AI inkluderar virtuella assistenter som Siri eller Alexa, rekommendationsalgoritmer som används av streamingtjänster och chatbots som är designade för specifika kundtjänstuppgifter.|Att uppnå stark AI är ett långsiktigt mål för AI-forskning och skulle kräva utveckling av AI-system som kan resonera, lära sig, förstå och anpassa sig över ett brett spektrum av uppgifter och sammanhang.
-Svag AI är mycket specialiserad och har inte mänskliga kognitiva förmågor eller generell problemlösningsförmåga utanför sitt begränsade område.|Stark AI är för närvarande ett teoretiskt koncept, och inget AI-system har nått denna nivå av generell intelligens.
+Svag AI syftar på AI-system som utformats och tränats för en specifik uppgift eller ett begränsat antal uppgifter.|Stark AI, eller artificiell generell intelligens (AGI)syftar på AI-system med intelligens och förståelse på mänsklig nivå.
+Dessa AI-system kan utföra de uppgifter som de byggts eller tränats för, ofta mycket väl, men det räcker inte i sig för att visa på generell intelligens på mänsklig nivå.|Definitionerna varierar, men AGI syftar i allmänhet på förmågan att lära sig och utföra ett brett spektrum av intellektuella uppgifter. Medvetande är en separat och omdiskuterad fråga, inte ett allmänt accepterat krav.
+Exempel på svag AI är virtuella assistenter som Siri eller Alexa, rekommendationsalgoritmer som används av strömningstjänster och chattbotar som utformats för specifika kundtjänstuppgifter.|Att uppnå stark AI är ett långsiktigt mål för AI-forskningen och skulle kräva utveckling av AI-system som kan resonera, lära sig, förstå och anpassa sig till ett brett spektrum av uppgifter och sammanhang.
+Svag AI är mycket specialiserad och har inte mänskliga kognitiva förmågor eller generell problemlösningsförmåga utanför sitt begränsade område.|Stark AI är för närvarande ett teoretiskt koncept, och inget AI-system har nått den här nivån av generell intelligens.
 
-För mer information, se **[Artificiell General Intelligens](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
+Mer information finns i **[Artificiell generell intelligens](https://en.wikipedia.org/wiki/Artificial_general_intelligence)** (AGI).
+## Definitionen av intelligens och Turingtestet
 
-## Definitionen av intelligens och Turing-testet
-
-Ett av problemen med att hantera termen **[intelligens](https://en.wikipedia.org/wiki/Intelligence)** är att det inte finns någon tydlig definition av termen. Man kan argumentera för att intelligens är kopplad till **abstrakt tänkande** eller **självmedvetenhet**, men vi kan inte definiera det ordentligt.
+Ett av problemen med begreppet **[intelligens](https://en.wikipedia.org/wiki/Intelligence)** är att det inte finns någon tydlig definition av begreppet. Man kan hävda att intelligens hänger samman med **abstrakt tänkande**, eller med **självmedvetenhet**, men vi kan inte definiera det på ett tillfredsställande sätt.
 
 ![Foto av en katt](../../../../translated_images/sv/photo-cat.8c8e8fb760ffe457.webp)
 
 > [Foto](https://unsplash.com/photos/75715CVEJhI) av [Amber Kipp](https://unsplash.com/@sadmax) från Unsplash
 
-För att se tvetydigheten i termen *intelligens*, försök att svara på frågan: "Är en katt intelligent?". Olika människor tenderar att ge olika svar på denna fråga, eftersom det inte finns något universellt accepterat test för att bevisa att påståendet är sant eller falskt. Och om du tror att det finns - försök att låta din katt göra ett IQ-test...
+För att se hur tvetydigt begreppet *intelligens*, är kan du försöka besvara frågan: ”Är en katt intelligent?” Olika personer brukar svara olika på den frågan, eftersom det inte finns något allmänt accepterat test som kan bevisa om påståendet är sant eller inte. Och om du tror att det finns ett – försök att låta din katt göra ett IQ-test …
 
-✅ Fundera en stund på hur du definierar intelligens. Är en kråka som kan lösa en labyrint för att få mat intelligent? Är ett barn intelligent?
+✅ Fundera en minut på hur du definierar intelligens. Är en kråka som kan lösa en labyrint för att komma åt mat intelligent? Är ett barn intelligent?
 
 ---
 
-När vi talar om AGI behöver vi ha ett sätt att avgöra om vi har skapat ett verkligt intelligent system. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) föreslog ett sätt som kallas **[Turing-testet](https://en.wikipedia.org/wiki/Turing_test)**, vilket också fungerar som en definition av intelligens. Testet jämför ett givet system med något som är inneboende intelligent - en riktig människa, och eftersom varje automatisk jämförelse kan kringgås av ett datorprogram, använder vi en mänsklig förhörsledare. Så, om en människa inte kan skilja mellan en riktig person och ett datorsystem i textbaserad dialog - anses systemet vara intelligent.
+När forskare diskuterar AGI funderar de på hur man kan utvärdera ett systems förmågor. [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) föreslog ett imitationstest, som numera vanligen kallas **[Turingtestet](https://en.wikipedia.org/wiki/Turing_test)**. I en version försöker en mänsklig domare med hjälp av en textkonversation skilja en dator från en person. Resultatet mäter prestation i just den situationen; det fastställer inte i sig generell intelligens eller medvetande.
 
-> En chatbot som heter [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), utvecklad i St. Petersburg, kom nära att klara Turing-testet 2014 genom att använda ett smart personlighetsknep. Den meddelade direkt att den var en 13-årig ukrainsk pojke, vilket skulle förklara bristen på kunskap och vissa avvikelser i texten. Botten övertygade 30% av domarna att den var mänsklig efter en 5-minuters dialog, en måttstock som Turing trodde att en maskin skulle kunna klara av år 2000. Men man bör förstå att detta inte indikerar att vi har skapat ett intelligent system, eller att ett datorsystem har lurat den mänskliga förhörsledaren - systemet lurade inte människorna, utan snarare botens skapare gjorde det!
+> En chattbot vid namn [Eugene Goostman](https://en.wikipedia.org/wiki/Eugene_Goostman), som utvecklades i Sankt Petersburg, var nära att klara Turingtestet 2014 genom att använda ett smart personlighetsknep. Den uppgav från början att den var en 13-årig ukrainsk pojke, vilket skulle förklara bristen på kunskap och vissa motsägelser i texten. Boten övertygade 30 procent av domarna om att den var mänsklig efter en fem minuter lång dialog, ett mått som Turing trodde att en maskin skulle kunna klara år 2000. Man bör dock förstå att detta inte betyder att vi har skapat ett intelligent system eller att ett datorsystem har lurat den mänskliga förhörsledaren – systemet lurade inte människorna; det var i stället botens skapare som gjorde det.!
 
-✅ Har du någonsin blivit lurad av en chatbot att tro att du pratar med en människa? Hur övertygade den dig?
+✅ Har du någon gång blivit lurad av en chattbot att tro att du pratade med en människa? Hur övertygade den dig?
 
-## Olika tillvägagångssätt för AI
+## Olika tillvägagångssätt inom AI
 
-Om vi vill att en dator ska bete sig som en människa, måste vi på något sätt modellera vårt sätt att tänka inuti datorn. Följaktligen måste vi försöka förstå vad som gör en människa intelligent.
+Om vi vill att en dator ska bete sig som en människa behöver vi på något sätt modellera vårt sätt att tänka i datorn. Därför behöver vi försöka förstå vad som gör en människa intelligent.
 
-> För att kunna programmera intelligens i en maskin måste vi förstå hur våra egna beslutsprocesser fungerar. Om du gör lite självreflektion kommer du att inse att det finns vissa processer som sker undermedvetet – t.ex. vi kan skilja en katt från en hund utan att tänka på det - medan andra involverar resonemang.
+> För att kunna programmera in intelligens i en maskin måste vi förstå hur våra egna beslutsprocesser fungerar. Om du ägnar en stund åt själviakttagelse kommer du att märka att vissa processer sker undermedvetet – till exempel kan vi skilja en katt från en hund utan att tänka på det – medan andra innebär resonerande.
 
-Det finns två möjliga tillvägagångssätt för detta problem:
+Det finns två möjliga tillvägagångssätt för det här problemet:
 
-Top-down-ansats (symboliskt resonemang) | Bottom-up-ansats (neurala nätverk)
+Top-down-metoden (Symboliskt resonerande) | Bottom-up-metoden (Neurala nätverk)
 ---------------------------------------|-------------------------------------
-En top-down-ansats modellerar hur en person resonerar för att lösa ett problem. Det innebär att extrahera **kunskap** från en människa och representera den i en datorläsbar form. Vi behöver också utveckla ett sätt att modellera **resonemang** inuti en dator. | En bottom-up-ansats modellerar strukturen av en mänsklig hjärna, bestående av ett stort antal enkla enheter som kallas **neuroner**. Varje neuron fungerar som ett viktat medelvärde av sina ingångar, och vi kan träna ett nätverk av neuroner att lösa användbara problem genom att tillhandahålla **träningsdata**.
+En top-down-metod modellerar hur en person resonerar för att lösa ett problem. Den innebär att **kunskap** hämtas från en människa och representeras i ett datorläsbart format. Vi behöver också utveckla ett sätt att modellera **resonerande** i en dator. | En bottom-up-metod modellerar strukturen hos den mänskliga hjärnan, som består av ett enormt antal enkla enheter som kallas **neuroner**. Varje neuron fungerar ungefär som ett viktat medelvärde av sina indata, och vi kan träna ett nätverk av neuroner att lösa användbara problem genom att tillhandahålla **träningsdata**.
 
 Det finns också några andra möjliga tillvägagångssätt för intelligens:
 
-* En **Emergent**, **Synergetisk** eller **multi-agent-ansats** baseras på att komplex intelligent beteende kan uppnås genom interaktion mellan ett stort antal enkla agenter. Enligt [evolutionär cybernetik](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics) kan intelligens *uppstå* från enklare, reaktivt beteende i processen av *metasystemövergång*.
+* En **emergent**, **synergistisk** eller **multiagentmetod** bygger på att komplext intelligent beteende kan uppstå genom samspel mellan ett stort antal enkla agenter. Enligt [evolutionär cybernetik](https://en.wikipedia.org/wiki/Global_brain#Evolutionary_cybernetics)kan intelligens *uppstå* ur enklare, reaktivt beteende genom en process av *metasystemövergång*.
 
-* En **Evolutionär ansats**, eller **genetisk algoritm** är en optimeringsprocess baserad på evolutionens principer.
+* En **evolutionär metod**, eller **genetisk algoritm** är en optimeringsprocess som bygger på evolutionens principer.
 
-Vi kommer att överväga dessa tillvägagångssätt senare i kursen, men just nu kommer vi att fokusera på två huvudriktningar: top-down och bottom-up.
+Vi kommer att gå igenom de här tillvägagångssätten senare i kursen, men just nu fokuserar vi på två huvudriktningar: top-down och bottom-up.
 
-### Top-down-ansatsen
+### Top-down-metoden
 
-I en **top-down-ansats** försöker vi modellera vårt resonemang. Eftersom vi kan följa våra tankar när vi resonerar, kan vi försöka formalisera denna process och programmera den inuti datorn. Detta kallas **symboliskt resonemang**.
+Med en **top-down-metod**, försöker vi modellera vårt resonerande. Eftersom vi kan följa våra tankar när vi resonerar kan vi försöka formalisera processen och programmera in den i datorn. Det här kallas **symboliskt resonerande**.
 
-Människor tenderar att ha vissa regler i sitt huvud som styr deras beslutsprocesser. Till exempel, när en läkare diagnostiserar en patient, kan han eller hon inse att en person har feber, och därför kan det finnas någon inflammation i kroppen. Genom att tillämpa ett stort antal regler på ett specifikt problem kan en läkare komma fram till den slutliga diagnosen.
+Människor har ofta regler i huvudet som vägleder deras beslutsprocesser. När en läkare till exempel ställer en diagnos kan hen märka att en person har feber och därför misstänka att det finns en inflammation i kroppen. Genom att tillämpa en stor uppsättning regler på ett specifikt problem kan läkaren komma fram till den slutliga diagnosen.
 
-Denna ansats är starkt beroende av **kunskapsrepresentation** och **resonemang**. Att extrahera kunskap från en mänsklig expert kan vara den svåraste delen, eftersom en läkare i många fall inte exakt vet varför han eller hon kommer fram till en viss diagnos. Ibland dyker lösningen bara upp i huvudet utan explicit tänkande. Vissa uppgifter, såsom att bestämma en persons ålder från ett fotografi, kan inte alls reduceras till att manipulera kunskap.
+Det här tillvägagångssättet bygger i hög grad på **kunskapsrepresentation** och **resonerande**. Det kan vara svårt att hämta kunskap från en mänsklig expert, eftersom människor inte alltid kan förklara varje steg i ett beslut. För uppgifter som att uppskatta ålder utifrån ett foto kan det vara särskilt utmanande att skriva en fullständig och tillförlitlig uppsättning regler.
 
-### Bottom-up-ansatsen
+### Bottom-up-metoden
 
-Alternativt kan vi försöka modellera de enklaste elementen i vår hjärna – en neuron. Vi kan konstruera ett så kallat **artificiellt neuralt nätverk** inuti en dator och sedan försöka lära det att lösa problem genom att ge det exempel. Denna process liknar hur ett nyfött barn lär sig om sin omgivning genom att göra observationer.
+Alternativt kan vi försöka modellera de enklaste elementen i hjärnan – en neuron. Vi kan konstruera ett så kallat **artificiellt neuralt nätverk** i en dator och sedan försöka lära det att lösa problem genom att ge det exempel. Processen liknar hur ett nyfött barn lär sig om sin omgivning genom att observera den.
 
-✅ Gör lite forskning om hur bebisar lär sig. Vilka är de grundläggande elementen i en bebis hjärna?
+✅ Ta reda på lite om hur spädbarn lär sig. Vilka är de grundläggande delarna av ett spädbarns hjärna?
 
-> | Vad sägs om ML?         |      |
+> | Hur är det med ML?         |      |
 > |--------------|-----------|
-> | En del av artificiell intelligens som bygger på att datorn lär sig att lösa ett problem baserat på viss data kallas **Machine Learning**. Vi kommer inte att behandla klassisk maskininlärning i denna kurs - vi hänvisar dig till en separat [Machine Learning for Beginners](http://aka.ms/ml-beginners) läroplan. |   ![ML för nybörjare](../../../../translated_images/sv/ml-for-beginners.9e4fed176fd5817d.webp)    |
+> | Den del av artificiell intelligens som bygger på att datorer lär sig lösa ett problem utifrån data kallas **maskininlärning**. Vi kommer inte att gå igenom klassisk maskininlärning i den här kursen – vi hänvisar i stället till en separat kursplan: [Maskininlärning för nybörjare](http://aka.ms/ml-beginners) . |   ![ML för nybörjare](../../../../translated_images/sv/ml-for-beginners.9e4fed176fd5817d.webp)    |
 
-## En kort historia om AI
+## En kort historik över AI
 
-Artificiell intelligens startade som ett område i mitten av 1900-talet. Ursprungligen var symboliskt resonemang en dominerande ansats, och det ledde till ett antal viktiga framgångar, såsom expertsystem – datorprogram som kunde agera som en expert inom vissa begränsade problemområden. Men det blev snart klart att en sådan ansats inte skalar bra. Att extrahera kunskap från en expert, representera den i en dator och hålla den kunskapsbasen korrekt visade sig vara en mycket komplex uppgift och för dyr för att vara praktisk i många fall. Detta ledde till den så kallade [AI-vintern](https://en.wikipedia.org/wiki/AI_winter) på 1970-talet.
+Artificiell intelligens började utvecklas som ett forskningsområde i mitten av 1900-talet. Till en början var symboliskt resonerande ett dominerande tillvägagångssätt, vilket ledde till flera viktiga framgångar, till exempel expertsystem – datorprogram som kunde agera som experter inom vissa avgränsade problemområden. Det blev dock snart tydligt att ett sådant tillvägagångssätt inte gick att skala upp väl. Att hämta kunskap från en expert, representera den i en dator och hålla kunskapsbasen korrekt visade sig vara mycket komplicerat och i många fall alltför dyrt för att vara praktiskt. Detta ledde till den så kallade [AI-vintern](https://en.wikipedia.org/wiki/AI_winter) på 1970-talet.
 
-<img alt="Kort historia om AI" src="../../../../translated_images/sv/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
+<img alt="Brief History of AI" src="../../../../translated_images/sv/history-of-ai.7e83efa70b537f5a.webp" width="70%"/>
 
 > Bild av [Dmitry Soshnikov](http://soshnikov.com)
 
-Med tiden blev datorresurser billigare och mer data blev tillgänglig, så neurala nätverksansatser började visa stor prestanda i att konkurrera med människor inom många områden, såsom datorseende eller talförståelse. Under det senaste decenniet har termen artificiell intelligens mestadels använts som en synonym för neurala nätverk, eftersom de flesta AI-framgångar vi hör om är baserade på dem.
+Med tiden blev beräkningsresurser billigare och mer data blev tillgängliga, vilket gjorde att neurala nätverk började visa mycket goda resultat jämfört med människor inom många områden, till exempel datorseende och talförståelse. Under det senaste årtiondet har termen artificiell intelligens oftast använts som synonym för neurala nätverk, eftersom de flesta AI-framgångar vi hör talas om bygger på dem.
 
-Vi kan observera hur ansatserna har förändrats, till exempel vid skapandet av ett schackspelande datorprogram:
+Vi kan se hur tillvägagångssätten har förändrats, till exempel när det gäller att skapa ett datorprogram som spelar schack:
 
-* Tidiga schackprogram var baserade på sökning – ett program försökte explicit uppskatta möjliga drag från en motståndare för ett givet antal kommande drag och valde ett optimalt drag baserat på den optimala positionen som kan uppnås inom några drag. Det ledde till utvecklingen av den så kallade [alpha-beta beskärning](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) sökalgoritmen.
-* Sökningsstrategier fungerar bra mot slutet av spelet, där sökrymden är begränsad av ett litet antal möjliga drag. Men i början av spelet är sökrymden enorm, och algoritmen kan förbättras genom att lära sig från befintliga matcher mellan mänskliga spelare. Efterföljande experiment använde så kallad [case-baserat resonemang](https://en.wikipedia.org/wiki/Case-based_reasoning), där programmet letade efter fall i kunskapsbasen som liknar den aktuella positionen i spelet.
-* Moderna program som vinner över mänskliga spelare är baserade på neurala nätverk och [förstärkningsinlärning](https://en.wikipedia.org/wiki/Reinforcement_learning), där programmen lär sig att spela enbart genom att spela länge mot sig själva och lära sig av sina egna misstag – ungefär som människor gör när de lär sig spela schack. Men ett datorprogram kan spela många fler spel på mycket kortare tid och därmed lära sig mycket snabbare.
+* Tidiga schackprogram byggde på sökning – programmet försökte uttryckligen uppskatta motståndarens möjliga drag ett visst antal drag framåt och valde det bästa draget utifrån den bästa position som kunde uppnås inom några drag. Detta ledde till utvecklingen av den så kallade [alfa-beta-beskärningen](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning) som sökalgoritm.
+* Sökstrategier fungerar bra mot slutet av partiet, då sökutrymmet begränsas av ett litet antal möjliga drag. I början av partiet är sökutrymmet däremot enormt, och algoritmen kan förbättras genom att lära sig från befintliga partier mellan mänskliga spelare. Senare experiment använde så kallat [fallbaserat resonerande](https://en.wikipedia.org/wiki/Case-based_reasoning), där programmet sökte efter fall i kunskapsbasen som liknade den aktuella spelställningen.
+* Moderna program som besegrar mänskliga spelare bygger på neurala nätverk och [förstärkningsinlärning](https://en.wikipedia.org/wiki/Reinforcement_learning), där programmen lär sig spela genom att spela länge mot sig själva och lära sig av sina egna misstag – ungefär som människor gör när de lär sig spela schack. Ett datorprogram kan dock spela många fler partier på mycket kortare tid och kan därför lära sig mycket snabbare.
 
-✅ Gör lite forskning om andra spel som har spelats av AI.
+✅ Ta reda på lite om andra spel som har spelats av AI.
 
-På samma sätt kan vi se hur ansatsen för att skapa "talande program" (som kan klara Turing-testet) har förändrats:
+På liknande sätt kan vi se hur metoderna för att skapa ”talande program” (som kanske klarar Turingtestet) har förändrats:
 
-* Tidiga program av denna typ, såsom [Eliza](https://en.wikipedia.org/wiki/ELIZA), var baserade på mycket enkla grammatiska regler och omformulering av den inmatade meningen till en fråga.
-* Moderna assistenter, såsom Cortana, Siri eller Google Assistant, är alla hybridsystem som använder neurala nätverk för att konvertera tal till text och känna igen vår avsikt, och sedan använder vissa resonemang eller explicita algoritmer för att utföra nödvändiga åtgärder.
-* I framtiden kan vi förvänta oss en komplett neuralbaserad modell som hanterar dialoger själv. Den senaste GPT- och [Turing-NLG](https://www.microsoft.com/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft)-familjen av neurala nätverk visar stor framgång i detta.
+* Tidiga program av den här typen, till exempel [Eliza](https://en.wikipedia.org/wiki/ELIZA), byggde på mycket enkla grammatiska regler och på att omformulera inmatade meningar till frågor.
+* Röstassistenter som Siri och Alexa är hybridsystem. De använder neurala nätverk för att omvandla tal till text och känna igen vad vi vill göra, och använder sedan någon form av resonerande eller uttryckliga algoritmer för att utföra de begärda åtgärderna. Produkter inom det här området förändras snabbt: Microsoft lade ned Cortana 2023 och 2024, och Google började ersätta Google Assistant med Gemini på telefoner i september 2026.
+* Moderna stora språkmodeller kan skapa dialoger om många olika ämnen. Tillämpningar kan kombinera dem med verktyg eller andra komponenter, men deras flytande svar kan ändå vara felaktiga.
 
-<img alt="Turing-testets utveckling" src="../../../../translated_images/sv/turing-test-evol.4184696701293ead.webp" width="70%"/>
+<img alt="the Turing test's evolution" src="../../../../translated_images/sv/turing-test-evol.4184696701293ead.webp" width="70%"/>
+
 > Bild av Dmitry Soshnikov, [foto](https://unsplash.com/photos/r8LmVbUKgns) av [Marina Abrosimova](https://unsplash.com/@abrosimova_marina_foto), Unsplash
 
-## Senaste AI-forskningen
+## Senare AI-forskning
 
-Den enorma tillväxten inom forskning om neurala nätverk började runt 2010, när stora offentliga dataset blev tillgängliga. En enorm samling bilder kallad [ImageNet](https://en.wikipedia.org/wiki/ImageNet), som innehåller cirka 14 miljoner annoterade bilder, gav upphov till [ImageNet Large Scale Visual Recognition Challenge](https://image-net.org/challenges/LSVRC/).
+Den kraftiga tillväxten inom forskning om neurala nätverk började omkring 2010, när stora offentliga datamängder började bli tillgängliga. En enorm bildsamling som kallas [ImageNet](https://en.wikipedia.org/wiki/ImageNet), med omkring 14 miljoner annoterade bilder, ledde till att [ImageNet-utmaningen för storskalig visuell igenkänning](https://image-net.org/challenges/LSVRC/).
 
-![ILSVRC Noggrannhet](../../../../lessons/1-Intro/images/ilsvrc.gif)
+![noggrannhet i ILSVRC](../../../../lessons/1-Intro/images/ilsvrc.gif)
 
 > Bild av [Dmitry Soshnikov](http://soshnikov.com)
 
-År 2012 användes [Convolutional Neural Networks](../4-ComputerVision/07-ConvNets/README.md) för första gången inom bildklassificering, vilket ledde till en betydande minskning av klassificeringsfel (från nästan 30% till 16,4%). År 2015 uppnådde ResNet-arkitekturen från Microsoft Research [mänsklig nivå av noggrannhet](https://doi.org/10.1109/ICCV.2015.123).
+År 2012 [AlexNet](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) visade hur effektiva djupa [konvolutionella neurala nätverk](../4-ComputerVision/07-ConvNets/README.md) var för bildklassificering på ImageNet. CNN:er hade använts för bildklassificering redan före 2012. År 2015 ledde ResNet-arkitekturen till ytterligare en förbättring av ImageNet-klassificeringsriktmärket ([ResNet-artikeln](https://doi.org/10.1109/CVPR.2016.90)).
 
-Sedan dess har neurala nätverk visat mycket framgångsrikt beteende inom många uppgifter:
+Sedan dess har neurala nätverk visat sig vara mycket framgångsrika inom många uppgifter:
 
 ---
 
-År | Mänsklig nivå uppnådd
+År | Rapporterade jämförelser med mänsklig prestanda
 -----|--------
 2015 | [Bildklassificering](https://doi.org/10.1109/ICCV.2015.123)
-2016 | [Konverserande taligenkänning](https://arxiv.org/abs/1610.05256)
-2018 | [Automatisk maskinöversättning](https://arxiv.org/abs/1803.05567) (Kinesiska till engelska)
+2016 | [Konversationsbaserad taligenkänning](https://arxiv.org/abs/1610.05256)
+2018 | [Automatisk maskinöversättning](https://arxiv.org/abs/1803.05567) (Från kinesiska till engelska)
 2020 | [Bildtextning](https://arxiv.org/abs/2009.13682)
 
-Under de senaste åren har vi bevittnat stora framgångar med stora språkmodeller, såsom BERT och GPT-3. Detta skedde främst på grund av att det finns mycket generell textdata tillgänglig som gör det möjligt att träna modeller för att fånga strukturen och innebörden av texter, förträna dem på generella textsamlingar och sedan specialisera dessa modeller för mer specifika uppgifter. Vi kommer att lära oss mer om [Natural Language Processing](../5-NLP/README.md) senare i denna kurs.
+Dessa jämförelser gäller specifika datamängder, utvärderingsmetoder och uppgifter; de innebär inte att ett system motsvarar människors förmåga i alla situationer.
+
+Stora språkmodeller, som BERT och GPT, tränas på stora textmängder och kan anpassas för mer specifika uppgifter. Deras resultat måste utvärderas, särskilt när misstag kan orsaka skada. Vi kommer att lära oss mer om [naturlig språkbehandling](../5-NLP/README.md) senare i den här kursen.
 
 ## 🚀 Utmaning
 
-Gör en rundtur på internet för att avgöra var, enligt din åsikt, AI används mest effektivt. Är det i en kartapp, eller någon tal-till-text-tjänst eller ett videospel? Undersök hur systemet byggdes.
+Gör en rundtur på internet för att ta reda på var AI enligt din mening används mest effektivt. Är det i en kartapp, någon tal-till-text-tjänst eller ett videospel? Ta reda på hur systemet byggdes.
 
-## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ai/quiz/2)
+## [Efterföreläsningsquiz](https://ff-quizzes.netlify.app/en/ai/quiz/2)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-Granska AI:s och ML:s historia genom att läsa igenom [denna lektion](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Ta ett element från sketchnoten högst upp i den lektionen eller denna och undersök det mer ingående för att förstå den kulturella kontexten som informerade dess utveckling.
+Repetera AI:s och ML:s historia genom att läsa igenom [den här lektionen](https://github.com/microsoft/ML-For-Beginners/tree/main/1-Introduction/2-history-of-ML). Välj ett element från sketchnoten högst upp i den lektionen eller den här, och undersök det närmare för att förstå den kulturella kontext som har påverkat dess utveckling.
 
 **Uppgift**: [Game Jam](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
