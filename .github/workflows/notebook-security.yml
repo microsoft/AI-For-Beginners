@@ -58,7 +58,7 @@ jobs:
           python .github/scripts/notebook_security_sarif.py ruff-notebooks.sarif
 
       - name: Upload notebook security findings
-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: ruff-notebooks.sarif
           category: /tool/ruff-notebooks
