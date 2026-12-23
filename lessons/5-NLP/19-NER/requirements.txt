@@ -4,4 +4,4 @@ numpy==2.2.6
 pyarrow==26.0.1
 seqeval==1.2.2
 torch==2.15.0
-transformers==5.27.0
+transformers==5.27.1
