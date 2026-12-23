@@ -17,7 +17,7 @@ tensorflow-datasets==4.9.10
 tensorflow-text==2.21.1
 tensorflow==2.21.0
 tensorboard==2.21.0
-tokenizers==0.23.3
+tokenizers==1.0.0
 torchinfo==1.8.0
 tqdm==4.70.1
 transformers==5.27.0
