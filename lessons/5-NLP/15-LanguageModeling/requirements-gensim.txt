@@ -3,6 +3,6 @@ gensim==4.4.0
 matplotlib==3.11.2
 numpy==1.26.4
 pandas==2.2.2
-scikit-learn==1.9.1
-scipy==1.17.1
+scikit-learn==1.10.0
+scipy==1.18.1
 torch==2.15.0
