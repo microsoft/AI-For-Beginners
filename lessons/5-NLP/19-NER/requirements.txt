@@ -1,6 +1,6 @@
 datasets==5.2.0
 ipykernel==7.4.0
-numpy==2.2.6
+numpy==2.5.5
 pyarrow==26.0.1
 seqeval==1.2.2
 torch==2.15.0
