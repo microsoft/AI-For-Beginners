@@ -6,6 +6,7 @@ This file records notable changes to the English course content, newest first. T
 
 - **PyTorch Lightning introduction.** The [frameworks lesson](./lessons/3-NeuralNetworks/05-Frameworks/README.md) now links to a hands-on MNIST notebook comparing a manual PyTorch training loop with Lightning, including validation curves, testing and checkpoint restoration. Based on @pravin-python's contribution.
 - **Deep Q-Networks.** [Lesson 22](./lessons/6-Other/22-DeepRL/README.md) adds a PyTorch CartPole DQN notebook based on @pravin-python's contribution. It uses Gymnasium, replay memory and a target network, distinguishes termination from time limits, and reports seeded training and held-out evaluation results.
+- **CBoW notebook.** The [TensorFlow CBoW notebook](./lessons/5-NLP/15-LanguageModeling/CBoW-TF.ipynb) can now be read on GitHub. GitHub showed "Invalid Notebook" instead, because the widget data saved in the file was incomplete.
 
 A content refresh. It moves notebooks to current libraries and models, corrects explanations, repairs links, and adds tools that show whether a notebook really ran.
 
