@@ -4,6 +4,7 @@ import ast
 import contextlib
 import io
 import json
+import random
 import re
 import unittest
 from pathlib import Path
@@ -121,6 +122,33 @@ class LessonLogicTests(unittest.TestCase):
         network.update(lr=0.1)
         self.assertAlmostEqual(network.W.value, 1.7)
         self.assertAlmostEqual(network.b.value, 0.6)
+
+    def test_treasure_split_uses_supplied_values_even_after_queens(self):
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("The treasure split exercise needs NumPy")
+
+        # Load definitions in notebook order, as a learner running both exercises would.
+        namespace = load_definitions(
+            Path("lessons") / "6-Other" / "21-GeneticAlgorithms" / "Genetic.ipynb",
+            ["generate", "fit", "mutate", "xover", "evolve"],
+            {"np": np, "random": random.Random(42), "S": np.array([1, 2, 3])},
+        )
+        # The first split balances [1, 2, 3]. Only the second balances [3, 2, 1].
+        population = [np.array([1, 1, 0]), np.array([1, 0, 0])]
+        best, history = namespace["evolve"](population, S=np.array([3, 2, 1]), n=1)
+        self.assertEqual(history, [0])
+        self.assertEqual(best.tolist(), [1, 0, 0])
+
+        # An odd total keeps the loop running, using the treasure helpers on a new size.
+        values = np.array([1, 2, 4, 8])
+        population = [namespace["generate"](values) for _ in range(4)]
+        best, history = namespace["evolve"](population, S=values, n=12)
+        self.assertEqual(len(history), 12)
+        self.assertTrue(np.isin(best, [0, 1]).all())
+        costs = [namespace["fit"](split, values) for split in population]
+        self.assertEqual(namespace["fit"](best, values), min(costs))
 
     def queens(self):
         namespace = load_definitions(

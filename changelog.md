@@ -2,6 +2,10 @@
 
 This file records notable changes to the English course content, newest first. Translations are completed automatically by [Microsoft Co-op Translator](https://github.com/Azure/co-op-translator), so they are not listed here. When a change is one that learners will notice, add a line under the newest date. [AGENTS.md](./AGENTS.md) explains the rules for changes.
 
+## December 30, 2026
+
+- **Genetic algorithms.** In [Lesson 21](./lessons/6-Other/21-GeneticAlgorithms/Genetic.ipynb), the treasure split now uses the values you pass in, even after you run the N Queens exercise.
+
 ## December 12, 2026
 
 - **PyTorch Lightning introduction.** The [frameworks lesson](./lessons/3-NeuralNetworks/05-Frameworks/README.md) now links to a hands-on MNIST notebook comparing a manual PyTorch training loop with Lightning, including validation curves, testing and checkpoint restoration. Based on @pravin-python's contribution.
